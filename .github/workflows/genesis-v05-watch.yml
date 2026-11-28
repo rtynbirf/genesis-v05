@@ -38,7 +38,7 @@ jobs:
           assert f['lattice_lfp']['lfp_step'] is not None, 'Кнастер-Тарский не сошёлся'
           print('GENESIS v0.5: WITNESS CONFIRMED | ledger valid | stabilized_at =', f['fixed_point']['stabilized_at'])
           PY
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: genesis-v05-runs
           path: "*_run.json"
