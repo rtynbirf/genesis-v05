@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Если используете этот проект, процитируйте его так."
+title: "genesis-v05"
+abstract: "GENESIS v0.5 — Operator Genesis + неподвижная точка x*=T(x*): метаоператор M (panorama-композит целых категорий под Budget), Ψ-эмерджентность измеряется исполнением, типизированные способности, Reconcile без потери происхождения, свидетель W (6 вердиктов); 31 тест; CI еженедельно, fail-closed."
+authors:
+  - name: "Полимат-Универсум (rtynbirf)"
+repository-code: "https://github.com/rtynbirf/genesis-v05"
+license: "MIT"
+version: "0.5.0"
+date-released: "2026-11-28"
+keywords:
+  - fixed-point
+  - knaster-tarski
+  - meta-operator
+  - ledger
+  - witness
+  - fail-closed

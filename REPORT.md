@@ -11,6 +11,12 @@
 - **связь с флотом**: запись в SSOT-реестре index/projects.json — коммит
   9957b1692a27 в rtynbirf/index (ref 69c93dd78621, status ACTIVE, 68 записей);
   голова автопилота дома 9b7fe2e — прямое продолжение этого коммита, запись жива на main.
+- **оформление по канону дома** (после рекогносцировки 86 репо — тело было единственным
+  голым на аккаунте): LICENSE (MIT), CITATION.cff, CODEOWNERS, SECURITY.md, AGENTS.md
+  (закон дома + мембрана тела), llms.txt, KNOWN_ISSUES.md, TODO.md, WORK_REPORT.md,
+  INV_LEDGER.jsonl, .github/dependabot.yml, баннер-лицо banner.png +
+  .github/social-preview.png (Ornamental Mytho-Realism), топики, wiki/projects OFF,
+  homepage. Детали — WORK_REPORT.md репо.
 
 ## 1. Математика «Вывод x* = T(x*)» стала исполняемой
 Вход конспекта: единая формула диалога X_{t+1} = 𝔊(X_t, e_t). Результат — `fixed_point_run.json`:

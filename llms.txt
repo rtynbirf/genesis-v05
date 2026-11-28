@@ -1,0 +1,15 @@
+# genesis-v05
+GENESIS v0.5 репо rtynbirf — Operator Genesis + неподвижная точка x* = T(x*), чистый stdlib Python 3, без зависимостей.
+
+Метаоператор M порождает операторов: panorama-отбор целых категорий под Budget(24), derivations по порядку, Ψ-эмерджентность измеряется исполнением (emergent_keys недостижимы ни одним родителем по отдельности). Неподвижная точка: полное X её не имеет (apply дописывает origin/history — механически доказано), на решётке Y рост завершается за 1 шаг (Кнастер–Тарский, x* = ⋁ₙ Tⁿ(⊥)). Путь Банаха оценён, а не постулирован: q̂=0 для constant, q̂=1.0 (не сжатие) для expansive. Reconcile — сверка без потери происхождения (префикс носителя, SHA-256 пересчитывается). Свидетель W — 6 вердиктов (CONFIRMED / NOVELTY-REFUTED / LEDGER-REFUTED / INVALID / UNREACHABLE / UNVERIFIED); CI fail-closed: свидетель не подтвердил — прогон красный.
+
+Основа: `engine_v0_2.py` скопирован из GENESIS limits v0.4 без изменений; реальные находки флота — `data/genesis-v04.json` (85 репо, 13960 коммитов). Тестов 31; демо-прогоны — `fixed_point_run.json`, `operator_genesis_run.json`.
+
+Лицензия: MIT. База — SSOT реестра `rtynbirf/index/projects.json` (id genesis-v05).
+- [AGENTS.md](AGENTS.md): закон дома + мембрана тела (что агенты трогать не могут).
+- [SECURITY.md](SECURITY.md): канон T21, 24 часа, секретов в артефактах нет.
+- [REPORT.md](REPORT.md): все числа сошлись с JSON-прогонами; границы честные.
+- [WORK_REPORT.md](WORK_REPORT.md): отчёт волны 2026-11-28 (постройка → интеграция → канон).
+- [KNOWN_ISSUES.md](KNOWN_ISSUES.md): q̂ — оценка на выборке; bridges вне panorama; порождение = композиция+отбор.
+- [TODO.md](TODO.md): v0.6 — самоизменение пространства операций.
+- [INV_LEDGER.jsonl](INV_LEDGER.jsonl): опись головы (append-only).
