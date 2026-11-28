@@ -1,0 +1,97 @@
+{
+ "schema": "GENESIS-MATH-0.5",
+ "fixed_point": {
+  "schema": "GENESIS-FIXED-POINT-0.5",
+  "evidence": {
+   "source": "fixed-point-probe",
+   "event": "observe"
+  },
+  "space": "X = (identity, origin, history, data, capabilities) + версии оператора",
+  "order": "⊑: capabilities ⊆ (компонента роста; origin/history строго растут)",
+  "metric": "d_q: расстояние Якарда по отпечатку новизны (фактор по росту)",
+  "trajectory_len": 5,
+  "steps": [
+   {
+    "step": 1,
+    "d_q": 0.666666667,
+    "history_len": 1,
+    "origin_len": 1
+   },
+   {
+    "step": 2,
+    "d_q": 0.0,
+    "history_len": 2,
+    "origin_len": 2
+   },
+   {
+    "step": 3,
+    "d_q": 0.0,
+    "history_len": 3,
+    "origin_len": 3
+   },
+   {
+    "step": 4,
+    "d_q": 0.0,
+    "history_len": 4,
+    "origin_len": 4
+   }
+  ],
+  "stabilized_at": 2,
+  "full_space_has_fixed_point": false,
+  "full_space_proof": "apply дописывает origin и history при каждом переходе => T строго растит журнал => x* = T(x*) в полном X не существует (механически в no_full_fixed_point)",
+  "quotient_fixed_point_step": 2,
+  "q_trajectory_sample": {
+   "ratio": 0.0,
+   "pair": [
+    0,
+    4
+   ],
+   "d_xy": 0.666667,
+   "d_Tx_Ty": 0.0
+  },
+  "banach": {
+   "schema": "GENESIS-BANACH-0.5",
+   "d_xy": 1.0,
+   "d_Tx_Ty": 0.0,
+   "q_hat": 0.0,
+   "is_contraction": true,
+   "probe_kind": "set-константы (constant)",
+   "verdict": "сжатие: условие Банаха выполнено — при constant-операторе тривиально (q̂=0)",
+   "probe": "set+derive констант"
+  },
+  "ledger_valid": true,
+  "final_growth": [
+   "count_observations"
+  ],
+  "final_data_keys": [
+   "observation_count",
+   "observations"
+  ]
+ },
+ "lattice_lfp": {
+  "schema": "GENESIS-LFP-0.5",
+  "lfp_step": 1,
+  "lfp_capabilities": [
+   "count_observations"
+  ],
+  "iterations": 2,
+  "bottom": "origin=[], data={}, capabilities=[]",
+  "theorem": "рост монотонен и ограничен => x* = ⋁ₙ Tⁿ(⊥) существует и достигается конечной итерацией (Клини–Кнастер–Тарский)",
+  "ledger_valid": true
+ },
+ "no_full_fixed_point": {
+  "schema": "GENESIS-NO-FP-0.5",
+  "history_len": [
+   0,
+   1,
+   2
+  ],
+  "origin_len": [
+   1,
+   2,
+   3
+  ],
+  "strictly_growing": true,
+  "conclusion": "T не имеет неподвижной точки в полном X; x* живёт в факторе по росту"
+ }
+}

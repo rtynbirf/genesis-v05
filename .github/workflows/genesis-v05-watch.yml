@@ -1,0 +1,44 @@
+name: genesis-v05-watch
+on:
+  push:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * 1"
+permissions:
+  contents: read
+jobs:
+  genesis:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Тесты (31)
+        run: python3 test_v05.py
+      - name: Неподвижная точка x* = T(x*)
+        run: python3 lattice.py fixed_point_run.json
+      - name: Operator Genesis на реальных находках флота
+        run: python3 run_operator_genesis.py operator_genesis_run.json
+      - name: Демо модулей (reconcile / witness / meta)
+        run: |
+          python3 reconcile.py > reconcile_run.txt
+          python3 witness_v05.py > witness_run.txt
+          python3 meta_operator.py > meta_run.txt
+      - name: Свидетель — финальная сверка (fail-closed)
+        run: |
+          python3 - <<'PY'
+          import json
+          r = json.load(open('operator_genesis_run.json'))
+          assert r['ledger_valid'], 'журнал невалиден'
+          assert r['witness']['novelty']['verdict'] == 'CONFIRMED', 'новизна не подтверждена'
+          assert r['witness']['ledger']['verdict'] == 'CONFIRMED', 'свидетель журнала не подтвердил'
+          f = json.load(open('fixed_point_run.json'))
+          assert f['fixed_point']['stabilized_at'] is not None, 'итерация не стабилизировалась'
+          assert f['lattice_lfp']['lfp_step'] is not None, 'Кнастер-Тарский не сошёлся'
+          print('GENESIS v0.5: WITNESS CONFIRMED | ledger valid | stabilized_at =', f['fixed_point']['stabilized_at'])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: genesis-v05-runs
+          path: "*_run.json"

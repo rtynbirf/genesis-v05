@@ -1,0 +1,184 @@
+{
+ "schema": "GENESIS-OPERATOR-GENESIS-0.5",
+ "input": {
+  "findings_schema": "GENESIS-FORGE-0.4",
+  "repos": 85,
+  "total_commits": 13960,
+  "core_size": 48,
+  "bridges": 16,
+  "dedup_pairs": 12
+ },
+ "budget": {
+  "max_rules": 24,
+  "max_versions": 64,
+  "max_lineage_depth": 8,
+  "max_steps_per_apply": 64,
+  "max_value_bytes": 4096,
+  "max_state_bytes": 262144,
+  "max_history": 1024,
+  "max_events": 4096
+ },
+ "rounds": [
+  {
+   "round": "category:history",
+   "rules": 4,
+   "accepted": true,
+   "verdict": "ACCEPTED: operator v1"
+  },
+  {
+   "round": "category:core",
+   "rules": 3,
+   "accepted": true,
+   "verdict": "ACCEPTED: operator v2"
+  },
+  {
+   "round": "category:bridges",
+   "rules": 17,
+   "accepted": true,
+   "verdict": "ACCEPTED: operator v3"
+  },
+  {
+   "round": "category:dedup",
+   "rules": 13,
+   "accepted": true,
+   "verdict": "ACCEPTED: operator v4"
+  },
+  {
+   "round": "meta:panorama",
+   "mode": "panorama",
+   "picked": [
+    {
+     "category": "meta-mark",
+     "rules": 1
+    },
+    {
+     "category": "v1",
+     "rules": 4
+    },
+    {
+     "category": "v2",
+     "rules": 3
+    },
+    {
+     "category": "v4",
+     "rules": 13
+    }
+   ],
+   "dropped": [
+    {
+     "category": "v3",
+     "rules": 17
+    }
+   ],
+   "total_rules": 23,
+   "tail_rules": 2,
+   "accepted": true,
+   "verdict": "ACCEPTED: operator v5"
+  }
+ ],
+ "versions": 6,
+ "events": 17,
+ "capabilities": [
+  "review-history",
+  "review-core",
+  "review-bridges",
+  "review-dedup",
+  "review-panorama"
+ ],
+ "data_keys": 35,
+ "psi": {
+  "schema": "GENESIS-PSI-0.5",
+  "child_keys": [
+   "core_members",
+   "core_size",
+   "dedup:domovoy<-H-PE11-PHOENIX",
+   "dedup:domovoy<-domovenok",
+   "dedup:domovoy<-domovoy-tweaker",
+   "dedup:ekonomika<-red-thread-debt-audit",
+   "dedup:github-doctrine<-github-runbook",
+   "dedup:lean-canon<-POLYMATH-ATLAS-GESTALT-CANON",
+   "dedup:lean-canon<-polymath-stckg-core",
+   "dedup:ruvson<-ruvson-lyrics",
+   "dedup:ruvson<-singulyar",
+   "dedup:ruvson<-voice-atlas-llm",
+   "dedup:singulyar<-ruvson-lyrics",
+   "dedup:uace<-uace-pml",
+   "fleet_scale",
+   "genesis_panorama_mark",
+   "history_still_shallow",
+   "history_total_commits",
+   "passport_commit_delta"
+  ],
+  "parent_keys": [
+   [],
+   [
+    "history_still_shallow",
+    "history_total_commits",
+    "passport_commit_delta"
+   ],
+   [
+    "core_members",
+    "core_size"
+   ],
+   [
+    "bridge:POLYMATH-ATLAS-GESTALT-CANON~polymath-stckg-core",
+    "bridge:cell-rs~ruvson",
+    "bridge:cell-swarm~neutral-browser",
+    "bridge:cell-swarm~revo",
+    "bridge:edinyy-svod~singulyar-a0-audit",
+    "bridge:ekonomika~github-runbook",
+    "bridge:ekonomika~web-evolution-1991-2026",
+    "bridge:ekspozicii~github-runbook",
+    "bridge:ekspozicii~red-thread-debt-audit",
+    "bridge:github-runbook~ruvson",
+    "bridge:polimat-task174~ruvson",
+    "bridge:polimat-task174~web-evolution-1991-2026",
+    "bridge:polymath-multiagent~universal-agent",
+    "bridge:red-thread-debt-audit~uace",
+    "bridge:red-thread-debt-audit~web-evolution-1991-2026",
+    "bridge:web-evolution-1991-2026~windows-chronicle"
+   ],
+   [
+    "dedup:domovoy<-H-PE11-PHOENIX",
+    "dedup:domovoy<-domovenok",
+    "dedup:domovoy<-domovoy-tweaker",
+    "dedup:ekonomika<-red-thread-debt-audit",
+    "dedup:github-doctrine<-github-runbook",
+    "dedup:lean-canon<-POLYMATH-ATLAS-GESTALT-CANON",
+    "dedup:lean-canon<-polymath-stckg-core",
+    "dedup:ruvson<-ruvson-lyrics",
+    "dedup:ruvson<-singulyar",
+    "dedup:ruvson<-voice-atlas-llm",
+    "dedup:singulyar<-ruvson-lyrics",
+    "dedup:uace<-uace-pml"
+   ]
+  ],
+  "emergent_keys": [
+   "fleet_scale",
+   "genesis_panorama_mark"
+  ],
+  "emergent": true,
+  "method": "реальное исполнение правил на копиях контрольных состояний; падение родителя = пустое множество"
+ },
+ "witness": {
+  "novelty": {
+   "verdict": "CONFIRMED",
+   "claimed": [
+    "fleet_scale",
+    "genesis_panorama_mark"
+   ],
+   "truly_emergent": [
+    "fleet_scale",
+    "genesis_panorama_mark"
+   ],
+   "method": "свидетель переиграл контрольные случаи родителям и ребёнку независимо"
+  },
+  "ledger": {
+   "verdict": "CONFIRMED",
+   "events": 17,
+   "method": "независимый пересчёт хэш-цепи"
+  }
+ },
+ "ledger_valid": true,
+ "genesis_panorama_mark": "93f88dd95b7c478646a9faf9d7a1bb342ddcb00a40825a9f2ea52934b82dfa6c"
+}

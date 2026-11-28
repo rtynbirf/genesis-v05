@@ -1,0 +1,2572 @@
+{
+ "schema": "GENESIS-FORGE-0.4",
+ "history": {
+  "repos": 85,
+  "still_shallow": 0,
+  "total_commits": 13960,
+  "per_repo": {
+   ".github": {
+    "commits": 537,
+    "shallow": false,
+    "first": "2026-11-06T17:41:01+03:00",
+    "last": "2026-11-28T16:13:06+00:00",
+    "commits_at_cutoff": 533
+   },
+   "H-PE11-PHOENIX": {
+    "commits": 424,
+    "shallow": false,
+    "first": "2026-10-20T17:25:21+00:00",
+    "last": "2026-11-28T12:21:39+00:00",
+    "commits_at_cutoff": 423
+   },
+   "POLYMATH-ATLAS-GESTALT-CANON": {
+    "commits": 59,
+    "shallow": false,
+    "first": "2026-11-10T12:51:29+00:00",
+    "last": "2026-11-28T13:38:15+03:00",
+    "commits_at_cutoff": 59
+   },
+   "agryp": {
+    "commits": 225,
+    "shallow": false,
+    "first": "2026-11-06T14:21:44+00:00",
+    "last": "2026-11-28T12:22:00+00:00",
+    "commits_at_cutoff": 224
+   },
+   "assembly-protocol": {
+    "commits": 105,
+    "shallow": false,
+    "first": "2026-11-19T10:32:33+00:00",
+    "last": "2026-11-28T12:17:41+00:00",
+    "commits_at_cutoff": 103
+   },
+   "cell-rs": {
+    "commits": 172,
+    "shallow": false,
+    "first": "2026-11-07T17:38:04+00:00",
+    "last": "2026-11-28T12:18:19+00:00",
+    "commits_at_cutoff": 171
+   },
+   "cell-swarm": {
+    "commits": 526,
+    "shallow": false,
+    "first": "2026-11-04T20:18:43+00:00",
+    "last": "2026-11-28T14:21:59+00:00",
+    "commits_at_cutoff": 523
+   },
+   "cell65-host": {
+    "commits": 263,
+    "shallow": false,
+    "first": "2026-09-30T06:34:56+00:00",
+    "last": "2026-11-28T12:24:19+00:00",
+    "commits_at_cutoff": 262
+   },
+   "code": {
+    "commits": 126,
+    "shallow": false,
+    "first": "2026-11-16T22:41:35+00:00",
+    "last": "2026-11-28T12:21:20+00:00",
+    "commits_at_cutoff": 125
+   },
+   "combain-v2": {
+    "commits": 203,
+    "shallow": false,
+    "first": "2026-11-10T07:46:04+00:00",
+    "last": "2026-11-28T12:17:44+00:00",
+    "commits_at_cutoff": 202
+   },
+   "commons": {
+    "commits": 220,
+    "shallow": false,
+    "first": "2026-11-01T14:17:22+00:00",
+    "last": "2026-11-28T13:33:45+03:00",
+    "commits_at_cutoff": 220
+   },
+   "dogovor": {
+    "commits": 82,
+    "shallow": false,
+    "first": "2026-11-19T17:14:41+00:00",
+    "last": "2026-11-28T12:20:07+00:00",
+    "commits_at_cutoff": 81
+   },
+   "domovenok": {
+    "commits": 63,
+    "shallow": false,
+    "first": "2026-11-10T11:06:38+00:00",
+    "last": "2026-11-28T13:33:57+03:00",
+    "commits_at_cutoff": 63
+   },
+   "domovoy": {
+    "commits": 158,
+    "shallow": false,
+    "first": "2026-11-10T22:11:00+00:00",
+    "last": "2026-11-28T12:17:53+00:00",
+    "commits_at_cutoff": 157
+   },
+   "domovoy-ritual": {
+    "commits": 57,
+    "shallow": false,
+    "first": "2026-11-10T20:47:21+03:00",
+    "last": "2026-11-28T13:34:10+03:00",
+    "commits_at_cutoff": 57
+   },
+   "domovoy-tweaker": {
+    "commits": 217,
+    "shallow": false,
+    "first": "2026-11-02T00:27:53+03:00",
+    "last": "2026-11-28T12:24:10+00:00",
+    "commits_at_cutoff": 216
+   },
+   "door-zero": {
+    "commits": 127,
+    "shallow": false,
+    "first": "2026-11-13T15:13:09+00:00",
+    "last": "2026-11-28T12:19:24+00:00",
+    "commits_at_cutoff": 126
+   },
+   "edinyy-svod": {
+    "commits": 183,
+    "shallow": false,
+    "first": "2026-11-07T05:15:30+00:00",
+    "last": "2026-11-28T12:17:52+00:00",
+    "commits_at_cutoff": 182
+   },
+   "ekonomika": {
+    "commits": 163,
+    "shallow": false,
+    "first": "2026-11-10T22:10:27+00:00",
+    "last": "2026-11-28T12:19:20+00:00",
+    "commits_at_cutoff": 162
+   },
+   "ekspozicii": {
+    "commits": 170,
+    "shallow": false,
+    "first": "2026-11-10T22:11:10+00:00",
+    "last": "2026-11-28T12:20:20+00:00",
+    "commits_at_cutoff": 169
+   },
+   "factum": {
+    "commits": 60,
+    "shallow": false,
+    "first": "2026-11-25T12:27:20+00:00",
+    "last": "2026-11-28T13:40:00+00:00",
+    "commits_at_cutoff": 57
+   },
+   "fond-host": {
+    "commits": 118,
+    "shallow": false,
+    "first": "2026-11-15T20:26:22+00:00",
+    "last": "2026-11-28T12:16:24+00:00",
+    "commits_at_cutoff": 117
+   },
+   "free-man": {
+    "commits": 160,
+    "shallow": false,
+    "first": "2026-11-12T10:51:14+00:00",
+    "last": "2026-11-28T12:23:04+00:00",
+    "commits_at_cutoff": 159
+   },
+   "github-doctrine": {
+    "commits": 162,
+    "shallow": false,
+    "first": "2026-11-10T22:10:17+00:00",
+    "last": "2026-11-28T12:20:48+00:00",
+    "commits_at_cutoff": 161
+   },
+   "github-runbook": {
+    "commits": 214,
+    "shallow": false,
+    "first": "2026-10-31T20:11:37+00:00",
+    "last": "2026-11-28T13:35:12+03:00",
+    "commits_at_cutoff": 214
+   },
+   "global-practice-atlas": {
+    "commits": 81,
+    "shallow": false,
+    "first": "2026-11-20T10:38:18+00:00",
+    "last": "2026-11-28T12:17:55+00:00",
+    "commits_at_cutoff": 80
+   },
+   "global-video-platforms-registry": {
+    "commits": 87,
+    "shallow": false,
+    "first": "2026-10-25T01:26:17+00:00",
+    "last": "2026-11-28T13:35:24+03:00",
+    "commits_at_cutoff": 87
+   },
+   "hologram": {
+    "commits": 205,
+    "shallow": false,
+    "first": "2026-11-13T14:24:35+00:00",
+    "last": "2026-11-28T12:20:08+00:00",
+    "commits_at_cutoff": 204
+   },
+   "index": {
+    "commits": 367,
+    "shallow": false,
+    "first": "2026-11-11T11:46:01+03:00",
+    "last": "2026-11-28T12:20:23+00:00",
+    "commits_at_cutoff": 364
+   },
+   "inv-automat": {
+    "commits": 71,
+    "shallow": false,
+    "first": "2026-11-20T21:22:54+03:00",
+    "last": "2026-11-28T12:18:36+00:00",
+    "commits_at_cutoff": 70
+   },
+   "invariant-manifest": {
+    "commits": 159,
+    "shallow": false,
+    "first": "2026-11-17T17:34:32+00:00",
+    "last": "2026-11-28T12:16:31+00:00",
+    "commits_at_cutoff": 158
+   },
+   "karaoke-dream": {
+    "commits": 177,
+    "shallow": false,
+    "first": "2026-10-28T14:10:09+00:00",
+    "last": "2026-11-28T13:36:02+03:00",
+    "commits_at_cutoff": 177
+   },
+   "karta": {
+    "commits": 200,
+    "shallow": false,
+    "first": "2026-11-16T12:22:41+00:00",
+    "last": "2026-11-28T13:05:15+00:00",
+    "commits_at_cutoff": 196
+   },
+   "kb": {
+    "commits": 125,
+    "shallow": false,
+    "first": "2026-11-16T22:41:33+00:00",
+    "last": "2026-11-28T12:22:08+00:00",
+    "commits_at_cutoff": 124
+   },
+   "khozyain": {
+    "commits": 268,
+    "shallow": false,
+    "first": "2026-11-10T23:39:37+03:00",
+    "last": "2026-11-28T12:16:10+00:00",
+    "commits_at_cutoff": 267
+   },
+   "language-through-the-ages": {
+    "commits": 79,
+    "shallow": false,
+    "first": "2026-11-06T20:40:54+00:00",
+    "last": "2026-11-28T13:36:29+03:00",
+    "commits_at_cutoff": 79
+   },
+   "lean-canon": {
+    "commits": 161,
+    "shallow": false,
+    "first": "2026-11-10T22:10:48+00:00",
+    "last": "2026-11-28T12:21:39+00:00",
+    "commits_at_cutoff": 160
+   },
+   "lex-naturae": {
+    "commits": 126,
+    "shallow": false,
+    "first": "2026-11-16T12:14:51+03:00",
+    "last": "2026-11-28T12:17:40+00:00",
+    "commits_at_cutoff": 125
+   },
+   "lfs-core": {
+    "commits": 97,
+    "shallow": false,
+    "first": "2026-11-18T15:22:55+00:00",
+    "last": "2026-11-28T12:18:09+00:00",
+    "commits_at_cutoff": 96
+   },
+   "linguistic-code": {
+    "commits": 47,
+    "shallow": false,
+    "first": "2026-11-10T17:49:27+00:00",
+    "last": "2026-11-28T13:36:54+03:00",
+    "commits_at_cutoff": 47
+   },
+   "markitdown": {
+    "commits": 511,
+    "shallow": false,
+    "first": "2024-11-13T19:56:40+00:00",
+    "last": "2026-11-28T13:37:00+03:00",
+    "commits_at_cutoff": 511
+   },
+   "meta": {
+    "commits": 34,
+    "shallow": false,
+    "first": "2026-11-25T20:29:15+00:00",
+    "last": "2026-11-28T12:41:43+00:00",
+    "commits_at_cutoff": 32
+   },
+   "meta-layer-kit": {
+    "commits": 32,
+    "shallow": false,
+    "first": "2026-11-22T15:16:09+00:00",
+    "last": "2026-11-28T12:18:03+00:00",
+    "commits_at_cutoff": 31
+   },
+   "nemoy-svidetel": {
+    "commits": 33,
+    "shallow": false,
+    "first": "2026-11-27T19:49:24+03:00",
+    "last": "2026-11-28T12:20:24+00:00",
+    "commits_at_cutoff": 31
+   },
+   "neutral-browser": {
+    "commits": 205,
+    "shallow": false,
+    "first": "2026-09-15T10:18:44+00:00",
+    "last": "2026-11-28T12:21:44+00:00",
+    "commits_at_cutoff": 204
+   },
+   "noosetka": {
+    "commits": 18,
+    "shallow": false,
+    "first": "2026-11-25T14:11:19+00:00",
+    "last": "2026-11-28T15:41:46+00:00",
+    "commits_at_cutoff": 17
+   },
+   "nous": {
+    "commits": 171,
+    "shallow": false,
+    "first": "2026-10-28T22:11:43+00:00",
+    "last": "2026-11-28T13:37:37+03:00",
+    "commits_at_cutoff": 171
+   },
+   "os-forge": {
+    "commits": 76,
+    "shallow": false,
+    "first": "2026-10-28T21:45:10+00:00",
+    "last": "2026-11-28T13:37:44+03:00",
+    "commits_at_cutoff": 76
+   },
+   "polimat-hub": {
+    "commits": 221,
+    "shallow": false,
+    "first": "2026-11-07T19:59:31+00:00",
+    "last": "2026-11-28T13:37:50+03:00",
+    "commits_at_cutoff": 221
+   },
+   "polimat-task174": {
+    "commits": 131,
+    "shallow": false,
+    "first": "2026-11-04T21:23:03+00:00",
+    "last": "2026-11-28T13:37:57+03:00",
+    "commits_at_cutoff": 131
+   },
+   "polymat-hive": {
+    "commits": 220,
+    "shallow": false,
+    "first": "2026-11-10T14:25:44+03:00",
+    "last": "2026-11-28T14:24:35+00:00",
+    "commits_at_cutoff": 218
+   },
+   "polymath-atlas": {
+    "commits": 62,
+    "shallow": false,
+    "first": "2026-11-10T08:02:53+00:00",
+    "last": "2026-11-28T13:38:08+03:00",
+    "commits_at_cutoff": 62
+   },
+   "polymath-atlas-v107": {
+    "commits": 79,
+    "shallow": false,
+    "first": "2026-11-04T12:52:47+00:00",
+    "last": "2026-11-28T13:38:21+03:00",
+    "commits_at_cutoff": 79
+   },
+   "polymath-core": {
+    "commits": 157,
+    "shallow": false,
+    "first": "2026-11-10T22:11:43+00:00",
+    "last": "2026-11-28T12:21:27+00:00",
+    "commits_at_cutoff": 156
+   },
+   "polymath-gen": {
+    "commits": 82,
+    "shallow": false,
+    "first": "2026-11-07T23:00:09+00:00",
+    "last": "2026-11-28T13:38:34+03:00",
+    "commits_at_cutoff": 82
+   },
+   "polymath-multiagent": {
+    "commits": 77,
+    "shallow": false,
+    "first": "2026-11-10T12:50:23+00:00",
+    "last": "2026-11-28T13:38:40+03:00",
+    "commits_at_cutoff": 77
+   },
+   "polymath-os": {
+    "commits": 404,
+    "shallow": false,
+    "first": "2026-10-16T07:42:14+00:00",
+    "last": "2026-11-28T12:22:04+00:00",
+    "commits_at_cutoff": 403
+   },
+   "polymath-stckg-core": {
+    "commits": 65,
+    "shallow": false,
+    "first": "2026-11-09T22:06:55+00:00",
+    "last": "2026-11-28T13:38:53+03:00",
+    "commits_at_cutoff": 65
+   },
+   "polymath-tools-atlas": {
+    "commits": 91,
+    "shallow": false,
+    "first": "2026-11-05T10:25:13+03:00",
+    "last": "2026-11-28T13:39:00+03:00",
+    "commits_at_cutoff": 91
+   },
+   "red-thread-debt-audit": {
+    "commits": 91,
+    "shallow": false,
+    "first": "2026-11-04T20:45:38+00:00",
+    "last": "2026-11-28T13:39:06+03:00",
+    "commits_at_cutoff": 91
+   },
+   "release-vault": {
+    "commits": 203,
+    "shallow": false,
+    "first": "2026-11-07T16:16:59+03:00",
+    "last": "2026-11-28T12:24:12+00:00",
+    "commits_at_cutoff": 202
+   },
+   "relomat": {
+    "commits": 75,
+    "shallow": false,
+    "first": "2026-11-20T10:36:13+00:00",
+    "last": "2026-11-28T12:16:22+00:00",
+    "commits_at_cutoff": 74
+   },
+   "rent-mechanism-q43": {
+    "commits": 91,
+    "shallow": false,
+    "first": "2026-11-04T19:13:41+00:00",
+    "last": "2026-11-28T13:39:25+03:00",
+    "commits_at_cutoff": 91
+   },
+   "repo-doctrine": {
+    "commits": 384,
+    "shallow": false,
+    "first": "2026-10-31T23:04:56+03:00",
+    "last": "2026-11-28T12:22:31+00:00",
+    "commits_at_cutoff": 383
+   },
+   "repo-seed": {
+    "commits": 55,
+    "shallow": false,
+    "first": "2026-11-18T16:46:05+00:00",
+    "last": "2026-11-28T12:20:20+00:00",
+    "commits_at_cutoff": 54
+   },
+   "revo": {
+    "commits": 197,
+    "shallow": false,
+    "first": "2026-11-08T18:39:01+00:00",
+    "last": "2026-11-28T13:07:44+00:00",
+    "commits_at_cutoff": 195
+   },
+   "rtynbirf": {
+    "commits": 751,
+    "shallow": false,
+    "first": "2026-11-08T01:19:04+03:00",
+    "last": "2026-11-28T17:01:04+00:00",
+    "commits_at_cutoff": 746
+   },
+   "rtynbirf.github.io": {
+    "commits": 225,
+    "shallow": false,
+    "first": "2026-10-24T21:04:32+03:00",
+    "last": "2026-11-28T12:22:01+00:00",
+    "commits_at_cutoff": 224
+   },
+   "rumu": {
+    "commits": 69,
+    "shallow": false,
+    "first": "2026-10-21T01:25:35+03:00",
+    "last": "2026-11-28T13:40:02+03:00",
+    "commits_at_cutoff": 69
+   },
+   "runtime-protocol": {
+    "commits": 188,
+    "shallow": false,
+    "first": "2026-11-06T21:57:41+03:00",
+    "last": "2026-11-28T12:22:02+00:00",
+    "commits_at_cutoff": 187
+   },
+   "ruvson": {
+    "commits": 155,
+    "shallow": false,
+    "first": "2026-11-10T22:11:23+00:00",
+    "last": "2026-11-28T12:23:56+00:00",
+    "commits_at_cutoff": 154
+   },
+   "ruvson-lyrics": {
+    "commits": 212,
+    "shallow": false,
+    "first": "2026-10-27T17:30:01+00:00",
+    "last": "2026-11-28T13:40:22+03:00",
+    "commits_at_cutoff": 212
+   },
+   "ruvson-rse2": {
+    "commits": 96,
+    "shallow": false,
+    "first": "2026-10-28T13:14:49+00:00",
+    "last": "2026-11-28T13:40:29+03:00",
+    "commits_at_cutoff": 96
+   },
+   "singulyar": {
+    "commits": 340,
+    "shallow": false,
+    "first": "2026-11-09T03:00:00+03:00",
+    "last": "2026-11-28T20:22:19+03:00",
+    "commits_at_cutoff": 332
+   },
+   "singulyar-a0-audit": {
+    "commits": 101,
+    "shallow": false,
+    "first": "2026-11-15T17:43:23+00:00",
+    "last": "2026-11-28T12:24:13+00:00",
+    "commits_at_cutoff": 100
+   },
+   "singulyar-llm": {
+    "commits": 100,
+    "shallow": false,
+    "first": "2026-10-02T16:06:22+00:00",
+    "last": "2026-11-28T13:40:50+03:00",
+    "commits_at_cutoff": 100
+   },
+   "task-graph-propagator": {
+    "commits": 75,
+    "shallow": false,
+    "first": "2026-11-04T13:18:54+00:00",
+    "last": "2026-11-28T13:40:56+03:00",
+    "commits_at_cutoff": 75
+   },
+   "uace": {
+    "commits": 154,
+    "shallow": false,
+    "first": "2026-11-10T22:10:37+00:00",
+    "last": "2026-11-28T12:22:02+00:00",
+    "commits_at_cutoff": 153
+   },
+   "uace-pml": {
+    "commits": 82,
+    "shallow": false,
+    "first": "2026-11-04T13:46:36+00:00",
+    "last": "2026-11-28T13:41:09+03:00",
+    "commits_at_cutoff": 82
+   },
+   "uace-polymat": {
+    "commits": 57,
+    "shallow": false,
+    "first": "2026-11-10T07:01:26+00:00",
+    "last": "2026-11-28T13:41:15+03:00",
+    "commits_at_cutoff": 57
+   },
+   "universal-agent": {
+    "commits": 78,
+    "shallow": false,
+    "first": "2026-11-06T21:32:16+00:00",
+    "last": "2026-11-28T13:41:24+03:00",
+    "commits_at_cutoff": 78
+   },
+   "voice-atlas-llm": {
+    "commits": 226,
+    "shallow": false,
+    "first": "2026-10-26T09:49:33+00:00",
+    "last": "2026-11-28T12:21:36+00:00",
+    "commits_at_cutoff": 225
+   },
+   "web-evolution-1991-2026": {
+    "commits": 66,
+    "shallow": false,
+    "first": "2026-11-06T19:20:40+00:00",
+    "last": "2026-11-28T13:41:36+03:00",
+    "commits_at_cutoff": 66
+   },
+   "windows-chronicle": {
+    "commits": 93,
+    "shallow": false,
+    "first": "2026-10-30T21:11:05+00:00",
+    "last": "2026-11-28T13:41:42+03:00",
+    "commits_at_cutoff": 93
+   },
+   "yazyk-skvoz-epohi": {
+    "commits": 83,
+    "shallow": false,
+    "first": "2026-08-23T06:03:39+00:00",
+    "last": "2026-11-28T13:41:48+03:00",
+    "commits_at_cutoff": 83
+   }
+  }
+ },
+ "passport_commit_check": {
+  "delta_histogram": {
+   "1": 85
+  },
+  "rows": [
+   {
+    "repo": "index",
+    "passport": 363,
+    "actual_at_cutoff": 364,
+    "delta": 1
+   },
+   {
+    "repo": "singulyar",
+    "passport": 331,
+    "actual_at_cutoff": 332,
+    "delta": 1
+   },
+   {
+    "repo": "edinyy-svod",
+    "passport": 181,
+    "actual_at_cutoff": 182,
+    "delta": 1
+   },
+   {
+    "repo": "lean-canon",
+    "passport": 159,
+    "actual_at_cutoff": 160,
+    "delta": 1
+   },
+   {
+    "repo": "ekonomika",
+    "passport": 161,
+    "actual_at_cutoff": 162,
+    "delta": 1
+   },
+   {
+    "repo": "revo",
+    "passport": 194,
+    "actual_at_cutoff": 195,
+    "delta": 1
+   },
+   {
+    "repo": "polymath-core",
+    "passport": 155,
+    "actual_at_cutoff": 156,
+    "delta": 1
+   },
+   {
+    "repo": "cell65-host",
+    "passport": 261,
+    "actual_at_cutoff": 262,
+    "delta": 1
+   },
+   {
+    "repo": "ekspozicii",
+    "passport": 168,
+    "actual_at_cutoff": 169,
+    "delta": 1
+   },
+   {
+    "repo": "github-doctrine",
+    "passport": 160,
+    "actual_at_cutoff": 161,
+    "delta": 1
+   },
+   {
+    "repo": "rtynbirf",
+    "passport": 745,
+    "actual_at_cutoff": 746,
+    "delta": 1
+   },
+   {
+    "repo": "rtynbirf.github.io",
+    "passport": 223,
+    "actual_at_cutoff": 224,
+    "delta": 1
+   },
+   {
+    "repo": "domovoy",
+    "passport": 156,
+    "actual_at_cutoff": 157,
+    "delta": 1
+   },
+   {
+    "repo": "combain-v2",
+    "passport": 201,
+    "actual_at_cutoff": 202,
+    "delta": 1
+   },
+   {
+    "repo": "ruvson",
+    "passport": 153,
+    "actual_at_cutoff": 154,
+    "delta": 1
+   },
+   {
+    "repo": "uace",
+    "passport": 152,
+    "actual_at_cutoff": 153,
+    "delta": 1
+   },
+   {
+    "repo": ".github",
+    "passport": 532,
+    "actual_at_cutoff": 533,
+    "delta": 1
+   },
+   {
+    "repo": "agryp",
+    "passport": 223,
+    "actual_at_cutoff": 224,
+    "delta": 1
+   },
+   {
+    "repo": "neutral-browser",
+    "passport": 203,
+    "actual_at_cutoff": 204,
+    "delta": 1
+   },
+   {
+    "repo": "release-vault",
+    "passport": 201,
+    "actual_at_cutoff": 202,
+    "delta": 1
+   },
+   {
+    "repo": "H-PE11-PHOENIX",
+    "passport": 422,
+    "actual_at_cutoff": 423,
+    "delta": 1
+   },
+   {
+    "repo": "POLYMATH-ATLAS-GESTALT-CANON",
+    "passport": 58,
+    "actual_at_cutoff": 59,
+    "delta": 1
+   },
+   {
+    "repo": "cell-rs",
+    "passport": 170,
+    "actual_at_cutoff": 171,
+    "delta": 1
+   },
+   {
+    "repo": "cell-swarm",
+    "passport": 522,
+    "actual_at_cutoff": 523,
+    "delta": 1
+   },
+   {
+    "repo": "commons",
+    "passport": 219,
+    "actual_at_cutoff": 220,
+    "delta": 1
+   },
+   {
+    "repo": "domovenok",
+    "passport": 62,
+    "actual_at_cutoff": 63,
+    "delta": 1
+   },
+   {
+    "repo": "domovoy-ritual",
+    "passport": 56,
+    "actual_at_cutoff": 57,
+    "delta": 1
+   },
+   {
+    "repo": "domovoy-tweaker",
+    "passport": 215,
+    "actual_at_cutoff": 216,
+    "delta": 1
+   },
+   {
+    "repo": "github-runbook",
+    "passport": 213,
+    "actual_at_cutoff": 214,
+    "delta": 1
+   },
+   {
+    "repo": "global-video-platforms-registry",
+    "passport": 86,
+    "actual_at_cutoff": 87,
+    "delta": 1
+   },
+   {
+    "repo": "karaoke-dream",
+    "passport": 176,
+    "actual_at_cutoff": 177,
+    "delta": 1
+   },
+   {
+    "repo": "khozyain",
+    "passport": 266,
+    "actual_at_cutoff": 267,
+    "delta": 1
+   },
+   {
+    "repo": "language-through-the-ages",
+    "passport": 78,
+    "actual_at_cutoff": 79,
+    "delta": 1
+   },
+   {
+    "repo": "linguistic-code",
+    "passport": 46,
+    "actual_at_cutoff": 47,
+    "delta": 1
+   },
+   {
+    "repo": "markitdown",
+    "passport": 510,
+    "actual_at_cutoff": 511,
+    "delta": 1
+   },
+   {
+    "repo": "nous",
+    "passport": 170,
+    "actual_at_cutoff": 171,
+    "delta": 1
+   },
+   {
+    "repo": "os-forge",
+    "passport": 75,
+    "actual_at_cutoff": 76,
+    "delta": 1
+   },
+   {
+    "repo": "polimat-hub",
+    "passport": 220,
+    "actual_at_cutoff": 221,
+    "delta": 1
+   },
+   {
+    "repo": "polimat-task174",
+    "passport": 130,
+    "actual_at_cutoff": 131,
+    "delta": 1
+   },
+   {
+    "repo": "polymat-hive",
+    "passport": 217,
+    "actual_at_cutoff": 218,
+    "delta": 1
+   },
+   {
+    "repo": "polymath-atlas",
+    "passport": 61,
+    "actual_at_cutoff": 62,
+    "delta": 1
+   },
+   {
+    "repo": "polymath-atlas-v107",
+    "passport": 78,
+    "actual_at_cutoff": 79,
+    "delta": 1
+   },
+   {
+    "repo": "polymath-gen",
+    "passport": 81,
+    "actual_at_cutoff": 82,
+    "delta": 1
+   },
+   {
+    "repo": "polymath-multiagent",
+    "passport": 76,
+    "actual_at_cutoff": 77,
+    "delta": 1
+   },
+   {
+    "repo": "polymath-os",
+    "passport": 402,
+    "actual_at_cutoff": 403,
+    "delta": 1
+   },
+   {
+    "repo": "polymath-stckg-core",
+    "passport": 64,
+    "actual_at_cutoff": 65,
+    "delta": 1
+   },
+   {
+    "repo": "polymath-tools-atlas",
+    "passport": 90,
+    "actual_at_cutoff": 91,
+    "delta": 1
+   },
+   {
+    "repo": "red-thread-debt-audit",
+    "passport": 90,
+    "actual_at_cutoff": 91,
+    "delta": 1
+   },
+   {
+    "repo": "rent-mechanism-q43",
+    "passport": 90,
+    "actual_at_cutoff": 91,
+    "delta": 1
+   },
+   {
+    "repo": "repo-doctrine",
+    "passport": 382,
+    "actual_at_cutoff": 383,
+    "delta": 1
+   },
+   {
+    "repo": "runtime-protocol",
+    "passport": 186,
+    "actual_at_cutoff": 187,
+    "delta": 1
+   },
+   {
+    "repo": "ruvson-lyrics",
+    "passport": 211,
+    "actual_at_cutoff": 212,
+    "delta": 1
+   },
+   {
+    "repo": "ruvson-rse2",
+    "passport": 95,
+    "actual_at_cutoff": 96,
+    "delta": 1
+   },
+   {
+    "repo": "singulyar-llm",
+    "passport": 99,
+    "actual_at_cutoff": 100,
+    "delta": 1
+   },
+   {
+    "repo": "task-graph-propagator",
+    "passport": 74,
+    "actual_at_cutoff": 75,
+    "delta": 1
+   },
+   {
+    "repo": "uace-pml",
+    "passport": 81,
+    "actual_at_cutoff": 82,
+    "delta": 1
+   },
+   {
+    "repo": "uace-polymat",
+    "passport": 56,
+    "actual_at_cutoff": 57,
+    "delta": 1
+   },
+   {
+    "repo": "universal-agent",
+    "passport": 77,
+    "actual_at_cutoff": 78,
+    "delta": 1
+   },
+   {
+    "repo": "voice-atlas-llm",
+    "passport": 224,
+    "actual_at_cutoff": 225,
+    "delta": 1
+   },
+   {
+    "repo": "web-evolution-1991-2026",
+    "passport": 65,
+    "actual_at_cutoff": 66,
+    "delta": 1
+   },
+   {
+    "repo": "windows-chronicle",
+    "passport": 92,
+    "actual_at_cutoff": 93,
+    "delta": 1
+   },
+   {
+    "repo": "yazyk-skvoz-epohi",
+    "passport": 82,
+    "actual_at_cutoff": 83,
+    "delta": 1
+   },
+   {
+    "repo": "rumu",
+    "passport": 68,
+    "actual_at_cutoff": 69,
+    "delta": 1
+   },
+   {
+    "repo": "free-man",
+    "passport": 158,
+    "actual_at_cutoff": 159,
+    "delta": 1
+   },
+   {
+    "repo": "door-zero",
+    "passport": 125,
+    "actual_at_cutoff": 126,
+    "delta": 1
+   },
+   {
+    "repo": "hologram",
+    "passport": 203,
+    "actual_at_cutoff": 204,
+    "delta": 1
+   },
+   {
+    "repo": "assembly-protocol",
+    "passport": 102,
+    "actual_at_cutoff": 103,
+    "delta": 1
+   },
+   {
+    "repo": "code",
+    "passport": 124,
+    "actual_at_cutoff": 125,
+    "delta": 1
+   },
+   {
+    "repo": "dogovor",
+    "passport": 80,
+    "actual_at_cutoff": 81,
+    "delta": 1
+   },
+   {
+    "repo": "factum",
+    "passport": 56,
+    "actual_at_cutoff": 57,
+    "delta": 1
+   },
+   {
+    "repo": "fond-host",
+    "passport": 116,
+    "actual_at_cutoff": 117,
+    "delta": 1
+   },
+   {
+    "repo": "global-practice-atlas",
+    "passport": 79,
+    "actual_at_cutoff": 80,
+    "delta": 1
+   },
+   {
+    "repo": "inv-automat",
+    "passport": 69,
+    "actual_at_cutoff": 70,
+    "delta": 1
+   },
+   {
+    "repo": "invariant-manifest",
+    "passport": 157,
+    "actual_at_cutoff": 158,
+    "delta": 1
+   },
+   {
+    "repo": "karta",
+    "passport": 195,
+    "actual_at_cutoff": 196,
+    "delta": 1
+   },
+   {
+    "repo": "kb",
+    "passport": 123,
+    "actual_at_cutoff": 124,
+    "delta": 1
+   },
+   {
+    "repo": "lex-naturae",
+    "passport": 124,
+    "actual_at_cutoff": 125,
+    "delta": 1
+   },
+   {
+    "repo": "lfs-core",
+    "passport": 95,
+    "actual_at_cutoff": 96,
+    "delta": 1
+   },
+   {
+    "repo": "meta",
+    "passport": 31,
+    "actual_at_cutoff": 32,
+    "delta": 1
+   },
+   {
+    "repo": "meta-layer-kit",
+    "passport": 30,
+    "actual_at_cutoff": 31,
+    "delta": 1
+   },
+   {
+    "repo": "nemoy-svidetel",
+    "passport": 30,
+    "actual_at_cutoff": 31,
+    "delta": 1
+   },
+   {
+    "repo": "noosetka",
+    "passport": 16,
+    "actual_at_cutoff": 17,
+    "delta": 1
+   },
+   {
+    "repo": "relomat",
+    "passport": 73,
+    "actual_at_cutoff": 74,
+    "delta": 1
+   },
+   {
+    "repo": "repo-seed",
+    "passport": 53,
+    "actual_at_cutoff": 54,
+    "delta": 1
+   },
+   {
+    "repo": "singulyar-a0-audit",
+    "passport": 99,
+    "actual_at_cutoff": 100,
+    "delta": 1
+   }
+  ]
+ },
+ "passports_regenerated": {
+  ".github": {
+   "файлов": 122,
+   "папок": 16,
+   "коммитов": 537,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "H-PE11-PHOENIX": {
+   "файлов": 215,
+   "папок": 23,
+   "коммитов": 424,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "POLYMATH-ATLAS-GESTALT-CANON": {
+   "файлов": 375,
+   "папок": 25,
+   "коммитов": 59,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "agryp": {
+   "файлов": 211,
+   "папок": 35,
+   "коммитов": 225,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "assembly-protocol": {
+   "файлов": 73,
+   "папок": 10,
+   "коммитов": 105,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "cell-rs": {
+   "файлов": 61,
+   "папок": 14,
+   "коммитов": 172,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "cell-swarm": {
+   "файлов": 156,
+   "папок": 26,
+   "коммитов": 526,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "cell65-host": {
+   "файлов": 156,
+   "папок": 34,
+   "коммитов": 263,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "code": {
+   "файлов": 36,
+   "папок": 8,
+   "коммитов": 126,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "combain-v2": {
+   "файлов": 92,
+   "папок": 19,
+   "коммитов": 203,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "commons": {
+   "файлов": 477,
+   "папок": 101,
+   "коммитов": 220,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "dogovor": {
+   "файлов": 34,
+   "папок": 5,
+   "коммитов": 82,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "domovenok": {
+   "файлов": 142,
+   "папок": 31,
+   "коммитов": 63,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "domovoy": {
+   "файлов": 625,
+   "папок": 96,
+   "коммитов": 158,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "domovoy-ritual": {
+   "файлов": 31,
+   "папок": 5,
+   "коммитов": 57,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "domovoy-tweaker": {
+   "файлов": 242,
+   "папок": 23,
+   "коммитов": 217,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "door-zero": {
+   "файлов": 50,
+   "папок": 7,
+   "коммитов": 127,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "edinyy-svod": {
+   "файлов": 129,
+   "папок": 11,
+   "коммитов": 183,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "ekonomika": {
+   "файлов": 340,
+   "папок": 27,
+   "коммитов": 163,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "ekspozicii": {
+   "файлов": 344,
+   "папок": 64,
+   "коммитов": 170,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "factum": {
+   "файлов": 59,
+   "папок": 3,
+   "коммитов": 60,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "fond-host": {
+   "файлов": 34,
+   "папок": 4,
+   "коммитов": 118,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "free-man": {
+   "файлов": 65,
+   "папок": 10,
+   "коммитов": 160,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "github-doctrine": {
+   "файлов": 241,
+   "папок": 24,
+   "коммитов": 162,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "github-runbook": {
+   "файлов": 142,
+   "папок": 12,
+   "коммитов": 214,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "global-practice-atlas": {
+   "файлов": 45,
+   "папок": 7,
+   "коммитов": 81,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "global-video-platforms-registry": {
+   "файлов": 82,
+   "папок": 9,
+   "коммитов": 87,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "hologram": {
+   "файлов": 56,
+   "папок": 6,
+   "коммитов": 205,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "index": {
+   "файлов": 72,
+   "папок": 12,
+   "коммитов": 367,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "inv-automat": {
+   "файлов": 30,
+   "папок": 7,
+   "коммитов": 71,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "invariant-manifest": {
+   "файлов": 1175,
+   "папок": 28,
+   "коммитов": 159,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "karaoke-dream": {
+   "файлов": 90,
+   "папок": 18,
+   "коммитов": 177,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "karta": {
+   "файлов": 61,
+   "папок": 13,
+   "коммитов": 200,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "kb": {
+   "файлов": 37,
+   "папок": 9,
+   "коммитов": 125,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "khozyain": {
+   "файлов": 76,
+   "папок": 12,
+   "коммитов": 268,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "language-through-the-ages": {
+   "файлов": 48,
+   "папок": 6,
+   "коммитов": 79,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "lean-canon": {
+   "файлов": 561,
+   "папок": 43,
+   "коммитов": 161,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "lex-naturae": {
+   "файлов": 72,
+   "папок": 14,
+   "коммитов": 126,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "lfs-core": {
+   "файлов": 41,
+   "папок": 6,
+   "коммитов": 97,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "linguistic-code": {
+   "файлов": 33,
+   "папок": 8,
+   "коммитов": 47,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "markitdown": {
+   "файлов": 232,
+   "папок": 33,
+   "коммитов": 511,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "meta": {
+   "файлов": 21,
+   "папок": 2,
+   "коммитов": 34,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "meta-layer-kit": {
+   "файлов": 21,
+   "папок": 3,
+   "коммитов": 32,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "nemoy-svidetel": {
+   "файлов": 33,
+   "папок": 5,
+   "коммитов": 33,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "neutral-browser": {
+   "файлов": 87,
+   "папок": 10,
+   "коммитов": 205,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "noosetka": {
+   "файлов": 16,
+   "папок": 3,
+   "коммитов": 18,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "nous": {
+   "файлов": 261,
+   "папок": 48,
+   "коммитов": 171,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "os-forge": {
+   "файлов": 64,
+   "папок": 11,
+   "коммитов": 76,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "polimat-hub": {
+   "файлов": 272,
+   "папок": 25,
+   "коммитов": 221,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "polimat-task174": {
+   "файлов": 441,
+   "папок": 66,
+   "коммитов": 131,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "polymat-hive": {
+   "файлов": 48,
+   "папок": 6,
+   "коммитов": 220,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "polymath-atlas": {
+   "файлов": 36,
+   "папок": 7,
+   "коммитов": 62,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "polymath-atlas-v107": {
+   "файлов": 60,
+   "папок": 7,
+   "коммитов": 79,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "polymath-core": {
+   "файлов": 38,
+   "папок": 10,
+   "коммитов": 157,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "polymath-gen": {
+   "файлов": 101,
+   "папок": 23,
+   "коммитов": 82,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "polymath-multiagent": {
+   "файлов": 71,
+   "папок": 9,
+   "коммитов": 77,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "polymath-os": {
+   "файлов": 482,
+   "папок": 88,
+   "коммитов": 404,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "polymath-stckg-core": {
+   "файлов": 180,
+   "папок": 16,
+   "коммитов": 65,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "polymath-tools-atlas": {
+   "файлов": 71,
+   "папок": 6,
+   "коммитов": 91,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "red-thread-debt-audit": {
+   "файлов": 228,
+   "папок": 16,
+   "коммитов": 91,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "release-vault": {
+   "файлов": 64,
+   "папок": 9,
+   "коммитов": 203,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "relomat": {
+   "файлов": 42,
+   "папок": 5,
+   "коммитов": 75,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "rent-mechanism-q43": {
+   "файлов": 103,
+   "папок": 8,
+   "коммитов": 91,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "repo-doctrine": {
+   "файлов": 123,
+   "папок": 9,
+   "коммитов": 384,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "repo-seed": {
+   "файлов": 32,
+   "папок": 5,
+   "коммитов": 55,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "revo": {
+   "файлов": 262,
+   "папок": 41,
+   "коммитов": 197,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "rtynbirf": {
+   "файлов": 178,
+   "папок": 15,
+   "коммитов": 751,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "rtynbirf.github.io": {
+   "файлов": 77,
+   "папок": 10,
+   "коммитов": 225,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "rumu": {
+   "файлов": 29,
+   "папок": 4,
+   "коммитов": 69,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "runtime-protocol": {
+   "файлов": 84,
+   "папок": 11,
+   "коммитов": 188,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "ruvson": {
+   "файлов": 814,
+   "папок": 88,
+   "коммитов": 155,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "ruvson-lyrics": {
+   "файлов": 648,
+   "папок": 35,
+   "коммитов": 212,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "ruvson-rse2": {
+   "файлов": 85,
+   "папок": 8,
+   "коммитов": 96,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "singulyar": {
+   "файлов": 2744,
+   "папок": 289,
+   "коммитов": 340,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "singulyar-a0-audit": {
+   "файлов": 145,
+   "папок": 23,
+   "коммитов": 101,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "singulyar-llm": {
+   "файлов": 50,
+   "папок": 8,
+   "коммитов": 100,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "task-graph-propagator": {
+   "файлов": 42,
+   "папок": 4,
+   "коммитов": 75,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "uace": {
+   "файлов": 403,
+   "папок": 67,
+   "коммитов": 154,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "uace-pml": {
+   "файлов": 334,
+   "папок": 54,
+   "коммитов": 82,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "uace-polymat": {
+   "файлов": 64,
+   "папок": 11,
+   "коммитов": 57,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "universal-agent": {
+   "файлов": 58,
+   "папок": 7,
+   "коммитов": 78,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "voice-atlas-llm": {
+   "файлов": 194,
+   "папок": 27,
+   "коммитов": 226,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "web-evolution-1991-2026": {
+   "файлов": 54,
+   "папок": 8,
+   "коммитов": 66,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "windows-chronicle": {
+   "файлов": 105,
+   "папок": 31,
+   "коммитов": 93,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  },
+  "yazyk-skvoz-epohi": {
+   "файлов": 54,
+   "папок": 7,
+   "коммитов": 83,
+   "источник": "selfcount.py (скан + git rev-list), не самоотчёт"
+  }
+ },
+ "core": {
+  "size": 48,
+  "members": [
+   "H-PE11-PHOENIX",
+   "agryp",
+   "cell-rs",
+   "cell-swarm",
+   "cell65-host",
+   "code",
+   "combain-v2",
+   "commons",
+   "dogovor",
+   "domovoy-ritual",
+   "domovoy-tweaker",
+   "door-zero",
+   "edinyy-svod",
+   "factum",
+   "fond-host",
+   "free-man",
+   "global-practice-atlas",
+   "global-video-platforms-registry",
+   "hologram",
+   "invariant-manifest",
+   "karaoke-dream",
+   "karta",
+   "kb",
+   "khozyain",
+   "language-through-the-ages",
+   "lex-naturae",
+   "lfs-core",
+   "markitdown",
+   "nemoy-svidetel",
+   "noosetka",
+   "polymath-atlas-v107",
+   "polymath-core",
+   "polymath-gen",
+   "polymath-os",
+   "polymath-tools-atlas",
+   "red-thread-debt-audit",
+   "relomat",
+   "rent-mechanism-q43",
+   "repo-doctrine",
+   "repo-seed",
+   "rumu",
+   "runtime-protocol",
+   "ruvson-lyrics",
+   "singulyar-a0-audit",
+   "singulyar-llm",
+   "universal-agent",
+   "voice-atlas-llm",
+   "web-evolution-1991-2026"
+  ],
+  "in_core_top": [
+   [
+    "khozyain",
+    44
+   ],
+   [
+    "repo-doctrine",
+    31
+   ],
+   [
+    "invariant-manifest",
+    28
+   ],
+   [
+    "cell-swarm",
+    9
+   ],
+   [
+    "runtime-protocol",
+    7
+   ],
+   [
+    "lex-naturae",
+    6
+   ],
+   [
+    "polymath-os",
+    6
+   ],
+   [
+    "factum",
+    4
+   ],
+   [
+    "cell65-host",
+    4
+   ],
+   [
+    "cell-rs",
+    4
+   ]
+  ],
+  "out_core_top": [
+   [
+    "cell-swarm",
+    25
+   ],
+   [
+    "H-PE11-PHOENIX",
+    15
+   ],
+   [
+    "lex-naturae",
+    10
+   ],
+   [
+    "repo-doctrine",
+    9
+   ],
+   [
+    "polymath-os",
+    8
+   ],
+   [
+    "runtime-protocol",
+    7
+   ],
+   [
+    "cell-rs",
+    6
+   ],
+   [
+    "khozyain",
+    6
+   ],
+   [
+    "voice-atlas-llm",
+    6
+   ],
+   [
+    "polymath-core",
+    6
+   ]
+  ],
+  "small_components": [
+   [
+    "ekonomika",
+    "ekspozicii",
+    "lean-canon",
+    "ruvson",
+    "uace"
+   ]
+  ]
+ },
+ "bridges": [
+  {
+   "a": "edinyy-svod",
+   "b": "singulyar-a0-audit",
+   "shared_files": 25,
+   "shared_bytes": 154810,
+   "share_of_smaller_repo": 0.194,
+   "same_path": 14,
+   "verdict": "mixed",
+   "kind": "content-copy",
+   "tooling_files": 11,
+   "content_files": 14,
+   "older_by_first_commit": "edinyy-svod",
+   "ext_mix": {
+    ".py": 7,
+    ".md": 6,
+    ".yml": 6,
+    ".html": 3,
+    "(none)": 1
+   },
+   "sample": [
+    {
+     "in_a": "SECURITY.md",
+     "in_b": "SECURITY.md"
+    },
+    {
+     "in_a": "revomat.py",
+     "in_b": "revomat.py"
+    },
+    {
+     "in_a": "CODEOWNERS",
+     "in_b": "CODEOWNERS"
+    },
+    {
+     "in_a": "noo-kernel.js",
+     "in_b": "noo-kernel.js"
+    }
+   ],
+   "note": "наблюдение о содержимом; направление копирования не доказано — старший по первому коммиту лишь кандидат в источник"
+  },
+  {
+   "a": "polimat-task174",
+   "b": "web-evolution-1991-2026",
+   "shared_files": 12,
+   "shared_bytes": 89300,
+   "share_of_smaller_repo": 0.222,
+   "same_path": 12,
+   "verdict": "same-path-copy",
+   "kind": "small-mixed",
+   "tooling_files": 9,
+   "content_files": 3,
+   "older_by_first_commit": "polimat-task174",
+   "ext_mix": {
+    ".yml": 4,
+    "(none)": 3,
+    ".py": 2,
+    ".md": 1,
+    ".js": 1
+   },
+   "sample": [
+    {
+     "in_a": "SECURITY.md",
+     "in_b": "SECURITY.md"
+    },
+    {
+     "in_a": "CODEOWNERS",
+     "in_b": "CODEOWNERS"
+    },
+    {
+     "in_a": "noo-kernel.js",
+     "in_b": "noo-kernel.js"
+    },
+    {
+     "in_a": "LICENSE",
+     "in_b": "LICENSE"
+    }
+   ],
+   "note": "наблюдение о содержимом; направление копирования не доказано — старший по первому коммиту лишь кандидат в источник"
+  },
+  {
+   "a": "cell-swarm",
+   "b": "revo",
+   "shared_files": 19,
+   "shared_bytes": 107297,
+   "share_of_smaller_repo": 0.123,
+   "same_path": 18,
+   "verdict": "mixed",
+   "kind": "small-mixed",
+   "tooling_files": 15,
+   "content_files": 4,
+   "older_by_first_commit": "cell-swarm",
+   "ext_mix": {
+    ".yml": 10,
+    ".py": 4,
+    "(none)": 2,
+    ".js": 1,
+    ".md": 1
+   },
+   "sample": [
+    {
+     "in_a": "revomat.py",
+     "in_b": "revomat.py"
+    },
+    {
+     "in_a": "dependabot.yml",
+     "in_b": "dependabot.yml"
+    },
+    {
+     "in_a": "CODEOWNERS",
+     "in_b": ".github/CODEOWNERS"
+    },
+    {
+     "in_a": "noo-kernel.js",
+     "in_b": "noo-kernel.js"
+    }
+   ],
+   "note": "наблюдение о содержимом; направление копирования не доказано — старший по первому коммиту лишь кандидат в источник"
+  },
+  {
+   "a": "ekspozicii",
+   "b": "github-runbook",
+   "shared_files": 28,
+   "shared_bytes": 140053,
+   "share_of_smaller_repo": 0.197,
+   "same_path": 6,
+   "verdict": "mixed",
+   "kind": "tooling-template",
+   "tooling_files": 24,
+   "content_files": 4,
+   "older_by_first_commit": "github-runbook",
+   "ext_mix": {
+    "(none)": 12,
+    ".yml": 8,
+    ".md": 4,
+    ".py": 2,
+    ".js": 1
+   },
+   "sample": [
+    {
+     "in_a": "SECURITY.md",
+     "in_b": "hardening-2026-11-10/templates/SECURITY.md"
+    },
+    {
+     "in_a": "noo-kernel.js",
+     "in_b": "noo-kernel.js"
+    },
+    {
+     "in_a": ".github/CODEOWNERS",
+     "in_b": "CODEOWNERS"
+    },
+    {
+     "in_a": ".github/workflows/witness-swarm.yml",
+     "in_b": ".github/workflows/witness-swarm.yml"
+    }
+   ],
+   "note": "наблюдение о содержимом; направление копирования не доказано — старший по первому коммиту лишь кандидат в источник"
+  },
+  {
+   "a": "polymath-multiagent",
+   "b": "universal-agent",
+   "shared_files": 4,
+   "shared_bytes": 50178,
+   "share_of_smaller_repo": 0.073,
+   "same_path": 2,
+   "verdict": "mixed",
+   "kind": "small-mixed",
+   "tooling_files": 1,
+   "content_files": 3,
+   "older_by_first_commit": "universal-agent",
+   "ext_mix": {
+    ".py": 3,
+    ".yml": 1
+   },
+   "sample": [
+    {
+     "in_a": "universal/brain.py",
+     "in_b": "universal_agent.py"
+    },
+    {
+     "in_a": "universal/mock_llm.py",
+     "in_b": "mock_llm_server.py"
+    },
+    {
+     "in_a": ".github/workflows/witness-swarm.yml",
+     "in_b": ".github/workflows/witness-swarm.yml"
+    },
+    {
+     "in_a": "tests/fake_docker.py",
+     "in_b": "tests/fake_docker.py"
+    }
+   ],
+   "note": "наблюдение о содержимом; направление копирования не доказано — старший по первому коммиту лишь кандидат в источник"
+  },
+  {
+   "a": "cell-rs",
+   "b": "ruvson",
+   "shared_files": 14,
+   "shared_bytes": 120748,
+   "share_of_smaller_repo": 0.23,
+   "same_path": 10,
+   "verdict": "mixed",
+   "kind": "small-mixed",
+   "tooling_files": 8,
+   "content_files": 6,
+   "older_by_first_commit": "cell-rs",
+   "ext_mix": {
+    ".py": 5,
+    ".yml": 5,
+    "(none)": 1,
+    ".js": 1,
+    ".json": 1
+   },
+   "sample": [
+    {
+     "in_a": "revomat.py",
+     "in_b": "revomat.py"
+    },
+    {
+     "in_a": "CODEOWNERS",
+     "in_b": ".github/CODEOWNERS"
+    },
+    {
+     "in_a": "noo-kernel.js",
+     "in_b": "noo-kernel.js"
+    },
+    {
+     "in_a": ".github/workflows/witness-swarm.yml",
+     "in_b": ".github/workflows/witness-swarm.yml"
+    }
+   ],
+   "note": "наблюдение о содержимом; направление копирования не доказано — старший по первому коммиту лишь кандидат в источник"
+  },
+  {
+   "a": "ekonomika",
+   "b": "web-evolution-1991-2026",
+   "shared_files": 16,
+   "shared_bytes": 110866,
+   "share_of_smaller_repo": 0.296,
+   "same_path": 6,
+   "verdict": "mixed",
+   "kind": "tooling-template",
+   "tooling_files": 13,
+   "content_files": 3,
+   "older_by_first_commit": "web-evolution-1991-2026",
+   "ext_mix": {
+    ".yml": 6,
+    "(none)": 5,
+    ".py": 2,
+    ".js": 1,
+    ".json": 1
+   },
+   "sample": [
+    {
+     "in_a": "noo-kernel.js",
+     "in_b": "noo-kernel.js"
+    },
+    {
+     "in_a": ".github/CODEOWNERS",
+     "in_b": "CODEOWNERS"
+    },
+    {
+     "in_a": ".github/workflows/witness-swarm.yml",
+     "in_b": ".github/workflows/witness-swarm.yml"
+    },
+    {
+     "in_a": ".github/workflows/dom-avtomat.yml",
+     "in_b": ".github/workflows/dom-avtomat.yml"
+    }
+   ],
+   "note": "наблюдение о содержимом; направление копирования не доказано — старший по первому коммиту лишь кандидат в источник"
+  },
+  {
+   "a": "ekspozicii",
+   "b": "red-thread-debt-audit",
+   "shared_files": 24,
+   "shared_bytes": 144507,
+   "share_of_smaller_repo": 0.105,
+   "same_path": 6,
+   "verdict": "mixed",
+   "kind": "tooling-template",
+   "tooling_files": 20,
+   "content_files": 4,
+   "older_by_first_commit": "red-thread-debt-audit",
+   "ext_mix": {
+    "(none)": 9,
+    ".yml": 9,
+    ".py": 2,
+    ".md": 2,
+    ".js": 1
+   },
+   "sample": [
+    {
+     "in_a": "noo-kernel.js",
+     "in_b": "noo-kernel.js"
+    },
+    {
+     "in_a": ".github/CODEOWNERS",
+     "in_b": "CODEOWNERS"
+    },
+    {
+     "in_a": ".github/workflows/witness-swarm.yml",
+     "in_b": ".github/workflows/witness-swarm.yml"
+    },
+    {
+     "in_a": ".github/workflows/dom-avtomat.yml",
+     "in_b": ".github/workflows/dom-avtomat.yml"
+    }
+   ],
+   "note": "наблюдение о содержимом; направление копирования не доказано — старший по первому коммиту лишь кандидат в источник"
+  },
+  {
+   "a": "red-thread-debt-audit",
+   "b": "web-evolution-1991-2026",
+   "shared_files": 11,
+   "shared_bytes": 89760,
+   "share_of_smaller_repo": 0.204,
+   "same_path": 11,
+   "verdict": "same-path-copy",
+   "kind": "small-mixed",
+   "tooling_files": 8,
+   "content_files": 3,
+   "older_by_first_commit": "red-thread-debt-audit",
+   "ext_mix": {
+    ".yml": 5,
+    "(none)": 2,
+    ".py": 2,
+    ".js": 1,
+    ".json": 1
+   },
+   "sample": [
+    {
+     "in_a": "CODEOWNERS",
+     "in_b": "CODEOWNERS"
+    },
+    {
+     "in_a": "noo-kernel.js",
+     "in_b": "noo-kernel.js"
+    },
+    {
+     "in_a": "LICENSE",
+     "in_b": "LICENSE"
+    },
+    {
+     "in_a": ".github/dependabot.yml",
+     "in_b": ".github/dependabot.yml"
+    }
+   ],
+   "note": "наблюдение о содержимом; направление копирования не доказано — старший по первому коммиту лишь кандидат в источник"
+  },
+  {
+   "a": "cell-swarm",
+   "b": "neutral-browser",
+   "shared_files": 23,
+   "shared_bytes": 124619,
+   "share_of_smaller_repo": 0.264,
+   "same_path": 21,
+   "verdict": "mixed",
+   "kind": "small-mixed",
+   "tooling_files": 17,
+   "content_files": 6,
+   "older_by_first_commit": "neutral-browser",
+   "ext_mix": {
+    ".yml": 11,
+    ".md": 4,
+    ".py": 4,
+    "(none)": 2,
+    ".js": 1
+   },
+   "sample": [
+    {
+     "in_a": "SECURITY.md",
+     "in_b": "SECURITY.md"
+    },
+    {
+     "in_a": "revomat.py",
+     "in_b": "revomat.py"
+    },
+    {
+     "in_a": "CODEOWNERS",
+     "in_b": "CODEOWNERS"
+    },
+    {
+     "in_a": "noo-kernel.js",
+     "in_b": "noo-kernel.js"
+    }
+   ],
+   "note": "наблюдение о содержимом; направление копирования не доказано — старший по первому коммиту лишь кандидат в источник"
+  },
+  {
+   "a": "ekonomika",
+   "b": "github-runbook",
+   "shared_files": 18,
+   "shared_bytes": 114701,
+   "share_of_smaller_repo": 0.127,
+   "same_path": 6,
+   "verdict": "mixed",
+   "kind": "small-mixed",
+   "tooling_files": 13,
+   "content_files": 5,
+   "older_by_first_commit": "github-runbook",
+   "ext_mix": {
+    "(none)": 5,
+    ".yml": 5,
+    ".md": 4,
+    ".py": 2,
+    ".js": 1
+   },
+   "sample": [
+    {
+     "in_a": "SECURITY.md",
+     "in_b": "hardening-2026-11-10/templates/SECURITY.md"
+    },
+    {
+     "in_a": "noo-kernel.js",
+     "in_b": "noo-kernel.js"
+    },
+    {
+     "in_a": ".github/CODEOWNERS",
+     "in_b": "CODEOWNERS"
+    },
+    {
+     "in_a": ".github/workflows/witness-swarm.yml",
+     "in_b": ".github/workflows/witness-swarm.yml"
+    }
+   ],
+   "note": "наблюдение о содержимом; направление копирования не доказано — старший по первому коммиту лишь кандидат в источник"
+  },
+  {
+   "a": "web-evolution-1991-2026",
+   "b": "windows-chronicle",
+   "shared_files": 12,
+   "shared_bytes": 85624,
+   "share_of_smaller_repo": 0.222,
+   "same_path": 12,
+   "verdict": "same-path-copy",
+   "kind": "small-mixed",
+   "tooling_files": 9,
+   "content_files": 3,
+   "older_by_first_commit": "windows-chronicle",
+   "ext_mix": {
+    ".yml": 4,
+    "(none)": 3,
+    ".py": 2,
+    ".md": 1,
+    ".js": 1
+   },
+   "sample": [
+    {
+     "in_a": "SECURITY.md",
+     "in_b": "SECURITY.md"
+    },
+    {
+     "in_a": "CODEOWNERS",
+     "in_b": "CODEOWNERS"
+    },
+    {
+     "in_a": "noo-kernel.js",
+     "in_b": "noo-kernel.js"
+    },
+    {
+     "in_a": "LICENSE",
+     "in_b": "LICENSE"
+    }
+   ],
+   "note": "наблюдение о содержимом; направление копирования не доказано — старший по первому коммиту лишь кандидат в источник"
+  },
+  {
+   "a": "polimat-task174",
+   "b": "ruvson",
+   "shared_files": 12,
+   "shared_bytes": 79931,
+   "share_of_smaller_repo": 0.027,
+   "same_path": 6,
+   "verdict": "mixed",
+   "kind": "small-mixed",
+   "tooling_files": 8,
+   "content_files": 4,
+   "older_by_first_commit": "polimat-task174",
+   "ext_mix": {
+    ".yml": 4,
+    ".md": 2,
+    "(none)": 2,
+    ".py": 2,
+    ".js": 1
+   },
+   "sample": [
+    {
+     "in_a": "SECURITY.md",
+     "in_b": "glavy/rumu/SECURITY.md"
+    },
+    {
+     "in_a": "CODEOWNERS",
+     "in_b": ".github/CODEOWNERS"
+    },
+    {
+     "in_a": "noo-kernel.js",
+     "in_b": "noo-kernel.js"
+    },
+    {
+     "in_a": ".gitignore",
+     "in_b": "glavy/ruvson-rse2/.gitignore"
+    }
+   ],
+   "note": "наблюдение о содержимом; направление копирования не доказано — старший по первому коммиту лишь кандидат в источник"
+  },
+  {
+   "a": "red-thread-debt-audit",
+   "b": "uace",
+   "shared_files": 13,
+   "shared_bytes": 89816,
+   "share_of_smaller_repo": 0.057,
+   "same_path": 7,
+   "verdict": "mixed",
+   "kind": "small-mixed",
+   "tooling_files": 9,
+   "content_files": 4,
+   "older_by_first_commit": "red-thread-debt-audit",
+   "ext_mix": {
+    ".yml": 6,
+    ".md": 2,
+    ".py": 2,
+    "(none)": 1,
+    ".js": 1
+   },
+   "sample": [
+    {
+     "in_a": "SECURITY.md",
+     "in_b": "glavy/uace-pml/SECURITY.md"
+    },
+    {
+     "in_a": "CODEOWNERS",
+     "in_b": ".github/CODEOWNERS"
+    },
+    {
+     "in_a": "noo-kernel.js",
+     "in_b": "noo-kernel.js"
+    },
+    {
+     "in_a": "CONTRIBUTING.md",
+     "in_b": "glavy/uace-pml/CONTRIBUTING.md"
+    }
+   ],
+   "note": "наблюдение о содержимом; направление копирования не доказано — старший по первому коммиту лишь кандидат в источник"
+  },
+  {
+   "a": "POLYMATH-ATLAS-GESTALT-CANON",
+   "b": "polymath-stckg-core",
+   "shared_files": 9,
+   "shared_bytes": 58932,
+   "share_of_smaller_repo": 0.05,
+   "same_path": 9,
+   "verdict": "same-path-copy",
+   "kind": "small-mixed",
+   "tooling_files": 3,
+   "content_files": 6,
+   "older_by_first_commit": "polymath-stckg-core",
+   "ext_mix": {
+    ".yml": 3,
+    ".json": 2,
+    ".py": 2,
+    ".toml": 1,
+    "(none)": 1
+   },
+   "sample": [
+    {
+     "in_a": "lake-manifest.json",
+     "in_b": "lake-manifest.json"
+    },
+    {
+     "in_a": "lakefile.toml",
+     "in_b": "lakefile.toml"
+    },
+    {
+     "in_a": "lean-toolchain",
+     "in_b": "lean-toolchain"
+    },
+    {
+     "in_a": ".github/workflows/witness-swarm.yml",
+     "in_b": ".github/workflows/witness-swarm.yml"
+    }
+   ],
+   "note": "наблюдение о содержимом; направление копирования не доказано — старший по первому коммиту лишь кандидат в источник"
+  },
+  {
+   "a": "github-runbook",
+   "b": "ruvson",
+   "shared_files": 14,
+   "shared_bytes": 80586,
+   "share_of_smaller_repo": 0.099,
+   "same_path": 6,
+   "verdict": "mixed",
+   "kind": "small-mixed",
+   "tooling_files": 10,
+   "content_files": 4,
+   "older_by_first_commit": "github-runbook",
+   "ext_mix": {
+    ".yml": 4,
+    ".md": 3,
+    "(none)": 3,
+    ".py": 2,
+    ".js": 1
+   },
+   "sample": [
+    {
+     "in_a": "SECURITY.md",
+     "in_b": "glavy/rumu/SECURITY.md"
+    },
+    {
+     "in_a": "CODEOWNERS",
+     "in_b": ".github/CODEOWNERS"
+    },
+    {
+     "in_a": "noo-kernel.js",
+     "in_b": "noo-kernel.js"
+    },
+    {
+     "in_a": ".gitignore",
+     "in_b": "glavy/ruvson-rse2/.gitignore"
+    }
+   ],
+   "note": "наблюдение о содержимом; направление копирования не доказано — старший по первому коммиту лишь кандидат в источник"
+  }
+ ],
+ "dedup_plan": [
+  {
+   "source_candidate": "POLYMATH-ATLAS-GESTALT-CANON",
+   "duplicate_candidate": "lean-canon",
+   "shared_files": 353,
+   "shared_bytes": 4276399,
+   "steps": [
+    "1) сверить: в lean-canon какие из 353 общих файлов не менялись после копирования (SHA-256 совпадает — уже сверено)",
+    "2) выбрать единственный источник: кандидат — POLYMATH-ATLAS-GESTALT-CANON (старше по первому коммиту)",
+    "3) в lean-canon заменить копии подмодулем или ссылкой на POLYMATH-ATLAS-GESTALT-CANON; сначала сухой прогон: git rm --cached -n",
+    "4) прогнать genesis_v04_forge заново: общее содержимое должно упасть до 0 без потери ссылок"
+   ]
+  },
+  {
+   "source_candidate": "ruvson-lyrics",
+   "duplicate_candidate": "ruvson",
+   "shared_files": 311,
+   "shared_bytes": 1305605,
+   "steps": [
+    "1) сверить: в ruvson какие из 311 общих файлов не менялись после копирования (SHA-256 совпадает — уже сверено)",
+    "2) выбрать единственный источник: кандидат — ruvson-lyrics (старше по первому коммиту)",
+    "3) в ruvson заменить копии подмодулем или ссылкой на ruvson-lyrics; сначала сухой прогон: git rm --cached -n",
+    "4) прогнать genesis_v04_forge заново: общее содержимое должно упасть до 0 без потери ссылок"
+   ]
+  },
+  {
+   "source_candidate": "uace-pml",
+   "duplicate_candidate": "uace",
+   "shared_files": 298,
+   "shared_bytes": 11404024,
+   "steps": [
+    "1) сверить: в uace какие из 298 общих файлов не менялись после копирования (SHA-256 совпадает — уже сверено)",
+    "2) выбрать единственный источник: кандидат — uace-pml (старше по первому коммиту)",
+    "3) в uace заменить копии подмодулем или ссылкой на uace-pml; сначала сухой прогон: git rm --cached -n",
+    "4) прогнать genesis_v04_forge заново: общее содержимое должно упасть до 0 без потери ссылок"
+   ]
+  },
+  {
+   "source_candidate": "domovoy-tweaker",
+   "duplicate_candidate": "domovoy",
+   "shared_files": 206,
+   "shared_bytes": 1261803,
+   "steps": [
+    "1) сверить: в domovoy какие из 206 общих файлов не менялись после копирования (SHA-256 совпадает — уже сверено)",
+    "2) выбрать единственный источник: кандидат — domovoy-tweaker (старше по первому коммиту)",
+    "3) в domovoy заменить копии подмодулем или ссылкой на domovoy-tweaker; сначала сухой прогон: git rm --cached -n",
+    "4) прогнать genesis_v04_forge заново: общее содержимое должно упасть до 0 без потери ссылок"
+   ]
+  },
+  {
+   "source_candidate": "red-thread-debt-audit",
+   "duplicate_candidate": "ekonomika",
+   "shared_files": 176,
+   "shared_bytes": 12275215,
+   "steps": [
+    "1) сверить: в ekonomika какие из 176 общих файлов не менялись после копирования (SHA-256 совпадает — уже сверено)",
+    "2) выбрать единственный источник: кандидат — red-thread-debt-audit (старше по первому коммиту)",
+    "3) в ekonomika заменить копии подмодулем или ссылкой на red-thread-debt-audit; сначала сухой прогон: git rm --cached -n",
+    "4) прогнать genesis_v04_forge заново: общее содержимое должно упасть до 0 без потери ссылок"
+   ]
+  },
+  {
+   "source_candidate": "voice-atlas-llm",
+   "duplicate_candidate": "ruvson",
+   "shared_files": 156,
+   "shared_bytes": 2979583,
+   "steps": [
+    "1) сверить: в ruvson какие из 156 общих файлов не менялись после копирования (SHA-256 совпадает — уже сверено)",
+    "2) выбрать единственный источник: кандидат — voice-atlas-llm (старше по первому коммиту)",
+    "3) в ruvson заменить копии подмодулем или ссылкой на voice-atlas-llm; сначала сухой прогон: git rm --cached -n",
+    "4) прогнать genesis_v04_forge заново: общее содержимое должно упасть до 0 без потери ссылок"
+   ]
+  },
+  {
+   "source_candidate": "polymath-stckg-core",
+   "duplicate_candidate": "lean-canon",
+   "shared_files": 156,
+   "shared_bytes": 929078,
+   "steps": [
+    "1) сверить: в lean-canon какие из 156 общих файлов не менялись после копирования (SHA-256 совпадает — уже сверено)",
+    "2) выбрать единственный источник: кандидат — polymath-stckg-core (старше по первому коммиту)",
+    "3) в lean-canon заменить копии подмодулем или ссылкой на polymath-stckg-core; сначала сухой прогон: git rm --cached -n",
+    "4) прогнать genesis_v04_forge заново: общее содержимое должно упасть до 0 без потери ссылок"
+   ]
+  },
+  {
+   "source_candidate": "H-PE11-PHOENIX",
+   "duplicate_candidate": "domovoy",
+   "shared_files": 153,
+   "shared_bytes": 2850666,
+   "steps": [
+    "1) сверить: в domovoy какие из 153 общих файлов не менялись после копирования (SHA-256 совпадает — уже сверено)",
+    "2) выбрать единственный источник: кандидат — H-PE11-PHOENIX (старше по первому коммиту)",
+    "3) в domovoy заменить копии подмодулем или ссылкой на H-PE11-PHOENIX; сначала сухой прогон: git rm --cached -n",
+    "4) прогнать genesis_v04_forge заново: общее содержимое должно упасть до 0 без потери ссылок"
+   ]
+  },
+  {
+   "source_candidate": "ruvson-lyrics",
+   "duplicate_candidate": "singulyar",
+   "shared_files": 139,
+   "shared_bytes": 825844,
+   "steps": [
+    "1) сверить: в singulyar какие из 139 общих файлов не менялись после копирования (SHA-256 совпадает — уже сверено)",
+    "2) выбрать единственный источник: кандидат — ruvson-lyrics (старше по первому коммиту)",
+    "3) в singulyar заменить копии подмодулем или ссылкой на ruvson-lyrics; сначала сухой прогон: git rm --cached -n",
+    "4) прогнать genesis_v04_forge заново: общее содержимое должно упасть до 0 без потери ссылок"
+   ]
+  },
+  {
+   "source_candidate": "singulyar",
+   "duplicate_candidate": "ruvson",
+   "shared_files": 130,
+   "shared_bytes": 428136,
+   "steps": [
+    "1) сверить: в ruvson какие из 130 общих файлов не менялись после копирования (SHA-256 совпадает — уже сверено)",
+    "2) выбрать единственный источник: кандидат — singulyar (старше по первому коммиту)",
+    "3) в ruvson заменить копии подмодулем или ссылкой на singulyar; сначала сухой прогон: git rm --cached -n",
+    "4) прогнать genesis_v04_forge заново: общее содержимое должно упасть до 0 без потери ссылок"
+   ]
+  },
+  {
+   "source_candidate": "domovenok",
+   "duplicate_candidate": "domovoy",
+   "shared_files": 121,
+   "shared_bytes": 1372136,
+   "steps": [
+    "1) сверить: в domovoy какие из 121 общих файлов не менялись после копирования (SHA-256 совпадает — уже сверено)",
+    "2) выбрать единственный источник: кандидат — domovenok (старше по первому коммиту)",
+    "3) в domovoy заменить копии подмодулем или ссылкой на domovenok; сначала сухой прогон: git rm --cached -n",
+    "4) прогнать genesis_v04_forge заново: общее содержимое должно упасть до 0 без потери ссылок"
+   ]
+  },
+  {
+   "source_candidate": "github-runbook",
+   "duplicate_candidate": "github-doctrine",
+   "shared_files": 107,
+   "shared_bytes": 851598,
+   "steps": [
+    "1) сверить: в github-doctrine какие из 107 общих файлов не менялись после копирования (SHA-256 совпадает — уже сверено)",
+    "2) выбрать единственный источник: кандидат — github-runbook (старше по первому коммиту)",
+    "3) в github-doctrine заменить копии подмодулем или ссылкой на github-runbook; сначала сухой прогон: git rm --cached -n",
+    "4) прогнать genesis_v04_forge заново: общее содержимое должно упасть до 0 без потери ссылок"
+   ]
+  }
+ ],
+ "base_summary": {
+  "limits": {
+   "repos_scanned": 85,
+   "files": 16482,
+   "bytes": 1336547429,
+   "dirs": 2009,
+   "binary_hashed_not_read": 1070,
+   "text_files_read": 15366,
+   "text_truncated": 26,
+   "symlinks_skipped": 0,
+   "unreadable": 0,
+   "empty_files": 46,
+   "git_history_depth": "full",
+   "remaining": [
+    "Ссылки и общее содержимое — наблюдения, а не доказательство рантайм-зависимости.",
+    "Приватные репозитории и удалённые объекты вне охвата."
+   ]
+  },
+  "witness": {
+   "PASS": 3285,
+   "FAIL": 0
+  }
+ }
+}
