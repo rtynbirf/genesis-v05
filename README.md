@@ -1,4 +1,24 @@
+<!--ФОРЖ:МУЗА:НАЧАЛО-->
+<div align="center">
+  <img src="https://cdn.jsdelivr.net/gh/rtynbirf/genesis-v05@main/repo-muse.svg" width="100%" alt="Муза genesis-v05: мастерская КУЗНЯ · FORGE, кузня ПОЛИМАТ, раунд 12 · REVE=РЕВО" />
+  <br/>
+  <img src="https://cdn.jsdelivr.net/gh/rtynbirf/genesis-v05@main/forge-divider.svg" width="62%" alt="делитель мастерской КУЗНЯ · FORGE" />
+</div>
+<!--ФОРЖ:МУЗА:КОНЕЦ-->
+
+<!--ФОРЖ:ПАСПОРТ:НАЧАЛО-->
+<div align="center">
+  <img src="revo-page.svg" width="100%" alt="РЕВО-паспорт страницы genesis-v05 в каноне ORNAMENTAL MYTHO-REALISM: орнаментальная решётка, медальон-миф, строение файлов, лексикон — по фактическому контенту" />
+</div>
+
+| ФАЙЛОВ | ПАПОК | КОММИТОВ | ОБНОВЛЕНО | РЕЛИЗОВ |
+|---:|---:|---:|---|---:|
+| 33 | 6 | 20 | 2026-11-30 | 1 |
+<!--ФОРЖ:ПАСПОРТ:КОНЕЦ-->
+
 # GENESIS v0.5 — Operator Genesis + неподвижная точка
+
+<p align="center"><img src="https://cdn.jsdelivr.net/gh/rtynbirf/genesis-v05@main/.github/social-preview.png" alt="genesis-v05" width="100%"></p>
 
 Продолжение линии GENESIS: поверх engine v0.2 (Budget, spawn, load_state) и находок
 v0.4 (genesis-v04.json по 85 репо флота) реализованы пункты плана Operator Genesis
@@ -37,3 +57,5 @@ python3 test_v05.py            # 31 тест
   семантике с engine_v0_2; независимость — от УТВЕРЖДЕНИЙ генератора, не от семантики движка.
 - Реестр способностей Ψ ведётся на уровне метаоператора (run JSON); capabilities
   компилятора меняются только правилами, как и раньше.
+
+<!--ФОРЖ:ПОДВАЛ-->
