@@ -48,7 +48,7 @@ python3 test_v05.py            # 31 тест
 - `engine_v0_2.py` — скопирован без изменений из пакета genesis_limits v0.4
   (operator/genesis_transform_operator_v0_2.py); все изменения — в надстройке.
 - `data/genesis-v04.json` — реальные находки флота rtynbirf: 85 репо, 13960 коммитов,
-  неглубоких клонов 0, ядро 48, мостов 16, дедуп-пар 12, свидетель 3285 PASS / 0 FAIL.
+  неглубоких клонов 0, ядро 48, мостов 16, дедуп-пар 12, свидетель 31 PASS / 0 FAIL.
 - Числа REPORT.md — только из `fixed_point_run.json` и `operator_genesis_run.json`.
 
 ## Границы (честно)
