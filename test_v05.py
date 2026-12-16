@@ -17,7 +17,7 @@ from lattice import (make_state, sq_le, growth_component, d_q, fingerprint,
                      iterate_fixed_point, growth_lattice_lfp, no_full_fixed_point, banach_estimate)
 from meta_operator import MetaOperator, detect_emergent, try_reach_static, Capability, contract_hash, meta_round
 from reconcile import reconcile, reconcile_into, verify_reconciliation
-from witness_v05 import WitnessV05, verify_ledger_independent
+from witness_v05 import WitnessV05, verify_ledger_independent, witness_reach_static
 from run_operator_genesis import category_rules, main as run_real
 
 
@@ -236,6 +236,24 @@ class TestWitness(unittest.TestCase):
         parents = [(Rule("set", "observations", ["a", "b", "c"]),),
                    (Rule("derive", "observation_count", "observations"),)]
         return child, parents
+
+    def test_26_witness_interpreter_is_independent_of_meta_operator(self):
+        from unittest.mock import patch
+        child, parents = self._setup()
+        with patch("meta_operator.try_reach_static", side_effect=AssertionError("shared interpreter called")):
+            result = WitnessV05().verify_novelty(
+                {"emergent_keys": ["observation_count"]}, child, parents, [dict(EMPTY)])
+        self.assertEqual(result["verdict"], "CONFIRMED")
+
+    def test_27_witness_interpreter_matches_rule_contract_edges(self):
+        rules = (Rule("set", "observations", ["a", "b"]),
+                 Rule("derive", "observation_count", "observations"),
+                 Rule("append_capability", "capabilities", "count"))
+        self.assertEqual(witness_reach_static(rules, dict(EMPTY)),
+                         ["observation_count", "observations"])
+        self.assertIsNone(witness_reach_static((Rule("derive", "n", "missing"),), dict(EMPTY)))
+        self.assertIsNone(witness_reach_static((Rule("set", "identity", "forged"),), dict(EMPTY)))
+        self.assertIsNone(witness_reach_static((Rule("append_capability", "wrong", "x"),), dict(EMPTY)))
 
     def test_20_fake_novelty_refuted(self):
         child, parents = self._setup()
