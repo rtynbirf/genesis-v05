@@ -1,0 +1,58 @@
+{
+  "episode_id": "GEN-APO-002",
+  "marketing_title_ru": "Почему пузырь переливается цветами?",
+  "series": "А ПОЧЕМУ?",
+  "format": "animated_educational_episode",
+  "version": "0.1.0",
+  "status": "production_draft",
+  "canonical_subject": "thin_film_interference_on_soap_film",
+  "continuity": {
+    "follows": "GEN-APO-001",
+    "hook_from_previous": "EP01 closing question: «А почему пузыри переливаются всеми цветами?»",
+    "next_episode_seed": "поймать свет: отражение при другом угле и освещении"
+  },
+  "assets": {
+    "source_draft": "pilot-02-why-bubbles-have-colors.md",
+    "screenplay": "EPISODE_002_SCREENPLAY.md",
+    "storyboard_shotlist": "EPISODE_002_STORYBOARD.md",
+    "audio_cue_sheet": "PILOT_002_AUDIO_CUE_SHEET.md"
+  },
+  "science_lock": {
+    "mechanism": "thin-film interference: two reflections (outer/inner boundary) add or cancel by thickness and viewing angle",
+    "must_not_claim": [
+      "bubble is painted or dyed",
+      "a rainbow is trapped inside the bubble",
+      "a fixed order of colours",
+      "interference and dispersion are the same mechanism",
+      "the bubble always pops at the dark spot"
+    ],
+    "model_labels_required": true,
+    "phase_flip_simplification_pending_science_review": true
+  },
+  "approvals": {
+    "science": "pending",
+    "safety": "pending",
+    "education": "pending",
+    "direction": "pending",
+    "animation": "pending",
+    "audio_rights": "pending",
+    "platform": "pending"
+  },
+  "deliverables": {
+    "animatic": "not_created",
+    "final_master_16_9": "not_created",
+    "shorts_9_16": "not_created",
+    "captions": "not_created",
+    "thumbnail": "not_created",
+    "music_stems": "not_created",
+    "dialogue_stems": "not_created",
+    "effects_stems": "not_created"
+  },
+  "proposed_genesis_links_non_canonical": [
+    "optics.thin_film_interference -> matter.soap_film",
+    "optics.thin_film_interference -> media.soap_bubble_colors",
+    "physics.surface_tension -> matter.soap_film (neighbouring topic, different explanatory mechanism)",
+    "optics.reflection -> optics.thin_film_interference"
+  ],
+  "release_blocked_until_all_required_approvals": true
+}
