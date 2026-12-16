@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0.0",
+  "project": "GENESIS",
+  "channel": "А ПОЧЕМУ?",
+  "episode_id": "apo-chemu-002",
+  "title": "Почему мыльный пузырь переливается цветами?",
+  "status": "ready_for_storyboard",
+  "duration_target_seconds": 240,
+  "core_question": "Почему на почти бесцветной мыльной плёнке видны движущиеся цвета?",
+  "learning_goal": "Понять на качественном уровне интерференцию света в тонкой плёнке.",
+  "prerequisite_episode": "apo-chemu-001",
+  "scientific_claims": [
+    {"claim_id": "claim-001", "text": "Цвета мыльной плёнки возникают из-за интерференции света, отражённого от её границ.", "status": "editorial_review_required"},
+    {"claim_id": "claim-002", "text": "Картина зависит от толщины плёнки, угла наблюдения и освещения.", "status": "editorial_review_required"},
+    {"claim_id": "claim-003", "text": "Изменение толщины плёнки может менять усиливаемые длины волн и видимые цвета.", "status": "editorial_review_required"}
+  ],
+  "characters": ["tim", "mira", "beep", "pixel", "bublik"],
+  "deliverables": [
+    {"asset_id": "apo-chemu-002-master", "format": "16:9", "type": "episode", "status": "planned"},
+    {"asset_id": "apo-chemu-002-short-a", "format": "9:16", "type": "short", "status": "planned"},
+    {"asset_id": "apo-chemu-002-short-b", "format": "9:16", "type": "short", "status": "planned"},
+    {"asset_id": "apo-chemu-002-short-c", "format": "9:16", "type": "short", "status": "planned"}
+  ],
+  "safety": {
+    "adult_supervision_required": true,
+    "use_ready_made_child_safe_solution": true,
+    "no_solvents_or_fuels": true,
+    "no_lasers_or_sun_gazing": true
+  },
+  "acceptance": {
+    "science_review": false,
+    "safety_review": false,
+    "character_reference_review": false,
+    "source_registry_review": false,
+    "subtitle_review": false,
+    "device_playback_review": false,
+    "rights_and_licenses_review": false
+  }
+}
