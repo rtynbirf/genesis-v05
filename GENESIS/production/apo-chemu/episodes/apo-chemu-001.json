@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "project": "GENESIS",
+  "channel": "А ПОЧЕМУ?",
+  "episode_id": "apo-chemu-001",
+  "title": "Куда пропали углы?",
+  "status": "ready_for_storyboard",
+  "duration_target_seconds": 260,
+  "audience": {"primary": "children", "age_range": "4-10", "made_for_kids_review_required": true},
+  "core_question": "Почему свободный мыльный пузырь становится округлым?",
+  "learning_goal": "Связать наблюдение с проверяемым объяснением поверхностного натяжения и минимальной площадью поверхности при заданном объёме.",
+  "scientific_claims": [
+    {"claim_id": "claim-001", "text": "Сфера имеет наименьшую площадь поверхности среди замкнутых форм заданного объёма.", "status": "editorial_review_required"},
+    {"claim_id": "claim-002", "text": "Форма плёнки, удерживаемой рамкой, зависит от геометрии рамки и условий; свободный пузырь стремится к сферической форме.", "status": "editorial_review_required"},
+    {"claim_id": "claim-003", "text": "Цвета мыльного пузыря связаны с интерференцией света в тонкой плёнке, а не с поверхностным натяжением.", "status": "editorial_review_required"},
+    {"claim_id": "claim-004", "text": "Округлая форма планет объясняется главным образом гравитацией, а не поверхностным натяжением.", "status": "editorial_review_required"}
+  ],
+  "characters": ["tim", "mira", "beep", "pixel", "bublik"],
+  "deliverables": [
+    {"asset_id": "apo-chemu-001-master", "format": "16:9", "type": "episode", "status": "planned"},
+    {"asset_id": "apo-chemu-001-short-a", "format": "9:16", "type": "short", "status": "planned"},
+    {"asset_id": "apo-chemu-001-short-b", "format": "9:16", "type": "short", "status": "planned"},
+    {"asset_id": "apo-chemu-001-short-c", "format": "9:16", "type": "short", "status": "planned"}
+  ],
+  "safety": {"adult_supervision_required": true, "use_ready_made_child_safe_solution": true, "do_not_ingest": true, "avoid_eye_contact": true},
+  "next_episode_question": "Почему мыльный пузырь переливается разными цветами?",
+  "acceptance": {"science_review": false, "safety_review": false, "character_reference_review": false, "subtitle_review": false, "device_playback_review": false, "rights_and_licenses_review": false}
+}
