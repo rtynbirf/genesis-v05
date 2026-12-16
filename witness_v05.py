@@ -19,11 +19,43 @@ from __future__ import annotations
 
 import json
 import sys
+from copy import deepcopy
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from engine_v0_2 import canonical, digest  # noqa: E402
-from meta_operator import try_reach_static  # noqa: E402
+
+def witness_reach_static(rules: tuple, case: dict) -> list | None:
+    """Независимый интерпретатор W: не импортирует и не вызывает код M/engine."""
+    if not isinstance(case, dict) or not isinstance(case.get("data", {}), dict):
+        return None
+    state = deepcopy(case)
+    state.setdefault("data", {})
+    state.setdefault("capabilities", [])
+    if not isinstance(state["capabilities"], list):
+        return None
+    for rule in rules:
+        op = getattr(rule, "op", None)
+        key = getattr(rule, "key", None)
+        value = getattr(rule, "value", None)
+        if not isinstance(key, str) or key in {"identity", "origin", "history"}:
+            return None
+        if op == "set":
+            state["data"][key] = deepcopy(value)
+        elif op == "append_capability":
+            if key != "capabilities":
+                return None
+            if value not in state["capabilities"]:
+                state["capabilities"].append(deepcopy(value))
+        elif op == "derive":
+            source = state["data"].get(str(value))
+            if not isinstance(source, list):
+                return None
+            state["data"][key] = len(source)
+        else:
+            return None
+    return sorted(state["data"].keys())
+
 
 CONFIRMED, PARTIAL, REFUTED, UNKNOWN, NOT_CHECKED, INVALID = (
     "CONFIRMED", "PARTIAL", "REFUTED", "UNKNOWN", "NOT_CHECKED", "INVALID")
@@ -56,13 +88,13 @@ class WitnessV05:
         (ключ уже есть у родителя) => REFUTED. Ребёнок не достигает ключа => INVALID."""
         child_keys: set = set()
         for case in cases:
-            r = try_reach_static(child_rules, case)
+            r = witness_reach_static(child_rules, case)
             if r:
                 child_keys |= set(r)
         parent_keys: set = set()
         for pr in parent_rules_list:
             for case in cases:
-                r = try_reach_static(pr, case)
+                r = witness_reach_static(pr, case)
                 if r:
                     parent_keys |= set(r)
         claimed = set(claim.get("emergent_keys", []))
