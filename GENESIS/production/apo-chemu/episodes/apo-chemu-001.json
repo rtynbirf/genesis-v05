@@ -1,31 +1,70 @@
 {
-  "schema_version": "1.0.0",
-  "project": "GENESIS",
-  "channel": "А ПОЧЕМУ?",
+  "schema": "genesis-episode-claims",
+  "version": "1.1",
   "episode_id": "apo-chemu-001",
+  "gen_code": "GEN-APO-001",
+  "tz_code": "СПМ-001",
   "title": "Куда пропали углы?",
-  "status": "ready_for_storyboard",
-  "duration_target_seconds": 260,
-  "audience": {"primary": "children", "age_range": "4-10", "made_for_kids_review_required": true},
-  "core_question": "Почему свободный мыльный пузырь становится округлым?",
-  "learning_goal": "Связать наблюдение с проверяемым объяснением поверхностного натяжения и минимальной площадью поверхности при заданном объёме.",
-  "scientific_claims": [
-    {"claim_id": "claim-001", "text": "Сфера имеет наименьшую площадь поверхности среди замкнутых форм заданного объёма.", "status": "editorial_review_required"},
-    {"claim_id": "claim-002", "text": "Форма плёнки, удерживаемой рамкой, зависит от геометрии рамки и условий; свободный пузырь стремится к сферической форме.", "status": "editorial_review_required"}
+  "audience": "4-10 лет со взрослым",
+  "duration_sec": 260,
+  "format": "16:9 master, safe-area для 9:16-производных",
+  "science": {
+    "core_question": "Почему свободный мыльный пузырь стремится к круглой форме?",
+    "opening": "Мыльная плёнка стремится уменьшить площадь поверхности; при заданном объёме у сферы площадь минимальна (идеализация для малого свободного покоящегося пузыря).",
+    "claims": [
+      {
+        "id": "claim-001",
+        "statement": "Сфера имеет наименьшую площадь поверхности среди замкнутых форм заданного объёма",
+        "qualifiers": ["малый", "свободный", "покоящийся"],
+        "source": "ru.wikipedia «Поверхностное натяжение» (обращение 2026-12-17)",
+        "boundary": "Идеализация для малого свободного покоящегося пузыря"
+      },
+      {
+        "id": "claim-002",
+        "statement": "Поверхностное натяжение — свойство жидкости, стремящееся к минимально возможной площади поверхности; коэффициент σ измеряется в Н/м",
+        "qualifiers": [],
+        "source": "ru.wikipedia «Поверхностное натяжение» (обращение 2026-12-17)",
+        "boundary": "Не «единственная причина формы любого объекта»; у крупных тел ведущую роль играет гравитация"
+      },
+      {
+        "id": "claim-003",
+        "statement": "Плёнка, удерживаемая рамкой, принимает форму границ рамки; свободный пузырь стремится к почти сферической форме",
+        "qualifiers": ["почти"],
+        "source": "EPISODE_001_SCREENPLAY.md v1.0.0 · PILOT_001_SCIENCE_SAFETY_REVIEW.md",
+        "boundary": "Реальные пузыри искажаются потоками воздуха, движением, контактом; очень крупные могут сплющиваться"
+      },
+      {
+        "id": "claim-004",
+        "statement": "Округлая форма планет объясняется главным образом гравитацией, а не поверхностным натяжением",
+        "qualifiers": ["главным образом"],
+        "source": "EPISODE_001_SCREENPLAY.md v1.0.0 · pilot-01-where-did-the-corners-go.md",
+        "boundary": "Формы планет и пузырей — разные механизмы; не смешивать"
+      }
+    ],
+    "must_not_say": [
+      "«Поверхностное натяжение — единственная причина формы любого пузыря»",
+      "«Все жидкости всегда принимают форму шара»",
+      "«Мыльная плёнка всегда стремится стать кругом»",
+      "«Пузырь идеально круглый» как безусловное универсальное утверждение"
+    ],
+    "open_questions": [],
+    "model_vs_reality": "Стрелки, «частицы» и увеличенные диаграммы плёнки — пояснительные модели, подписываются «модель», не подаются как микроскопическая съёмка."
+  },
+  "safety_flags": [
+    "все действия с раствором выполняет взрослый; только готовый безопасный раствор",
+    "без рецептов и бытовой химии",
+    "пузыри не направляются в лица",
+    "без быстрой мерцающей ирисации",
+    "взрослый видимо присутствует в сценах 3, 4, 7"
   ],
-  "background_claims_not_spoken": [
-    {"claim_id": "bg-001", "text": "Округлая форма планет объясняется главным образом гравитацией, а не поверхностным натяжением.", "reason": "редакторский контроль механизмов; в кадре EP001 не звучит"},
-    {"claim_id": "bg-002", "text": "Цвета мыльного пузыря связаны с интерференцией света в тонкой плёнке.", "reason": "вынесено в GEN-APO-002; в кадре EP001 не звучит"}
-  ],
-  "science_card": "EPISODE_001_SCIENCE_CARD.md",
-  "characters": ["tim", "mira", "beep", "pixel", "bublik"],
-  "deliverables": [
-    {"asset_id": "apo-chemu-001-master", "format": "16:9", "type": "episode", "status": "planned"},
-    {"asset_id": "apo-chemu-001-short-a", "format": "9:16", "type": "short", "status": "planned"},
-    {"asset_id": "apo-chemu-001-short-b", "format": "9:16", "type": "short", "status": "planned"},
-    {"asset_id": "apo-chemu-001-short-c", "format": "9:16", "type": "short", "status": "planned"}
-  ],
-  "safety": {"adult_supervision_required": true, "use_ready_made_child_safe_solution": true, "do_not_ingest": true, "avoid_eye_contact": true},
-  "next_episode_question": "Почему мыльный пузырь переливается разными цветами?",
-  "acceptance": {"science_review": false, "safety_review": false, "character_reference_review": false, "subtitle_review": false, "device_playback_review": false, "rights_and_licenses_review": false}
+  "links": {
+    "science_card": "EPISODE_001_SCIENCE_CARD_v2.md",
+    "safety_card": "EPISODE_001_SAFETY_CARD.md",
+    "screenplay": "EPISODE_001_SCREENPLAY_v2.md",
+    "storyboard": "EPISODE_001_STORYBOARD.md",
+    "wardrobe": "EPISODE_001_WARDROBE_BREAKDOWN.md",
+    "review": "PILOT_001_SCIENCE_SAFETY_REVIEW.md",
+    "hook_out": "EP002: почему мыльный пузырь переливается цветами?"
+  },
+  "updated": "2026-12-17"
 }

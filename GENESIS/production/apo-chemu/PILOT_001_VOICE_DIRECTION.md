@@ -1,19 +1,48 @@
-# GEN-APO-001 — Voice Direction & Recording Plan
-Version 0.1.0 | Status: casting/recording brief; no voice recordings created
+# EP001 «Куда пропали углы?» — Направляющие голосов (PILOT_001_VOICE_DIRECTION) v1.0
 
-## Performance
-- Tim: curious, quick to notice; never “silly”. Questions should sound genuinely discovered, not performed as a quiz.
-- Mira: observant and warm; confident enough to disagree, comfortable changing her mind.
-- Beep: concise, friendly, lightly playful; not a robotic monotone and never the authority that replaces the children's reasoning.
-- Narrator: calm, clear, sparse. Explain only after the observation is visible.
+Версия: 1.0 · Дата: 2026-12-17
+Статус: G4-доказательство конвейера. Производственный конвейер голоса — РШ-016: синтезированные дубли (TTS) по паспортам ниже; пост-обработка и нормализация — scripts/gen_ep001_voice.py + scripts/clean_ep001_voice.py.
+Связанные документы: MUSIC_SONG_SOUND_SYSTEM.md (раздел 3) · PILOT_001_AUDIO_CUE_SHEET.md · EPISODE_001_SCREENPLAY_v2.md (реплики дословно).
 
-## Recording protocol
-1. Record each character separately with clean room tone.
-2. Capture one natural take, one slower clarity take, and one emotionally varied take for each line.
-3. Avoid exaggerated baby talk, shouting and forced excitement.
-4. Record pronunciation guide: «поверхностное натяжение», «сферический», «плёнка».
-5. Keep breaths and pauses where they support thinking; edit only distracting noise.
-6. Deliver 48 kHz / 24-bit WAV masters plus unprocessed originals, session notes and performer/usage rights records.
+## 1. Паспорта голосов (голос — якорь идентичности, CHARACTER_BIBLE.md)
 
-## Accessibility
-Dialogue must remain understandable without music. Captions must preserve speaker identity and meaningful sound cues. Do not communicate essential science only through tone or music.
+### ТИМ — «Импульс»
+- **Профиль:** мальчик 7–9 лет; звонкий, чуть торопливый, живой; сначала возбуждение, потом честная смена идеи.
+- **Реализация:** TTS-голос `chuichui`, скорость 1.1 (сцена 7 — 1.05: приглашение зрителю спокойнее).
+- **Правила подачи:** без учительской интонации; восклицания живые, не пискливые; вопрос «А где углы?!» — пик недоумения, не испуг.
+
+### МИРА — «Наблюдение»
+- **Профиль:** девочка 8–10 лет; ясный, тёплый, чуть медленнее Тима; никогда не высмеивает — приглашает проверить.
+- **Реализация:** TTS-голос `tongtong`, скорость 0.95 (объясняющие закадровые реплики сцены 5 — 0.92).
+- **Правила подачи:** «Хорошая догадка. Давай проверим» — ровно и тепло; в открытии (сцена 5) каждое предложение — законченная мысль, паузы после утверждений.
+
+### БИП — «Комический измеритель»
+- **Профиль:** робот; ровный синтезированный тон с лёгкой машинной фактурой; уверенные просчёты комичны ритмом, а не насмешкой.
+- **Реализация:** TTS-голос `xiaochen`, скорость 1.0; пост-обработка — подъём тона ×1.25 (фиксированный коэффициент конвейера, меняется только через DECISIONS_LOG).
+- **Правила подачи:** короткие фразы; «Новый вопрос принят!» — фирменная интонация хвоста-хука (переносится во все серии).
+
+### ПИКСЕЛЬ и БУБЛИК
+- Без реплик в EP001: реакционные биты телом. Звук — мягкие шерстяные звуки/SFX, не голос (см. cue sheet).
+
+## 2. Режиссёрские направляющие по сценам
+
+| Сцена | Энергия | Оговорки |
+|---|---|---|
+| 1 «ЛОП!» | быстрый старт, смеховая деталь | реплика Тима на пике удивления |
+| 2 «ВОПРОС» | любопытство | догадка Тима подаётся серьёзно |
+| 3 «РАМКА» | внимание | Мира объясняет медленно, взрослый рядом (в кадре) |
+| 4 «ОТПУСКАНИЕ» | подъём → обрыв | «Постой… А где углы?!» — пауза перед «А где» |
+| 5 «ОТКРЫТИЕ» | тепло узнавания | квалификаторы «обычно», «почти» произносятся как обычные слова, без подчёркивания |
+| 6 «НЕ ТА ЖЕ ПРИЧИНА» | ясность | «совсем другая причина» — ровно, без драмы |
+| 7 «ПОПРОБУЙ» | приглашение | темп чуть медленнее (speed 1.05) |
+| 8 «СЛЕДУЮЩИЙ ВОПРОС» | хвост-хук | БИП: фирменная интонация; МИРА: вопрос «в воздух» |
+
+## 3. Производственные записи
+
+- Всего дублей: 27 (все реплики сцен 1–8 дословно по сценарию v2) — `assets/audio/ep001/v01…v27_*.wav`.
+- Формат: WAV, 24 кГц, моно, 16 бит; нормализация пика 0.89; тишина краёв обрезана, внутренние паузы сжаты до ≤ 0.45 с.
+- **Известные ограничения (честно):** дубль `v24_s7_mira.wav` в первичном синтезе имел замедленный темп (10.4 с против ожидаемых ~4–5 с) — ЗАМ-008. **Пересинтезирован 2026-12-17** на скорости 1.0 (3,36 с), факт записан в ISSUES_LOG (ЗАМ-008 закрыта). Все остальные дубли по длительности соответствуют репликам.
+
+## 4. Правило постоянства
+
+Паспорта выше обязательны для всех серий; изменение голоса, скорости или коэффициента обработки Бипа — только через DECISIONS_LOG.md. Перед G6 — финальный sign-off звукорежиссёра и человеческая приёмка голосов.

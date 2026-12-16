@@ -1,152 +1,49 @@
-# PILOT 01 — CHARACTER MODEL SHEET & ASSET PIPELINE
-Version 1.0.0  
-Status: production specification; visual canon not yet approved  
-Scope: Tim, Mira, Beep, Pixel, Bublik
+# Спека модельных листов персонажей (CHARACTER_MODEL_SHEETS_SPEC) v1.0.0
 
-## 0. Non-negotiable source-of-truth rule
+Версия: 1.0.0 · Дата: 2026-12-17
+Статус: спека принята; сгенерированные по ней листы — **PROPOSED** до утверждения хозяином (ЗАМ-003, canon rule CHARACTER_BIBLE.md).
+Связанные документы: CHARACTER_BIBLE.md · WARDROBE_MATRIX_v1_1.md · PRODUCTION_GATES_G0_G7.md (G3).
 
-This document defines what must be captured and how assets are approved. It does **not** invent character appearances. Before drawing final sheets, collect the latest approved character references, names, proportions, palettes and model files from the existing project. If no approved reference exists, mark the design **PROPOSED** and submit it for review; never silently turn a new guess into canon.
+## 1. Назначение
 
-## 1. Required deliverables per character
+Модельный лист — эталон внешности героя для всех последующих генераций и анимации: контролирует дрейф внешности (проверка ворота G3) и служит референсом для промптов.
 
-Each character receives one master sheet and one machine-readable metadata record.
+## 2. Формат листа
 
-### Master sheet
-- Full-body front, 3/4, profile and back views at consistent scale.
-- Neutral pose plus approved action pose.
-- Expression row: neutral, joy, curiosity, surprise, concern, concentration.
-- Mouth/phoneme row sufficient for the language and planned dialogue.
-- Hand/foot/prop callouts where relevant.
-- Silhouette test in solid black.
-- Palette swatches with exact HEX values and material notes.
-- Relative height and proportion measurements using a shared scale.
-- Construction guides: eye line, centre line, joints and deformation limits.
-- Version, author, source-reference links and approval status.
+- **Формат кадра:** 16:9 (горизонтальный), фон — нейтральный светлый (тёплый серо-бежевый), без декораций.
+- **Состав листа (слева направо):**
+  1. Полный рост, вид спереди, поза «нейтральная стойка» — главный эталон.
+  2. Полный рост, вид три четверти — рабочая поза эмоции/действия.
+  3. Крупный план лица/головы: три эмоции (радость, удивление, сосредоточенность).
+  4. Полоса палитры героя: якорные цвета с хекс-кодами (подписи малым текстом допускаются ТОЛЬКО латиницей/цифрами — кириллица на арте не допускается из-за риска артефактов генерации; русские подписи добавляются при вёрстке).
+- **Пропорции:** сетка «в головах» для людей (Тим ≈ 4.5 головы, Мира ≈ 5), для питомцев и робота — силуэтная пропорция листа, фиксированная по эталонному листу.
+- **Запрещено на листе:** реквизит сцены, гардеробные варианты кроме базового комплекта садовой серии, фон сцены, текстовые фразы кириллицей.
 
-### Character-specific checks
-| Character | Continuity checks |
+## 3. Базовые комплекты (гардеробный якорь листа)
+
+| Герой | Базовый комплект садовой серии |
 |---|---|
-| Tim | Child proportions remain stable across poses; expressions read clearly at phone size; no adult-like anatomy drift. |
-| Mira | Must read as a distinct silhouette from Tim; expressive but not exaggerated beyond the approved style. |
-| Beep | Screen/face, body geometry, light emission and movement constraints must be documented; projected graphics are separate VFX layers. |
-| Pixel | Species/body proportions, markings, eye placement and tail/ear silhouette remain consistent; silent reaction acting is legible. |
-| Bublik | Body silhouette, markings, muzzle/eyes and movement range remain consistent; reaction poses must not distort the base model. |
+| Тим | бирюзовый худи с нашивкой-компасом |
+| Мира | жёлтая куртка-ветровка и фиолетовый рюкзак |
+| Бип | компактный корпус с бирюзовым индикатором |
+| Пиксель | графитовая шерсть и зелёный ошейник |
+| Бублик | кремовая шерсть и оранжевый платок |
 
-These are QA prompts, not descriptions of the characters' canonical appearance.
+## 4. Именование и хранение
 
-## 2. Shared style lock
+- Файлы: `assets/model-sheets/MS_<имя>_v1.png` (Тим, Мира, Бип, Пиксель, Бублик — латиницей: TIM, MIRA, BEEP, PIXEL, BUBLIK).
+- Версии: v1 (PROPOSED) → правки по замечаниям хозяина → v2 и далее; утверждённый лист получает пометку CANON в DECISIONS_LOG.md и имя `MS_<имя>_CANON.png`.
+- Провенанс: дата генерации, инструмент, промпт-идентификатор — записываются в PILOT_001_RELEASE_MANIFEST.json на этапе G7 (сейчас — в карточке листа).
 
-Create a project-wide style reference before final model approval:
-- line weight hierarchy and outline policy;
-- shape language and corner-rounding rules;
-- material response for skin/fur/metal/glass;
-- shadow model and light direction;
-- colour-management profile and palette naming;
-- perspective/camera conventions;
-- background detail ceiling;
-- texture/noise policy;
-- acceptable squash-and-stretch limits.
+## 5. Проверка листа (чек-лист перед подачей на утверждение)
 
-Do not choose these values independently on each sheet. Derive them from the approved visual bible or submit a single proposed style update.
+- [ ] Якоря идентичности CHARACTER_BIBLE.md соблюдены (лицо, пропорции, силуэт, маркировки).
+- [ ] Базовый комплект садовой серии совпадает с WARDROBE_MATRIX_v1_1.md.
+- [ ] Силуэт узнаваем в малом масштабе (имитация экрана телефона).
+- [ ] Нет дрейфа палитры относительно полосы цветов листа.
+- [ ] Лист помечен PROPOSED; кириллица на арте отсутствует.
 
-## 3. File and naming convention
+## 6. Статус производства
 
-Suggested source layout (adapt to the repository's existing asset architecture after checking it):
-```
-GENESIS/production/apo-chemu/
-  characters/
-    tim/
-      tim_model_sheet_v001.png
-      tim_turnaround_v001.png
-      tim_expressions_v001.png
-      tim_metadata.json
-    mira/
-    beep/
-    pixel/
-    bublik/
-  CHARACTER_MODEL_SHEETS_SPEC.md
-```
-
-Naming: `<character>_<deliverable>_vNNN.<ext>`. Never overwrite an approved version. Keep editable source files in the team's asset storage; Git should contain lightweight previews, metadata and source links unless the repository explicitly stores art sources.
-
-Metadata minimum:
-```json
-{
-  "character_id": "tim",
-  "display_name": "Tim",
-  "version": "0.1.0",
-  "status": "proposed",
-  "source_reference": [],
-  "palette": [],
-  "proportion_scale": null,
-  "approved_by": [],
-  "approval_date": null
-}
-```
-
-## 4. Review gates
-
-**Gate A — reference audit**
-- Locate all existing character art and source files.
-- Record which version is canonical and who approved it.
-- Resolve conflicting references before new drawing begins.
-
-**Gate B — design consistency**
-- Five silhouettes are distinguishable.
-- Turnarounds match in shape, scale and costume/markings.
-- Expressions preserve identity.
-- Palette values are recorded, not sampled by eye from screenshots.
-- Props and accessories have attachment points.
-
-**Gate C — animation readiness**
-- Rig/deformation zones are indicated.
-- Mouth shapes cover the actual screenplay phonemes.
-- Eyes and brows (if present) have documented ranges.
-- No impossible overlaps in the key poses.
-- Character remains recognisable at 25%, 50% and 100% viewing scale.
-
-**Gate D — episode integration**
-- Test models in the storyboard's wide, medium and close shots.
-- Verify lighting and contrast against the episode backgrounds.
-- Check that Beep's projected overlays do not obscure dialogue/action.
-- Verify Pixel and Bublik's silent reaction beats read without extra dialogue.
-
-**Gate E — approval**
-- Every sheet has a version and named approver.
-- Unapproved designs remain visibly labelled PROPOSED.
-- Approved source and preview are linked from the asset manifest.
-
-## 5. Pilot shot test — minimum set
-
-Before producing all 16 storyboard images, render only these three low-cost tests:
-1. Scene 2 group medium shot: Tim, Mira, Beep, Pixel and Bublik together; proves relative scale and group readability.
-2. Scene 3 experiment close-up: hands/wand/film plus adult-supervision staging; proves prop and character continuity.
-3. Scene 6 split composition: bubble and Earth graphic; proves that the two scientific mechanisms remain visually distinct.
-
-Review these tests before expanding to the full storyboard. This catches expensive style and scale errors early.
-
-## 6. Asset manifest
-
-For each asset record:
-- asset ID and filename;
-- character ID;
-- version and status (proposed / review / approved / retired);
-- source file URI or managed-storage reference;
-- creator and approver;
-- licence/ownership status;
-- checksum for final approved exports;
-- dependencies (rig, texture, font, brush, plugin);
-- last validation date.
-
-## 7. Definition of Done
-
-A character is animation-ready only when:
-- [ ] canonical source references are identified;
-- [ ] turnaround and expression sheet are complete;
-- [ ] palette and proportions are measured;
-- [ ] style consistency gate passes;
-- [ ] animation-readiness gate passes;
-- [ ] three pilot shot tests pass;
-- [ ] approval and provenance are recorded.
-
-**Current honest status:** this specification is ready for production use. Character artwork, approved model sheets, rigs and animatic have not been created by this change.
+- 2026-12-17: сгенерированы 5 листов v1 (PROPOSED) по этой спеке — `assets/model-sheets/MS_*_v1.png` (ЗАМ-003: референсы собраны и поданы на утверждение).
+- До утверждения: все новые арты серий используют листы только как референс-черновик; каноном не считаются.

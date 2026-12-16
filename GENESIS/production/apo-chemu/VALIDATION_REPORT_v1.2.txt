@@ -1,0 +1,49 @@
+== ВАЛИДАТОР КОНВЕЙЕРА «А ПОЧЕМУ?» (ТЗ v1.1) ==
+Конфигурация: PRODUCTION_PIPELINE.json | версия: 1.2
+
+-- Обязательные артефакты: OK (25/25 файлов) --
+
+-- Обязательные разделы документов --
+   OK EPISODE_001_SCIENCE_CARD_v2.md: все разделы на месте
+   OK EPISODE_003_SCIENCE_CARD.md: все разделы на месте
+   OK EPISODE_001_SAFETY_CARD.md: все разделы на месте
+   OK EPISODE_003_SAFETY_CARD.md: все разделы на месте
+   OK EPISODE_001_SCREENPLAY_v2.md: все разделы на месте
+   OK EPISODE_003_SCREENPLAY_v1.md: все разделы на месте
+   OK WARDROBE_MATRIX_v1_1.md: все разделы на месте
+
+-- Ворота изделий --
+
+   ИЗДЕЛИЕ apo-chemu-001 · Куда пропали углы?
+   G0 Научная идея: PASS
+   G1 Безопасность: PASS
+   G2 Сценарий: PASS
+   G3 Режиссура: BLOCKED
+   G4 Звук: PASS
+   G5 Аниматик: BLOCKED
+   G6 Финальный выпуск: NOT_STARTED
+   G7 Релиз: NOT_STARTED
+
+   ИЗДЕЛИЕ apo-chemu-002 · Почему мыльный пузырь переливается цветами?
+   G0 Научная идея: PASS
+   G1 Безопасность: PASS
+   G2 Сценарий: PASS
+   G3 Режиссура: BLOCKED
+   G4 Звук: BLOCKED
+   G5 Аниматик: NOT_STARTED
+   G6 Финальный выпуск: NOT_STARTED
+   G7 Релиз: NOT_STARTED
+
+   ИЗДЕЛИЕ apo-chemu-003 · Почему небо голубое?
+   G0 Научная идея: PASS
+   G1 Безопасность: PASS
+   G2 Сценарий: PASS
+   G3 Режиссура: BLOCKED
+   G4 Звук: NOT_STARTED
+   G5 Аниматик: NOT_STARTED
+   G6 Финальный выпуск: NOT_STARTED
+   G7 Релиз: NOT_STARTED
+
+== ИТОГ ==
+Нарушений: 0
+ГОТОВНОСТЬ К РЕЛИЗУ: НЕТ (производство идёт — это честное рабочее состояние)

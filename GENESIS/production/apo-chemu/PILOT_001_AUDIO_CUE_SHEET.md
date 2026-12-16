@@ -1,23 +1,69 @@
-# Pilot 001 — Audio Cue Sheet
-Episode ID: GEN-APO-001 | Version 0.1.0 | Status: proposed, pending animatic and composer
+# EP001 «Куда пропали углы?» — Звуковая партитура (PILOT_001_AUDIO_CUE_SHEET) v1.0
 
-| Cue ID | Scene | Type | Direction | Status |
-|---|---|---|---|---|
-| GEN001_AMB_01 | 01 | ambience | Soft garden air; preserve quiet | proposed |
-| GEN001_SFX_01 | 01 | effect | Small natural bubble pop, not exaggerated | proposed |
-| GEN001_AMB_02 | 02–03 | ambience | Calm indoor room tone | proposed |
-| GEN001_SFX_02 | 03 | effect | Subtle wet-film movement only if supported by recording | proposed |
-| GEN001_MUS_01 | 04 | score | Brief curious lift, then out under dialogue | optional |
-| GEN001_MUS_02 | 05 | score | Minimal warm underscore; no triumphant “answer reveal” | optional |
-| GEN001_MUS_03 | 06 | score | Silence or near-silence while children conclude | preferred silence |
-| GEN001_ID_01 | 07 | motif | Short series motif fragment | optional |
+Версия: 1.0 · Дата: 2026-12-17
+Статус: G4-доказательство конвейера. Вся фонограмма — самородная (РШ-016: синтез голосов и музыки проекта), лицензии чистые.
+Связанные документы: MUSIC_SONG_SOUND_SYSTEM.md · PILOT_001_VOICE_DIRECTION.md · EPISODE_001_SCREENPLAY_v2.md · PILOT_001_ANIMATIC_TIMING.md.
 
-## Song decision
-No full song is required in this pilot. The proposed «Плёнка тянется» refrain is **not approved for production** until the science reviewer verifies every lyric against the final demonstration. If it duplicates the explanation or makes a misleading simplification, omit it. The scene must work without a song.
+## 1. Принципы баланса (утверждены агентом-звукорежиссёром в рамках самопроверки G4; человеческий sign-off перед G6)
 
-## Recording and mix
-- Dialogue first; record clean isolated takes.
-- No music under key scientific terms unless intelligibility test passes.
-- Deliver dialogue, music, effects and full-mix stems.
-- Captions include meaningful sung/spoken words and story-relevant sounds.
-- Record rights, performer releases and cue metadata before publication.
+- Голос — референс 0 дБ (нормализация пика 0.89).
+- Музыкальная подложка под диалогом ≤ −16…−18 дБ по пику (реализовано в scene2_demo_mix_v1.wav: множитель 0.55 подложки).
+- SFX −6…−12 дБ относительно голоса; хлопок пузыря («плюп») мягкий, без высокочастотного щелчка.
+- Демонстрация баланса: `assets/audio/ep001/scene2_demo_mix_v1.wav` (18 с, сцена 2).
+
+## 2. Голосовые дубли (27)
+
+| Файл | Сцена | Реплика (кратко) | Лицензия |
+|---|---|---|---|
+| v01_s1_tim.wav | 1 | «Ой! Он был прямо здесь!» | оригинал проекта (TTS chuichui 1.1) |
+| v02_s1_mira.wav | 1 | «Что именно было?» (за кадром) | оригинал проекта (TTS tongtong 0.95) |
+| v03_s1_tim.wav | 1 | «Мой самый большой… круглый вопрос!» | оригинал проекта (TTS chuichui 1.1) |
+| v04_s2_mira.wav | 2 | «Почему мыльный пузырь круглый?» | оригинал проекта |
+| v05_s2_tim.wav | 2 | «А я сделаю квадратный!» | оригинал проекта |
+| v06_s2_bip.wav | 2 | «Запускаю расчёт углов…» | оригинал проекта (TTS xiaochen 1.0, тон ×1.25) |
+| v07_s2_mira.wav | 2 | «Хорошая догадка. Давай проверим.» | оригинал проекта |
+| v08_s3_mira.wav | 3 | «Смотри: плёнка держится на рамке…» | оригинал проекта |
+| v09_s3_tim.wav | 3 | «Значит, углы у нас есть!» | оригинал проекта |
+| v10_s3_bip.wav | 3 | «Четыре угла подтверждены…» | оригинал проекта |
+| v11_s4_tim.wav | 4 | «Отпускаю!» | оригинал проекта |
+| v12_s4_tim.wav | 4 | «Постой… А где углы?!» | оригинал проекта |
+| v13_s4_bip.wav | 4 | «Проверяю рамку…» | оригинал проекта |
+| v14_s4_mira.wav | 4 | «Плёнка больше не держится…» | оригинал проекта |
+| v15_s5_mira.wav | 5 | «Мыльная плёнка натянута…» (закадр.) | оригинал проекта |
+| v16_s5_mira.wav | 5 | «А если внутри один и тот же объём…» (закадр.) | оригинал проекта |
+| v17_s5_tim.wav | 5 | «Значит, свободному пузырю удобно быть шаром!» | оригинал проекта |
+| v18_s5_mira.wav | 5 | «Именно. Поэтому маленький свободный…» | оригинал проекта |
+| v19_s6_bip.wav | 6 | «А Земля тоже большой мыльный пузырь?» | оригинал проекта |
+| v20_s6_mira.wav | 6 | «Нет! Планеты… гравитация…» | оригинал проекта |
+| v21_s6_tim.wav | 6 | «Значит, похожая форма — а объяснения разные?» | оригинал проекта |
+| v22_s6_mira.wav | 6 | «Точно!» | оригинал проекта |
+| v23_s7_tim.wav | 7 | «Попробуй вместе со взрослым…» | оригинал проекта (TTS chuichui 1.05) |
+| v24_s7_mira.wav | 7 | «Что изменилось? А что осталось…» | оригинал проекта; ВНИМАНИЕ: требует пересинтеза (замедленный темп) — см. PILOT_001_VOICE_DIRECTION.md, раздел 3 |
+| v25_s8_tim.wav | 8 | «Подожди… Он же ещё и разноцветный!» | оригинал проекта |
+| v26_s8_mira.wav | 8 | «А почему мыльные пузыри переливаются…» | оригинал проекта |
+| v27_s8_bip.wav | 8 | «Новый вопрос принят!» | оригинал проекта |
+
+## 3. Музыка и SFX
+
+| Файл | Тип | Сцены/применение | Лицензия |
+|---|---|---|---|
+| system/jingle_apochemu_v1.wav | серия-марка | 3:50–4:20 (марка) | оригинал проекта (синтез) |
+| ep001/bed_observation_v1.wav | подложка | 3–5 (наблюдение/открытие), ≤ −16 дБ под голосом | оригинал проекта (синтез) |
+| ep001/scene2_demo_mix_v1.wav | демо-сведение | референс баланса для сцены 2 | оригинал проекта (синтез) |
+| ep001/sfx_plup_v1.wav | SFX «плюп» | сцены 1, 4 (лопание/отделение) | оригинал проекта (синтез) |
+| ep001/sfx_shimmer_v1.wav | SFX шиммер | сцена 4 (отделение пузыря) | оригинал проекта (синтез) |
+| ep001/sfx_blip_bip_v1.wav | SFX блип | проекции Бипа (сцены 2, 5, 6); в джингле | оригинал проекта (синтез) |
+| system/ep03_blue_light_song_ref.wav | референс | НЕ входит в EP001; мелодический черновик песни EP003 «Синий-синий свет» для композиторской приёмки | оригинал проекта (синтез) |
+
+## 4. Музыкальные функции по сценам (MUSIC_SONG_SOUND_SYSTEM.md, раздел 1)
+
+1 — энергия/удивление без пугающих акцентов; 2 — лёгкая любопытная фактура; 3–4 — подложка почти уходит (внимание к опыту); 5 — тёплое «ах!» на открытии (восходящий мотив); 6 — нейтральная ясность; 7 — пространство (почти тишина + приглашение); 8 — вопросительный мотив хвоста + серия-марка (джингл).
+
+## 5. Чек-лист G4
+
+- [x] Голоса соответствуют паспортам (голос/скорость/обработка зафиксированы).
+- [x] Музыка выполняет понятную работу по сценам.
+- [x] Фонограмма полностью самородная; незакупленной нет.
+- [x] Баланс реализован в демо-сведении; подписан агентом-звукорежиссёром (человеческий sign-off перед G6).
+- [x] Шумы мягкие; резких вспышек нет.
+- [x] Песен в EP001 нет (джингл — не песня; научная приёмка текстов песен — для EP003).

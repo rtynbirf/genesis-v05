@@ -1,47 +1,34 @@
-# EPISODE 001 — WARDROBE BREAKDOWN
-Version: 1.0.0  
-Status: provisional production breakdown; outfit IDs are placeholders pending canon audit  
-Related standards: CHARACTER_MODEL_SHEETS_SPEC.md, CHARACTER_WARDROBE_SYSTEM.md
+# EP001 — Гардеробная разбивка (WARDROBE BREAKDOWN)
 
-## Continuity assumption
+Episode ID: apo-chemu-001 (GEN-APO-001)
+Версия 1.0 · Дата 2026-12-17
+Основание: WARDROBE_MATRIX_v1_1.md (колонка EP001 сад/день)
+Статус: реконструкция: оригинал не вошёл в архив v1.1; восстановлен по WARDROBE_MATRIX_v1_1.md и каноническому сценарию EPISODE_001_SCREENPLAY_v2.md (РШ-017; честная пометка по РШ-003). Визуальных референсов нет — текстовая спека, не готовые ассеты (ЗАМ-004).
 
-The eight scenes in Pilot 001 describe one continuous garden experiment unless the locked screenplay explicitly marks a time jump. Therefore each character retains the same outfit throughout the sequence. Changes in pose, camera angle, lighting or explanatory graphics are not costume changes.
+## Общие положения
 
-No final garment colours, cuts or character appearances are invented here. The approved character bible and visual references take precedence.
+- Эпизод целиком — сад/день, один садовый сезон; сезонных отличий между EP001–EP003 нет (WARDROBE_MATRIX_v1_1.md, раздел 3).
+- Все герои в базовом садовом комплекте на протяжении всех 8 сцен; смен комплектов внутри эпизода нет — только temporary state.
+- Якоря идентичности (лицо, пропорции, силуэт, шерсть/маркировки) не меняются; комплекты проверяются на читаемость с телефона (CHARACTER_MODEL_SHEETS_SPEC.md).
 
-## Scene-by-scene ledger
+## Таблица разбивки по сценам 1–8
 
-| Scene | Story beat | Tim | Mira | Beep | Pixel | Bublik | Continuity note |
-|---|---|---|---|---|---|---|---|
-| S01 | Opening / garden | TIM_WARD_OUTDOOR_PENDING | MIRA_WARD_OUTDOOR_PENDING | BEEP_MODE_DEFAULT_PENDING | PIXEL_NATURAL_PENDING | BUBLIK_NATURAL_PENDING | Establish starting look; confirm against canon. |
-| S02 | Group introduction | same as S01 | same as S01 | same as S01 | same as S01 | same as S01 | Match S01 exactly. |
-| S03 | Supervised experiment | TIM_WARD_EXPERIMENT_PENDING* | MIRA_WARD_EXPERIMENT_PENDING* | BEEP_MODE_WORKSHOP_PENDING* | same as S01 | same as S01 | Only use a distinct experiment look if a visible change is scripted; otherwise retain S01. |
-| S04 | Bubble release | match S03 | match S03 | match S03 | match S01 | match S01 | No unexplained change during continuous action. |
-| S05 | Explain observation | match S03 | match S03 | match S03 | match S01 | match S01 | Graphics are overlays, not wardrobe. |
-| S06 | Earth comparison | match S03 | match S03 | match S03 | match S01 | match S01 | Maintain all costume and accessory states. |
-| S07 | Child's observation | match S03 | match S03 | match S03 | match S01 | match S01 | Record any wet/dirty state only if visibly caused. |
-| S08 | Next-question hook | match S03 | match S03 | match S03 | match S01 | match S01 | End in the same story-state as S07. |
+| Персонаж | Комплект (базовый садовый) | По сценам 1–8 (где меняется) | Temporary states |
+|---|---|---|---|
+| Тим | бирюзовый худи с нашивкой-компасом | Все сцены 1–8: без смены комплектов | Сцена 1: крошечная капля от лопнувшего пузыря на носу — temporary state; анимационный бит без контакта с глазами; видимость капли после сцены 1 — точка непрерывности для аниматика, молча не менять |
+| Мира | жёлтая куртка-ветровка и фиолетовый рюкзак | Все сцены 1–8: без смены; ветровка и рюкзак — полевой набор исследователя, присутствуют во всех сценах | Нет |
+| Бип | компактный корпус с бирюзовым индикатором | Все сцены 1–8: без смены корпуса; в сценах 3–4 Бип не касается раствора — только проецирует графику, жидкость остаётся на столе | Нет; проекции — отдельный VFX-слой, не смена гардероба |
+| Пиксель | графитовая шерсть и зелёный ошейник | Все сцены 1–8: без смены | Нет |
+| Бублик | кремовая шерсть и оранжевый платок | Все сцены 1–8: без смены | Нет |
 
-*The experiment outfit is conditional. If S03 is not a new moment requiring protective clothing, keep the S01 look. Do not stage a gratuitous costume change. Safety equipment must be justified by the actual activity and adult-supervision design.
+## Взрослый в опытных сценах
 
-## Shot-level state fields
+- В сценах 3, 4 и 7 рядом виден взрослый: окунает рамку, дует через рамку, присутствует при наблюдении.
+- Взрослый — не из ростера героев: в разбивке он однозначно обозначается «взрослый в кадре», без детализации внешности и гардероба. Он персонаж-функция безопасности, а не действующее лицо истории.
 
-Before boards are locked, add one row per shot with:
-- outfit ID and approved version;
-- accessories and carried props;
-- garment state (clean/wet/dirty/damaged; sleeves/hood/zipper);
-- entry and exit state;
-- change reason and transition shot, if any;
-- exact reference asset for image/video generation.
+## Примечание о непрерывности
 
-## Open production decisions
-
-1. Confirm the canonical character designs and existing clothing references.
-2. Confirm whether the experiment requires any protective garment based on the final action and safety review.
-3. Confirm whether Beep changes a physical shell, attaches an accessory, or only changes projected interface graphics.
-4. Confirm Pixel and Bublik's species/anatomy-specific accessory policy from approved designs.
-5. Replace all PENDING IDs with approved wardrobe asset IDs before final image generation.
-
-## Release gate
-
-This breakdown is not image-generation-ready until all five characters' source references are linked and every placeholder ID is resolved. A placeholder is never a prompt to invent a costume.
+- Якоря гардероба всех пятерых героев постоянны в течение всего эпизода: один садовый сезон, одна погодно-временная полоса; смен комплектов внутри EP001 нет (правило 1 раздела 5 матрицы: один эпизод = одна погодно-временная полоса).
+- Единственный temporary state эпизода — капля на носу Тима (сцена 1); состояние возвращает героя к базовому виду, новых комплектов не вводит.
+- Новые комплекты не становятся каноном без утверждённого визуального референса (canon rule CHARACTER_BIBLE.md; ЗАМ-003); до утверждения канон — только текст WARDROBE_MATRIX_v1_1.md.
+- Любая смена якорей гардероба — только через DECISIONS_LOG.md.

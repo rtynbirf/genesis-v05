@@ -1,25 +1,66 @@
-# Pilot 002 — Audio Cue Sheet
-Episode ID: GEN-APO-002 | Version 0.1.0 | Status: proposed, pending animatic and composer
+# EP002 «Почему мыльный пузырь переливается цветами?» — Звуковая партитура (PILOT_002_AUDIO_CUE_SHEET) v1.0
 
-| Cue ID | Scene | Type | Direction | Status |
-|---|---|---|---|---|
-| GEN002_AMB_01 | 01 | ambience | Soft garden air; iridescent shimmer kept subtle, not synthetic | proposed |
-| GEN002_SFX_01 | 01–02 | effect | Tiny paw thump on air; small natural bubble pop kept for the outro only | proposed |
-| GEN002_AMB_02 | 03–05 | ambience | Calm indoor/outdoor room tone; no artificial "science whoosh" | proposed |
-| GEN002_SFX_02 | 07 | effect | None inside the long locked take — the take must stay honest | preferred silence |
-| GEN002_MUS_01 | 08 | score | Brief curious pivot into the model section, out under VO | proposed |
-| GEN002_MUS_02 | 09–13 | score | Minimal warm underscore; never louder than the VO on «интерференция»; no triumphant reveal | proposed |
-| GEN002_MUS_03 | 14 | score | Light travelling motif for the transfer montage; ends cleanly | optional |
-| GEN002_SNG_01 | 15 | song | «Два отражения» — draft refrain (12–16 s, 4/4, 105–115 BPM, pizzicato/marimba/claps) | NOT APPROVED |
-| GEN002_ID_01 | 16 | motif | Short series motif fragment into the next-door hook | optional |
+Версия: 1.0 · Дата: 2026-12-17
+Статус: ПАРТИЯ ЗВУКА EP002 ЗАПИСАНА ПОЛНОСТЬЮ (РШ-016/РШ-019): 30/30 дублей по паспортам голосов, 3 оригинальные фонограммы серии, демо-сведение сцены 2. G4 EP002 — PASS по доказательствам; человеческий sign-off звукорежиссёра — перед G6.
+Связанные документы: EPISODE_002_SCREENPLAY.md v1.0.0 · PILOT_001_AUDIO_CUE_SHEET.md (конвейер) · MUSIC_SONG_SOUND_SYSTEM.md · PILOT_001_VOICE_DIRECTION.md (паспорта).
 
-## Song decision
-The full song is not required in this episode. The draft refrain «Два отражения» is **not approved for production** until the science reviewer verifies every line (thin film, two reflections, interference naming, no claim of a fixed colour order). If any line duplicates the explanation or makes a misleading simplification, omit it. The scene must work without a song.
+## 1. Фонограммы серии (оригинальный синтез, scripts/gen_ep002_audio.py)
 
-## Recording and mix
-- Dialogue first; record clean isolated takes.
-- No music under the key term «интерференция» unless an intelligibility test passes.
-- Keep the long locked take (shot 07) free of SFX decoration.
-- Deliver dialogue, music, effects and full-mix stems.
-- Captions include meaningful sung/spoken words and story-relevant sounds (shimmer, paw thump, pop).
-- Record rights, performer releases and cue metadata before publication; the refrain must be original and registered in the Source Registry.
+- `ep002/sfx_gliss_shimmer_v1.wav` (8,0 с) — плавный перелив-глиссандо, тема серии; БЕЗ быстрой мерцающей ирисации и без вспышек.
+- `ep002/bed_canopy_shade_v1.wav` (50,0 с, зацикливаемая) — тёплое «дневное в тени» для сцены 3; не пугающая тишина.
+- `ep002/sfx_flashlight_click_v1.wav` (0,42 с) — мягкий щелчок фонарика (вкл/выкл).
+- `ep002/scene2_demo_mix_v1.wav` (17,54 с) — демо-сведение сцены 2: голоса v04–v07 + подложка ≤ −16 дБ.
+- Якорные переиспользуемые: `system/jingle_apochemu_v1.wav`, `ep001/sfx_plup_v1.wav`, `ep001/sfx_blip_bip_v1.wav`.
+
+## 2. Голосовые дубли — 30/30 (паспорта: ТИМ=chuichui 1.1; МИРА=tongtong 0.95, объясняющие закадровые 0.92; БИП=xiaochen 1.0 + тон ×1.25)
+
+Формат: WAV 24 кГц моно 16 бит; нормализация пика 0.89; паузы краёв обрезаны, внутренние > 0,45 с сжаты до 0,35 с.
+Пометка «WSOLA»/«РЕСЕМПЛИНГ» (РШ-019): у шести дублей синтез детерминированно растягивал темп; дубль восстановлен без сдвига тона (у v19 дефект был «магнитофонным» — тон занижен пропорционально замедлению, ресемплинг вернул 166→212 Гц).
+
+| Файл | Сцена | Длительность | Примечание |
+|---|---|---|---|
+| v01_s1_tim.wav | 1 | 4,31 с | WSOLA 2,4× |
+| v02_s1_mira.wav | 1 | 1,11 с | |
+| v03_s1_tim.wav | 1 | 2,57 с | WSOLA 2,4× |
+| v04_s2_mira.wav | 2 | 2,18 с | |
+| v05_s2_tim.wav | 2 | 2,75 с | |
+| v06_s2_bip.wav | 2 | 4,43 с | тон ×1.25 |
+| v07_s2_mira.wav | 2 | 2,88 с | |
+| v08_s3_tim.wav | 3 | 0,94 с | |
+| v09_s3_bip.wav | 3 | 2,46 с | тон ×1.25 |
+| v10_s3_tim.wav | 3 | 5,00 с | WSOLA 2,2× |
+| v11_s3_mira.wav | 3 | 2,89 с | |
+| v12_s4_bip.wav | 4 | 4,45 с | тон ×1.25 |
+| v13_s4_mira.wav | 4 | 3,46 с | закадр., 0.92 |
+| v14_s4_mira.wav | 4 | 2,57 с | закадр., 0.92 |
+| v15_s4_tim.wav | 4 | 4,17 с | WSOLA 1,9× |
+| v16_s4_bip.wav | 4 | 1,17 с | тон ×1.25 |
+| v17_s5_mira.wav | 5 | 3,75 с | закадр., 0.92 |
+| v18_s5_mira.wav | 5 | 2,62 с | закадр., 0.92 |
+| v19_s5_tim.wav | 5 | 6,75 с | РЕСЕМПЛИНГ 2,3× (F0 166→212 Гц) |
+| v20_s5_mira.wav | 5 | 2,44 с | |
+| v21_s6_tim.wav | 6 | 3,71 с | |
+| v22_s6_bip.wav | 6 | 1,15 с | тон ×1.25 |
+| v23_s6_mira.wav | 6 | 2,95 с | |
+| v24_s6_tim.wav | 6 | 6,39 с | синтез на скорости 1,0 (РШ-019) |
+| v25_s6_mira.wav | 6 | 1,73 с | |
+| v26_s7_tim.wav | 7 | 4,06 с | синтез на скорости 0,95 (РШ-019) |
+| v27_s7_mira.wav | 7 | 5,04 с | |
+| v28_s8_mira.wav | 8 | 7,15 с | WSOLA 2,9× |
+| v29_s8_tim.wav | 8 | 2,20 с | синтез на скорости 1,0 (РШ-019) |
+| v30_s8_bip.wav | 8 | 1,36 с | тон ×1.25 |
+
+Аудит темпа (знаков/сек против длины реплики): 30/30 в норме; самые медленные фразы — v24 (7,7), v27 (7,5), v28 (9,5) — темпово приемлемы, при финальной записи актёрами заменяются без изменения текста.
+
+## 3. Музыкальные функции по сценам
+
+1 — лёгкое удивление (без пугающих акцентов); 2 — любопытство + блип сканирования Бипа; 3 — ambient «день в тени» + щелчок фонарика, подложка почти уходит; 4 — модель: блип + мягкий шиммер, воздух вокруг объяснения; 5 — течение цветов: sfx_gliss_shimmer малой громкости, без мерцания; 6 — ясность («другая физика неба» — без раскрытия механизма); 7 — пространство (почти тишина + приглашение); 8 — хвост-хук: блип Бипа + вопросительный мотив перехода к EP003; серия-марка — джингл.
+
+## 4. Чек-лист G4
+
+- [x] Голоса соответствуют паспортам (голос/скорость/обработка зафиксированы; отступления для 4 дублей — РШ-019, отмечены).
+- [x] Музыка выполняет понятную работу по сценам (раздел 3).
+- [x] Фонограмма полностью самородная; незакупленной нет.
+- [x] Баланс реализован в демо-сведении сцены 2 (подложка ≤ −16 дБ); человеческий sign-off звукорежиссёра — перед G6.
+- [x] Шумы мягкие; переливы плавные, без мерцающей ирисации и вспышек.
+- [x] Песен в EP002 нет.

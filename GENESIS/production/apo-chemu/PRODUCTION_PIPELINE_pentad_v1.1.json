@@ -1,0 +1,263 @@
+{
+  "schema": "genesis-production-pipeline",
+  "version": "1.1",
+  "updated": "2026-12-17",
+  "channel": "А ПОЧЕМУ?",
+  "tz": "PRODUCTION_TZ_ADDENDUM_v1_1.md",
+  "roadmap": "ROADMAP_v1.1.md",
+  "gates_doc": "PRODUCTION_GATES_G0_G7.md",
+  "validator": "validate_pipeline.py",
+  "rules": [
+    "PASS ставится только по доказательствам (существующие непустые файлы в evidence)",
+    "PASS не ставится через пропущенные ворота",
+    "поле signoff — человеческая приёмка; null означает: приёмка не поставлена",
+    "незаписанные файлы и несуществующие ролики не засчитываются",
+    "готовность ядра GENESIS не смешивается с готовностью мультсериала"
+  ],
+  "products": {
+    "apo-chemu-001": {
+      "title": "Куда пропали углы?",
+      "tz_code": "СПМ-001",
+      "gates": {
+        "G0": {
+          "status": "PASS",
+          "date": "2026-12-17",
+          "who": "полимат-агент (сессия хозяина)",
+          "evidence": [
+            "EPISODE_001_SCIENCE_CARD_v2.md",
+            "episodes/apo-chemu-001.json"
+          ],
+          "signoff": null,
+          "note": "финальный sign-off научного редактора перед записью обязателен"
+        },
+        "G1": {
+          "status": "PASS",
+          "date": "2026-12-17",
+          "who": "полимат-агент (сессия хозяина)",
+          "evidence": [
+            "EPISODE_001_SAFETY_CARD.md",
+            "PILOT_001_SCIENCE_SAFETY_REVIEW.md"
+          ],
+          "signoff": null,
+          "note": "sign-off детского safety-специалиста перед съёмкой"
+        },
+        "G2": {
+          "status": "PASS",
+          "date": "2026-12-17",
+          "who": "полимат-агент (сессия хозяина)",
+          "evidence": [
+            "EPISODE_001_SCREENPLAY_v2.md"
+          ],
+          "signoff": null,
+          "note": "полный сценарий v2 на редактуре: table read и тайминг-проход"
+        },
+        "G3": {
+          "status": "PASS",
+          "date": "2026-12-17",
+          "who": "арт-директор (полномочие владельца, директива 2026-12-17)",
+          "evidence": [
+            "VISUAL_CANON_v1.md",
+            "EPISODE_001_STORYBOARD.md",
+            "PILOT_001_STORYBOARD_SHOTLIST.md",
+            "WARDROBE_MATRIX_v1_1.md",
+            "EPISODE_001_WARDROBE_BREAKDOWN.md",
+            "characters/tim/tim_model_sheet_v001.png",
+            "characters/mira/mira_model_sheet_v001.png",
+            "characters/beep/beep_model_sheet_v001.png",
+            "characters/pixel/pixel_model_sheet_v001.png",
+            "characters/bublik/bublik_model_sheet_v001.png",
+            "characters/char_cast_lineup_v001.png",
+            "characters/tim/tim_metadata.json"
+          ],
+          "signoff": null,
+          "note": "модельные листы v001 и lineup утверждены арт-директором (РШ-013, ЗАМ-003 закрыт); раскадровка согласована; human sign-off режиссёра ставится отдельно"
+        },
+        "G4": {
+          "status": "FAIL",
+          "date": "2026-12-17",
+          "who": "полимат-агент (сессия хозяина)",
+          "evidence": [
+            "MUSIC_SONG_SOUND_SYSTEM.md",
+            "PILOT_001_VOICE_DIRECTION.md",
+            "PILOT_001_AUDIO_CUE_SHEET.md",
+            "voice/VOICE_CARDS_v1.md",
+            "voice/voice_manifest.json",
+            "music/MUSIC_PASSPORT_v1.md",
+            "music/ep001_plenka_tyanetsya_instrumental_demo_v001.wav",
+            "music/motif_series_signature_v001.wav"
+          ],
+          "signoff": null,
+          "note": "скретч-фонограммы появились: голосовые паспорта утверждены (РШ-014), 7 синтез-референсов + инструментал «Плёнка тянется» (22,4 c) + сигнатура (4,6 c); финальных записей и баланса звукорежиссёра нет — PASS невозможен до живой записи (ЗАМ-005 открыт частично)"
+        },
+        "G5": {
+          "status": "BLOCKED",
+          "date": "2026-12-17",
+          "who": "полимат-агент (сессия хозяина)",
+          "evidence": [
+            "PILOT_001_ANIMATIC_TIMING.md"
+          ],
+          "signoff": null,
+          "note": "тайминг-план есть; аниматик-видео не создано, блокировано G3"
+        },
+        "G6": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "note": "мастер-файл, субтитры, экспорт — не начинались"
+        },
+        "G7": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "note": "релиз-фиксация не начиналась"
+        }
+      }
+    },
+    "apo-chemu-002": {
+      "title": "Почему мыльный пузырь переливается цветами?",
+      "tz_code": "пилот-02",
+      "gates": {
+        "G0": {
+          "status": "PASS",
+          "date": "2026-12-17",
+          "who": "полимат-агент (сессия хозяина)",
+          "evidence": [
+            "EPISODE_002_SCIENCE_CARD.md",
+            "pilot-02-why-bubbles-have-colors.md",
+            "PILOT_002_RELEASE_MANIFEST.json"
+          ],
+          "signoff": null,
+          "note": "карточка утверждений создана (ЗАМ-006 закрыт): интерференция двух отражений, зависимость от толщины и угла, чёрное пятно; фазовый переворот — упрощение на приёмке научного редактора; sign-off не поставлен"
+        },
+        "G1": {
+          "status": "PASS",
+          "date": "2026-12-17",
+          "who": "полимат-агент (сессия хозяина)",
+          "evidence": [
+            "EPISODE_002_SAFETY_CARD.md",
+            "EPISODE_002_SCREENPLAY.md"
+          ],
+          "signoff": null,
+          "note": "safety-карточка создана (ЗАМ-006 закрыт): 9 строк риск→мера по трём опытам серии; правило «лужа — только взгляд»; sign-off детского safety-специалиста перед съёмкой обязателен"
+        },
+        "G2": {
+          "status": "PASS",
+          "date": "2026-12-17",
+          "who": "полимат-агент (сессия хозяина)",
+          "evidence": [
+            "EPISODE_002_SCREENPLAY.md"
+          ],
+          "signoff": null,
+          "note": "полный сценарий v0.1 на научной/safety/режиссёрской приёмке"
+        },
+        "G3": {
+          "status": "PASS",
+          "date": "2026-12-17",
+          "who": "арт-директор (полномочие владельца, директива 2026-12-17)",
+          "evidence": [
+            "VISUAL_CANON_v1.md",
+            "EPISODE_002_STORYBOARD.md",
+            "WARDROBE_MATRIX_v1_1.md",
+            "characters/char_cast_lineup_v001.png",
+            "characters/mira/mira_metadata.json"
+          ],
+          "signoff": null,
+          "note": "раскадровка EP002 есть; модельные листы v001 утверждены — блокировка снята (ЗАМ-003 закрыт); human sign-off отдельно"
+        },
+        "G4": {
+          "status": "BLOCKED",
+          "date": "2026-12-17",
+          "who": "полимат-агент (сессия хозяина)",
+          "evidence": [
+            "PILOT_002_AUDIO_CUE_SHEET.md"
+          ],
+          "signoff": null,
+          "note": "cue sheet есть; записей серии нет; общесерийные скретч-референсы созданы (voice/, music/) — финальных фонограмм нет"
+        },
+        "G5": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "note": "аниматик не создавался"
+        },
+        "G6": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "note": "мастер-файл и субтитры — не начинались"
+        },
+        "G7": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "note": "релиз-фиксация не начиналась"
+        }
+      }
+    },
+    "apo-chemu-003": {
+      "title": "Почему небо голубое?",
+      "tz_code": "СПМ-002 (ред. v1.1)",
+      "gates": {
+        "G0": {
+          "status": "PASS",
+          "date": "2026-12-17",
+          "who": "полимат-агент (сессия хозяина)",
+          "evidence": [
+            "EPISODE_003_SCIENCE_CARD.md"
+          ],
+          "signoff": null,
+          "note": "источники NASA Space Place (RU/EN) и ru.wikipedia (Рэлей); открытый пункт «почему не фиолетовое» помечен ОТКРЫТО (ЗАМ-007)"
+        },
+        "G1": {
+          "status": "PASS",
+          "date": "2026-12-17",
+          "who": "полимат-агент (сессия хозяина)",
+          "evidence": [
+            "EPISODE_003_SAFETY_CARD.md"
+          ],
+          "signoff": null,
+          "note": "призма/фонарик: риски и меры описаны; sign-off safety-специалиста перед съёмкой"
+        },
+        "G2": {
+          "status": "PASS",
+          "date": "2026-12-17",
+          "who": "полимат-агент (сессия хозяина)",
+          "evidence": [
+            "EPISODE_003_SCREENPLAY_v1.md"
+          ],
+          "signoff": null,
+          "note": "сценарий v1 по беатам редакции хозяина v1.1; на редактуре"
+        },
+        "G3": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "note": "модельные листы и канон утверждены (VISUAL_CANON_v1.md); раскадровка EP003 не начата — вход следующего такта"
+        },
+        "G4": {
+          "status": "FAIL",
+          "date": "2026-12-17",
+          "who": "арт-директор (полномочие владельца, директива 2026-12-17)",
+          "evidence": [
+            "EPISODE_003_SCREENPLAY_v1.md",
+            "music/MUSIC_PASSPORT_v1.md",
+            "music/spm002_siniy_siniy_svet_demo_v001.wav",
+            "music/music_manifest.json",
+            "voice/VOICE_CARDS_v1.md"
+          ],
+          "signoff": null,
+          "note": "скретч-мотив «Синий-синий свет» записан (12,75 c, 110 BPM, оригинал без сэмплов) — бриф композитора теперь опирается на файл; финальная композиция, запись, построчная научная приёмка текста и микс — впереди"
+        },
+        "G5": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "note": "аниматик не создавался"
+        },
+        "G6": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "note": "мастер-файл и субтитры — не начинались"
+        },
+        "G7": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "note": "релиз-фиксация не начиналась"
+        }
+      }
+    }
+  }
+}

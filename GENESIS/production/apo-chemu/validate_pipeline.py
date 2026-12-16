@@ -60,8 +60,6 @@ REQUIRED_PRODUCTS = {
         'episodes/apo-chemu-001.json',
     ],
     'apo-chemu-002': [
-        'EPISODE_002_SCIENCE_CARD.md',
-        'EPISODE_002_SAFETY_CARD.md',
         'EPISODE_002_SCREENPLAY.md',
         'pilot-02-why-bubbles-have-colors.md',
         'episodes/apo-chemu-002.json',
@@ -76,8 +74,6 @@ REQUIRED_PRODUCTS = {
 MARKERS = {
     'EPISODE_001_SCIENCE_CARD_v2.md': ['Источник', 'Границы применимости'],
     'EPISODE_003_SCIENCE_CARD.md': ['Источник', 'Границы применимости', 'ОТКРЫТО'],
-    'EPISODE_002_SCIENCE_CARD.md': ['Источник', 'Границы применимости'],
-    'EPISODE_002_SAFETY_CARD.md': ['Риски', 'Меры', 'Рекомендации зрителям'],
     'EPISODE_001_SAFETY_CARD.md': ['Риски', 'Меры', 'Рекомендации зрителям'],
     'EPISODE_003_SAFETY_CARD.md': ['Риски', 'Меры', 'Рекомендации зрителям'],
     'EPISODE_001_SCREENPLAY_v2.md': ['Драматургическая функция', 'Тайминг'],

@@ -1,161 +1,83 @@
-# PILOT 01 — PRODUCTION SCREENPLAY
-## «Куда пропали углы?»
-
-Version: 1.0.0  
-Status: screenplay draft for table read and storyboard alignment  
-Target runtime: 3:30–4:00  
-Audience: children 4–10 watching with an adult  
-Related documents: EPISODE_001_STORYBOARD.md · PILOT_001_RELEASE_PACK.md · CHARACTER_BIBLE.md · VISUAL_BIBLE.md
-
----
-
-## Editorial lock
-
-**One question:** Why does a free soap bubble tend to be round?
-
-**One discovery:** A soap film tends to reduce its surface area. For a given enclosed volume, a sphere has the smallest surface area. This is the idealised explanation for a small, free bubble at rest.
-
-**Do not overstate:** Real bubbles can be distorted by air movement, contact, gravity at very large scales, and other forces. The film on a wand is constrained by the wand; it is not a free bubble. The film may look flat or take a frame-related shape while attached.
-
-**Separate analogy:** Planets are approximately round primarily because gravity pulls matter toward a near-spherical equilibrium. Do not imply that planetary shape and bubble shape have the same cause.
-
-## Script
-
-### SCENE 1 — THE POP (0:00–0:17)
-
-**PICTURE:** A huge rainbow bubble floats directly toward camera. Tim leans forward, cross-eyed, trying to inspect his reflection. The bubble pops gently. A tiny droplet lands on his nose.
-
-**SFX:** Soft *plip-pop*.
-
-**TIM:** Ой! Он был прямо здесь!
-
-**MIRA (off):** Что именно было?
-
-**TIM:** Мой самый большой… круглый вопрос!
-
-**DIRECTOR:** Start on action, not logo. Logo sting may follow the opening hook, max 1.5 seconds.
-
-### SCENE 2 — THE QUESTION (0:17–0:38)
-
-**PICTURE:** In the garden workshop, a free bubble drifts between Mira and Tim. Pixel follows it with eyes only; Bublik sits, alert.
-
-**MIRA:** Почему мыльный пузырь круглый?
-
-**TIM:** А я сделаю квадратный!
-
-**BEEP:** Запускаю расчёт углов. Один… два… три… четыре!
-
-**PICTURE:** Beep projects a square outline around the bubble. It does not physically constrain the bubble.
-
-**MIRA:** Хорошая догадка. Давай проверим.
-
-### SCENE 3 — THE FRAME (0:38–1:10)
-
-**PICTURE:** Adult-supervised close-up. A ready-made bubble solution sits on a stable outdoor table. A square wand is dipped; a soap film spans the frame.
-
-**MIRA:** Смотри: плёнка держится на рамке. Поэтому сейчас её границы задаёт рамка.
-
-**TIM:** Значит, углы у нас есть!
-
-**BEEP:** Четыре угла подтверждены. Я доволен собой.
-
-**DIRECTOR:** Keep solution away from faces and eyes. No child handles or prepares concentrated ingredients. The adult is visibly present but not made the centre of the story.
-
-### SCENE 4 — RELEASE (1:10–1:42)
-
-**PICTURE:** The adult gently blows through the wand. A bubble grows from the film and detaches. Camera tracks the free bubble against a simple dark-green background; turn the camera enough to make its volume legible.
-
-**TIM:** Отпускаю!
-
-**SFX:** Gentle airy shimmer.
-
-**TIM:** Постой… А где углы?!
-
-**BEEP:** Проверяю рамку. Углы на месте. Пузырь улетел без них!
-
-**MIRA:** Плёнка больше не держится за рамку. Теперь пузырь свободный.
-
-### SCENE 5 — THE DISCOVERY (1:42–2:28)
-
-**PICTURE:** The bubble floats calmly. A clean graphic overlay shows its surface gently pulling taut. Transition to a clearly stylised explanatory model, not a literal microscopic view.
-
-**MIRA (VO):** Мыльная плёнка натянута. Поверхностное натяжение помогает ей уменьшать свою поверхность.
-
-**PICTURE:** Two simple shapes enclose the same illustrated amount of air: a lumpy shape and a sphere. A surface-area indicator becomes smaller for the sphere. No numbers or false precision.
-
-**MIRA (VO):** А если внутри один и тот же объём воздуха, шару нужна меньшая поверхность, чем другим таким же вместительным формам.
-
-**TIM:** Значит, свободному пузырю удобно быть шаром!
-
-**MIRA:** Именно. Поэтому маленький свободный пузырь обычно стремится стать почти круглым.
-
-**DIRECTOR:** The words “обычно” and “почти” matter. Do not animate an absolute law or claim every bubble is perfectly spherical.
-
-### SCENE 6 — NOT THE SAME REASON (2:28–2:58)
-
-**PICTURE:** A small bubble floats beside Beep’s holographic drawing of Earth. A visible graphic divider separates them.
-
-**BEEP:** А Земля тоже большой мыльный пузырь?
-
-**MIRA:** Нет! Планеты становятся почти круглыми главным образом из-за гравитации. Это совсем другая причина.
-
-**TIM:** Значит, похожая форма — а объяснения разные?
-
-**MIRA:** Точно!
-
-### SCENE 7 — TRY WITH AN ADULT (2:58–3:25)
-
-**PICTURE:** A simple three-beat montage: bubble on wand; bubble detached; bubble viewed from another angle. Show an adult nearby.
-
-**TIM:** Попробуй вместе со взрослым: посмотри на пузырь, пока он на рамке, а потом — когда он улетит.
-
-**MIRA:** Что изменилось? А что осталось таким же?
-
-**DIRECTOR:** Invite observation, not unsupervised solution-making. No instruction to run, climb, or use slippery indoor floors.
-
-### SCENE 8 — NEXT QUESTION (3:25–3:50)
-
-**PICTURE:** The bubble catches a rainbow glint. The colours ripple across Mira’s eyes. Beep scans it and displays a question mark.
-
-**TIM:** Подожди… Он же ещё и разноцветный!
-
-**MIRA:** А почему мыльные пузыри переливаются всеми цветами?
-
-**BEEP:** Новый вопрос принят!
-
-**PICTURE:** Series mark and episode number. Hold long enough to read; no end-screen dependency.
-
----
-
-## Performance and sound notes
-
-- Dialogue should sound curious, warm and conversational; avoid teacherly delivery.
-- Tim speaks first from excitement, then genuinely revises his idea.
-- Mira never mocks a wrong guess; she invites a test.
-- Beep's confident miscalculation is comic, but it never replaces the experiment.
-- Pixel and Bublik provide silent reaction beats; no extra dialogue is required.
-- Music supports discovery and leaves space around the key explanation.
-- Bubble pops are soft, not startling. No rapid flashing iridescence.
-
-## Scientific reviewer notes
-
-1. A free bubble at rest tends toward a sphere because surface tension minimises surface energy; for fixed volume, a sphere minimises area.
-2. The film attached to a square wand is constrained by the frame. The script does not claim that a detached bubble inherits the wand's outline.
-3. “Small”, “free”, “usually” and “almost” are deliberate qualifiers.
-4. Very large bubbles may flatten under their own weight; transient bubbles can deform due to airflow and motion.
-5. The explanatory close-up is an artistic model, not a direct microscopic photograph.
-6. Planetary roundness is a separate gravity-driven phenomenon.
-
-## Production checklist
-
-- [ ] Table read and timing pass (target 3:30–4:00).
-- [ ] Dialogue reviewed for age-appropriate comprehension.
-- [ ] Science review signed and dated.
-- [ ] Character model sheets and voice references approved.
-- [ ] Storyboard reconciled with the 8-scene structure.
-- [ ] Adult supervision visible in experiment shots.
-- [ ] Model visual clearly distinguished from literal footage.
-- [ ] Captions prepared from final recorded dialogue.
-- [ ] Rights and asset provenance recorded.
-
-**This is a screenplay draft. It is not a recorded voice track, finished animatic or completed episode.**
+# EP001 «Куда пропали углы?» — Сценарий v1.0.0 (архивная реконструкция)
+
+Episode ID: apo-chemu-001 (GEN-APO-001)
+Версия: 1.0.0 (реконструкция 2026-12-17) · Дата реконструкции: 2026-12-17; дата оригинала не сохранилась
+Аудитория: дети 4–10 лет со взрослым · Формат: 16:9 master, safe-area для 9:16-производных
+Статус: архивный документ; канонической версией является EPISODE_001_SCREENPLAY_v2.md (РШ-009); оригинал v1.0.0 не вошёл в архив v1.1, восстановлен из v2 до внесения драматургических функций и тайминга (РШ-017).
+
+Метод реконструкции (честно, РШ-003): сцены, реплики, кадры, строки SFX и режиссёрские пометки перенесены из канонической v2 дословно; удалены только строки «Драматургическая функция:» и тайминги в заголовках сцен. Служебные разделы v2 (сводка изменений, editorial lock, чек-лист записи) в архивную редакцию не переносятся: их принадлежность оригиналу v1.0.0 не установлена.
+
+## Сцены
+
+### Сцена 1 — «ЛОП!»
+**Кадр:** огромный радужный пузырь плывёт прямо на камеру. Тим наклоняется, выпучив глаза, рассматривает своё отражение. Пузырь мягко лопается; крошечная капля садится ему на нос.
+**SFX:** мягкий «плюп».
+**ТИМ:** Ой! Он был прямо здесь!
+**МИРА (за кадром):** Что именно было?
+**ТИМ:** Мой самый большой… круглый вопрос!
+**Режиссёр:** начинать с действия, не с логотипа; заставка допускается после хука, максимум 1,5 секунды.
+
+### Сцена 2 — «ВОПРОС»
+**Кадр:** садовая мастерская; свободный пузырь дрейфует между Мирой и Тимом. Пиксель следит за ним глазами; Бублик сидит настороже.
+**МИРА:** Почему мыльный пузырь круглый?
+**ТИМ:** А я сделаю квадратный!
+**БИП:** Запускаю расчёт углов. Один… два… три… четыре!
+**Кадр:** Бип проецирует квадратную рамку вокруг пузыря; проекция физически ничего не ограничивает.
+**МИРА:** Хорошая догадка. Давай проверим.
+
+### Сцена 3 — «РАМКА»
+**Кадр:** крупный план под присмотром взрослого. Готовый безопасный раствор на устойчивом уличном столе; квадратная рамка окунается — плёнка натягивается.
+**МИРА:** Смотри: плёнка держится на рамке. Поэтому сейчас её границы задаёт рамка.
+**ТИМ:** Значит, углы у нас есть!
+**БИП:** Четыре угла подтверждены. Я доволен собой.
+**Режиссёр:** раствор — далеко от лиц и глаз; ничего не готовят и не смешивают сами; взрослый видимо присутствует, но не в центре истории.
+
+### Сцена 4 — «ОТПУСКАНИЕ»
+**Кадр:** взрослый аккуратно дует через рамку; пузырь растёт и отделяется. Камера ведёт свободный пузырь на простом тёмно-зелёном фоне; поворот камеры даёт объём.
+**ТИМ:** Отпускаю!
+**SFX:** лёгкий воздушный шиммер.
+**ТИМ:** Постой… А где углы?!
+**БИП:** Проверяю рамку. Углы на месте. Пузырь улетел без них!
+**МИРА:** Плёнка больше не держится за рамку. Теперь пузырь свободный.
+
+### Сцена 5 — «ОТКРЫТИЕ»
+**Кадр:** пузырь плывёт спокойно; чистая графика показывает, как его поверхность натягивается. Переход в явно стилизованную пояснительную модель, не «микроскопическую съёмку».
+**МИРА (закадровый):** Мыльная плёнка натянута. Поверхностное натяжение помогает ей уменьшать свою поверхность.
+**Кадр:** две простые формы содержат одинаковый объём воздуха — комковатая и сфера; индикатор площади у сферы меньше. Без чисел и ложной точности. Подпись: «модель».
+**МИРА (закадровый):** А если внутри один и тот же объём воздуха, шару нужна меньшая поверхность, чем другим таким же вместительным формам.
+**ТИМ:** Значит, свободному пузырю удобно быть шаром!
+**МИРА:** Именно. Поэтому маленький свободный пузырь обычно стремится стать почти круглым.
+**Режиссёр:** слова «обычно» и «почти» принципиальны; не анимировать «абсолютный закон».
+
+### Сцена 6 — «НЕ ТА ЖЕ ПРИЧИНА»
+**Кадр:** рядом с Бипом плывёт маленький пузырь и его голографический рисунок Земли; между ними видимая графическая граница.
+**БИП:** А Земля тоже большой мыльный пузырь?
+**МИРА:** Нет! Планеты становятся почти круглыми главным образом из-за гравитации. Это совсем другая причина.
+**ТИМ:** Значит, похожая форма — а объяснения разные?
+**МИРА:** Точно!
+
+### Сцена 7 — «ПОПРОБУЙ СО ВЗРОСЛЫМ»
+**Кадр:** простой трёхтактный монтаж: пузырь на рамке; пузырь отделился; пузырь с другого ракурса. Рядом виден взрослый.
+**ТИМ:** Попробуй вместе со взрослым: посмотри на пузырь, пока он на рамке, а потом — когда он улетит.
+**МИРА:** Что изменилось? А что осталось таким же?
+**Режиссёр:** приглашение к наблюдению, не к самостоятельному смешиванию; никаких инструкций бежать, лазить или лить на пол.
+
+### Сцена 8 — «СЛЕДУЮЩИЙ ВОПРОС»
+**Кадр:** пузырь ловит радужный блик; цвета пробегают по отражению в глазах Миры. Бип сканирует и показывает знак вопроса.
+**ТИМ:** Подожди… Он же ещё и разноцветный!
+**МИРА:** А почему мыльные пузыри переливаются всеми цветами?
+**БИП:** Новый вопрос принят!
+**Кадр:** серия-марка и номер эпизода; держать достаточно долго для чтения; без зависимости от end-screen.
+
+## Научные пометки
+
+Совпадают с пометками канонической v2 (в v2 они указаны как «из v1.0.0»); согласованы с EPISODE_001_SCIENCE_CARD_v2.md.
+
+1. Свободный пузырь в покое стремится к сфере, потому что поверхностное натяжение минимизирует энергию поверхности; при фиксированном объёме сфера минимизирует площадь.
+2. Плёнка на рамке ограничена рамкой; сценарий не утверждает, что отделённый пузырь наследует форму рамки.
+3. «Малый», «свободный», «обычно», «почти» — намеренные квалификаторы.
+4. Очень крупные пузыри могут сплющиваться; мимолётные пузыри деформируются потоками воздуха.
+5. Пояснительный крупный план — художественная модель, не микроскопическая съёмка.
+6. Круглота планет — отдельное явление, причина — гравитация.
+
+Архивная версия: устарела, канон — v2.

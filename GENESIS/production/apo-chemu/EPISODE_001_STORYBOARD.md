@@ -1,129 +1,128 @@
-# «А ПОЧЕМУ?» — PILOT 01 STORYBOARD & ANIMATIC PLAN
+# EP001 «Куда пропали углы?» — Раскадровка (G3)
 
-Episode ID: apo-chemu-001-bubble-shape  
-Working title: «Куда пропали углы?»  
-Version: 1.0.0  
-Status: storyboard specification — artwork, voices and animatic NOT YET PRODUCED  
-Target runtime: 3:30–4:00  
-Audience: children watching with an adult  
-Production links: CHARACTER_BIBLE.md · VISUAL_BIBLE.md · YOUTUBE_LAUNCH_PACKAGE.md
+Episode ID: apo-chemu-001 (GEN-APO-001) · Версия: 1.0 · Дата: 2026-12-17
+Статус: G3-доказательство; согласована со сценарием v2 (EPISODE_001_SCREENPLAY_v2.md — источник таймингов, функций, реплик).
+Гардероб: WARDROBE_MATRIX_v1_1.md (EP001 сад/день — базовые комплекты садовой серии во всех сценах).
+Наука: EPISODE_001_SCIENCE_CARD_v2.md (claim-001…004, must-not-say).
+Формат: 16:9 master, safe-area для 9:16-производных. Язык: русский. Аудитория: 4–10 лет со взрослым.
 
-## 1. Editorial and science lock
+## Режиссёрские требования (сквозные, обязательны в каждой сцене)
 
-**Central question:** Why does a free soap bubble tend to become round?
+1. **Главный объект кадра крупный и читаемый с телевизора:** пузырь, рамка с плёнкой, лицо говорящего — всегда доминируют в кадре, без визуального мусора на фоне.
+2. **Safe-area (9:16-производные):** ключевые объекты, лица и реплично-значимая пластика — в центральной безопасной зоне; важное не по краям кадра.
+3. **Взрослый видимо присутствует** в опытных кадрах (сцены 3, 4, 7): руки/часть фигуры/силуэт в кадре, но не в центре истории.
+4. **Модель-графика Бипа (сцены 2, 5, 6)** отделена от «реальной» картинки отдельным стилем/слоем (явно стилизованная пояснительная модель, не «микроскопическая съёмка») и подписывается «модель».
+5. **Пузырь в сцене 4 ведётся камерой** на простом тёмно-зелёном фоне; лёгкий поворот камеры даёт объём.
+6. **Подписи и текст — на этапе вёрстки, не в арте:** включая подпись «модель», номер эпизода и серия-марку; в раскадровке помечаем место, не рисуем текст.
 
-**Child-facing answer:** A soap film pulls itself tight. For a given amount of air inside, a sphere encloses that air with the smallest surface area. So a free bubble tends to become round.
+Нумерация планов: Сцена.План (например, 3.2). Сводная нумерация всех планов эпизода — в PILOT_001_STORYBOARD_SHOTLIST.md.
 
-**Important boundary:** Do not say that every soap film is always spherical. A film stretched across a frame follows the frame's boundary. A free bubble, once released from the frame, tends toward a spherical shape. Air currents, motion, gravity in very large bubbles, and other conditions can alter the shape.
+---
 
-**Visual truth:** The molecular/film close-up is a MODEL, not a literal camera view. Use a clear visual transition and label it as an imagined scientific model. Do not depict molecules as coloured balls unless the visual is explicitly identified as a simplified model.
+### Сцена 1 — «ЛОП!» (0:00–0:17) · функция: хук
 
-**Demonstration:** Adult-supervised use of a commercial bubble solution and a square/rectangular bubble wand. The child observes the film on the frame and the detached bubble. Do not ask children to prepare chemicals, taste solution or blow toward eyes.
+Источник: сценарий v2, сцена 1 — серия начинается с действия, без заставки; главный визуальный образ (круглый радужный пузырь) и смеховая деталь (капля на носу).
 
-## 2. Cast and performance
+| № плана | Тип плана | Что в кадре | Реплика/SFX | Примечание режиссёра |
+|---|---|---|---|---|
+| 1.1 | Общий | Огромный радужный пузырь плывёт прямо на камеру над садовой мастерской; в плёнке — отражение сада и героев | SFX: тихое нарастание воздуха | Старт с действия, не с логотипа; пузырь — главный объект, в центральной safe-зоне; разводы крупные, медленные, без мерцания |
+| 1.2 | Крупный | Тим наклоняется к пузырю, выпучив глаза, рассматривает своё отражение (комический гримас-бит) | — | Лицо Тима и отражение в плёнке читаются с телевизора; нашивка-компас на худи видна |
+| 1.3 | Крупный (деталь) | Пузырь мягко лопается; крошечная капля садится Тиму на нос | SFX: мягкий «плюп» (не резкий хлопок) | Брызги — мягкие капли; ирисация в момент лопания без быстрого мерцания |
+| 1.4 | Крупный | Тим с каплей на носу; Мира входит голосом за кадром | ТИМ: «Ой! Он был прямо здесь!» / МИРА (за кадром): «Что именно было?» / ТИМ: «Мой самый большой… круглый вопрос!» | Заставка-переход после хука допускается максимум 1,5 с (сценарий v2); титры — на вёрстке |
 
-- Tim: impulsive experimenter; tries the square-bubble idea and admits surprise.
-- Mira: asks the central question and helps compare observations.
-- Beep: comic hypothesis machine; may be wrong without being ridiculed.
-- Pixel and Bublik: silent physical comedy only unless approved voice references exist.
+### Сцена 2 — «ВОПРОС» (0:17–0:38) · функция: постановка вопроса
 
-These are episode performance notes, not permanent personality canon. Final acting must follow approved character references and voice cards.
+Источник: сценарий v2, сцена 2 — ложная гипотеза Тима («сделаю квадратный») заводит интригу; никто не высмеивает догадку. Модель-графика Бипа — первый выход слоя «модель».
 
-## 3. Storyboard / timed shot list
+| № плана | Тип плана | Что в кадре | Реплика/SFX | Примечание режиссёра |
+|---|---|---|---|---|
+| 2.1 | Общий | Садовая мастерская; свободный пузырь дрейфует между Мирой и Тимом; Пиксель следит за ним глазами; Бублик сидит настороже | — | Силуэты всех участников (включая пузырь) читаются с телефона; главный объект — пузырь — в центральной safe-зоне |
+| 2.2 | Средний | Мира и Тим по разные стороны от дрейфующего пузыря | МИРА: «Почему мыльный пузырь круглый?» / ТИМ: «А я сделаю квадратный!» | Реплика Тима подана азартно и всерьёз; окружающие не смеются — интрига, не насмешка |
+| 2.3 | Средний (модель-план в реальной сцене) | Бип: «Запускаю расчёт углов…»; проекция квадратной рамки вокруг пузыря; проекция физически ничего не ограничивает — пузырь свободно выступает за линии | БИП: «Запускаю расчёт углов. Один… два… три… четыре!» | Модель-графика — отдельный слой, отличимый по стилю от «реальной» картинки; подпись «модель» — на вёрстке, не в арте; линии рамки не перекрывают safe-зону лиц |
+| 2.4 | Крупный/средний | Мира отвечает; реакционные биты Пикселя (уши) и Бублика (платок) | МИРА: «Хорошая догадка. Давай проверим.» | Монтажная склейка к опыту; Бублик молчалив (канон EP001) |
 
-| Shot | Time | Framing / action | Dialogue / sound | Purpose & production notes |
-|---|---:|---|---|---|
-| 01 | 0:00–0:06 | Extreme close-up: giant iridescent bubble fills frame; Tim's nose gently touches it; it pops. | POP. Tim: «Ой! А где он?» | Immediate visual hook. Keep pop soft, not startling. |
-| 02 | 0:06–0:17 | Wide workshop garden. Pixel tracks a drifting bubble; Bublik hops and misses. | Bublik yip; light comic rhythm. | Establish cast and playful world; no dangerous chasing near equipment. |
-| 03 | 0:17–0:29 | Medium two-shot: Mira watches a free bubble float. | Mira: «Почему пузырь круглый? Даже если мы хотим квадратный?» | State one clear question. |
-| 04 | 0:29–0:43 | Beep projects a comically square outline around a bubble; the outline wobbles. | Beep: «Расчёт готов: четыре угла!» | Hypothesis as play, not a factual answer. |
-| 05 | 0:43–1:00 | Close-up: adult-supervised hand dips a square wand into ready-made bubble solution; a flat film spans the frame. | Mira: «Смотри: плёнка пока держится за рамку». | Crucial distinction: bounded film follows frame. Avoid implying it is a free bubble. |
-| 06 | 1:00–1:15 | Tim gently blows through the wand; a bubble grows while connected to the film, then detaches and drifts. | Tim: «Отпускаю!» | One continuous readable action. Show adult supervision in staging. |
-| 07 | 1:15–1:28 | Detached bubble floats; camera tracks it. It appears round from the side; rotate view enough to show 3D volume. | Tim: «Углы… не полетели!» | Payoff. Avoid a 2D circle mistaken for a flat disc. |
-| 08 | 1:28–1:42 | Mira places square frame beside floating bubble; split composition: square boundary / free bubble. | Mira: «Рамка задаёт форму плёнке. А свободный пузырь уже сам выбирает форму». | Comparison resolves apparent contradiction. |
-| 09 | 1:42–1:58 | Beep tries to hold a square outline around the bubble; outline falls away like a harmless graphic. | Beep: «Значит, углы остались на рамке?» | Humour reinforces concept, not confuse physics. |
-| 10 | 1:58–2:17 | Transition into a stylised close-up of the film; graphic arrows show surface tightening uniformly. | Mira VO: «Мыльная плёнка натянута. Она стремится уменьшить свою поверхность». | MODEL. Explicitly signal imagined explanatory view. |
-| 11 | 2:17–2:34 | Simple graphic: same fixed volume represented first by an awkward shape, then sphere; surface-area indicator decreases. | Mira VO: «А шар может вместить тот же воздух, используя меньше поверхности». | Keep comparison qualitative; no unsupported numeric values. |
-| 12 | 2:34–2:48 | Return to characters. Tim looks at a small bubble, then a larger one. | Tim: «Получается, шар — удобная форма для свободного пузыря!» | Child restates idea in own words. |
-| 13 | 2:48–3:03 | Macro montage: soap bubble, dew drop, small foam bubbles. | Mira: «Похожие круглые формы встречаются и в природе. Но причины бывают разными». | Avoid claiming identical mechanism for every example. |
-| 14 | 3:03–3:17 | A planet appears as a drawing in Beep's projection; a clear “different reason” visual tag. | Beep: «А планеты тоже пузыри?» Mira: «Нет! У планет другая причина — гравитация». | Prevent false analogy. Do not imply planetary shape is surface tension. |
-| 15 | 3:17–3:31 | Safe home challenge card: compare bubble sizes with adult; observe shape from different angles. | Tim: «Попробуй с взрослым: какой формы свободный пузырь?» | No unsupervised solution preparation. |
-| 16 | 3:31–3:45 | Cast lineup; one bubble drifts upward and becomes a question mark silhouette. | Mira: «А почему пузыри переливаются всеми цветами?» | Next-episode hook; align episode order before publication. |
+### Сцена 3 — «РАМКА» (0:38–1:10) · функция: первый факт — плёнка следует за рамкой
 
-## 4. Dialogue-only draft
+Источник: сценарий v2, сцена 3 — «углы есть» (первая половина открытия, claim-003). Опытный кадр: взрослый видимо присутствует; раствор — готовый и безопасный.
 
-**Tim:** «Сделаю квадратный пузырь!»  
-**Mira:** «Подожди. Сначала посмотрим, что делает плёнка на рамке».  
-**Beep:** «Расчёт готов: четыре угла!»  
-**Tim:** «Дую… ещё… отпускаю!»  
-**Tim:** «Углы… не полетели!»  
-**Mira:** «Плёнка на рамке держится за её края. А свободный пузырь стремится стать шаром».  
-**Beep:** «Почему?»  
-**Mira:** «Плёнка натянута и стремится уменьшить свою поверхность. Шар вмещает тот же воздух с меньшей площадью поверхности».  
-**Tim:** «Значит, шар — удобная форма для свободного пузыря!»  
-**Beep:** «А планеты тоже пузыри?»  
-**Mira:** «Нет. Планеты становятся почти круглыми из-за гравитации. Это уже другая история».  
-**Tim:** «А почему пузырь цветной? Вот это загадка!»  
+| № плана | Тип плана | Что в кадре | Реплика/SFX | Примечание режиссёра |
+|---|---|---|---|---|
+| 3.1 | Общий | Устойчивый уличный стол; готовый безопасный раствор; взрослый рядом и ведёт опыт (руки, часть фигуры в кадре) | — | Взрослый видимо присутствует, но не в центре истории; раствор далеко от лиц и глаз; ничего не готовят и не смешивают сами (сценарий v2) |
+| 3.2 | Крупный (деталь) | Квадратная рамка окунается — плёнка натягивается; медленный радужный перелив | SFX: мягкое «пное» натяжения | Главный объект — плёнка в рамке — крупный и читаемый с телевизора; руки взрослого в кадре |
+| 3.3 | Крупный | Плёнка в рамке крупно: границы задаёт рамка, видны четыре угла | МИРА: «Смотри: плёнка держится на рамке. Поэтому сейчас её границы задаёт рамка.» | Углы рамки в центральной safe-зоне; без модельного слоя — чистая «реальная» картинка |
+| 3.4 | Крупный | Тим и Бип | ТИМ: «Значит, углы у нас есть!» / БИП: «Четыре угла подтверждены. Я доволен собой.» | Бип без проекции в этой сцене (модель-графика — только сцены 2, 5, 6); индикатор Бипа мягко подсвечен |
+| 3.5 | Средний | Реакция Пикселя (тянется шеей) и Бублика (платок колышется); взрослый в глубине кадра убирает рамку — мостик к сцене 4 | — | Короткая склейка-переход; животные молчаливы, реакция телом |
 
-## 5. Animatic instructions
+### Сцена 4 — «ОТПУСКАНИЕ» (1:10–1:42) · функция: поворот — пузырь отпущен и «улетел без углов»
 
-Create a rough timed edit before final character animation:
-- Use greybox boards or simple approved character placeholders; do not invent final character designs.
-- Record temporary scratch dialogue; mark it clearly as temp.
-- Include rough sound cues and pauses for observation.
-- Use the timing column as a first pass, then revise from a child-comprehension screening.
-- Keep the first clear question within 30 seconds.
-- Ensure every shot changes the information, action, scale or emotional beat; do not cut mechanically every few seconds.
-- Hold shots 10–11 long enough to understand the model.
-- Export a low-resolution review file with burn-in timecode and version ID.
-- Collect feedback separately for science accuracy, child comprehension, pacing, accessibility and production feasibility.
+Источник: сценарий v2, сцена 4 — вопрос обостряется. Опытный кадр: взрослый видимо присутствует; пузырь ведётся камерой на простом тёмно-зелёном фоне.
 
-## 6. Science review checklist
+| № плана | Тип плана | Что в кадре | Реплика/SFX | Примечание режиссёра |
+|---|---|---|---|---|
+| 4.1 | Крупный | Взрослый аккуратно дует через рамку; пузырь растёт на рамке | ТИМ: «Отпускаю!» | Взрослый видимо присутствует (руки, щёки, часть фигуры); дует взрослый, реплика Тима — драматический бит поверх действия; пузырь в центральной safe-зоне |
+| 4.2 | Крупный (деталь) | Пузырь отделяется от рамки | SFX: лёгкий воздушный шиммер | Отделение мягкое, без хлопка; момент отделения — чистый, без перекрытий |
+| 4.3 | Средний с ведением | Камера ведёт свободный пузырь на простом тёмно-зелёном фоне; лёгкий поворот камеры даёт объём | — | Фон — простой тёмно-зелёный (сценарий v2), никакого визуального мусора; пузырь крупный, читаемый с телевизора; движение камеры плавное |
+| 4.4 | Крупный | Тим вскидывается; Бип «проверяет рамку» | ТИМ: «Постой… А где углы?!» / БИП: «Проверяю рамку. Углы на месте. Пузырь улетел без них!» | Комический просчёт Бипа — без проекции (сцена 4 не входит в модельные 2, 5, 6); просчёт не заменяет эксперимент |
+| 4.5 | Средний | Мира поясняет; взрослый в глубине кадра; пузырь уплывает | МИРА: «Плёнка больше не держится за рамку. Теперь пузырь свободный.» | Переход к объяснению — мягкий; музыка оставляет пространство (сценарий v2, «Исполнение и звук») |
 
-- [ ] Free bubble and film attached to frame are clearly distinguished.
-- [ ] Surface tension is explained without anthropomorphising it as conscious choice.
-- [ ] Sphere/minimum-area claim is restricted to fixed enclosed volume and idealised free bubble conditions.
-- [ ] Planet shape is explicitly attributed to gravity, not surface tension.
-- [ ] Film close-up is labelled MODEL / visualisation.
-- [ ] No false claim that every bubble under all conditions is perfectly spherical.
-- [ ] No unsupported claim that dew drops and bubbles have precisely the same mechanism.
-- [ ] Sources checked by science editor before voice record.
+### Сцена 5 — «ОТКРЫТИЕ» (1:42–2:28) · функция: объяснение — модель минимальной площади
 
-## 7. Safety, accessibility and rights
+Источник: сценарий v2, сцена 5 — claim-001, claim-002; квалификаторы «обычно» и «почти» обязательны; переход в явно стилизованную пояснительную модель, не «микроскопическую съёмку».
 
-- Adult handles the bubble solution and equipment.
-- Use ready-made, child-appropriate bubble solution; do not drink; avoid eye contact; wash hands after use.
-- No running, climbing, electrical devices or slippery floor near solution.
-- Dialogue carries essential information; captions and sound effects are not the only carriers.
-- No flashing effects; avoid sudden loud pops.
-- All character art, voices, music, sound effects and fonts require rights/permission records.
-- Any real child voice/image requires appropriate guardian consent and privacy review.
+| № плана | Тип плана | Что в кадре | Реплика/SFX | Примечание режиссёра |
+|---|---|---|---|---|
+| 5.1 | Средний/общий | Пузырь плывёт спокойно; герои наблюдают; пауза-дыхание перед объяснением | — | Музыка убывает, оставляя пространство вокруг ключевого объяснения; пузырь в центральной safe-зоне |
+| 5.2 | Модель-план (стилизованная графика) | Поверхность пузыря натягивается: стилизованные стрелки стягивания по поверхности | МИРА (закадровый): «Мыльная плёнка натянута. Поверхностное натяжение помогает ей уменьшать свою поверхность.» | Явно стилизованная пояснительная модель, отдельный слой-стиль, контраст с «реальной» картинкой; подпись «модель» — на вёрстке, не в арте; без чисел и ложной точности |
+| 5.3 | Модель-план (стилизованная графика) | Две простые формы содержат одинаковый объём воздуха — комковатая и сфера; индикатор площади у сферы меньше | МИРА (закадровый): «А если внутри один и тот же объём воздуха, шару нужна меньшая поверхность, чем другим таким же вместительным формам.» | Без чисел; формы крупные, читаемые с телевизора; подпись «модель» — на вёрстке; не анимировать «абсолютный закон» |
+| 5.4 | Крупный | Тим с открытием | ТИМ: «Значит, свободному пузырю удобно быть шаром!» | Возврат в «реальную» картинку — визуальный контраст с модельными планами; читаемость эмоции с телевизора |
+| 5.5 | Средний | Мира закрепляет вывод; реакционные биты Пикселя и Бублика | МИРА: «Именно. Поэтому маленький свободный пузырь обычно стремится стать почти круглым.» | Квалификаторы «маленький», «обычно», «почти» принципиальны (научная карточка v2, must-not-say); пауза после реплики — зритель усваивает |
 
-## 8. Sources for science editor
+### Сцена 6 — «НЕ ТА ЖЕ ПРИЧИНА» (2:28–2:58) · функция: защита от обобщения
 
-1. University of Tennessee, “Surface tension”: https://labs.phys.utk.edu/mbreinig/phys221core/modules/m7/surface_tension.html — accessible explanation of surface tension and spherical bubbles.
-2. Cohen et al., “On the shape of giant soap bubbles,” PNAS (2017): https://pmc.ncbi.nlm.nih.gov/articles/PMC5347548/ — peer-reviewed discussion of spherical behaviour and limits for very large bubbles.
-3. University of Innsbruck, “On the Stability of Soap Bubbles and Liquid Drops”: https://www.uibk.ac.at/en/disc/blog/stability-of-soap-bubbles/ — explanation of equilibrium shape and surface energy.
+Источник: сценарий v2, сцена 6 — планеты округлы главным образом из-за гравитации (claim-004); границы применимости внутри драмы. Модель-графика Бипа — второй выход слоя «модель».
 
-## 9. Release gate
+| № плана | Тип плана | Что в кадре | Реплика/SFX | Примечание режиссёра |
+|---|---|---|---|---|
+| 6.1 | Средний (модель-план в реальной сцене) | Рядом с Бипом плывёт маленький пузырь и его голографический рисунок Земли; между ними видимая графическая граница | — | Голограмма Земли — отдельный модельный слой, отличный по стилю от «реального» пузыря; подпись «модель» — на вёрстке; граница между пузырём и Землёй явно читается, чтобы причины не смешивались (claim-004) |
+| 6.2 | Крупный | Бип задаёт наивный вопрос | БИП: «А Земля тоже большой мыльный пузырь?» | Вопрос-ловушка подан комически; индикатор Бипа в центральной safe-зоне |
+| 6.3 | Средний | Мира разделяет причины | МИРА: «Нет! Планеты становятся почти круглыми главным образом из-за гравитации. Это совсем другая причина.» | «Главным образом» — обязательный квалификатор (claim-004); ритм реплики энергичный, не «лекционный» |
+| 6.4 | Крупный | Тим и Мира закрывают мысль | ТИМ: «Значит, похожая форма — а объяснения разные?» / МИРА: «Точно!» | Короткий закрывающий бит; склейка к трёхтактному приглашению сцены 7 |
 
-This is a board/animatic specification, not a finished episode. Before release:
-- science editor signs off the final dialogue and visuals;
-- art direction checks on-model characters and approved style;
-- safety review signs off the demonstration;
-- rights records are complete;
-- final edit, audio mix, captions, thumbnail and platform audience settings are checked;
-- Made for Kids designation is decided by channel owner using current YouTube guidance.
+### Сцена 7 — «ПОПРОБУЙ СО ВЗРОСЛЫМ» (2:58–3:25) · функция: перенос в жизнь
 
-## 10. Definition of Done
+Источник: сценарий v2, сцена 7 — приглашение зрителю к наблюдению (петля действия), без самостоятельной работы с раствором; простой трёхтактный монтаж.
 
-- [ ] All 16 shots boarded.
-- [ ] Scratch dialogue recorded and timed.
-- [ ] Animatic exported with timecode.
-- [ ] Science review passed.
-- [ ] Child comprehension review completed with appropriate adult/guardian process.
-- [ ] Character and style references resolved.
-- [ ] Safety and rights checks passed.
-- [ ] Final production estimate approved.
+| № плана | Тип плана | Что в кадре | Реплика/SFX | Примечание режиссёра |
+|---|---|---|---|---|
+| 7.1 | Крупный | Такт 1: пузырь на рамке; рядом виден взрослый (плечо, руки в кадре) | ТИМ: «Попробуй вместе со взрослым: посмотри на пузырь, пока он на рамке, а потом — когда он улетит.» | Взрослый видимо присутствует; приглашение к наблюдению, не к самостоятельному смешиванию; никаких инструкций бежать, лазить или лить на пол (сценарий v2) |
+| 7.2 | Средний | Такт 2: пузырь отделился и летит | — | Тот же свет и место, другой момент — сравнение читается; пузырь в центральной safe-зоне |
+| 7.3 | Крупный/средний | Такт 3: пузырь с другого ракурса | МИРА: «Что изменилось? А что осталось таким же?» | Вопрос повисает: пауза не зажата — зритель успевает подумать; склейка к макро-блику сцены 8 |
 
-**Current status:** storyboard specification drafted; no artwork, animatic, voice recording or finished video is claimed to exist.
+### Сцена 8 — «СЛЕДУЮЩИЙ ВОПРОС» (3:25–3:50) · функция: хвост-хук на EP002 и серия-марка
+
+Источник: сценарий v2, сцена 8 — хук на EP002 («Почему мыльный пузырь переливается цветами?», интерференция), петля возврата зрителя; серия-марка и номер эпизода.
+
+| № плана | Тип плана | Что в кадре | Реплика/SFX | Примечание режиссёра |
+|---|---|---|---|---|
+| 8.1 | Крупный (деталь) | Пузырь ловит радужный блик; цвета медленно пробегают по отражению в глазах Миры | SFX: тихий звонкий акцент | Ирисация медленная, без быстрого мерцающего блика (сценарий v2); глаз крупно, читаем с телевизора |
+| 8.2 | Крупный | Тим замечает | ТИМ: «Подожди… Он же ещё и разноцветный!» | Интонация удивления, не «реплики из учебника» |
+| 8.3 | Средний | Мира формулирует новый вопрос; Бип сканирует и показывает знак вопроса | МИРА: «А почему мыльные пузыри переливаются всеми цветами?» / БИП: «Новый вопрос принят!» | Знак вопроса Бипа — модельная графика выходного бита, отличима по стилю; хук согласован с EP002 (сценарий v2, «Что изменилось к v2», п. 5) |
+| 8.4 | Серия-марка | Марочное полотно: знак вопроса + номер эпизода; выход из бита 8.3 | Музыка: финальный акцент марки | Марка выходит за конец ядра и держится в блоке 3:50–4:20 достаточно долго для чтения; без зависимости от end-screen (сценарий v2); весь текст марки — на вёрстке, не в арте |
+
+---
+
+## Проверка G3 (чек-лист)
+
+Статус честно: раскадровка — текстовое G3-доказательство (планы, композиция, функции, тайминги); рисованных панелей/аниматика нет — это вход в следующие ворота, не готовые кадры.
+
+- [x] **Визуальная концепция** — 8 сцен раскадрованы по функциям сценария v2; главный объект каждого кадра крупный и читаемый с телевизора (пометки в таблицах планов).
+- [x] **Гардероб по WARDROBE_MATRIX_v1_1** — EP001 сад/день: базовые комплекты садовой серии у всех пятерых во всех сценах; смен комплектов и временных состояний нет (одна погодно-временная полоса).
+- [x] **Модель/реальность различены** — модель-планы Бипа (2.3, 5.2, 5.3, 6.1) выведены в отдельный слой-стиль, физически отделены от «реальной» картинки; подпись «модель» назначена на этап вёрстки, не в арте.
+- [ ] **Силуэты читаются на телефоне** — проверка выполняется на модельных листах персонажей; листы поданы на утверждение со статусом **PROPOSED (ЗАМ-003)** — не утверждены, пункт остаётся открытым до sign-off.
+- [x] **Safe-area (9:16-производные)** — ключевые объекты и лица в центральной безопасной зоне во всех планах.
+- [x] **Взрослый видимо присутствует** в опытных кадрах — сцены 3 (3.1, 3.2, 3.5), 4 (4.1, 4.5), 7 (7.1); не в центре истории.
+- [x] **Пузырь сцены 4 ведётся камерой** на простом тёмно-зелёном фоне (план 4.3) — фон чистый, объём за счёт мягкого поворота камеры.
+- [x] **Подписи и текст — на этапе вёрстки, не в арте** — «модель», серия-марка, номер эпизода помечены местом, не рисуются в раскадровке.
+- [x] **Научные границы соблюдены в визуале** — claim-001…004 покрываются планами; must-not-say не нарушены: нет «абсолютного закона», нет «идеально круглого», планеты разделены с пузырём графической границей.
+
+Открытые позиции для следующих ворот: утверждение модельных листов (PROPOSED, ЗАМ-003) → G3 полный sign-off; сборка аниматика — вход G5 (см. PILOT_001_ANIMATIC_TIMING.md).
