@@ -1,0 +1,35 @@
+{
+  "episode_id": "GEN-APO-001",
+  "marketing_title_ru": "Куда пропали углы?",
+  "series": "А ПОЧЕМУ?",
+  "format": "animated_educational_episode",
+  "version": "0.1.0",
+  "status": "production_draft",
+  "canonical_subject": "soap_film_and_free_bubble_shape",
+  "assets": {
+    "script": "PILOT_001_SCRIPT.md",
+    "storyboard_shotlist": "PILOT_001_STORYBOARD_SHOTLIST.md",
+    "audio_cue_sheet": "PILOT_001_AUDIO_CUE_SHEET.md",
+    "science_safety_review": "PILOT_001_SCIENCE_SAFETY_REVIEW.md"
+  },
+  "approvals": {
+    "science": "pending",
+    "safety": "pending",
+    "education": "pending",
+    "direction": "pending",
+    "animation": "pending",
+    "audio_rights": "pending",
+    "platform": "pending"
+  },
+  "deliverables": {
+    "animatic": "not_created",
+    "final_master_16_9": "not_created",
+    "shorts_9_16": "not_created",
+    "captions": "not_created",
+    "thumbnail": "not_created",
+    "music_stems": "not_created",
+    "dialogue_stems": "not_created",
+    "effects_stems": "not_created"
+  },
+  "release_blocked_until_all_required_approvals": true
+}
