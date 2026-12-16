@@ -47,14 +47,28 @@ add("V01 обязательные артефакты", "FAIL" if missing else "P
     "нет файлов: " + ", ".join(missing) if missing else f"{len(required)}/{len(required)} на месте")
 
 # V02 — научные карточки: каждое утверждение имеет Доказательство и Границы
-for card in ("EPISODE_001_SCIENCE_CARD.md", "EPISODE_003_SCIENCE_CARD.md"):
-    text = read(BASE / card)
+# (два допустимых формата: блоки «### CLAIM-…» со строками «Доказательство:»/«Границы применимости:»
+#  или таблица «Утверждения серии» со заполненными столбцами «Источник» и «Границы применимости»)
+def card_claims(text):
+    """→ (количество, список проблем)"""
+    problems = []
     blocks = re.split(r"^### ", text, flags=re.M)[1:]
     claim_blocks = [b for b in blocks if b.startswith("CLAIM-")]
-    bad = [b.split("\n")[0] for b in claim_blocks
-           if "Доказательство:" not in b or "Границы применимости:" not in b]
-    add(f"V02 карточка {card}", "FAIL" if (not claim_blocks or bad) else "PASS",
-        f"утверждений {len(claim_blocks)}" + (f", без доказательства/границ: {bad}" if bad else ", у всех есть доказательство и границы"))
+    for b in claim_blocks:
+        if "Доказательство:" not in b or "Границы применимости:" not in b:
+            problems.append(b.split("\n")[0] + " (блок без Доказательства/Границ)")
+    rows = re.findall(r"^\|\s*claim-\d+\s*\|(.+)\|\s*$", text, flags=re.M)
+    has_table_header = ("| Источник" in text and "Границы применимости |" in text)
+    for r in rows:
+        cells = [c.strip() for c in r.split("|")]
+        if not has_table_header or len(cells) < 4 or any(not c for c in cells):
+            problems.append(f"строка {cells[0][:16] if cells else '?'} (таблица без источника/границ)")
+    return len(claim_blocks) + len(rows), problems
+
+for card in ("EPISODE_001_SCIENCE_CARD.md", "EPISODE_003_SCIENCE_CARD.md"):
+    n, bad = card_claims(read(BASE / card))
+    add(f"V02 карточка {card}", "FAIL" if (n == 0 or bad) else "PASS",
+        f"утверждений {n}" + (f", без доказательства/границ: {bad}" if bad else ", у всех есть доказательство и границы"))
 
 # V03 — структура сценария EP003 + запрещённые утверждения
 sc = read(BASE / "EPISODE_003_SCREENPLAY.md")
@@ -69,7 +83,8 @@ add("V03 сценарий EP003: структура и must-not-say", "FAIL" if 
 try:
     j3 = json.loads(read(BASE / "episodes/apo-chemu-003.json"))
     card3 = read(BASE / "EPISODE_003_SCIENCE_CARD.md")
-    n_claims_card = len(re.findall(r"^### CLAIM-", card3, flags=re.M))
+    n_claims_card = (len(re.findall(r"^### CLAIM-", card3, flags=re.M))
+                     + len(re.findall(r"^\|\s*claim-\d+\s*\|", card3, flags=re.M)))
     ok_claims = len(j3.get("scientific_claims", [])) == n_claims_card
     ok_chars = set(j3.get("characters", [])) == {"tim", "mira", "beep", "pixel", "bublik"}
     add("V04 JSON(003) ↔ карточка", "PASS" if (ok_claims and ok_chars) else "FAIL",
@@ -106,16 +121,20 @@ for f in ("episodes/apo-chemu-001.json", "episodes/apo-chemu-003.json"):
 add("V05 приёмки не обходятся", "FAIL" if issues else "PASS",
     "; ".join(issues) if issues else "готовых артефактов без подписанных ворот нет")
 
-# V06 — математика дорожной карты
+# V06 — математика дорожной карты (таблица «Блок | Оценка % | Вес %»)
 rm = read(BASE / "ROADMAP_v1.1.md")
-rows = re.findall(r"\|\s*([^|]+)\|\s*(\d+)%[^|]*\|\s*(\d+)%", rm)
+rows = re.findall(r"\|\s*([^|]+)\|\s*(\d+)%\s*\|\s*(\d+)%", rm)
 total = sum(int(p) / 100 * int(w) / 100 for _, p, w in rows) * 100
 m = re.search(r"~(\d+(?:[.,]\d+)?)%", rm)
 declared = float(m.group(1).replace(",", ".")) if m else None
-diff = abs(total - declared) if declared is not None else None
-verdict = "PASS" if (declared is not None and len(rows) >= 6 and diff <= 5) else "FAIL"
-add("V06 проценты дорожной карты", verdict,
-    f"блоков {len(rows)}, расчёт {total:.2f}%, декларация ~{declared}%, расхождение {diff:.2f} п.п. (допуск 5)")
+if not rows or declared is None:
+    add("V06 проценты дорожной карты", "FAIL",
+        f"не найдены строки «оценка % + вес %» ({len(rows)} шт) или декларация «~NN%» — дорожная карта не согласована с валидатором")
+else:
+    diff = abs(total - declared)
+    verdict = "PASS" if (len(rows) >= 6 and diff <= 5) else "FAIL"
+    add("V06 проценты дорожной карты", verdict,
+        f"блоков {len(rows)}, расчёт {total:.2f}%, декларация ~{declared}%, расхождение {diff:.2f} п.п. (допуск 5)")
 
 # V07 — непрерывность гардероба между сериями
 anchors = ["бирюзовый худи", "жёлтая куртка", "фиолетовый рюкзак", "графитовая шерсть",

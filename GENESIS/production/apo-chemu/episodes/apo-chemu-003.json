@@ -1,36 +1,111 @@
 {
-  "schema_version": "1.0.0",
-  "project": "GENESIS",
-  "channel": "А ПОЧЕМУ?",
-  "episode_id": "apo-chemu-003",
-  "canonical_id": "GEN-APO-003",
-  "production_alias": "SPM-002",
-  "title": "Почему небо голубое?",
-  "status": "science_screenplay_draft",
-  "duration_target_seconds": 240,
-  "audience": {"primary": "children", "age_range": "4-8", "core_age_range": "5-7", "made_for_kids_review_required": true},
-  "core_question": "Почему днём небо голубое, а вечером может стать оранжевым?",
-  "learning_goal": "Связать цвет неба с рассеянием солнечного света в воздухе: короткие сине-голубые волны рассеиваются сильнее; закат — тот же механизм на длинном пути света. Различать рассеяние, дисперсию призмы и интерференцию как разные механизмы.",
-  "scientific_claims": [
-    {"claim_id": "claim-001", "text": "Белый солнечный свет состоит из разных цветов; призма разделяет его в спектр.", "status": "editorial_review_required"},
-    {"claim_id": "claim-002", "text": "Воздух рассеивает солнечный свет, и коротковолновая сине-голубая часть рассеивается сильнее, поэтому днём небо выглядит голубым.", "status": "editorial_review_required"},
-    {"claim_id": "claim-003", "text": "Небо не фиолетовое, потому что в солнечном свете фиолетового меньше, глаз к нему менее чувствителен и часть поглощается в верхней атмосфере.", "status": "editorial_review_required"},
-    {"claim_id": "claim-004", "text": "При низком солнце свет идёт длинным путём через атмосферу: короткие волны рассеиваются по дороге, до наблюдателя доходят преимущественно красные и оранжевые.", "status": "editorial_review_required"},
-    {"claim_id": "claim-005", "text": "Между звёздами космос выглядит чёрным, потому что рассеивать свет там нечему: нет плотной атмосферы.", "status": "editorial_review_required"}
-  ],
-  "characters": ["tim", "mira", "beep", "pixel", "bublik"],
-  "deliverables": [
-    {"asset_id": "apo-chemu-003-master", "format": "16:9", "type": "episode", "status": "planned"},
-    {"asset_id": "apo-chemu-003-short-a", "format": "9:16", "type": "short", "status": "planned"},
-    {"asset_id": "apo-chemu-003-short-b", "format": "9:16", "type": "short", "status": "planned"},
-    {"asset_id": "apo-chemu-003-short-c", "format": "9:16", "type": "short", "status": "planned"}
-  ],
-  "safety": {"adult_supervision_required": true, "never_look_at_the_sun": true, "prism_held_by_adult_only": true, "spectrum_projected_onto_shaded_surface": true, "toy_glasses_are_not_sun_protection": true, "no_sky_reflection_ocean_claim": true},
-  "continuity": {
-    "follows": "GEN-APO-002",
-    "hook_from_previous": "EP02 seed: «поймать свет: отражение при другом угле и освещении» — продолжаем световую линию другим механизмом (рассеяние, не интерференция)",
-    "next_episode_question": "Почему космос между звёздами выглядит чёрным?"
+ "schema_version": "1.0.0",
+ "project": "GENESIS",
+ "channel": "А ПОЧЕМУ?",
+ "episode_id": "apo-chemu-003",
+ "canonical_id": "GEN-APO-003",
+ "production_alias": "SPM-002",
+ "title": "Почему небо голубое?",
+ "status": "science_screenplay_draft",
+ "duration_target_seconds": 240,
+ "audience": {
+  "primary": "children",
+  "age_range": "4-8",
+  "core_age_range": "5-7",
+  "made_for_kids_review_required": true
+ },
+ "core_question": "Почему днём небо голубое, а вечером может стать оранжевым?",
+ "learning_goal": "Связать цвет неба с рассеянием солнечного света в воздухе: короткие сине-голубые волны рассеиваются сильнее; закат — тот же механизм на длинном пути света. Различать рассеяние, дисперсию призмы и интерференцию как разные механизмы.",
+ "scientific_claims": [
+  {
+   "claim_id": "claim-001",
+   "text": "Белый солнечный свет состоит из разных цветов; призма разделяет его в спектр.",
+   "status": "editorial_review_required"
   },
-  "science_card": "EPISODE_003_SCIENCE_CARD.md",
-  "acceptance": {"science_review": false, "safety_review": false, "character_reference_review": false, "subtitle_review": false, "device_playback_review": false, "rights_and_licenses_review": false}
+  {
+   "claim_id": "claim-002",
+   "text": "Воздух рассеивает солнечный свет, и коротковолновая сине-голубая часть рассеивается сильнее, поэтому днём небо выглядит голубым.",
+   "status": "editorial_review_required"
+  },
+  {
+   "claim_id": "claim-003",
+   "text": "Небо не фиолетовое, потому что в солнечном свете фиолетового меньше, глаз к нему менее чувствителен и часть поглощается в верхней атмосфере.",
+   "status": "editorial_review_required"
+  },
+  {
+   "claim_id": "claim-004",
+   "text": "При низком солнце свет идёт длинным путём через атмосферу: короткие волны рассеиваются по дороге, до наблюдателя доходят преимущественно красные и оранжевые.",
+   "status": "editorial_review_required"
+  },
+  {
+   "claim_id": "claim-005",
+   "text": "Между звёздами космос выглядит чёрным, потому что рассеивать свет там нечему: нет плотной атмосферы.",
+   "status": "editorial_review_required"
+  },
+  {
+   "claim_id": "claim-006",
+   "text": "Небо воспринимается голубым, а не фиолетовым, потому что Солнце излучает больше энергии как синий свет, чем как фиолетовый, часть фиолетового поглощается верхними слоями атмосферы, а глаз чувствительнее к синему (в кадр включается только по решению научного редактора).",
+   "status": "editorial_review_required",
+   "sources": [
+    "NOAA/NWS weather.gov «Why Is the Sky Blue?» (открыто 2026-12-17)",
+    "physics FAQ UC Riverside, «Why not violet?» (открыто 2026-12-17)"
+   ],
+   "boundaries": "Для детей — «три причины вместе», без физиологии колбочек и цифр длин волн"
+  }
+ ],
+ "characters": [
+  "tim",
+  "mira",
+  "beep",
+  "pixel",
+  "bublik"
+ ],
+ "deliverables": [
+  {
+   "asset_id": "apo-chemu-003-master",
+   "format": "16:9",
+   "type": "episode",
+   "status": "planned"
+  },
+  {
+   "asset_id": "apo-chemu-003-short-a",
+   "format": "9:16",
+   "type": "short",
+   "status": "planned"
+  },
+  {
+   "asset_id": "apo-chemu-003-short-b",
+   "format": "9:16",
+   "type": "short",
+   "status": "planned"
+  },
+  {
+   "asset_id": "apo-chemu-003-short-c",
+   "format": "9:16",
+   "type": "short",
+   "status": "planned"
+  }
+ ],
+ "safety": {
+  "adult_supervision_required": true,
+  "never_look_at_the_sun": true,
+  "prism_held_by_adult_only": true,
+  "spectrum_projected_onto_shaded_surface": true,
+  "toy_glasses_are_not_sun_protection": true,
+  "no_sky_reflection_ocean_claim": true
+ },
+ "continuity": {
+  "follows": "GEN-APO-002",
+  "hook_from_previous": "EP02 seed: «поймать свет: отражение при другом угле и освещении» — продолжаем световую линию другим механизмом (рассеяние, не интерференция)",
+  "next_episode_question": "Почему космос между звёздами выглядит чёрным?"
+ },
+ "science_card": "EPISODE_003_SCIENCE_CARD.md",
+ "acceptance": {
+  "science_review": false,
+  "safety_review": false,
+  "character_reference_review": false,
+  "subtitle_review": false,
+  "device_playback_review": false,
+  "rights_and_licenses_review": false
+ }
 }

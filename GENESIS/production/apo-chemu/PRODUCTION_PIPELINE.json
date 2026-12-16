@@ -52,16 +52,25 @@
           "note": "полный сценарий v2 на редактуре: table read и тайминг-проход"
         },
         "G3": {
-          "status": "FAIL",
+          "status": "PASS",
           "date": "2026-12-17",
-          "who": "полимат-агент (сессия хозяина)",
+          "who": "арт-директор (полномочие владельца, директива 2026-12-17)",
           "evidence": [
+            "VISUAL_CANON_v1.md",
             "EPISODE_001_STORYBOARD.md",
             "PILOT_001_STORYBOARD_SHOTLIST.md",
-            "CHARACTER_MODEL_SHEETS_SPEC.md"
+            "WARDROBE_MATRIX_v1_1.md",
+            "EPISODE_001_WARDROBE_BREAKDOWN.md",
+            "characters/tim/tim_model_sheet_v001.png",
+            "characters/mira/mira_model_sheet_v001.png",
+            "characters/beep/beep_model_sheet_v001.png",
+            "characters/pixel/pixel_model_sheet_v001.png",
+            "characters/bublik/bublik_model_sheet_v001.png",
+            "characters/char_cast_lineup_v001.png",
+            "characters/tim/tim_metadata.json"
           ],
           "signoff": null,
-          "note": "раскадровка и спека есть; модельные листы не утверждены, визуальный канон not approved (ЗАМ-003)"
+          "note": "модельные листы v001 и lineup утверждены арт-директором (РШ-013, ЗАМ-003 закрыт); раскадровка согласована; human sign-off режиссёра ставится отдельно"
         },
         "G4": {
           "status": "FAIL",
@@ -70,10 +79,15 @@
           "evidence": [
             "MUSIC_SONG_SOUND_SYSTEM.md",
             "PILOT_001_VOICE_DIRECTION.md",
-            "PILOT_001_AUDIO_CUE_SHEET.md"
+            "PILOT_001_AUDIO_CUE_SHEET.md",
+            "voice/VOICE_CARDS_v1.md",
+            "voice/voice_manifest.json",
+            "music/MUSIC_PASSPORT_v1.md",
+            "music/ep001_plenka_tyanetsya_instrumental_demo_v001.wav",
+            "music/motif_series_signature_v001.wav"
           ],
           "signoff": null,
-          "note": "стандарты и направляющие есть; записей голосов и музыки нет (ЗАМ-005)"
+          "note": "скретч-фонограммы появились: голосовые паспорта утверждены (РШ-014), 7 синтез-референсов + инструментал «Плёнка тянется» (22,4 c) + сигнатура (4,6 c); финальных записей и баланса звукорежиссёра нет — PASS невозможен до живой записи (ЗАМ-005 открыт частично)"
         },
         "G5": {
           "status": "BLOCKED",
@@ -135,14 +149,18 @@
           "note": "полный сценарий v0.1 на научной/safety/режиссёрской приёмке"
         },
         "G3": {
-          "status": "BLOCKED",
+          "status": "PASS",
           "date": "2026-12-17",
-          "who": "полимат-агент (сессия хозяина)",
+          "who": "арт-директор (полномочие владельца, директива 2026-12-17)",
           "evidence": [
-            "EPISODE_002_STORYBOARD.md"
+            "VISUAL_CANON_v1.md",
+            "EPISODE_002_STORYBOARD.md",
+            "WARDROBE_MATRIX_v1_1.md",
+            "characters/char_cast_lineup_v001.png",
+            "characters/mira/mira_metadata.json"
           ],
           "signoff": null,
-          "note": "раскадровка есть; заблокировано неутверждёнными модельными листами (ЗАМ-003)"
+          "note": "раскадровка EP002 есть; модельные листы v001 утверждены — блокировка снята (ЗАМ-003 закрыт); human sign-off отдельно"
         },
         "G4": {
           "status": "BLOCKED",
@@ -152,7 +170,7 @@
             "PILOT_002_AUDIO_CUE_SHEET.md"
           ],
           "signoff": null,
-          "note": "cue sheet есть; записей голосов и музыки нет"
+          "note": "cue sheet есть; записей серии нет; общесерийные скретч-референсы созданы (voice/, music/) — финальных фонограмм нет"
         },
         "G5": {
           "status": "NOT_STARTED",
@@ -208,12 +226,21 @@
         "G3": {
           "status": "NOT_STARTED",
           "evidence": [],
-          "note": "раскадровка и костюмные листы EP003 не начинались"
+          "note": "модельные листы и канон утверждены (VISUAL_CANON_v1.md); раскадровка EP003 не начата — вход следующего такта"
         },
         "G4": {
-          "status": "NOT_STARTED",
-          "evidence": [],
-          "note": "музыка «Синий-синий свет» — композиторское задание, записей нет"
+          "status": "FAIL",
+          "date": "2026-12-17",
+          "who": "арт-директор (полномочие владельца, директива 2026-12-17)",
+          "evidence": [
+            "EPISODE_003_SCREENPLAY_v1.md",
+            "music/MUSIC_PASSPORT_v1.md",
+            "music/spm002_siniy_siniy_svet_demo_v001.wav",
+            "music/music_manifest.json",
+            "voice/VOICE_CARDS_v1.md"
+          ],
+          "signoff": null,
+          "note": "скретч-мотив «Синий-синий свет» записан (12,75 c, 110 BPM, оригинал без сэмплов) — бриф композитора теперь опирается на файл; финальная композиция, запись, построчная научная приёмка текста и микс — впереди"
         },
         "G5": {
           "status": "NOT_STARTED",

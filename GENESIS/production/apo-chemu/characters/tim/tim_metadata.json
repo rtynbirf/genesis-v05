@@ -1,0 +1,38 @@
+{
+ "character_id": "tim",
+ "display_name": "Тим",
+ "version": "0.1.0",
+ "status": "approved (арт-директор, 2026-12-17; VISUAL_CANON_v1.md)",
+ "source_reference": [
+  "VISUAL_CANON_v1.md",
+  "WARDROBE_MATRIX_v1_1.md",
+  "CHARACTER_MODEL_SHEETS_SPEC.md"
+ ],
+ "asset_file": "characters/tim/tim_model_sheet_v001.png",
+ "asset_sha256": "495e544f073da428300770d0dcae1589ec1419331e9d11fa690110c59dea5587",
+ "asset_size_px": "1344x768",
+ "palette": {
+  "hoodie": "#2EC4B6",
+  "compass_patch": "#FFFFFF",
+  "jeans": "#3A506B",
+  "sneakers": "#EF476F",
+  "skin": "#F2C9A4",
+  "hair": "#8A5A3B",
+  "eyes": "#5B3A29"
+ },
+ "proportion_scale": "~3.5 головы; lineup 1.00",
+ "age_presentation": "7 лет (презентация, не реальный возраст)",
+ "signature": "нашивка-компас = «ищет направление вопроса»",
+ "voice_ref": "chuichui (voice/VOICE_CARDS_v1.md)",
+ "known_drift": "",
+ "pending_for_v002": [
+  "оборот вида сзади",
+  "expression-ряд",
+  "action-позы",
+  "mouth/фонемы"
+ ],
+ "approved_by": [
+  "арт-директор проекта (полномочие владельца, директива 2026-12-17)"
+ ],
+ "approval_date": "2026-12-17"
+}

@@ -1,0 +1,38 @@
+{
+ "character_id": "mira",
+ "display_name": "Мира",
+ "version": "0.1.0",
+ "status": "approved (арт-директор, 2026-12-17; VISUAL_CANON_v1.md)",
+ "source_reference": [
+  "VISUAL_CANON_v1.md",
+  "WARDROBE_MATRIX_v1_1.md",
+  "CHARACTER_MODEL_SHEETS_SPEC.md"
+ ],
+ "asset_file": "characters/mira/mira_model_sheet_v001.png",
+ "asset_sha256": "71645cf543e19f4a5ced5ec42d5ad8b892198f0ec5bb2b8a34928be971bc7dd4",
+ "asset_size_px": "1344x768",
+ "palette": {
+  "jacket": "#FFD166",
+  "reflect_strips": "#E8E8E8",
+  "backpack": "#7B5EA7",
+  "leggings": "#3A506B",
+  "skin": "#E8B48C",
+  "hair": "#4A2E1F",
+  "eyes": "#3B2A20"
+ },
+ "proportion_scale": "~3.7 головы; lineup 1.06",
+ "age_presentation": "8 лет",
+ "signature": "полевой набор исследователя, петля лупы на рюкзаке",
+ "voice_ref": "tongtong",
+ "known_drift": "",
+ "pending_for_v002": [
+  "оборот вида сзади",
+  "expression-ряд",
+  "action-позы",
+  "mouth/фонемы"
+ ],
+ "approved_by": [
+  "арт-директор проекта (полномочие владельца, директива 2026-12-17)"
+ ],
+ "approval_date": "2026-12-17"
+}

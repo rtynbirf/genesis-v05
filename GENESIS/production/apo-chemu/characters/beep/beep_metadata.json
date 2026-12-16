@@ -1,0 +1,35 @@
+{
+ "character_id": "beep",
+ "display_name": "Бип",
+ "version": "0.1.0",
+ "status": "approved (арт-директор, 2026-12-17; VISUAL_CANON_v1.md)",
+ "source_reference": [
+  "VISUAL_CANON_v1.md",
+  "WARDROBE_MATRIX_v1_1.md",
+  "CHARACTER_MODEL_SHEETS_SPEC.md"
+ ],
+ "asset_file": "characters/beep/beep_model_sheet_v001.png",
+ "asset_sha256": "7b0dcdd561f835426e22f776173d187dbd0b30fd61d064481793087f15d73d2a",
+ "asset_size_px": "1344x768",
+ "palette": {
+  "body": "#F4F6F7",
+  "indicator": "#2EC4B6",
+  "glow": "#6FE3FF",
+  "face_screen": "#1B2A33"
+ },
+ "proportion_scale": "корпус ~45 см, парит 10–20 см; lineup 0.42",
+ "age_presentation": "n/a (робот)",
+ "signature": "бирюзовый индикатор; проекции — отдельный VFX-слой",
+ "voice_ref": "kazi",
+ "known_drift": "lineup v001 показывает ноги — канон: ховер; фикс v002",
+ "pending_for_v002": [
+  "оборот вида сзади",
+  "expression-ряд",
+  "action-позы",
+  "mouth/фонемы"
+ ],
+ "approved_by": [
+  "арт-директор проекта (полномочие владельца, директива 2026-12-17)"
+ ],
+ "approval_date": "2026-12-17"
+}

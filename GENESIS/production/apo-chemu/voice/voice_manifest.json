@@ -1,0 +1,80 @@
+{
+ "schema": "genesis-voice-samples",
+ "version": "1.0.0",
+ "date": "2026-12-17",
+ "status": "СКРЭТЧ-РЕФЕРЕНС КАСТИНГА — не финальные фонограммы (правило РШ-003)",
+ "rights": "полностью синтетические голоса платформы; клонирования реальных голосов нет; финальная запись — живая озвучка по PILOT_001_VOICE_DIRECTION.md",
+ "known_limits": "kazi растягивает темп ~3x (Бип); chuichui медленнее естественного (Тим); tongtong/xiaochen — темп близок к норме. Для финала — живые актёры.",
+ "samples": [
+  {
+   "file": "voice/samples/tim_01_kvadrat.wav",
+   "character": "tim",
+   "tts_voice": "chuichui",
+   "line": "А я сделаю квадратный!",
+   "source": "EP001, сцена 2",
+   "duration_s": 3.02,
+   "format": "wav 24000 Hz mono",
+   "sha256": "3853a9ed959c4eae19745a8b113d599175d4139b71711ae6a49212822a439ac8"
+  },
+  {
+   "file": "voice/samples/tim_02_gde_ugly.wav",
+   "character": "tim",
+   "tts_voice": "chuichui",
+   "line": "Отпускаю! Постой, а где углы?",
+   "source": "EP001, сцена 4",
+   "duration_s": 3.82,
+   "format": "wav 24000 Hz mono",
+   "sha256": "c640b127c87da871e3eb495ce4fb12348e4bc76b40d3429974a01c2f050651bf"
+  },
+  {
+   "file": "voice/samples/mira_01_vopros.wav",
+   "character": "mira",
+   "tts_voice": "tongtong",
+   "line": "Почему мыльный пузырь круглый?",
+   "source": "EP001, сцена 2",
+   "duration_s": 4.12,
+   "format": "wav 24000 Hz mono",
+   "sha256": "419d2cbef73cafbc8e6d830186d2fb20b566dc4bb8a05b6db2244efd0eb95395"
+  },
+  {
+   "file": "voice/samples/mira_02_proverim.wav",
+   "character": "mira",
+   "tts_voice": "tongtong",
+   "line": "Хорошая догадка. Давай проверим.",
+   "source": "EP001, сцена 2",
+   "duration_s": 4.54,
+   "format": "wav 24000 Hz mono",
+   "sha256": "f5e81bbc4666a645d0955a178c1ca7648bb2cdecbe9618ca7c9d5312b39972b1"
+  },
+  {
+   "file": "voice/samples/beep_01_raschet.wav",
+   "character": "beep",
+   "tts_voice": "kazi",
+   "line": "Запускаю расчёт углов. Один, два, три, четыре!",
+   "source": "EP001, сцена 2",
+   "duration_s": 19.22,
+   "format": "wav 24000 Hz mono",
+   "sha256": "83e2ca4760605c5d4977c22b79980484c337a8545b18e3822f334d5d3f6a11c3"
+  },
+  {
+   "file": "voice/samples/beep_02_ramka.wav",
+   "character": "beep",
+   "tts_voice": "kazi",
+   "line": "Проверяю рамку. Углы на месте. Пузырь улетел без них!",
+   "source": "EP001, сцена 4",
+   "duration_s": 20.02,
+   "format": "wav 24000 Hz mono",
+   "sha256": "945ad2823560398d6457d877021db7a63eb479f9848bb916ca397078358264ca"
+  },
+  {
+   "file": "voice/samples/narrator_01_nebo.wav",
+   "character": "narrator",
+   "tts_voice": "xiaochen",
+   "line": "Почему небо голубое?",
+   "source": "серия-загадка EP003",
+   "duration_s": 2.66,
+   "format": "wav 24000 Hz mono",
+   "sha256": "e8ab27e79dc2687d8f45e6a425e0a567e857ea820e73294d9f067e9ad0f5a334"
+  }
+ ]
+}

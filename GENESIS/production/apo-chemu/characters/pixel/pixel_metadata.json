@@ -1,0 +1,35 @@
+{
+ "character_id": "pixel",
+ "display_name": "Пиксель",
+ "version": "0.1.0",
+ "status": "approved (арт-директор, 2026-12-17; VISUAL_CANON_v1.md)",
+ "source_reference": [
+  "VISUAL_CANON_v1.md",
+  "WARDROBE_MATRIX_v1_1.md",
+  "CHARACTER_MODEL_SHEETS_SPEC.md"
+ ],
+ "asset_file": "characters/pixel/pixel_model_sheet_v001.png",
+ "asset_sha256": "647492785c0704c2732edc280730b6849589f35995486aef10107ef47a0abae6",
+ "asset_size_px": "1344x768",
+ "palette": {
+  "fur": "#4A4A55",
+  "muzzle_chest": "#9A9AA8",
+  "collar": "#57CC99",
+  "eyes": "#6FAE5C"
+ },
+ "proportion_scale": "в холке ~28 см; lineup 0.25",
+ "age_presentation": "n/a (кот)",
+ "signature": "графитовая шерсть + зелёный ошейник; молчаливые реакции",
+ "voice_ref": "невербальный",
+ "known_drift": "",
+ "pending_for_v002": [
+  "оборот вида сзади",
+  "expression-ряд",
+  "action-позы",
+  "mouth/фонемы"
+ ],
+ "approved_by": [
+  "арт-директор проекта (полномочие владельца, директива 2026-12-17)"
+ ],
+ "approval_date": "2026-12-17"
+}

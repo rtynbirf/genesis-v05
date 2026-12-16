@@ -1,0 +1,35 @@
+{
+ "character_id": "bublik",
+ "display_name": "Бублик",
+ "version": "0.1.0",
+ "status": "approved (арт-директор, 2026-12-17; VISUAL_CANON_v1.md)",
+ "source_reference": [
+  "VISUAL_CANON_v1.md",
+  "WARDROBE_MATRIX_v1_1.md",
+  "CHARACTER_MODEL_SHEETS_SPEC.md"
+ ],
+ "asset_file": "characters/bublik/bublik_model_sheet_v001.png",
+ "asset_sha256": "779e345a0b37c10b3c32a8f4fbe77eaf441e96b607938e2f2588314e8f1ddf5a",
+ "asset_size_px": "1344x768",
+ "palette": {
+  "fur": "#F5EBDC",
+  "ears": "#E8D5B5",
+  "bandana": "#F77F00",
+  "eyes": "#3B2A20"
+ },
+ "proportion_scale": "в холке ~30 см; lineup 0.27",
+ "age_presentation": "n/a (пёс)",
+ "signature": "оранжевый платок; висячие круглые уши",
+ "voice_ref": "невербальный",
+ "known_drift": "",
+ "pending_for_v002": [
+  "оборот вида сзади",
+  "expression-ряд",
+  "action-позы",
+  "mouth/фонемы"
+ ],
+ "approved_by": [
+  "арт-директор проекта (полномочие владельца, директива 2026-12-17)"
+ ],
+ "approval_date": "2026-12-17"
+}

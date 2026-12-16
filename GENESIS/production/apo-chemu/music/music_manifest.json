@@ -1,0 +1,30 @@
+{
+ "schema": "genesis-music-demos",
+ "version": "1.0.0",
+ "date": "2026-12-17",
+ "status": "СКРЭТЧ-ДЕМО оригинальной композиции агента — задание композитору живое, не готовый финал (РШ-003, D-004)",
+ "rights": "оригинальное сочинение, синтез из простых гармоник numpy; без сэмплов, без цитирования существующих мелодий",
+ "demos": [
+  {
+   "file": "music/motif_series_signature_v001.wav",
+   "title": "сигнатура серии",
+   "duration_s": 4.6,
+   "format": "wav 44100 Hz mono 16-bit",
+   "sha256": "33b5a2903dc2ef8bf04720bcbdffb3ef5713f3c6ab9fafc570c32562983c78f4"
+  },
+  {
+   "file": "music/spm002_siniy_siniy_svet_demo_v001.wav",
+   "title": "«Синий-синий свет» EP003",
+   "duration_s": 12.75,
+   "format": "wav 44100 Hz mono 16-bit",
+   "sha256": "b5e07f128714c8eb3d6cd24a5dfa2a17543f4d28aff2a70587507048ba9f5f8e"
+  },
+  {
+   "file": "music/ep001_plenka_tyanetsya_instrumental_demo_v001.wav",
+   "title": "«Плёнка тянется» EP001",
+   "duration_s": 22.43,
+   "format": "wav 44100 Hz mono 16-bit",
+   "sha256": "95ff1993de38a8db714022afbf6bd704a675cc453925dd4e36aca8186b9c2c72"
+  }
+ ]
+}
