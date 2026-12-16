@@ -13,7 +13,7 @@
 
 | ФАЙЛОВ | ПАПОК | КОММИТОВ | ОБНОВЛЕНО | РЕЛИЗОВ |
 |---:|---:|---:|---|---:|
-| 80 | 13 | 179 | 2026-12-16 | 1 |
+| 343 | 29 | 188 | 2026-12-16 | 1 |
 <!--ФОРЖ:ПАСПОРТ:КОНЕЦ-->
 
 # GENESIS v0.5 — Operator Genesis + неподвижная точка
@@ -66,5 +66,8 @@ python3 test_v05.py            # 31 тест
 - **Дорожная карта серии:** [GENESIS/production/apo-chemu/ROADMAP_v1.1.md](GENESIS/production/apo-chemu/ROADMAP_v1.1.md) — статусы со ссылками на файлы и пересчётом процентов.
 - **Реестр решений:** [GENESIS/production/apo-chemu/REGISTRY.md](GENESIS/production/apo-chemu/REGISTRY.md) — ничего не исправляется молча.
 - **Валидатор:** `python3 GENESIS/production/apo-chemu/PRODUCTION_VALIDATOR.py` — наличие артефактов, научные карточки, честность приёмок, гардероб, математика карты.
+- **Визуальный канон (утверждён):** [GENESIS/production/apo-chemu/VISUAL_CANON_v1.md](GENESIS/production/apo-chemu/VISUAL_CANON_v1.md) — стиль, палитра HEX, пропорции; модельные листы и lineup — в `characters/`.
+- **Голос и музыка (скретч-фонограммы):** `voice/VOICE_CARDS_v1.md` + `music/MUSIC_PASSPORT_v1.md` — паспорта утверждены, 7 синтез-референсов и 3 демо лежат файлами; финал — живая запись.
+- **Nauka_Prompts_Pack v1.0:** `nauka_prompts_pack/` — «100 учёных + 100 теорем»: каталоги, 200 промпт-карточек A/A2/B, 5 стартовых экранов, MANIFEST.sha256 (218 файлов); пересчитывается по файлам, а не по заявлениям.
 
 <!--ФОРЖ:ПОДВАЛ-->
