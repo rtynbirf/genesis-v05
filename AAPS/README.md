@@ -44,6 +44,7 @@ AAPS не является частью конкретного мультсер�
 | Compositing Intelligence & Visual Effects | [VFX-018](research/VFX-018_compositing_intelligence_visual_effects.md) | Исследовательская концепция |
 | Facial & Emotional Intelligence | [FE-014](research/FE-014_facial_animation_emotional_intelligence.md) | Исследовательская концепция |
 | Character Rigging & Performance Intelligence | [CA-019](research/CA-019_character_rigging_performance_intelligence.md) | Исследовательская концепция |
+| Character Acting & Behavioral Intelligence | [ACT-020](research/ACT-020_character_acting_behavioral_intelligence.md) | Исследовательская концепция |
 
 ## Связь с существующей архитектурой
 
