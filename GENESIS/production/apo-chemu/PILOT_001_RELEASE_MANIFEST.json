@@ -3,33 +3,80 @@
   "marketing_title_ru": "Куда пропали углы?",
   "series": "А ПОЧЕМУ?",
   "format": "animated_educational_episode",
-  "version": "0.1.0",
-  "status": "production_draft",
+  "version": "1.0.0-g6-build",
+  "status": "g6_built_pending_human_acceptance",
   "canonical_subject": "soap_film_and_free_bubble_shape",
+  "build": {
+    "builder_script": "scripts/gen_ep001_final.py",
+    "builder_sha256": "SEE_SHA256SUMS_release",
+    "date": "2026-12-17",
+    "reproducible": true,
+    "source_of_truth": "де-факто партитура фонограммы аниматика G5 (animatic_scratch_v1), восстановлена нормализованной взаимной корреляцией 27 дублей; тайминги планов — PILOT_001_STORYBOARD_SHOTLIST.md v1.0"
+  },
   "assets": {
-    "script": "PILOT_001_SCRIPT.md",
+    "script": "EPISODE_001_SCREENPLAY_v2.md",
     "storyboard_shotlist": "PILOT_001_STORYBOARD_SHOTLIST.md",
     "audio_cue_sheet": "PILOT_001_AUDIO_CUE_SHEET.md",
-    "science_safety_review": "PILOT_001_SCIENCE_SAFETY_REVIEW.md"
+    "science_safety_review": "PILOT_001_SCIENCE_SAFETY_REVIEW.md",
+    "animatic": "assets/video/ep001/animatic_scratch_v1.mp4"
   },
-  "approvals": {
+  "deliverables": {
+    "final_mix": {
+      "file": "assets/release/ep001/ep001_final_mix_v1.wav",
+      "status": "built_technical",
+      "note": "260,0 с; голос 27 дублей + подложка (сцены 2–5) + SFX + джингл + сигнатура серии; линейный догейн до −16 LUFS (пик-лимит 0,985)"
+    },
+    "stems": {
+      "dialogue": "assets/release/ep001/stems/dialogue_stem_v1.wav",
+      "music": "assets/release/ep001/stems/music_stem_v1.wav",
+      "effects": "assets/release/ep001/stems/effects_stem_v1.wav",
+      "status": "built_technical",
+      "note": "стемы — синтетического происхождения по РШ-016, человеческий sign-off звукорежиссёра не поставлен"
+    },
+    "captions": {
+      "file": "assets/release/ep001/ep001_captions_ru_v1.srt",
+      "status": "built_technical",
+      "note": "культы из фактических окон дублей; длинные реплики (v16, v20, v23 — при необходимости) разбиты по предложениям"
+    },
+    "final_master_16_9": {
+      "file": "assets/release/ep001/ep001_master_16x9_v1.mp4",
+      "status": "built_technical",
+      "note": "1920x1080, 25 fps, H.264 yuv420p + AAC 192 кбит/с 48 кГц; 260 с; собран скриптом из существующих артефактов"
+    },
+    "shorts_9_16": {
+      "files": [
+        "assets/release/ep001/ep001_shorts_9x16_full_v1.mp4",
+        "assets/release/ep001/ep001_shorts_9x16_hook_v1.mp4",
+        "assets/release/ep001/ep001_shorts_9x16_discovery_v1.mp4"
+      ],
+      "status": "built_technical",
+      "note": "полная 9:16 + две нарезки (хук 0:00–0:38; поворот+открытие 1:10–2:28); собраны из одного оригинала мастера; субтитры впечёны"
+    },
+    "animatic": {
+      "file": "assets/video/ep001/animatic_scratch_v1.mp4",
+      "status": "created",
+      "note": "расхождение реестра устранено: аниматик существует (G5 PASS), старое значение not_created было ошибкой манифеста"
+    },
+    "thumbnail": {
+      "status": "not_created",
+      "note": "честно: обложка выпуска не создана — отдельный арт-такт"
+    }
+  },
+  "acceptance": {
     "science": "pending",
     "safety": "pending",
     "education": "pending",
     "direction": "pending",
     "animation": "pending",
     "audio_rights": "pending",
-    "platform": "pending"
+    "platform": "pending",
+    "human_signoffs_note": "человеческие приёмки не подделываются: просмотр мастера на телефоне и десктопе, made_for_kids review, sign-off звукорежиссёра — до G6 PASS"
   },
-  "deliverables": {
-    "animatic": "not_created",
-    "final_master_16_9": "not_created",
-    "shorts_9_16": "not_created",
-    "captions": "not_created",
-    "thumbnail": "not_created",
-    "music_stems": "not_created",
-    "dialogue_stems": "not_created",
-    "effects_stems": "not_created"
+  "provenance": {
+    "rights": "вся фонограмма — самородная (РШ-016): TTS платформы и синтез простых гармоник проекта; визуал — процедурный рендер scripts/gen_ep001_final.py по канону VISUAL_CANON_v1.md; клонирования и сэмплы сторонних источников не используются",
+    "gates_doc": "PRODUCTION_GATES_G0_G7.md",
+    "registry": "REGISTRY.md",
+    "acceptance_report": "PILOT_001_G6_ACCEPTANCE.md"
   },
   "release_blocked_until_all_required_approvals": true
 }
