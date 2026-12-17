@@ -41,7 +41,7 @@ GENESIS gate order is not automatically an AAPS cycle graph. No cycle-to-gate ma
 
 The inspected manifest has three products and eight gate slots per product. The previously checked aggregate across all products was 24 gate records, with 15 PASS, 1 BLOCKED and 8 NOT_STARTED. This is a source-state snapshot only; it is not an AAPS completion percentage and does not establish human signoff.
 
-For `apo-chemu-001`, the current manifest snapshot records G0–G4 as PASS, G5 as BLOCKED, and G6–G7 as NOT_STARTED. The other product gate statuses must be read from the manifest at the pinned blob before any further claims are made; the machine-readable graph therefore leaves those arrays unresolved rather than guessing.
+Exact source states at the pinned manifest blob are recorded in the machine-readable graph: `apo-chemu-001` = PASS ×6, BLOCKED at G6, NOT_STARTED at G7; `apo-chemu-002` = PASS ×5 then NOT_STARTED ×3; `apo-chemu-003` = PASS ×4 then NOT_STARTED ×4. Across all products: 15 PASS, 1 BLOCKED, 8 NOT_STARTED.
 
 ## 6. Machine-readable baseline
 
