@@ -251,8 +251,8 @@
   "known_discrepancies": [
     {
       "artifact_id": "genesis.ep001.final-mix",
-      "issue": "Release manifest refers to builder script as scripts/gen_ep001_final.py relative to GENESIS/production/apo-chemu, but the inspected repository tree places the script at repository-root scripts/gen_ep001_final.py.",
-      "resolution": "Record both declared and observed locations; require manifest path reconciliation before reproducible-build claim is accepted."
+      "issue": "Release manifest records builder_script as scripts/gen_ep001_final.py without declaring path base. Repository tree confirms the script exists at repository-root scripts/gen_ep001_final.py; it does not exist under GENESIS/production/apo-chemu/scripts/.",
+      "resolution": "Treat the field as repository-root-relative only after the manifest contract explicitly says so; otherwise path resolution remains ambiguous. The script's presence alone does not prove a clean reproducible build."
     }
   ],
   "limitations": [
