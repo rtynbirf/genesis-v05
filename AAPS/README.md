@@ -60,6 +60,7 @@ AAPS не является частью конкретного мультсер�
 | Runtime Verification & First End-to-End Integration (Wave 7) | [AAPS-MI-007](research/AAPS-MI-007_runtime_verification_first_end_to_end_integration.md) | GENESIS manifest 3×8 gate contract checked; COMMONS pinned to full commit; adapter metadata-loss corrected; clean-checkout runtime remains open |
 | Production Dependency Graph & Cross-System Data Flow (Wave 8) | [AAPS-MI-008](research/AAPS-MI-008_production_dependency_graph_cross_system_data_flow.md) | Provenance-labelled partial AAPS dependency graph and exact GENESIS 3×8 gate snapshot; namespaces separate; no execution authority or fabricated durations |
 | Artifact Ownership & Interface Contract Mapping (Wave 9) | [AAPS-MI-009](research/AAPS-MI-009_artifact_ownership_interface_contract_mapping.md) | Scoped GENESIS episode-001 artifact catalog with producer/consumer/custodian/approval boundaries; source provenance and unresolved AAPS cycle mappings retained |
+| AAPS Cycle Contract Gap Analysis (Wave 10) | [AAPS-MI-010](research/AAPS-MI-010_cycle_contract_gap_analysis.md) | Cycle-to-artifact names and known responsibilities reconciled against MI-009; exact canonical schemas, optionality, validation and AAPS↔GENESIS mappings remain explicitly unresolved |
 
 ## Связь с существующей архитектурой
 
@@ -75,9 +76,12 @@ AAPS не является частью конкретного мультсер�
 - `README.md` — паспорт AAPS и навигация.
 - `DECISIONS.md` — журнал архитектурных решений.
 - `research/` — исследовательские досье и доказательная база.
-- `architecture/` — утверждённые архитектурные спецификации (пока не заполнено).
-- `cycles/` — спецификации циклов после сверки реестра (пока не заполнено).
-- `integrations/` — адаптеры конкретных производств (пока не заполнено).
+- `architecture/` — архитектурные baseline и графы; исполняемая производственная схема пока не утверждена.
+- `contracts/` — evidence-labelled каталоги артефактов и интерфейсных границ.
+- `cycles/` — спецификации циклов после сверки полного реестра (пока не заполнено).
+- `integrations/genesis/` — read-only нормализатор наблюдений GENESIS; не меняет исходный pipeline и не подтверждает signoff.
+- `integrations/commons_taskgraph/` — read-only адаптер к закреплённой версии COMMONS; анализирует только явно переданный граф, не исполняет задачи и не утверждает выпуск.
+- `tools/` — валидаторы реконструированных реестров и контрактов.
 
 ## Правило обновления
 
