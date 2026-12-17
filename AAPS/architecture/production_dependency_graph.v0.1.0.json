@@ -1,0 +1,339 @@
+{
+  "schema": "aaps.production-dependency-graph",
+  "schema_version": "0.1.0",
+  "graph_id": "aaps-cross-system-dependency-baseline",
+  "created_at": "2026-12-17",
+  "mode": "evidence_labeled_dependency_only",
+  "execution_authority": false,
+  "scheduling_enabled": false,
+  "duration_policy": "unknown_unless_explicitly_sourced",
+  "source_registry": {
+    "path": "AAPS/registry/AAPS-MCR-REC-001_master_cycle_registry_reconstruction_2026-12-17.md",
+    "blob_sha": "8542eab247b2503a0b8251b771e0295f65503361",
+    "authority": "partial_reconstruction_from_accepted_chat_decisions"
+  },
+  "source_genesis": {
+    "path": "GENESIS/production/apo-chemu/PRODUCTION_PIPELINE.json",
+    "blob_sha": "6dde1ad9ed1020e8a4b739859092e610586bef7a",
+    "schema": "genesis-production-pipeline",
+    "version": "1.5"
+  },
+  "nodes": [
+    {
+      "id": "C11",
+      "namespace": "AAPS_CYCLE",
+      "kind": "cycle",
+      "status": "UNKNOWN",
+      "duration": null
+    },
+    {
+      "id": "C12",
+      "namespace": "AAPS_CYCLE",
+      "kind": "cycle",
+      "status": "ACCEPTED_LOCKED",
+      "duration": null
+    },
+    {
+      "id": "C13",
+      "namespace": "AAPS_CYCLE",
+      "kind": "cycle",
+      "status": "ACCEPTED_LOCKED",
+      "duration": null
+    },
+    {
+      "id": "C14",
+      "namespace": "AAPS_CYCLE",
+      "kind": "cycle",
+      "status": "ACCEPTED",
+      "duration": null
+    },
+    {
+      "id": "F28",
+      "namespace": "AAPS_CYCLE",
+      "kind": "cycle",
+      "status": "REGISTERED_REPORTED",
+      "duration": null
+    },
+    {
+      "id": "C16",
+      "namespace": "AAPS_CYCLE",
+      "kind": "cycle",
+      "status": "ACCEPTED_LOCKED",
+      "duration": null
+    },
+    {
+      "id": "C17",
+      "namespace": "AAPS_CYCLE",
+      "kind": "cycle",
+      "status": "ACCEPTED",
+      "duration": null
+    },
+    {
+      "id": "I74",
+      "namespace": "AAPS_CYCLE",
+      "kind": "cycle",
+      "status": "ACCEPTED_LOCKED",
+      "duration": null
+    },
+    {
+      "id": "I75",
+      "namespace": "AAPS_CYCLE",
+      "kind": "cycle",
+      "status": "ACCEPTED_LOCKED",
+      "duration": null
+    },
+    {
+      "id": "apo-chemu-001",
+      "namespace": "GENESIS_PRODUCT",
+      "kind": "production_product",
+      "duration": null
+    },
+    {
+      "id": "apo-chemu-002",
+      "namespace": "GENESIS_PRODUCT",
+      "kind": "production_product",
+      "duration": null
+    },
+    {
+      "id": "apo-chemu-003",
+      "namespace": "GENESIS_PRODUCT",
+      "kind": "production_product",
+      "duration": null
+    },
+    {
+      "id": "G0",
+      "namespace": "GENESIS_GATE",
+      "kind": "project_gate",
+      "duration": null
+    },
+    {
+      "id": "G1",
+      "namespace": "GENESIS_GATE",
+      "kind": "project_gate",
+      "duration": null
+    },
+    {
+      "id": "G2",
+      "namespace": "GENESIS_GATE",
+      "kind": "project_gate",
+      "duration": null
+    },
+    {
+      "id": "G3",
+      "namespace": "GENESIS_GATE",
+      "kind": "project_gate",
+      "duration": null
+    },
+    {
+      "id": "G4",
+      "namespace": "GENESIS_GATE",
+      "kind": "project_gate",
+      "duration": null
+    },
+    {
+      "id": "G5",
+      "namespace": "GENESIS_GATE",
+      "kind": "project_gate",
+      "duration": null
+    },
+    {
+      "id": "G6",
+      "namespace": "GENESIS_GATE",
+      "kind": "project_gate",
+      "duration": null
+    },
+    {
+      "id": "G7",
+      "namespace": "GENESIS_GATE",
+      "kind": "project_gate",
+      "duration": null
+    }
+  ],
+  "edges": [
+    {
+      "from": "C11",
+      "to": "C12",
+      "relation": "dependency_or_constraint",
+      "evidence_class": "reported_predecessor",
+      "confidence": "source_reconstructed",
+      "execution_semantics": "not_authorized"
+    },
+    {
+      "from": "C11",
+      "to": "C13",
+      "relation": "dependency_or_constraint",
+      "evidence_class": "reported_predecessor",
+      "confidence": "source_reconstructed",
+      "execution_semantics": "not_authorized"
+    },
+    {
+      "from": "C12",
+      "to": "C14",
+      "relation": "dependency_or_constraint",
+      "evidence_class": "accepted_high_level_sequence",
+      "confidence": "source_reconstructed",
+      "execution_semantics": "not_authorized"
+    },
+    {
+      "from": "C13",
+      "to": "C14",
+      "relation": "dependency_or_constraint",
+      "evidence_class": "accepted_high_level_sequence",
+      "confidence": "source_reconstructed",
+      "execution_semantics": "not_authorized"
+    },
+    {
+      "from": "C14",
+      "to": "F28",
+      "relation": "dependency_or_constraint",
+      "evidence_class": "accepted_high_level_sequence",
+      "confidence": "source_reconstructed",
+      "execution_semantics": "not_authorized"
+    },
+    {
+      "from": "C12",
+      "to": "F28",
+      "relation": "dependency_or_constraint",
+      "evidence_class": "reported_F28_input",
+      "confidence": "source_reconstructed",
+      "execution_semantics": "not_authorized"
+    },
+    {
+      "from": "C13",
+      "to": "F28",
+      "relation": "dependency_or_constraint",
+      "evidence_class": "reported_F28_input",
+      "confidence": "source_reconstructed",
+      "execution_semantics": "not_authorized"
+    },
+    {
+      "from": "C14",
+      "to": "F28",
+      "relation": "dependency_or_constraint",
+      "evidence_class": "reported_F28_input",
+      "confidence": "source_reconstructed",
+      "execution_semantics": "not_authorized"
+    },
+    {
+      "from": "I74",
+      "to": "F28",
+      "relation": "dependency_or_constraint",
+      "evidence_class": "reported_F28_input",
+      "confidence": "source_reconstructed",
+      "execution_semantics": "not_authorized"
+    },
+    {
+      "from": "I75",
+      "to": "F28",
+      "relation": "dependency_or_constraint",
+      "evidence_class": "reported_F28_input",
+      "confidence": "source_reconstructed",
+      "execution_semantics": "not_authorized"
+    },
+    {
+      "from": "C17",
+      "to": "F28",
+      "relation": "dependency_or_constraint",
+      "evidence_class": "reported_F28_input",
+      "confidence": "source_reconstructed",
+      "execution_semantics": "not_authorized"
+    },
+    {
+      "from": "I74",
+      "to": "C16",
+      "relation": "dependency_or_constraint",
+      "evidence_class": "accepted_visual_constraint",
+      "confidence": "source_reconstructed",
+      "execution_semantics": "not_authorized"
+    },
+    {
+      "from": "I75",
+      "to": "C16",
+      "relation": "dependency_or_constraint",
+      "evidence_class": "accepted_visual_constraint",
+      "confidence": "source_reconstructed",
+      "execution_semantics": "not_authorized"
+    },
+    {
+      "from": "C12",
+      "to": "C16",
+      "relation": "dependency_or_constraint",
+      "evidence_class": "accepted_composition_before_visual_embodiment",
+      "confidence": "source_reconstructed",
+      "execution_semantics": "not_authorized"
+    },
+    {
+      "from": "C16",
+      "to": "C17",
+      "relation": "dependency_or_constraint",
+      "evidence_class": "accepted_visual_truth_handoff",
+      "confidence": "source_reconstructed",
+      "execution_semantics": "not_authorized"
+    }
+  ],
+  "gate_instances": [
+    {
+      "product_id": "apo-chemu-001",
+      "gate_ids": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7"
+      ],
+      "source_statuses": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "BLOCKED",
+        "NOT_STARTED",
+        "NOT_STARTED"
+      ]
+    },
+    {
+      "product_id": "apo-chemu-002",
+      "gate_ids": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7"
+      ],
+      "source_statuses": null
+    },
+    {
+      "product_id": "apo-chemu-003",
+      "gate_ids": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7"
+      ],
+      "source_statuses": null
+    }
+  ],
+  "namespace_rules": [
+    "AAPS cycle IDs and GENESIS product/gate IDs are distinct namespaces.",
+    "GENESIS G0-G7 ordering is not asserted as a universal AAPS cycle DAG.",
+    "No edge connects an AAPS cycle to a GENESIS gate until an explicit artifact contract establishes that mapping."
+  ],
+  "limitations": [
+    "Registry is a partial reconstruction; UNKNOWN fields and edges remain unresolved.",
+    "F28 is REGISTERED (reported), not independently verified against original registry.",
+    "GENESIS gate statuses are project-specific and do not imply AAPS cycle completion.",
+    "No durations, probabilities, resource capacities, or ETA values are invented.",
+    "This graph is not an executable production plan."
+  ]
+}
