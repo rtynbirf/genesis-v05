@@ -1,0 +1,60 @@
+import unittest
+
+from read_only_adapter import AdapterError, normalize_pipeline
+
+
+def sample():
+    return {
+        "schema": "genesis-production-pipeline",
+        "version": "1.5",
+        "updated": "2026-12-17",
+        "channel": "А ПОЧЕМУ?",
+        "products": {
+            "ep-001": {
+                "title": "Pilot",
+                "tz_code": "TZ-1",
+                "gates": {
+                    f"G{i}": {
+                        "status": "BLOCKED" if i == 6 else "PASS",
+                        "evidence": ["proof.md"] if i < 7 else [],
+                        "signoff": None,
+                    }
+                    for i in range(8)
+                },
+            }
+        },
+    }
+
+
+class AdapterTests(unittest.TestCase):
+    def test_normalizes_and_preserves_unapproved_pass(self):
+        result = normalize_pipeline(sample(), source_ref="abc123")
+        self.assertEqual(result["schema"], "aaps.genesis-observation")
+        self.assertEqual(result["observation_mode"], "read_only")
+        gates = result["products"][0]["gates"]
+        self.assertEqual(len(gates), 8)
+        self.assertEqual(gates[0]["status"], "PASS")
+        self.assertIsNone(gates[0]["human_signoff"])
+        self.assertTrue(result["policy"]["pass_does_not_imply_human_signoff"])
+
+    def test_rejects_unknown_status(self):
+        data = sample()
+        data["products"]["ep-001"]["gates"]["G0"]["status"] = "APPROVED"
+        with self.assertRaises(AdapterError):
+            normalize_pipeline(data, source_ref="abc123")
+
+    def test_rejects_missing_gate(self):
+        data = sample()
+        del data["products"]["ep-001"]["gates"]["G4"]
+        with self.assertRaises(AdapterError):
+            normalize_pipeline(data, source_ref="abc123")
+
+    def test_rejects_non_string_evidence(self):
+        data = sample()
+        data["products"]["ep-001"]["gates"]["G0"]["evidence"] = [42]
+        with self.assertRaises(AdapterError):
+            normalize_pipeline(data, source_ref="abc123")
+
+
+if __name__ == "__main__":
+    unittest.main()
