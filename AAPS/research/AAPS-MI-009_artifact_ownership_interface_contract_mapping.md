@@ -65,9 +65,9 @@ Its required asset record fields include stable ID, version, author, source/refe
 
 ## 6. Important discrepancy found
 
-The episode 001 release manifest declares the builder as `scripts/gen_ep001_final.py` relative to the episode production directory. The repository tree check finds the file at repository-root `scripts/gen_ep001_final.py`, not at `GENESIS/production/apo-chemu/scripts/gen_ep001_final.py`.
+The episode 001 release manifest declares the builder as `scripts/gen_ep001_final.py` but does not state the path base. The repository tree confirms the file exists at repository-root `scripts/gen_ep001_final.py`, not at `GENESIS/production/apo-chemu/scripts/gen_ep001_final.py`.
 
-This may be a path-base convention rather than a broken build, but it is ambiguous. The manifest must state repository-relative paths or explicitly declare its working directory. Do not claim reproducible build until a clean-checkout build proves the path and inputs.
+This is a path-base ambiguity, not proof of a broken build: the path resolves if interpreted as repository-root-relative. The manifest should explicitly declare that convention or its working directory. Do not claim reproducible build until a clean-checkout build proves the path and inputs.
 
 ## 7. SINGULYAR reuse decision
 
