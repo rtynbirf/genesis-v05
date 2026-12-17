@@ -17,6 +17,8 @@
 
 | AAPS-ADR-007 | 2026-12-17 | При проектировании новых AAPS механизмов сначала проверять sibling repositories на готовые capability-composition, human-approval, trusted-adapter-registration, visual-composition tooling и repository-delivery mechanisms; заимствовать через явные domain adapters, provenance и license/test review, не копировать целые подсистемы вслепую. | AAPS-MI-003 обнаружил SINGULYAR crystal composition, trusted adapter registry, LADOM composition studio, animatic pilot; POLYMATH OS repo pipeline; COMMONS organ registry. | Эти механизмы являются reuse candidates; C12/C14/adapter integrations не считаются реализованными до contract mapping, license check, tests и human approval. |
 
+| AAPS-ADR-008 | 2026-12-17 | Для generic DAG planning AAPS сначала использует существующий COMMONS taskgraph через read-only, version-pinned adapter; не создаёт второй scheduler. Graph solver рассчитывает зависимости/impact, но не разрешает execution или release. Внешние orchestration runners остаются заменяемыми адаптерами; creative timeline и composition contracts принадлежат AAPS. | MI-004 прочитал SPEC-0011/ADR-0018 и taskgraph implementation/tests/report в COMMONS; standalone task-graph-propagator README указывает на COMMONS как расширенное тело; SPEC-0007 закрепляет внешний n8n; SINGULYAR animatic — HTML pilot без доказанного C14 production schema. | Read-only reuse candidate; no runtime integration or tests performed in this wave. |
+
 ## Следующие решения
 
 Новые записи добавляются в конец таблицы. Существующие записи не удаляются и не переписываются. Коммит, подтверждающий запись, фиксируется в следующей записи или в истории Git.
