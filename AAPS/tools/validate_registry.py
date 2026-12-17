@@ -89,9 +89,9 @@ def validate_registry(data: Any) -> list[str]:
             if not isinstance(value, str) or not value.strip():
                 errors.append(f"{prefix}.{field} must be a non-empty string; use UNKNOWN explicitly")
 
-        if cycle["status"] not in ALLOWED_STATUS:
+        if isinstance(cycle["status"], str) and cycle["status"] not in ALLOWED_STATUS:
             errors.append(f"{prefix}.status is not in the controlled vocabulary")
-        if cycle["confidence"] not in ALLOWED_CONFIDENCE:
+        if isinstance(cycle["confidence"], str) and cycle["confidence"] not in ALLOWED_CONFIDENCE:
             errors.append(f"{prefix}.confidence is not in the controlled vocabulary")
 
         # A proposal must never be represented as accepted/registered.
