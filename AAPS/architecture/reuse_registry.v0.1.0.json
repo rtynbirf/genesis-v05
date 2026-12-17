@@ -134,30 +134,68 @@
       "owner": "rtynbirf/singulyar",
       "ref": "rumu",
       "evidence_class": "HISTORICAL",
-      "maturity": "versioned_contract_source_verified_implementation_security_not_fully_verified",
+      "maturity": "prototype_v0.1_local_only_plaintext_no_e2ee_no_live_transport; contract_source_verified",
       "source_artifacts": [
         {
           "path": "ДОКУМЕНТЫ/ПОЛИМАТ_ВИТОК_3/СВЯЗЬ_ЧЕЛОВЕКА/v1.0-final/spec/04-ADAPTER-CONTRACT.md",
           "blob_sha": "ed971754eee36318bf5787f98eb29e49db930e13"
+        },
+        {
+          "path": "ДОКУМЕНТЫ/СВЯЗЬ_ЧЕЛОВЕКА/ПАКЕТ_v0.1/README_RU.md",
+          "blob_sha": "6c897517344cf0408ab933070fbfbe05c87a4995"
+        },
+        {
+          "path": "ДОКУМЕНТЫ/СВЯЗЬ_ЧЕЛОВЕКА/ПАКЕТ_v0.1/spec/00-ARCHITECTURE.md",
+          "blob_sha": "a9fa29cfe623a48070ad32456d66388d16d48bae"
+        },
+        {
+          "path": "ДОКУМЕНТЫ/СВЯЗЬ_ЧЕЛОВЕКА/ПАКЕТ_v0.1/spec/02-THREAT-MODEL.md",
+          "blob_sha": "86945603ec613c114dbec31b7ab7d58131e34bb9"
+        },
+        {
+          "path": "ДОКУМЕНТЫ/СВЯЗЬ_ЧЕЛОВЕКА/ПАКЕТ_v0.1/spec/03-PROTOCOL.md",
+          "blob_sha": "713a1534eac7d8c37a55e609d87c2e4da3bafe33"
+        },
+        {
+          "path": "ДОКУМЕНТЫ/СВЯЗЬ_ЧЕЛОВЕКА/ПАКЕТ_v0.1/spec/04-ADAPTER-CONTRACT.md",
+          "blob_sha": "1e44e714fdce4bd1d61fc206036ab1bdb2a9cb2e"
+        },
+        {
+          "path": "ДОКУМЕНТЫ/СВЯЗЬ_ЧЕЛОВЕКА/ПАКЕТ_v0.1/spec/object.schema.json",
+          "blob_sha": "4b446b2c4e5505169ff271822e515dfb10ba3af7"
+        },
+        {
+          "path": "ДОКУМЕНТЫ/СВЯЗЬ_ЧЕЛОВЕКА/ПАКЕТ_v0.1/tests/ACCEPTANCE.md",
+          "blob_sha": "690d3766f325a5a4e1de3a68322c0d21f2a99ba6"
+        },
+        {
+          "path": "ДОКУМЕНТЫ/СВЯЗЬ_ЧЕЛОВЕКА/ПАКЕТ_v0.1/prototype/index.html",
+          "blob_sha": "b6aa1081428a4650cfee6e07227846219d97ced6"
         }
       ],
       "capabilities": [
-        "probe without transmission",
-        "prepare intent and route",
-        "send gated by explicit consent",
-        "getStatus and cancel",
-        "explicit communication error vocabulary"
+        "intent separated from representation and transport",
+        "versioned communication-object envelope and JSON Schema",
+        "explicit scoped-consent and adapter operation contract",
+        "observable delivery state vocabulary with evidence references",
+        "local contacts/messages and JSON export/import in prototype only",
+        "threat model and privacy/security requirements"
       ],
-      "aaps_role": "future_human_review_notification_adapter_contract_reference",
+      "aaps_role": "reference_for_human_review_communication_contract_and_future_owner-approved_adapter; no_live_transport",
       "forbidden": [
-        "send without explicit consent",
-        "interpret delivery as approval",
-        "assume transport security or E2EE is complete"
+        "send without explicit per-object human consent",
+        "interpret delivery or read receipt as AAPS approval",
+        "claim E2EE, anonymity, secure local storage or real cross-device delivery",
+        "treat prototype localStorage as secure storage",
+        "copy communicator or transport selector into AAPS"
       ],
       "verification_gaps": [
-        "inspect ·53 implementation and consent persistence",
-        "verify transport security, replay/idempotency and audit trail",
-        "verify maintained contract consumer"
+        "reconcile v0.1 object schema with v1.0-final adapter contract",
+        "verify maintained owner and actual production transport implementation",
+        "verify consent persistence, key management and E2EE independently",
+        "execute package validator and full manual acceptance checklist",
+        "verify replay/idempotency, cancellation and audit persistence",
+        "obtain SINGULYAR owner approval for versioned adapter boundary"
       ]
     },
     {
