@@ -1,0 +1,130 @@
+{
+  "schema_version": "0.1.0",
+  "kind": "provenance-labelled-reconstruction",
+  "canonical": false,
+  "status": "PARTIAL",
+  "as_of": "2026-12-17",
+  "source": {
+    "repository": "rtynbirf/genesis-v05",
+    "path": "AAPS/registry/AAPS-MCR-REC-001_master_cycle_registry_reconstruction_2026-12-17.md",
+    "blob_sha": "8542eab247b2503a0b8251b771e0295f65503361"
+  },
+  "semantics": {
+    "UNKNOWN": "Not established by the available source evidence; do not infer or fill automatically.",
+    "ACCEPTED / LOCKED": "Reported as accepted in the reconstruction source; not independently revalidated against the missing original registry.",
+    "REGISTERED (reported)": "Reported registration; canonical registry entry still requires verification.",
+    "PROPOSED NEXT": "Proposal only; not an approved production cycle."
+  },
+  "cycles": [
+    {
+      "id": "C11",
+      "name": "Upstream story / narrative input cycle (exact canonical name UNKNOWN)",
+      "version": "UNKNOWN",
+      "status": "UNKNOWN",
+      "priority": "UNKNOWN",
+      "mode": "UNKNOWN",
+      "responsibility": "Supplies story/scene intent to composition and camera design",
+      "evidence": "Mentioned as predecessor in accepted pipeline",
+      "confidence": "RECONSTRUCTED"
+    },
+    {
+      "id": "C12",
+      "name": "Composition Design Engine",
+      "version": "1.0",
+      "status": "ACCEPTED / LOCKED",
+      "priority": "UNKNOWN",
+      "mode": "UNKNOWN",
+      "responsibility": "Formalizes composition task as Composition Blueprint before visual embodiment",
+      "evidence": "User-approved; detailed prior specification reported",
+      "confidence": "REPORTED_ACCEPTED"
+    },
+    {
+      "id": "C13",
+      "name": "Camera & Cinematography Engine (exact canonical title to reconcile)",
+      "version": "1.0",
+      "status": "ACCEPTED / LOCKED",
+      "priority": "UNKNOWN",
+      "mode": "UNKNOWN",
+      "responsibility": "Formalizes camera and cinematographic decisions before storyboard/animatic",
+      "evidence": "User-approved; detailed prior specification reported",
+      "confidence": "REPORTED_ACCEPTED"
+    },
+    {
+      "id": "C14",
+      "name": "Storyboard & Animatic Production",
+      "version": "1.0",
+      "status": "ACCEPTED",
+      "priority": "UNKNOWN",
+      "mode": "UNKNOWN",
+      "responsibility": "Builds temporal, spatial and dramatic previsualization; animatic and production handoff",
+      "evidence": "User explicitly accepted",
+      "confidence": "REPORTED_ACCEPTED"
+    },
+    {
+      "id": "C16",
+      "name": "Visual Generation & Reve Production Engine",
+      "version": "1.0",
+      "status": "ACCEPTED / LOCKED",
+      "priority": "Critical",
+      "mode": "Automated + Human Approval",
+      "responsibility": "Generates visual assets against composition, camera, identity and style constraints; emits Approved Visual Asset and Generation Record",
+      "evidence": "User-approved; detailed prior specification reported",
+      "confidence": "REPORTED_ACCEPTED"
+    },
+    {
+      "id": "C17",
+      "name": "Visual Bible",
+      "version": "1.0",
+      "status": "ACCEPTED",
+      "priority": "Critical",
+      "mode": "Automated assembly + Human Approval",
+      "responsibility": "Single source of visual truth with human-readable and machine-readable layers",
+      "evidence": "User-approved; machine contract separately reported DRAFT",
+      "confidence": "REPORTED_ACCEPTED"
+    },
+    {
+      "id": "I74",
+      "name": "Character Identity Management",
+      "version": "1.0",
+      "status": "ACCEPTED / LOCKED",
+      "priority": "Critical",
+      "mode": "Automated + Human Approval",
+      "responsibility": "Owns immutable Character ID, immutable features, criticality and context-specific allowed variations",
+      "evidence": "User-approved architectural laws",
+      "confidence": "REPORTED_ACCEPTED"
+    },
+    {
+      "id": "I75",
+      "name": "Style Identity Management",
+      "version": "1.0",
+      "status": "ACCEPTED / LOCKED",
+      "priority": "Critical",
+      "mode": "Automated + Human Approval",
+      "responsibility": "Owns versioned Style Identity Package and visual-language/style compliance constraints",
+      "evidence": "User-approved; six architectural rules accepted",
+      "confidence": "REPORTED_ACCEPTED"
+    },
+    {
+      "id": "F28",
+      "name": "Layout & Scene Blocking Engine",
+      "version": "1.0",
+      "status": "REGISTERED (reported)",
+      "priority": "L3",
+      "mode": "Execution with human approval",
+      "responsibility": "Layout, environment/character/prop/camera placement, blocking and continuity validation",
+      "evidence": "Prior registry update reported REGISTERED; verify canonical record",
+      "confidence": "REPORTED_REGISTRATION"
+    },
+    {
+      "id": "F29",
+      "name": "Character Animation Engine",
+      "version": "1.0",
+      "status": "PROPOSED NEXT",
+      "priority": "UNKNOWN",
+      "mode": "UNKNOWN",
+      "responsibility": "Character animation following approved layout/blocking",
+      "evidence": "Named as next cycle after F28; no acceptance evidence",
+      "confidence": "PROPOSED"
+    }
+  ]
+}
