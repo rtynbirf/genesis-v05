@@ -40,6 +40,7 @@ AAPS не является частью конкретного мультсер�
 | Motion Intelligence | [MO-013](research/MO-013_motion_intelligence.md) | Исследовательская концепция |
 | Audio Intelligence & Sound Design | [AU-015](research/AU-015_audio_intelligence_sound_design.md) | Исследовательская концепция |
 | Editing Intelligence & Intelligent Montage | [ED-016](research/ED-016_editing_intelligence_intelligent_montage.md) | Исследовательская концепция |
+| Rendering Intelligence & Pipeline Optimization | [RI-017](research/RI-017_rendering_intelligence_pipeline_optimization.md) | Исследовательская концепция |
 | Facial & Emotional Intelligence | [FE-014](research/FE-014_facial_animation_emotional_intelligence.md) | Исследовательская концепция |
 
 ## Связь с существующей архитектурой
