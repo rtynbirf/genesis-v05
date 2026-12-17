@@ -68,7 +68,7 @@ class AgentBridgeTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             post_handoff("http://localhost/hook", "secret", payload)
 
-    @patch("agent_execution_bridge.urllib.request.urlopen")
+    @patch("agent_execution_bridge.urllib.request.build_opener")
     def test_runtime_must_ack_durable_execution(self, mocked):
         payload = build_payload(issue(), "rtynbirf/genesis-v05", "a" * 40)
         class Response:
@@ -76,10 +76,10 @@ class AgentBridgeTests(unittest.TestCase):
             def __enter__(self): return self
             def __exit__(self, *args): pass
             def read(self): return b'{"accepted": true, "execution_id": "exec-001"}'
-        mocked.return_value = Response()
+        mocked.return_value.open.return_value = Response()
         self.assertEqual(post_handoff("https://agent.example/dispatch", "secret", payload)["execution_id"], "exec-001")
 
-    @patch("agent_execution_bridge.urllib.request.urlopen")
+    @patch("agent_execution_bridge.urllib.request.build_opener")
     def test_rejects_non_durable_runtime_ack(self, mocked):
         payload = build_payload(issue(), "rtynbirf/genesis-v05", "a" * 40)
         class Response:
@@ -87,7 +87,7 @@ class AgentBridgeTests(unittest.TestCase):
             def __enter__(self): return self
             def __exit__(self, *args): pass
             def read(self): return b'{"accepted": true}'
-        mocked.return_value = Response()
+        mocked.return_value.open.return_value = Response()
         with self.assertRaises(ValueError):
             post_handoff("https://agent.example/dispatch", "secret", payload)
 
