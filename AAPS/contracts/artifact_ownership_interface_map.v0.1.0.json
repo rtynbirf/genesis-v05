@@ -1,0 +1,264 @@
+{
+  "schema": "aaps.artifact-ownership-interface-map",
+  "schema_version": "0.1.0",
+  "created_at": "2026-12-17",
+  "status": "evidence_labeled_baseline",
+  "scope": "GENESIS apo-chemu episode 001 artifacts plus project-level visual bible and production manifest",
+  "authority": {
+    "aaps_owns": "cross-project integration contracts and mapping",
+    "genesis_owns": "apo-chemu project artifacts, project gate state and release manifest",
+    "external_donors_own": "their own implementation and lifecycle"
+  },
+  "records": [
+    {
+      "artifact_id": "genesis.project.visual-bible",
+      "path": "GENESIS/production/apo-chemu/VISUAL_BIBLE.md",
+      "version": "1.0.0-draft",
+      "kind": "production_specification",
+      "custodian_system": "GENESIS / apo-chemu",
+      "producer": "Project visual-development process (not named in source)",
+      "consumers": [
+        "episode art briefs",
+        "shot briefs",
+        "style tests",
+        "asset pipeline"
+      ],
+      "authority": "Defines authority order; approved versioned assets and signed decisions outrank this draft",
+      "status": "OPEN_visual_direction",
+      "rights": "not specified per document",
+      "aaps_cycle_mapping": "UNKNOWN",
+      "evidence": "247685fac03d3f4980ec4ed1bfa472f5fe5ee5ea"
+    },
+    {
+      "artifact_id": "genesis.ep001.screenplay",
+      "path": "GENESIS/production/apo-chemu/EPISODE_001_SCREENPLAY_v2.md",
+      "version": "v2",
+      "kind": "script",
+      "custodian_system": "GENESIS / apo-chemu",
+      "producer": "Episode writing/revision process; exact cycle ID UNKNOWN",
+      "consumers": [
+        "storyboard",
+        "audio cue sheet",
+        "episode production"
+      ],
+      "authority": "Episode source; lower-level visuals must not silently override approved decisions",
+      "status": "Referenced by release manifest",
+      "rights": "not specified in artifact record",
+      "aaps_cycle_mapping": "UNKNOWN",
+      "evidence": "release manifest e43fea59e1a45756a0fcf4516624643f96eee0e5"
+    },
+    {
+      "artifact_id": "genesis.ep001.storyboard-shotlist",
+      "path": "GENESIS/production/apo-chemu/PILOT_001_STORYBOARD_SHOTLIST.md",
+      "version": "v1.0",
+      "kind": "storyboard_timing",
+      "custodian_system": "GENESIS / apo-chemu",
+      "producer": "Storyboard/shot planning process; exact cycle ID UNKNOWN",
+      "consumers": [
+        "animatic timing",
+        "layout/shot production",
+        "builder timing inputs"
+      ],
+      "authority": "Release manifest names it as shot timing source",
+      "status": "Referenced; file exists",
+      "rights": "not specified",
+      "aaps_cycle_mapping": "UNKNOWN",
+      "evidence": "e43fea59e1a45756a0fcf4516624643f96eee0e5"
+    },
+    {
+      "artifact_id": "genesis.ep001.audio-cue-sheet",
+      "path": "GENESIS/production/apo-chemu/PILOT_001_AUDIO_CUE_SHEET.md",
+      "version": "not stated",
+      "kind": "audio_specification",
+      "custodian_system": "GENESIS / apo-chemu",
+      "producer": "Audio planning process; exact cycle ID UNKNOWN",
+      "consumers": [
+        "voice/music/SFX production",
+        "mix"
+      ],
+      "authority": "Referenced by release manifest",
+      "status": "Referenced; file exists",
+      "rights": "see rights/provenance in release manifest",
+      "aaps_cycle_mapping": "UNKNOWN",
+      "evidence": "e43fea59e1a45756a0fcf4516624643f96eee0e5"
+    },
+    {
+      "artifact_id": "genesis.ep001.science-safety-review",
+      "path": "GENESIS/production/apo-chemu/PILOT_001_SCIENCE_SAFETY_REVIEW.md",
+      "version": "not stated",
+      "kind": "review_evidence",
+      "custodian_system": "GENESIS / apo-chemu",
+      "producer": "Science/safety review process; exact reviewer authority to reconcile",
+      "consumers": [
+        "G0/G1 evidence",
+        "script and production decisions"
+      ],
+      "authority": "Evidence reference only; gate status and human signoff are separate",
+      "status": "Referenced; file exists",
+      "rights": "not applicable / not stated",
+      "aaps_cycle_mapping": "UNKNOWN",
+      "evidence": "e43fea59e1a45756a0fcf4516624643f96eee0e5"
+    },
+    {
+      "artifact_id": "genesis.ep001.animatic",
+      "path": "GENESIS/production/apo-chemu/assets/video/ep001/animatic_scratch_v1.mp4",
+      "version": "v1",
+      "kind": "animatic",
+      "custodian_system": "GENESIS / apo-chemu",
+      "producer": "Animatic production process; exact cycle ID UNKNOWN",
+      "consumers": [
+        "timing/source-of-truth for final build",
+        "review/acceptance"
+      ],
+      "authority": "Manifest calls this G5 animatic; G5 PASS in source pipeline",
+      "status": "created; G5 PASS",
+      "rights": "project-produced; detailed rights not individually stated",
+      "aaps_cycle_mapping": "C14 is a plausible domain relationship only; not verified mapping",
+      "evidence": "e43fea59e1a45756a0fcf4516624643f96eee0e5"
+    },
+    {
+      "artifact_id": "genesis.ep001.final-mix",
+      "path": "GENESIS/production/apo-chemu/assets/release/ep001/ep001_final_mix_v1.wav",
+      "version": "v1",
+      "kind": "audio_master",
+      "custodian_system": "GENESIS / apo-chemu",
+      "producer": "scripts/gen_ep001_final.py (repository path scripts/gen_ep001_final.py)",
+      "consumers": [
+        "final master build",
+        "audio QC/review"
+      ],
+      "authority": "built_technical; sound-director human signoff absent",
+      "status": "built_technical",
+      "rights": "manifest states original synthetic production; audio-rights acceptance pending",
+      "aaps_cycle_mapping": "UNKNOWN",
+      "evidence": "e43fea59e1a45756a0fcf4516624643f96eee0e5"
+    },
+    {
+      "artifact_id": "genesis.ep001.audio-stems",
+      "path": "GENESIS/production/apo-chemu/assets/release/ep001/stems/",
+      "version": "v1",
+      "kind": "audio_stems",
+      "custodian_system": "GENESIS / apo-chemu",
+      "producer": "scripts/gen_ep001_final.py",
+      "consumers": [
+        "mix revision",
+        "audio QC/review"
+      ],
+      "authority": "technical artifacts; human sound-director signoff absent",
+      "status": "built_technical",
+      "rights": "manifest notes synthetic origin; audio-rights acceptance pending",
+      "aaps_cycle_mapping": "UNKNOWN",
+      "evidence": "e43fea59e1a45756a0fcf4516624643f96eee0e5"
+    },
+    {
+      "artifact_id": "genesis.ep001.captions",
+      "path": "GENESIS/production/apo-chemu/assets/release/ep001/ep001_captions_ru_v1.srt",
+      "version": "v1",
+      "kind": "captions",
+      "custodian_system": "GENESIS / apo-chemu",
+      "producer": "scripts/gen_ep001_final.py",
+      "consumers": [
+        "final master/shorts",
+        "accessibility/platform review"
+      ],
+      "authority": "built_technical; platform acceptance pending",
+      "status": "built_technical",
+      "rights": "project-produced; not separately specified",
+      "aaps_cycle_mapping": "UNKNOWN",
+      "evidence": "e43fea59e1a45756a0fcf4516624643f96eee0e5"
+    },
+    {
+      "artifact_id": "genesis.ep001.final-master",
+      "path": "GENESIS/production/apo-chemu/assets/release/ep001/ep001_master_16x9_v1.mp4",
+      "version": "v1",
+      "kind": "video_master",
+      "custodian_system": "GENESIS / apo-chemu",
+      "producer": "scripts/gen_ep001_final.py",
+      "consumers": [
+        "shorts derivatives",
+        "human review",
+        "release candidate"
+      ],
+      "authority": "built_technical; human acceptance pending; G6 BLOCKED",
+      "status": "built_technical",
+      "rights": "manifest provenance; approvals pending",
+      "aaps_cycle_mapping": "UNKNOWN",
+      "evidence": "e43fea59e1a45756a0fcf4516624643f96eee0e5"
+    },
+    {
+      "artifact_id": "genesis.ep001.shorts",
+      "path": "GENESIS/production/apo-chemu/assets/release/ep001/ep001_shorts_9x16_*.mp4",
+      "version": "v1",
+      "kind": "video_derivatives",
+      "custodian_system": "GENESIS / apo-chemu",
+      "producer": "scripts/gen_ep001_final.py",
+      "consumers": [
+        "platform review",
+        "release candidate"
+      ],
+      "authority": "built_technical; platform acceptance pending",
+      "status": "built_technical",
+      "rights": "derived from master; approvals pending",
+      "aaps_cycle_mapping": "UNKNOWN",
+      "evidence": "e43fea59e1a45756a0fcf4516624643f96eee0e5"
+    },
+    {
+      "artifact_id": "genesis.ep001.release-manifest",
+      "path": "GENESIS/production/apo-chemu/PILOT_001_RELEASE_MANIFEST.json",
+      "version": "1.0.0-g6-build",
+      "kind": "release_manifest",
+      "custodian_system": "GENESIS / apo-chemu",
+      "producer": "release/build packaging process; exact author identity not stated",
+      "consumers": [
+        "release audit",
+        "project gate/release review",
+        "AAPS observation adapter"
+      ],
+      "authority": "declares release blocked until all required approvals",
+      "status": "g6_built_pending_human_acceptance",
+      "rights": "records project-level rights provenance; acceptance remains pending",
+      "aaps_cycle_mapping": "GENESIS project data contract, not an AAPS cycle",
+      "evidence": "e43fea59e1a45756a0fcf4516624643f96eee0e5"
+    },
+    {
+      "artifact_id": "genesis.pipeline-manifest",
+      "path": "GENESIS/production/apo-chemu/PRODUCTION_PIPELINE.json",
+      "version": "1.5",
+      "kind": "production_state_manifest",
+      "custodian_system": "GENESIS / apo-chemu",
+      "producer": "GENESIS production state process; exact editor/authority not established",
+      "consumers": [
+        "GENESIS validator",
+        "AAPS read-only adapter",
+        "production gate reporting"
+      ],
+      "authority": "project gate state; PASS does not replace signoff",
+      "status": "live source snapshot",
+      "rights": "not applicable",
+      "aaps_cycle_mapping": "GENESIS gate namespace remains separate",
+      "evidence": "6dde1ad9ed1020e8a4b739859092e610586bef7a"
+    }
+  ],
+  "contract_rules": [
+    "An artifact path is a locator, not proof of content integrity; verify hash/content when consuming bytes.",
+    "Producer, custodian, approver and consumer are distinct roles; unknown roles remain UNKNOWN.",
+    "A technical build status is not human acceptance or release authorization.",
+    "An AAPS cycle mapping is not asserted unless canonical cycle input/output contracts explicitly name the artifact.",
+    "Consumers listed from manifests are evidenced downstream uses; inferred consumers are labelled as such in record notes.",
+    "Corrections create a new artifact version or append-only decision; do not silently overwrite locked assets.",
+    "Transport adapters carry manifests and evidence references; they do not own artifact meaning or approval."
+  ],
+  "known_discrepancies": [
+    {
+      "artifact_id": "genesis.ep001.final-mix",
+      "issue": "Release manifest refers to builder script as scripts/gen_ep001_final.py relative to GENESIS/production/apo-chemu, but the inspected repository tree places the script at repository-root scripts/gen_ep001_final.py.",
+      "resolution": "Record both declared and observed locations; require manifest path reconciliation before reproducible-build claim is accepted."
+    }
+  ],
+  "limitations": [
+    "This is a scoped inventory, not the complete account-wide artifact register.",
+    "Human role/permission model for GENESIS maintainers is not fully specified in inspected files.",
+    "Canonical AAPS cycle specifications are not present in the inspected tree; cycle-to-artifact mapping remains UNKNOWN.",
+    "No write, render, upload, or release permission is granted by this catalog."
+  ]
+}
