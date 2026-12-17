@@ -1,0 +1,240 @@
+{
+  "schema": "aaps.reuse-registry",
+  "schema_version": "0.1.0",
+  "registry_id": "aaps-verified-reuse-registry",
+  "created_at": "2026-12-17",
+  "policy": {
+    "reuse_before_build": true,
+    "adapt_before_duplicate": true,
+    "source_owner_retains_authority": true,
+    "source_provenance_required": true,
+    "unknown_never_promoted_automatically": true,
+    "production_execution_authorized": false
+  },
+  "entries": [
+    {
+      "id": "GENESIS-PRODUCTION-GATES",
+      "owner": "rtynbirf/genesis-v05",
+      "ref": "main",
+      "evidence_class": "HISTORICAL",
+      "maturity": "implemented_source_verified",
+      "source_artifacts": [
+        {
+          "path": "GENESIS/production/apo-chemu/PRODUCTION_GATES_G0_G7.md",
+          "blob_sha": "2cd2b13d07aea97f2ddb10e0b4142554688d3c5c"
+        },
+        {
+          "path": "GENESIS/production/apo-chemu/validate_pipeline.py",
+          "blob_sha": "eaadb8bf24338517c4c323e53755698324528fc7"
+        },
+        {
+          "path": "GENESIS/production/apo-chemu/PRODUCTION_PIPELINE.json",
+          "blob_sha": "6dde1ad9ed1020e8a4b739859092e610586bef7a"
+        }
+      ],
+      "capabilities": [
+        "ordered production gates G0-G7",
+        "filesystem evidence validation",
+        "gate-order and status validation",
+        "separate human signoff and release block"
+      ],
+      "aaps_role": "read_only_observation_and_cross_project_quality_view",
+      "existing_adapter": "AAPS/integrations/genesis/read_only_adapter.py",
+      "forbidden": [
+        "mutate source pipeline",
+        "infer human signoff from PASS",
+        "authorize release",
+        "equate G0-G7 with AAPS cycle IDs"
+      ],
+      "verification_gaps": [
+        "execute current adapter tests from clean checkout",
+        "independently verify all referenced evidence files"
+      ]
+    },
+    {
+      "id": "COMMONS-TASKGRAPH",
+      "owner": "rtynbirf/commons",
+      "ref": "7e2020a686d4e167aefd5b1be296558574d8091d",
+      "evidence_class": "HISTORICAL",
+      "maturity": "accepted_spec_and_pinned_source",
+      "source_artifacts": [
+        {
+          "path": "specs/SPEC-0011-taskgraph.md",
+          "blob_sha": "da515cbcdaf3a140611d5ca36c63ffeb13f6b4b8"
+        },
+        {
+          "path": "taskgraph/graph.py",
+          "blob_sha": "926cebc641091a293e89097fe9ef00b239c3cc6e"
+        },
+        {
+          "path": "taskgraph/schedule.py",
+          "blob_sha": "ab7e2a0d5edfde1e639c03730fc167e4f799aee0"
+        }
+      ],
+      "capabilities": [
+        "DAG dependency model",
+        "makespan and critical path",
+        "slack and scheduling analysis",
+        "generic graph propagation"
+      ],
+      "aaps_role": "supply_explicit_evidence_backed_graph_for_read_only_analysis",
+      "existing_adapter": "AAPS/integrations/commons_taskgraph/adapter.py",
+      "forbidden": [
+        "create AAPS cycle semantics",
+        "dispatch tasks",
+        "infer durations",
+        "authorize production"
+      ],
+      "verification_gaps": [
+        "execute adapter against exact pinned checkout",
+        "only analyze graph edges and durations with explicit source provenance"
+      ]
+    },
+    {
+      "id": "SINGULYAR-ADAPTER-OS",
+      "owner": "rtynbirf/singulyar",
+      "ref": "rumu",
+      "evidence_class": "HISTORICAL",
+      "maturity": "prototype_v0.1_source_verified_tests_not_executed",
+      "source_artifacts": [
+        {
+          "path": "БИБЛИОТЕКИ/adapter-os/README.md",
+          "blob_sha": "2749b88ecb59b2a8a70a1a8f04ad607a7165faf7"
+        },
+        {
+          "path": "БИБЛИОТЕКИ/adapter-os/src/core.mjs",
+          "blob_sha": "54479a10dc438ce734fa41efa4687502d2921cac"
+        },
+        {
+          "path": "БИБЛИОТЕКИ/adapter-os/adapters/contracts.mjs",
+          "blob_sha": "378ed4b0d42bf8c0e9e63396903d6368063f2f92"
+        },
+        {
+          "path": "БИБЛИОТЕКИ/adapter-os/tests/run-tests.mjs",
+          "blob_sha": "e9fdd69a74c315f16d1cd93487d05d16efa390d1"
+        }
+      ],
+      "capabilities": [
+        "capability and preference model",
+        "adapter registry and readiness states",
+        "human-preference-first meaning routing"
+      ],
+      "aaps_role": "architectural_reference_for_future_provider_adapter_discovery",
+      "forbidden": [
+        "copy router into AAPS without owner review",
+        "treat experimental adapters as ready"
+      ],
+      "verification_gaps": [
+        "execute harness on pinned ref",
+        "confirm maintained consumer and security boundaries"
+      ]
+    },
+    {
+      "id": "SINGULYAR-HUMAN-COMMUNICATION-CONTRACT",
+      "owner": "rtynbirf/singulyar",
+      "ref": "rumu",
+      "evidence_class": "HISTORICAL",
+      "maturity": "prototype_v0.1_local_only_plaintext_no_e2ee_no_live_transport; contract_source_verified",
+      "source_artifacts": [
+        {
+          "path": "ДОКУМЕНТЫ/ПОЛИМАТ_ВИТОК_3/СВЯЗЬ_ЧЕЛОВЕКА/v1.0-final/spec/04-ADAPTER-CONTRACT.md",
+          "blob_sha": "ed971754eee36318bf5787f98eb29e49db930e13"
+        },
+        {
+          "path": "ДОКУМЕНТЫ/СВЯЗЬ_ЧЕЛОВЕКА/ПАКЕТ_v0.1/README_RU.md",
+          "blob_sha": "6c897517344cf0408ab933070fbfbe05c87a4995"
+        },
+        {
+          "path": "ДОКУМЕНТЫ/СВЯЗЬ_ЧЕЛОВЕКА/ПАКЕТ_v0.1/spec/00-ARCHITECTURE.md",
+          "blob_sha": "a9fa29cfe623a48070ad32456d66388d16d48bae"
+        },
+        {
+          "path": "ДОКУМЕНТЫ/СВЯЗЬ_ЧЕЛОВЕКА/ПАКЕТ_v0.1/spec/02-THREAT-MODEL.md",
+          "blob_sha": "86945603ec613c114dbec31b7ab7d58131e34bb9"
+        },
+        {
+          "path": "ДОКУМЕНТЫ/СВЯЗЬ_ЧЕЛОВЕКА/ПАКЕТ_v0.1/spec/03-PROTOCOL.md",
+          "blob_sha": "713a1534eac7d8c37a55e609d87c2e4da3bafe33"
+        },
+        {
+          "path": "ДОКУМЕНТЫ/СВЯЗЬ_ЧЕЛОВЕКА/ПАКЕТ_v0.1/spec/04-ADAPTER-CONTRACT.md",
+          "blob_sha": "1e44e714fdce4bd1d61fc206036ab1bdb2a9cb2e"
+        },
+        {
+          "path": "ДОКУМЕНТЫ/СВЯЗЬ_ЧЕЛОВЕКА/ПАКЕТ_v0.1/spec/object.schema.json",
+          "blob_sha": "4b446b2c4e5505169ff271822e515dfb10ba3af7"
+        },
+        {
+          "path": "ДОКУМЕНТЫ/СВЯЗЬ_ЧЕЛОВЕКА/ПАКЕТ_v0.1/tests/ACCEPTANCE.md",
+          "blob_sha": "690d3766f325a5a4e1de3a68322c0d21f2a99ba6"
+        },
+        {
+          "path": "ДОКУМЕНТЫ/СВЯЗЬ_ЧЕЛОВЕКА/ПАКЕТ_v0.1/prototype/index.html",
+          "blob_sha": "b6aa1081428a4650cfee6e07227846219d97ced6"
+        }
+      ],
+      "capabilities": [
+        "intent separated from representation and transport",
+        "versioned communication-object envelope and JSON Schema",
+        "explicit scoped-consent and adapter operation contract",
+        "observable delivery state vocabulary with evidence references",
+        "local contacts/messages and JSON export/import in prototype only",
+        "threat model and privacy/security requirements"
+      ],
+      "aaps_role": "reference_for_human_review_communication_contract_and_future_owner-approved_adapter; no_live_transport",
+      "forbidden": [
+        "send without explicit per-object human consent",
+        "interpret delivery or read receipt as AAPS approval",
+        "claim E2EE, anonymity, secure local storage or real cross-device delivery",
+        "treat prototype localStorage as secure storage",
+        "copy communicator or transport selector into AAPS"
+      ],
+      "verification_gaps": [
+        "reconcile v0.1 object schema with v1.0-final adapter contract",
+        "verify maintained owner and actual production transport implementation",
+        "verify consent persistence, key management and E2EE independently",
+        "execute package validator and full manual acceptance checklist",
+        "verify replay/idempotency, cancellation and audit persistence",
+        "obtain SINGULYAR owner approval for versioned adapter boundary"
+      ]
+    },
+    {
+      "id": "SINGULYAR-COMPOSITION-EXTENSION",
+      "owner": "rtynbirf/singulyar",
+      "ref": "rumu",
+      "evidence_class": "HISTORICAL",
+      "maturity": "non_normative_design_extension_source_verified",
+      "source_artifacts": [
+        {
+          "path": "БИБЛИОТЕКИ/кристалл/composition.mjs",
+          "blob_sha": "93060a6bad4834e029cb71f6a3e12272521fd79e"
+        },
+        {
+          "path": "БИБЛИОТЕКИ/рантайм-намерений/schemas/capability.schema.json",
+          "blob_sha": "289f6affd40ff9cfc49598c18c62612033903ee6"
+        },
+        {
+          "path": "ИНСТРУМЕНТЫ/test_composition.mjs",
+          "blob_sha": "879308f9e856f3abd7c89c96b9d4e8e8716a18d5"
+        }
+      ],
+      "capabilities": [
+        "declarative primitive registry",
+        "intent composition into proposed manifest",
+        "missing-capability fallback",
+        "human choice and extension points"
+      ],
+      "aaps_role": "architectural_reference_only_not_normative_C12_contract",
+      "forbidden": [
+        "copy module as production AAPS engine",
+        "promote to C12 specification",
+        "execute proposed manifest as command"
+      ],
+      "verification_gaps": [
+        "run test suite from pinned checkout",
+        "inspect Crystal normative core and actual consumers",
+        "review duplicate declarations and merge semantics"
+      ]
+    }
+  ]
+}

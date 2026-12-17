@@ -52,6 +52,20 @@ AAPS не является частью конкретного мультсер�
 | Narrative Intelligence & Story Architecture | [NAR-022](research/NAR-022_narrative_intelligence_story_architecture.md) | Исследовательская концепция |
 | AAPS Mechanism Inventory & Reuse Audit (Wave 1) | [AAPS-MI-001](research/AAPS-MI-001_mechanism_inventory_reuse_audit_wave1.md) | Проверенный снимок существующих механизмов и карта переиспользования; интеграции не утверждены |
 | AAPS Cycle Registry & Responsibility Boundary Audit (Wave 2) | [AAPS-MI-002](research/AAPS-MI-002_cycle_registry_responsibility_boundary_audit_wave2.md) | Проверка 14 досье, пересечений и статуса Master Cycle Registry; предложения не утверждены |
+| Master Cycle Recovery operation | [AAPS-MCR-REC-003](research/AAPS-MCR-REC-003_master_cycle_recovery_operation_2026-12-17.md) | Distributed forensic recovery plan, evidence classes, workstreams, deliverables and production-safety boundaries |
+| P0 adapter verification execution report (MI-017) | [AAPS-MI-017](research/AAPS-MI-017_p0_adapter_verification_execution_report_2026-12-17.md) | Corrected CI passed on three heads; latest run 50152505116 verifies registry, pinned COMMONS integration, GENESIS adapter tests and compile; read-only boundary retained |
+| Verified reuse registry & integration sequence | [AAPS-MI-016](research/AAPS-MI-016_verified_reuse_registry_and_integration_sequence_2026-12-17.md) · [machine-readable registry](architecture/reuse_registry.v0.1.0.json) | Source-pinned GENESIS, COMMONS and SINGULYAR owners, maturity, boundaries and P0–P2 integration sequence |
+| SINGULYAR composition engine assessment | [AAPS-MI-013](research/AAPS-MI-013_singulyar_composition_engine_source_assessment_2026-12-17.md) | Exact composition.mjs blob recovered from rumu; non-normative design extension, capability schema and tests mapped; no AAPS authority assumed |
+| SINGULYAR LADOM capability assessment | [AAPS-MI-012](research/AAPS-MI-012_singulyar_rumu_ladom_composition_capability_assessment_2026-12-17.md) | Verified LADOM local composition prototype on SINGULYAR/rumu; reuse assessment and explicit limitations |
+| C12 Composition Design Engine recovery dossier | [C12 dossier](cycles/C12_composition_design_engine_recovery_dossier.md) | Chat-recovered acceptance statement; Crystal Composition Engine is historical reuse evidence only; original C12 contract remains UNKNOWN |
+| C13 Camera & Cinematography recovery dossier | [C13 dossier](cycles/C13_camera_cinematography_recovery_dossier.md) | Chat-recovered ACCEPTED / LOCKED statement; original camera contract remains UNKNOWN |
+| C14 Storyboard & Animatic recovery dossier | [C14 dossier](cycles/C14_storyboard_animatic_recovery_dossier.md) | Recovered scope and reported 16/12/13 specification counts; full operations and artifact contract remain UNKNOWN |
+| C16 Visual Generation recovery dossier | [C16 dossier](cycles/C16_visual_generation_reve_recovery_dossier.md) | Chat-recovered ACCEPTED / LOCKED statement; original generation contract remains UNKNOWN |
+| C17 Visual Bible recovery dossier | [C17 dossier](cycles/C17_visual_bible_recovery_dossier.md) | Chat-recovered ACCEPTED statement; machine contract reported DRAFT, not recovered |
+| I74 Character Identity recovery dossier | [I74 dossier](cycles/I74_character_identity_recovery_dossier.md) | Recovered immutable identity laws and boundary with CI-021; original schema remains UNKNOWN |
+| I75 Style Identity recovery dossier | [I75 dossier](cycles/I75_style_identity_recovery_dossier.md) | Recovered style laws; verbatim six-law text and thresholds remain UNKNOWN |
+| F28 Layout & Scene Blocking recovery dossier | [F28 dossier](cycles/F28_layout_scene_blocking_recovery_dossier.md) | REGISTERED (reported); inputs/outputs reconstructed, original operations and acceptance remain UNKNOWN |
+| Chat-recovered cycle decision & provenance ledger | [AAPS-MCR-REC-002](registry/AAPS-MCR-REC-002_chat-recovered_decision_ledger_2026-12-17.md) | Historical status statements and responsibility boundaries recovered from retained conversation; explicitly not canonical and not executable |
 | Master Cycle Registry Reconstruction (partial, provenance-labelled) | [AAPS-MCR-REC-001](registry/AAPS-MCR-REC-001_master_cycle_registry_reconstruction_2026-12-17.md) | Восстановлены подтверждённые решения C12–C17/I74/I75 и F28; неизвестные поля явно отмечены; не заменяет оригинальный реестр |
 | Cross-Repository Mechanism Discovery (Wave 3) | [AAPS-MI-003](research/AAPS-MI-003_cross_repository_mechanism_discovery_wave3.md) | Найдены доноры композиции возможностей, доверенной регистрации адаптеров, студии композиции и repo-delivery; reuse candidates, не утверждённые интеграции |
 | Deep Audit: Task Graph, Orchestration & Animatic (Wave 4) | [AAPS-MI-004](research/AAPS-MI-004_taskgraph_orchestration_animatic_deep_audit.md) | COMMONS taskgraph уже закрывает generic DAG math; SINGULYAR animatic — прототип; orchestration external; reuse boundaries and no-duplicate rules |
@@ -59,7 +73,15 @@ AAPS не является частью конкретного мультсер�
 | Integration Contract & Adapter Engineering (Wave 6) | [AAPS-MI-006](research/AAPS-MI-006_integration_contract_adapter_engineering.md) | Первый read-only GENESIS observation adapter и contract tests; COMMONS adapter остаётся спецификацией до pinning и runtime verification |
 | Runtime Verification & First End-to-End Integration (Wave 7) | [AAPS-MI-007](research/AAPS-MI-007_runtime_verification_first_end_to_end_integration.md) | GENESIS manifest 3×8 gate contract checked; COMMONS pinned to full commit; adapter metadata-loss corrected; clean-checkout runtime remains open |
 | Production Dependency Graph & Cross-System Data Flow (Wave 8) | [AAPS-MI-008](research/AAPS-MI-008_production_dependency_graph_cross_system_data_flow.md) | Provenance-labelled partial AAPS dependency graph and exact GENESIS 3×8 gate snapshot; namespaces separate; no execution authority or fabricated durations |
+| Original MCR Source Search (Wave 11) | [AAPS-MI-011](research/AAPS-MI-011_original_registry_source_search_2026-12-17.md) | Expanded repository README, branch and commit-history reconnaissance; exact non-canonical lookalikes and search limitations recorded |
 | Artifact Ownership & Interface Contract Mapping (Wave 9) | [AAPS-MI-009](research/AAPS-MI-009_artifact_ownership_interface_contract_mapping.md) | Scoped GENESIS episode-001 artifact catalog with producer/consumer/custodian/approval boundaries; source provenance and unresolved AAPS cycle mappings retained |
+| AAPS Cycle Contract Gap Analysis (Wave 10) | [AAPS-MI-010](research/AAPS-MI-010_cycle_contract_gap_analysis.md) | Cycle-to-artifact names and known responsibilities reconciled against MI-009; exact canonical schemas, optionality, validation and AAPS↔GENESIS mappings remain explicitly unresolved |
+
+| Verified Quality & Human-Communication Reuse Map (MI-015) | [AAPS-MI-015](research/AAPS-MI-015_verified_quality_and_communication_reuse_map_2026-12-17.md) | Source-verified GENESIS G0–G7, SINGULYAR Adapter OS / consent contract, COMMONS TaskGraph ownership; reuse boundaries and verification gates; no live integration |
+| GENESIS / RUMU working-pack ingestion (MI-014) | [AAPS-MI-014](research/AAPS-MI-014_working_pack_ingestion_and_reuse_assessment.md) | Uploaded F31 proposal, PR #259 audit and RUMU Visual Bible assessed with source maturity, project ownership and reuse boundaries preserved |
+| Existing Integration Verification & Architecture Consolidation (MI-018) | [AAPS-MI-018](research/AAPS-MI-018_existing-integration-verification-and-architecture-consolidation_2026-12-17.md) | Consolidates existing GENESIS/COMMONS/SINGULYAR owners and adapters; records GitHub Actions approval gate; no runtime test claims |
+| F31 Provider Interface Contract Gap Analysis (MI-017) | [AAPS-MI-017](research/AAPS-MI-017_F31_interface_contract_gap_analysis_2026-12-17.md) | Source-grounded provider readiness matrix and F31 schema gaps; reuse-only, no runtime edges or production authority |
+| GENESIS / RUMU source package manifest | [Source manifest](source_artifacts/genesis-rumu-working-pack-2026-12-17/README.md) | Archive/member SHA-256 provenance recorded; original proposals are not promoted to canonical contracts |
 
 ## Связь с существующей архитектурой
 
@@ -75,10 +97,24 @@ AAPS не является частью конкретного мультсер�
 - `README.md` — паспорт AAPS и навигация.
 - `DECISIONS.md` — журнал архитектурных решений.
 - `research/` — исследовательские досье и доказательная база.
-- `architecture/` — утверждённые архитектурные спецификации (пока не заполнено).
-- `cycles/` — спецификации циклов после сверки реестра (пока не заполнено).
-- `integrations/` — адаптеры конкретных производств (пока не заполнено).
+- `architecture/` — архитектурные baseline и графы; исполняемая производственная схема пока не утверждена.
+- `contracts/` — evidence-labelled каталоги артефактов и интерфейсных границ.
+- `cycles/` — спецификации циклов после сверки полного реестра (пока не заполнено).
+- `integrations/genesis/` — read-only нормализатор наблюдений GENESIS; не меняет исходный pipeline и не подтверждает signoff.
+- `integrations/commons_taskgraph/` — read-only адаптер к закреплённой версии COMMONS; анализирует только явно переданный граф, не исполняет задачи и не утверждает выпуск.
+- `tools/` — валидаторы реконструированных реестров и контрактов.
 
 ## Правило обновления
 
 Каждый новый исследовательский этап фиксируется отдельным документом с датой, вопросом, источниками, уровнем доказательности, ограничениями, последствиями для AAPS и статусом предложений. После записи проверяется содержимое файла в GitHub. Нельзя заявлять о коммите или валидации без подтверждения GitHub.
+
+## Working-pack intake — 2026-12-17
+
+The `GENESIS_RUMU_AAPS_working_pack_2026-12-17.zip` was ingested as provenance-labelled research records. These are not canonical cycle approvals or production authorization:
+
+- [F31 Lip Sync & Dialogue Engine v1.0 — intake](research/intake/F31_lip_sync_dialogue_engine_v1.0_intake.md) — PROPOSED; reuse-first adapter candidate, not an approved MCR cycle.
+- [RUMU Visual Bible v1.1 — integration record](research/intake/RUMU_visual_bible_v1.1_integration_record.md) — project-owned proposal; consolidated RUMU bible remains semantic authority.
+- [SINGULYAR PR #259 — dated read-only audit](research/audits/SINGULYAR_PR259_read_only_audit_2026-12-17.md) — historical evidence snapshot, not live status.
+- [ADR-014 — intake boundaries](decisions/AAPS-ADR-014_working_pack_intake_boundaries.md) — ownership, provenance and non-execution constraints.
+
+Source bundle SHA-256: `ca6968f259066dada8650bd9cc61bf54739192d234abcc655bae7ab0352cada7`. The repository records are scoped intake/integration records, not byte-identical copies of the source files. No production execution, merge, release approval or MCR promotion was performed.
