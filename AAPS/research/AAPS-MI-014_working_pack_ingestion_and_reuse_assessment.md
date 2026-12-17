@@ -44,6 +44,17 @@ The RUMU Visual Bible is useful as a concrete project-level visual reference. It
 
 The audit is time-bound. Image-format mismatches, incomplete character sheets, Style Bridge status, door ·64 checks, and workflow observations are claims from that audit's inspected snapshot. Before acting on them, retrieve the exact audited commit and rerun checks on the current target. A prior green CI run does not establish current HEAD health or production acceptance.
 
+## 5.1 Revalidation against current GitHub state (2026-12-17)
+
+The exact audited SINGULYAR head was queried again:
+- PR #259 remains **OPEN**, not merged; head branch `feat/s64-rumu-world-of-discovery`, head SHA `e4ba82568bfc52c994dc552a90932dcb63f47a18`, base `rumu`.
+- The branch head still resolves to that exact SHA. No newer head was observed in this revalidation.
+- GitHub exposes 17 check runs on that SHA: **14 success, 3 skipped, 0 failure, 0 in-progress**. The three skipped runs are `Деплой выкладки на прод`, `pentad`, and `notify-genome`. The commit status endpoint itself reports `pending` with zero legacy statuses; this does not negate the completed check-run results, but it means the aggregate commit status is not a green legacy status.
+- The PR body still states that a full visual browser run had not been completed at the time of its update. The existence of a Chromium/offline-shell check run is not, by itself, proof that the full ·64 experience passed all visual, TV, accessibility and human-acceptance criteria.
+- No source-file byte-signature re-audit or image repair was performed in SINGULYAR. The dated JPEG/PNG mismatch finding remains an audit claim requiring owner-side verification and correction.
+
+**Revalidation verdict:** the PR/branch identity and check-run snapshot are confirmed unchanged at the inspected SHA. The old audit is still historically relevant, but production/release readiness remains **NOT ESTABLISHED**. No change was made to SINGULYAR, no PR was merged, and no deployment was triggered.
+
 ## 6. Relationship to C12 and MCR recovery
 
 This package supplies reuse evidence and project-specific artifacts, not the missing original C12/C13/C14/C16/C17/I74/I75/F28 specifications. The C12 recovery dossier remains explicitly evidence-labelled; the SINGULYAR composition module is historical reuse evidence, not the normative C12 contract.
