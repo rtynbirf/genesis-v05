@@ -1,0 +1,41 @@
+name: apo-chemu-agent-execution
+
+on:
+  workflow_dispatch:
+    inputs:
+      issue_number:
+        description: Production task Issue number created by the task dispatcher
+        required: true
+        type: number
+  issues:
+    types: [labeled]
+
+permissions:
+  contents: read
+  issues: read
+
+concurrency:
+  group: apo-chemu-agent-execution-${{ github.event.issue.number || inputs.issue_number }}
+  cancel-in-progress: false
+
+jobs:
+  handoff:
+    if: github.event_name == 'workflow_dispatch' || (github.event.label.name == 'agent-ready' && startsWith(github.event.issue.title, '[Production] '))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - name: Validate and submit task to configured agent runtime
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AGENT_RUNTIME_URL: ${{ secrets.AGENT_RUNTIME_URL }}
+          AGENT_RUNTIME_TOKEN: ${{ secrets.AGENT_RUNTIME_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number || inputs.issue_number }}
+        working-directory: GENESIS/production/apo-chemu
+        run: |
+          python3 agent_execution_bridge.py --issue "$ISSUE_NUMBER" --source-sha "$GITHUB_SHA"
