@@ -1,90 +1,76 @@
 # AAPS-MI-017 — P0 Adapter Verification Execution Report
 
 **Date:** 2026-12-17  
-**Status:** PARTIAL CI PASS; GENESIS TEST DISCOVERY GAP CORRECTED; FINAL WORKFLOW RUN PENDING  
+**Status:** P0 CI VERIFICATION PASSED  
 **PR:** #45 (draft)  
-**Successful run HEAD:** `7270b26bf9c9d1a25ff8b4c93709fa4954663eb2`
+**Latest verified HEAD:** `267c623b8110aa04537fcd8dcc8a7cd3673dcd9f`
 
 ## 1. Purpose
 
-Execute the P0 verification sequence from MI-016: verify the existing GENESIS read-only adapter, registry validator/tests, and COMMONS TaskGraph adapter against the pinned upstream source. Record actual verification separately from source inspection.
+Verify the existing GENESIS read-only adapter, AAPS registry validator/tests, and COMMONS TaskGraph adapter against the pinned upstream source. This report distinguishes actual CI execution from source inspection.
 
-## 2. Source snapshot inspected
+## 2. Source snapshot
 
-At successful run HEAD `7270b26bf9c9d1a25ff8b4c93709fa4954663eb2`:
+At verified HEAD:
 - GENESIS adapter: `AAPS/integrations/genesis/read_only_adapter.py`, blob `e3bcc5ca5d0d88b1f4651b89aeac8e864431d34b`.
 - GENESIS adapter tests: `AAPS/integrations/genesis/test_read_only_adapter.py`, blob `0fa9487c2a302e16d171cc28e2b620dc795ab8f3`.
 - COMMONS adapter: `AAPS/integrations/commons_taskgraph/adapter.py`, blob `c5249d76914199f8d2ce73134a90f100376a613c`.
 - COMMONS adapter tests: `AAPS/tests/test_commons_taskgraph_adapter.py`, blob `cf4dd102a798fde4fa3082a12f8bc1dd37b06142`.
 - Registry tests: `AAPS/tests/test_validate_registry.py`, blob `aa0a9a6a83711ba346c6367a520ae6a59401b043`.
-- Workflow before correction: `.github/workflows/aaps-registry.yml`, blob `d0683b4f1b583abf203662e624a787834c5b183c`.
+- Corrected workflow: `.github/workflows/aaps-registry.yml` (GENESIS test discovery included).
 
-## 3. Successful CI run
+## 3. Successful GitHub Actions runs
 
-GitHub Actions run:
-- Run ID: `50152328356`
-- Workflow: `AAPS Registry Tooling`
-- Event: `pull_request`
-- HEAD: `7270b26bf9c9d1a25ff8b4c93709fa4954663eb2`
-- State/conclusion: `completed / success`
-- Job: `registry-tooling`, completed successfully.
+Two runs on the corrected workflow completed successfully:
 
-Verified completed steps:
-1. Checkout — success.
-2. Python 3.12 setup — success.
-3. Fetch pinned COMMONS source at commit `7e2020a686d4e167aefd5b1be296558574d8091d` — success.
-4. Validate reconstructed registry — success.
-5. Run AAPS unit tests — success.
-6. Compile AAPS tooling and adapters — success.
+| Run | HEAD | Conclusion | Result |
+|---|---|---|---|
+| [50152439715](https://github.com/rtynbirf/genesis-v05/actions/runs/50152439715) | `63492df2fc4f56c793f470f86edf1737e5edae87` | SUCCESS | Corrected workflow executed all steps |
+| [50152486185](https://github.com/rtynbirf/genesis-v05/actions/runs/50152486185) | `1ce1367e00adae9558b1958d03a189b440e351ef` | SUCCESS | Corrected workflow executed all steps |
+| [50152505116](https://github.com/rtynbirf/genesis-v05/actions/runs/50152505116) | `267c623b8110aa04537fcd8dcc8a7cd3673dcd9f` | SUCCESS | Latest verified HEAD; all steps successful |
 
-The workflow sets `AAPS_COMMONS_ROOT=/tmp/aaps-commons` for the AAPS tests, so the two COMMONS integration tests are configured to execute against the pinned checkout rather than skip for missing configuration.
+For the latest run, GitHub reports the single `registry-tooling` job completed successfully. The following steps all have SUCCESS:
+1. Checkout.
+2. Python 3.12 setup.
+3. Fetch pinned COMMONS source at commit `7e2020a686d4e167aefd5b1be296558574d8091d`.
+4. Validate reconstructed registry.
+5. Run AAPS unit tests with `AAPS_COMMONS_ROOT=/tmp/aaps-commons`.
+6. Run GENESIS adapter unit tests from `AAPS/integrations/genesis`.
+7. Compile AAPS tooling, integrations and tests.
 
-## 4. Test-discovery gap found and corrected
+The COMMONS adapter tests are configured with the pinned checkout path, so the two tests that call `analyze_graph` are eligible to execute the real upstream integration rather than skip for missing configuration. The dedicated GENESIS test step closes the previously discovered test-discovery gap.
 
-The successful workflow's AAPS test command discovers `AAPS/tests/test_*.py`, which includes:
-- `test_commons_taskgraph_adapter.py`;
-- `test_validate_registry.py`.
+## 4. Earlier CI issue and correction
 
-However, the GENESIS adapter tests live outside that discovery root at `AAPS/integrations/genesis/test_read_only_adapter.py`. They were compiled but not executed by the successful run.
+An earlier run `50151889527` ended as `action_required` with zero jobs. It was not a test failure or pass. A subsequent run `50152328356` succeeded but exposed that the GENESIS adapter tests were outside the AAPS test discovery root.
 
-This is a CI coverage gap, not an adapter failure. Corrected `.github/workflows/aaps-registry.yml` by adding a separate test-discovery step:
-
+The workflow was corrected by adding:
 ```bash
 python -m unittest discover -s AAPS/integrations/genesis -p 'test_*.py' -v
 ```
+The corrected workflow then passed on three consecutive recorded heads above.
 
-The workflow change is committed on the working branch (commit `63492df2fc4f56c793f470f86edf1737e5edae87`). A new CI run against the updated workflow is required before claiming complete P0 verification.
+## 5. Verification boundary
 
-## 5. Earlier blocked run and local limitation
+What is now verified:
+- the repository's registry validator passes;
+- the AAPS test suite passes with the pinned COMMONS checkout provided;
+- the GENESIS adapter test suite passes;
+- AAPS tools and adapters compile;
+- upstream COMMONS source fetch at the pinned commit succeeds.
 
-An earlier run `50151889527` for the preceding HEAD concluded `action_required` and had zero jobs. It was not a test failure or pass. The subsequent run `50152328356` was approved and completed successfully.
+What is **not** verified by this CI:
+- live SINGULYAR Adapter OS or ·53 transport/security behavior;
+- human consent persistence or end-to-end communicator delivery;
+- production render, dispatch, upload, signoff or release;
+- canonical AAPS cycle contracts or original Master Cycle Registry;
+- existence/content of every GENESIS evidence file referenced by its manifest;
+- any live integration that mutates donor state.
 
-A separate local clean clone attempt could not resolve `github.com` from this execution environment. The successful verification therefore comes from GitHub Actions' clean runner, not from a local checkout in this session.
+A local clone was not possible in this session because the execution environment could not resolve `github.com`; the successful clean-runner evidence is GitHub Actions.
 
-## 6. Source-level review
+## 6. Decision
 
-- GENESIS adapter preserves source metadata and G0–G7 status/signoff independently; evidence paths remain references, not verified files.
-- COMMONS adapter checks the full pinned commit and five module blob hashes before importing upstream code; it rejects malformed graph nodes/edges and cycles, and declares execution unauthorized.
-- COMMONS tests cover graph validation and conditionally execute upstream analysis when `AAPS_COMMONS_ROOT` is set.
-- Registry tests cover non-canonical status, duplicate IDs, explicit UNKNOWN values, provenance and prohibited promotion.
+**P0 adapter and registry CI verification is PASSED.** Keep the adapters read-only and preserve donor ownership. The next engineering stage is contract-level integration planning and targeted owner-boundary review; it is not permission to dispatch production work or send human communications.
 
-These source observations supplement but do not replace runtime results.
-
-## 7. Remaining acceptance criteria
-
-- [x] Clean GitHub runner checked out source.
-- [x] Pinned COMMONS source fetched successfully.
-- [x] Registry validator passed.
-- [x] AAPS tests passed on successful run.
-- [x] AAPS tools/adapters compiled.
-- [x] COMMONS integration tests were configured to use pinned checkout.
-- [x] GENESIS adapter test-discovery omission identified.
-- [x] Workflow corrected to execute GENESIS adapter tests separately.
-- [ ] New CI run on the corrected workflow succeeds.
-- [ ] Confirm GENESIS adapter test count and output in that run.
-
-## 8. Integration decision
-
-Keep P0 open until the corrected workflow run completes successfully. No adapter logic was changed because no runtime defect has been established. No live communicator, production mutation, scheduling, signoff or release action is enabled.
-
-**Decision:** retain the existing donor-owned adapters; improve verification coverage; do not create a replacement subsystem.
+No donor code was copied, no production data was mutated, and no signoff or release was issued.
