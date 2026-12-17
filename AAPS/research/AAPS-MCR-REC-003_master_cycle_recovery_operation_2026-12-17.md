@@ -124,6 +124,21 @@ The module itself labels version 0.1.0 as an overlay, not normative; it says it 
 
 The source is relevant to composition primitives and reuse-first architecture, but it is not evidence of an AAPS C12 specification, a complete AAPS composition contract, or production-ready execution.
 
+### 6.1 Provenance result: Crystal Composition Engine
+
+The path-specific history on the pre-reset rumu ref identifies the first located introduction of БИБЛИОТЕКИ/кристалл/composition.mjs:
+
+- Introduction commit: 02eafe398088f83a6e39c0e8c88fab5079615ccd, 2026-10-06 09:30:58 UTC, titled СВОД v1.37.0.
+- Its diff adds composition.mjs as a new 221-line file and announces Composition Engine v0.1 plus space.schema 0.1.
+- Parent commit: 0dc4f93e133f325a1dc57fd82432ea9b00c11972; its complete 729-entry tree does not contain composition.mjs, space.schema.json or test_composition.mjs.
+- Introduction tree: edc5b4b760a7e338098d95abe90ace8463b92338; complete 736-entry tree contains composition.mjs at blob 93060a6bad4834e029cb71f6a3e12272521fd79e.
+- The pre-reset rumu commit c590c6c9ff1ca8c2c1791df87f29238f701a5226 (2026-11-08) has tree 66c8873a7df82a1185cd453e3e40c9b71cd6a724, also containing the exact same blob.
+- The 2026-11-09 clean-history commit 0803434013bf1286c222cdf5d05e6094b3c21d4b states that the live tree was copied bit-for-bit from the pre-reset tree. Current rumu retains the same blob.
+
+This brackets the first located introduction to the SINGULYAR СВОД v1.37.0 commit. It is not proof that no earlier copy existed outside this repository history. The introduction commit is unsigned; the repository's 12/12 test claim remains reported evidence, not an independently executed PASS.
+
+**AAPS boundary:** this provenance establishes a historical SINGULYAR capability, not an AAPS C12 specification or integration. The recovered C12 Composition Blueprint and SINGULYAR space.manifest have no verified field-level mapping, owner/consumer link, or lifecycle equivalence. Keep C12 incomplete and the Crystal module as a reuse candidate only.
+
 ## 7. Safety and governance
 
 - AAPS integrates contracts; COMMONS performs graph analysis only; GENESIS owns production pipeline, gates and signoffs.
