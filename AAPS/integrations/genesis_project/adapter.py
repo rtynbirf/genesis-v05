@@ -113,7 +113,7 @@ def inspect_project(repo_root: str | Path, *, expected_blob_sha: str = PINNED_SO
                 continue
 
             raw_status = gate.get("status")
-            status = raw_status if raw_status in ALLOWED_GATE_STATES else "INVALID"
+            status = raw_status if isinstance(raw_status, str) and raw_status in ALLOWED_GATE_STATES else "INVALID"
             counts[status] += 1
 
             raw_evidence = gate.get("evidence", [])
@@ -134,7 +134,7 @@ def inspect_project(repo_root: str | Path, *, expected_blob_sha: str = PINNED_SO
                 "owner": gate.get("who"),
                 "note": gate.get("note"),
                 "signoff": signoff,
-                "signoff_state": "RECORDED" if isinstance(signoff, str) and signoff.strip() else "NOT_RECORDED",
+                "signoff_state": ("RECORDED" if isinstance(signoff, str) and signoff.strip() else "NOT_RECORDED" if signoff is None or signoff == "" else "INVALID"),
                 "evidence": evidence,
             })
 
