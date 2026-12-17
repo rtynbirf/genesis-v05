@@ -93,3 +93,22 @@ Before integration:
 The previous AAPS-MI-012 / MCR-REC-003 note said the `composition.mjs` path had not been resolved. That statement is superseded by this verified tree/blob discovery. The file exists on `rumu`; it was not missing. The earlier failed lookup was a retrieval/path encoding issue. Update the recovery ledger accordingly.
 
 **Conclusion:** a real SINGULYAR composition design extension and related capability schema/tests have now been located. This is a valuable cross-system architectural lead, but it does not replace the missing original AAPS cycle specifications.
+
+
+## 8. Historical introduction and ref continuity (verified 2026-12-17)
+
+The exact composition blob was traced to the pre-reset SINGULYAR history:
+
+- First located introduction: commit 02eafe398088f83a6e39c0e8c88fab5079615ccd, dated 2026-10-06 09:30:58 UTC, titled СВОД v1.37.0. Its diff adds composition.mjs as a new 221-line file and announces Composition Engine v0.1 plus space.schema 0.1.
+- Parent commit 0dc4f93e133f325a1dc57fd82432ea9b00c11972 has a complete recursive tree of 729 entries; it contains none of composition.mjs, space.schema.json or test_composition.mjs.
+- The introduction tree edc5b4b760a7e338098d95abe90ace8463b92338 is complete (736 entries) and contains composition.mjs at blob 93060a6bad4834e029cb71f6a3e12272521fd79e.
+- The pre-reset rumu commit c590c6c9ff1ca8c2c1791df87f29238f701a5226 has complete tree 66c8873a7df82a1185cd453e3e40c9b71cd6a724 (2,287 entries), with the same blob SHA.
+- The parentless clean-history commit 0803434013bf1286c222cdf5d05e6094b3c21d4b (2026-11-09 00:00:00 UTC) states that the live tree was copied bit-for-bit from the pre-reset tree. The current rumu tree retains the same composition blob.
+
+The path-specific commit query against the pre-reset ref returns 02eafe… as the composition-file change. The parent-tree absence and file-addition diff bracket the first located introduction to СВОД v1.37.0. This is the first located introduction in the accessible repository history, not proof that no earlier copy existed outside that history.
+
+The introduction commit is unsigned (GitHub verification reason: unsigned). Its release note and README report test_composition.mjs 12/12, but this audit did not execute the suite independently. Keep that test status as repository-reported.
+
+### AAPS interpretation
+
+This history establishes a dated SINGULYAR capability and continuity of the exact source blob through the rumu history reset. It does not establish AAPS ownership, a C12 contract, or a runtime consumer. The AAPS C12 recovery dossier therefore keeps Crystal as a HISTORICAL reuse candidate and the C12 contract fields UNKNOWN.
