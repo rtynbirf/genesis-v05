@@ -108,7 +108,21 @@ A LADOM composition studio HTML file was successfully retrieved from:
 
 Observed source describes a local browser prototype for composition-region editing. It includes a square canvas, movable/resizable regions, region labels/prompts, normalized bounding boxes, JSON import/export and local project state. The file explicitly states that the API is not connected, the JSON is not guaranteed to be compatible with the Reve SDK wire format, and the prototype does not generate images or send data to a network.
 
-The separately cited `БИБЛИОТЕКИ/кристалл/composition.mjs` lead has **not yet been verified through the repository contents endpoint**: the attempted paths returned 404 while the branch and repository README were accessible. This is a path-resolution/access result, not evidence that the file does not exist. Keep it UNKNOWN until the exact path and blob are independently resolved.
+The separately cited `БИБЛИОТЕКИ/кристалл/composition.mjs` lead is now **verified** through the repository contents endpoint and recursive tree:
+- Repository: `rtynbirf/singulyar`
+- Ref: `rumu`
+- Path: `БИБЛИОТЕКИ/кристалл/composition.mjs`
+- Blob SHA: `93060a6bad4834e029cb71f6a3e12272521fd79e`
+- Adjacent files: `README.md`, `crystal-core.mjs`, `journal.mjs`, `bridges.mjs`, `space.schema.json`, `ЯДРО_SHA256SUMS.txt`
+- Test: `ИНСТРУМЕНТЫ/test_composition.mjs`, blob SHA `879308f9e856f3abd7c89c96b9d4e8e8716a18d5`
+
+The Crystal README explicitly classifies `composition.mjs` and `space.schema.json` as **non-normative extensions**, separate from the normative core trio. It describes the composition module as a primitive registry, human-intent vocabulary, Space Manifest composition/validation and states that `test_composition.mjs` is 12/12. The test source contains 12 Node test cases covering composition, human authority, explicit persistence choice, visible fallback, unknown-intent refusal and extension without editing the core.
+
+The module itself labels version 0.1.0 as an overlay, not normative; it says it does not modify `crystal-core.mjs`, `journal.mjs` or the schema. Its manifest remains in state `предложено`; a human decides whether to adopt it. The adjacent `space.schema.json` calls itself a non-normative draft, and the README says there is no runtime environment executor, the intent vocabulary is local, and the JSON schema is not validated by a schema library.
+
+**Evidence correction:** the earlier UNKNOWN was caused by a path-resolution failure, not file absence. Replace that UNKNOWN with HISTORICAL for the exact source artifact. The README's 12/12 is a repository-reported test result; this audit has inspected the test source but has not executed it independently.
+
+The source is relevant to composition primitives and reuse-first architecture, but it is not evidence of an AAPS C12 specification, a complete AAPS composition contract, or production-ready execution.
 
 ## 7. Safety and governance
 
