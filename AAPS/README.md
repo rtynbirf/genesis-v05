@@ -37,6 +37,7 @@ AAPS не является частью конкретного мультсер�
 |---|---|---|
 | Research Intelligence | [RI-011](research/RI-011_autonomous_research_intelligence.md) | Исследовательская концепция |
 | World Model Intelligence | [WM-012](research/WM-012_multimodal_world_models.md) | Исследовательская концепция |
+| World Intelligence & Persistent Environment Architecture | [WLD-023](research/WLD-023_world_intelligence_persistent_environment_architecture.md) | Исследовательское расширение WM-012; не отдельный production cycle |
 | Motion Intelligence | [MO-013](research/MO-013_motion_intelligence.md) | Исследовательская концепция |
 | Audio Intelligence & Sound Design | [AU-015](research/AU-015_audio_intelligence_sound_design.md) | Исследовательская концепция |
 | Editing Intelligence & Intelligent Montage | [ED-016](research/ED-016_editing_intelligence_intelligent_montage.md) | Исследовательская концепция |
