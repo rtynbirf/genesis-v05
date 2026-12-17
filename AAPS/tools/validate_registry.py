@@ -101,7 +101,7 @@ def validate_registry(data: Any) -> list[str]:
             errors.append(f"{prefix}: registration evidence must remain explicitly reported")
         if cycle["status"] == "UNKNOWN" and cycle["confidence"] != "RECONSTRUCTED":
             errors.append(f"{prefix}: UNKNOWN status must remain reconstruction-labelled")
-        if cycle["status"] in {"ACCEPTED", "ACCEPTED / LOCKED"} and cycle["confidence"] != "REPORTED_ACCEPTED":
+        if isinstance(cycle["status"], str) and cycle["status"] in {"ACCEPTED", "ACCEPTED / LOCKED"} and cycle["confidence"] != "REPORTED_ACCEPTED":
             errors.append(f"{prefix}: accepted status requires reported-acceptance evidence")
         if cycle["status"] == "PROPOSED NEXT" and cycle["confidence"] != "PROPOSED":
             errors.append(f"{prefix}: proposed status requires PROPOSED evidence")
