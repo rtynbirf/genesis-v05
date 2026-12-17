@@ -36,3 +36,12 @@ A storyboard image collection alone is not evidence of the full C14 contract. Th
 4. Exact C12/C13 inputs and AU-015 / ED-016 boundaries.
 
 **Verdict:** Preserve ACCEPTED as chat-recovered evidence. C14's detailed contract remains incomplete.
+
+
+## Historical cross-branch evidence (MI-014)
+A non-default GENESIS branch, `genesis/production-conveyor-v1` (inspected tree: 106 entries, complete), contains:
+- `GENESIS/production/apo-chemu/PILOT_001_STORYBOARD_SHOTLIST.md`, blob `1a726805b73803d10af5cd33bb1f9006fb96a552`, first located at commit `efe04cc4f80990143413b4e789230294f354decd` (2026-12-16 12:00:47 UTC): pilot shot list, continuity requirements and animatic acceptance checks.
+- `PILOT_001_ANIMATIC_TIMING.md`, blob `013804b4b7c0f6df9ae1a5c8a6743a2a760317d9`, first located at `f71b5d53f4c97866c68bafcc4419b1983b19ceeb`: seven timing ranges and review tests; expressly a proposal, no rendered animatic.
+- `PRODUCTION_GATES_G0_G7.md`, blob `2cd2b13d07aea97f2ddb10e0b4142554688d3c5c`: G5 defines animatic inputs, checklist, output and PASS rule.
+
+These are HISTORICAL pilot-specific production artifacts, not the original AAPS C14 specification. They do not recover the reported 16 sections, 12 operations, 13 outputs or reusable Animatic Package schema. C14 remains CHAT-RECOVERED ACCEPTED; its original contract remains UNKNOWN. See [AAPS-MI-014](../research/AAPS-MI-014_genesis_production_artifact_source_recovery_2026-12-17.md).
