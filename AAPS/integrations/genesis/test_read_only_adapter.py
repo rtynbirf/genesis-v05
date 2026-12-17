@@ -9,6 +9,11 @@ def sample():
         "version": "1.5",
         "updated": "2026-12-17",
         "channel": "А ПОЧЕМУ?",
+        "tz": "PRODUCTION_TZ_ADDENDUM_v1_1.md",
+        "roadmap": "ROADMAP_v1.1.md",
+        "gates_doc": "PRODUCTION_GATES_G0_G7.md",
+        "validator": "validate_pipeline.py",
+        "rules": ["PASS requires evidence", "signoff is separate"],
         "products": {
             "ep-001": {
                 "title": "Pilot",
@@ -31,6 +36,8 @@ class AdapterTests(unittest.TestCase):
         result = normalize_pipeline(sample(), source_ref="abc123")
         self.assertEqual(result["schema"], "aaps.genesis-observation")
         self.assertEqual(result["observation_mode"], "read_only")
+        self.assertEqual(result["source"]["source_artifacts"]["tz"], "PRODUCTION_TZ_ADDENDUM_v1_1.md")
+        self.assertEqual(len(result["source"]["source_artifacts"]["rules"]), 2)
         gates = result["products"][0]["gates"]
         self.assertEqual(len(gates), 8)
         self.assertEqual(gates[0]["status"], "PASS")
