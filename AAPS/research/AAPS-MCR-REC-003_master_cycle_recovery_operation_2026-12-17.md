@@ -1,0 +1,125 @@
+# AAPS-MCR-REC-003 — Master Cycle Recovery Operation
+
+**Date:** 2026-12-17  
+**Status:** ACTIVE RESEARCH PLAN; NO CANONICAL PROMOTION  
+**Execution branch:** `aaps/source-search-reconciled-current-main-2026-12-17`  
+**Scope:** Historical recovery + ecosystem capability mapping
+
+## 1. Mission
+
+Recover AAPS architecture from distributed evidence rather than assuming that a single file named Master Cycle Registry must exist. Search source repositories, branches, tags, commits, pull requests, documents, implementation artifacts and retained conversation history. Reconcile results by provenance and content.
+
+This operation does not authorize production execution, task dispatch, run-history writes, signoff, release, or changes to artistic canon.
+
+## 2. Evidence classes
+
+Every candidate is assigned exactly one current evidence class. The class describes what the evidence is, not whether the content is desirable or technically mature.
+
+| Class | Meaning | Minimum evidence |
+|---|---|---|
+| ORIGINAL | The source artifact is identified as the originating specification or authoritative record | Exact repository, path, immutable commit/blob, and explicit evidence of authority or canonical designation |
+| HISTORICAL | A prior version, implementation, decision, or commit is found, but current authority is not established | Exact repository, path, branch/tag/commit/blob and observed content |
+| RECONSTRUCTED | A claim or artifact is assembled from multiple identified sources | Source-by-source traceability, reconciliation notes, unresolved conflicts and explicit non-canonical label |
+| UNKNOWN | Evidence is absent, inaccessible, ambiguous, or insufficient | Search scope and reason for uncertainty recorded |
+
+No automated status promotion. A source may be ORIGINAL for its own system and still only HISTORICAL evidence when considered as a possible AAPS integration input.
+
+## 3. Workstreams
+
+### WS1 — Repository forensics
+
+- Inventory accessible repositories and repository metadata.
+- Enumerate available branches, tags, PRs and commit history where connector capabilities permit.
+- Search likely filenames and content signatures, including renamed/moved artifacts.
+- Record access/index limitations and exact scope. Do not equate search-index absence with repository absence.
+- For each located file, preserve immutable commit/blob identity and content hash where available.
+
+### WS2 — Distributed specification discovery
+
+Search by both cycle IDs and semantic artifacts, including:
+- Composition Blueprint / composition plan / composition primitives;
+- Camera Package / camera plan / lens and framing decisions;
+- Storyboard Package / Animatic Package / timing and shot sequence;
+- Visual Generation / generation brief / visual asset package;
+- Visual Bible / style bible / visual rules;
+- Character Identity / identity score / character bible;
+- Style Identity / style score / style constraints;
+- Layout & Blocking / spatial layout / blocking plan.
+
+Search terms are discovery hints, not proof that a similarly named artifact belongs to AAPS.
+
+### WS3 — Cross-system capability mapping
+
+Inspect SINGULYAR, GENESIS, COMMONS and other connected ecosystem repositories. For every candidate capability record:
+- owning system and exact source location;
+- observed behavior and interface;
+- maturity/evidence status;
+- data formats and compatibility;
+- permissions, side effects and safety boundaries;
+- reuse/adapt/wrap/duplicate recommendation with rationale.
+
+Reuse is preferred only after interface, ownership, lifecycle and security checks. A visual prototype or documentation-only tool is not presumed production-ready.
+
+### WS4 — Conversation archaeology
+
+Extract decisions from retained conversation artifacts and prior records. Preserve exact wording when possible, provenance pointer, date/context, and confidence. Mark all such material CHAT-RECOVERED unless independently corroborated by an authoritative source. Do not fill missing schema fields by convention.
+
+### WS5 — Canonical reconciliation
+
+For each candidate, compare all versions by immutable source identity and content. Record:
+- authority and version chronology;
+- semantic and structural diffs;
+- conflicts and supersession evidence;
+- confirmed inputs/outputs and their schema versions;
+- owner, consumer, acceptance criteria and lifecycle;
+- confidence and unresolved gaps.
+
+Only explicitly authoritative, corroborated sources can support canonical registry entries. Reconstructed material remains separate until reviewed and accepted under a recorded decision.
+
+## 4. Deliverables
+
+1. Evidence ledger with source locators, classes, hashes and claims.
+2. Repository and artifact inventory, including negative-search scope.
+3. Per-cycle dossiers for C12, C13, C14, C16, C17, I74, I75 and F28.
+4. Ecosystem capability catalog and owner map.
+5. Version and decision chronology.
+6. Contract inventory (inputs, outputs, schemas, validation and lifecycle).
+7. Dependency graph with every edge source-labelled and confidence-rated.
+8. Duplicate/overlap register and reuse/adaptation plan.
+9. Canonical MCR only when evidence and governance requirements are satisfied.
+
+## 5. Execution order
+
+1. Freeze current bounded-search findings; do not repeat identical searches without a changed query, source surface, or new lead.
+2. Verify high-value concrete leads (starting with SINGULYAR `rumu` composition and LADOM artifacts).
+3. Inspect capability owners and implementation maturity before proposing AAPS integration.
+4. Recover per-cycle statements from retained history and current AAPS decision records.
+5. Run targeted searches for each remaining gap.
+6. Reconcile candidates and publish source-labelled dossiers.
+7. Propose canonical MCR changes separately for human review.
+
+## 6. Current lead: SINGULYAR rumu
+
+A LADOM composition studio HTML file was successfully retrieved from:
+- Repository: `rtynbirf/singulyar`
+- Ref: `rumu`
+- Path: `ДОКУМЕНТЫ/ТРЕКИ/LADOM_SINGULAR/reve_sdk_delivery/ladom-composition-studio.html`
+- Blob SHA: `be21a670aff295d8376705b5f707b23dc7ccaf79`
+
+Observed source describes a local browser prototype for composition-region editing. It includes a square canvas, movable/resizable regions, region labels/prompts, normalized bounding boxes, JSON import/export and local project state. The file explicitly states that the API is not connected, the JSON is not guaranteed to be compatible with the Reve SDK wire format, and the prototype does not generate images or send data to a network.
+
+The separately cited `БИБЛИОТЕКИ/кристалл/composition.mjs` lead has **not yet been verified through the repository contents endpoint**: the attempted paths returned 404 while the branch and repository README were accessible. This is a path-resolution/access result, not evidence that the file does not exist. Keep it UNKNOWN until the exact path and blob are independently resolved.
+
+## 7. Safety and governance
+
+- AAPS integrates contracts; COMMONS performs graph analysis only; GENESIS owns production pipeline, gates and signoffs.
+- GENESIS G0–G7 are not AAPS cycle IDs.
+- No inferred dependency edge becomes executable without source evidence and review.
+- No dispatch, production mutation, run-history write, signoff, release authorization, asset/render/upload or release action is permitted by this research operation.
+- No merge to `main` without explicit approval.
+
+## 8. Stop conditions
+
+A search task is complete when its defined source surface and query set have been recorded and no new lead is produced. Re-run only when there is a materially new lead, newly accessible repository surface, exact path, or changed query strategy. Unresolved evidence is reported as UNKNOWN with scope, not hidden by repeated searches.
+
+**Decision:** proceed with distributed recovery and ecosystem mapping. Do not restart the same broad MCR filename search.
