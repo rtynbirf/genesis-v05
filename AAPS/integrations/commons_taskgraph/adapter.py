@@ -12,6 +12,7 @@ import importlib
 import json
 import math
 import os
+import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -79,7 +80,8 @@ def validate_graph_spec(spec: Any) -> tuple[list[dict[str, Any]], list[dict[str,
             raise ValueError(f"edges[{index}] must be an object")
         source, target = edge.get("from"), edge.get("to")
         lag = edge.get("lag", 0.0)
-        if source not in node_ids or target not in node_ids:
+        if (not isinstance(source, str) or not isinstance(target, str)
+                or source not in node_ids or target not in node_ids):
             raise ValueError(f"edges[{index}] references an unknown node")
         if source == target:
             raise ValueError(f"edges[{index}] self-dependency is not allowed")
@@ -94,9 +96,45 @@ def validate_graph_spec(spec: Any) -> tuple[list[dict[str, Any]], list[dict[str,
     return clean_nodes, clean_edges
 
 
+def _git_head_sha(root: Path) -> str | None:
+    git_marker = root / ".git"
+    if git_marker.is_file():
+        marker = git_marker.read_text(encoding="utf-8").strip()
+        if marker.startswith("gitdir: "):
+            git_dir = (root / marker[8:]).resolve()
+        else:
+            return None
+    elif git_marker.is_dir():
+        git_dir = git_marker
+    else:
+        return None
+
+    head = (git_dir / "HEAD").read_text(encoding="utf-8").strip()
+    if re.fullmatch(r"[0-9a-f]{40}", head):
+        return head
+    if head.startswith("ref: "):
+        ref = head[5:]
+        ref_path = git_dir / ref
+        if ref_path.is_file():
+            value = ref_path.read_text(encoding="utf-8").strip()
+            return value if re.fullmatch(r"[0-9a-f]{40}", value) else None
+        packed = git_dir / "packed-refs"
+        if packed.is_file():
+            for line in packed.read_text(encoding="utf-8").splitlines():
+                parts = line.split()
+                if len(parts) == 2 and parts[1] == ref and re.fullmatch(r"[0-9a-f]{40}", parts[0]):
+                    return parts[0]
+    return None
+
+
 def load_taskgraph(commons_root: str | Path):
     root = Path(commons_root).resolve()
     package_init = (root / "taskgraph" / "__init__.py").resolve()
+    actual_commit = _git_head_sha(root)
+    if actual_commit != SOURCE_COMMIT:
+        raise SourcePinMismatch(
+            f"COMMONS commit mismatch: expected {SOURCE_COMMIT}, got {actual_commit!r}"
+        )
     if not package_init.is_file():
         raise FileNotFoundError(f"COMMONS taskgraph package not found under {root}")
 
@@ -123,6 +161,11 @@ def load_taskgraph(commons_root: str | Path):
     package = importlib.import_module("taskgraph")
     if Path(package.__file__).resolve() != package_init:
         raise SourcePinMismatch("taskgraph imported from an unexpected location")
+    for module_name in ("graph", "sweep", "schedule", "semiring"):
+        module = importlib.import_module(f"taskgraph.{module_name}")
+        expected_module = (root / "taskgraph" / f"{module_name}.py").resolve()
+        if Path(module.__file__).resolve() != expected_module:
+            raise SourcePinMismatch(f"taskgraph.{module_name} imported from an unexpected location")
     if getattr(package, "__version__", None) != SOURCE_VERSION:
         raise SourcePinMismatch(
             f"taskgraph version mismatch: expected {SOURCE_VERSION}, "
