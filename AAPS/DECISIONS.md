@@ -25,6 +25,8 @@
 
 | AAPS-ADR-011 | 2026-12-17 | Pin COMMONS taskgraph integration candidate to commit `7e2020a686d4e167aefd5b1be296558574d8091d`. GENESIS source observation preserves source-level TZ/roadmap/gate-doc/validator/rules metadata as well as product gates. Do not claim end-to-end runtime readiness until the amended adapter is run from a clean checkout and a COMMONS adapter contract test passes. | MI-007: inspected actual GENESIS manifest (3 products × 8 gates; 24 records; 15 PASS, 1 BLOCKED, 8 NOT_STARTED; no missing gates/invalid statuses); inspected COMMONS SPEC-0011 and source at pinned commit; found and corrected metadata-loss in adapter. | Source shape checked; baseline local reproduction 4/4 passed before metadata amendment. Latest amended committed tests and clean-checkout/COMMONS runtime tests remain unexecuted. |
 
+| AAPS-ADR-012 | 2026-12-17 | Maintain a provenance-labelled, dependency-only graph baseline at `AAPS/architecture/production_dependency_graph.v0.1.0.json`. Keep AAPS cycle IDs, GENESIS product IDs and GENESIS gate IDs in separate namespaces. Do not infer universal cycle-to-gate mappings, durations, ETA, or execution authority from the partial registry or project-specific gate sequence. | MI-008 records reconstructed AAPS contours from MCR-REC-001 and exact per-product G0–G7 states from GENESIS manifest blob `6dde1ad9ed1020e8a4b739859092e610586bef7a`. | Baseline created; original full registry reconciliation, canonical artifact contracts and COMMONS adapter runtime tests remain open. |
+
 ## Следующие решения
 
 Новые записи добавляются в конец таблицы. Существующие записи не удаляются и не переписываются. Коммит, подтверждающий запись, фиксируется в следующей записи или в истории Git.
