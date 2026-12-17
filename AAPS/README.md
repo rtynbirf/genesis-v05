@@ -79,6 +79,7 @@ AAPS не является частью конкретного мультсер�
 
 | Verified Quality & Human-Communication Reuse Map (MI-015) | [AAPS-MI-015](research/AAPS-MI-015_verified_quality_and_communication_reuse_map_2026-12-17.md) | Source-verified GENESIS G0–G7, SINGULYAR Adapter OS / consent contract, COMMONS TaskGraph ownership; reuse boundaries and verification gates; no live integration |
 | GENESIS / RUMU working-pack ingestion (MI-014) | [AAPS-MI-014](research/AAPS-MI-014_working_pack_ingestion_and_reuse_assessment.md) | Uploaded F31 proposal, PR #259 audit and RUMU Visual Bible assessed with source maturity, project ownership and reuse boundaries preserved |
+| F31 Provider Interface Contract Gap Analysis (MI-017) | [AAPS-MI-017](research/AAPS-MI-017_F31_interface_contract_gap_analysis_2026-12-17.md) | Source-grounded provider readiness matrix and F31 schema gaps; reuse-only, no runtime edges or production authority |
 | GENESIS / RUMU source package manifest | [Source manifest](source_artifacts/genesis-rumu-working-pack-2026-12-17/README.md) | Archive/member SHA-256 provenance recorded; original proposals are not promoted to canonical contracts |
 
 ## Связь с существующей архитектурой
