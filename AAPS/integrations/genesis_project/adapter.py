@@ -92,16 +92,16 @@ def inspect_project(repo_root: str | Path, *, expected_blob_sha: str = PINNED_SO
     normalized_products = []
     for product_id, product in sorted(products.items()):
         if not isinstance(product_id, str) or not isinstance(product, dict):
-            continue
-        raw_gates = product.get("gates")
+            raise ValueError(f"Invalid product record: {product_id!r}")
+        raw_gates = product.get("gates", {})
         if not isinstance(raw_gates, dict):
-            raw_gates = {}
+            raise ValueError(f"Product {product_id!r} gates must be an object")
 
         gates = []
         counts = {state: 0 for state in (*sorted(ALLOWED_GATE_STATES), "UNKNOWN", "INVALID")}
         for gate_id in GATE_IDS:
             gate = raw_gates.get(gate_id)
-            if not isinstance(gate, dict):
+            if gate is None:
                 gates.append({
                     "id": gate_id,
                     "status": "UNKNOWN",
@@ -110,6 +110,17 @@ def inspect_project(repo_root: str | Path, *, expected_blob_sha: str = PINNED_SO
                     "evidence": [],
                 })
                 counts["UNKNOWN"] += 1
+                continue
+            if not isinstance(gate, dict):
+                gates.append({
+                    "id": gate_id,
+                    "status": "INVALID",
+                    "raw_status": None,
+                    "signoff": None,
+                    "signoff_state": "INVALID",
+                    "evidence": [{"path": None, "state": "INVALID"}],
+                })
+                counts["INVALID"] += 1
                 continue
 
             raw_status = gate.get("status")
