@@ -104,3 +104,14 @@ AAPS не является частью конкретного мультсер�
 ## Правило обновления
 
 Каждый новый исследовательский этап фиксируется отдельным документом с датой, вопросом, источниками, уровнем доказательности, ограничениями, последствиями для AAPS и статусом предложений. После записи проверяется содержимое файла в GitHub. Нельзя заявлять о коммите или валидации без подтверждения GitHub.
+
+## Working-pack intake — 2026-12-17
+
+The `GENESIS_RUMU_AAPS_working_pack_2026-12-17.zip` was ingested as provenance-labelled research records. These are not canonical cycle approvals or production authorization:
+
+- [F31 Lip Sync & Dialogue Engine v1.0 — intake](research/intake/F31_lip_sync_dialogue_engine_v1.0_intake.md) — PROPOSED; reuse-first adapter candidate, not an approved MCR cycle.
+- [RUMU Visual Bible v1.1 — integration record](research/intake/RUMU_visual_bible_v1.1_integration_record.md) — project-owned proposal; consolidated RUMU bible remains semantic authority.
+- [SINGULYAR PR #259 — dated read-only audit](research/audits/SINGULYAR_PR259_read_only_audit_2026-12-17.md) — historical evidence snapshot, not live status.
+- [ADR-014 — intake boundaries](decisions/AAPS-ADR-014_working_pack_intake_boundaries.md) — ownership, provenance and non-execution constraints.
+
+Source bundle SHA-256: `ca6968f259066dada8650bd9cc61bf54739192d234abcc655bae7ab0352cada7`. The repository records are scoped intake/integration records, not byte-identical copies of the source files. No production execution, merge, release approval or MCR promotion was performed.
