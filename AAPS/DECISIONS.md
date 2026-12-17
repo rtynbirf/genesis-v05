@@ -15,6 +15,8 @@
 
 | AAPS-ADR-006 | 2026-12-17 | Восстанавливать утверждённые решения реестра с provenance labels и явными UNKNOWN; не выдавать реконструкцию из истории за найденный канонический Master Cycle Registry. | Канонический реестр не обнаружен в проверенной области, но personal conversation history содержит пользовательские утверждения ACCEPTED/LOCKED и спецификационные детали C12/C13/C14/C16/C17/I74/I75 и F28. | AAPS-MCR-REC-001 — частичная реконструкция; полная сверка обязательна при обнаружении исходного реестра. |
 
+| AAPS-ADR-007 | 2026-12-17 | При проектировании новых AAPS механизмов сначала проверять sibling repositories на готовые capability-composition, human-approval, trusted-adapter-registration, visual-composition tooling и repository-delivery mechanisms; заимствовать через явные domain adapters, provenance и license/test review, не копировать целые подсистемы вслепую. | AAPS-MI-003 обнаружил SINGULYAR crystal composition, trusted adapter registry, LADOM composition studio, animatic pilot; POLYMATH OS repo pipeline; COMMONS organ registry. | Эти механизмы являются reuse candidates; C12/C14/adapter integrations не считаются реализованными до contract mapping, license check, tests и human approval. |
+
 ## Следующие решения
 
 Новые записи добавляются в конец таблицы. Существующие записи не удаляются и не переписываются. Коммит, подтверждающий запись, фиксируется в следующей записи или в истории Git.
