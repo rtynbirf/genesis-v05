@@ -53,6 +53,19 @@ class GenesisProjectAdapterTests(unittest.TestCase):
         result = inspect_project(self.root, expected_blob_sha=pin)
         self.assertEqual(result["products"][0]["gates"][0]["status"], "UNKNOWN")
 
+    def test_malformed_gate_record_is_invalid_not_unknown(self):
+        pin = self.write_manifest({"G0": "PASS"})
+        result = inspect_project(self.root, expected_blob_sha=pin)
+        self.assertEqual(result["products"][0]["gates"][0]["status"], "INVALID")
+
+    def test_malformed_gate_map_is_rejected(self):
+        payload = {"schema": "genesis-production-pipeline", "version": "test",
+                   "products": {"pilot": {"gates": []}}}
+        raw = json.dumps(payload).encode("utf-8")
+        (self.project / "PRODUCTION_PIPELINE.json").write_bytes(raw)
+        with self.assertRaisesRegex(ValueError, "gates must be an object"):
+            inspect_project(self.root, expected_blob_sha=git_blob_sha(raw))
+
     def test_missing_evidence_is_not_counted_as_present(self):
         pin = self.write_manifest({"G0": {"status": "PASS", "evidence": ["missing.md"]}})
         result = inspect_project(self.root, expected_blob_sha=pin)
