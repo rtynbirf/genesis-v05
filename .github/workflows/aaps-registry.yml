@@ -38,5 +38,7 @@ jobs:
         env:
           AAPS_COMMONS_ROOT: /tmp/aaps-commons
         run: python -m unittest discover -s AAPS/tests -p 'test_*.py' -v
+      - name: Run GENESIS adapter unit tests
+        run: python -m unittest discover -s AAPS/integrations/genesis -p 'test_*.py' -v
       - name: Compile AAPS tooling and adapters
         run: python -m compileall -q AAPS/tools AAPS/integrations AAPS/tests
