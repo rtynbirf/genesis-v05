@@ -81,6 +81,7 @@ AAPS не является частью конкретного мультсер�
 - [reconstruction.snapshot.json](registry/reconstruction.snapshot.json) — машинно-читаемый частичный снимок реконструкции Master Cycle Registry; явно НЕ канонический.
 - [validate_registry.py](tools/validate_registry.py) — проверка провенанса, уникальности ID и статусов без повышения UNKNOWN/PROPOSED.
 - [GENESIS read-only adapter](integrations/genesis_project/README.md) — чтение project pipeline с SHA pin и evidence readback; без мутаций.
+- [COMMONS taskgraph adapter](integrations/commons_taskgraph/README.md) — pinned reuse graph solver; анализ DAG без исполнения и права релиза.
 - [AAPS Registry Tooling CI](../.github/workflows/aaps-registry.yml) — отдельная проверка инструментов.
 
 ## Правило обновления
