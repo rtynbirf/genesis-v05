@@ -3,7 +3,7 @@ import json
 import unittest
 from pathlib import Path
 
-from tools.validate_registry import validate_registry
+from AAPS.tools.validate_registry import validate_registry
 
 
 SNAPSHOT = Path(__file__).resolve().parents[1] / "registry" / "reconstruction.snapshot.json"
@@ -43,6 +43,11 @@ class RegistrySnapshotTests(unittest.TestCase):
         data = copy.deepcopy(self.data)
         data["canonical"] = True
         self.assertTrue(any("canonical must be false" in e for e in validate_registry(data)))
+
+    def test_malformed_status_type_is_reported_without_crashing(self):
+        data = copy.deepcopy(self.data)
+        data["cycles"][0]["status"] = []
+        self.assertTrue(any("status" in e for e in validate_registry(data)))
 
     def test_missing_provenance_is_rejected(self):
         data = copy.deepcopy(self.data)
