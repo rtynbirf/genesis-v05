@@ -88,6 +88,23 @@ Only explicitly authoritative, corroborated sources can support canonical regist
 8. Duplicate/overlap register and reuse/adaptation plan.
 9. Canonical MCR only when evidence and governance requirements are satisfied.
 
+### 4.1 Per-cycle dossier status (2026-12-17)
+
+The first recovery dossier set is now committed under AAPS/cycles/ and indexed from AAPS/README.md:
+
+| Cycle | Dossier | Evidence boundary |
+|---|---|---|
+| C12 | C12_composition_design_engine_recovery_dossier.md | CHAT-RECOVERED acceptance; Crystal is HISTORICAL reuse evidence only; original C12 contract UNKNOWN |
+| C13 | C13_camera_cinematography_recovery_dossier.md | CHAT-RECOVERED ACCEPTED / LOCKED; original camera contract UNKNOWN |
+| C14 | C14_storyboard_animatic_recovery_dossier.md | CHAT-RECOVERED ACCEPTED; reported 16-section / 12-operation / 13-output counts remain unverified against the original |
+| C16 | C16_visual_generation_reve_recovery_dossier.md | CHAT-RECOVERED ACCEPTED / LOCKED; original generation contract UNKNOWN |
+| C17 | C17_visual_bible_recovery_dossier.md | CHAT-RECOVERED ACCEPTED; machine contract reported DRAFT, not recovered |
+| I74 | I74_character_identity_recovery_dossier.md | CHAT-RECOVERED ACCEPTED / LOCKED; immutable identity laws preserved, exact schema UNKNOWN |
+| I75 | I75_style_identity_recovery_dossier.md | CHAT-RECOVERED ACCEPTED / LOCKED; verbatim six-law text and thresholds UNKNOWN |
+| F28 | F28_layout_scene_blocking_recovery_dossier.md | REGISTERED (reported); reconstructed inputs/outputs, original operations and acceptance UNKNOWN |
+
+These dossiers are recovery records, not replacement specifications. No cycle status is promoted; no executable DAG edge, schema, duration, production gate or release permission is created by this set. C13/C14/C16/C17/I74/I75/F28 remain dependent on locating their original specifications and immutable source identities.
+
 ## 5. Execution order
 
 1. Freeze current bounded-search findings; do not repeat identical searches without a changed query, source surface, or new lead.
