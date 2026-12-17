@@ -116,3 +116,24 @@ This confirms a design-level connection between intent and composition suggestio
 5. Produce a source-labelled C12 dossier only after the remaining cycle-specific evidence is gathered.
 
 **Conclusion:** a real SINGULYAR composition mechanism has now been verified. It materially advances reuse-first discovery, but it does not replace the missing canonical AAPS MCR or the original C12 specification.
+
+
+## 9. Git provenance and chronology (expanded 2026-12-17)
+
+The exact composition.mjs blob was traced through the pre-reset history, not only the current rumu ref:
+
+| Evidence | Immutable identity | Observation |
+|---|---|---|
+| First located composition-introduction commit | 02eafe398088f83a6e39c0e8c88fab5079615ccd (2026-10-06 09:30:58 UTC) | Commit title is СВОД v1.37.0 and explicitly announces Composition Engine v0.1 and space.schema 0.1. Its diff adds composition.mjs as a new 221-line file. |
+| Parent of introduction commit | 0dc4f93e133f325a1dc57fd82432ea9b00c11972 | Its complete recursive tree has 729 entries and contains none of composition.mjs, space.schema.json or test_composition.mjs. This brackets the introduction to the following commit. |
+| Introduction tree | edc5b4b760a7e338098d95abe90ace8463b92338 | Complete recursive tree (truncated=false, 736 entries); composition.mjs blob is 93060a6bad4834e029cb71f6a3e12272521fd79e. |
+| Pre-reset rumu snapshot | Commit c590c6c9ff1ca8c2c1791df87f29238f701a5226, tree 66c8873a7df82a1185cd453e3e40c9b71cd6a724 | Recursive tree has 2,287 entries and contains the exact same composition blob SHA. |
+| Reset commit | 0803434013bf1286c222cdf5d05e6094b3c21d4b (2026-11-09 00:00:00 UTC) | Parentless clean-history commit says the live tree was copied bit-for-bit from tree 66c887…; the current rumu tree retains the same composition blob. |
+
+The path-specific commit query against the pre-reset commit returns 02eafe… as the composition-file change. Together with the parent-tree comparison and the addition diff, this establishes the first located introduction in the accessible pre-reset history as the 2026-10-06 СВОД v1.37.0 commit. It does not prove that no earlier copy existed outside the queried repository history.
+
+The introduction commit message and README explicitly describe the composition module as an overlay and report test_composition.mjs 12/12. The source diff itself is unsigned (verification.reason=unsigned); commit authorship metadata is recorded by GitHub but is not a cryptographic signature. The 12/12 remains repository-reported, not independently rerun by this recovery operation.
+
+### Interpretation for AAPS
+
+This gives the Crystal composition mechanism a firm HISTORICAL provenance anchor and a source chronology. It does not make it an AAPS C12 source. The SINGULYAR commit describes a primitive registry, human-intent vocabulary and proposed Space Manifest; the recovered AAPS C12 statement describes a Composition Blueprint before visual embodiment. No source found so far defines a direct schema mapping, ownership transfer, or C12 consumer relationship. Keep the candidate as ecosystem reuse evidence only; C12 remains CHAT-RECOVERED / incomplete pending its own original contract.
