@@ -25,6 +25,13 @@ TASK_MARKER = re.compile(r"<!-- production-task-id:(PT-[A-F0-9]{12}) -->")
 ALLOWED_TASK_TYPES = {"PRODUCTION_GATE", "HUMAN_APPROVAL"}
 
 
+class _NoRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """Do not forward signed task payloads or authentication headers to redirects."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
 def validate_issue(issue: dict[str, Any]) -> dict[str, Any]:
     if issue.get("pull_request"):
         raise ValueError("pull requests are not executable task issues")
@@ -46,7 +53,7 @@ def validate_issue(issue: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(issue.get("title"), str) or not issue["title"].startswith("[Production] "):
         raise ValueError("issue title is not a production task")
     # Task metadata is deliberately passed as opaque, untrusted text. The runtime
-    # must parse/validate it against the repository's dispatcher output.
+    # must parse/validate it against the dispatcher output.
     return {
         "task_id": marker_id,
         "task_type": task_type_match.group(1),
@@ -105,8 +112,11 @@ def post_handoff(url: str, token: str, payload: dict[str, Any], timeout: int = 2
         "X-Genesis-Signature-256": f"sha256={signature}",
         "Idempotency-Key": payload["idempotency_key"],
     })
+    # The default urllib opener follows redirects. Refuse them: a redirect could
+    # otherwise disclose a signed task payload and its authentication headers.
+    opener = urllib.request.build_opener(_NoRedirectHandler)
     try:
-        with urllib.request.urlopen(request, timeout=timeout) as response:
+        with opener.open(request, timeout=timeout) as response:
             if response.status not in (200, 201, 202):
                 raise ValueError(f"runtime returned unexpected HTTP status {response.status}")
             result = json.loads(response.read().decode("utf-8"))

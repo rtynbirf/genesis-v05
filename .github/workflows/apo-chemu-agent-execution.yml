@@ -1,6 +1,10 @@
 name: apo-chemu-agent-execution
 
 on:
+  pull_request:
+    paths:
+      - "GENESIS/production/apo-chemu/**"
+      - ".github/workflows/apo-chemu-agent-execution.yml"
   workflow_dispatch:
     inputs:
       issue_number:
@@ -15,10 +19,25 @@ permissions:
   issues: read
 
 concurrency:
-  group: apo-chemu-agent-execution-${{ github.event.issue.number || inputs.issue_number }}
+  group: apo-chemu-agent-execution-${{ github.event.issue.number || inputs.issue_number || github.event.pull_request.number }}
   cancel-in-progress: false
 
 jobs:
+  test-bridge:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - name: Run agent bridge unit and transport tests
+        working-directory: GENESIS/production/apo-chemu
+        run: python3 -m unittest discover -s tests -p 'test_agent_execution_bridge*.py' -v
+
   handoff:
     if: github.event_name == 'workflow_dispatch' || (github.event.label.name == 'agent-ready' && startsWith(github.event.issue.title, '[Production] '))
     runs-on: ubuntu-latest
