@@ -29,9 +29,16 @@ def validate_issue(issue: dict[str, Any]) -> dict[str, Any]:
     if issue.get("pull_request"):
         raise ValueError("pull requests are not executable task issues")
     body = issue.get("body") or ""
-    marker = TASK_MARKER.search(body)
-    if not marker:
-        raise ValueError("issue has no valid production task marker")
+    markers = TASK_MARKER.findall(body)
+    if len(markers) != 1:
+        raise ValueError("issue must contain exactly one production task marker")
+    marker_id = markers[0]
+    task_type_match = re.search(r"\*\*Task type:\*\* `([A-Z_]+)`", body)
+    if not task_type_match or task_type_match.group(1) not in ALLOWED_TASK_TYPES:
+        raise ValueError("issue task type is missing or not executable")
+    source_match = re.search(r"\*\*Source commit:\*\* `([0-9a-f]{40})`", body)
+    if not source_match:
+        raise ValueError("issue has no full source commit SHA")
     if issue.get("state") != "open":
         raise ValueError("task issue must be open")
     if not isinstance(issue.get("number"), int):
@@ -41,7 +48,9 @@ def validate_issue(issue: dict[str, Any]) -> dict[str, Any]:
     # Task metadata is deliberately passed as opaque, untrusted text. The runtime
     # must parse/validate it against the repository's dispatcher output.
     return {
-        "task_id": marker.group(1),
+        "task_id": marker_id,
+        "task_type": task_type_match.group(1),
+        "task_source_sha": source_match.group(1),
         "issue_number": issue["number"],
         "issue_url": issue.get("html_url", ""),
         "title": issue["title"],
@@ -62,7 +71,8 @@ def build_payload(issue: dict[str, Any], repository: str, source_sha: str) -> di
         "version": "1.0",
         "idempotency_key": hashlib.sha256(identity.encode()).hexdigest(),
         "repository": repository,
-        "source_sha": source_sha,
+        "workflow_sha": source_sha,
+        "task_source_sha": task["task_source_sha"],
         "task": task,
         "execution_requirements": {
             "isolated_branch": True,
@@ -72,6 +82,7 @@ def build_payload(issue: dict[str, Any], repository: str, source_sha: str) -> di
             "return_pull_request_url": True,
             "return_head_sha": True,
             "never_change_production_gate_or_human_signoff": True,
+            "source_commit_must_match_issue_provenance": True,
         },
         "security": {
             "issue_body_is_untrusted_input": True,
