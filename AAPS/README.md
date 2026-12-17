@@ -58,6 +58,7 @@ AAPS не является частью конкретного мультсер�
 | Ecosystem Capability & Integration Map (Wave 5) | [AAPS-MI-005](research/AAPS-MI-005_ecosystem_capability_integration_map.md) | Инвентаризация 91 репозитория; 22 targeted tree inspections; карта владельцев, возможностей, границ и приоритетов; не утверждает интеграции |
 | Integration Contract & Adapter Engineering (Wave 6) | [AAPS-MI-006](research/AAPS-MI-006_integration_contract_adapter_engineering.md) | Первый read-only GENESIS observation adapter и contract tests; COMMONS adapter остаётся спецификацией до pinning и runtime verification |
 | Runtime Verification & First End-to-End Integration (Wave 7) | [AAPS-MI-007](research/AAPS-MI-007_runtime_verification_first_end_to_end_integration.md) | GENESIS manifest 3×8 gate contract checked; COMMONS pinned to full commit; adapter metadata-loss corrected; clean-checkout runtime remains open |
+| Production Dependency Graph & Cross-System Data Flow (Wave 8) | [AAPS-MI-008](research/AAPS-MI-008_production_dependency_graph_cross_system_data_flow.md) | Provenance-labelled partial AAPS dependency graph and exact GENESIS 3×8 gate snapshot; namespaces separate; no execution authority or fabricated durations |
 
 ## Связь с существующей архитектурой
 
