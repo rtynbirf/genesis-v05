@@ -57,6 +57,8 @@ AAPS не является частью конкретного мультсер�
 | Deep Audit: Task Graph, Orchestration & Animatic (Wave 4) | [AAPS-MI-004](research/AAPS-MI-004_taskgraph_orchestration_animatic_deep_audit.md) | COMMONS taskgraph уже закрывает generic DAG math; SINGULYAR animatic — прототип; orchestration external; reuse boundaries and no-duplicate rules |
 | Ecosystem Capability & Integration Map (Wave 5) | [AAPS-MI-005](research/AAPS-MI-005_ecosystem_capability_integration_map.md) | Инвентаризация 91 репозитория; 22 targeted tree inspections; карта владельцев, возможностей, границ и приоритетов; не утверждает интеграции |
 
+| Read-only Integration Pilots: GENESIS × COMMONS (Wave 6) | [AAPS-MI-006](research/AAPS-MI-006_readonly_integration_pilots.md) | Executable read-only adapters and provenance-safe registry tooling; CI pending; no production mutation |
+
 ## Связь с существующей архитектурой
 
 Существующие обозначения C12, C13, C14, C16, C17, I74 и I75 рассматриваются как уже сформированный контекст проекта. Новые циклы и интерфейсы не получают статус утверждённых, пока не выполнены:
