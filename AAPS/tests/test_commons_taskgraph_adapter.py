@@ -40,6 +40,11 @@ class CommonsTaskgraphAdapterTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unknown node"):
             validate_graph_spec(graph)
 
+    def test_rejects_malformed_edge_endpoint_types(self):
+        graph = dict(VALID_GRAPH, edges=[{"from": [], "to": "board"}])
+        with self.assertRaisesRegex(ValueError, "unknown node"):
+            validate_graph_spec(graph)
+
     def test_rejects_duplicate_edges(self):
         graph = dict(VALID_GRAPH, edges=[
             {"from": "story", "to": "board"},
