@@ -148,7 +148,7 @@ This becomes the default discovery workflow for AAPS research.
 - Communication representations: https://github.com/rtynbirf/singulyar/blob/rumu/%D0%A1%D0%98%D0%9D%D0%93%D0%A3%D0%9B%D0%AF%D0%A0_21_%D0%9E%D0%91%D0%A9%D0%95%D0%9D%D0%98%D0%95.html
 - Communication channels: https://github.com/rtynbirf/singulyar/blob/rumu/%D0%A1%D0%98%D0%9D%D0%93%D0%A3%D0%9B%D0%AF%D0%A0_22_%D0%A1%D0%92%D0%AF%D0%97%D0%AC.html
 - Human Information Fabric: https://github.com/rtynbirf/singulyar/blob/rumu/%D0%A1%D0%98%D0%9D%D0%93%D0%A3%D0%9B%D0%AF%D0%A0_30_%D0%A2%D0%9A%D0%90%D0%9D%D0%AC.html
-- Human communication contour: https://github.com/rtynbirf/singulyar/blob/rumu/%D0%A1%D0%98%D0%9D%D0%93%D0%9B%D0%AF%D0%A0_53_%D0%A1%D0%92%D0%AF%D0%97%D0%AC_%D0%A7%D0%95%D0%9B%D0%9E%D0%92%D0%95%D0%9A%D0%90.html
+- Human communication contour: https://github.com/rtynbirf/singulyar/blob/rumu/%D0%A1%D0%98%D0%9D%D0%93%D0%A3%D0%9B%D0%AF%D0%A0_53_%D0%A1%D0%92%D0%AF%D0%97%D0%AC_%D0%A7%D0%95%D0%9B%D0%9E%D0%92%D0%95%D0%9A%D0%90.html
 - Contracts V1: https://github.com/rtynbirf/singulyar/blob/rumu/js/%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%B0%D0%BA%D1%82%D1%8B.js
 - Contracts registry: https://github.com/rtynbirf/singulyar/blob/rumu/data/%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%B0%D0%BA%D1%82%D1%8B.json
 - Human's role / noosphere: https://github.com/rtynbirf/singulyar/blob/rumu/docs/%D0%9A%D0%A0%D0%A3%D0%93_%D0%92%D0%9E%D0%9F%D0%A0%D0%9E%D0%A1%D0%9E%D0%92.md
