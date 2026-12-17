@@ -21,7 +21,7 @@ All paths below are under `GENESIS/production/apo-chemu/` in `rtynbirf/genesis-v
 |---|---|---|---|
 | `CHARACTER_BIBLE.md` | `c96018763d046dc88575548b3554a43f21c03773` | `584798d545cce17cc9f1b5631b88e109d2946c16`, 2026-12-16 11:16:07 | Character identity record fields, reference pack, canon authority, review and approval gates |
 | `VISUAL_BIBLE.md` | `247685fac03d3f4980ec4ed1bfa472f5fe5ee5ea` | `32472ac6ae9cb8bc66475ccb88e23d72cc8ee65a`, 2026-12-16 11:18:34 | Visual system, style selection, camera/composition, scientific visualisation, motion, assets and shot briefs |
-| `CHARACTER_MODEL_SHEETS_SPEC.md` | `[blob recorded in source branch]` | `97f9ac8fa69953d7d89be12565499de731fa9fd9`, 2026-12-16 11:28:59 | Concrete model-sheet production specification |
+| `CHARACTER_MODEL_SHEETS_SPEC.md` | `6c4375937e9ad5a06c3829f2f311c3b62d249f01` | `97f9ac8fa69953d7d89be12565499de731fa9fd9`, 2026-12-16 11:28:59 | Concrete model-sheet production specification |
 | `PILOT_001_STORYBOARD_SHOTLIST.md` | `1a726805b73803d10af5cd33bb1f9006fb96a552` | `efe04cc4f80990143413b4e789230294f354decd`, 2026-12-16 12:00:47 | A pilot-specific shot list and continuity/animatic acceptance criteria |
 | `PILOT_001_ANIMATIC_TIMING.md` | `013804b4b7c0f6df9ae1a5c8a6743a2a760317d9` | `f71b5d53f4c97866c68bafcc4419b1983b19ceeb`, 2026-12-16 12:06:04 | Timing proposal and review tests; explicitly not a rendered animatic |
 | `PRODUCTION_GATES_G0_G7.md` | `2cd2b13d07aea97f2ddb10e0b4142554688d3c5c` | `f3418211d41070f16661580c5325fe2a8216a3e4`, 2026-12-16 21:00:00 | Sequential production gates, inputs, checklists, outputs and PASS rules |
