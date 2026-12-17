@@ -45,6 +45,7 @@ AAPS не является частью конкретного мультсер�
 | Facial & Emotional Intelligence | [FE-014](research/FE-014_facial_animation_emotional_intelligence.md) | Исследовательская концепция |
 | Character Rigging & Performance Intelligence | [CA-019](research/CA-019_character_rigging_performance_intelligence.md) | Исследовательская концепция |
 | Character Acting & Behavioral Intelligence | [ACT-020](research/ACT-020_character_acting_behavioral_intelligence.md) | Исследовательская концепция |
+| Character Intelligence & Personality Architecture | [CI-021](research/CI-021_character_intelligence_personality_architecture.md) | Исследовательская концепция |
 
 ## Связь с существующей архитектурой
 
