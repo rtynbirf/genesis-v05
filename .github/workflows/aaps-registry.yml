@@ -1,0 +1,34 @@
+name: AAPS Registry Tooling
+
+on:
+  pull_request:
+    paths:
+      - "AAPS/**"
+      - ".github/workflows/aaps-registry.yml"
+  push:
+    branches:
+      - main
+      - "aaps/**"
+    paths:
+      - "AAPS/**"
+      - ".github/workflows/aaps-registry.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  registry-tooling:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - name: Validate reconstructed registry
+        run: python AAPS/tools/validate_registry.py
+      - name: Run AAPS unit tests
+        run: python -m unittest discover -s AAPS/tests -p 'test_*.py' -v
+      - name: Compile AAPS tooling and adapters
+        run: python -m compileall -q AAPS/tools AAPS/integrations AAPS/tests
