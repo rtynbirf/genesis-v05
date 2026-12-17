@@ -37,3 +37,9 @@ C17 must not be treated as a replacement for I74/I75, nor as permission to alter
 5. Exact interface with C16, I74 and I75.
 
 **Verdict:** Preserve ACCEPTED as chat-recovered. C17's original contract and DRAFT machine schema remain unrecovered.
+
+
+## Historical cross-branch evidence (MI-014)
+The non-default GENESIS ref `genesis/production-conveyor-v1` contains `VISUAL_BIBLE.md`, blob `247685fac03d3f4980ec4ed1bfa472f5fe5ee5ea`, first located at commit `32472ac6ae9cb8bc66475ccb88e23d72cc8ee65a` (2026-12-16 11:18:34 UTC). It is a substantive human-readable visual production bible: authority order, style selection gates, colour, lighting/materials, environment design, scientific visualisation classes, camera/composition, motion/timing, typography and asset provenance/shot briefs. The same branch's `CHARACTER_BIBLE.md` is blob `c96018763d046dc88575548b3554a43f21c03773` and explicitly says visual canon is NOT YET APPROVED.
+
+This is HISTORICAL adjacent production evidence for the human-readable Visual Bible layer. It does not establish C17 ownership, a machine-readable C17 schema, lifecycle enum or the reported DRAFT contract. C17 remains CHAT-RECOVERED ACCEPTED; original AAPS machine contract remains UNKNOWN. See [AAPS-MI-014](../research/AAPS-MI-014_genesis_production_artifact_source_recovery_2026-12-17.md).
