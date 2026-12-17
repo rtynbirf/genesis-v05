@@ -11,7 +11,7 @@ def issue(**changes):
         "number": 123,
         "state": "open",
         "title": "[Production] PT-0123456789AB — Pilot / G5 Animatic",
-        "body": "<!-- production-task-id:PT-0123456789AB -->\nTask body",
+        "body": "<!-- production-task-id:PT-0123456789AB -->\n**Task type:** `PRODUCTION_GATE`\n**Source commit:** `bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb`\nTask body",
         "html_url": "https://github.com/rtynbirf/genesis-v05/issues/123",
         "updated_at": "2026-12-17T12:00:00Z",
     }
@@ -31,6 +31,21 @@ class AgentBridgeTests(unittest.TestCase):
         a = build_payload(issue(), "rtynbirf/genesis-v05", "a" * 40)
         b = build_payload(issue(updated_at="2026-12-17T12:01:00Z"), "rtynbirf/genesis-v05", "a" * 40)
         self.assertNotEqual(a["idempotency_key"], b["idempotency_key"])
+
+    def test_rejects_duplicate_task_markers(self):
+        body = issue()["body"] + "\\n<!-- production-task-id:PT-0123456789AB -->"
+        with self.assertRaises(ValueError):
+            validate_issue(issue(body=body))
+
+    def test_rejects_unknown_task_type(self):
+        body = issue()["body"].replace("PRODUCTION_GATE", "UNTRUSTED_TASK")
+        with self.assertRaises(ValueError):
+            validate_issue(issue(body=body))
+
+    def test_requires_full_source_provenance(self):
+        body = issue()["body"].replace("b" * 40, "short")
+        with self.assertRaises(ValueError):
+            validate_issue(issue(body=body))
 
     def test_rejects_non_task_issue(self):
         with self.assertRaises(ValueError):
