@@ -100,7 +100,14 @@ However, no evidence currently establishes a direct mapping to AAPS C12, or prov
 5. whether any maintained runtime or shared intent vocabulary exists elsewhere;
 6. exact mapping (if any) to C12's inputs/outputs and acceptance rules.
 
-## 7. Next targeted work
+
+## 7. Consumer trace (bounded)
+
+The recursive `rumu` tree contains a candidate UI bridge at `ДОКУМЕНТЫ/ЕДИНОЕ_ОКНО/EMERGENT/integrations/intent-composition-panel.js` (blob SHA `2c1a5e5108b94fd5c9fc6117a4578068f7b268ff`). Its source is a proposal that adds suggested navigation links to existing SINGULYAR doors. It explicitly says it adds to Ariadne's existing result, does not replace the intent mechanism, performs no network/storage/send action, and should only be added after regression testing on a pinned commit. It contains no import of `composition.mjs` and does not call `compose()`.
+
+This confirms a design-level connection between intent and composition suggestions, but **does not establish a runtime consumer of the Crystal Composition Engine**. A broader import/call-site audit across all repository branches and historical revisions remains open.
+
+## 8. Next targeted work
 
 1. Inspect `БИБЛИОТЕКИ/кристалл/README.md`, core, journal, bridges and schema together to preserve the normative/non-normative boundary.
 2. Trace consumers and tests on the `rumu` tree; do not rely on default-branch code search for this non-default ref.
