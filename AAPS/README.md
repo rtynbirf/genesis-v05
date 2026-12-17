@@ -51,6 +51,7 @@ AAPS не является частью конкретного мультсер�
 | Character Intelligence & Personality Architecture | [CI-021](research/CI-021_character_intelligence_personality_architecture.md) | Исследовательская концепция |
 | Narrative Intelligence & Story Architecture | [NAR-022](research/NAR-022_narrative_intelligence_story_architecture.md) | Исследовательская концепция |
 | AAPS Mechanism Inventory & Reuse Audit (Wave 1) | [AAPS-MI-001](research/AAPS-MI-001_mechanism_inventory_reuse_audit_wave1.md) | Проверенный снимок существующих механизмов и карта переиспользования; интеграции не утверждены |
+| AAPS Cycle Registry & Responsibility Boundary Audit (Wave 2) | [AAPS-MI-002](research/AAPS-MI-002_cycle_registry_responsibility_boundary_audit_wave2.md) | Проверка 14 досье, пересечений и статуса Master Cycle Registry; предложения не утверждены |
 
 ## Связь с существующей архитектурой
 
