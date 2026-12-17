@@ -75,6 +75,14 @@ AAPS не является частью конкретного мультсер�
 - `cycles/` — спецификации циклов после сверки реестра (пока не заполнено).
 - `integrations/` — адаптеры конкретных производств (пока не заполнено).
 
+## Исполняемая основа
+
+- [TOOLS.md](TOOLS.md) — запуск инструментов и тестов.
+- [reconstruction.snapshot.json](registry/reconstruction.snapshot.json) — машинно-читаемый частичный снимок реконструкции Master Cycle Registry; явно НЕ канонический.
+- [validate_registry.py](tools/validate_registry.py) — проверка провенанса, уникальности ID и статусов без повышения UNKNOWN/PROPOSED.
+- [GENESIS read-only adapter](integrations/genesis_project/README.md) — чтение project pipeline с SHA pin и evidence readback; без мутаций.
+- [AAPS Registry Tooling CI](../.github/workflows/aaps-registry.yml) — отдельная проверка инструментов.
+
 ## Правило обновления
 
 Каждый новый исследовательский этап фиксируется отдельным документом с датой, вопросом, источниками, уровнем доказательности, ограничениями, последствиями для AAPS и статусом предложений. После записи проверяется содержимое файла в GitHub. Нельзя заявлять о коммите или валидации без подтверждения GitHub.
