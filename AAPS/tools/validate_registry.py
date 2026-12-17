@@ -84,7 +84,7 @@ def validate_registry(data: Any) -> list[str]:
             seen.add(cycle_id)
 
         for field in ("name", "version", "status", "priority", "mode",
-                      "responsibility", "evidence"):
+                      "responsibility", "evidence", "confidence"):
             value = cycle[field]
             if not isinstance(value, str) or not value.strip():
                 errors.append(f"{prefix}.{field} must be a non-empty string; use UNKNOWN explicitly")
@@ -101,6 +101,10 @@ def validate_registry(data: Any) -> list[str]:
             errors.append(f"{prefix}: registration evidence must remain explicitly reported")
         if cycle["status"] == "UNKNOWN" and cycle["confidence"] != "RECONSTRUCTED":
             errors.append(f"{prefix}: UNKNOWN status must remain reconstruction-labelled")
+        if cycle["status"] in {"ACCEPTED", "ACCEPTED / LOCKED"} and cycle["confidence"] != "REPORTED_ACCEPTED":
+            errors.append(f"{prefix}: accepted status requires reported-acceptance evidence")
+        if cycle["status"] == "PROPOSED NEXT" and cycle["confidence"] != "PROPOSED":
+            errors.append(f"{prefix}: proposed status requires PROPOSED evidence")
 
     return errors
 
