@@ -5,6 +5,7 @@ on:
     paths:
       - "GENESIS/production/apo-chemu/PRODUCTION_PIPELINE.json"
       - "GENESIS/production/apo-chemu/production_task_dispatcher.py"
+      - "GENESIS/production/apo-chemu/production_task_issue_sync.py"
       - "GENESIS/production/apo-chemu/tests/**"
       - ".github/workflows/apo-chemu-task-dispatch.yml"
   workflow_dispatch:
@@ -13,6 +14,7 @@ on:
 
 permissions:
   contents: read
+  issues: write
 
 concurrency:
   group: apo-chemu-task-dispatch
@@ -27,7 +29,7 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: "3.12"
-      - name: Test dispatcher
+      - name: Test dispatcher and issue sync
         working-directory: GENESIS/production/apo-chemu
         run: python3 -m unittest discover -s tests -v
       - name: Generate task packets
@@ -36,6 +38,13 @@ jobs:
           python3 production_task_dispatcher.py \
             --json-out "$RUNNER_TEMP/production_tasks.json" \
             --md-out "$RUNNER_TEMP/production_tasks.md"
+      - name: Upsert task issues
+        env:
+          GH_TOKEN: ${{ github.token }}
+        working-directory: GENESIS/production/apo-chemu
+        run: |
+          python3 production_task_issue_sync.py \
+            --report "$RUNNER_TEMP/production_tasks.json"
       - name: Publish dispatch summary
         if: always()
         run: |
