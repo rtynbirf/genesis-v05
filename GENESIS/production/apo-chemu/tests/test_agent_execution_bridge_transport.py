@@ -111,7 +111,7 @@ class AgentBridgeTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "HTTP 307"):
             post_handoff("https://agent.example/dispatch", "secret", payload)
         mocked.assert_called_once()
-        self.assertIsInstance(mocked.call_args.args[0], _NoRedirectHandler)
+        self.assertIs(mocked.call_args.args[0], _NoRedirectHandler)
 
 
 if __name__ == "__main__":
