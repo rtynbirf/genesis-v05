@@ -43,6 +43,7 @@ AAPS не является частью конкретного мультсер�
 | Rendering Intelligence & Pipeline Optimization | [RI-017](research/RI-017_rendering_intelligence_pipeline_optimization.md) | Исследовательская концепция |
 | Compositing Intelligence & Visual Effects | [VFX-018](research/VFX-018_compositing_intelligence_visual_effects.md) | Исследовательская концепция |
 | Facial & Emotional Intelligence | [FE-014](research/FE-014_facial_animation_emotional_intelligence.md) | Исследовательская концепция |
+| Character Rigging & Performance Intelligence | [CA-019](research/CA-019_character_rigging_performance_intelligence.md) | Исследовательская концепция |
 
 ## Связь с существующей архитектурой
 
