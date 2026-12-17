@@ -69,6 +69,9 @@ AAPS не является частью конкретного мультсер�
 | Artifact Ownership & Interface Contract Mapping (Wave 9) | [AAPS-MI-009](research/AAPS-MI-009_artifact_ownership_interface_contract_mapping.md) | Scoped GENESIS episode-001 artifact catalog with producer/consumer/custodian/approval boundaries; source provenance and unresolved AAPS cycle mappings retained |
 | AAPS Cycle Contract Gap Analysis (Wave 10) | [AAPS-MI-010](research/AAPS-MI-010_cycle_contract_gap_analysis.md) | Cycle-to-artifact names and known responsibilities reconciled against MI-009; exact canonical schemas, optionality, validation and AAPS↔GENESIS mappings remain explicitly unresolved |
 
+| GENESIS / RUMU working-pack ingestion (MI-014) | [AAPS-MI-014](research/AAPS-MI-014_working_pack_ingestion_and_reuse_assessment.md) | Uploaded F31 proposal, PR #259 audit and RUMU Visual Bible assessed with source maturity, project ownership and reuse boundaries preserved |
+| GENESIS / RUMU source package manifest | [Source manifest](source_artifacts/genesis-rumu-working-pack-2026-12-17/README.md) | Archive/member SHA-256 provenance recorded; original proposals are not promoted to canonical contracts |
+
 ## Связь с существующей архитектурой
 
 Существующие обозначения C12, C13, C14, C16, C17, I74 и I75 рассматриваются как уже сформированный контекст проекта. Новые циклы и интерфейсы не получают статус утверждённых, пока не выполнены:
