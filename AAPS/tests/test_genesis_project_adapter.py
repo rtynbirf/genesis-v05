@@ -69,6 +69,16 @@ class GenesisProjectAdapterTests(unittest.TestCase):
         result = inspect_project(self.root, expected_blob_sha=pin)
         self.assertEqual(result["products"][0]["gates"][0]["evidence"][0]["state"], "EMPTY")
 
+    def test_malformed_gate_status_is_invalid_not_crash(self):
+        pin = self.write_manifest({"G0": {"status": ["PASS"], "evidence": []}})
+        result = inspect_project(self.root, expected_blob_sha=pin)
+        self.assertEqual(result["products"][0]["gates"][0]["status"], "INVALID")
+
+    def test_malformed_signoff_is_invalid(self):
+        pin = self.write_manifest({"G0": {"status": "PASS", "signoff": 7, "evidence": []}})
+        result = inspect_project(self.root, expected_blob_sha=pin)
+        self.assertEqual(result["products"][0]["gates"][0]["signoff_state"], "INVALID")
+
     def test_source_drift_fails_closed(self):
         pin = self.write_manifest({})
         with self.assertRaises(SourceVersionMismatch):
