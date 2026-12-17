@@ -56,6 +56,7 @@ AAPS не является частью конкретного мультсер�
 | Cross-Repository Mechanism Discovery (Wave 3) | [AAPS-MI-003](research/AAPS-MI-003_cross_repository_mechanism_discovery_wave3.md) | Найдены доноры композиции возможностей, доверенной регистрации адаптеров, студии композиции и repo-delivery; reuse candidates, не утверждённые интеграции |
 | Deep Audit: Task Graph, Orchestration & Animatic (Wave 4) | [AAPS-MI-004](research/AAPS-MI-004_taskgraph_orchestration_animatic_deep_audit.md) | COMMONS taskgraph уже закрывает generic DAG math; SINGULYAR animatic — прототип; orchestration external; reuse boundaries and no-duplicate rules |
 | Ecosystem Capability & Integration Map (Wave 5) | [AAPS-MI-005](research/AAPS-MI-005_ecosystem_capability_integration_map.md) | Инвентаризация 91 репозитория; 22 targeted tree inspections; карта владельцев, возможностей, границ и приоритетов; не утверждает интеграции |
+| Integration Contract & Adapter Engineering (Wave 6) | [AAPS-MI-006](research/AAPS-MI-006_integration_contract_adapter_engineering.md) | Первый read-only GENESIS observation adapter и contract tests; COMMONS adapter остаётся спецификацией до pinning и runtime verification |
 
 ## Связь с существующей архитектурой
 
