@@ -83,6 +83,13 @@ def normalize_pipeline(data: dict[str, Any], *, source_ref: str) -> dict[str, An
             "version": data.get("version"),
             "updated": data.get("updated"),
             "channel": data.get("channel"),
+            "source_artifacts": {
+                "tz": data.get("tz"),
+                "roadmap": data.get("roadmap"),
+                "gates_doc": data.get("gates_doc"),
+                "validator": data.get("validator"),
+                "rules": list(data.get("rules", [])),
+            },
             "ref": source_ref,
         },
         "products": normalized_products,
