@@ -34,6 +34,21 @@ class RegistrySnapshotTests(unittest.TestCase):
         data["cycles"][-1]["status"] = "ACCEPTED"
         self.assertTrue(any("PROPOSED evidence" in e for e in validate_registry(data)))
 
+    def test_reconstructed_entry_cannot_claim_accepted_status(self):
+        data = copy.deepcopy(self.data)
+        data["cycles"][0]["status"] = "ACCEPTED"
+        self.assertTrue(any("accepted status requires" in e for e in validate_registry(data)))
+
+    def test_proposed_status_requires_proposed_evidence(self):
+        data = copy.deepcopy(self.data)
+        data["cycles"][-1]["confidence"] = "RECONSTRUCTED"
+        self.assertTrue(any("proposed status requires" in e for e in validate_registry(data)))
+
+    def test_malformed_confidence_type_is_rejected(self):
+        data = copy.deepcopy(self.data)
+        data["cycles"][0]["confidence"] = []
+        self.assertTrue(any("confidence" in e for e in validate_registry(data)))
+
     def test_reported_registration_cannot_be_silently_promoted(self):
         data = copy.deepcopy(self.data)
         data["cycles"][-2]["status"] = "ACCEPTED"
