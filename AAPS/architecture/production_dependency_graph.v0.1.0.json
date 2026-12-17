@@ -290,8 +290,8 @@
         "PASS",
         "PASS",
         "PASS",
+        "PASS",
         "BLOCKED",
-        "NOT_STARTED",
         "NOT_STARTED"
       ]
     },
@@ -307,7 +307,16 @@
         "G6",
         "G7"
       ],
-      "source_statuses": null
+      "source_statuses": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "NOT_STARTED",
+        "NOT_STARTED",
+        "NOT_STARTED"
+      ]
     },
     {
       "product_id": "apo-chemu-003",
@@ -321,7 +330,16 @@
         "G6",
         "G7"
       ],
-      "source_statuses": null
+      "source_statuses": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "NOT_STARTED",
+        "NOT_STARTED",
+        "NOT_STARTED",
+        "NOT_STARTED"
+      ]
     }
   ],
   "namespace_rules": [
