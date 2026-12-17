@@ -1,7 +1,7 @@
 # AAPS-MI-016 — Verified Reuse Registry & Integration Sequence
 
 **Date:** 2026-12-17  
-**Status:** SOURCE-VERIFIED INVENTORY / INTEGRATION SEQUENCE PROPOSED  
+**Status:** SOURCE-VERIFIED INVENTORY / P0 CI PASSED / P1–P2 OWNER-GATED  
 **Machine-readable registry:** `AAPS/architecture/reuse_registry.v0.1.0.json`  
 **Production authority:** none granted
 
@@ -25,21 +25,25 @@ Exact source paths, immutable blob SHAs, maturity and restrictions are machine-r
 
 ## 3. Integration order
 
-### P0 — Preserve the two existing read-only adapters
+### P0 — Preserve the two existing read-only adapters — PASSED
 
-1. GENESIS adapter: run its committed tests from a clean checkout against the pinned source manifest; verify that PASS and human signoff remain separate.
-2. COMMONS adapter: run against the exact pinned COMMONS commit; verify blob pin checks and expected graph analysis.
-3. Run the AAPS registry validator and full local test suite from a clean checkout.
-4. Record exact commit, runtime versions, command, exit code and test output. Until that is done, tests remain authored/source-inspected, not runtime-verified.
+Completed by GitHub Actions run [50152505116](https://github.com/rtynbirf/genesis-v05/actions/runs/50152505116) on commit `267c623b8110aa04537fcd8dcc8a7cd3673dcd9f`.
+
+Verified steps: fetch pinned COMMONS commit, validate reconstructed registry, run AAPS tests with `AAPS_COMMONS_ROOT` set, run the separately discovered GENESIS adapter tests, and compile AAPS tooling/adapters. The workflow was corrected after finding that GENESIS tests were outside the original discovery root. Full evidence is recorded in [MI-017](AAPS-MI-017_p0_adapter_verification_execution_report_2026-12-17.md) (relative link from this research document: `AAPS-MI-017...` lives in the same research directory; see README for canonical link).
+
+This proves the configured CI suite at that commit, not production readiness or live external transport.
 
 ### P1 — Establish a human review contract, not a new communicator
 
-1. Keep review intent and content independent of the delivery channel.
-2. Probe and prepare without transmitting.
-3. Require explicit human consent before send.
-4. Store the communication object ID and observe status separately from approval.
-5. Support cancellation and explicit error states.
-6. Do not implement a live channel until ·53 security, consent persistence, replay/idempotency and audit behavior are verified.
+Source recovery is now documented in [MI-018](AAPS-MI-018_singulyar_human_communication_reuse_assessment_2026-12-17.md). The SINGULYAR `ПАКЕТ_v0.1` provides architecture, a versioned object schema, consent and adapter contracts, a threat model and a local-only prototype. The prototype stores plaintext in localStorage and has no E2EE or real network delivery.
+
+1. Reconcile the v0.1 object schema with the separate v1.0-final adapter contract.
+2. Keep review intent and content independent of the delivery channel.
+3. Probe and prepare without transmitting.
+4. Require explicit per-object human consent before send.
+5. Store the communication object ID and observe status separately from approval.
+6. Support cancellation and explicit error states.
+7. Do not implement a live channel until SINGULYAR owner approval, security, consent persistence, replay/idempotency and audit behavior are verified.
 
 ### P2 — Use capability composition as a pattern
 
@@ -77,6 +81,6 @@ No live integration proceeds until:
 
 ## 7. Immediate next engineering task
 
-The next safe engineering increment is **P0 clean-checkout runtime verification** of the existing GENESIS and COMMONS adapters plus the AAPS registry tests. Do not add a new subsystem or live communicator before those tests pass and their results are committed as evidence.
+P0 CI verification is complete. The next safe increment is **P1 contract reconciliation**: compare the SINGULYAR v0.1 object schema with its v1.0-final adapter contract and inspect the ·53 implementation's actual consent, persistence, cryptography and transport behavior. Prepare a read-only AAPS review-event mapping only after owner boundaries are confirmed. Do not send live notifications or create a parallel communicator. In parallel, continue P2 Crystal composition review without copying its non-normative extension.
 
 **Conclusion:** reuse has moved from a principle to a source-pinned inventory with concrete owners, interfaces, restrictions and a verification sequence. The next step is to prove the adapters already written—not to build another platform.
