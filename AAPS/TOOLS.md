@@ -33,6 +33,17 @@ It is read-only. It does not change gate states, write to the project, approve
 assets, or dispatch production work. See
 `integrations/genesis_project/README.md` for the pinned source contract.
 
+## COMMONS taskgraph adapter
+
+`integrations/commons_taskgraph/adapter.py` imports the existing COMMONS
+`taskgraph` package at a pinned commit and verifies the Git blob SHA of each
+module before use. The adapter computes DAG timing, slack, critical path and
+criticality from an explicitly supplied graph; it does not dispatch work.
+
+The AAPS CI fetches the exact upstream commit into a temporary checkout and runs
+integration tests against that real package. No upstream source is copied into
+this repository.
+
 ## Scope boundary
 
 - No scheduler, agent runtime, generic evidence ledger, or quality engine is
