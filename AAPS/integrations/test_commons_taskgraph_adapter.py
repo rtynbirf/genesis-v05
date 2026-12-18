@@ -90,6 +90,18 @@ class CommonsTaskGraphAdapterTests(unittest.TestCase):
         with self.assertRaises(TaskGraphAdapterError):
             build_task_graph(data, taskgraph_module=FAKE)
 
+    def test_rejects_unhashable_dependency_endpoint(self):
+        data = payload()
+        data["dependencies"][0]["to"] = ["validate"]
+        with self.assertRaises(TaskGraphAdapterError):
+            build_task_graph(data, taskgraph_module=FAKE)
+
+    def test_rejects_non_finite_duration(self):
+        data = payload()
+        data["tasks"][0]["duration"] = float("nan")
+        with self.assertRaises(TaskGraphAdapterError):
+            build_task_graph(data, taskgraph_module=FAKE)
+
     def test_rejects_bool_as_numeric_duration(self):
         data = payload()
         data["tasks"][0]["duration"] = True
