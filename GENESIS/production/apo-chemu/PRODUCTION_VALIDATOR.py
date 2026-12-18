@@ -217,7 +217,7 @@ except Exception as e:
 try:
     audio = json.loads(read(BASE / "EP003_AUDIO_SESSION_MANIFEST.json"))
     cue = read(BASE / "PILOT_003_AUDIO_CUE_SHEET.md")
-    cue_ids = re.findall(r"^\\| (E3-S[0-9]+-[0-9]+) \\|", cue, re.M)
+    cue_ids = re.findall(r"^\| (E3-S[0-9]+-[0-9]+) \|", cue, re.M)
     items = audio.get("items", [])
     item_ids = [x.get("cue_id") for x in items]
     unique = len(item_ids) == len(set(item_ids))
