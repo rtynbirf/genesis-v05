@@ -108,5 +108,7 @@ test('screen keeps keyboard and assistive-technology affordances', () => {
   assert.match(html, /setAttribute\("aria-valuenow",String\(progress\)\)/, "progress value must stay synchronized");
   assert.match(html, /button:focus-visible/);
   assert.match(html, /prefers-reduced-motion:\s*reduce/);
+  assert.match(html, /Плоская схема проекции/);
+  assert.match(html, /не интерактивная 3D-модель/);
   assert.doesNotMatch(html, /<script\\s+src=/i, 'screen must remain self-contained');
 });
