@@ -1,0 +1,17 @@
+{
+ "frames": 6500,
+ "dur": 259.96,
+ "luma_min": 53.39,
+ "luma_max": 181.87,
+ "luma_mean": 150.11,
+ "large_jumps_total": 5,
+ "max_jumps_per_second": 1,
+ "seconds_with_jumps": [
+  80,
+  87,
+  108,
+  131,
+  229
+ ],
+ "verdict": "PASS"
+}
