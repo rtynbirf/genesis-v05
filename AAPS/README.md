@@ -122,3 +122,8 @@ AAPS не является частью конкретного мультсер�
 ## Production-list critique and alternatives — decision input
 
 [AAPS-SOURCE-REVIEW-001](research/AAPS-SOURCE-REVIEW-001_production_list_critique_alternatives_decision_input.md) preserves the complete post-list review from `ПРОИЗВОДСТВО.txt` (source lines 2052–2776): every critique, alternative, addition, priority and repeated formulation. This is a decision-input dossier, **not an implementation mandate**. No candidate is automatically accepted or rejected; our own path is selected through evidence, comparison with existing mechanisms, owner decisions and bounded pilots.
+
+
+## Target production cycle architecture (proposed)
+
+[Target Production Cycle Blueprint v0.1.0](architecture/target_production_cycle.v0.1.0.md) · [machine-readable model](architecture/target_production_cycle.v0.1.0.json) · [schema](architecture/target_production_cycle.schema.v0.1.0.json) · [validator](architecture/validate_target_production_cycle.py) · [tests](architecture/test_validate_target_production_cycle.py) · [CI workflow](../.github/workflows/aaps-target-production-cycle.yml). This is a proposed, non-canonical target model; it preserves the 71-stage/1,585-position source inventory, 25 cross-cutting processes and G01–G16, creates no new cycle IDs, and grants no execution or production-write authority.
