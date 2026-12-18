@@ -220,3 +220,10 @@ The review confirmed existing GENESIS science cards, science-safety review, visu
 A further 42 positions, SRC-POS-0171..0212, have been assessed. The cumulative source-position ledger now contains 117/1,585 assessments: 30 Stage 1, 25 cross-cutting, 20 Stage 2 research and 42 Stage 8 character positions; 1,468 remain. The source registry remains unchanged and all 1,585 source rows remain UNASSESSED/UNASSIGNED.
 
 The review confirmed substantial GENESIS character documentation (character bible, five character metadata records, model-sheet spec/index, wardrobe system, visual canon and cast lineup) and AAPS research in acting, motion, rigging, facial animation and narrative intelligence. It also found a status conflict: CHARACTER_BIBLE and per-character metadata indicate approved/canon, while MODEL_SHEETS_INDEX marks all five model sheets PROPOSED. AAPS preserves this for GENESIS owner resolution. Rear views, expression rows, action poses and mouth/phoneme sheets are marked pending; static references do not prove rigged animation or continuous acting. Full findings: [AAPS-MI-022](AAPS-MI-022_stage_8_character_identity_semantic_assessment_batch_001.md).
+
+
+## 16. Stage 28 acting-intent semantic assessment (2026-12-18)
+
+A further 17 positions, SRC-POS-0629..0645, have been assessed. The cumulative source-position ledger now contains 153/1,585 assessments: 30 Stage 1, 25 cross-cutting, 20 Stage 2 research, 42 Stage 8 character and 17 Stage 28 acting-intent positions; 1,432 remain. The source registry remains unchanged.
+
+The key boundary is ACT-020 CAB for dramatic/behavioral intent and MO-013 MBP for motion design/execution, with CA-019 rigging and FE-014 facial performance remaining separate owners. A generic Animation Brief should link these contracts rather than create a third overlapping system. GENESIS animatic evidence is not treated as proof of full acting animation. Full rationale: [AAPS-MI-023](AAPS-MI-023_stage_28_acting_intent_semantic_assessment_batch_001.md).
