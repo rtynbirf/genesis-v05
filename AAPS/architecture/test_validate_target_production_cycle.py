@@ -44,6 +44,17 @@ class TargetProductionCycleTests(unittest.TestCase):
     def test_failure_modes_are_explicit(self):
         self.assertGreaterEqual(len(DATA["failure_modes"]), 10)
 
+    def test_uses_emergent_capability_graph_not_linear_spine(self):
+        self.assertEqual(DATA["execution_semantics"]["model"], "EMERGENT_CAPABILITY_GRAPH")
+        self.assertIn("not chronological phases", DATA["execution_semantics"]["domain_catalogue"])
+
+    def test_source_stage_two_is_mapped_to_research_domain(self):
+        self.assertEqual(next(x["target_phase"] for x in DATA["stage_catalogue"] if x["source_stage"] == 2), "P01")
+
+    def test_source_position_registry_is_complete_and_unassessed(self):
+        ref = DATA["source_basis"]["position_registry"]
+        self.assertEqual(ref["records"], 1585)
+        self.assertEqual(ref["status"], "NORMALIZED_NOT_ASSESSED")
     def test_requires_source_review_dossier(self):
         changed = json.loads(json.dumps(DATA))
         changed["source_basis"]["review_dossier"]["id"] = "AAPS-MI-016"
