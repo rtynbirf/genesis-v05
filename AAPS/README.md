@@ -24,6 +24,7 @@ AAPS не является частью конкретного мультсер�
 
 | GENESIS Observation + Evidence Integration | [MI-011](research/AAPS-MI-011_genesis_observation_evidence_integration.md) · [snapshot builder](integrations/genesis/build_aaps_snapshot.py) · [schema](integrations/genesis/aaps-genesis-integration-snapshot.schema.json) | Read-only joined snapshot; CI passed (3 products, 24 gates, 57 refs, 45 files, 0 missing) |
 | CI Snapshot Publication | [MI-011 §7](research/AAPS-MI-011_genesis_observation_evidence_integration.md) · [workflow](../.github/workflows/aaps-genesis-integration.yml) | Immutable run-scoped JSON artifact uploaded after checks; CI run 50265428925 passed; 30-day retention; SHA-256 digest recorded |
+| Evidence-Labelled Capability Reuse & Gap Disposition | [MI-012](research/AAPS-MI-012_evidence_labelled_capability_reuse_and_gap_disposition.md) · [machine-readable map](architecture/ecosystem_capability_reuse_map.v0.1.0.json) | Existing owners and no-duplicate boundaries mapped across GENESIS, COMMONS, POLYMATH OS, SINGULYAR and AAPS; new engines deferred until a verified gap exists |
 
 ## Архитектурные принципы
 
