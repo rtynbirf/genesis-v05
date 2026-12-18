@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - "AAPS/architecture/target_production_cycle.v0.1.0.*"
+      - "AAPS/architecture/target_production_cycle.schema.v0.1.0.json"
       - "AAPS/architecture/validate_target_production_cycle.py"
       - "AAPS/architecture/test_validate_target_production_cycle.py"
       - "AAPS/registry/aaps_cycle_registry_reconstruction.v0.1.0.json"
