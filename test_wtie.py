@@ -177,6 +177,11 @@ class TestWTIE(unittest.TestCase):
         self.assertIn("WORK_TYPE_PROFILE", kinds)
         self.assertIn("CLASSIFICATION_DECISION_RECORD", kinds)
         self.assertIn("PROFILE_VALIDATION_REPORT", kinds)
+        profile_record = next(r for r in result["output_records"] if r["record_type"] == "WORK_TYPE_PROFILE")
+        self.assertEqual(profile_record["stable_id"], "WTIE-WORK_TYPE_PROFILE-V1")
+        self.assertEqual(profile_record["version"], "1.0")
+        self.assertIn("created_at", profile_record)
+        self.assertIn("change_history", profile_record)
 
     def test_boolean_confidence_is_rejected(self):
         with self.assertRaises(WTIEError):
