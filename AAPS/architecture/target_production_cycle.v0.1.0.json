@@ -30,7 +30,9 @@
       "source_review_range": {
         "start_line": 2052,
         "end_line": 2776
-      }
+      },
+      "repository_path": "AAPS/source/PRODUCTION_INVENTORY_SOURCE_v1.txt",
+      "source_sha256": "6b75d7c08797897f0c8a1baae1997c6be85a20b9ece5fa41b439ef4f4334c400"
     },
     "review_dossier": {
       "id": "AAPS-SOURCE-REVIEW-001",
@@ -318,10 +320,7 @@
         65,
         66,
         67,
-        68,
-        69,
-        70,
-        71
+        68
       ],
       "outputs": [
         "Mode-specific assets",
@@ -369,7 +368,12 @@
         "Backup and recovery evidence"
       ],
       "gate_refs": [],
-      "parallel": true
+      "parallel": true,
+      "source_stages": [
+        69,
+        70,
+        71
+      ]
     }
   ],
   "gates": [
@@ -738,5 +742,362 @@
     "Current legal/platform requirements by jurisdiction and destination",
     "Delivery Profile values by destination",
     "Primary-source verification for every external claim in Part XI"
+  ],
+  "stage_catalogue": [
+    {
+      "source_stage": 1,
+      "title": "Формирование проекта и производственной стратегии",
+      "target_phase": "P00"
+    },
+    {
+      "source_stage": 2,
+      "title": "Исследование и сбор исходного материала",
+      "target_phase": "P00"
+    },
+    {
+      "source_stage": 3,
+      "title": "Разработка идеи и концепции",
+      "target_phase": "P01"
+    },
+    {
+      "source_stage": 4,
+      "title": "Разработка истории и драматургии",
+      "target_phase": "P01"
+    },
+    {
+      "source_stage": 5,
+      "title": "Сценарная разработка",
+      "target_phase": "P01"
+    },
+    {
+      "source_stage": 6,
+      "title": "Декомпозиция сценария и производственная аналитика",
+      "target_phase": "P01"
+    },
+    {
+      "source_stage": 7,
+      "title": "Режиссёрская концепция и визуальный язык",
+      "target_phase": "P02"
+    },
+    {
+      "source_stage": 8,
+      "title": "Разработка персонажей",
+      "target_phase": "P02"
+    },
+    {
+      "source_stage": 9,
+      "title": "Разработка окружения, локаций и реквизита",
+      "target_phase": "P02"
+    },
+    {
+      "source_stage": 10,
+      "title": "Разработка художественного стиля",
+      "target_phase": "P02"
+    },
+    {
+      "source_stage": 11,
+      "title": "Разработка композиции и визуальной постановки",
+      "target_phase": "P02"
+    },
+    {
+      "source_stage": 12,
+      "title": "Разработка камеры и кинематографии",
+      "target_phase": "P02"
+    },
+    {
+      "source_stage": 13,
+      "title": "Разработка раскадровки",
+      "target_phase": "P02"
+    },
+    {
+      "source_stage": 14,
+      "title": "Аниматик и предварительный монтаж",
+      "target_phase": "P02"
+    },
+    {
+      "source_stage": 15,
+      "title": "Предварительная визуализация — Previsualization",
+      "target_phase": "P02"
+    },
+    {
+      "source_stage": 16,
+      "title": "Подготовка диалогов и голосов",
+      "target_phase": "P02"
+    },
+    {
+      "source_stage": 17,
+      "title": "Финальная подготовка звуковой основы",
+      "target_phase": "P02"
+    },
+    {
+      "source_stage": 18,
+      "title": "Создание производственных ассетов",
+      "target_phase": "P03"
+    },
+    {
+      "source_stage": 19,
+      "title": "Моделирование персонажей и объектов (3D)",
+      "target_phase": "P03"
+    },
+    {
+      "source_stage": 20,
+      "title": "Моделирование для 2D и традиционной анимации",
+      "target_phase": "P03"
+    },
+    {
+      "source_stage": 21,
+      "title": "Ретопология, UV и подготовка геометрии",
+      "target_phase": "P03"
+    },
+    {
+      "source_stage": 22,
+      "title": "Материалы, текстуры и Shading",
+      "target_phase": "P03"
+    },
+    {
+      "source_stage": 23,
+      "title": "Риггинг персонажей и объектов",
+      "target_phase": "P03"
+    },
+    {
+      "source_stage": 24,
+      "title": "Создание окружения и декораций",
+      "target_phase": "P03"
+    },
+    {
+      "source_stage": 25,
+      "title": "Подготовка персонажей к анимации",
+      "target_phase": "P03"
+    },
+    {
+      "source_stage": 26,
+      "title": "Сборка производственных сцен",
+      "target_phase": "P03"
+    },
+    {
+      "source_stage": 27,
+      "title": "Layout и постановка шотов",
+      "target_phase": "P04"
+    },
+    {
+      "source_stage": 28,
+      "title": "Анимационная режиссура и Acting Reference",
+      "target_phase": "P04"
+    },
+    {
+      "source_stage": 29,
+      "title": "Блокинг анимации",
+      "target_phase": "P04"
+    },
+    {
+      "source_stage": 30,
+      "title": "Основная анимация персонажей",
+      "target_phase": "P04"
+    },
+    {
+      "source_stage": 31,
+      "title": "Лицевая анимация и Lip Sync",
+      "target_phase": "P04"
+    },
+    {
+      "source_stage": 32,
+      "title": "Взаимодействие персонажей",
+      "target_phase": "P04"
+    },
+    {
+      "source_stage": 33,
+      "title": "Специальные виды анимации",
+      "target_phase": "P04"
+    },
+    {
+      "source_stage": 34,
+      "title": "Вторичная анимация",
+      "target_phase": "P04"
+    },
+    {
+      "source_stage": 35,
+      "title": "Доработка и полировка анимации",
+      "target_phase": "P04"
+    },
+    {
+      "source_stage": 36,
+      "title": "Эффекты и симуляции",
+      "target_phase": "P04"
+    },
+    {
+      "source_stage": 37,
+      "title": "Освещение",
+      "target_phase": "P04"
+    },
+    {
+      "source_stage": 38,
+      "title": "Rendering Preparation",
+      "target_phase": "P04"
+    },
+    {
+      "source_stage": 39,
+      "title": "Финальный рендеринг",
+      "target_phase": "P04"
+    },
+    {
+      "source_stage": 40,
+      "title": "Compositing",
+      "target_phase": "P05"
+    },
+    {
+      "source_stage": 41,
+      "title": "Постпроизводственная обработка изображения",
+      "target_phase": "P05"
+    },
+    {
+      "source_stage": 42,
+      "title": "Монтаж изображения",
+      "target_phase": "P05"
+    },
+    {
+      "source_stage": 43,
+      "title": "Звуковое производство",
+      "target_phase": "P05"
+    },
+    {
+      "source_stage": 44,
+      "title": "Музыкальное производство",
+      "target_phase": "P05"
+    },
+    {
+      "source_stage": 45,
+      "title": "Финальная работа с диалогами",
+      "target_phase": "P05"
+    },
+    {
+      "source_stage": 46,
+      "title": "Финальное сведение звука",
+      "target_phase": "P05"
+    },
+    {
+      "source_stage": 47,
+      "title": "Субтитры, титры и экранная графика",
+      "target_phase": "P05"
+    },
+    {
+      "source_stage": 48,
+      "title": "Финальная сборка изображения и звука",
+      "target_phase": "P05"
+    },
+    {
+      "source_stage": 49,
+      "title": "Художественный контроль качества",
+      "target_phase": "P06"
+    },
+    {
+      "source_stage": 50,
+      "title": "Технический контроль качества изображения",
+      "target_phase": "P06"
+    },
+    {
+      "source_stage": 51,
+      "title": "Технический контроль звука",
+      "target_phase": "P06"
+    },
+    {
+      "source_stage": 52,
+      "title": "Автоматизированное тестирование",
+      "target_phase": "P06"
+    },
+    {
+      "source_stage": 53,
+      "title": "Проверка непрерывности и согласованности",
+      "target_phase": "P06"
+    },
+    {
+      "source_stage": 54,
+      "title": "Проверка соответствия требованиям аудитории и платформы",
+      "target_phase": "P06"
+    },
+    {
+      "source_stage": 55,
+      "title": "Исправление обнаруженных ошибок",
+      "target_phase": "P06"
+    },
+    {
+      "source_stage": 56,
+      "title": "Финальная художественная и техническая приёмка",
+      "target_phase": "P06"
+    },
+    {
+      "source_stage": 57,
+      "title": "Финальное кодирование и мастеринг видео",
+      "target_phase": "P07"
+    },
+    {
+      "source_stage": 58,
+      "title": "Локализация и адаптация",
+      "target_phase": "P07"
+    },
+    {
+      "source_stage": 59,
+      "title": "Создание рекламных и презентационных материалов",
+      "target_phase": "P07"
+    },
+    {
+      "source_stage": 60,
+      "title": "Подготовка к публикации",
+      "target_phase": "P07"
+    },
+    {
+      "source_stage": 61,
+      "title": "Публикация и распространение",
+      "target_phase": "P07"
+    },
+    {
+      "source_stage": 62,
+      "title": "Мониторинг и аналитика",
+      "target_phase": "P07"
+    },
+    {
+      "source_stage": 63,
+      "title": "Архивирование и сохранение проекта",
+      "target_phase": "P07"
+    },
+    {
+      "source_stage": 64,
+      "title": "Анализ производства и совершенствование системы",
+      "target_phase": "P07"
+    },
+    {
+      "source_stage": 65,
+      "title": "Специализированное производство традиционной 2D-анимации",
+      "target_phase": "P08"
+    },
+    {
+      "source_stage": 66,
+      "title": "Специализированное производство Stop-Motion",
+      "target_phase": "P08"
+    },
+    {
+      "source_stage": 67,
+      "title": "Специализированная технология гибридной анимации",
+      "target_phase": "P08"
+    },
+    {
+      "source_stage": 68,
+      "title": "Разработка и производство визуальных эффектов",
+      "target_phase": "P08"
+    },
+    {
+      "source_stage": 69,
+      "title": "Техническое сопровождение производства",
+      "target_phase": "P09"
+    },
+    {
+      "source_stage": 70,
+      "title": "Управление производством и коммуникациями",
+      "target_phase": "P09"
+    },
+    {
+      "source_stage": 71,
+      "title": "Управление интеллектуальной собственностью и юридическая подготовка",
+      "target_phase": "P09"
+    }
   ]
 }
