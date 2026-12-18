@@ -61,6 +61,7 @@ AAPS не является частью конкретного мультсер�
 | Production Dependency Graph & Cross-System Data Flow (Wave 8) | [AAPS-MI-008](research/AAPS-MI-008_production_dependency_graph_cross_system_data_flow.md) | Provenance-labelled partial AAPS dependency graph and exact GENESIS 3×8 gate snapshot; namespaces separate; no execution authority or fabricated durations |
 | Artifact Ownership & Interface Contract Mapping (Wave 9) | [AAPS-MI-009](research/AAPS-MI-009_artifact_ownership_interface_contract_mapping.md) | Scoped GENESIS episode-001 artifact catalog with producer/consumer/custodian/approval boundaries; source provenance and unresolved AAPS cycle mappings retained |
 | GENESIS Adapter Contract Hardening | [adapter](integrations/genesis/read_only_adapter.py) · [tests](integrations/genesis/test_read_only_adapter.py) | Strict validation for source refs, rules, gate namespace/status and optional metadata; read-only boundary retained; regression coverage added |
+| COMMONS TaskGraph Read-only Bridge | [adapter](integrations/commons_taskgraph_adapter.py) · [tests](integrations/test_commons_taskgraph_adapter.py) · [pinned dependency](integrations/commons-requirements.txt) | Translates explicit AAPS DAG inputs to COMMONS TaskGraph API pinned at `7e2020a`; deterministic topological validation; rejects unknown nodes, duplicate IDs/edges and cycles; no execution or run-history writes |
 
 ## Связь с существующей архитектурой
 
@@ -78,7 +79,7 @@ AAPS не является частью конкретного мультсер�
 - `research/` — исследовательские досье и доказательная база.
 - `architecture/` — утверждённые архитектурные спецификации (пока не заполнено).
 - `cycles/` — спецификации циклов после сверки реестра (пока не заполнено).
-- `integrations/` — адаптеры конкретных производств (пока не заполнено).
+- `integrations/` — read-only адаптеры GENESIS и COMMONS TaskGraph; production execution остаётся запрещённым без отдельного контракта.
 
 ## Правило обновления
 
