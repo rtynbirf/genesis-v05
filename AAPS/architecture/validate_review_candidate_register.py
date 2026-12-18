@@ -20,11 +20,11 @@ def extract_expected(dossier: str) -> list[dict]:
         if re.match(r"^#{1,6}\s", raw):
             section = re.sub(r"^#{1,6}\s*", "", raw).strip()
         numbered = re.match(r"^(\s*)(\d{1,3})[.)]\s+(.+)$", raw)
-        bullet = re.match(r"^(\s*)[-*]\s+(.+)$", raw)
+        bullet = re.match(r"^(\s*)([-*])\s+(.+)$", raw)
         if numbered:
             out.append({"record_type":"NUMBERED_REVIEW_UNIT","source_line":line_no,"source_section":section,"source_marker":numbered.group(2)+".","indent":len(numbered.group(1)),"verbatim_text":numbered.group(3)})
         elif bullet:
-            out.append({"record_type":"BULLETED_REVIEW_UNIT","source_line":line_no,"source_section":section,"source_marker":"- ","indent":len(bullet.group(1)),"verbatim_text":bullet.group(2)})
+            out.append({"record_type":"BULLETED_REVIEW_UNIT","source_line":line_no,"source_section":section,"source_marker":bullet.group(2)+" ","indent":len(bullet.group(1)),"verbatim_text":bullet.group(3)})
     return out
 
 def validate(dossier: str, records: list[dict], manifest: dict) -> list[str]:
