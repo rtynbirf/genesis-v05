@@ -1,0 +1,18 @@
+{
+  "layout_id": "F28_EP001_v0.1.0",
+  "episode_id": "apo-chemu-001",
+  "version": "0.1.0",
+  "status": "DRAFT",
+  "scene_graph_ref": "scenes/ep001/layout_v0.1.usd",
+  "coordinate_system": "Y-up_meters",
+  "characters": [
+    {"character_id": "CHAR_TIM", "transform": {"t": [ -0.4, 0, 0 ]}, "blocking_ref": "C14_EP001_block_tim"},
+    {"character_id": "CHAR_MIRA", "transform": {"t": [ 0.5, 0, 0.1 ]}, "blocking_ref": "C14_EP001_block_mira"}
+  ],
+  "cameras": [
+    {"camera_package_id": "C13_EP001_S01_v1", "shot_id": "EP001_S01"}
+  ],
+  "animatic_ref": "C14_EP001_animatic_v0",
+  "continuity_report_id": null,
+  "approval": {"approved_by": null, "approved_at": null}
+}

@@ -1,0 +1,19 @@
+{
+  "animatic_id": "C14_EP001_v0.1.0",
+  "episode_id": "apo-chemu-001",
+  "version": "0.1.0",
+  "status": "REVIEW_REQUIRED",
+  "shots": [
+    {
+      "shot_id": "EP001_S01",
+      "duration_frames": 72,
+      "composition_blueprint_id": "C12_EP001_S01_v1",
+      "camera_package_id": "C13_EP001_S01_v1",
+      "dialogue_markers": [],
+      "sound_cues": []
+    }
+  ],
+  "timing": {"total_frames": 72, "fps": 24, "target_duration_sec": 3.0},
+  "pacing_report_id": null,
+  "approval": {"approved_by": null, "approved_at": null}
+}
