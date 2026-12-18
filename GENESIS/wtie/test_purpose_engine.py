@@ -6,7 +6,8 @@ class TestPurposeEngine(unittest.TestCase):
     def valid(self):
         return {"purpose_domain": "EDUCATION", "learning_objectives_handoff": True,
                 "objectives": [{
-                    "objective_id": "OBJ-1", "priority": "PRIMARY",
+                    "objective_id": "OBJ-1", "statement": "Help viewers understand the core idea",
+                    "priority": "PRIMARY",
                     "level": "AUDIENCE_EXPERIENCE", "evidence_type": "QUALITATIVE",
                     "attribution": "CONTRIBUTORY",
                     "success_criteria": "Independent viewer interviews show the core idea is understood",
@@ -37,6 +38,18 @@ class TestPurposeEngine(unittest.TestCase):
         data["objectives"][0]["metrics"] = ["VIEWS", "LIKES"]
         result = validate_purpose_charter(data)
         self.assertTrue(any("vanity metrics" in w for w in result["warnings"]))
+
+    def test_rejects_non_list_metrics(self):
+        data = self.valid()
+        data["objectives"][0]["metrics"] = "COMPREHENSION"
+        result = validate_purpose_charter(data)
+        self.assertTrue(any("metrics must be a list" in e for e in result["errors"]))
+
+    def test_rejects_missing_objective_statement(self):
+        data = self.valid()
+        data["objectives"][0]["statement"] = " "
+        result = validate_purpose_charter(data)
+        self.assertTrue(any("missing objective statement" in e for e in result["errors"]))
 
     def test_rejects_unsupported_causal_claim(self):
         data = self.valid()
