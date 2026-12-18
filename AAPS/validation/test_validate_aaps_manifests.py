@@ -36,7 +36,7 @@ class ManifestValidationTests(unittest.TestCase):
     def git_blob(path):
         import hashlib
         data = path.read_bytes()
-        return hashlib.sha1(f"blob {len(data)}\\0".encode() + data).hexdigest()
+        return hashlib.sha1(b"blob " + str(len(data)).encode() + bytes([0]) + data).hexdigest()
 
     def errors(self):
         return validate_documents(self.graph, self.artifact_map, self.root, self.pipeline)
