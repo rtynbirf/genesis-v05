@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/aaps/target-production-cycle.schema.json",
+  "title": "AAPS Target Production Cycle Blueprint",
+  "type": "object",
+  "required": [
+    "schema",
+    "schema_version",
+    "blueprint_id",
+    "status",
+    "authority",
+    "source_basis",
+    "profiles",
+    "production_modes",
+    "phases",
+    "gates",
+    "cross_cutting_processes"
+  ],
+  "properties": {
+    "schema": {
+      "const": "aaps.target-production-cycle"
+    },
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "blueprint_id": {
+      "const": "AAPS-TARGET-PRODUCTION-CYCLE-001"
+    },
+    "status": {
+      "const": "PROPOSED_TARGET_MODEL"
+    },
+    "authority": {
+      "type": "object",
+      "required": [
+        "canonical",
+        "execution_authority",
+        "production_write_authority"
+      ],
+      "properties": {
+        "canonical": {
+          "const": false
+        },
+        "execution_authority": {
+          "const": false
+        },
+        "production_write_authority": {
+          "const": false
+        }
+      }
+    }
+  },
+  "additionalProperties": true
+}
