@@ -51,5 +51,26 @@ class RegistryValidatorTests(unittest.TestCase):
         d=copy.deepcopy(self.registry); d["canonical_registry_found"]=True
         self.assertTrue(any("must remain false" in e for e in validate(d, self.root)))
 
+    def test_rejects_unhashable_source_without_crashing(self):
+        d=copy.deepcopy(self.registry); d["dependency_contours"][0]["from"]=["C12"]
+        errors=validate(d, self.root)
+        self.assertTrue(any("unknown source cycle" in e for e in errors))
+
+    def test_rejects_unhashable_target_without_crashing(self):
+        d=copy.deepcopy(self.registry); d["dependency_contours"][0]["to"]=[{"id":"C14"}]
+        errors=validate(d, self.root)
+        self.assertTrue(any("unknown target cycle" in e for e in errors))
+
+    def test_rejects_duplicate_targets(self):
+        d=copy.deepcopy(self.registry); d["dependency_contours"][0]["to"]=["C14","C14"]
+        errors=validate(d, self.root)
+        self.assertTrue(any("duplicate target" in e for e in errors))
+
+    def test_rejects_duplicate_relations(self):
+        d=copy.deepcopy(self.registry)
+        d["dependency_contours"].append(copy.deepcopy(d["dependency_contours"][0]))
+        errors=validate(d, self.root)
+        self.assertTrue(any("duplicate relation" in e for e in errors))
+
 if __name__ == "__main__":
     unittest.main()
