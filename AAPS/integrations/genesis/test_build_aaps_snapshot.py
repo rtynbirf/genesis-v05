@@ -86,6 +86,21 @@ class SnapshotIntegrationTests(unittest.TestCase):
         self.assertTrue(result["authority"]["aaps_does_not_approve_genesis_decisions"])
         self.assertEqual(result["schema_version"], "0.2.0")
 
+    def test_current_project_proposals_are_observed_without_approval(self):
+        from wtie_proposal_adapter import build_wtie_proposal_observation
+
+        repository_root = Path(__file__).resolve().parents[3]
+        result = build_wtie_proposal_observation(repository_root, source_ref="test-current-checkout")
+        self.assertEqual(result["purpose_charter"]["status"], "PRESENT")
+        self.assertEqual(result["purpose_charter"]["decision_state"], "PROPOSAL_NOT_APPROVED")
+        self.assertEqual(result["purpose_charter"]["validation_status"], "READY_FOR_APPROVAL")
+        self.assertEqual(result["audience_profile"]["status"], "PRESENT")
+        self.assertEqual(result["audience_profile"]["decision_state"], "PROPOSAL_NOT_APPROVED")
+        self.assertEqual(result["audience_profile"]["research_authorization"], "NOT_GRANTED")
+        self.assertEqual(result["audience_profile"]["validation_status"], "NEEDS_HUMAN_REVIEW")
+        self.assertEqual(result["overall_validation_status"], "NEEDS_HUMAN_REVIEW")
+        self.assertTrue(result["policy"]["research_authorization_not_inferred"])
+
     def test_rejects_manifest_outside_repository(self):
         with tempfile.TemporaryDirectory() as outside:
             foreign = Path(outside) / "pipeline.json"
