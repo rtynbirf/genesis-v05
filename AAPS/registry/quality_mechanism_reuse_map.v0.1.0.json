@@ -1,0 +1,108 @@
+{
+  "schema_version": "0.1.0",
+  "kind": "aaps_quality_mechanism_reuse_map",
+  "canonical": false,
+  "status": "SOURCE_VERIFIED_PARTIAL",
+  "principle": "Reuse existing owner mechanisms; AAPS aggregates read-only evidence and never becomes the quality or release authority.",
+  "owners": [
+    {
+      "id": "GENESIS-GATES",
+      "owner": "GENESIS",
+      "source": "GENESIS/production/apo-chemu/PRODUCTION_GATES_G0_G7.md",
+      "capability": "Eight ordered production gates and separate human signoff",
+      "reuse": "Read-only gate-state projection",
+      "authority": "GENESIS",
+      "evidence": "SOURCE_VERIFIED"
+    },
+    {
+      "id": "GENESIS-VALIDATOR",
+      "owner": "GENESIS",
+      "source": "GENESIS/production/apo-chemu/PRODUCTION_VALIDATOR.py",
+      "capability": "Project-specific technical checks V01-V10",
+      "reuse": "Parse recorded report; execute only in GENESIS-controlled workflow",
+      "authority": "GENESIS",
+      "evidence": "SOURCE_VERIFIED"
+    },
+    {
+      "id": "GENESIS-VISUAL-QC",
+      "owner": "GENESIS production QC",
+      "source": "GENESIS/production/apo-chemu/assets/release/ep001/qc/agent_visual_qc.md",
+      "capability": "Independent visual/build/continuity inspection and revision recheck",
+      "reuse": "Read-only report ingestion; preserve sample scope and inspector",
+      "authority": "GENESIS production QC",
+      "evidence": "SOURCE_VERIFIED"
+    },
+    {
+      "id": "GENESIS-AUDIO-QC",
+      "owner": "GENESIS production QC",
+      "source": "GENESIS/production/apo-chemu/assets/release/ep001/qc/agent_sound_qc.md",
+      "capability": "Instrumental audio, loudness, stems, timing and cue alignment checks",
+      "reuse": "Read-only report ingestion; preserve method, metrics and caveats",
+      "authority": "GENESIS production QC",
+      "evidence": "SOURCE_VERIFIED"
+    },
+    {
+      "id": "SINGULYAR-ADAPTER-OS",
+      "owner": "SINGULYAR",
+      "source": "rtynbirf/singulyar@rumu: adapter-os contracts (MI-015); v1.0-final/spec/04-ADAPTER-CONTRACT.md",
+      "capability": "probe/prepare/send/getStatus/cancel; consent-gated human communication",
+      "reuse": "Only for human notifications, requests for review, approval routing and cancellation",
+      "authority": "SINGULYAR",
+      "evidence": "SOURCE_VERIFIED"
+    },
+    {
+      "id": "SINGULYAR-TKAN",
+      "owner": "SINGULYAR ТКАНЬ",
+      "source": "rtynbirf/singulyar@rumu: БИБЛИОТЕКИ/ткань/{README.md,протокол.mjs,целостность.mjs}",
+      "capability": "Transport-agnostic object transfer, envelope protocol and SHA-256 byte integrity",
+      "reuse": "Transport approved evidence references; do not make transport parse or judge quality payload",
+      "authority": "SINGULYAR",
+      "evidence": "SOURCE_VERIFIED"
+    },
+    {
+      "id": "AAPS-EVIDENCE-VIEW",
+      "owner": "AAPS",
+      "source": "AAPS/integrations/genesis/quality_evidence_adapter.py",
+      "capability": "Read-only report normalization, provenance and source checksum",
+      "reuse": "Cross-cycle quality evidence projection; no mutation or signoff",
+      "authority": "AAPS",
+      "evidence": "IMPLEMENTED"
+    }
+  ],
+  "invariants": [
+    "Technical PASS is not human acceptance.",
+    "A historical QC report is not live health or current release readiness.",
+    "Unknown report formats and inconsistent declared totals map to UNKNOWN.",
+    "Visual, audio, narrative, safety and technical domains remain distinct.",
+    "Source owner retains gate definitions, criteria, verdicts and release authority.",
+    "SINGULYAR transport carries meaning-bearing objects but does not inspect or judge their contents.",
+    "Human communication and approval requests require explicit consent through the SINGULYAR adapter contract.",
+    "AAPS never writes source quality reports or GENESIS production state."
+  ],
+  "open_gaps": [
+    {
+      "id": "GAP-01",
+      "domain": "motion quality",
+      "status": "NOT_AUDITED",
+      "action": "Inspect MO-013, CA-019 and FE-014 implementations before declaring missing capabilities."
+    },
+    {
+      "id": "GAP-02",
+      "domain": "freshness and artifact binding",
+      "status": "PARTIAL",
+      "action": "Bind each QC report to exact release-manifest artifact hashes; current adapter hashes report bytes, not referenced media assets."
+    },
+    {
+      "id": "GAP-03",
+      "domain": "cross-project portability",
+      "status": "NOT_PROVEN",
+      "action": "Do not generalize apo-chemu-specific checks to other productions without contract evidence."
+    },
+    {
+      "id": "GAP-04",
+      "domain": "root cause and autonomous repair",
+      "status": "NOT_PROVEN",
+      "action": "No repair agent until ownership, rollback and human approval contracts are verified."
+    }
+  ]
+}
