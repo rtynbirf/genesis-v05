@@ -50,10 +50,13 @@
         "AAPS/integrations/commons_taskgraph_adapter.py",
         "AAPS/integrations/test_commons_taskgraph_adapter.py",
         "AAPS/research/AAPS-MI-004_taskgraph_orchestration_animatic_deep_audit.md",
-        "AAPS/research/AAPS-MI-007_runtime_verification_first_end_to_end_integration.md"
+        "AAPS/research/AAPS-MI-007_runtime_verification_first_end_to_end_integration.md",
+        "GENESIS/production/apo-chemu/tools/production_readiness.py",
+        "GENESIS/production/apo-chemu/tests/test_production_readiness.py",
+        ".github/workflows/apo-chemu-production-validation.yml"
       ],
-      "next_action": "Keep DAG mathematics in COMMONS; separately inspect durable execution/runtime candidates before selecting an executor.",
-      "prohibited_action": "Do not build another generic DAG solver or claim autonomous production orchestration is deployed."
+      "next_action": "Keep dependency mathematics in COMMONS and source-owned gate state in GENESIS; use the new derived readiness plan as a non-authoritative integration seam. Select and verify a durable executor, canonical cycle contracts and safe worker adapters before enabling scheduling or dispatch.",
+      "prohibited_action": "Do not build another generic DAG solver, mutate GENESIS gate verdicts from AAPS, or claim autonomous production orchestration is deployed."
     },
     {
       "id": "quality.project_acceptance",
