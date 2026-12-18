@@ -234,3 +234,14 @@ The key boundary is ACT-020 CAB for dramatic/behavioral intent and MO-013 MBP fo
 A further 23 positions, SRC-POS-0646..0668, have been assessed. The cumulative source-position ledger now contains 176/1,585 assessments: 30 Stage 1, 25 cross-cutting, 20 Stage 2 research, 42 Stage 8 character, 17 Stage 28 acting-intent and 23 Stage 29 key-pose positions; 1,409 remain. The source registry remains unchanged.
 
 The review reused GENESIS storyboard/composition/silhouette and G0–G7 approval ownership, and mapped key poses, timing, spacing, pauses and accents to the proposed MO-013 MBP. The current still/keyframe animatic is not a character blocking playblast; a real rig/puppet and scene timeline are still required. Full findings: [AAPS-MI-024](AAPS-MI-024_stage_29_key_pose_blocking_semantic_assessment_batch_001.md).
+
+
+## 18. Stage 30 motion-refinement semantic assessment (2026-12-18)
+
+A further 37 positions, SRC-POS-0669..0705, have been assessed. The cumulative source-position assessment ledger now contains **213/1,585 unique source positions**: 30 Stage 1, 20 Stage 2 research, 19 Stage 3, 42 Stage 8 character, 17 Stage 28 acting-intent, 23 Stage 29 key-pose, 37 Stage 30 motion-refinement and 25 cross-cutting positions. **1,372 remain unassessed.** The immutable source registry remains unchanged; every source row still retains its original UNASSESSED/UNASSIGNED state. The separate assessment ledger contains first-pass proposals only.
+
+Stage 30 covers in-between poses, connecting motion, interpolation, motion curves, timing, spacing, animation principles, body-part channels, walk/run/jump/fall/turn, gestures/reactions/emotional transitions and motion QA. The 12 animation principles are tools selected for a character, action, style and audience, not a mandatory checklist or fixed sequence. Body channels are capabilities of the chosen rig/route, not separate AAPS subsystems.
+
+Ownership remains distributed: GENESIS owns character identity, visual style and staging; ACT-020 owns behavioral intent; MO-013 proposes motion design/execution; CA-019 researches rigging/deformation/IK; FE-014 researches facial performance. The inspected GENESIS still/keyframe animatic does not prove rigged in-betweening, body-part controls, verified action cycles, finger/hair rigging or continuous character acting. Physical believability and smoothness remain conditional on style and intent; intentional holds, sharp beats, abstraction and exaggerated movement must not be “corrected” into generic realism.
+
+Detailed evidence and disposition: [AAPS-MI-025 — Stage 30 motion refinement](AAPS-MI-025_stage_30_motion_refinement_semantic_assessment_batch_001.md). This batch does not implement motion refinement, approve an animation route or authorize production execution.
