@@ -10,54 +10,89 @@ const match = html.match(/const shapes=(\{[\s\S]*?\n\});\nlet current=/);
 assert.ok(match, 'embedded polyhedron dataset must be present');
 const shapes = vm.runInNewContext('(' + match[1] + ')');
 
-test('all displayed solids are closed polyhedra with Euler characteristic 2', () => {
+const edgeKey = (a, b) => [a, b].sort((x, y) => x - y).join(':');
+const cross = (a, b, c) =>
+  (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+const onSegment = (a, b, p) =>
+  Math.min(a[0], b[0]) <= p[0] && p[0] <= Math.max(a[0], b[0]) &&
+  Math.min(a[1], b[1]) <= p[1] && p[1] <= Math.max(a[1], b[1]);
+function segmentsIntersect(a, b, c, d) {
+  const abC = cross(a, b, c), abD = cross(a, b, d);
+  const cdA = cross(c, d, a), cdB = cross(c, d, b);
+  if (((abC > 0 && abD < 0) || (abC < 0 && abD > 0)) &&
+      ((cdA > 0 && cdB < 0) || (cdA < 0 && cdB > 0))) return true;
+  return (abC === 0 && onSegment(a, b, c)) ||
+    (abD === 0 && onSegment(a, b, d)) ||
+    (cdA === 0 && onSegment(c, d, a)) ||
+    (cdB === 0 && onSegment(c, d, b));
+}
+
+test('all displayed solids are closed, connected polyhedra with Euler characteristic 2', () => {
   for (const [name, solid] of Object.entries(shapes)) {
     assert.equal(solid.vertices.length, solid.V, name + ': vertex count');
     assert.equal(solid.edges.length, solid.E, name + ': edge count');
     assert.equal(solid.faces.length, solid.F, name + ': face count');
     assert.equal(solid.V - solid.E + solid.F, 2, name + ': Euler characteristic');
+    assert.ok(solid.vertices.every(p => Array.isArray(p) && p.length === 2 &&
+      p.every(Number.isFinite)), name + ': finite 2D vertex coordinates');
 
-    const edgeKey = (a, b) => [a, b].sort((x, y) => x - y).join(':');
-    const edges = new Set(solid.edges.map(([a, b]) => {
-      assert.ok(Number.isInteger(a) && Number.isInteger(b), name + ': integer edge indices');
-      assert.ok(a >= 0 && b >= 0 && a < solid.V && b < solid.V && a !== b, name + ': valid edge endpoints');
-      return edgeKey(a, b);
-    }));
-    assert.equal(edges.size, solid.E, name + ': no duplicate edges');
-
-    const usedVertices = new Set();
+    const edges = new Set();
+    const adjacency = Array.from({ length: solid.V }, () => []);
     for (const [a, b] of solid.edges) {
-      usedVertices.add(a);
-      usedVertices.add(b);
-      const [ax, ay] = solid.vertices[a];
-      const [bx, by] = solid.vertices[b];
-      assert.ok(ax !== bx || ay !== by, name + ': projected edge must not collapse to a point');
+      assert.ok(Number.isInteger(a) && Number.isInteger(b), name + ': integer edge indices');
+      assert.ok(a >= 0 && b >= 0 && a < solid.V && b < solid.V && a !== b,
+        name + ': valid edge endpoints');
+      assert.notDeepEqual(solid.vertices[a], solid.vertices[b],
+        name + ': projected edge must not collapse to a point');
+      const key = edgeKey(a, b);
+      assert.ok(!edges.has(key), name + ': no duplicate edges');
+      edges.add(key);
+      adjacency[a].push(b);
+      adjacency[b].push(a);
     }
-    assert.equal(usedVertices.size, solid.V, name + ': every vertex belongs to the edge graph');
+
+    const reached = new Set([0]);
+    const queue = [0];
+    while (queue.length) {
+      for (const next of adjacency[queue.shift()]) {
+        if (!reached.has(next)) { reached.add(next); queue.push(next); }
+      }
+    }
+    assert.equal(reached.size, solid.V, name + ': edge graph is connected');
 
     const faceKeys = new Set();
-
     const incidence = new Map([...edges].map(key => [key, 0]));
     for (const face of solid.faces) {
-      assert.ok(face.length >= 3, name + ': face has at least three vertices');
+      assert.ok(Array.isArray(face) && face.length >= 3, name + ': face has at least three vertices');
+      for (const index of face) {
+        assert.ok(Number.isInteger(index) && index >= 0 && index < solid.V,
+          name + ': face vertex index is valid before coordinate access');
+      }
       assert.equal(new Set(face).size, face.length, name + ': face has no repeated vertices');
-
       const faceKey = [...face].sort((a, b) => a - b).join(':');
       assert.ok(!faceKeys.has(faceKey), name + ': no duplicate faces');
       faceKeys.add(faceKey);
+
+      const points = face.map(index => solid.vertices[index]);
       let twiceArea = 0;
-      for (let i = 0; i < face.length; i++) {
-        const [x1, y1] = solid.vertices[face[i]];
-        const [x2, y2] = solid.vertices[face[(i + 1) % face.length]];
+      for (let i = 0; i < points.length; i++) {
+        const [x1, y1] = points[i];
+        const [x2, y2] = points[(i + 1) % points.length];
         twiceArea += x1 * y2 - x2 * y1;
-      }
-      assert.notEqual(twiceArea, 0, name + ': projected face must have non-zero area');
-      for (let i = 0; i < face.length; i++) {
-        const a = face[i], b = face[(i + 1) % face.length];
-        assert.ok(a >= 0 && b >= 0 && a < solid.V && b < solid.V, name + ': valid face vertex');
-        const key = edgeKey(a, b);
+        const key = edgeKey(face[i], face[(i + 1) % face.length]);
         assert.ok(incidence.has(key), name + ': every face boundary is a declared edge');
         incidence.set(key, incidence.get(key) + 1);
+      }
+      assert.notEqual(twiceArea, 0, name + ': projected face has non-zero area');
+
+      for (let i = 0; i < points.length; i++) {
+        const a = points[i], b = points[(i + 1) % points.length];
+        for (let j = i + 1; j < points.length; j++) {
+          if (j === i || j === (i + 1) % points.length ||
+              (j + 1) % points.length === i) continue;
+          assert.equal(segmentsIntersect(a, b, points[j], points[(j + 1) % points.length]),
+            false, name + ': face boundary is not self-intersecting');
+        }
       }
     }
     for (const [edge, count] of incidence) {
@@ -70,6 +105,6 @@ test('screen keeps keyboard and assistive-technology affordances', () => {
   assert.match(html, /aria-label="Выбор многогранника"/);
   assert.match(html, /aria-live="polite"/);
   assert.match(html, /button:focus-visible/);
-  assert.match(html, /prefers-reduced-motion:\s*reduce/);
-  assert.doesNotMatch(html, /<script\s+src=/i, 'screen must remain self-contained');
+  assert.match(html, /prefers-reduced-motion:\\s*reduce/);
+  assert.doesNotMatch(html, /<script\\s+src=/i, 'screen must remain self-contained');
 });
