@@ -49,7 +49,7 @@ class TargetProductionCycleTests(unittest.TestCase):
         self.assertIn("not chronological phases", DATA["execution_semantics"]["domain_catalogue"])
 
     def test_source_stage_two_is_mapped_to_research_domain(self):
-        self.assertEqual(next(x["target_phase"] for x in DATA["stage_catalogue"] if x["source_stage"] == 2), "P01")
+        self.assertEqual(next(x["target_domain"] for x in DATA["stage_catalogue"] if x["source_stage"] == 2), "P01")
 
     def test_source_position_registry_is_complete_and_unassessed(self):
         ref = DATA["source_basis"]["position_registry"]
