@@ -145,6 +145,10 @@ class TestWTIE(unittest.TestCase):
                 "narrative": "LINEAR", "production_units": ["PROJECT", "SHOT", "SCENE"]
             })
 
+    def test_non_object_evidence_rejected(self):
+        with self.assertRaises(WTIEError):
+            work_type_intelligence_engine({"work_form": "FEATURE"}, [])
+
     def test_empty_primary_dimension_rejected(self):
         with self.assertRaises(WTIEError):
             work_type_intelligence_engine({
