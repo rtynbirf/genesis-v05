@@ -1,0 +1,221 @@
+{
+  "schema": "genesis.ep003.audio-session-manifest.v1",
+  "episode_id": "apo-chemu-003",
+  "source_cue_sheet": "PILOT_003_AUDIO_CUE_SHEET.md",
+  "source_screenplay": "EPISODE_003_SCREENPLAY_v1.md",
+  "state": "PREPARATION_ONLY_NOT_RECORDED",
+  "recording_authorized": false,
+  "items": [
+    {
+      "cue_id": "E3-S1-01",
+      "scene": 1,
+      "performer": "Тим",
+      "event": "dialogue",
+      "text": "Небо синее! Банан синий! Бублик синий! Небо... покрасили!",
+      "status": "TODO",
+      "audio_asset": null,
+      "takes": 0
+    },
+    {
+      "cue_id": "E3-S1-02",
+      "scene": 1,
+      "performer": "Бип",
+      "event": "dialogue",
+      "text": "Обнаружен маляр! Ищу кисть… кисть не найдена",
+      "status": "TODO",
+      "audio_asset": null,
+      "takes": 0
+    },
+    {
+      "cue_id": "E3-S2-01",
+      "scene": 2,
+      "performer": "Мира",
+      "event": "dialogue",
+      "text": "Очки делают всё синим. А если очков нет — небо всё равно синее. Значит, проверим сам свет",
+      "status": "TODO",
+      "audio_asset": null,
+      "takes": 0
+    },
+    {
+      "cue_id": "E3-S2-02",
+      "scene": 2,
+      "performer": "Тим",
+      "event": "dialogue",
+      "text": "А если свет... разный внутри?",
+      "status": "TODO",
+      "audio_asset": null,
+      "takes": 0
+    },
+    {
+      "cue_id": "E3-S2-03",
+      "scene": 2,
+      "performer": "Бип",
+      "event": "dialogue",
+      "text": "Миссия „поймать свет“ — принята! Хвост вчерашней миссии!",
+      "status": "TODO",
+      "audio_asset": null,
+      "takes": 0
+    },
+    {
+      "cue_id": "E3-S3-01",
+      "scene": 3,
+      "performer": "Мира",
+      "event": "dialogue",
+      "text": "Смотри: белый фонарик — а на листе все цвета!",
+      "status": "TODO",
+      "audio_asset": null,
+      "takes": 0
+    },
+    {
+      "cue_id": "E3-S3-02",
+      "scene": 3,
+      "performer": "Тим",
+      "event": "dialogue",
+      "text": "Белый свет — это же... целый набор цветов?!",
+      "status": "TODO",
+      "audio_asset": null,
+      "takes": 0
+    },
+    {
+      "cue_id": "E3-S3-03",
+      "scene": 3,
+      "performer": "Бип",
+      "event": "dialogue",
+      "text": "Фиксирую: белый вход — цветной выход. Свет сам разноцветный!",
+      "status": "TODO",
+      "audio_asset": null,
+      "takes": 0
+    },
+    {
+      "cue_id": "E3-S4-01",
+      "scene": 4,
+      "performer": "Мира VO",
+      "event": "dialogue",
+      "text": "Воздух — это море крошечных невидимых шариков. Синий свет в них отскакивает сильнее всех — и разлетается по всему небу",
+      "status": "TODO",
+      "audio_asset": null,
+      "takes": 0
+    },
+    {
+      "cue_id": "E3-S4-02",
+      "scene": 4,
+      "performer": "Тим",
+      "event": "dialogue",
+      "text": "Поэтому небо синее со всех сторон?",
+      "status": "TODO",
+      "audio_asset": null,
+      "takes": 0
+    },
+    {
+      "cue_id": "E3-S4-03",
+      "scene": 4,
+      "performer": "Мира",
+      "event": "dialogue",
+      "text": "Именно. Небо нам кажется синим, потому что к нам летит рассеянный синий свет",
+      "status": "TODO",
+      "audio_asset": null,
+      "takes": 0
+    },
+    {
+      "cue_id": "E3-S4-04",
+      "scene": 4,
+      "performer": "Бип",
+      "event": "dialogue",
+      "text": "Синий свет рассеивается заметнее красного!",
+      "status": "BLOCKED_BY_SCIENCE_REVIEW",
+      "audio_asset": null,
+      "takes": 0
+    },
+    {
+      "cue_id": "E3-S5-01",
+      "scene": 5,
+      "performer": "Мира",
+      "event": "dialogue",
+      "text": "Вечером свет идёт длинной дорогой сквозь воздух. Синие мячики отскакивают по всей дороге — и до нас доезжают красные и оранжевые",
+      "status": "TODO",
+      "audio_asset": null,
+      "takes": 0
+    },
+    {
+      "cue_id": "E3-S5-02",
+      "scene": 5,
+      "performer": "Тим",
+      "event": "dialogue",
+      "text": "Небо не покрашено... Оно само светится! Вечером — красным!",
+      "status": "TODO",
+      "audio_asset": null,
+      "takes": 0
+    },
+    {
+      "cue_id": "E3-S5-03",
+      "scene": 5,
+      "performer": "Бип",
+      "event": "dialogue",
+      "text": "Маляр оправдан за отсутствием состава преступления!",
+      "status": "TODO",
+      "audio_asset": null,
+      "takes": 0
+    },
+    {
+      "cue_id": "E3-S6-01",
+      "scene": 6,
+      "performer": "Ансамбль",
+      "event": "song",
+      "text": null,
+      "status": "BLOCKED_BY_SCIENCE_REVIEW",
+      "audio_asset": null,
+      "takes": 0
+    },
+    {
+      "cue_id": "E3-S7-01",
+      "scene": 7,
+      "performer": "Бублик",
+      "event": "animal_sfx",
+      "text": "гав",
+      "status": "TODO",
+      "audio_asset": null,
+      "takes": 0
+    },
+    {
+      "cue_id": "E3-S7-02",
+      "scene": 7,
+      "performer": "Тим",
+      "event": "dialogue",
+      "text": "А там, между звёздами, — почему чёрное? Солнце же тоже светит?",
+      "status": "TODO",
+      "audio_asset": null,
+      "takes": 0
+    },
+    {
+      "cue_id": "E3-S7-03",
+      "scene": 7,
+      "performer": "Бип",
+      "event": "dialogue",
+      "text": "Вопрос сохранён для следующей миссии!",
+      "status": "TODO",
+      "audio_asset": null,
+      "takes": 0
+    },
+    {
+      "cue_id": "E3-S7-04",
+      "scene": 7,
+      "performer": "Мира",
+      "event": "dialogue",
+      "text": "А ты замечал, какого цвета небо у тебя вечером?",
+      "status": "TODO",
+      "audio_asset": null,
+      "takes": 0
+    }
+  ],
+  "human_signoffs": {
+    "science_editor": null,
+    "voice_director": null,
+    "audio_engineer": null
+  },
+  "integrity_rules": [
+    "Unique cue IDs must match cue sheet",
+    "Audio asset paths are null until actual files are inspected",
+    "Take count increments only after an actual saved recording",
+    "Science-blocked cues require human science sign-off before recording"
+  ]
+}
