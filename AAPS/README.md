@@ -27,6 +27,10 @@ AAPS не является частью конкретного мультсер�
 | Evidence-Labelled Capability Reuse & Gap Disposition | [MI-012](research/AAPS-MI-012_evidence_labelled_capability_reuse_and_gap_disposition.md) · [machine-readable map](architecture/ecosystem_capability_reuse_map.v0.1.0.json) | Existing owners and no-duplicate boundaries mapped across GENESIS, COMMONS, POLYMATH OS, SINGULYAR and AAPS; new engines deferred until a verified gap exists |
 | SINGULYAR Human-Intent Adapter | [adapter](integrations/singulyar_intent_adapter.py) · [tests](integrations/test_singulyar_intent_adapter.py) · [workflow](../.github/workflows/aaps-singulyar-integration.yml) | Reuses SINGULYAR Contracts V1 envelope semantics for AAPS human-review requests; decisions are immutable, reviewer-bound, and cannot trigger transport or release |
 
+## Cycle ↔ Artifact Coverage (MI-017)
+
+[Машинно-читаемая сводная карта EP001–EP003](architecture/cycle_artifact_coverage.v0.1.0.json) · [валидатор](registry/validate_cycle_artifact_coverage.py) · [регрессионные тесты](registry/test_cycle_artifact_coverage.py). Сводит MI-014/MI-015, отдельно показывает подтверждённые candidate mappings, пробелы в охваченных источниках и конфликты; NAR-022/AU-015/PROD-024 остаются исследовательскими доменами, а не переименовываются в циклы MCR. Проверка включена в `aaps-cycle-registry.yml`.
+
 ## Runtime readiness и границы реализации
 
 | Реестр | Назначение | Статус |
