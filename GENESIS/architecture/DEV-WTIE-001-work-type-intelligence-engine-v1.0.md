@@ -3,7 +3,7 @@
 - **Source position:** Part I → Stage 1 → Item 1 (original list, item 1)
 - **Source wording:** “Определение типа произведения: полнометражный мультфильм, короткометражка, сериал, эпизод, образовательное видео, рекламный ролик или иной формат.”
 - **Stable ID:** `DEV-WTIE-001`
-- **Status:** `IMPLEMENTED + PIPELINE INTEGRATED + CI TESTED`
+- **Status:** `IMPLEMENTED; CURRENT PR ACCEPTANCE PENDING`
 - **Decision mode:** automated classification proposal + human approval
 - **Purpose:** classify the work and derive the correct production structure without conflating work format, purpose, narrative structure, medium, deliverables, or distribution.
 
@@ -254,4 +254,4 @@ The project appears to be an educational animated series with episodic productio
 
 ## 12. Verification status
 
-`IMPLEMENTED + PIPELINE INTEGRATED + CI TESTED` — the dedicated WTIE test step and all existing GENESIS workflow steps completed successfully on commit `b565089e5f2072fc323f5d2bb2adfb389b57949a` (workflow run 1240). The active «А ПОЧЕМУ?» production validator now re-runs WTIE against `WORK_TYPE_PROFILE.json`; CI confirms the integration contract. The profile remains `PROPOSAL_NOT_APPROVED` until an authorized project decision is recorded. This is a real-project integration check, not yet a full end-to-end evaluation of format changes across a live production.
+`HISTORICAL CI PASS` — the dedicated WTIE test step and existing GENESIS workflow completed on commit `b565089e5f2072fc323f5d2bb2adfb389b57949a` (workflow run 1240). This historical result does not validate later PR commits. Current PR #103 acceptance remains pending until all required checks complete on its exact HEAD. The active «А ПОЧЕМУ?» production validator re-runs WTIE against `WORK_TYPE_PROFILE.json`. The profile remains `PROPOSAL_NOT_APPROVED` until an authorized project decision is recorded. This is a real-project integration check, not a full end-to-end evaluation of format changes across a live production.
