@@ -13,8 +13,12 @@
     "profiles",
     "production_modes",
     "phases",
+    "stage_catalogue",
     "gates",
-    "cross_cutting_processes"
+    "cross_cutting_processes",
+    "genesis_gate_crosswalk",
+    "failure_modes",
+    "iteration_policy"
   ],
   "properties": {
     "schema": {
@@ -34,7 +38,8 @@
       "required": [
         "canonical",
         "execution_authority",
-        "production_write_authority"
+        "production_write_authority",
+        "approval_authority"
       ],
       "properties": {
         "canonical": {
@@ -45,6 +50,134 @@
         },
         "production_write_authority": {
           "const": false
+        },
+        "approval_authority": {
+          "const": false
+        }
+      }
+    },
+    "phases": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10
+    },
+    "stage_catalogue": {
+      "type": "array",
+      "minItems": 71,
+      "maxItems": 71,
+      "items": {
+        "type": "object",
+        "required": [
+          "source_stage",
+          "title",
+          "target_phase"
+        ],
+        "properties": {
+          "source_stage": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 71
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "target_phase": {
+            "type": "string",
+            "pattern": "^P[0-9]{2}$"
+          }
+        }
+      }
+    },
+    "gates": {
+      "type": "array",
+      "minItems": 16,
+      "maxItems": 16,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "accountable_role",
+          "inputs",
+          "acceptance_criteria",
+          "outputs",
+          "gate_class",
+          "failure_action"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^G[0-9]{2}$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "accountable_role": {
+            "type": "string"
+          },
+          "inputs": {
+            "type": "array",
+            "minItems": 1
+          },
+          "acceptance_criteria": {
+            "type": "array",
+            "minItems": 1
+          },
+          "outputs": {
+            "type": "array",
+            "minItems": 1
+          },
+          "gate_class": {
+            "type": "string"
+          },
+          "failure_action": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "cross_cutting_processes": {
+      "type": "array",
+      "minItems": 25,
+      "maxItems": 25
+    },
+    "genesis_gate_crosswalk": {
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 8
+    },
+    "failure_modes": {
+      "type": "array",
+      "minItems": 10
+    },
+    "iteration_policy": {
+      "type": "object",
+      "required": [
+        "per_gate_and_shot_budget_required",
+        "universal_numeric_limit",
+        "budget_fields",
+        "retry_classes",
+        "rules"
+      ],
+      "properties": {
+        "per_gate_and_shot_budget_required": {
+          "const": true
+        },
+        "universal_numeric_limit": {
+          "type": [
+            "null",
+            "integer"
+          ]
+        },
+        "budget_fields": {
+          "type": "array"
+        },
+        "retry_classes": {
+          "type": "array"
+        },
+        "rules": {
+          "type": "array"
         }
       }
     }
