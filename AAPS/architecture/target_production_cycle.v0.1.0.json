@@ -380,98 +380,524 @@
     {
       "id": "G01",
       "name": "Project Approval",
-      "accountable_role": "Producer / Showrunner",
-      "authority": "PROPOSED_ROLE_MAPPING_NOT_IMPLEMENTED"
+      "accountable_role": "Producer",
+      "responsible_roles": [
+        "Producer"
+      ],
+      "consulted_roles": [
+        "Project Owner",
+        "Director",
+        "Rights/Legal Lead",
+        "Pipeline TD"
+      ],
+      "inputs": [
+        "Project Brief",
+        "Audience & Platform Profile",
+        "Production Profile",
+        "Initial Budget/Schedule",
+        "Risk Register",
+        "Rights Intake"
+      ],
+      "acceptance_criteria": [
+        "Scope, audience, format and intended outcomes are explicit",
+        "Delivery destinations and required deliverables are identified",
+        "Budget, schedule, capacity and contingency are baselined",
+        "Rights, safety, privacy and major risks have owners"
+      ],
+      "outputs": [
+        "Project Charter",
+        "Approved Production Baseline"
+      ],
+      "gate_class": "HARD",
+      "failure_action": "Record NEEDS_REVISION/BLOCKED with evidence, root cause, owner and return target; re-evaluate affected downstream dependencies before resuming."
     },
     {
       "id": "G02",
       "name": "Story Approval",
-      "accountable_role": "Director / Story Lead",
-      "authority": "PROPOSED_ROLE_MAPPING_NOT_IMPLEMENTED"
+      "accountable_role": "Director",
+      "responsible_roles": [
+        "Director"
+      ],
+      "consulted_roles": [
+        "Showrunner",
+        "Story Lead",
+        "Science/Pedagogy Reviewer",
+        "Producer"
+      ],
+      "inputs": [
+        "Story Outline",
+        "Screenplay",
+        "Research Dossier",
+        "Source Register",
+        "Fact & Pedagogy Record"
+      ],
+      "acceptance_criteria": [
+        "Causal story structure, character goals and scene functions are clear",
+        "Audience and age/format suitability are checked",
+        "Factual claims have sources and limits where applicable",
+        "Must-not-say and safety constraints are respected"
+      ],
+      "outputs": [
+        "Approved Story/Script Package",
+        "Story Continuity Baseline"
+      ],
+      "gate_class": "HARD",
+      "failure_action": "Record NEEDS_REVISION/BLOCKED with evidence, root cause, owner and return target; re-evaluate affected downstream dependencies before resuming."
     },
     {
       "id": "G03",
       "name": "Visual Development Approval",
-      "accountable_role": "Art Director / Identity Owners",
-      "authority": "PROPOSED_ROLE_MAPPING_NOT_IMPLEMENTED"
+      "accountable_role": "Art Director",
+      "responsible_roles": [
+        "Art Director"
+      ],
+      "consulted_roles": [
+        "Director",
+        "Character Identity Owner",
+        "Style Identity Owner",
+        "Asset Supervisor"
+      ],
+      "inputs": [
+        "Character Design Package",
+        "Environment/Prop Designs",
+        "Style Identity Package",
+        "Character Identity Package"
+      ],
+      "acceptance_criteria": [
+        "Character IDs and immutable features are preserved",
+        "Allowed variations and context rules are explicit",
+        "Style, palette, silhouette and visual canon are documented",
+        "Design is feasible for selected production modes"
+      ],
+      "outputs": [
+        "Approved Visual Development Package",
+        "Visual Bible Baseline"
+      ],
+      "gate_class": "HARD_BEFORE_FINAL_ASSET_BUILD",
+      "failure_action": "Record NEEDS_REVISION/BLOCKED with evidence, root cause, owner and return target; re-evaluate affected downstream dependencies before resuming."
     },
     {
       "id": "G04",
       "name": "Composition & Camera Approval",
-      "accountable_role": "Director / Cinematography Lead",
-      "authority": "PROPOSED_ROLE_MAPPING_NOT_IMPLEMENTED"
+      "accountable_role": "Director",
+      "responsible_roles": [
+        "Director"
+      ],
+      "consulted_roles": [
+        "Cinematography Lead",
+        "Editor",
+        "Art Director"
+      ],
+      "inputs": [
+        "Composition Blueprint",
+        "Camera Package",
+        "Visual Bible",
+        "Shot/Scene Briefs"
+      ],
+      "acceptance_criteria": [
+        "Composition supports story beat and visual hierarchy",
+        "Camera, framing, movement and screen direction are defined",
+        "Continuity and readability constraints are checked",
+        "Technical parameters match the selected delivery profile"
+      ],
+      "outputs": [
+        "Approved Composition/Camera Packages"
+      ],
+      "gate_class": "HARD_BEFORE_STORYBOARD_LOCK",
+      "failure_action": "Record NEEDS_REVISION/BLOCKED with evidence, root cause, owner and return target; re-evaluate affected downstream dependencies before resuming."
     },
     {
       "id": "G05",
       "name": "Storyboard & Animatic Approval",
-      "accountable_role": "Director / Editor",
-      "authority": "PROPOSED_ROLE_MAPPING_NOT_IMPLEMENTED"
+      "accountable_role": "Director",
+      "responsible_roles": [
+        "Director"
+      ],
+      "consulted_roles": [
+        "Editor",
+        "Story Lead",
+        "Sound Supervisor",
+        "Audience Research Lead"
+      ],
+      "inputs": [
+        "Storyboard Package",
+        "Animatic",
+        "Editorial Timeline",
+        "Shot List",
+        "Scratch Dialogue",
+        "Temp Sound Map"
+      ],
+      "acceptance_criteria": [
+        "Complete sequence plays in time and all beats are legible",
+        "Pacing, transitions, duration and continuity are reviewed",
+        "Audience comprehension test is recorded where required",
+        "Retakes and unresolved issues are explicit; no silent edits"
+      ],
+      "outputs": [
+        "Approved Animatic",
+        "Shot Turnover Baseline",
+        "Editorial Timing Baseline"
+      ],
+      "gate_class": "HARD_BEFORE_SCALE_PRODUCTION",
+      "failure_action": "Record NEEDS_REVISION/BLOCKED with evidence, root cause, owner and return target; re-evaluate affected downstream dependencies before resuming."
     },
     {
       "id": "G06",
       "name": "Asset Readiness",
-      "accountable_role": "Asset Supervisor / Rigging Lead",
-      "authority": "PROPOSED_ROLE_MAPPING_NOT_IMPLEMENTED"
+      "accountable_role": "Asset Supervisor",
+      "responsible_roles": [
+        "Asset Supervisor"
+      ],
+      "consulted_roles": [
+        "Rigging Lead",
+        "Modeling Lead",
+        "Animation Supervisor",
+        "Rights/Legal Lead"
+      ],
+      "inputs": [
+        "Asset Manifest",
+        "Design/Identity Constraints",
+        "Model/Rig/Environment Packages",
+        "Rights Records"
+      ],
+      "acceptance_criteria": [
+        "Each consuming task declares its minimum ARL",
+        "Geometry, rig, materials and dependencies pass task-specific checks",
+        "Identity/style constraints and rights status are verified",
+        "Proxy use is explicitly bounded; proxy is not mislabeled final"
+      ],
+      "outputs": [
+        "Per-Asset Readiness Record",
+        "Approved Asset Publish"
+      ],
+      "gate_class": "SOFT_PER_ASSET_WITH_HARD_FINAL_USE",
+      "failure_action": "Record NEEDS_REVISION/BLOCKED with evidence, root cause, owner and return target; re-evaluate affected downstream dependencies before resuming."
     },
     {
       "id": "G07",
       "name": "Animation Readiness",
       "accountable_role": "Animation Supervisor",
-      "authority": "PROPOSED_ROLE_MAPPING_NOT_IMPLEMENTED"
+      "responsible_roles": [
+        "Animation Supervisor"
+      ],
+      "consulted_roles": [
+        "Layout Lead",
+        "Rigging Lead",
+        "Editor",
+        "Pipeline TD"
+      ],
+      "inputs": [
+        "Shot Turnover Package",
+        "Asset Versions/ARL",
+        "Rig Test",
+        "Audio Reference",
+        "Shot Brief",
+        "Frame Range"
+      ],
+      "acceptance_criteria": [
+        "Shot file, camera, timing and dependencies are valid",
+        "Required rigs and assets meet the task's minimum ARL",
+        "Actions, contacts, acting and sound expectations are specified",
+        "Blocking is allowed only within declared prototype conditions"
+      ],
+      "outputs": [
+        "Animation-Ready Shot Package"
+      ],
+      "gate_class": "SOFT_FOR_BLOCKING_HARD_FOR_FINAL_ANIMATION",
+      "failure_action": "Record NEEDS_REVISION/BLOCKED with evidence, root cause, owner and return target; re-evaluate affected downstream dependencies before resuming."
     },
     {
       "id": "G08",
       "name": "Animation Approval",
-      "accountable_role": "Director / Animation Supervisor",
-      "authority": "PROPOSED_ROLE_MAPPING_NOT_IMPLEMENTED"
+      "accountable_role": "Director",
+      "responsible_roles": [
+        "Director"
+      ],
+      "consulted_roles": [
+        "Animation Supervisor",
+        "Character Identity Owner",
+        "Editor"
+      ],
+      "inputs": [
+        "Blocking/Animation Publish",
+        "Acting Reference",
+        "Shot Brief",
+        "Character/Style Constraints",
+        "Audio/Timing"
+      ],
+      "acceptance_criteria": [
+        "Performance realizes the brief across the shot's frame range",
+        "Body mechanics, face, lip sync, contact and reactions meet shot criteria",
+        "Character identity and continuity are preserved",
+        "Required polish is present; static cards cannot substitute for specified action"
+      ],
+      "outputs": [
+        "Approved Animation Package"
+      ],
+      "gate_class": "HARD",
+      "failure_action": "Record NEEDS_REVISION/BLOCKED with evidence, root cause, owner and return target; re-evaluate affected downstream dependencies before resuming."
     },
     {
       "id": "G09",
       "name": "Effects & Lighting Approval",
-      "accountable_role": "FX/VFX and Lighting Supervisors",
-      "authority": "PROPOSED_ROLE_MAPPING_NOT_IMPLEMENTED"
+      "accountable_role": "VFX/FX Supervisor",
+      "responsible_roles": [
+        "VFX/FX Supervisor"
+      ],
+      "consulted_roles": [
+        "Lighting Supervisor",
+        "Render Supervisor",
+        "Director"
+      ],
+      "inputs": [
+        "Approved Animation",
+        "FX/Simulation Package",
+        "Lighting Package",
+        "Color Pipeline Config"
+      ],
+      "acceptance_criteria": [
+        "Simulations are stable and repeatable within declared tolerance",
+        "Effects and lighting support approved visual intent",
+        "No unresolved intersections, flicker or temporal instability",
+        "Dependencies and render settings are version-pinned"
+      ],
+      "outputs": [
+        "Approved FX/Lighting Package"
+      ],
+      "gate_class": "HARD",
+      "failure_action": "Record NEEDS_REVISION/BLOCKED with evidence, root cause, owner and return target; re-evaluate affected downstream dependencies before resuming."
     },
     {
       "id": "G10",
       "name": "Render Approval",
-      "accountable_role": "Render/Imaging Supervisor",
-      "authority": "PROPOSED_ROLE_MAPPING_NOT_IMPLEMENTED"
+      "accountable_role": "Render Supervisor",
+      "responsible_roles": [
+        "Render Supervisor"
+      ],
+      "consulted_roles": [
+        "Imaging Supervisor",
+        "Pipeline TD",
+        "Director"
+      ],
+      "inputs": [
+        "Render Job Manifest",
+        "Frame Sequence",
+        "Render Settings",
+        "Checksums",
+        "Color Config"
+      ],
+      "acceptance_criteria": [
+        "Frame range, count, naming and integrity are complete",
+        "No missing/duplicate frames or blocking image artifacts",
+        "Color transforms and metadata match the project profile",
+        "Compute cost, failures and retries are recorded"
+      ],
+      "outputs": [
+        "Approved Render Sequence",
+        "Render QC Evidence"
+      ],
+      "gate_class": "HARD",
+      "failure_action": "Record NEEDS_REVISION/BLOCKED with evidence, root cause, owner and return target; re-evaluate affected downstream dependencies before resuming."
     },
     {
       "id": "G11",
       "name": "Picture Approval",
-      "accountable_role": "Director / Editor / Showrunner",
-      "authority": "PROPOSED_ROLE_MAPPING_NOT_IMPLEMENTED"
+      "accountable_role": "Editor",
+      "responsible_roles": [
+        "Editor"
+      ],
+      "consulted_roles": [
+        "Director",
+        "Showrunner",
+        "Producer",
+        "VFX Supervisor"
+      ],
+      "inputs": [
+        "Current Editorial Timeline",
+        "Approved Shot Publishes",
+        "Compositing",
+        "Picture Cut"
+      ],
+      "acceptance_criteria": [
+        "Story, pacing, continuity and shot coverage are approved in context",
+        "Picture lock snapshot and exact shot versions are recorded",
+        "Open picture retakes are closed or explicitly excepted",
+        "Final grade/conform uses this locked picture version"
+      ],
+      "outputs": [
+        "Picture Lock",
+        "Locked Editorial Timeline"
+      ],
+      "gate_class": "HARD",
+      "failure_action": "Record NEEDS_REVISION/BLOCKED with evidence, root cause, owner and return target; re-evaluate affected downstream dependencies before resuming."
     },
     {
       "id": "G12",
       "name": "Sound Approval",
-      "accountable_role": "Sound Supervisor / Director",
-      "authority": "PROPOSED_ROLE_MAPPING_NOT_IMPLEMENTED"
+      "accountable_role": "Sound Supervisor",
+      "responsible_roles": [
+        "Sound Supervisor"
+      ],
+      "consulted_roles": [
+        "Director",
+        "Composer",
+        "Dialogue Editor",
+        "Rights/Legal Lead"
+      ],
+      "inputs": [
+        "Final Dialogue/ADR",
+        "Music",
+        "SFX/Foley",
+        "Stems",
+        "Mix",
+        "Cue Sheet/Rights"
+      ],
+      "acceptance_criteria": [
+        "Dialogue intelligibility and sync are approved",
+        "ADR/patches and language tracks match locked picture",
+        "Music/SFX rights and cue sheets are complete",
+        "Loudness/channel layout meet the declared delivery profile"
+      ],
+      "outputs": [
+        "Approved Sound Package",
+        "Final Mix/Stems"
+      ],
+      "gate_class": "HARD",
+      "failure_action": "Record NEEDS_REVISION/BLOCKED with evidence, root cause, owner and return target; re-evaluate affected downstream dependencies before resuming."
     },
     {
       "id": "G13",
       "name": "Final Master Approval",
-      "accountable_role": "Director / Producer",
-      "authority": "PROPOSED_ROLE_MAPPING_NOT_IMPLEMENTED"
+      "accountable_role": "Director",
+      "responsible_roles": [
+        "Director"
+      ],
+      "consulted_roles": [
+        "Producer",
+        "Editor",
+        "Sound Supervisor",
+        "Post Supervisor"
+      ],
+      "inputs": [
+        "Picture Lock",
+        "Final Grade/Conform",
+        "Approved Sound",
+        "Titles/Captions",
+        "Master Candidate"
+      ],
+      "acceptance_criteria": [
+        "Picture and sound are integrated against exact locked versions",
+        "No temp media, missing frames, unresolved sync or title defects",
+        "Color and audio match declared technical profile",
+        "Master hash and version are fixed for final QC"
+      ],
+      "outputs": [
+        "Approved Final Master Candidate",
+        "Master Manifest"
+      ],
+      "gate_class": "HARD",
+      "failure_action": "Record NEEDS_REVISION/BLOCKED with evidence, root cause, owner and return target; re-evaluate affected downstream dependencies before resuming."
     },
     {
       "id": "G14",
       "name": "QC Approval",
-      "accountable_role": "QC Lead; domain owners retain verdicts",
-      "authority": "PROPOSED_ROLE_MAPPING_NOT_IMPLEMENTED"
+      "accountable_role": "QC Lead",
+      "responsible_roles": [
+        "QC Lead"
+      ],
+      "consulted_roles": [
+        "Independent Verifier",
+        "Science/Safety Reviewer",
+        "Rights/Legal Lead",
+        "Accessibility Lead",
+        "Domain Owners"
+      ],
+      "inputs": [
+        "Final Master",
+        "QA Matrix Results",
+        "Regression Report",
+        "Science/Safety/Legal/Accessibility Evidence",
+        "Audience Test Report"
+      ],
+      "acceptance_criteria": [
+        "All mandatory checks have evidence and acceptable verdicts",
+        "INCONCLUSIVE/UNAVAILABLE/SKIPPED are not treated as PASS",
+        "Critical defects are closed; exceptions have authorized dispositions",
+        "Independent verifier review is complete"
+      ],
+      "outputs": [
+        "QC Acceptance Package",
+        "Defect Disposition Record"
+      ],
+      "gate_class": "HARD",
+      "failure_action": "Record NEEDS_REVISION/BLOCKED with evidence, root cause, owner and return target; re-evaluate affected downstream dependencies before resuming."
     },
     {
       "id": "G15",
       "name": "Delivery Approval",
-      "accountable_role": "Producer / Delivery Lead",
-      "authority": "PROPOSED_ROLE_MAPPING_NOT_IMPLEMENTED"
+      "accountable_role": "Delivery Lead",
+      "responsible_roles": [
+        "Delivery Lead"
+      ],
+      "consulted_roles": [
+        "Producer",
+        "Localization Lead",
+        "Rights/Legal Lead",
+        "Platform Operations"
+      ],
+      "inputs": [
+        "Approved Master",
+        "Delivery Manifest",
+        "Localization/Accessibility Packages",
+        "Platform Specs",
+        "Checksums"
+      ],
+      "acceptance_criteria": [
+        "Each destination profile is met",
+        "Files, metadata, subtitles, AD/SDH and audio tracks are validated",
+        "Checksums, filenames, duration and package structure are correct",
+        "Rights and disclosure requirements are satisfied"
+      ],
+      "outputs": [
+        "Approved Delivery Package",
+        "Destination-Specific QC Report"
+      ],
+      "gate_class": "HARD",
+      "failure_action": "Record NEEDS_REVISION/BLOCKED with evidence, root cause, owner and return target; re-evaluate affected downstream dependencies before resuming."
     },
     {
       "id": "G16",
       "name": "Release Approval",
-      "accountable_role": "Authorized Producer / Project Owner",
-      "authority": "PROPOSED_ROLE_MAPPING_NOT_IMPLEMENTED"
+      "accountable_role": "Project Owner",
+      "responsible_roles": [
+        "Project Owner"
+      ],
+      "consulted_roles": [
+        "Producer",
+        "Release Manager",
+        "Rights/Legal Lead",
+        "Project Owner"
+      ],
+      "inputs": [
+        "Approved Delivery Package",
+        "Release Plan",
+        "Platform Metadata",
+        "Rights/Disclosure Record",
+        "Final Signoffs"
+      ],
+      "acceptance_criteria": [
+        "Release refers to exact approved master and package hashes",
+        "No unresolved critical blocker or unapproved exception",
+        "Publication destination, timing and owner are explicit",
+        "Release record, monitoring and rollback/contact plan are ready"
+      ],
+      "outputs": [
+        "Release Authorization",
+        "Release Manifest",
+        "Published Release Record"
+      ],
+      "gate_class": "HARD",
+      "failure_action": "Record NEEDS_REVISION/BLOCKED with evidence, root cause, owner and return target; re-evaluate affected downstream dependencies before resuming."
     }
   ],
   "asset_readiness_levels": [
@@ -1099,5 +1525,191 @@
       "title": "Управление интеллектуальной собственностью и юридическая подготовка",
       "target_phase": "P09"
     }
-  ]
+  ],
+  "genesis_gate_crosswalk": [
+    {
+      "id": "G0",
+      "name": "Научная идея",
+      "aaps_gate_refs": [
+        "G02",
+        "G14"
+      ],
+      "mapping": "Science/fact claims are reviewed during story approval and independently rechecked before final acceptance.",
+      "authority": "GENESIS"
+    },
+    {
+      "id": "G1",
+      "name": "Безопасность",
+      "aaps_gate_refs": [
+        "G02",
+        "G14",
+        "G16"
+      ],
+      "mapping": "Safety is considered in story/action design, final QC and release authorization.",
+      "authority": "GENESIS"
+    },
+    {
+      "id": "G2",
+      "name": "Сценарий",
+      "aaps_gate_refs": [
+        "G02"
+      ],
+      "mapping": "Screenplay approval maps primarily to Story Approval.",
+      "authority": "GENESIS"
+    },
+    {
+      "id": "G3",
+      "name": "Режиссура",
+      "aaps_gate_refs": [
+        "G03",
+        "G04",
+        "G05"
+      ],
+      "mapping": "Visual direction, composition/camera and storyboard/animatic are separate AAPS decisions.",
+      "authority": "GENESIS"
+    },
+    {
+      "id": "G4",
+      "name": "Звук",
+      "aaps_gate_refs": [
+        "G12"
+      ],
+      "mapping": "Final sound approval maps to Sound Approval; scratch/temp sound remains earlier in P02.",
+      "authority": "GENESIS"
+    },
+    {
+      "id": "G5",
+      "name": "Аниматик",
+      "aaps_gate_refs": [
+        "G05"
+      ],
+      "mapping": "Animatic approval maps to Storyboard & Animatic Approval.",
+      "authority": "GENESIS"
+    },
+    {
+      "id": "G6",
+      "name": "Финальный выпуск",
+      "aaps_gate_refs": [
+        "G13",
+        "G14",
+        "G15"
+      ],
+      "mapping": "Final master, independent QC and delivery are separate AAPS decisions.",
+      "authority": "GENESIS"
+    },
+    {
+      "id": "G7",
+      "name": "Релиз",
+      "aaps_gate_refs": [
+        "G16"
+      ],
+      "mapping": "Release authorization maps to Release Approval.",
+      "authority": "GENESIS"
+    }
+  ],
+  "proposed_checkpoints": [
+    {
+      "id": null,
+      "name": "Pre-scale Financial Greenlight",
+      "status": "CAPTURED_CANDIDATE_NOT_CANONICAL",
+      "trigger": "After shot breakdown and technical proof-of-capability, before scaling full production.",
+      "criteria": [
+        "Bottom-up shot/asset estimate reconciled with budget envelope",
+        "Schedule and critical path baselined",
+        "Compute/render/API capacity and contingency understood",
+        "De-scope priorities and stop/escalation rules approved"
+      ],
+      "authority": "Project Owner/Producer",
+      "note": "The source suggestion for G00 is preserved; no canonical gate ID is assigned."
+    }
+  ],
+  "failure_modes": [
+    {
+      "id": "FM-01",
+      "name": "Upstream story/animatic change after downstream work",
+      "trigger": "Approved upstream artifact changes",
+      "response": "Impact analysis; affected descendants become NEEDS_RECHECK; scoped regression only."
+    },
+    {
+      "id": "FM-02",
+      "name": "Asset or rig below consumer readiness",
+      "trigger": "Consumer task requires higher ARL",
+      "response": "Block final work; allow only explicitly approved proxy/prototype tasks."
+    },
+    {
+      "id": "FM-03",
+      "name": "Uncleared reference, music, voice or model",
+      "trigger": "Rights status PENDING/BLOCKED",
+      "response": "Prevent publish/use; replace or obtain permission; preserve evidence."
+    },
+    {
+      "id": "FM-04",
+      "name": "Model/tool version drift",
+      "trigger": "Model, endpoint, weights or software version changes",
+      "response": "Pin active production version; run benchmark regression before adoption."
+    },
+    {
+      "id": "FM-05",
+      "name": "Repeated generation or retake loop",
+      "trigger": "Iteration/cost/time budget warning or hard limit",
+      "response": "Stop automatic retry; classify root cause; escalate or change approach."
+    },
+    {
+      "id": "FM-06",
+      "name": "Render failure or incomplete frames",
+      "trigger": "Missing frames, checksum mismatch or render backend failure",
+      "response": "Idempotent retry where safe; quarantine invalid output; preserve job logs."
+    },
+    {
+      "id": "FM-07",
+      "name": "QC false pass or unverified check",
+      "trigger": "Missing evidence, SKIPPED, UNAVAILABLE or INCONCLUSIVE result",
+      "response": "Do not count as PASS; require alternate verifier or explicit disposition."
+    },
+    {
+      "id": "FM-08",
+      "name": "Budget/schedule/capacity overrun",
+      "trigger": "Forecast crosses project-approved threshold",
+      "response": "Escalate to producer; apply pre-approved de-scope or rebaseline decision."
+    },
+    {
+      "id": "FM-09",
+      "name": "Security/privacy incident",
+      "trigger": "Unauthorized access, leak or consent violation",
+      "response": "Stop affected flow, revoke access, preserve audit evidence, follow incident plan."
+    },
+    {
+      "id": "FM-10",
+      "name": "Archive restore failure",
+      "trigger": "Scheduled restore test fails",
+      "response": "Block archive-complete status; repair backup chain and repeat restore test."
+    }
+  ],
+  "iteration_policy": {
+    "per_gate_and_shot_budget_required": true,
+    "universal_numeric_limit": null,
+    "budget_fields": [
+      "planned_iterations",
+      "warning_threshold",
+      "hard_stop_threshold",
+      "time_budget",
+      "compute_or_API_budget",
+      "owner",
+      "fallback_or_de_scope"
+    ],
+    "retry_classes": [
+      "TRANSIENT_INFRASTRUCTURE",
+      "DETERMINISTIC_INPUT_ERROR",
+      "QUALITY_FAILURE",
+      "POLICY_OR_RIGHTS_BLOCK",
+      "UNKNOWN_OUTCOME"
+    ],
+    "rules": [
+      "No silent infinite retries",
+      "Retry only when classified and idempotent",
+      "Repeated quality failure changes method or escalates",
+      "Human decision required at hard stop",
+      "Thresholds calibrated from pilot evidence"
+    ]
+  }
 }
