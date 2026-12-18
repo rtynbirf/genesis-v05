@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>А ПОЧЕМУ? — Секрет многогранника</title>
+<style>
+:root{color-scheme:dark;--bg:#171923;--panel:#222635;--cream:#f5ebdc;--muted:#b7bdca;--teal:#2ec4b6;--yellow:#ffd166;--purple:#9b83c7;--orange:#f77f00}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 20%,#30354a 0,#171923 68%);color:var(--cream);font:20px/1.45 system-ui,sans-serif;min-height:100vh}
+main{max-width:1440px;margin:auto;padding:clamp(18px,3vw,44px)}header{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.eyebrow{letter-spacing:.16em;text-transform:uppercase;color:var(--teal);font-size:.72rem;font-weight:800}h1{font-size:clamp(2rem,4vw,4.2rem);line-height:1.04;margin:.25em 0}h2{font-size:clamp(1.3rem,2vw,2rem);margin:.1em 0 .6em}.lead{color:var(--muted);max-width:60ch}.layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(300px,.7fr);gap:22px;margin-top:24px}.panel{background:#222635eF;border:1px solid #ffffff1a;border-radius:24px;padding:clamp(18px,2.4vw,32px);box-shadow:0 20px 60px #0003}.scene{min-height:440px;display:grid;place-items:center;position:relative;overflow:hidden}.scene svg{width:min(100%,680px);height:auto;max-height:510px}.edge{stroke:#d9e3ed;stroke-width:5;stroke-linecap:round;fill:none}.vertex{fill:var(--yellow);stroke:#fff2c6;stroke-width:3}.face{fill:var(--teal);fill-opacity:.16;stroke:none}.hidden{opacity:0}.count-controls{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}.count-btn,button{font:inherit;border:1px solid #ffffff28;border-radius:14px;padding:12px 14px;background:#30374a;color:var(--cream);cursor:pointer}.count-btn:hover,button:hover{border-color:var(--teal)}button:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}.count-btn strong{display:block;color:var(--yellow);font-size:1.5rem}.equation{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;font-size:clamp(2rem,5vw,4rem);font-weight:850;margin:22px 0}.slot{min-width:1.3em;text-align:center;color:var(--yellow)}.result{color:var(--teal)}.hint{color:var(--muted);font-size:.9rem}.progress{height:8px;background:#111520;border-radius:99px;overflow:hidden;margin:12px 0}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--yellow));transition:width .2s}.shape-row{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.shape-row button[aria-pressed=true]{background:#24514f;border-color:var(--teal)}.reveal{margin-top:16px;padding:16px;border-radius:16px;background:#171c28;border-left:4px solid var(--yellow);min-height:86px}.foot{margin-top:20px;color:var(--muted);font-size:.8rem}#faceToggle[aria-pressed=true]{border-color:var(--purple);background:#45375f}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.scene{min-height:320px}.count-controls{grid-template-columns:1fr}.count-btn{text-align:left;display:flex;align-items:center;justify-content:space-between}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style></head>
+<body><main>
+<header><div><div class="eyebrow">Лаборатория открытий · Геометрия</div><h1>Секрет многогранника</h1><p class="lead">Можно ли найти правило, которое работает для куба, пирамиды и других замкнутых тел?</p></div><div class="eyebrow">Экран 16:9 · T-017</div></header>
+<div class="layout">
+<section class="panel"><h2>Исследуй фигуру</h2><p class="hint">Выбери, что будем считать. Переключай грани, чтобы изучить схему проекции многогранника.</p>
+<div class="shape-row" role="group" aria-label="Выбор многогранника"><button data-shape="cube" aria-pressed="true">Куб</button><button data-shape="tetra" aria-pressed="false">Тетраэдр</button><button data-shape="prism" aria-pressed="false">Треугольная призма</button><button data-shape="octa" aria-pressed="false">Октаэдр</button></div>
+<div class="scene"><svg id="solid" viewBox="0 0 640 440" role="img" aria-label="Плоская схема проекции куба с вершинами, рёбрами и гранями">
+<g id="faces"><polygon class="face" points="180,120 370,120 470,200 280,200"/><polygon class="face" points="180,120 280,200 280,380 180,300"/><polygon class="face" points="280,200 470,200 470,380 280,380"/></g>
+<g id="edges"><path class="edge" d="M180 120H370L470 200V380H280L180 300Z M180 120L280 200H470 M280 200V380 M370 120L470 200"/></g>
+<g id="vertices"><circle class="vertex" cx="180" cy="120" r="10"/><circle class="vertex" cx="370" cy="120" r="10"/><circle class="vertex" cx="470" cy="200" r="10"/><circle class="vertex" cx="280" cy="200" r="10"/><circle class="vertex" cx="180" cy="300" r="10"/><circle class="vertex" cx="280" cy="380" r="10"/><circle class="vertex" cx="470" cy="380" r="10"/></g>
+</svg></div>
+<div class="count-controls"><button class="count-btn" data-count="V"><span>Вершины</span><strong id="vCount">0 / 8</strong></button><button class="count-btn" data-count="E"><span>Рёбра</span><strong id="eCount">0 / 12</strong></button><button class="count-btn" data-count="F"><span>Грани</span><strong id="fCount">0 / 6</strong></button></div>
+<div class="progress" role="progressbar" aria-label="Прогресс подсчёта" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progress"></span></div>
+<div class="shape-row"><button id="faceToggle" aria-pressed="true">Показать / скрыть грани</button><button id="reset">Начать заново</button></div>
+</section>
+<aside class="panel"><div class="eyebrow">Открытие</div><h2>Формула Эйлера</h2><div class="equation"><span class="slot" id="vEq">V</span><span>−</span><span class="slot" id="eEq">E</span><span>+</span><span class="slot" id="fEq">F</span><span>=</span><span class="result" id="answer">?</span></div>
+<p class="hint">V — вершины, E — рёбра, F — грани. Нажми на три счётчика слева, чтобы подставить найденные числа.</p>
+<div class="reveal" id="message" aria-live="polite">Начни с вершин — это углы, в которых встречаются рёбра.</div>
+<div class="shape-row"><button id="showRule">Показать закономерность</button></div>
+<div class="reveal" id="rule" hidden>Для выпуклого многогранника без отверстий: <strong>V − E + F = 2</strong>. Это характеристика Эйлера. Мы проверили её на нескольких телах — но не доказали одним подсчётом для всех возможных тел.</div>
+<p class="foot">Это плоские схемы проекций выпуклых многогранников, а не интерактивная 3D-модель: перспективу и видимые/скрытые рёбра здесь не рассчитываем. Числа и подписи добавлены интерфейсом.</p></aside>
+</div>
+<p class="foot">GENESIS × «А ПОЧЕМУ?» · Nauka Prompts Pack · T-017 · Учебный экран без внешних библиотек.</p>
+</main>
+<script>
+const shapes={
+ cube:{name:"куба",V:8,E:12,F:6,vertices:[[180,120],[370,120],[470,200],[280,200],[180,300],[280,380],[470,380],[370,300]],edges:[[0,1],[1,2],[2,6],[6,5],[5,4],[4,0],[0,3],[3,2],[3,5],[1,7],[7,6],[7,4]],faces:[[0,1,2,3],[0,3,5,4],[3,2,6,5],[1,7,6,2],[0,1,7,4],[4,7,6,5]]},
+ tetra:{name:"тетраэдра",V:4,E:6,F:4,vertices:[[320,70],[140,350],[500,350],[320,245]],edges:[[0,1],[1,2],[2,0],[0,3],[1,3],[2,3]],faces:[[0,1,3],[1,2,3],[2,0,3],[0,1,2]]},
+ prism:{name:"треугольной призмы",V:6,E:9,F:5,vertices:[[180,120],[370,120],[280,290],[280,200],[470,200],[380,370]],edges:[[0,1],[1,2],[2,0],[3,4],[4,5],[5,3],[0,3],[1,4],[2,5]],faces:[[0,1,2],[3,4,5],[0,1,4,3],[1,2,5,4],[2,0,3,5]]},
+ octa:{name:"октаэдра",V:6,E:12,F:8,vertices:[[320,60],[160,220],[320,270],[480,220],[320,380],[320,170]],edges:[[0,1],[0,2],[0,3],[0,5],[4,1],[4,2],[4,3],[4,5],[1,2],[2,3],[3,5],[5,1]],faces:[[0,1,2],[0,2,3],[0,3,5],[0,5,1],[4,1,2],[4,2,3],[4,3,5],[4,5,1]]}
+};
+let current="cube",counts={V:0,E:0,F:0};
+const $=id=>document.getElementById(id);
+function render(){const s=shapes[current];const v=$("vertices"),e=$("edges"),f=$("faces");
+v.innerHTML=s.vertices.map(([x,y],i)=>'<circle class="vertex" cx="'+x+'" cy="'+y+'" r="10" data-i="'+i+'"/>').join("");
+e.innerHTML=s.edges.map(([a,b])=>'<path class="edge" d="M'+s.vertices[a][0]+' '+s.vertices[a][1]+'L'+s.vertices[b][0]+' '+s.vertices[b][1]+'"/>').join("");
+f.innerHTML=s.faces.map(poly=>'<polygon class="face" points="'+poly.map(i=>s.vertices[i].join(",")).join(" ")+'"/>').join("");
+$("solid").setAttribute("aria-label","Плоская схема проекции "+s.name+": "+s.V+" вершин, "+s.E+" рёбер, "+s.F+" граней");
+$("vCount").textContent=counts.V+" / "+s.V;$("eCount").textContent=counts.E+" / "+s.E;$("fCount").textContent=counts.F+" / "+s.F;
+$("vEq").textContent=counts.V||"V";$("eEq").textContent=counts.E||"E";$("fEq").textContent=counts.F||"F";
+const done=counts.V===s.V&&counts.E===s.E&&counts.F===s.F;$("answer").textContent=done?(s.V-s.E+s.F):"?";
+const progress=Math.round(100*(counts.V+counts.E+counts.F)/(s.V+s.E+s.F));$("progress").style.width=progress+"%";$("progress").parentElement.setAttribute("aria-valuenow",String(progress));
+$("message").textContent=done?"Все элементы посчитаны: "+s.V+" − "+s.E+" + "+s.F+" = "+(s.V-s.E+s.F)+". Проверь, получилось ли 2.":"Посчитано: "+(counts.V+counts.E+counts.F)+" из "+(s.V+s.E+s.F)+". Продолжай исследование.";
+}
+document.querySelectorAll("[data-shape]").forEach(b=>b.addEventListener("click",()=>{current=b.dataset.shape;counts={V:0,E:0,F:0};document.querySelectorAll("[data-shape]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));$("rule").hidden=true;render()}));
+document.querySelectorAll("[data-count]").forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.count;counts[k]=Math.min(counts[k]+1,shapes[current][k]);render()}));
+$("reset").addEventListener("click",()=>{counts={V:0,E:0,F:0};render()});
+$("faceToggle").addEventListener("click",()=>{const b=$("faceToggle"),on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",String(on));$("faces").style.opacity=on?"1":"0"});
+$("showRule").addEventListener("click",()=>{$("rule").hidden=!$("rule").hidden});
+render();
+</script></body></html>
