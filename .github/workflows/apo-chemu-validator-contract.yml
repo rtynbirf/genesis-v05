@@ -1,0 +1,27 @@
+name: apo-chemu-validator-contract
+on:
+  pull_request:
+    paths:
+      - "GENESIS/production/apo-chemu/validate_pipeline.py"
+      - "GENESIS/production/apo-chemu/test_validate_pipeline_contract.py"
+      - ".github/workflows/apo-chemu-validator-contract.yml"
+  push:
+    branches:
+      - "fix/validator-exit-code-contract"
+    paths:
+      - "GENESIS/production/apo-chemu/validate_pipeline.py"
+      - "GENESIS/production/apo-chemu/test_validate_pipeline_contract.py"
+      - ".github/workflows/apo-chemu-validator-contract.yml"
+permissions:
+  contents: read
+jobs:
+  validator-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - name: Run validator exit-code contract tests
+        working-directory: GENESIS/production/apo-chemu
+        run: python3 -m unittest -v test_validate_pipeline_contract.py
