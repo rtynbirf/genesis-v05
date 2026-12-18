@@ -81,7 +81,17 @@
         {
           "repository": "rtynbirf/commons",
           "ref": "7e2020a686d4e167aefd5b1be296558574d8091d",
-          "path": ""
+          "path": "specs/SPEC-0011-taskgraph.md"
+        },
+        {
+          "repository": "rtynbirf/commons",
+          "ref": "7e2020a686d4e167aefd5b1be296558574d8091d",
+          "path": "taskgraph/sweep.py"
+        },
+        {
+          "repository": "rtynbirf/genesis-v05",
+          "ref": "main",
+          "path": "AAPS/integrations/commons_taskgraph_adapter.py"
         }
       ],
       "state": "PINNED_READ_ONLY_ADAPTER_RUNTIME_CI_PASSED",
@@ -96,7 +106,12 @@
         {
           "repository": "rtynbirf/polymath-os",
           "ref": "main",
-          "path": ""
+          "path": "runtime/"
+        },
+        {
+          "repository": "rtynbirf/genesis-v05",
+          "ref": "main",
+          "path": "AAPS/research/AAPS-MI-005_ecosystem_capability_integration_map.md"
         }
       ],
       "state": "CANDIDATE_NOT_SELECTED_FOR_AAPS_EXECUTION",
