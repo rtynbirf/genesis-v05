@@ -372,7 +372,9 @@
       "dropped_frames",
       "black_frames",
       "freeze_frames",
-      "checksum"
+      "checksum",
+      "measured_runtime",
+      "human_final_signoff"
     ]
   },
   "runtime_policy": {
