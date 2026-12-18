@@ -1,0 +1,228 @@
+{
+  "schema": "genesis-animatic-timeline",
+  "version": "1.0.0",
+  "episode_id": "apo-chemu-002",
+  "source_of_truth": {
+    "screenplay": "GENESIS/production/apo-chemu/EPISODE_002_SCREENPLAY.md",
+    "storyboard": "GENESIS/production/apo-chemu/EPISODE_002_STORYBOARD.md",
+    "audio_cue_sheet": "GENESIS/production/apo-chemu/PILOT_002_AUDIO_CUE_SHEET.md",
+    "episode_claims": "GENESIS/production/apo-chemu/episodes/apo-chemu-002.json"
+  },
+  "format": {
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "aspect_ratio": "16:9"
+  },
+  "duration": {
+    "core_sec": 230,
+    "series_mark_sec": 30,
+    "total_sec": 260
+  },
+  "policy": {
+    "timing_is_storyboard_locked": true,
+    "visuals_must_be_approved_assets": true,
+    "no_generated_placeholders": true,
+    "missing_visuals_block_assembly": true,
+    "all_voice_clips_must_be_present": true
+  },
+  "scenes": [
+    {
+      "id": "S01",
+      "title": "ПОЙМАТЬ ЦВЕТ",
+      "start_sec": 0,
+      "end_sec": 18,
+      "duration_sec": 18,
+      "description": "Хук: гигантский пузырь; цветное пятно ускользает от пальцев Тима; мягкий плюп.",
+      "voice_assets": [
+        "v01_s1_tim.wav",
+        "v02_s1_mira.wav",
+        "v03_s1_tim.wav"
+      ],
+      "shot_ids": [
+        "S01_SH01",
+        "S01_SH02",
+        "S01_SH03"
+      ],
+      "required_visual_assets": [
+        "assets/visual/ep002/wide_bubble_float.png",
+        "assets/visual/ep002/tim_reaches_color.png",
+        "assets/visual/ep002/bubble_soft_pop.png"
+      ]
+    },
+    {
+      "id": "S02",
+      "title": "ДОГАДКА",
+      "start_sec": 18,
+      "end_sec": 42,
+      "duration_sec": 24,
+      "description": "Вопрос серии; догадка о радуге внутри; Бип сканирует; взрослый держит рамку.",
+      "voice_assets": [
+        "v04_s2_mira.wav",
+        "v05_s2_tim.wav",
+        "v06_s2_bip.wav",
+        "v07_s2_mira.wav"
+      ],
+      "shot_ids": [
+        "S02_SH01",
+        "S02_SH02",
+        "S02_SH03"
+      ],
+      "required_visual_assets": [
+        "assets/visual/ep002/adult_holds_film_frame.png",
+        "assets/visual/ep002/tim_hypothesis.png",
+        "assets/visual/ep002/beep_scans_bubbles.png"
+      ]
+    },
+    {
+      "id": "S03",
+      "title": "ФОНАРИК",
+      "start_sec": 42,
+      "end_sec": 82,
+      "duration_sec": 40,
+      "description": "Взрослый держит рамку в тени навеса; фонарик освещает плёнку; сравнение света включён/выключен.",
+      "voice_assets": [
+        "v08_s3_tim.wav",
+        "v09_s3_bip.wav",
+        "v10_s3_tim.wav",
+        "v11_s3_mira.wav"
+      ],
+      "shot_ids": [
+        "S03_SH01",
+        "S03_SH02",
+        "S03_SH03"
+      ],
+      "required_visual_assets": [
+        "assets/visual/ep002/shade_canopy_wide.png",
+        "assets/visual/ep002/flashlight_on_film.png",
+        "assets/visual/ep002/light_off_comparison.png"
+      ]
+    },
+    {
+      "id": "S04",
+      "title": "СВЕТ ВСТРЕЧАЕТ СВЕТ",
+      "start_sec": 82,
+      "end_sec": 120,
+      "duration_sec": 38,
+      "description": "Стилизованная модель двух поверхностей плёнки и двух отражённых волн; постоянная подпись «модель».",
+      "voice_assets": [
+        "v12_s4_bip.wav",
+        "v13_s4_mira.wav",
+        "v14_s4_mira.wav",
+        "v15_s4_tim.wav",
+        "v16_s4_bip.wav"
+      ],
+      "shot_ids": [
+        "S04_SH01",
+        "S04_SH02",
+        "S04_SH03"
+      ],
+      "required_visual_assets": [
+        "assets/visual/ep002/film_two_surfaces_model.png",
+        "assets/visual/ep002/two_reflected_waves_meet.png",
+        "assets/visual/ep002/pixel_paw_through_projection.png"
+      ]
+    },
+    {
+      "id": "S05",
+      "title": "ЦВЕТА ТЕКУТ",
+      "start_sec": 120,
+      "end_sec": 162,
+      "duration_sec": 42,
+      "description": "Возврат к реальной плёнке; пятна медленно текут; модель изменения толщины.",
+      "voice_assets": [
+        "v17_s5_mira.wav",
+        "v18_s5_mira.wav",
+        "v19_s5_tim.wav",
+        "v20_s5_mira.wav"
+      ],
+      "shot_ids": [
+        "S05_SH01",
+        "S05_SH02",
+        "S05_SH03"
+      ],
+      "required_visual_assets": [
+        "assets/visual/ep002/real_film_closeup.png",
+        "assets/visual/ep002/color_bands_flow_down.png",
+        "assets/visual/ep002/thickness_model.png"
+      ]
+    },
+    {
+      "id": "S06",
+      "title": "А НЕБО?",
+      "start_sec": 162,
+      "end_sec": 188,
+      "duration_sec": 26,
+      "description": "Разграничение причин цветов пузыря и голубого неба; мост к следующей серии.",
+      "voice_assets": [
+        "v21_s6_tim.wav",
+        "v22_s6_bip.wav",
+        "v23_s6_mira.wav",
+        "v24_s6_tim.wav",
+        "v25_s6_mira.wav"
+      ],
+      "shot_ids": [
+        "S06_SH01",
+        "S06_SH02",
+        "S06_SH03"
+      ],
+      "required_visual_assets": [
+        "assets/visual/ep002/bubble_and_sky_visual_contrast.png",
+        "assets/visual/ep002/characters_react.png",
+        "assets/visual/ep002/mission_transition.png"
+      ]
+    },
+    {
+      "id": "S07",
+      "title": "С ДРУГОЙ СТОРОНЫ",
+      "start_sec": 188,
+      "end_sec": 212,
+      "duration_sec": 24,
+      "description": "Приглашение наблюдать пузырь вместе со взрослым; безопасное действие взрослого.",
+      "voice_assets": [
+        "v26_s7_tim.wav",
+        "v27_s7_mira.wav"
+      ],
+      "shot_ids": [
+        "S07_SH01",
+        "S07_SH02"
+      ],
+      "required_visual_assets": [
+        "assets/visual/ep002/adult_supervised_observation.png",
+        "assets/visual/ep002/bubble_reverse_angle.png"
+      ]
+    },
+    {
+      "id": "S08",
+      "title": "СЛЕДУЮЩАЯ МИССИЯ",
+      "start_sec": 212,
+      "end_sec": 230,
+      "duration_sec": 18,
+      "description": "Хвост-хук: поймать свет; затем отдельная серия-марка 230–260 секунд.",
+      "voice_assets": [
+        "v28_s8_mira.wav",
+        "v29_s8_tim.wav",
+        "v30_s8_bip.wav"
+      ],
+      "shot_ids": [
+        "S08_SH01",
+        "S08_SH02",
+        "S08_SH03"
+      ],
+      "required_visual_assets": [
+        "assets/visual/ep002/colored_glint_in_mira_eye.png",
+        "assets/visual/ep002/beep_question_mark.png",
+        "assets/visual/ep002/series_mark.png"
+      ]
+    }
+  ],
+  "series_mark": {
+    "start_sec": 230,
+    "end_sec": 260,
+    "duration_sec": 30,
+    "required_visual_assets": [
+      "assets/visual/ep002/series_mark.png"
+    ],
+    "music_asset": "assets/audio/system/jingle_apochemu_v1.wav"
+  }
+}
