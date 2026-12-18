@@ -1,7 +1,7 @@
 # AAPS-MI-011 — GENESIS Observation + Evidence Integration
 
 **Date:** 2026-12-18  
-**Status:** IMPLEMENTED / CLEAN-CHECKOUT CI VERIFICATION PENDING  
+**Status:** IMPLEMENTED / CLEAN-CHECKOUT CI PASSED  
 **Scope:** One-way read-only integration of the GENESIS production manifest, AAPS observation adapter and evidence fingerprint audit.
 
 ## 1. Change delivered
@@ -67,7 +67,7 @@ Added tests cover:
 
 CI run triggered by the integration commits:
 - [AAPS GENESIS read-only integration — run 50264793989](https://github.com/rtynbirf/genesis-v05/actions/runs/50264793989)
-- At initial documentation time the run was queued. Do not mark this integration CI-verified until the run completes successfully.
+- Completed successfully on 2026-12-18; job `genesis-read-only-contract` passed all steps, including the unified snapshot build.
 
 Implementation commits:
 - snapshot composer: `dad19ee5e3420fa1cd19a96b42fc1c0724241e42`
@@ -85,3 +85,22 @@ This snapshot is a transport-neutral observation envelope, not a production sche
 - write back to GENESIS or COMMONS.
 
 Next engineering step after CI passes: publish the snapshot as a CI artifact with retention and digest, then define the separately versioned read-only COMMONS planning input only after artifact ownership and cycle contracts are reconciled.
+
+
+## 6. Verified CI result — 2026-12-18
+
+Run [50264793989](https://github.com/rtynbirf/genesis-v05/actions/runs/50264793989), commit `87e861e6a307b70b26b2f727f4b60b8e39536411`: **success**.
+
+Observed from the real GENESIS manifest:
+- Products: **3**
+- Gate records: **24**
+- Evidence references: **57**
+- Unique present evidence files: **45**
+- Missing or empty evidence references: **0**
+
+Gate states were preserved, not reclassified:
+- apo-chemu-001: 6 PASS, 1 BLOCKED, 1 NOT_STARTED
+- apo-chemu-002: 5 PASS, 3 NOT_STARTED
+- apo-chemu-003: 4 PASS, 4 NOT_STARTED
+
+The unified snapshot command completed successfully after the adapter tests, normalization and evidence audit. No source mutation or human approval was performed.
