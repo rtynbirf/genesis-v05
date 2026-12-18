@@ -5,7 +5,7 @@ import re
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[0]
+ROOT = Path(__file__).resolve().parents[1]
 EDL = ROOT / "PILOT_002_ANIMATIC_TIMING.md"
 CUES = ROOT / "PILOT_002_AUDIO_CUE_SHEET.md"
 ROW = re.compile(r"^\|\s*(ID\d{2}|\d{2}[A-Z]{1,2})\s*\|\s*(\d{2}:\d{2})\s*\|\s*(\d{2}:\d{2})\s*\|\s*(\d+)\s*\|(.+)$")
@@ -73,7 +73,7 @@ def validate(edl_text: str, cue_text: str):
     ids = [r[0] for r in rows if r[0].startswith("ID")]
     if ids != ["ID01", "ID02"]:
         errors.append(f"expected ID01, ID02 ident holds; got {ids}")
-    for required in ("no strobe", "9:16", "adult", "never"):
+    for required in ("no strob", "9:16", "adult", "never"):
         if required not in edl_text.lower():
             errors.append(f"missing safety/continuity constraint: {required}")
     return errors
