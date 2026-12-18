@@ -80,3 +80,8 @@
 
 ---
 **Authority boundary:** this batch assesses source items only. It does not create a mandatory research phase, grant rights, approve factual claims, alter GENESIS ownership or authorize production execution.
+
+
+## Progress addendum (2026-12-18)
+
+Stage 8 character identity/design positions SRC-POS-0171..0212 have now been assessed (42 records). The cumulative ledger is 117/1,585, with 1,468 remaining. The review found an unresolved GENESIS status conflict: CHARACTER_BIBLE and per-character metadata describe the model sheets as approved/canon, while MODEL_SHEETS_INDEX marks them PROPOSED. AAPS preserves this conflict for GENESIS owner resolution; it does not select or modify canon. See [AAPS-MI-022](AAPS-MI-022_stage_8_character_identity_semantic_assessment_batch_001.md).
