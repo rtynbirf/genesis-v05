@@ -133,3 +133,22 @@ After the successful run above, numeric validation was hardened to reject intege
 - Regression test commit: `4d3d439f92100db31f6db9698f08646da5779c0f`
 - Follow-up CI run: [50245952388](https://github.com/rtynbirf/genesis-v05/actions/runs/50245952388)
 - At documentation time the follow-up run was still in progress. The previous revision passed run 50244597409; the hardened revision must not be called passed until run 50245952388 completes successfully.
+
+
+## 9. Hash-producing evidence audit — 2026-12-18
+
+The evidence verifier now emits a machine-readable inventory containing the source manifest SHA-256, every product/gate/reference tuple, repository-relative path, byte size and SHA-256 for each present evidence file. It rejects manifest paths outside the checkout and evidence references that escape the repository root.
+
+- Implementation: `AAPS/integrations/genesis/verify_manifest_evidence.py`
+- Regression tests: `AAPS/integrations/genesis/test_verify_manifest_evidence.py`
+- Implementation commit: `6ecccb50d1be49f6c0d5c830f3b2347efb5bf2b1`
+- Test commit: `d227303a4d0b34a1aa7230aa7d53c9adda168b88`
+- Clean-checkout CI: [run 50252024662](https://github.com/rtynbirf/genesis-v05/actions/runs/50252024662) — **success**
+- Job `genesis-read-only-contract`: **success**
+- GENESIS adapter tests: **success**
+- Actual production manifest normalization: **success**
+- Evidence references: **57**
+- Unique present files: **45**
+- Missing or empty references: **0**
+
+The audit fingerprints referenced files but does not validate their semantic correctness, signatures, licensing, or human approval. Duplicate references across gates remain separate provenance records. The workflow report is emitted in CI logs and is not a production release attestation.
