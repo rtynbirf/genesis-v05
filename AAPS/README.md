@@ -22,7 +22,7 @@ AAPS не является частью конкретного мультсер�
 
 ## Реализованные интеграционные пилоты
 
-| GENESIS Observation + Evidence Integration | [MI-011](research/AAPS-MI-011_genesis_observation_evidence_integration.md) · [snapshot builder](integrations/genesis/build_aaps_snapshot.py) · [schema](integrations/genesis/aaps-genesis-integration-snapshot.schema.json) | Read-only joined snapshot; CI verification pending |
+| GENESIS Observation + Evidence Integration | [MI-011](research/AAPS-MI-011_genesis_observation_evidence_integration.md) · [snapshot builder](integrations/genesis/build_aaps_snapshot.py) · [schema](integrations/genesis/aaps-genesis-integration-snapshot.schema.json) | Read-only joined snapshot; CI passed (3 products, 24 gates, 57 refs, 45 files, 0 missing) |
 
 ## Архитектурные принципы
 
