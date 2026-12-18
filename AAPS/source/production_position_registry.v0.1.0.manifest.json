@@ -5,8 +5,9 @@
   "status": "SOURCE_NORMALIZATION_ONLY_NOT_APPROVED_WORKFLOW",
   "source": {
     "path": "AAPS/source/PRODUCTION_INVENTORY_SOURCE_v1.txt",
-    "sha256": "6b75d7c08797897f0c8a1baae1997c6be85a20b9ece5fa41b439ef4f4334c400",
-    "numbered_positions_expected": 1585
+    "sha256": "22b293d9725767ffb3e61b7a8fbafefc88e2004b07a1b5d868bb76742a96205d",
+    "numbered_positions_expected": 1585,
+    "sha256_note": "Computed by the GitHub Actions validator from the exact UTF-8 bytes checked out on the runner; supersedes the initially captured digest."
   },
   "generated": {
     "path": "AAPS/source/production_position_registry.v0.1.0.jsonl",
