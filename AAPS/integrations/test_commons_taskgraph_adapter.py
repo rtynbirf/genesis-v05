@@ -61,6 +61,17 @@ def payload():
 
 
 class CommonsTaskGraphAdapterTests(unittest.TestCase):
+    def test_runs_against_pinned_upstream_commons_package(self):
+        try:
+            import taskgraph as upstream
+        except ImportError:
+            self.skipTest("pinned COMMONS package is installed by integration CI")
+        graph, order = build_task_graph(payload(), taskgraph_module=upstream)
+        self.assertEqual(order, ["ingest", "validate"])
+        self.assertEqual(graph.dur["ingest"], 2.0)
+        self.assertEqual(graph.prob["validate"], 1.0)
+        self.assertEqual(graph.succs("ingest"), ["validate"])
+
     def test_builds_graph_and_returns_topological_order(self):
         graph, order = build_task_graph(payload(), taskgraph_module=FAKE)
         self.assertEqual(order, ["ingest", "validate"])
