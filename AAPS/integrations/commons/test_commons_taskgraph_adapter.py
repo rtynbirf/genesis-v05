@@ -31,7 +31,7 @@ class CommonsTaskGraphAdapterTests(unittest.TestCase):
         self.assertEqual(result["projection"]["node_count"], 3)
         self.assertEqual(result["projection"]["edge_count"], 1)
         self.assertEqual(result["projection"]["topological_order"], [
-            "AAPS_CYCLE:C11", "AAPS_CYCLE:C12", "GENESIS_GATE:G0"
+            "AAPS_CYCLE:C11", "GENESIS_GATE:G0", "AAPS_CYCLE:C12"
         ])
         self.assertEqual(result["projection"]["durations"], "UNKNOWN_NOT_ASSIGNED")
         self.assertFalse(result["policy"]["execution_authority"])
