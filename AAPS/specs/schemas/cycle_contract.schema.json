@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://genesis.local/aaps/cycle_contract.schema.json",
+  "title": "AAPS Cycle Machine Contract",
+  "type": "object",
+  "required": ["cycle_id", "version", "status", "inputs", "outputs", "quality", "execution", "approval"],
+  "properties": {
+    "cycle_id": {
+      "type": "string",
+      "enum": ["I74", "I75", "C12", "C13", "C14", "C16", "C17", "F28", "F29", "F30", "F31", "F32", "F36", "F37", "F38"]
+    },
+    "version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+    "status": {
+      "type": "string",
+      "enum": ["DRAFT", "READY", "APPROVED", "LOCKED", "DEPRECATED", "REVIEW_REQUIRED", "BLOCKED"]
+    },
+    "inputs": {"type": "object"},
+    "outputs": {"type": "object"},
+    "dependencies": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "quality": {
+      "type": "object",
+      "required": ["minimum_score", "hard_constraints_required", "human_approval_required"],
+      "properties": {
+        "minimum_score": {"type": "number", "minimum": 0, "maximum": 100},
+        "hard_constraints_required": {"type": "boolean"},
+        "human_approval_required": {"type": "boolean"}
+      }
+    },
+    "execution": {
+      "type": "object",
+      "properties": {
+        "automatic_start": {"type": "boolean"},
+        "impact_based_recalculation": {"type": "boolean"},
+        "max_revision_attempts": {"type": "integer", "minimum": 0}
+      }
+    },
+    "approval": {
+      "type": "object",
+      "properties": {
+        "approved_by": {"type": ["string", "null"]},
+        "approved_at": {"type": ["string", "null"]},
+        "approved_version": {"type": ["string", "null"]}
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "source_decisions": {"type": "array", "items": {"type": "string"}},
+        "generation_record": {"type": ["object", "null"]}
+      }
+    }
+  },
+  "additionalProperties": true
+}

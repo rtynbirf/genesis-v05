@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://genesis.local/aaps/C12_composition_blueprint.schema.json",
+  "title": "C12 Composition Blueprint",
+  "type": "object",
+  "required": ["blueprint_id", "shot_id", "version", "status", "hierarchy", "depth_planes"],
+  "properties": {
+    "blueprint_id": {"type": "string"},
+    "shot_id": {"type": "string"},
+    "version": {"type": "string"},
+    "status": {"type": "string", "enum": ["DRAFT", "READY", "APPROVED", "LOCKED"]},
+    "what": {"type": "string"},
+    "where": {"type": "string"},
+    "why": {"type": "string"},
+    "how": {"type": "string"},
+    "hierarchy": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "element": {"type": "string"},
+          "priority": {"type": "integer"},
+          "role": {"type": "string"}
+        }
+      }
+    },
+    "depth_planes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "plane": {"type": "string", "enum": ["foreground", "midground", "background"]},
+          "elements": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "readability_score": {"type": "number"},
+    "dependencies": {"type": "array", "items": {"type": "string"}},
+    "approval": {
+      "type": "object",
+      "properties": {
+        "approved_by": {"type": ["string", "null"]},
+        "approved_at": {"type": ["string", "null"]}
+      }
+    }
+  }
+}

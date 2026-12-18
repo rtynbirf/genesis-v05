@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://genesis.local/aaps/I74_character_identity.schema.json",
+  "title": "I74 Character Identity Package",
+  "type": "object",
+  "required": ["character_id", "package_version", "status", "immutable_features", "allowed_variations"],
+  "properties": {
+    "character_id": {"type": "string", "minLength": 1},
+    "package_version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+    "status": {"type": "string", "enum": ["DRAFT", "APPROVED", "LOCKED", "DEPRECATED"]},
+    "immutable_features": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["feature_id", "name", "criticality"],
+        "properties": {
+          "feature_id": {"type": "string"},
+          "name": {"type": "string"},
+          "criticality": {"type": "string", "enum": ["CRITICAL", "IMPORTANT", "SOFT"]},
+          "description": {"type": "string"}
+        }
+      }
+    },
+    "allowed_variations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["variation_id", "context"],
+        "properties": {
+          "variation_id": {"type": "string"},
+          "context": {"type": "string", "enum": ["costume", "age", "emotion", "pose", "other"]},
+          "description": {"type": "string"}
+        }
+      }
+    },
+    "identity_score_thresholds": {
+      "type": "object",
+      "properties": {
+        "geometry": {"type": "number"},
+        "silhouette": {"type": "number"},
+        "color": {"type": "number"},
+        "distinctive_marks": {"type": "number"},
+        "costume": {"type": "number"},
+        "minimum_overall": {"type": "number"}
+      }
+    },
+    "approval": {
+      "type": "object",
+      "properties": {
+        "approved_by": {"type": ["string", "null"]},
+        "approved_at": {"type": ["string", "null"]}
+      }
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://genesis.local/aaps/I75_style_identity.schema.json",
+  "title": "I75 Style Identity Package",
+  "type": "object",
+  "required": ["style_id", "package_version", "status", "visual_language"],
+  "properties": {
+    "style_id": {"type": "string"},
+    "package_version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+    "status": {"type": "string", "enum": ["DRAFT", "APPROVED", "LOCKED", "DEPRECATED"]},
+    "visual_language": {
+      "type": "object",
+      "properties": {
+        "line": {"type": "string"},
+        "form": {"type": "string"},
+        "palette": {"type": "array", "items": {"type": "string"}},
+        "light": {"type": "string"},
+        "materials": {"type": "array", "items": {"type": "string"}},
+        "stylization_degree": {"type": "string"}
+      }
+    },
+    "hard_prohibitions": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "reference_board_asset_ids": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "approval": {
+      "type": "object",
+      "properties": {
+        "approved_by": {"type": ["string", "null"]},
+        "approved_at": {"type": ["string", "null"]}
+      }
+    }
+  }
+}

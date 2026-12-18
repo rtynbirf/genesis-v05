@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://genesis.local/aaps/C17_visual_bible.schema.json",
+  "title": "C17 Visual Bible Package",
+  "type": "object",
+  "required": ["bible_version", "status", "dependencies", "assets"],
+  "properties": {
+    "bible_version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+    "status": {"type": "string", "enum": ["DRAFT", "CANDIDATE", "APPROVED", "LOCKED", "DEPRECATED"]},
+    "dependencies": {
+      "type": "object",
+      "properties": {
+        "character_packages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["character_id", "package_version"],
+            "properties": {
+              "character_id": {"type": "string"},
+              "package_version": {"type": "string"}
+            }
+          }
+        },
+        "style_package": {
+          "type": "object",
+          "properties": {
+            "style_id": {"type": "string"},
+            "package_version": {"type": "string"}
+          }
+        }
+      }
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["asset_id", "status"],
+        "properties": {
+          "asset_id": {"type": "string"},
+          "status": {"type": "string", "enum": ["Reference", "Candidate", "Approved", "Deprecated", "Rejected"]},
+          "source_cycle": {"type": "string"}
+        }
+      }
+    },
+    "human_readable_uri": {"type": "string"},
+    "machine_readable_uri": {"type": "string"},
+    "rules_provenance": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "rule_id": {"type": "string"},
+          "source": {"type": "string"},
+          "version": {"type": "string"},
+          "author": {"type": "string"},
+          "reason": {"type": "string"}
+        }
+      }
+    }
+  }
+}
