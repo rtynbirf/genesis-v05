@@ -1,0 +1,214 @@
+{
+  "schema_version": "0.1.0",
+  "kind": "provenance_labelled_cycle_contract_inventory",
+  "canonical": false,
+  "status": "PARTIAL",
+  "as_of": "2026-12-18",
+  "authority": "AAPS recovery inventory only; not the original Master Cycle Registry",
+  "semantics": {
+    "CHAT-RECOVERED": "Status/name recovered from retained conversation ledger; not original specification evidence.",
+    "RECONSTRUCTED": "Responsibility or relationship summarized from recovery documents; not an executable contract.",
+    "HISTORICAL": "Adjacent artifact from another production context or branch; not proof of AAPS cycle ownership.",
+    "PROPOSED": "Candidate only; no acceptance or registration is implied."
+  },
+  "cycles": [
+    {
+      "id": "C11",
+      "name": "Upstream story / narrative input",
+      "status": "UNKNOWN",
+      "status_evidence": "RECONSTRUCTED",
+      "contract_maturity": "NOT_RECOVERED",
+      "specification": "UNKNOWN",
+      "dossier": "AAPS/registry/reconstruction.snapshot.json",
+      "note": "Predecessor role only; exact canonical title and contract unknown."
+    },
+    {
+      "id": "C12",
+      "name": "Composition",
+      "status": "ACCEPTED / LOCKED",
+      "status_evidence": "CHAT-RECOVERED",
+      "contract_maturity": "NOT_RECOVERED",
+      "specification": "UNKNOWN",
+      "dossier": "AAPS/cycles/C12_composition_design_engine_recovery_dossier.md",
+      "note": "Composition Blueprint purpose reconstructed; Crystal is historical non-equivalent candidate."
+    },
+    {
+      "id": "C13",
+      "name": "Camera",
+      "status": "ACCEPTED / LOCKED",
+      "status_evidence": "CHAT-RECOVERED",
+      "contract_maturity": "PARTIAL",
+      "specification": "UNKNOWN",
+      "dossier": "AAPS/cycles/C13_camera_cinematography_recovery_dossier.md",
+      "note": "Camera Package named; schema and operations unknown."
+    },
+    {
+      "id": "C14",
+      "name": "Storyboard & Animatic",
+      "status": "ACCEPTED",
+      "status_evidence": "CHAT-RECOVERED",
+      "contract_maturity": "PARTIAL",
+      "specification": "UNKNOWN",
+      "dossier": "AAPS/cycles/C14_storyboard_animatic_recovery_dossier.md",
+      "note": "Animatic Package named; 16 sections/12 operations/13 outputs remain historical claims."
+    },
+    {
+      "id": "C16",
+      "name": "Visual Generation",
+      "status": "ACCEPTED / LOCKED",
+      "status_evidence": "CHAT-RECOVERED",
+      "contract_maturity": "PARTIAL",
+      "specification": "UNKNOWN",
+      "dossier": "AAPS/cycles/C16_visual_generation_reve_recovery_dossier.md",
+      "note": "Approved Visual Asset and Generation Record named; schemas and gates incomplete."
+    },
+    {
+      "id": "C17",
+      "name": "Visual Bible",
+      "status": "ACCEPTED",
+      "status_evidence": "CHAT-RECOVERED",
+      "contract_maturity": "PARTIAL",
+      "specification": "UNKNOWN",
+      "dossier": "AAPS/cycles/C17_visual_bible_recovery_dossier.md",
+      "note": "Machine contract reported DRAFT in chat; original draft not recovered."
+    },
+    {
+      "id": "I74",
+      "name": "Character Identity",
+      "status": "ACCEPTED / LOCKED",
+      "status_evidence": "CHAT-RECOVERED",
+      "contract_maturity": "PARTIAL",
+      "specification": "UNKNOWN",
+      "dossier": "AAPS/cycles/I74_character_identity_recovery_dossier.md",
+      "note": "Immutable identity laws reconstructed; feature/criticality schemas unknown."
+    },
+    {
+      "id": "I75",
+      "name": "Style Identity",
+      "status": "ACCEPTED / LOCKED",
+      "status_evidence": "CHAT-RECOVERED",
+      "contract_maturity": "PARTIAL",
+      "specification": "UNKNOWN",
+      "dossier": "AAPS/cycles/I75_style_identity_recovery_dossier.md",
+      "note": "Separate style package and critical-axis principles; exact six laws and thresholds unknown."
+    },
+    {
+      "id": "F28",
+      "name": "Layout & Scene Blocking",
+      "status": "REGISTERED (reported)",
+      "status_evidence": "CHAT-RECOVERED",
+      "contract_maturity": "PARTIAL",
+      "specification": "UNKNOWN",
+      "dossier": "AAPS/cycles/F28_layout_scene_blocking_recovery_dossier.md",
+      "note": "Registration is reported, not independently verified; inputs/outputs are reconstructed."
+    },
+    {
+      "id": "F29",
+      "name": "Character Animation",
+      "status": "PROPOSED NEXT",
+      "status_evidence": "PROPOSED",
+      "contract_maturity": "NOT_RECOVERED",
+      "specification": "UNKNOWN",
+      "dossier": "AAPS/registry/reconstruction.snapshot.json",
+      "note": "Proposal only; not accepted or registered."
+    }
+  ],
+  "dependency_edges": [
+    {
+      "from": "C12",
+      "to": "C14",
+      "rationale": "Composition Blueprint input to storyboard/animatic",
+      "evidence_class": "RECONSTRUCTED",
+      "executable": false,
+      "contract": "UNKNOWN"
+    },
+    {
+      "from": "C13",
+      "to": "C14",
+      "rationale": "Camera Package input to storyboard/animatic",
+      "evidence_class": "RECONSTRUCTED",
+      "executable": false,
+      "contract": "UNKNOWN"
+    },
+    {
+      "from": "C12",
+      "to": "F28",
+      "rationale": "Recovered high-level F28 input",
+      "evidence_class": "RECONSTRUCTED",
+      "executable": false,
+      "contract": "UNKNOWN"
+    },
+    {
+      "from": "C13",
+      "to": "F28",
+      "rationale": "Recovered high-level F28 input",
+      "evidence_class": "RECONSTRUCTED",
+      "executable": false,
+      "contract": "UNKNOWN"
+    },
+    {
+      "from": "C14",
+      "to": "F28",
+      "rationale": "Recovered high-level F28 input",
+      "evidence_class": "RECONSTRUCTED",
+      "executable": false,
+      "contract": "UNKNOWN"
+    },
+    {
+      "from": "I74",
+      "to": "C16",
+      "rationale": "Character identity constraints for visual generation",
+      "evidence_class": "RECONSTRUCTED",
+      "executable": false,
+      "contract": "UNKNOWN"
+    },
+    {
+      "from": "I75",
+      "to": "C16",
+      "rationale": "Style identity constraints for visual generation",
+      "evidence_class": "RECONSTRUCTED",
+      "executable": false,
+      "contract": "UNKNOWN"
+    },
+    {
+      "from": "C16",
+      "to": "C17",
+      "rationale": "Approved visual assets aggregated into visual truth",
+      "evidence_class": "RECONSTRUCTED",
+      "executable": false,
+      "contract": "UNKNOWN"
+    },
+    {
+      "from": "I74",
+      "to": "F28",
+      "rationale": "Recovered high-level F28 input",
+      "evidence_class": "RECONSTRUCTED",
+      "executable": false,
+      "contract": "UNKNOWN"
+    },
+    {
+      "from": "I75",
+      "to": "F28",
+      "rationale": "Recovered high-level F28 input",
+      "evidence_class": "RECONSTRUCTED",
+      "executable": false,
+      "contract": "UNKNOWN"
+    },
+    {
+      "from": "C17",
+      "to": "F28",
+      "rationale": "Recovered high-level F28 input",
+      "evidence_class": "RECONSTRUCTED",
+      "executable": false,
+      "contract": "UNKNOWN"
+    }
+  ],
+  "rules": [
+    "No entry in this inventory is canonical.",
+    "Chat-recovered acceptance is not original-specification verification.",
+    "No dependency edge is executable until both endpoint contracts and the edge contract are recovered.",
+    "Unknown schema, operation, threshold, owner, version or optionality stays UNKNOWN.",
+    "Historical adjacent production artifacts do not establish AAPS ownership.",
+    "Proposals never become accepted or registered without explicit approval evidence."
+  ]
+}
