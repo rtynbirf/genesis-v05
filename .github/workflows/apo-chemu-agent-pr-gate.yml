@@ -2,35 +2,43 @@ name: А ПОЧЕМУ? — agent PR gate
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
   workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-  selftest:
+  agent-pr-gate:
+    # This job must run for EVERY PR so its status can be required by the main ruleset.
+    # Agent-specific policy applies only to agent/* and review/* branches.
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.12'
       - name: Unit tests of the agent PR gate
         run: python3 -m unittest discover -s GENESIS/production/apo-chemu/tests -p 'test_agent_pr_gate.py' -v
-
-  agent-pr-gate:
-    # Только для веток agent/* (исполнитель) и review/* (независимый ревьюер).
-    if: github.event_name == 'pull_request' && (startsWith(github.head_ref, 'agent/') || startsWith(github.head_ref, 'review/'))
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          ref: ${{ github.event.pull_request.head.sha }}
-          fetch-depth: 0
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
-        with:
-          python-version: '3.12'
+      - name: Determine whether agent policy applies
+        id: scope
+        shell: bash
+        env:
+          BRANCH: ${{ github.head_ref }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [[ "$EVENT" == "pull_request" && ( "$BRANCH" == agent/* || "$BRANCH" == review/* ) ]]; then
+            echo "applicable=true" >> "$GITHUB_OUTPUT"
+            echo "Agent-managed branch: $BRANCH"
+          else
+            echo "applicable=false" >> "$GITHUB_OUTPUT"
+            echo "Agent-specific gate not applicable to this non-agent branch: $BRANCH"
+          fi
       - name: Take the checker from the BASE branch (an agent cannot rewrite its own judge)
+        if: steps.scope.outputs.applicable == 'true'
         env:
           BASE: ${{ github.base_ref }}
         run: |
@@ -39,10 +47,11 @@ jobs:
           if git show "origin/$BASE:$TOOL" > /tmp/agent_pr_gate.py 2>/dev/null; then
             echo "checker: from origin/$BASE"
           else
-            cp "$TOOL" /tmp/agent_pr_gate.py
-            echo "::warning::checker not in base yet — bootstrap mode, using the PR copy"
+            echo "::error::checker missing from base branch; bootstrap mode is forbidden"
+            exit 1
           fi
       - name: Check the PR against the work rules
+        if: steps.scope.outputs.applicable == 'true'
         env:
           BASE: ${{ github.base_ref }}
           BRANCH: ${{ github.head_ref }}
