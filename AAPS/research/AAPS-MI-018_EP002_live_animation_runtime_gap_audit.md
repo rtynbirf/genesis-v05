@@ -122,3 +122,36 @@ The cycle IDs CA-019, FE-014, MO-013 and RI-017 are research dossiers, not proof
 - A genuinely animated EP002 scene: **NOT YET PRODUCED / NOT ACCEPTED**.
 
 No gate, canon, release state, execution authority or production artifact is changed by this audit.
+
+
+## 9. EP002 source-asset readiness inspection
+
+The EP002 and character asset tree was inspected at this branch revision. The following evidence narrows the practical implementation gap:
+
+- Tim's approved character metadata points to one raster model sheet, characters/tim/tim_model_sheet_v001.png, with SHA-256 495e544f073da428300770d0dcae1589ec1419331e9d11fa690110c59dea5587. The metadata lists the rear view, expression row, action poses and mouth/phoneme set as pending for v0.0.2.
+- The model sheet is a single 1344×768 image showing front, three-quarter and side views. It is not a layered character source, skeleton, mesh, rig or animation file.
+- EP002 art manifest entries point to individual raster images such as s1_a.png and s1_b.png, each with a prompt, cache/generated status and SHA-256. The inspected scene-1 still shows Tim reaching toward the bubble with the other cast members staged in the same composite image. It is a useful visual reference, but not separated character/prop layers.
+- The inspected EP002 production tree contains PNG character model sheets, PNG scene art, JSON manifests, the Python still-image video assembler and media/QC outputs. The tree search did not surface editable Blender, USD, FBX, glTF, Alembic, layered PSD/Krita/OpenRaster or equivalent scene/rig source files in this GENESIS production path.
+- The available execution container has FFmpeg but no Blender executable. Therefore a Blender scene render cannot honestly be claimed or executed in this environment at this time.
+
+### 9.1 Consequence for the pilot
+
+The current EP002 source assets are sufficient for visual identity reference and for a still-image animatic. They are not yet sufficient evidence of a production-ready character rig. A cut-out pilot would first need separated, identity-approved character parts and explicit pivot/occlusion/overlap definitions; a 3D pilot would need actual editable geometry, skeletons, materials and rig source. Those inputs must be recovered or authored under GENESIS character ownership before a faithful acting shot can be rendered.
+
+Do not infer that missing layers authorize arbitrary redesign of Tim, Bublik, Pixel or the other cast. Preserve the approved appearance and record any new asset derivation as a versioned production artifact with provenance and review.
+
+### 9.2 Additional repository scope checked
+
+- COMMONS at pinned commit 7e2020a686d4e167aefd5b1be296558574d8091d: recursive tree search for animation/rig/render/character/scene terms found no candidate character-animation runtime; the known TaskGraph implementation remains dependency-graph infrastructure.
+- POLYMATH OS default-branch recursive tree: the same path-name search found no candidate animation/rig/render/character/scene implementation. Its existing runtime remains a general agent/execution candidate, not evidence of a DCC or character-animation engine.
+
+These two checks are scoped repository-tree observations, not proof about every repository in the account. The wider ecosystem remains UNKNOWN until the remaining candidate repositories and their actual source files are inspected.
+
+### 9.3 Updated evidence status
+
+- Character identity reference assets: PRESENT (raster model sheets and metadata).
+- EP002 scene reference assets: PRESENT (raster art cache and manifest).
+- Editable character geometry / layered rig sources in the inspected GENESIS production path: NOT FOUND IN INSPECTED TREE.
+- Tim expression/action/mouth reference completeness: INCOMPLETE per character metadata.
+- Local Blender render capability: BLOCKED (Blender executable unavailable in this container).
+- Faithful live animated EP002 scene: NOT YET PRODUCED / NOT ACCEPTED.
