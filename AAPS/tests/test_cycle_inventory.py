@@ -34,6 +34,24 @@ class CycleInventoryTests(unittest.TestCase):
         data["cycles"][-1]["status"] = "ACCEPTED"
         self.assertTrue(any("proposal cannot claim" in e for e in validate_inventory(data)))
 
+    def test_missing_dossier_is_rejected(self):
+        data = copy.deepcopy(self.data)
+        data["cycles"][0]["dossier"] = "AAPS/cycles/DOES_NOT_EXIST.md"
+        self.assertTrue(any("dossier does not exist" in e for e in validate_inventory(data)))
+
+    def test_path_traversal_dossier_is_rejected(self):
+        data = copy.deepcopy(self.data)
+        data["cycles"][0]["dossier"] = "../../outside.md"
+        self.assertTrue(any("escapes repository root" in e for e in validate_inventory(data)))
+
+    def test_dependency_cycle_is_rejected(self):
+        data = copy.deepcopy(self.data)
+        data["dependency_edges"].append({
+            "from": "C14", "to": "C12", "rationale": "test cycle",
+            "evidence_class": "RECONSTRUCTED", "executable": False, "contract": "UNKNOWN"
+        })
+        self.assertTrue(any("directed cycle" in e for e in validate_inventory(data)))
+
     def test_duplicate_cycle_id_rejected(self):
         data = copy.deepcopy(self.data)
         data["cycles"].append(copy.deepcopy(data["cycles"][0]))
