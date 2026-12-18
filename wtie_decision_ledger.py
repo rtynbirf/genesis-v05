@@ -19,11 +19,14 @@ def verify_ledger(path):
     if not path.exists():
         return {"valid": True, "records": 0, "head_hash": "0" * 64}
     data = path.read_bytes()
-    if data and not data.endswith(b"\n"):
-        return {"valid": False, "records": 0, "error": "TRUNCATED_FINAL_RECORD"}
+    chunks = data.splitlines(keepends=True)
+    has_torn_tail = bool(chunks and not chunks[-1].endswith(b"\n"))
+    complete_chunks = chunks[:-1] if has_torn_tail else chunks
     previous = "0" * 64
     count = 0
-    for number, raw in enumerate(data.splitlines(), 1):
+    verified_bytes = 0
+    for number, chunk in enumerate(complete_chunks, 1):
+        raw = chunk[:-1] if chunk.endswith(b"\n") else chunk
         try:
             record = json.loads(raw)
         except (ValueError, UnicodeDecodeError):
@@ -45,6 +48,12 @@ def verify_ledger(path):
             return {"valid": False, "records": count, "error": "HASH_MISMATCH", "line": number}
         previous = supplied
         count += 1
+        verified_bytes += len(chunk)
+    if has_torn_tail:
+        return {"valid": False, "records": count, "verified_records": count,
+                "head_hash": previous, "error": "TRUNCATED_FINAL_RECORD",
+                "verified_prefix_bytes": verified_bytes,
+                "unverified_tail_bytes": len(chunks[-1])}
     return {"valid": True, "records": count, "head_hash": previous}
 
 @contextmanager
@@ -222,3 +231,22 @@ def record_profile_reclassification(path, *, project_id, profile_id, version,
                            payload={"profile_snapshot": proposed_profile,
                                     "impact_report": impact_report},
                            actor=actor, idempotency_key=idempotency_key)
+
+
+def inspect_recovery(path):
+    """Describe the verified prefix; never truncates, repairs, or appends."""
+    state = verify_ledger(path)
+    if state["valid"]:
+        return {"status": "CLEAN", "verified_records": state["records"],
+                "head_hash": state["head_hash"], "mutation_performed": False}
+    if state["error"] == "TRUNCATED_FINAL_RECORD":
+        return {"status": "RECOVERY_CANDIDATE",
+                "verified_records": state["verified_records"],
+                "verified_prefix_bytes": state["verified_prefix_bytes"],
+                "unverified_tail_bytes": state["unverified_tail_bytes"],
+                "head_hash": state["head_hash"],
+                "requires_explicit_operator_approval": True,
+                "mutation_performed": False}
+    return {"status": "BLOCKED_CORRUPTION", "error": state["error"],
+            "verified_records": state["records"],
+            "line": state.get("line"), "mutation_performed": False}
