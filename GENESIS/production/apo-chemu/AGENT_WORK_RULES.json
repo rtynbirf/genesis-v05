@@ -17,7 +17,7 @@
     "G1": ["science_editor", "screenwriter_editor"],
     "G2": ["science_editor", "director_visual_lead"],
     "G3": ["screenwriter_editor", "child_safety_specialist"],
-    "G4": ["science_editor", "director_visual_lead"],
+    "G4": ["sound_engineer"],
     "G5": ["director_visual_lead", "child_safety_specialist"],
     "G6": ["child_safety_specialist", "director_visual_lead"],
     "G7": ["science_editor", "child_safety_specialist"]
@@ -35,7 +35,7 @@
     "apo-chemu-003:G6",
     "apo-chemu-003:G7"
   ],
-  "review_required_note": "Ворота, закрытые до введения системы (legacy), независимого ревью задним числом не требуют, КРОМЕ apo-chemu-001:G4 и :G5: они PASS без signoff (противоречие с критериями G4/G5, замечание координатора по PR #27) и переведены в in_review до независимого вердикта. Для перечисленных ворот следующий этап открывается только после вердикта accepted.",
+  "review_required_note": "Ворота, закрытые до введения системы (legacy), независимого ревью задним числом не требуют, КРОМЕ apo-chemu-001:G4 и :G5: они PASS без signoff (противоречие с критериями G4/G5, замечание координатора по PR #27) и переведены в in_review до независимого вердикта. Для G4 независимый вердикт обязан вынести sound_engineer (исполнитель sound_designer не может сам себя принять); для G5 — независимый director_visual_lead или child_safety_specialist. Для перечисленных ворот следующий этап открывается только после вердикта accepted. review_required для apo-chemu-001:G4 и :G5 уже включён; PASS без независимого accepted не открывает G6.",
   "global_forbidden": [
     "engine_v0_2.py",
     "witness_v05.py",
