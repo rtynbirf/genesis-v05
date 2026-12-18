@@ -23,6 +23,8 @@
     "G7": ["science_editor", "child_safety_specialist"]
   },
   "review_required": [
+    "apo-chemu-001:G4",
+    "apo-chemu-001:G5",
     "apo-chemu-001:G6",
     "apo-chemu-001:G7",
     "apo-chemu-002:G5",
@@ -33,7 +35,7 @@
     "apo-chemu-003:G6",
     "apo-chemu-003:G7"
   ],
-  "review_required_note": "Ворота, закрытые до введения системы (legacy), независимого ревью задним числом не требуют. Для перечисленных ворот следующий этап открывается только после вердикта accepted.",
+  "review_required_note": "Ворота, закрытые до введения системы (legacy), независимого ревью задним числом не требуют, КРОМЕ apo-chemu-001:G4 и :G5: они PASS без signoff (противоречие с критериями G4/G5, замечание координатора по PR #27) и переведены в in_review до независимого вердикта. Для перечисленных ворот следующий этап открывается только после вердикта accepted.",
   "global_forbidden": [
     "engine_v0_2.py",
     "witness_v05.py",

@@ -204,6 +204,14 @@ class RealRules(unittest.TestCase):
             prod, gate = key.split(":")
             self.assertIn(gate, REAL_PIPE["products"][prod]["gates"], key)
 
+    def test_ep001_g4_g5_await_independent_review(self):
+        for gate in ("G4", "G5"):
+            self.assertEqual(g.gate_state(RULES, REAL_PIPE, {}, "apo-chemu-001", gate), "in_review")
+        # пока G4/G5 не приняты, работа по G6 закрыта
+        e = g.check_work(RULES, REAL_PIPE, REAL_PIPE, {}, "animation_postproduction", "apo-chemu-001", "G6",
+                         [f"{APO}/assets/video/ep001/x.mp4"])
+        self.assertTrue(any("не приняты" in x for x in e))
+
     def test_real_status_computes(self):
         for prod, p in REAL_PIPE["products"].items():
             for gate in g.GATES:
