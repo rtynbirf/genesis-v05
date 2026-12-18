@@ -19,23 +19,38 @@ def parse_quality_report(report_text: str, *, source_system: str, source_path: s
     system, path, revision = (_required(source_system, "source_system"),
         _required(source_path, "source_path"), _required(source_revision, "source_revision"))
     checks = []
-    for line_no, line in enumerate(report_text.splitlines(), start=1):
-        match = re.match(r"^\s*\[(PASS|FAIL|WARN)\]\s+(.+?)\s*$", line, re.I)
+    lines = report_text.splitlines()
+    verdict_words = {"PASS", "FAIL", "WARN"}
+    verdict_headers = {"verdict", "вердикт", "результат", "status"}
+    active_verdict_column = None
+    for line_no, line in enumerate(lines, start=1):
+        match = re.match(r"^\\s*\\[(PASS|FAIL|WARN)\\]\\s+(.+?)\\s*$", line, re.I)
         if match:
             body = match.group(2)
             name, sep, detail = body.partition(" — ")
             checks.append({"check_id": f"report-line-{line_no}", "name": name.strip(),
                 "verdict": match.group(1).upper(), "detail": detail.strip() if sep else "",
                 "source_line": line_no, "format": "validator_log"})
+            active_verdict_column = None
             continue
-        if "|" in line:
-            cells = [re.sub(r"[*_]", "", c).strip() for c in line.strip().strip("|").split("|")]
-            for idx, cell in enumerate(cells):
-                if cell.upper() in {"PASS", "FAIL", "WARN"}:
-                    label = " / ".join(c for i, c in enumerate(cells) if i != idx and c and not re.fullmatch(r"[-: ]+", c))
-                    checks.append({"check_id": f"report-line-{line_no}-cell-{idx+1}",
-                        "name": label or f"QC row {line_no}", "verdict": cell.upper(),
-                        "detail": "", "source_line": line_no, "format": "markdown_table"})
+        if "|" not in line:
+            active_verdict_column = None
+            continue
+        cells = [re.sub(r"[*_]", "", cell).strip() for cell in line.strip().strip("|").split("|")]
+        normalized = [cell.casefold() for cell in cells]
+        if any(header in verdict_headers for header in normalized):
+            active_verdict_column = next(i for i, cell in enumerate(normalized) if cell in verdict_headers)
+            continue
+        if all(not cell or re.fullmatch(r"[-: ]+", cell) for cell in cells):
+            continue
+        if active_verdict_column is not None and active_verdict_column < len(cells):
+            verdict = cells[active_verdict_column].upper()
+            if verdict in verdict_words:
+                label = " / ".join(cell for i, cell in enumerate(cells)
+                                   if i != active_verdict_column and cell)
+                checks.append({"check_id": f"report-line-{line_no}",
+                    "name": label or f"QC row {line_no}", "verdict": verdict,
+                    "detail": "", "source_line": line_no, "format": "markdown_table"})
     declared = None
     m = re.search(r"PASS\s*[=:]\s*(\d+)\s+FAIL\s*[=:]\s*(\d+)\s+WARN\s*[=:]\s*(\d+)", report_text, re.I)
     if m:
