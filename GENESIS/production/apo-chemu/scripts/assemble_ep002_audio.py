@@ -20,7 +20,7 @@ CUES = [
 ("v08_s3_tim.wav",3,0),("v09_s3_bip.wav",3,7_000),("v10_s3_tim.wav",3,16_000),("v11_s3_mira.wav",3,27_000),
 ("v12_s4_bip.wav",4,0),("v13_s4_mira.wav",4,7_000),("v14_s4_mira.wav",4,16_000),("v15_s4_tim.wav",4,24_000),("v16_s4_bip.wav",4,32_000),
 ("v17_s5_mira.wav",5,0),("v18_s5_mira.wav",5,9_000),("v19_s5_tim.wav",5,18_000),("v20_s5_mira.wav",5,31_000),
-("v21_s6_tim.wav",6,0),("v22_s6_bip.wav",6,8_000),("v23_s6_mira.wav",6,13_000),("v24_s6_tim.wav",6,18_000),("v25_s6_mira.wav",6,24_000),
+("v21_s6_tim.wav",6,0),("v22_s6_bip.wav",6,8_000),("v23_s6_mira.wav",6,13_000),("v24_s6_tim.wav",6,17_000),("v25_s6_mira.wav",6,24_000),
 ("v26_s7_tim.wav",7,0),("v27_s7_mira.wav",7,11_000),
 ("v28_s8_mira.wav",8,0),("v29_s8_tim.wav",8,9_000),("v30_s8_bip.wav",8,14_000),
 ]
@@ -45,8 +45,15 @@ for pos in range(SCENES[3][0], SCENES[3][1], len(bed)):
 
 click = AudioSegment.from_wav(EP / "sfx_flashlight_click_v1.wav").set_frame_rate(48000).set_channels(2) - 12
 effects = effects.overlay(click, position=SCENES[3][0] + 10_000)
+# Reuse approved EP001 one-shot motifs: soft bubble pop and Beep blips.
+legacy = ROOT / "ep001"
+plup = AudioSegment.from_wav(legacy / "sfx_plup_v1.wav").set_frame_rate(48000).set_channels(2) - 10
+blip = AudioSegment.from_wav(legacy / "sfx_blip_bip_v1.wav").set_frame_rate(48000).set_channels(2) - 14
+effects = effects.overlay(plup, position=12_000)
+effects = effects.overlay(blip, position=29_000)
+effects = effects.overlay(blip, position=226_000)
 shimmer = AudioSegment.from_wav(EP / "sfx_gliss_shimmer_v1.wav").set_frame_rate(48000).set_channels(2) - 23
-for pos in (2_000, 92_000, 132_000, 216_000):
+for pos in (2_000, 92_000, 132_000):
     effects = effects.overlay(shimmer[:min(len(shimmer), DURATION_MS-pos)], position=pos)
 
 jingle = AudioSegment.from_wav(ROOT / "system/jingle_apochemu_v1.wav").set_frame_rate(48000).set_channels(2) - 8
