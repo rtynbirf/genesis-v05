@@ -256,8 +256,15 @@
         },
         "G4": {
           "status": "NOT_STARTED",
-          "evidence": [],
-          "note": "композиторское задание «Синий-синий свет»: мелодический референс создан 2026-12-17 (assets/audio/system/ep03_blue_light_song_ref.wav, оригинальный синтез); записи песни и голосов нет"
+          "evidence": [
+            "PILOT_003_AUDIO_CUE_SHEET.md",
+            "EP003_AUDIO_SESSION_MANIFEST.json",
+            "EPISODE_003_SCREENPLAY_v1.md",
+            "EPISODE_003_SCIENCE_CARD.md",
+            "MUSIC_SONG_SOUND_SYSTEM.md",
+            "assets/audio/system/ep03_blue_light_song_ref.wav"
+          ],
+          "note": "Подготовка G4 зафиксирована: cue sheet и 20-позиционный session manifest сверены с актуальным сценарием; запись не выполнялась. Диалоги, SFX, stems и premix отсутствуют; текст песни требует построчного science sign-off. G4 остаётся NOT_STARTED до фактических аудиофайлов, QC и human review."
         },
         "G5": {
           "status": "NOT_STARTED",
