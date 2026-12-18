@@ -246,9 +246,11 @@ def main():
          "-vf",f"scale={W}:{H},zoompan=z='min(zoom+0.00008,1.035)':d=1:s={W}x{H}:fps={a.fps},format=yuv420p","-t",str(TOTAL),
          "-c:v","libx264","-preset","veryfast","-crf","20",str(silent)])
     master=a.out/"ep002_animatic_v1.mp4"
+    caption_path = str((a.out / "ep002_captions_ru_v1.srt").resolve()).replace(":", "\\:")
+    subtitle_filter = f"subtitles={caption_path}:force_style='FontName=DejaVu Sans,FontSize=22,Outline=2,Shadow=1,MarginV=35'"
     run(["ffmpeg","-y","-hide_banner","-loglevel","error","-i",str(silent),
          "-i",str(a.out/"ep002_animatic_audio_v1.wav"),"-i",str(a.out/"ep002_captions_ru_v1.srt"),
-         "-map","0:v:0","-map","1:a:0","-vf",f"subtitles={str((a.out/'ep002_captions_ru_v1.srt').resolve()).replace(':','\\\\:')}:force_style='FontName=DejaVu Sans,FontSize=22,Outline=2,Shadow=1,MarginV=35'",
+         "-map","0:v:0","-map","1:a:0","-vf",subtitle_filter,
          "-c:v","libx264","-preset","veryfast","-crf","20","-r",str(a.fps),"-c:a","aac","-b:a","192k",
          "-t",str(TOTAL),"-movflags","+faststart",str(master)])
     silent.unlink(missing_ok=True); concat.unlink(missing_ok=True)
