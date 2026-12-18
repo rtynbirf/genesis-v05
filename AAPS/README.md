@@ -35,6 +35,10 @@ AAPS не является частью конкретного мультсер�
 
 [master_cycle_registry.reconstructed.v0.1.0.json](registry/master_cycle_registry.reconstructed.v0.1.0.json) — 10 cycle entries, 18 provenance-labelled dependency edges, explicit confidence/status semantics and unresolved discrepancies. This is a reconstruction, not the canonical MCR; default-branch-only search scope is recorded in the file. Validation: [validator](registry/validate_cycle_registry.py) · [regression tests](registry/test_validate_cycle_registry.py) · [CI workflow](../.github/workflows/aaps-cycle-registry.yml).
 
+## Source Candidate Reconciliation
+
+[MI-017](research/AAPS-MI-017_source_candidate_reconciliation_importer.md) · [read-only importer](registry/source_candidate_reconciler.py) · [regression tests](registry/test_source_candidate_reconciler.py) — field-level MATCH / CONFLICT / NEW_EVIDENCE comparison with provenance locator; never mutates or promotes the reconstructed registry. CI runs via the existing registry workflow.
+
 ## Runtime readiness и границы реализации
 
 | Реестр | Назначение | Статус |
