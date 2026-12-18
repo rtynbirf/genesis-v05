@@ -503,16 +503,16 @@ class TestWTIE(unittest.TestCase):
             source.write_bytes(complete + b'{"unfinished":')
             module_dir = str(Path(__file__).resolve().parent)
             child_script = (
-                "import json, sys\\n"
-                "sys.path.insert(0, sys.argv[1])\\n"
-                "from wtie_decision_ledger import recover_torn_tail\\n"
-                "try:\\n"
+                "import json, sys\n"
+                "sys.path.insert(0, sys.argv[1])\n"
+                "from wtie_decision_ledger import recover_torn_tail\n"
+                "try:\n"
                 " r=recover_torn_tail(sys.argv[2], backup_path=sys.argv[3], "
                 "recovered_path=sys.argv[4], approved_by='operator', "
-                "approval_id='APP-CONCURRENT', approval_granted=True)\\n"
-                " print(json.dumps({'status':'OK','hash':r['recovered_file_sha256']}))\\n"
-                "except Exception as e:\\n"
-                " print(json.dumps({'status':'ERROR','type':type(e).__name__}))\\n"
+                "approval_id='APP-CONCURRENT', approval_granted=True)\n"
+                " print(json.dumps({'status':'OK','hash':r['recovered_file_sha256']}))\n"
+                "except Exception as e:\n"
+                " print(json.dumps({'status':'ERROR','type':type(e).__name__}))\n"
             )
             args = [sys.executable, "-c", child_script, module_dir,
                     str(source), str(backup), str(recovered)]
