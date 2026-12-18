@@ -21,7 +21,7 @@
       "contract_status": "AUTHORED_BASELINE",
       "owner": "AAPS cycle owner — role assignment required at ratification",
       "human_approver": "AAPS owner / delegated domain authority",
-      "historical_status_ref": "AAPS/cycles/C12_recovery_dossier.md",
+      "historical_status_ref": "AAPS/cycles/C12_composition_design_engine_recovery_dossier.md",
       "primary_output": "Composition Blueprint",
       "inputs": [
         "Narrative Intent Package",
@@ -67,11 +67,7 @@
           "name": "publish_blueprint"
         }
       ],
-      "dependencies": [
-        "C14",
-        "C16",
-        "F28"
-      ],
+      "dependencies": [],
       "acceptance_verdicts": [
         "PASS",
         "FAIL",
@@ -88,7 +84,7 @@
       "contract_status": "AUTHORED_BASELINE",
       "owner": "AAPS cycle owner — role assignment required at ratification",
       "human_approver": "AAPS owner / delegated domain authority",
-      "historical_status_ref": "AAPS/cycles/C13_recovery_dossier.md",
+      "historical_status_ref": "AAPS/cycles/C13_camera_cinematography_recovery_dossier.md",
       "primary_output": "Camera Package",
       "inputs": [
         "C12 Composition Blueprint",
@@ -136,9 +132,7 @@
         }
       ],
       "dependencies": [
-        "C14",
-        "C16",
-        "F28"
+        "C12"
       ],
       "acceptance_verdicts": [
         "PASS",
@@ -156,7 +150,7 @@
       "contract_status": "AUTHORED_BASELINE",
       "owner": "AAPS cycle owner — role assignment required at ratification",
       "human_approver": "AAPS owner / delegated domain authority",
-      "historical_status_ref": "AAPS/cycles/C14_recovery_dossier.md",
+      "historical_status_ref": "AAPS/cycles/C14_storyboard_animatic_recovery_dossier.md",
       "primary_output": "Animatic Package",
       "inputs": [
         "Narrative/Editorial Brief",
@@ -209,7 +203,8 @@
         }
       ],
       "dependencies": [
-        "F28"
+        "C12",
+        "C13"
       ],
       "acceptance_verdicts": [
         "PASS",
@@ -227,7 +222,7 @@
       "contract_status": "AUTHORED_BASELINE",
       "owner": "AAPS cycle owner — role assignment required at ratification",
       "human_approver": "AAPS owner / delegated domain authority",
-      "historical_status_ref": "AAPS/cycles/C16_recovery_dossier.md",
+      "historical_status_ref": "AAPS/cycles/C16_visual_generation_reve_recovery_dossier.md",
       "primary_output": "Visual Asset + Generation Record",
       "inputs": [
         "Generation Brief",
@@ -278,7 +273,10 @@
         }
       ],
       "dependencies": [
-        "C17"
+        "C12",
+        "C13",
+        "I74",
+        "I75"
       ],
       "acceptance_verdicts": [
         "PASS",
@@ -296,7 +294,7 @@
       "contract_status": "AUTHORED_BASELINE",
       "owner": "AAPS cycle owner — role assignment required at ratification",
       "human_approver": "AAPS owner / delegated domain authority",
-      "historical_status_ref": "AAPS/cycles/C17_recovery_dossier.md",
+      "historical_status_ref": "AAPS/cycles/C17_visual_bible_recovery_dossier.md",
       "primary_output": "Visual Bible Release",
       "inputs": [
         "Approved Visual Assets from C16",
@@ -345,7 +343,9 @@
         }
       ],
       "dependencies": [
-        "F28"
+        "C16",
+        "I74",
+        "I75"
       ],
       "acceptance_verdicts": [
         "PASS",
@@ -363,7 +363,7 @@
       "contract_status": "AUTHORED_BASELINE",
       "owner": "AAPS cycle owner — role assignment required at ratification",
       "human_approver": "AAPS owner / delegated domain authority",
-      "historical_status_ref": "AAPS/cycles/I74_recovery_dossier.md",
+      "historical_status_ref": "AAPS/cycles/I74_character_identity_recovery_dossier.md",
       "primary_output": "Character Identity Package",
       "inputs": [
         "Character Source of Truth",
@@ -410,10 +410,7 @@
           "name": "approve_or_reject_identity_package"
         }
       ],
-      "dependencies": [
-        "C16",
-        "F28"
-      ],
+      "dependencies": [],
       "acceptance_verdicts": [
         "PASS",
         "FAIL",
@@ -430,7 +427,7 @@
       "contract_status": "AUTHORED_BASELINE",
       "owner": "AAPS cycle owner — role assignment required at ratification",
       "human_approver": "AAPS owner / delegated domain authority",
-      "historical_status_ref": "AAPS/cycles/I75_recovery_dossier.md",
+      "historical_status_ref": "AAPS/cycles/I75_style_identity_recovery_dossier.md",
       "primary_output": "Style Identity Package",
       "inputs": [
         "Style Authority Brief",
@@ -481,11 +478,7 @@
           "name": "approve_version"
         }
       ],
-      "dependencies": [
-        "C16",
-        "C17",
-        "F28"
-      ],
+      "dependencies": [],
       "acceptance_verdicts": [
         "PASS",
         "FAIL",
@@ -502,7 +495,7 @@
       "contract_status": "AUTHORED_BASELINE",
       "owner": "AAPS cycle owner — role assignment required at ratification",
       "human_approver": "AAPS owner / delegated domain authority",
-      "historical_status_ref": "AAPS/cycles/F28_recovery_dossier.md",
+      "historical_status_ref": "AAPS/cycles/F28_layout_scene_blocking_recovery_dossier.md",
       "primary_output": "Layout Scene Package",
       "inputs": [
         "C12 Composition Blueprint",
@@ -555,7 +548,14 @@
           "name": "emit_layout_and_escalations"
         }
       ],
-      "dependencies": [],
+      "dependencies": [
+        "C12",
+        "C13",
+        "C14",
+        "I74",
+        "I75",
+        "C17"
+      ],
       "acceptance_verdicts": [
         "PASS",
         "FAIL",
@@ -686,5 +686,38 @@
       "executable": false,
       "activation": "requires_both_contracts_ratified_and_adapter_conformance"
     }
-  ]
+  ],
+  "consumers": {
+    "C12": [
+      "C13",
+      "C14",
+      "C16",
+      "F28"
+    ],
+    "C13": [
+      "C14",
+      "C16",
+      "F28"
+    ],
+    "C14": [
+      "F28"
+    ],
+    "C16": [
+      "C17"
+    ],
+    "C17": [
+      "F28"
+    ],
+    "I74": [
+      "C16",
+      "C17",
+      "F28"
+    ],
+    "I75": [
+      "C16",
+      "C17",
+      "F28"
+    ],
+    "F28": []
+  }
 }
