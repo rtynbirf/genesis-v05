@@ -34,7 +34,7 @@ def validate(data: dict, registry: dict) -> list[str]:
     execution = data.get("execution_semantics", {})
     if execution.get("model") != "EMERGENT_CAPABILITY_GRAPH":
         errors.append("execution model must remain emergent capability graph")
-    if "not chronological phases" not in execution.get("domain_catalogue", ""):
+    if "not chronological domains" not in execution.get("domain_catalogue", ""):
         errors.append("P00-P09 must be explicitly non-chronological domains")
     if "not normative" not in execution.get("external_reference_policy", ""):
         errors.append("external organizations must remain non-normative")
@@ -42,13 +42,13 @@ def validate(data: dict, registry: dict) -> list[str]:
     stage_ids = [row.get("source_stage") for row in stage_rows]
     if len(stage_rows) != 71 or stage_ids != list(range(1, 72)):
         errors.append("all 71 source stages must be preserved in exact order")
-    phase_ids = {row.get("id") for row in data.get("phases", [])}
-    if len(phase_ids) != 10 or phase_ids != {f"P{i:02d}" for i in range(10)}:
-        errors.append("phase IDs must be exactly P00-P09")
+    domain_ids = {row.get("id") for row in data.get("domains", [])}
+    if len(domain_ids) != 10 or domain_ids != {f"P{i:02d}" for i in range(10)}:
+        errors.append("domain IDs must be exactly P00-P09")
     for row in stage_rows:
-        if row.get("target_phase") not in phase_ids:
-            errors.append(f"stage {row.get('source_stage')} maps to unknown target phase")
-    if next((row.get("target_phase") for row in stage_rows if row.get("source_stage") == 2), None) != "P01":
+        if row.get("target_domain") not in domain_ids:
+            errors.append(f"stage {row.get('source_stage')} maps to unknown target domain")
+    if next((row.get("target_domain") for row in stage_rows if row.get("source_stage") == 2), None) != "P01":
         errors.append("source stage 2 must map to research domain P01")
     cross = data.get("cross_cutting_processes", [])
     cross_ids = [row.get("source_id") for row in cross]
