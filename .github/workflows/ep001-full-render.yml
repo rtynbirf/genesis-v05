@@ -1,0 +1,41 @@
+name: EP001 Full Shot Render and Master Conform
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "GENESIS/production/apo-chemu/build_ep001_shot_queue.py"
+      - "scripts/gen_ep001_final.py"
+      - ".github/workflows/ep001-full-render.yml"
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install render dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+          python -m pip install --upgrade pip numpy pillow
+      - name: Validate 35-shot editorial queue
+        run: python GENESIS/production/apo-chemu/build_ep001_shot_queue.py --check
+      - name: Render all shots, conform master, and run QC
+        run: python GENESIS/production/apo-chemu/build_ep001_shot_queue.py --render --out build/ep001/shots
+      - name: Verify measured master and audio
+        run: |
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_type,codec_name,width,height,r_frame_rate,sample_rate,channels -of json GENESIS/production/apo-chemu/assets/release/ep001/ep001_master_16x9_v1.mp4
+          test -s GENESIS/production/apo-chemu/assets/release/ep001/qc/ep001_master_16x9_v1_ffprobe.json
+          test -s GENESIS/production/apo-chemu/assets/release/ep001/qc/loudness_report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ep001-rendered-shots-master-and-qc
+          path: |
+            build/ep001/shots/
+            GENESIS/production/apo-chemu/assets/release/ep001/ep001_master_16x9_v1.mp4
+            GENESIS/production/apo-chemu/assets/release/ep001/ep001_final_mix_v1.wav
+            GENESIS/production/apo-chemu/assets/release/ep001/qc/
+          if-no-files-found: error
+          retention-days: 30
