@@ -227,15 +227,18 @@ try:
         if re.match(r"^\| E3-S[0-9]+-[0-9]+ \|", line):
             # Cue dialogue may contain a literal pipe (|); preserve it in the text
             # column instead of shifting the status column or truncating the cue.
-            cols = [part.strip() for part in line.split("|", 5)]
-            if len(cols) < 6:
+            # Parse fixed columns from the left and status from the right.
+            # Dialogue is free text and may itself contain literal pipe characters.
+            cols = [part.strip() for part in line.strip().strip("|").split("|", 3)]
+            if len(cols) != 4 or "|" not in cols[3]:
                 raise ValueError(
-                    f"malformed cue-sheet row at line {line_number}: expected 6 pipe columns, got {len(cols)}"
+                    f"malformed cue-sheet row at line {line_number}: expected ID, scene, performer, dialogue and status"
                 )
-            match = re.search(r"«([^»]*)»", cols[4])
-            cue_rows[cols[1]] = {
-                "scene": int(cols[2]),
-                "performer": cols[3],
+            dialogue, _status = (part.strip() for part in cols[3].rsplit("|", 1))
+            match = re.search(r"«([^»]*)»", dialogue)
+            cue_rows[cols[0]] = {
+                "scene": int(cols[1]),
+                "performer": cols[2],
                 "text": match.group(1) if match else None,
             }
     manifest_rows = {x.get("cue_id"): x for x in items}
