@@ -102,6 +102,31 @@ class TestWTIE(unittest.TestCase):
         self.assertEqual(report["output_record"]["status"], "GENERATED")
         self.assertEqual(repr(old), old_copy)
 
+
+    def test_impact_analysis_tracks_artifact_and_branch_deltas(self):
+        old = {
+            "status": "APPROVED",
+            "classification": {"work_form": ["SHORT_FILM"]},
+            "hierarchy": ["PROJECT", "SCENE"],
+            "required_artifacts": ["STORYBOARD"],
+            "production_branches": [{"branch": "core_work"}, {"branch": "short_film"}],
+        }
+        new = {
+            "status": "READY_FOR_APPROVAL",
+            "classification": {"work_form": ["SERIES"]},
+            "hierarchy": ["PROJECT", "SEASON", "EPISODE", "SCENE"],
+            "required_artifacts": ["SERIES_BIBLE", "STORYBOARD"],
+            "production_branches": [{"branch": "core_work"}, {"branch": "series_continuity"}],
+        }
+        report = impact_analysis(old, new)
+        self.assertEqual(report["artifact_delta"]["added"], ["SERIES_BIBLE"])
+        self.assertEqual(report["artifact_delta"]["removed"], [])
+        self.assertEqual(report["production_branch_delta"]["added"], ["series_continuity"])
+        self.assertEqual(report["production_branch_delta"]["removed"], ["short_film"])
+        self.assertIn("production_graph", report["affected_domains"])
+        self.assertIn("artifact_dependencies", report["affected_domains"])
+        self.assertEqual(old["status"], "APPROVED")
+
     def test_impact_analysis_rejects_malformed_classification(self):
         with self.assertRaises(WTIEError):
             impact_analysis({"classification": []}, {"classification": {}})
