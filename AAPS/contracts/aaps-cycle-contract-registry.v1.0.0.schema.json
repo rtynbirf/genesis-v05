@@ -17,7 +17,8 @@
     "cycles",
     "global_invariants",
     "standards_basis",
-    "dependency_edges"
+    "dependency_edges",
+    "consumers"
   ],
   "properties": {
     "schema_version": {
@@ -264,6 +265,150 @@
           },
           "activation": {
             "type": "string"
+          }
+        }
+      }
+    },
+    "consumers": {
+      "type": "object",
+      "required": [
+        "C12",
+        "C13",
+        "C14",
+        "C16",
+        "C17",
+        "I74",
+        "I75",
+        "F28"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "C12": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "C12",
+              "C13",
+              "C14",
+              "C16",
+              "C17",
+              "I74",
+              "I75",
+              "F28"
+            ]
+          }
+        },
+        "C13": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "C12",
+              "C13",
+              "C14",
+              "C16",
+              "C17",
+              "I74",
+              "I75",
+              "F28"
+            ]
+          }
+        },
+        "C14": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "C12",
+              "C13",
+              "C14",
+              "C16",
+              "C17",
+              "I74",
+              "I75",
+              "F28"
+            ]
+          }
+        },
+        "C16": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "C12",
+              "C13",
+              "C14",
+              "C16",
+              "C17",
+              "I74",
+              "I75",
+              "F28"
+            ]
+          }
+        },
+        "C17": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "C12",
+              "C13",
+              "C14",
+              "C16",
+              "C17",
+              "I74",
+              "I75",
+              "F28"
+            ]
+          }
+        },
+        "I74": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "C12",
+              "C13",
+              "C14",
+              "C16",
+              "C17",
+              "I74",
+              "I75",
+              "F28"
+            ]
+          }
+        },
+        "I75": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "C12",
+              "C13",
+              "C14",
+              "C16",
+              "C17",
+              "I74",
+              "I75",
+              "F28"
+            ]
+          }
+        },
+        "F28": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "C12",
+              "C13",
+              "C14",
+              "C16",
+              "C17",
+              "I74",
+              "I75",
+              "F28"
+            ]
           }
         }
       }
