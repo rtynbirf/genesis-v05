@@ -83,3 +83,42 @@ The number of animated seconds, motion-density thresholds and acceptable pixel t
 ## 7. Explicit non-claims
 
 This audit does not claim that EP002 is a completed animated cartoon, that a rig/animation runtime is absent from every repository, that either pilot route is superior, or that production execution is authorized. It records only the gap demonstrated by the inspected EP002 assembly path and defines the evidence needed to close it.
+
+
+## 8. Capability reuse audit — source inspected at PR #99 head
+
+This section classifies the existing GENESIS/AAPS material by evidence type. A research proposal is not an executable capability; a file name or cycle identifier is not proof of implementation.
+
+| Existing item | Evidence observed | Classification for EP002 live-scene execution | Reuse boundary |
+|---|---|---|---|
+| CA-019 Character Rigging & Performance Intelligence | Research dossier; status PROPOSED. Defines Character Rig Profile, skeleton/control/deformation/validation contracts and rig responsibilities. | RESEARCH SPECIFICATION ONLY; no executable rig runtime or production character rig was demonstrated by this dossier. | Reuse as the rig contract and validation checklist. Do not create a second rigging domain or treat the dossier as an engine. |
+| FE-014 Facial Animation & Emotional Intelligence | Research dossier; status PROPOSED. Defines facial performance concerns including expression, speech, gaze and identity continuity. | RESEARCH SPECIFICATION ONLY; no executable facial-performance runtime was demonstrated by this dossier. | Reuse as the facial-performance interface/acceptance source. Keep facial execution distinct from body-motion ownership. |
+| MO-013 Motion Intelligence & Character Animation | Research concept; status PROPOSED. Defines Motion Blueprint and a possible motion pipeline, and explicitly places generation/refinement/validation in a future tested mechanism. | RESEARCH SPECIFICATION ONLY; no executable motion generator or motion runtime was demonstrated by this dossier. | Reuse Motion Blueprint as the intent/acting contract. Do not instantiate a duplicate generic motion engine before checking source owners. |
+| RI-017 Rendering Intelligence Pipeline Optimization | Research dossier; status PROPOSED. Defines Render Job Specification, dependency closure, scheduling, execution, telemetry, validation and recovery concepts. | RESEARCH SPECIFICATION ONLY; no renderer adapter or render orchestration runtime was demonstrated by this dossier. | Reuse its job/evidence requirements. Actual rendering must be delegated to a verified source runtime. |
+| GENESIS EP002 real_video_engine.py | Inspected assembly path consumes cached still PNGs, applies FFmpeg zoompan and transitions, then assembles audio/video. | EXISTING VERIFIED FOR STILL-IMAGE MEDIA ASSEMBLY; NOT EVIDENCE OF CHARACTER RIGGING OR PERFORMANCE ANIMATION. | Preserve it for its current animatic/media-assembly role. Do not relabel camera motion as actor motion. |
+| COMMONS TaskGraph adapter | Existing AAPS adapter is read-only and maps dependency graph operations to COMMONS TaskGraph. | REUSABLE FOR DEPENDENCY GRAPH MATHEMATICS ONLY; not a renderer, DCC runtime, character rig or execution worker. | Reuse the adapter for dependency planning. Do not create another generic DAG scheduler. |
+| GENESIS production gates and artifact contracts | Existing G0–G7 and episode assets/contracts are source-owned by GENESIS. | REUSABLE GOVERNANCE/ARTIFACT BOUNDARY; not a substitute for animation execution evidence. | GENESIS remains owner of production artifacts and gate verdicts. |
+
+### 8.1 Scope and uncertainty
+
+The classifications above are limited to the inspected GENESIS/AAPS tree and the specifically named source files at this revision. They do **not** establish that the wider connected repository ecosystem lacks a rig, renderer, animation runtime, or reusable assets. Cross-repository implementation claims remain UNKNOWN until the relevant repository trees, source files, licenses, runtime dependencies and executable tests are inspected.
+
+The cycle IDs CA-019, FE-014, MO-013 and RI-017 are research dossiers, not proof of installed or running modules. The reuse map's general statements about other repositories do not establish that those repositories contain a character-animation runtime.
+
+### 8.2 Required next inspection before choosing an implementation
+
+1. Trace the authoritative EP002 character identity/model-sheet assets and their editable source formats; distinguish final images from reusable geometry/rig sources.
+2. Inspect every connected repository candidate named by the existing capability and cycle registries for actual scene files, rig definitions, animation curves, renderer adapters, executable entry points, dependency locks and tests.
+3. For each candidate, record exact repository, immutable commit, path, blob hash, license, runtime invocation, observed output and test result.
+4. Attempt a minimal headless execution against the existing source runtime before designing a new one. A document, model card, workflow name or unexecuted script is not an executable capability.
+5. Keep multiple viable routes open until both have rendered the same bounded EP002 action under comparable inputs.
+
+### 8.3 Evidence status
+
+- CA-019 / FE-014 / MO-013 / RI-017 as research material: **SOURCE-INSPECTED**.
+- Those four dossiers as executable runtime proof: **NOT DEMONSTRATED**.
+- EP002 still-image assembly path: **SOURCE-INSPECTED**.
+- Wider ecosystem runtime absence: **UNKNOWN**.
+- A genuinely animated EP002 scene: **NOT YET PRODUCED / NOT ACCEPTED**.
+
+No gate, canon, release state, execution authority or production artifact is changed by this audit.
