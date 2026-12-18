@@ -1,0 +1,58 @@
+{
+  "episode": "GEN-APO-002",
+  "artifact_run": 50272221243,
+  "artifact_id": 17215533501,
+  "artifact_digest": "sha256:154054ad599ed7bc16473c0e4f581e8ace724fe1a788d4be20e246a49cbcd7b9",
+  "source_head": "f6063b055c21addbee5dac2e03115274002915e2",
+  "measured_at": "2026-12-18",
+  "method": "ffprobe + FFmpeg loudnorm single-pass analysis; measurement only, no audio modification",
+  "files": {
+    "EP002_audio_assembly_rough_v01.wav": {
+      "duration_s": 260,
+      "sample_rate_hz": 48000,
+      "channels": 2,
+      "codec": "pcm_s16le",
+      "integrated_lufs": -17.4,
+      "true_peak_dbtp": -1.5,
+      "lra_lu": 14.3,
+      "sha256": "71096311bc07ea073771914e0d0b497ea3612525507c2d57c02e1fab7e187da"
+    },
+    "dialogue_stem.wav": {
+      "duration_s": 260,
+      "sample_rate_hz": 48000,
+      "channels": 2,
+      "integrated_lufs": -20.9,
+      "true_peak_dbtp": -4.88,
+      "lra_lu": 10.6,
+      "sha256": "78a813325f5e22db967eed3e957b9c6e94be1d8d697e545433be45419beb2539"
+    },
+    "effects_stem.wav": {
+      "duration_s": 260,
+      "sample_rate_hz": 48000,
+      "channels": 2,
+      "integrated_lufs": -39.32,
+      "true_peak_dbtp": -14.66,
+      "lra_lu": 14.3,
+      "sha256": "d95fecb52cd9b8c72d9e026183d054f02c0f68f9029763a64e5215601056b6d2"
+    },
+    "music_stem.wav": {
+      "duration_s": 260,
+      "sample_rate_hz": 48000,
+      "channels": 2,
+      "integrated_lufs": -18.89,
+      "true_peak_dbtp": -9.68,
+      "lra_lu": 15.5,
+      "sha256": "f0e29d369e2935c471d9e39130bda0588f5a10ad8f3ff076ce2ada4004e91feb"
+    }
+  },
+  "cue_count": 30,
+  "findings": [
+    "Master: -17.40 LUFS integrated; -1.50 dBTP true peak; 14.30 LU LRA.",
+    "True peak is exactly -1.50 dBTP; there is no safety margin.",
+    "All four WAVs are 260.000 s, 48 kHz, stereo PCM S16LE.",
+    "Measurements do not constitute normalization, mastering, listening review, or G4 sign-off."
+  ],
+  "mix_status": "ROUGH_ASSEMBLY_REQUIRES_HUMAN_LISTEN_AND_MIX_REVIEW",
+  "human_signoff": "PENDING",
+  "gates_changed": false
+}
