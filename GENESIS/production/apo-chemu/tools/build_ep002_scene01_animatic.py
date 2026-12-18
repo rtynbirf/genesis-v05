@@ -44,7 +44,7 @@ def main():
             # Every recorded line is kept at its native duration. Subtle camera drift adds life without inventing character motion.
             zoom="min(zoom+0.00035,1.045)" if motion=="push" else "1.015"
             vf=f"scale=1440:810,zoompan=z='{zoom}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1280x720:fps=24,format=yuv420p"
-            run([ffmpeg,"-y","-loop","1","-i",png,"-i",wavp,"-t",f"{dur:.6f}","-vf",vf,"-r","24","-c:v","libx264","-preset","veryfast","-crf","20","-c:a","aac","-b:a","192k","-shortest",clip])
+            run([ffmpeg,"-y","-loop","1","-i",png,"-i",wavp,"-t",f"{shot_dur:.6f}","-vf",vf,"-r","24","-c:v","libx264","-preset","veryfast","-crf","20","-af","apad","-c:a","aac","-b:a","192k",clip])
             clips.append(clip)
         concat=tmp/"concat.txt"
         concat.write_text("".join(f"file '{p.as_posix()}'\n" for p in clips),encoding="utf-8")
@@ -72,7 +72,7 @@ def main():
     meta=probe(out)
     v=next(s for s in meta["streams"] if s.get("codec_type")=="video") if any(s.get("codec_type")=="video" for s in meta["streams"]) else meta["streams"][0]
     duration=float(meta["format"]["duration"])
-    report={"episode":"EP002","sequence":"S01","status":"BUILT","output":str(out),"duration_sec":duration,"shot_voice_durations_sec":durations,"resolution":f'{v.get("width")}x{v.get("height")}','frame_rate':v.get("r_frame_rate"),"video_codec":v.get("codec_name"),"audio_codec":next((s.get("codec_name") for s in meta["streams"] if s.get("codec_type")=="audio"),None),"ffprobe":"PASS","inputs":[x[0] for x in SHOTS]+[x[1] for x in SHOTS]}
+    report={"episode":"EP002","sequence":"S01","status":"BUILT","output":str(out),"duration_sec":duration,"shot_voice_durations_sec":durations,"shot_hold_sec":6,"planned_scene_duration_sec":18,"resolution":f'{v.get("width")}x{v.get("height")}','frame_rate':v.get("r_frame_rate"),"video_codec":v.get("codec_name"),"audio_codec":next((s.get("codec_name") for s in meta["streams"] if s.get("codec_type")=="audio"),None),"ffprobe":"PASS","inputs":[x[0] for x in SHOTS]+[x[1] for x in SHOTS]}
     if report_path:=args.report:
         report_path.parent.mkdir(parents=True,exist_ok=True); report_path.write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     print(json.dumps(report,indent=2,ensure_ascii=False))
