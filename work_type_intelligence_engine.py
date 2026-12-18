@@ -42,8 +42,10 @@ def _values(value: Any, dimension: str) -> list[str]:
     values = value if isinstance(value, (list, tuple, set)) else [value]
     if isinstance(values, set):
         values = sorted(values)
-    if not values and dimension in MULTI_VALUE:
-        return ["UNKNOWN"] if dimension != "deliverables" else []
+    if not values:
+        if dimension in MULTI_VALUE:
+            return ["UNKNOWN"] if dimension != "deliverables" else []
+        raise WTIEError(f"{dimension}: at least one value is required")
     normalized = []
     for item in values:
         if not isinstance(item, str):
