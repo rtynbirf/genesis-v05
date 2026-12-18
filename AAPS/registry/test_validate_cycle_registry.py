@@ -31,6 +31,14 @@ class RegistryValidatorTests(unittest.TestCase):
     def test_valid_reconstruction(self):
         self.assertEqual(validate(self.registry, self.root), [])
 
+    def test_rejects_non_object_registry_root(self):
+        self.assertEqual(validate([], self.root), ["registry root must be an object"])
+
+    def test_rejects_non_object_source_without_crashing(self):
+        d=copy.deepcopy(self.registry); d["source"]=["not", "an", "object"]
+        errors=validate(d, self.root)
+        self.assertTrue(any("source must be an object" in e for e in errors))
+
     def test_rejects_source_tampering(self):
         self.source.write_text("# changed source\n", encoding="utf-8")
         self.assertTrue(any("blob SHA mismatch" in e for e in validate(self.registry, self.root)))
