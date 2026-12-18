@@ -1,0 +1,50 @@
+import unittest
+from purpose_engine import validate_purpose_charter
+
+
+class TestPurposeEngine(unittest.TestCase):
+    def valid(self):
+        return {"purpose_domain": "EDUCATION", "learning_objectives_handoff": True,
+                "objectives": [{
+                    "objective_id": "OBJ-1", "priority": "PRIMARY",
+                    "level": "AUDIENCE_EXPERIENCE", "evidence_type": "QUALITATIVE",
+                    "attribution": "CONTRIBUTORY",
+                    "success_criteria": "Independent viewer interviews show the core idea is understood",
+                    "measurement_method": "Structured post-view interview",
+                    "metrics": ["COMPREHENSION"],
+                }]}
+
+    def test_valid_primary_goal(self):
+        result = validate_purpose_charter(self.valid())
+        self.assertEqual(result["status"], "READY_FOR_APPROVAL")
+        self.assertEqual(result["primary_objective_ids"], ["OBJ-1"])
+
+    def test_requires_exactly_one_primary(self):
+        data = self.valid()
+        data["objectives"][0]["priority"] = "SECONDARY"
+        self.assertTrue(any("exactly one PRIMARY" in e
+                            for e in validate_purpose_charter(data)["errors"]))
+
+    def test_rejects_quantitative_without_method(self):
+        data = self.valid()
+        data["objectives"][0]["evidence_type"] = "QUANTITATIVE"
+        data["objectives"][0]["measurement_method"] = ""
+        self.assertTrue(any("requires measurement_method" in e
+                            for e in validate_purpose_charter(data)["errors"]))
+
+    def test_flags_vanity_metrics(self):
+        data = self.valid()
+        data["objectives"][0]["metrics"] = ["VIEWS", "LIKES"]
+        result = validate_purpose_charter(data)
+        self.assertTrue(any("vanity metrics" in w for w in result["warnings"]))
+
+    def test_rejects_unsupported_causal_claim(self):
+        data = self.valid()
+        data["objectives"][0]["attribution"] = "WEAK"
+        data["objectives"][0]["claims_causation"] = True
+        self.assertTrue(any("causal claim" in e
+                            for e in validate_purpose_charter(data)["errors"]))
+
+
+if __name__ == "__main__":
+    unittest.main()
