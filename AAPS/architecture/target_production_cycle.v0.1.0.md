@@ -417,6 +417,36 @@ No universal numeric retry limit is hard-coded before a pilot measures actual wo
 
 A change to story, identity, style, timing, rig, model version, sound, color configuration or delivery profile creates a change event. The dependency graph calculates the affected downstream closure. Previously approved dependent artifacts move to `NEEDS_RECHECK` only where their inputs/criteria were affected. Re-run the relevant QC IDs and regression set; do not rebuild unrelated work.
 
+### 8.6 Failure-mode register and recovery policy
+
+The first ten failure modes are in the machine-readable blueprint. This is a starting register, not a claim that the risk universe is closed.
+
+| ID | Failure mode | Trigger | Required response |
+|---|---|---|---|
+| FM-01 | Upstream story/animatic change after downstream work | Approved upstream artifact changes | Impact analysis; affected descendants become NEEDS_RECHECK; scoped regression only. |
+| FM-02 | Asset or rig below consumer readiness | Consumer task requires higher ARL | Block final work; allow only explicitly approved proxy/prototype tasks. |
+| FM-03 | Uncleared reference, music, voice or model | Rights status PENDING/BLOCKED | Prevent publish/use; replace or obtain permission; preserve evidence. |
+| FM-04 | Model/tool version drift | Model, endpoint, weights or software version changes | Pin active production version; run benchmark regression before adoption. |
+| FM-05 | Repeated generation or retake loop | Iteration/cost/time budget warning or hard limit | Stop automatic retry; classify root cause; escalate or change approach. |
+| FM-06 | Render failure or incomplete frames | Missing frames, checksum mismatch or render backend failure | Idempotent retry where safe; quarantine invalid output; preserve job logs. |
+| FM-07 | QC false pass or unverified check | Missing evidence, SKIPPED, UNAVAILABLE or INCONCLUSIVE result | Do not count as PASS; require alternate verifier or explicit disposition. |
+| FM-08 | Budget/schedule/capacity overrun | Forecast crosses project-approved threshold | Escalate to producer; apply pre-approved de-scope or rebaseline decision. |
+| FM-09 | Security/privacy incident | Unauthorized access, leak or consent violation | Stop affected flow, revoke access, preserve audit evidence, follow incident plan. |
+| FM-10 | Archive restore failure | Scheduled restore test fails | Block archive-complete status; repair backup chain and repeat restore test. |
+
+### 8.7 Pre-scale financial greenlight (candidate checkpoint)
+
+The source review proposes a financial greenlight after shot breakdown and technical proof. We preserve that proposal as a named checkpoint, without assigning a new canonical gate ID or replacing G01–G16.
+
+Before scaling production, the Producer and Project Owner review:
+- bottom-up shot/asset estimates against the approved budget envelope;
+- schedule, critical path and team/compute capacity;
+- render/API/GPU cost assumptions and contingency;
+- MUST_HAVE / SHOULD_HAVE / NICE_TO_HAVE priorities and pre-agreed de-scope paths;
+- stop/escalation triggers and remaining high risks.
+
+The checkpoint is a candidate until measured in the vertical-slice pilot and reconciled with the canonical MCR. It must not be used to bypass any existing gate.
+
 ## 9. Continuous control plane
 
 The source processes 1561–1585 remain a single shared catalogue. They are operationalized as:
