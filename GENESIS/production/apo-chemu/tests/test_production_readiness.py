@@ -19,6 +19,7 @@ class ReadinessTests(unittest.TestCase):
         self.assertEqual(rows[2]["readiness"], "READY_FOR_GATE_WORK")
         self.assertEqual(rows[3]["readiness"], "BLOCKED_BY_UPSTREAM_GATES")
         self.assertFalse(rows[0]["human_signoff_recorded"])
+        self.assertFalse(rows[0]["stage_handoff_ready"])
         self.assertFalse(rows[0]["execution_authorized"])
         self.assertIsNone(rows[0]["duration"])
         self.assertFalse(plan["products"][0]["release_eligible"])
@@ -36,6 +37,23 @@ class ReadinessTests(unittest.TestCase):
         with self.assertRaises(ContractError):
             build_plan(data, manifest_sha256=hashlib.sha256(b"x").hexdigest())
 
+    def test_release_requires_all_human_signoffs(self):
+        data = manifest()
+        gates = data["products"]["ep"]["gates"]
+        for gate in gates.values():
+            gate["status"] = "PASS"
+            gate["evidence"] = ["evidence/verified.md"]
+            gate["signoff"] = None
+        plan = build_plan(data, manifest_sha256=hashlib.sha256(b"x").hexdigest())
+        self.assertFalse(plan["products"][0]["release_eligible"])
+        gates["G0"]["signoff"] = "director-approved"
+        plan = build_plan(data, manifest_sha256=hashlib.sha256(b"x").hexdigest())
+        self.assertFalse(plan["products"][0]["release_eligible"])
+        for gate in gates.values():
+            gate["signoff"] = "human-approved"
+        plan = build_plan(data, manifest_sha256=hashlib.sha256(b"x").hexdigest())
+        self.assertTrue(plan["products"][0]["release_eligible"])
+        self.assertTrue(plan["products"][0]["gates"][0]["stage_handoff_ready"])
     def test_source_manifest_is_not_mutated(self):
         data = manifest()
         before = repr(data)
