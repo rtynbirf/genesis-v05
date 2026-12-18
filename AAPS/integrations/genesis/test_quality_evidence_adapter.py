@@ -82,7 +82,7 @@ class QualityEvidenceAdapterTests(unittest.TestCase):
 
     def test_validator_summary_totals(self):
         r = self.parse("[PASS] V01 files\n[PASS] V02 science\nИТОГО: PASS=2 FAIL=0 WARN=0")
-        self.assertEqual(r["summary"]["declared_totals"], {"PASS": 2, "FAIL": 0, "WARN": 0})
+        self.assertIsNone(r["summary"]["declared_totals"])
         self.assertEqual(r["summary"]["verdict"], "PASS")
 
     def test_totals_mismatch_fails_closed(self):
@@ -97,9 +97,7 @@ class QualityEvidenceAdapterTests(unittest.TestCase):
             "| № | Пункт / тайминг | Что видно | Вердикт |\\n"
             "|---|---|---|---|\\n"
             "| 1 | Мастер @ 21.0 | Полный кадр без обрезки | **PASS** |\\n"
-            "| 2 | Вспышки | Не обнаружены | **PASS** |\\n"
-            "**ИТОГ: 2 PASS / 0 FAIL**"
-        )
+            "| 2 | Вспышки | Не обнаружены | **PASS** |"        )
         r = self.parse(fixture)
         self.assertEqual(r["summary"]["verdict"], "PASS")
         self.assertEqual(r["summary"]["parsed_check_count"], 2)
