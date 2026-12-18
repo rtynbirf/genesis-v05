@@ -35,3 +35,14 @@ A valid timeline and present audio can pass the code-validation step while the J
 3. Approved sound mix and editorial sign-off.
 
 Only after these inputs exist can the build step create and FFprobe-check a real MP4. No duration is inferred from dialogue count or arbitrary scene averages.
+
+## Character animation implementation — 2026-12-18
+
+The first executable character-performance prototype is now committed:
+- Shot: 002-01-02 — Tim reaches for the iridescent patch; the bubble reacts and drifts away.
+- Renderer: tools/render_ep002_character_shot.py.
+- Method: deterministic frame-by-frame 2D cut-out rig, with separate body, head, reaching arm and bubble animation channels; this is authored character/object motion, not a camera move over a still card.
+- Output target: 1280×720, 24 fps, 6 seconds, H.264/AAC; FFprobe report is generated.
+- CI: .github/workflows/ep002-scene01-animatic.yml now builds and archives the character shot and QC report separately from the animatic.
+
+Important: the renderer uses the existing EP002 SVG layout as a provisional puppet source, not as final approved character art. The model-sheet index and Character Bible contain conflicting approval statuses; resolve this before claiming canonical visual fidelity. The first successful CI render is still pending, and creative review remains PENDING. This does not constitute a finished episode or an approved shot.
