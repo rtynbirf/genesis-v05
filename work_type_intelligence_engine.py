@@ -86,7 +86,7 @@ def _hierarchy(work_form: str, narrative: list[str], brief: dict) -> list[str]:
 
     if work_form == "SERIES":
         nodes = ["PROJECT"]
-        if brief.get("seasonal", True):
+        if brief.get("seasonal") is True:
             nodes.append("SEASON")
         nodes.extend(["EPISODE", "SEQUENCE", "SCENE", "SHOT"])
         return nodes
