@@ -1,7 +1,7 @@
 # AAPS-MI-011 — Clean-Checkout GENESIS Read-Only Integration Verification
 
 **Date:** 2026-12-18  
-**Status:** IMPLEMENTED; CI VERIFICATION PENDING  
+**Status:** IMPLEMENTED; CLEAN-CHECKOUT CI PASS  
 **Scope:** Execute the committed GENESIS observation adapter and its contract tests against the actual repository pipeline manifest in GitHub Actions.
 
 ## Objective
@@ -25,6 +25,8 @@ A passing run proves that the exact checked-out adapter can parse and normalize 
 
 ## Verification
 
-- Exact commit and workflow run: pending.
-- Required result: all existing AAPS manifest tests, GENESIS adapter tests, live manifest validation and smoke-test assertions pass on the same commit.
-- Any later commit requires a new run before this document can claim that later commit is verified.
+- Verified implementation commit: `9d0e6b47bd6e377659f9b92410f52b33f982417d`.
+- AAPS workflow run: [50238841955](https://github.com/rtynbirf/genesis-v05/actions/runs/50238841955) — **PASS**.
+- Duplicate confirmation run: [50238850947](https://github.com/rtynbirf/genesis-v05/actions/runs/50238850947) — **PASS**.
+- Confirmed successful steps: AAPS validator tests, live manifest validation, GENESIS adapter contract tests, and actual-manifest smoke test.
+- Any later code change requires a new run before that code revision can be described as verified.
