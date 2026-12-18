@@ -47,6 +47,7 @@ class TargetProductionCycleTests(unittest.TestCase):
     def test_uses_emergent_capability_graph_not_linear_spine(self):
         self.assertEqual(DATA["execution_semantics"]["model"], "EMERGENT_CAPABILITY_GRAPH")
         self.assertIn("not chronological phases", DATA["execution_semantics"]["domain_catalogue"])
+        self.assertIn("not normative", DATA["execution_semantics"]["external_reference_policy"])
 
     def test_source_stage_two_is_mapped_to_research_domain(self):
         self.assertEqual(next(x["target_domain"] for x in DATA["stage_catalogue"] if x["source_stage"] == 2), "P01")
