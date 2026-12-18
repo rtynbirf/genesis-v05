@@ -123,3 +123,8 @@ AAPS не является частью конкретного мультсер�
 Каждый новый исследовательский этап фиксируется отдельным документом с датой, вопросом, источниками, уровнем доказательности, ограничениями, последствиями для AAPS и статусом предложений. После записи проверяется содержимое файла в GitHub. Нельзя заявлять о коммите или валидации без подтверждения GitHub.
 
 The GENESIS integration also includes a manifest-driven production workplan builder: [build_production_workplan.py](integrations/genesis/build_production_workplan.py). It reads the authoritative pipeline and episode release manifest, emits a hash-bound task proposal for pending human approvals and missing deliverables, and fails closed on unknown products/gates. It does not execute DCC/render/audio jobs or alter gate verdicts. The dedicated CI runs its regression tests and builds the current EP002 workplan from the real manifests.
+
+
+### EP002 executable audiovisual animatic
+
+[AAPS EP002 renderer](integrations/genesis/build_ep002_animatic.py) consumes the GENESIS-owned EP002 dialogue WAVs and cue sheet, builds a 9-scene 25 fps editorial animatic, mixes the 30 recorded scratch lines with available episode ambience/SFX and series jingle, writes Russian SRT captions, and runs ffprobe duration/stream QC. The renderer is wired into the existing GENESIS production-validation workflow and the AAPS contract workflow; the MP4/audio/SRT/QC are uploaded as the `ep002-audiovisual-animatic` Actions artifact. This is a timed editorial animatic with designed scene cards and restrained camera movement, **not** final character animation or a release master. GENESIS G5/G6/G7 and human sign-offs remain authoritative and unchanged.
