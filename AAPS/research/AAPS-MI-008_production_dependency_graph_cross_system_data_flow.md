@@ -1,7 +1,7 @@
 # AAPS-MI-008 — Production Dependency Graph & Cross-System Data Flow
 
 **Date:** 2026-12-17  
-**Status:** EVIDENCE-LABELLED BASELINE CREATED; EXECUTABLE DAG AND CROSS-SYSTEM CONTRACTS NOT YET CLAIMED  
+**Status:** EVIDENCE-LABELLED BASELINE CREATED; COMMONS READ-ONLY ADAPTER RUNTIME VERIFIED; EXECUTABLE DAG AND GENESIS END-TO-END CONTRACTS NOT CLAIMED  
 **Canonical workspace:** `rtynbirf/genesis-v05/AAPS/`
 
 ## 1. Purpose
@@ -62,7 +62,7 @@ COMMONS TaskGraph remains the sole candidate for generic DAG mathematics, pinned
 - the recovered AAPS registry is partial;
 - some edge semantics are still reconstructed;
 - duration metadata is absent;
-- no AAPS-owned adapter contract test has run against the pinned COMMONS checkout.
+- this gap was closed on 2026-12-18: the AAPS-owned adapter contract test ran against the pinned COMMONS checkout in GitHub Actions run [50244597409](https://github.com/rtynbirf/genesis-v05/actions/runs/50244597409), job `commons-runtime-contract` (success).
 
 Next step: promote only edges backed by canonical cycle contracts into a validated dependency-only TaskGraph fixture. Do not assign zero durations to unknown work or publish critical-path ETAs.
 
@@ -75,9 +75,20 @@ Next step: promote only edges backed by canonical cycle contracts into a validat
 - [x] Machine-readable graph baseline created.
 - [ ] Original full Master Cycle Registry recovered and reconciled.
 - [ ] Artifact producer/consumer contracts verified against source specs.
-- [ ] COMMONS adapter contract test executed against pinned commit.
-- [ ] Cross-system data path validated from clean checkout.
+- [x] COMMONS adapter contract test executed against pinned commit (CI run 50244597409, success).
+- [ ] GENESIS observation adapter and COMMONS TaskGraph path jointly validated from clean checkout.
 
 ## 9. Decision
 
 This is an evidence-labelled architecture baseline, not a production scheduler. No GENESIS file or gate was changed. No render, upload, release, or production mutation was triggered.
+
+
+## 10. Verification delta — 2026-12-18
+
+The pinned COMMONS TaskGraph runtime contract is now verified by CI:
+- Workflow: [AAPS COMMONS integration](https://github.com/rtynbirf/genesis-v05/actions/runs/50244597409)
+- Commit: `b2d1a889eceddeb1572538d49591e404c21a976f`
+- Job: `commons-runtime-contract` — success.
+- The workflow installs COMMONS at `7e2020a686d4e167aefd5b1be296558574d8091d` and runs the AAPS adapter tests against the actual upstream package.
+
+The result verifies only the read-only TaskGraph adapter boundary. The reconstructed AAPS graph remains non-executable. GENESIS observation adapter runtime, source evidence-file audit and a combined clean-checkout cross-system path remain open.
