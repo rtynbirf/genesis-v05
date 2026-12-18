@@ -36,6 +36,10 @@ jobs:
         run: python -m unittest discover -s AAPS/integrations/genesis -p 'test_*.py' -v
       - name: Exercise pinned COMMONS runtime adapter
         run: python -m unittest AAPS/integrations/genesis/test_commons_live_smoke.py -v
+      - name: Test EP002 animation blueprint
+        run: python -m unittest discover -s AAPS/integrations/genesis -p 'test_build_character_animation_blueprint.py' -v
+      - name: Generate EP002 animation blueprint
+        run: python AAPS/integrations/genesis/build_character_animation_blueprint.py
       - name: Build fail-closed character rig readiness manifest
         run: python AAPS/integrations/genesis/build_character_rig_readiness.py
       - name: Normalize actual GENESIS production manifest
@@ -58,6 +62,13 @@ jobs:
             --source-ref "$GITHUB_SHA" \
             --output "$RUNNER_TEMP/aaps-genesis-snapshot.json"
 
+      - name: Publish EP002 character animation blueprint
+        uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08
+        with:
+          name: ep002-character-animation-blueprint-${{ github.sha }}
+          path: GENESIS/production/apo-chemu/assets/animation/ep002_character_animation_blueprint.json
+          if-no-files-found: error
+          retention-days: 30
       - name: Publish character rig readiness report
         uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08
         with:
