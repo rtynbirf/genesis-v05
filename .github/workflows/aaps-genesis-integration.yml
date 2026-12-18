@@ -4,6 +4,8 @@ on:
   push:
     paths:
       - "AAPS/integrations/genesis/**"
+      - "AAPS/integrations/commons_taskgraph_adapter.py"
+      - "AAPS/integrations/commons-requirements.txt"
       - "GENESIS/production/apo-chemu/PRODUCTION_PIPELINE.json"
       - "GENESIS/production/apo-chemu/**"
       - ".github/workflows/aaps-genesis-integration.yml"
@@ -26,8 +28,12 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: "3.11"
-      - name: Test GENESIS observation adapter
+      - name: Install pinned COMMONS TaskGraph
+        run: python -m pip install -r AAPS/integrations/commons-requirements.txt
+      - name: Test GENESIS observation adapter and COMMONS bridge
         run: python -m unittest discover -s AAPS/integrations/genesis -p 'test_*.py' -v
+      - name: Exercise pinned COMMONS runtime adapter
+        run: python -m unittest AAPS/integrations/genesis/test_commons_live_smoke.py -v
       - name: Normalize actual GENESIS production manifest
         run: |
           python AAPS/integrations/genesis/read_only_adapter.py \
