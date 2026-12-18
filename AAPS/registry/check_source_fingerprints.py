@@ -13,7 +13,7 @@ MAP_GLOB = "AAPS/architecture/genesis_ep*_cycle_artifact_reconciliation.v0.1.0.j
 
 
 def git_blob_sha(data: bytes) -> str:
-    return hashlib.sha1(b"blob " + str(len(data)).encode("ascii") + b"\\0" + data).hexdigest()
+    return hashlib.sha1(b"blob " + str(len(data)).encode("ascii") + b"\0" + data).hexdigest()
 
 
 def inspect_map(map_path: Path, repo_root: Path) -> tuple[list[tuple[str, str]], list[str]]:
