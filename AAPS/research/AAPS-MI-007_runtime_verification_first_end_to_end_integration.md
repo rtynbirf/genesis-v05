@@ -123,3 +123,13 @@ Updated stage table:
 | Pin COMMONS graph implementation | PASS | Full commit SHA recorded |
 | COMMONS adapter against pinned upstream runtime | PASS | Actions run 50244597409, job commons-runtime-contract |
 | Production mutation/render/release | PROHIBITED | No execution adapter or approval contract |
+
+
+## 8. Adapter hardening follow-up (2026-12-18)
+
+After the successful run above, numeric validation was hardened to reject integers too large for finite floating-point conversion, and regression tests were added for overflow and negative dependency capacity.
+
+- Adapter hardening commit: `d3b30bdc7bf3bd5c6a731709f9ab79fd3834989c`
+- Regression test commit: `4d3d439f92100db31f6db9698f08646da5779c0f`
+- Follow-up CI run: [50245952388](https://github.com/rtynbirf/genesis-v05/actions/runs/50245952388)
+- At documentation time the follow-up run was still in progress. The previous revision passed run 50244597409; the hardened revision must not be called passed until run 50245952388 completes successfully.
