@@ -10,7 +10,12 @@ REQUIRED = [
     "I74_character_identity.schema.json",
     "I75_style_identity.schema.json",
     "C12_composition_blueprint.schema.json",
+    "C13_camera_package.schema.json",
+    "C14_animatic_package.schema.json",
+    "C16_generation_record.schema.json",
     "C17_visual_bible.schema.json",
+    "F28_layout_scene.schema.json",
+    "handoff_package.schema.json",
 ]
 
 fails = []
