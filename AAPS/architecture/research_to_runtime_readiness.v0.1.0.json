@@ -1,0 +1,115 @@
+{
+  "schema": "aaps.research-to-runtime-readiness",
+  "schema_version": "0.1.0",
+  "audit_id": "AAPS-MI-016",
+  "date": "2026-12-18",
+  "authority": {
+    "canonical": false,
+    "execution_authority": false,
+    "production_write_authority": false
+  },
+  "policy": {
+    "research_dossier_is_not_implementation": true,
+    "source_owner_retains_verdict_authority": true,
+    "reuse_before_build": true,
+    "unknown_is_not_absence": true,
+    "no_cycle_promotion_without_original_contract": true
+  },
+  "domains": [
+    {
+      "id": "narrative.story_plot_narrative",
+      "research": [
+        "AAPS/research/NAR-022_narrative_intelligence_story_architecture.md"
+      ],
+      "runtime_status": "RESEARCH_ONLY",
+      "verified_runtime_owner": null,
+      "implementation_evidence": [],
+      "next_action": "Recover canonical story/plot/narrative contracts and inspect GENESIS source artifacts before designing adapters.",
+      "prohibited_action": "Do not create a narrative runtime or claim that NAR-022 is implemented."
+    },
+    {
+      "id": "world.persistent_state_and_rules",
+      "research": [
+        "AAPS/research/WM-012_multimodal_world_models.md",
+        "AAPS/research/WLD-023_world_intelligence_persistent_environment_architecture.md"
+      ],
+      "runtime_status": "RESEARCH_ONLY",
+      "verified_runtime_owner": null,
+      "implementation_evidence": [],
+      "next_action": "Inspect existing asset, scene, layout and continuity stores; identify their owners and state contracts.",
+      "prohibited_action": "Do not create a second world-state database."
+    },
+    {
+      "id": "production.orchestration",
+      "research": [
+        "AAPS/research/PROD-024_production_intelligence_autonomous_pipeline_orchestration.md"
+      ],
+      "runtime_status": "PARTIAL_REUSE_WITH_READ_ONLY_INTEGRATION",
+      "verified_runtime_owner": "COMMONS taskgraph for generic DAG mathematics; source-specific execution owner not selected",
+      "implementation_evidence": [
+        "AAPS/integrations/commons_taskgraph_adapter.py",
+        "AAPS/integrations/test_commons_taskgraph_adapter.py",
+        "AAPS/research/AAPS-MI-004_taskgraph_orchestration_animatic_deep_audit.md",
+        "AAPS/research/AAPS-MI-007_runtime_verification_first_end_to_end_integration.md"
+      ],
+      "next_action": "Keep DAG mathematics in COMMONS; separately inspect durable execution/runtime candidates before selecting an executor.",
+      "prohibited_action": "Do not build another generic DAG solver or claim autonomous production orchestration is deployed."
+    },
+    {
+      "id": "quality.project_acceptance",
+      "research": [
+        "AAPS/research/AAPS-MI-010_quality_intelligence_reuse_coverage_audit.md"
+      ],
+      "runtime_status": "EXISTING_SOURCE_OWNER",
+      "verified_runtime_owner": "GENESIS production gates G0-G7 and production validator",
+      "implementation_evidence": [
+        "GENESIS/production/apo-chemu/PRODUCTION_GATES_G0_G7.md",
+        "GENESIS/production/apo-chemu/PRODUCTION_VALIDATOR.py",
+        "AAPS/architecture/quality_capability_coverage.v0.1.0.json"
+      ],
+      "next_action": "Consume source-owned results read-only; verify uncovered perceptual QA only against actual donor tools.",
+      "prohibited_action": "Do not fork G0-G7, replace the GENESIS validator, or promote technical PASS to human signoff."
+    },
+    {
+      "id": "quality.evidence_integrity",
+      "research": [
+        "AAPS/research/AAPS-MI-010_quality_intelligence_reuse_coverage_audit.md"
+      ],
+      "runtime_status": "REUSE_CANDIDATE",
+      "verified_runtime_owner": "POLYMATH OS",
+      "implementation_evidence": [
+        "AAPS/architecture/quality_capability_coverage.v0.1.0.json"
+      ],
+      "next_action": "Review donor runtime API, dependency and license; then define lossless evidence-reference adapter.",
+      "prohibited_action": "Do not create a parallel evidence ledger or collapse SKIPPED/UNAVAILABLE/INCONCLUSIVE into PASS."
+    },
+    {
+      "id": "human.communication_consent",
+      "research": [
+        "AAPS/research/SINGULYAR-REUSE-001_internal_mechanism_reuse_audit.md"
+      ],
+      "runtime_status": "LOCAL_REVIEW_INTENT_ADAPTER_IMPLEMENTED_TRANSPORT_NOT_CONNECTED",
+      "verified_runtime_owner": "SINGULYAR",
+      "implementation_evidence": [
+        "AAPS/integrations/singulyar_intent_adapter.py",
+        "AAPS/integrations/test_singulyar_intent_adapter.py",
+        ".github/workflows/aaps-singulyar-integration.yml"
+      ],
+      "next_action": "Validate adapter behavior in CI; keep transport and capability authorization separate.",
+      "prohibited_action": "Do not represent local review-intent envelope as connected SINGULYAR transport."
+    }
+  ],
+  "readiness_summary": {
+    "research_only": 2,
+    "partial_reuse": 1,
+    "existing_source_owner": 1,
+    "reuse_candidate": 1,
+    "local_adapter_without_transport": 1
+  },
+  "non_inferences": [
+    "This readiness map is not the canonical Master Cycle Registry.",
+    "A research dossier is not evidence of an executable production mechanism.",
+    "No missing capability is declared absent solely because it was not found in this scoped inspection.",
+    "No autonomous production action is authorized by this map."
+  ]
+}
