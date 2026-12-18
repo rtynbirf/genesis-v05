@@ -121,13 +121,13 @@ class Review(unittest.TestCase):
     P, G = "apo-chemu-003", "G4"
 
     def doc(self, **kw):
-        d = {"product": self.P, "gate": self.G, "reviewer_role": "science_editor", "verdict": "accepted",
+        d = {"product": self.P, "gate": self.G, "reviewer_role": "sound_engineer", "verdict": "accepted",
              "date": "2026-12-18", "checklist": [{"item": "тексты песен сверены", "result": "pass"}],
              "findings": []}
         d.update(kw)
         return d
 
-    def run_review(self, doc, role="science_editor", base=None, reviews=None, n=1):
+    def run_review(self, doc, role="sound_engineer", base=None, reviews=None, n=1):
         base = base or pipe(p3G4="PASS")
         f = f"{g.REVIEWS}/{self.P}__{self.G}.r{n}.json"
         return g.check_review(RULES, base, reviews or {}, role, self.P, self.G, [f],
