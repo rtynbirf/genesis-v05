@@ -1,0 +1,21 @@
+name: EP002 EDL validation
+on:
+  pull_request:
+    paths:
+      - "GENESIS/production/apo-chemu/PILOT_002_ANIMATIC_TIMING.md"
+      - "GENESIS/production/apo-chemu/PILOT_002_AUDIO_CUE_SHEET.md"
+      - "GENESIS/production/apo-chemu/scripts/validate_ep002_animatic_timing.py"
+      - ".github/workflows/ep002-edl-validation.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate-edl:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate EP002 timing and cue alignment
+        run: python GENESIS/production/apo-chemu/scripts/validate_ep002_animatic_timing.py
