@@ -1,0 +1,325 @@
+{
+  "schema": "aaps.master-cycle-registry.reconstruction",
+  "schema_version": "0.1.0",
+  "registry_id": "AAPS-MCR-REC-002",
+  "generated_at": "2026-12-18",
+  "status": "RECONSTRUCTED_NOT_CANONICAL",
+  "canonical_source": {
+    "status": "NOT_LOCATED_IN_SCOPED_MAIN_BRANCH_TREES",
+    "scope": [
+      "rtynbirf/genesis-v05",
+      "rtynbirf/singulyar",
+      "rtynbirf/polymath-os",
+      "rtynbirf/commons",
+      "rtynbirf/task-graph-propagator",
+      "rtynbirf/universal-agent",
+      "rtynbirf/polymath-multiagent",
+      "rtynbirf/rumu",
+      "rtynbirf/polymath-core",
+      "rtynbirf/polymath-gen",
+      "rtynbirf/polymat-hive",
+      "rtynbirf/release-vault"
+    ],
+    "scope_limit": "Default branch trees only; this is not an exhaustive branch, history, PR, LFS or external-source search."
+  },
+  "source_of_truth_for_this_reconstruction": {
+    "repository": "rtynbirf/genesis-v05",
+    "ref": "main",
+    "path": "AAPS/registry/AAPS-MCR-REC-001_master_cycle_registry_reconstruction_2026-12-17.md"
+  },
+  "status_semantics": {
+    "ACCEPTED_LOCKED": "User-approved decision recorded in prior work; not proof of complete runtime implementation.",
+    "ACCEPTED": "User acceptance recorded; implementation completeness not implied.",
+    "REGISTERED_REPORTED": "Previously reported registry status; canonical registry confirmation pending.",
+    "PROPOSED": "Candidate only; no acceptance evidence.",
+    "UNKNOWN": "Insufficient evidence; do not infer."
+  },
+  "cycles": [
+    {
+      "id": "C11",
+      "name": "Upstream story/narrative input cycle",
+      "canonical_name": "UNKNOWN",
+      "version": "UNKNOWN",
+      "status": "UNKNOWN",
+      "confidence": "LOW",
+      "responsibility": "Supplies story/scene intent to composition and camera design",
+      "inputs": [],
+      "outputs": [],
+      "notes": "Predecessor mentioned in reconstructed contour only."
+    },
+    {
+      "id": "C12",
+      "name": "Composition Design Engine",
+      "version": "1.0",
+      "status": "ACCEPTED_LOCKED",
+      "confidence": "MEDIUM",
+      "responsibility": "Formalizes composition as Composition Blueprint before visual embodiment",
+      "inputs": [
+        "C11"
+      ],
+      "outputs": [
+        "Composition Blueprint"
+      ],
+      "source_evidence": "prior user-approved decisions summarized in AAPS-MCR-REC-001"
+    },
+    {
+      "id": "C13",
+      "name": "Camera & Cinematography Engine",
+      "canonical_title": "RECONCILE",
+      "version": "1.0",
+      "status": "ACCEPTED_LOCKED",
+      "confidence": "MEDIUM",
+      "responsibility": "Formalizes camera and cinematographic decisions before storyboard/animatic",
+      "inputs": [
+        "C11"
+      ],
+      "outputs": [
+        "Camera Package"
+      ],
+      "source_evidence": "prior user-approved decisions summarized in AAPS-MCR-REC-001"
+    },
+    {
+      "id": "C14",
+      "name": "Storyboard & Animatic Production",
+      "version": "1.0",
+      "status": "ACCEPTED",
+      "confidence": "MEDIUM",
+      "responsibility": "Temporal, spatial and dramatic previsualization; animatic and production handoff",
+      "inputs": [
+        "C12",
+        "C13"
+      ],
+      "outputs": [
+        "Storyboard Package",
+        "Animatic Package"
+      ],
+      "source_evidence": "prior user acceptance summarized in AAPS-MCR-REC-001",
+      "notes": "Prior dossier counts (16 sections, 12 operations, 13 artifacts) are not used as validation constraints until original spec is recovered."
+    },
+    {
+      "id": "I74",
+      "name": "Character Identity Management",
+      "version": "1.0",
+      "status": "ACCEPTED_LOCKED",
+      "confidence": "MEDIUM",
+      "responsibility": "Immutable Character ID, immutable features, criticality and context-specific allowed variations",
+      "inputs": [],
+      "outputs": [
+        "Character Identity Package"
+      ],
+      "source_evidence": "prior user-approved architectural laws summarized in AAPS-MCR-REC-001"
+    },
+    {
+      "id": "I75",
+      "name": "Style Identity Management",
+      "version": "1.0",
+      "status": "ACCEPTED_LOCKED",
+      "confidence": "MEDIUM",
+      "responsibility": "Versioned Style Identity Package and visual-language compliance constraints",
+      "inputs": [],
+      "outputs": [
+        "Style Identity Package"
+      ],
+      "source_evidence": "prior user-approved architectural laws summarized in AAPS-MCR-REC-001",
+      "notes": "Full verbatim six-rule list is not recovered."
+    },
+    {
+      "id": "C16",
+      "name": "Visual Generation & Reve Production Engine",
+      "version": "1.0",
+      "status": "ACCEPTED_LOCKED",
+      "confidence": "MEDIUM",
+      "responsibility": "Generates visual assets against composition, camera, identity and style constraints; emits approved visual asset and generation record",
+      "inputs": [
+        "C12",
+        "C13",
+        "I74",
+        "I75"
+      ],
+      "outputs": [
+        "Generated Visual Asset",
+        "Generation Record"
+      ],
+      "source_evidence": "prior user-approved decisions summarized in AAPS-MCR-REC-001"
+    },
+    {
+      "id": "C17",
+      "name": "Visual Bible",
+      "version": "1.0",
+      "status": "ACCEPTED",
+      "confidence": "MEDIUM",
+      "responsibility": "Single source of visual truth with human-readable and machine-readable layers",
+      "inputs": [
+        "I74",
+        "I75",
+        "C16"
+      ],
+      "outputs": [
+        "Versioned Visual Bible"
+      ],
+      "source_evidence": "prior user-approved decisions summarized in AAPS-MCR-REC-001",
+      "notes": "GENESIS VISUAL_BIBLE.md is a project production spec draft and is not proof of original C17 spec identity."
+    },
+    {
+      "id": "F28",
+      "name": "Layout & Scene Blocking Engine",
+      "version": "1.0",
+      "status": "REGISTERED_REPORTED",
+      "priority": "L3",
+      "confidence": "LOW",
+      "responsibility": "Layout, environment/character/prop/camera placement, blocking and continuity validation",
+      "inputs": [
+        "C12",
+        "C13",
+        "C14",
+        "I74",
+        "I75",
+        "C17"
+      ],
+      "outputs": [
+        "Layout Scene Package",
+        "Layout Report",
+        "Blocking Report",
+        "Continuity Report"
+      ],
+      "source_evidence": "prior registry status reported in AAPS-MCR-REC-001; canonical registry not independently verified"
+    },
+    {
+      "id": "F29",
+      "name": "Character Animation Engine",
+      "version": "1.0",
+      "status": "PROPOSED",
+      "confidence": "LOW",
+      "responsibility": "Character animation following approved layout/blocking",
+      "inputs": [
+        "F28"
+      ],
+      "outputs": [],
+      "notes": "Proposal only; do not treat as registered or accepted."
+    }
+  ],
+  "dependency_edges": [
+    {
+      "from": "C11",
+      "to": "C12",
+      "type": "proposed_from_reconstruction",
+      "confidence": "LOW"
+    },
+    {
+      "from": "C11",
+      "to": "C13",
+      "type": "proposed_from_reconstruction",
+      "confidence": "LOW"
+    },
+    {
+      "from": "C12",
+      "to": "C14",
+      "type": "high_level_dependency",
+      "confidence": "MEDIUM"
+    },
+    {
+      "from": "C13",
+      "to": "C14",
+      "type": "high_level_dependency",
+      "confidence": "MEDIUM"
+    },
+    {
+      "from": "C12",
+      "to": "C16",
+      "type": "constraint",
+      "confidence": "MEDIUM"
+    },
+    {
+      "from": "C13",
+      "to": "C16",
+      "type": "constraint",
+      "confidence": "MEDIUM"
+    },
+    {
+      "from": "I74",
+      "to": "C16",
+      "type": "identity_constraint",
+      "confidence": "MEDIUM"
+    },
+    {
+      "from": "I75",
+      "to": "C16",
+      "type": "style_constraint",
+      "confidence": "MEDIUM"
+    },
+    {
+      "from": "I74",
+      "to": "C17",
+      "type": "visual_truth_input",
+      "confidence": "MEDIUM"
+    },
+    {
+      "from": "I75",
+      "to": "C17",
+      "type": "visual_truth_input",
+      "confidence": "MEDIUM"
+    },
+    {
+      "from": "C16",
+      "to": "C17",
+      "type": "approved_asset_ingestion",
+      "confidence": "MEDIUM"
+    },
+    {
+      "from": "C12",
+      "to": "F28",
+      "type": "layout_input",
+      "confidence": "LOW"
+    },
+    {
+      "from": "C13",
+      "to": "F28",
+      "type": "layout_input",
+      "confidence": "LOW"
+    },
+    {
+      "from": "C14",
+      "to": "F28",
+      "type": "layout_input",
+      "confidence": "LOW"
+    },
+    {
+      "from": "I74",
+      "to": "F28",
+      "type": "identity_constraint",
+      "confidence": "LOW"
+    },
+    {
+      "from": "I75",
+      "to": "F28",
+      "type": "style_constraint",
+      "confidence": "LOW"
+    },
+    {
+      "from": "C17",
+      "to": "F28",
+      "type": "visual_reference",
+      "confidence": "LOW"
+    },
+    {
+      "from": "F28",
+      "to": "F29",
+      "type": "proposed_handoff",
+      "confidence": "LOW"
+    }
+  ],
+  "discrepancies_and_unknowns": [
+    "Canonical Master Cycle Registry not located in scoped main-branch tree inspection.",
+    "No original C12/C13/C14/C16/C17/I74/I75/F28 specification files identified in the scoped main-branch tree inspection.",
+    "Full cycle inventory, canonical titles, priorities, modes, exact contracts and artifact schemas remain unknown.",
+    "The dependency edges are high-level reconstruction, not an executable DAG.",
+    "GENESIS/production/apo-chemu/VISUAL_BIBLE.md is a draft with visual direction OPEN; it is not evidence that the C17 canonical spec was recovered.",
+    "GENESIS production gates G0-G7 are a project-specific QA mechanism and must not be conflated with AAPS cycle acceptance."
+  ],
+  "next_reconciliation_actions": [
+    "Search non-default branches and historical commits in all 91 account repositories.",
+    "Search pull requests, releases, tags and Git LFS pointers for the eight original specifications.",
+    "Compare source hashes and document version metadata before promoting any field to VERIFIED.",
+    "Do not infer missing contracts or promote F29 without explicit approval."
+  ]
+}
