@@ -1170,12 +1170,41 @@ def run_qc():
     (qc / "silence_gaps.json").write_text(json.dumps(silent))
     print("[qc] паузы >4 c:", silent if silent else "нет")
 
+def build_thumbnail(dubs_cache):
+    """Build a reviewable 16:9 EP001 thumbnail from the canonical rendered frame."""
+    out = REL / "ep001_thumbnail_16x9_v1.png"
+    REL.mkdir(parents=True, exist_ok=True)
+    frame = render_frame(int(6.5 * FPS), dubs_cache).convert("RGBA")
+    frame = frame.resize((1280, 720), Image.LANCZOS)
+    # Keep the story image visible; use a restrained lower gradient for legible title.
+    shade = Image.new("RGBA", frame.size, (0, 0, 0, 0))
+    sd = ImageDraw.Draw(shade)
+    for y in range(430, 720):
+        alpha = int(8 + 142 * ((y - 430) / 290) ** 1.35)
+        sd.line((0, y, 1280, y), fill=(12, 27, 35, alpha))
+    frame.alpha_composite(shade)
+    d = ImageDraw.Draw(frame)
+    badge_font = ImageFont.truetype(FONT_B, 22)
+    title_font = ImageFont.truetype(FONT_B, 58)
+    d.rounded_rectangle((54, 48, 280, 96), radius=18, fill=(34, 30, 74, 232),
+                        outline=(255, 220, 120, 210), width=2)
+    d.text((72, 58), "А ПОЧЕМУ?  ·  1", font=badge_font, fill=(255, 220, 120, 255))
+    d.text((58, 510), "КУДА ПРОПАЛИ", font=title_font, fill=(255, 255, 255, 255),
+           stroke_width=2, stroke_fill=(12, 27, 35, 220))
+    d.text((58, 580), "УГЛЫ?", font=title_font, fill=(255, 220, 120, 255),
+           stroke_width=2, stroke_fill=(12, 27, 35, 220))
+    frame.convert("RGB").save(out, format="PNG", optimize=True)
+    print(f"[thumbnail] saved {out}")
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--mix", action="store_true")
     ap.add_argument("--render", action="store_true")
     ap.add_argument("--mux", action="store_true")
     ap.add_argument("--qc", action="store_true")
+    ap.add_argument("--thumbnail", action="store_true", help="обложка EP001 1280x720 из канонного кадра")
     ap.add_argument("--preview", action="store_true", help="тестовые кадры в /tmp/preview")
     ap.add_argument("--from", dest="from_f", default=None)
     ap.add_argument("--to", dest="to_f", default=None)
@@ -1192,7 +1221,7 @@ def main():
             print("[preview]", tt, "s saved")
         return
     dubs = None
-    if args.mix or not (args.render or args.mux or args.qc):
+    if args.mix or not (args.render or args.mux or args.qc or args.thumbnail):
         dubs = build_mix()
         build_srt(dubs)
     if args.render:
@@ -1203,6 +1232,10 @@ def main():
         run_mux()
     if args.qc:
         run_qc()
+    if args.thumbnail:
+        if dubs is None:
+            dubs = build_mix()
+        build_thumbnail(dubs)
 
 if __name__ == "__main__":
     main()
