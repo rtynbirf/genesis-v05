@@ -1,0 +1,27 @@
+name: Studio Animation Engine Contract
+on:
+  pull_request:
+    paths:
+      - "GENESIS/production/apo-chemu/STUDIO_ANIMATION_ENGINE.json"
+      - "GENESIS/production/apo-chemu/validate_studio_animation_engine.py"
+      - "GENESIS/production/apo-chemu/tests/test_studio_animation_engine.py"
+      - ".github/workflows/studio-animation-engine.yml"
+  push:
+    branches: [main]
+    paths:
+      - "GENESIS/production/apo-chemu/STUDIO_ANIMATION_ENGINE.json"
+      - "GENESIS/production/apo-chemu/validate_studio_animation_engine.py"
+      - "GENESIS/production/apo-chemu/tests/test_studio_animation_engine.py"
+      - ".github/workflows/studio-animation-engine.yml"
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate studio pipeline contract
+        run: python GENESIS/production/apo-chemu/validate_studio_animation_engine.py
+      - name: Test studio pipeline contract
+        run: python -m pytest -q GENESIS/production/apo-chemu/tests/test_studio_animation_engine.py

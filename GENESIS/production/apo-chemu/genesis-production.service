@@ -1,0 +1,15 @@
+[Unit]
+Description=GENESIS autonomous animation production
+After=network.target
+[Service]
+Type=simple
+WorkingDirectory=/opt/genesis-v05
+ExecStart=/usr/bin/python3 /opt/genesis-v05/GENESIS/production/apo-chemu/local_production_supervisor.py --daemon
+Restart=always
+RestartSec=10
+User=genesis
+Group=genesis
+NoNewPrivileges=true
+PrivateTmp=true
+[Install]
+WantedBy=multi-user.target

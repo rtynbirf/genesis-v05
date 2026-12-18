@@ -1,0 +1,404 @@
+{
+  "schema": "genesis-studio-animation-engine",
+  "version": "1.0.0",
+  "status": "ACTIVE_CONTRACT",
+  "principles": [
+    "single source of truth per shot",
+    "editorial is continuous from storyboard through final conform",
+    "parallel departments only after explicit input contracts",
+    "no status promotion without artifact evidence and named review",
+    "revision loops preserve prior versions and issue links",
+    "final runtime is measured from rendered master and conformed audio"
+  ],
+  "phases": [
+    {
+      "id": "development",
+      "order": 1,
+      "departments": [
+        "creative",
+        "science",
+        "safety",
+        "production"
+      ],
+      "inputs": [
+        "brief",
+        "audience",
+        "episode_question"
+      ],
+      "outputs": [
+        "creative_brief",
+        "science_card",
+        "safety_card",
+        "script"
+      ],
+      "exit": [
+        "science_claims_sourced",
+        "safety_risks_mitigated",
+        "script_editorial_lock"
+      ]
+    },
+    {
+      "id": "visual_development",
+      "order": 2,
+      "departments": [
+        "art_direction",
+        "character_design",
+        "environment_design",
+        "props"
+      ],
+      "inputs": [
+        "script",
+        "character_bible"
+      ],
+      "outputs": [
+        "style_guide",
+        "character_model_sheets",
+        "environment_sheets",
+        "prop_sheets",
+        "color_keys"
+      ],
+      "exit": [
+        "design_continuity_review",
+        "canon_approval"
+      ]
+    },
+    {
+      "id": "story",
+      "order": 3,
+      "departments": [
+        "storyboard",
+        "editorial",
+        "voice"
+      ],
+      "inputs": [
+        "locked_script",
+        "visual_references"
+      ],
+      "outputs": [
+        "storyboard",
+        "shot_list",
+        "dialogue_recordings",
+        "animatic"
+      ],
+      "exit": [
+        "full_sequence_playback",
+        "pacing_review",
+        "director_editorial_approval"
+      ]
+    },
+    {
+      "id": "layout",
+      "order": 4,
+      "departments": [
+        "layout",
+        "camera",
+        "art_direction"
+      ],
+      "inputs": [
+        "approved_storyboard",
+        "asset_library"
+      ],
+      "outputs": [
+        "shot_layouts",
+        "camera_staging",
+        "background_layouts"
+      ],
+      "exit": [
+        "screen_direction_check",
+        "composition_check",
+        "continuity_check"
+      ]
+    },
+    {
+      "id": "animation",
+      "order": 5,
+      "departments": [
+        "character_animation",
+        "effects_animation",
+        "technical_direction"
+      ],
+      "inputs": [
+        "approved_layouts",
+        "character_rigs",
+        "voice_track"
+      ],
+      "outputs": [
+        "blocking",
+        "key_animation",
+        "breakdowns",
+        "inbetweens",
+        "facial_performance",
+        "secondary_motion"
+      ],
+      "exit": [
+        "acting_review",
+        "timing_review",
+        "silhouette_review",
+        "lip_sync_review"
+      ]
+    },
+    {
+      "id": "backgrounds_lighting",
+      "order": 6,
+      "departments": [
+        "background_paint",
+        "lighting",
+        "lookdev"
+      ],
+      "inputs": [
+        "approved_layouts",
+        "style_guide"
+      ],
+      "outputs": [
+        "final_backgrounds",
+        "lighting_passes",
+        "color_grade"
+      ],
+      "exit": [
+        "visual_continuity_review",
+        "exposure_color_review"
+      ]
+    },
+    {
+      "id": "compositing",
+      "order": 7,
+      "departments": [
+        "compositing",
+        "vfx",
+        "render"
+      ],
+      "inputs": [
+        "approved_animation",
+        "backgrounds_lighting"
+      ],
+      "outputs": [
+        "composited_shots",
+        "shot_renders"
+      ],
+      "exit": [
+        "artifact_review",
+        "frame_integrity_review",
+        "shot_technical_qc"
+      ]
+    },
+    {
+      "id": "editorial_sound",
+      "order": 8,
+      "departments": [
+        "editorial",
+        "dialogue_edit",
+        "sound_design",
+        "music",
+        "mix"
+      ],
+      "inputs": [
+        "shot_renders",
+        "production_dialogue"
+      ],
+      "outputs": [
+        "picture_edit",
+        "dialogue_edit",
+        "sfx_foley",
+        "music_stems",
+        "final_mix",
+        "captions"
+      ],
+      "exit": [
+        "picture_lock",
+        "dialogue_intelligibility",
+        "mix_review",
+        "caption_sync"
+      ]
+    },
+    {
+      "id": "mastering_delivery",
+      "order": 9,
+      "departments": [
+        "online_edit",
+        "color",
+        "qc",
+        "archive"
+      ],
+      "inputs": [
+        "picture_lock",
+        "final_mix",
+        "captions"
+      ],
+      "outputs": [
+        "master_16x9",
+        "platform_derivatives",
+        "qc_report",
+        "checksums",
+        "archive_manifest"
+      ],
+      "exit": [
+        "full_master_playback",
+        "av_sync",
+        "measured_runtime",
+        "platform_qc",
+        "human_final_signoff"
+      ]
+    }
+  ],
+  "shot_contract": {
+    "required": [
+      "shot_id",
+      "sequence_id",
+      "script_beat_id",
+      "storyboard_ref",
+      "character_ids",
+      "environment_id",
+      "prop_ids",
+      "camera",
+      "duration_frames",
+      "frame_rate",
+      "audio_cues",
+      "animation_method",
+      "asset_versions",
+      "source_provenance",
+      "status",
+      "review_history"
+    ],
+    "statuses": [
+      "PLANNED",
+      "BOARD",
+      "LAYOUT",
+      "BLOCKING",
+      "ANIMATION",
+      "LIGHTING",
+      "COMPOSITING",
+      "EDITORIAL",
+      "QC",
+      "APPROVED",
+      "REVISE",
+      "HOLD"
+    ],
+    "review_rule": "APPROVED requires evidence_uri, reviewer_role, reviewer_id, reviewed_at, notes; REVISE requires issue_id and next_action",
+    "identity_rule": "shot_id is stable across revisions; each revision has immutable version and parent_version"
+  },
+  "review_loops": [
+    {
+      "id": "story_loop",
+      "from": "story",
+      "to": "development",
+      "trigger": [
+        "story_clarity",
+        "pacing",
+        "age_comprehension"
+      ],
+      "must_log": "issue_id"
+    },
+    {
+      "id": "design_loop",
+      "from": "animation",
+      "to": "visual_development",
+      "trigger": [
+        "character_drift",
+        "model_break",
+        "palette_drift"
+      ],
+      "must_log": "issue_id"
+    },
+    {
+      "id": "shot_loop",
+      "from": "compositing",
+      "to": "layout",
+      "trigger": [
+        "staging_failure",
+        "continuity_failure",
+        "render_failure"
+      ],
+      "must_log": "issue_id"
+    },
+    {
+      "id": "editorial_loop",
+      "from": "editorial_sound",
+      "to": "story",
+      "trigger": [
+        "runtime",
+        "rhythm",
+        "comprehension",
+        "performance"
+      ],
+      "must_log": "issue_id"
+    }
+  ],
+  "qc": {
+    "visual": [
+      "character_identity",
+      "model_sheet_conformity",
+      "silhouette_readability",
+      "screen_direction",
+      "camera_continuity",
+      "motion_arcs",
+      "spacing_timing",
+      "facial_performance",
+      "lip_sync",
+      "background_continuity",
+      "color_exposure",
+      "flicker_artifacts",
+      "render_integrity"
+    ],
+    "audio": [
+      "dialogue_comprehension",
+      "voice_identity",
+      "performance",
+      "lip_sync",
+      "music_dialogue_balance",
+      "true_peak",
+      "integrated_loudness",
+      "noise_clicks_clips",
+      "stereo_phase",
+      "caption_alignment",
+      "rights_provenance"
+    ],
+    "editorial": [
+      "story_comprehension",
+      "shot_rhythm",
+      "scene_transitions",
+      "continuity",
+      "runtime_target",
+      "opening_hook",
+      "ending_payoff"
+    ],
+    "technical": [
+      "codec",
+      "resolution",
+      "frame_rate",
+      "pixel_aspect",
+      "audio_sample_rate",
+      "channel_layout",
+      "av_sync",
+      "dropped_frames",
+      "black_frames",
+      "freeze_frames",
+      "checksum",
+      "measured_runtime",
+      "human_final_signoff"
+    ]
+  },
+  "runtime_policy": {
+    "target_seconds": 260,
+    "tolerance_seconds": 0.04,
+    "measure": "ffprobe rendered master duration and decoded audio duration",
+    "must_match": true,
+    "never_infer_from_script_or_cue_sheet": true
+  },
+  "evidence_policy": {
+    "required_for_gate_pass": [
+      "artifact_exists",
+      "artifact_nonempty",
+      "validator_result",
+      "review_record"
+    ],
+    "human_signoff_required_for": [
+      "science",
+      "child_safety",
+      "director_editorial",
+      "sound_mix",
+      "final_master"
+    ],
+    "missing_evidence_status": "NOT_STARTED_OR_BLOCKED",
+    "agent_claim_is_not_evidence": true
+  }
+}

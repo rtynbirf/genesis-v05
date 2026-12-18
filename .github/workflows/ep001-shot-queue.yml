@@ -1,0 +1,20 @@
+name: EP001 Shot Production Queue
+on:
+  pull_request:
+    paths:
+      - "GENESIS/production/apo-chemu/PILOT_001_STORYBOARD_SHOTLIST.md"
+      - "GENESIS/production/apo-chemu/build_ep001_shot_queue.py"
+      - "GENESIS/production/apo-chemu/tests/test_ep001_shot_queue.py"
+      - ".github/workflows/ep001-shot-queue.yml"
+jobs:
+  shot-queue:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate 35-shot editorial timeline
+        run: python GENESIS/production/apo-chemu/build_ep001_shot_queue.py --check
+      - name: Test shot queue
+        run: python -m pytest -q GENESIS/production/apo-chemu/tests/test_ep001_shot_queue.py
