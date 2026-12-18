@@ -15,7 +15,7 @@ SHOTS=[
 def run(cmd):
     subprocess.run([str(x) for x in cmd],check=True)
 def probe(path):
-    raw=subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration:stream=codec_name,width,height,r_frame_rate","-of","json",str(path)],text=True)
+    raw=subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration:stream=codec_type,codec_name,width,height,r_frame_rate","-of","json",str(path)],text=True)
     return json.loads(raw)
 def main():
     ap=argparse.ArgumentParser()
