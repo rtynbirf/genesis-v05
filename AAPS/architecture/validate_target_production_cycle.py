@@ -34,7 +34,7 @@ def validate(data: dict, registry: dict) -> list[str]:
     execution = data.get("execution_semantics", {})
     if execution.get("model") != "EMERGENT_CAPABILITY_GRAPH":
         errors.append("execution model must remain emergent capability graph")
-    if "not chronological domains" not in execution.get("domain_catalogue", ""):
+    if "not chronological phases" not in execution.get("domain_catalogue", ""):
         errors.append("P00-P09 must be explicitly non-chronological domains")
     if "not normative" not in execution.get("external_reference_policy", ""):
         errors.append("external organizations must remain non-normative")
