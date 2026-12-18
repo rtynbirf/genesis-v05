@@ -85,3 +85,6 @@
 
 
 | AAPS-ADR-030 | 2026-12-18 | Treat acting intent and motion execution as linked but distinct contracts: ACT-020 CAB owns dramatic/behavioral intent; MO-013 MBP owns motion design/execution constraints; CA-019 owns rig/deformation research; FE-014 owns facial-performance research. The generic Animation Brief must not create a third overlapping system. | SRC-POS-0629..0645; ACT-020, MO-013, CA-019, FE-014; GENESIS screenplay, character bible, animatic and G0–G7. | 17 Stage 28 positions assessed; cumulative ledger 153/1,585; 1,432 remain. All contracts remain proposed; no runtime or execution authority claimed. AAPS-MI-023 documents the batch. |
+
+
+| AAPS-ADR-031 | 2026-12-18 | Treat key poses, timing, spacing, pauses and accents as fields in the route-specific MO-013 Motion Blueprint, not separate production subsystems. Reuse GENESIS storyboard/composition/silhouette and G0–G7 review ownership; do not call the current still/keyframe animatic a character blocking playblast. | SRC-POS-0646..0668; MO-013, ACT-020, CA-019, FE-014; GENESIS storyboard, screenplay, timing plan, animatic report, visual bible and G0–G7. | 23 Stage 29 positions assessed; cumulative ledger 176/1,585; 1,409 remain. Five areas require real animation proof. AAPS-MI-024 documents the batch. |
