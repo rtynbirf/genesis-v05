@@ -33,6 +33,16 @@ jobs:
             GENESIS/production/apo-chemu/PRODUCTION_PIPELINE.json \
             --output /tmp/production-readiness.json
           python3 -m json.tool /tmp/production-readiness.json > /dev/null
+      - name: Test EP002 animatic timeline and media validator
+        run: |
+          cd GENESIS/production/apo-chemu/tools
+          PYTHONPATH=. python3 -m unittest discover -s ../tests -p 'test_ep002_animatic_validator.py' -v
+      - name: Validate EP002 animatic timeline and report media blockers
+        run: |
+          python3 GENESIS/production/apo-chemu/tools/ep002_animatic_validator.py \
+            --root GENESIS/production/apo-chemu \
+            --report /tmp/ep002-animatic-validation.json
+          python3 -m json.tool /tmp/ep002-animatic-validation.json
       - name: Validate production artifacts and roadmap metrics
         run: python3 GENESIS/production/apo-chemu/PRODUCTION_VALIDATOR.py
       - name: Validate gate evidence without requiring release completion
