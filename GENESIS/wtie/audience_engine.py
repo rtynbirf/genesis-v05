@@ -51,6 +51,8 @@ def validate_audience_profile(profile: dict) -> dict:
             errors.append(f"{sid}: invalid confidence {confidence}")
         if role == "VIEWER" and priority == "PRIMARY":
             primary_viewers.append(sid)
+            if not str(segment.get("priority_rationale", "")).strip():
+                errors.append(f"{sid}: primary viewer selection requires priority_rationale")
 
         fields = {}
         for key in ("needs", "motivations", "viewing_context", "barriers"):
@@ -79,6 +81,8 @@ def validate_audience_profile(profile: dict) -> dict:
                 errors.append(f"{sid}: invalid evidence label for {field}")
             elif _norm(label) == "HYPOTHESIS":
                 warnings.append(f"{sid}: {field} is a hypothesis, not validated evidence")
+            elif not fields[field] and _norm(label) != "UNKNOWN":
+                errors.append(f"{sid}: empty {field} must be explicitly labelled UNKNOWN")
         for field in provenance:
             if field not in evidence_fields:
                 warnings.append(f"{sid}: unknown evidence field {field}")
