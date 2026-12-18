@@ -55,9 +55,20 @@ def validate_purpose_charter(charter: dict) -> dict:
         if priority == "PRIMARY":
             primaries.append(oid)
 
+        statement = str(obj.get("statement", "")).strip()
+        if not statement:
+            errors.append(f"{oid}: missing objective statement")
+
         criteria = str(obj.get("success_criteria", "")).strip()
         method = str(obj.get("measurement_method", "")).strip()
-        metrics = {_norm(x) for x in obj.get("metrics", [])}
+        raw_metrics = obj.get("metrics", [])
+        if not isinstance(raw_metrics, list):
+            errors.append(f"{oid}: metrics must be a list")
+            raw_metrics = []
+        if any(not isinstance(metric, str) or not metric.strip()
+               for metric in raw_metrics):
+            errors.append(f"{oid}: metrics entries must be non-empty strings")
+        metrics = {_norm(x) for x in raw_metrics if isinstance(x, str)}
         if not criteria:
             errors.append(f"{oid}: missing success_criteria")
         if evidence in {"QUANTITATIVE", "MIXED"} and not method:
