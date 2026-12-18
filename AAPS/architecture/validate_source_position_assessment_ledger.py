@@ -105,6 +105,9 @@ def validate(source_records: list[dict], manifest: dict, source_text: bytes,
             errors.append(f"assessment {i}: evidence_refs must be non-empty")
         else:
             for j, ev in enumerate(item["evidence_refs"], 1):
+                if not isinstance(ev, dict):
+                    errors.append(f"assessment {i}: evidence ref {j} must be an object")
+                    continue
                 if not all(isinstance(ev.get(k), str) and ev[k].strip() for k in ("path", "ref", "blob_sha", "claim")):
                     errors.append(f"assessment {i}: evidence ref {j} is incomplete")
                 if ev.get("evidence_kind") not in ALLOWED_EVIDENCE_KINDS:
