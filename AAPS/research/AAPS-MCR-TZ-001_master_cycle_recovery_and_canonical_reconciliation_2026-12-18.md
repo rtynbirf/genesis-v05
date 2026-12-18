@@ -246,7 +246,7 @@ F29 и последующие циклы не включаются в восем
 
 На момент подготовки:
 
-- AAPS-MCR-REC-001 — partial reconstruction, blob 8542eab247b2503a0b8251b771e0295f65503361; не ORIGINAL.
+- AAPS-MCR-REC-001 — partial reconstruction, blob cf85128b4ea3049fedefe0b4e0a98be0e876cd47; не ORIGINAL.
 - AAPS-MCR-REC-002 — chat-recovered ledger, blob fe02c43630f4d1604704b08003b5a35548267a33; не ORIGINAL.
 - AAPS-MCR-REC-003 — active recovery plan, blob 97e80786bb5e6ab9896b7a07e338910ed03c70f8.
 - AAPS-MI-010 — contract gap analysis, blob 14deb203f91a29a7f4b71ba686798573cc8b6dde.
