@@ -487,5 +487,47 @@ class TestWTIE(unittest.TestCase):
             self.assertEqual(path.read_bytes()[:len(complete)], complete)
 
 
+
+
+    @unittest.skipIf(os.name == "nt", "multiprocess lock test currently targets POSIX")
+    def test_two_processes_cannot_overwrite_same_recovery_evidence(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / "damaged.jsonl"
+            backup = root / "evidence" / "original.jsonl"
+            recovered = root / "recovered" / "decisions.jsonl"
+            append_decision(source, project_id="P11", profile_id="WTIE-P11",
+                            version="1.0", event="PROPOSED",
+                            payload={"durable": True}, actor="system")
+            complete = source.read_bytes()
+            source.write_bytes(complete + b'{"unfinished":')
+            module_dir = str(Path(__file__).resolve().parent)
+            child_script = (
+                "import json, sys\\n"
+                "sys.path.insert(0, sys.argv[1])\\n"
+                "from wtie_decision_ledger import recover_torn_tail\\n"
+                "try:\\n"
+                " r=recover_torn_tail(sys.argv[2], backup_path=sys.argv[3], "
+                "recovered_path=sys.argv[4], approved_by='operator', "
+                "approval_id='APP-CONCURRENT', approval_granted=True)\\n"
+                " print(json.dumps({'status':'OK','hash':r['recovered_file_sha256']}))\\n"
+                "except Exception as e:\\n"
+                " print(json.dumps({'status':'ERROR','type':type(e).__name__}))\\n"
+            )
+            args = [sys.executable, "-c", child_script, module_dir,
+                    str(source), str(backup), str(recovered)]
+            children = [subprocess.Popen(args, stdout=subprocess.PIPE,
+                                         stderr=subprocess.PIPE, text=True)
+                        for _ in range(2)]
+            outputs = [child.communicate(timeout=15) for child in children]
+            results = [json.loads(out[0].strip()) for out in outputs]
+            self.assertEqual(sum(r["status"] == "OK" for r in results), 1)
+            self.assertEqual(sum(r["status"] == "ERROR" for r in results), 1)
+            self.assertEqual(backup.read_bytes(), complete + b'{"unfinished":')
+            self.assertEqual(recovered.read_bytes(), complete)
+            self.assertEqual(source.read_bytes(), complete + b'{"unfinished":')
+            self.assertTrue(verify_ledger(recovered)["valid"])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
