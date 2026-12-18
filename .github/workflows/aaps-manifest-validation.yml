@@ -1,0 +1,30 @@
+name: AAPS manifest integrity
+
+on:
+  pull_request:
+    paths:
+      - "AAPS/**"
+      - "GENESIS/production/apo-chemu/PRODUCTION_PIPELINE.json"
+      - ".github/workflows/aaps-manifest-validation.yml"
+  push:
+    branches: [main]
+    paths:
+      - "AAPS/**"
+      - "GENESIS/production/apo-chemu/PRODUCTION_PIPELINE.json"
+      - ".github/workflows/aaps-manifest-validation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run validator unit tests
+        run: python -m unittest discover -s AAPS/validation -p "test_*.py" -v
+      - name: Validate repository manifests
+        run: python AAPS/validation/validate_aaps_manifests.py
