@@ -1,0 +1,37 @@
+name: AAPS Authored Cycle Contract Validation
+
+on:
+  pull_request:
+    paths:
+      - "AAPS/contracts/**"
+      - "AAPS/registry/authored_cycle_contract_registry.v1.0.0.json"
+      - "AAPS/tools/validate_authored_cycle_contracts.py"
+      - "AAPS/tests/test_authored_cycle_contracts.py"
+      - ".github/workflows/aaps-authored-cycle-contracts.yml"
+  push:
+    branches:
+      - main
+      - "aaps/**"
+    paths:
+      - "AAPS/contracts/**"
+      - "AAPS/registry/authored_cycle_contract_registry.v1.0.0.json"
+      - "AAPS/tools/validate_authored_cycle_contracts.py"
+      - "AAPS/tests/test_authored_cycle_contracts.py"
+      - ".github/workflows/aaps-authored-cycle-contracts.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  authored-cycle-contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - name: Validate eight authored contracts, provenance links and dependency DAG
+        run: python AAPS/tools/validate_authored_cycle_contracts.py
+      - name: Run authored contract regression tests
+        run: python -m unittest AAPS.tests.test_authored_cycle_contracts -v

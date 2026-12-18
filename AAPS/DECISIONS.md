@@ -48,3 +48,6 @@
 
 
 | AAPS-ADR-018 | 2026-12-18 | Map existing GENESIS production artifacts to AAPS domain-cycle candidates using source Git blob fingerprints. Candidate mappings are non-canonical; GENESIS retains artifact, gate and verdict authority. Preserve unresolved visual-canon conflicts rather than resolving them in AAPS. | AAPS-MI-014; `AAPS/architecture/genesis_ep001_cycle_artifact_reconciliation.v0.1.0.json`; 13 fingerprinted production artifacts; 2 HIGH visual-authority conflicts identified. | Implemented as read-only reconciliation. No GENESIS source artifact or production state changed. |
+
+
+| AAPS-ADR-020 | 2026-12-18 | Author AAPS cycle contract baseline v1.0 for C12, C13, C14, C16, C17, I74, I75 and F28 because complete original specifications were not located. Preserve recovery dossiers and historical status as separate evidence. Define explicit interfaces, operations, outputs, invariants, acceptance, versioning and provenance; keep all dependencies non-executable and production disabled until owner ratification and adapter conformance. | AAPS authored contracts v1.0; machine registry and JSON Schema; W3C PROV-DM; SLSA Provenance v1.2; JSON Schema 2020-12. | Authored baseline only. Not a recovered original MCR, not a claim of prior acceptance, and not production authorization. |
