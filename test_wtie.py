@@ -476,7 +476,8 @@ class TestWTIE(unittest.TestCase):
                 "os.write(fd, b'{\"sequence\":2,\"partial\":')\n"
                 "os.fsync(fd)\n"
                 "os.kill(os.getpid(), signal.SIGKILL)\n"
-            )            child = subprocess.Popen([sys.executable, "-c", script, str(path)])
+            )
+            child = subprocess.Popen([sys.executable, "-c", script, str(path)])
             child.wait(timeout=10)
             self.assertEqual(child.returncode, -signal.SIGKILL)
             state = verify_ledger(path)
