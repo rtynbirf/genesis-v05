@@ -1,0 +1,742 @@
+{
+  "schema": "aaps.target-production-cycle",
+  "schema_version": "0.1.0",
+  "blueprint_id": "AAPS-TARGET-PRODUCTION-CYCLE-001",
+  "created_at": "2026-12-18",
+  "status": "PROPOSED_TARGET_MODEL",
+  "authority": {
+    "canonical": false,
+    "execution_authority": false,
+    "production_write_authority": false,
+    "approval_authority": false,
+    "source_gate_owner": "GENESIS retains project-specific gate verdicts",
+    "registry_authority": "AAPS-MCR-REC-002_non_canonical"
+  },
+  "source_basis": {
+    "production_inventory": {
+      "source": "ПРОИЗВОДСТВО.txt",
+      "stages": 71,
+      "numbered_positions": 1585,
+      "cross_cutting_processes": {
+        "first": 1561,
+        "last": 1585,
+        "count": 25
+      },
+      "gates": {
+        "first": "G01",
+        "last": "G16",
+        "count": 16
+      },
+      "source_review_range": {
+        "start_line": 2052,
+        "end_line": 2776
+      }
+    },
+    "review_dossier": {
+      "id": "AAPS-SOURCE-REVIEW-001",
+      "path": "AAPS/research/AAPS-SOURCE-REVIEW-001_production_list_critique_alternatives_decision_input.md",
+      "status": "CAPTURED_NOT_ADOPTED_AS_DIRECTIVE"
+    },
+    "cycle_registry": {
+      "id": "AAPS-MCR-REC-002",
+      "status": "RECONSTRUCTED_NOT_CANONICAL",
+      "canonical_source_found": false
+    }
+  },
+  "principles": [
+    "Preserve all source positions and recommendations; no silent deletion or adoption.",
+    "Use artifact and dependency contracts, not filenames or chat state as the sole source of truth.",
+    "Keep editorial timeline as the temporal production spine from animatic through final cut.",
+    "Allow parallel work only when declared inputs and readiness levels satisfy consumer contracts.",
+    "Separate technical validation from creative, legal, safety and release approval.",
+    "Bind approvals to exact artifact versions and content hashes.",
+    "Use one canonical definition per QC check and reference it from stages, shots and gates.",
+    "Run rights, consent, AI provenance, cost, schedule, risk, security and workload controls continuously.",
+    "Reuse existing source-owned mechanisms before building new infrastructure.",
+    "Keep humans accountable for creative canon, high-risk decisions and release."
+  ],
+  "profiles": [
+    {
+      "id": "CORE",
+      "purpose": "Short/simple/low-complexity production",
+      "rule": "Minimum creative, rights, safety, identity, QC, delivery and archive controls; no unnecessary department overhead."
+    },
+    {
+      "id": "STANDARD",
+      "purpose": "Typical short film or episode",
+      "rule": "Full shot workflow, editorial dailies, audience tests, cost/schedule, asset/continuity and delivery controls."
+    },
+    {
+      "id": "FULL",
+      "purpose": "High-complexity feature/series/multi-vendor/VFX/multi-language production",
+      "rule": "Full evidence, specialist departments, independent audits, detailed archive, resilience and multi-destination delivery."
+    }
+  ],
+  "production_modes": [
+    "2D",
+    "3D",
+    "STOP_MOTION",
+    "HYBRID",
+    "VFX_LIVE_ACTION_INTEGRATION",
+    "REAL_TIME_VIRTUAL_PRODUCTION",
+    "AI_ASSISTED_GENERATIVE",
+    "EPISODIC_SERIES",
+    "SHORT_FORM_SOCIAL",
+    "FEATURE_LONG_FORM"
+  ],
+  "applicability_labels": [
+    "CORE",
+    "PROFILE_REQUIRED",
+    "OPTIONAL",
+    "NOT_APPLICABLE",
+    "DEFERRED"
+  ],
+  "phases": [
+    {
+      "id": "P00",
+      "name": "Mandate, portfolio and feasibility",
+      "source_stages": [
+        1,
+        2
+      ],
+      "outputs": [
+        "Project Brief",
+        "Audience & Platform Profile",
+        "Production Profile",
+        "Initial Budget/Schedule",
+        "Risk Register",
+        "Rights Intake"
+      ],
+      "gate_refs": [
+        "G01"
+      ],
+      "parallel": true
+    },
+    {
+      "id": "P01",
+      "name": "Research, concept and story",
+      "source_stages": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "outputs": [
+        "Research Dossier",
+        "Source Register",
+        "Concept Package",
+        "Story/Script Package",
+        "Fact & Pedagogy Record"
+      ],
+      "gate_refs": [
+        "G02"
+      ],
+      "parallel": true
+    },
+    {
+      "id": "P02",
+      "name": "Creative pre-production",
+      "source_stages": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "outputs": [
+        "Direction Package",
+        "Character/Style Inputs",
+        "Composition Blueprint",
+        "Camera Package",
+        "Storyboard Package",
+        "Animatic Package",
+        "Editorial Timeline",
+        "Scratch Dialogue",
+        "Temp Sound Map"
+      ],
+      "gate_refs": [
+        "G03",
+        "G04",
+        "G05"
+      ],
+      "parallel": true
+    },
+    {
+      "id": "P03",
+      "name": "Asset and technical readiness",
+      "source_stages": [
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "outputs": [
+        "Asset Packages",
+        "Rig Validation",
+        "Scene Packages",
+        "Pipeline Config",
+        "Technical Proof-of-Capability Report",
+        "Render Benchmark"
+      ],
+      "gate_refs": [
+        "G06",
+        "G07"
+      ],
+      "parallel": true
+    },
+    {
+      "id": "P04",
+      "name": "Shot production",
+      "source_stages": [
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39
+      ],
+      "outputs": [
+        "Layout Package",
+        "Blocking Package",
+        "Animation Package",
+        "FX Package",
+        "Lighting Package",
+        "Render Package",
+        "Shot QC Evidence"
+      ],
+      "gate_refs": [
+        "G08",
+        "G09",
+        "G10"
+      ],
+      "parallel": true
+    },
+    {
+      "id": "P05",
+      "name": "Editorial and finishing",
+      "source_stages": [
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48
+      ],
+      "outputs": [
+        "Editorial Timeline",
+        "Picture Lock",
+        "Conform Package",
+        "Color Master",
+        "Dialogue/ADR",
+        "Music/SFX Stems",
+        "Final Mix"
+      ],
+      "gate_refs": [
+        "G11",
+        "G12",
+        "G13"
+      ],
+      "parallel": true
+    },
+    {
+      "id": "P06",
+      "name": "Quality, audience and acceptance",
+      "source_stages": [
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56
+      ],
+      "outputs": [
+        "QA Matrix Results",
+        "Audience Test Report",
+        "Defect/Retake Log",
+        "Regression Report",
+        "Acceptance Package"
+      ],
+      "gate_refs": [
+        "G14"
+      ],
+      "parallel": true
+    },
+    {
+      "id": "P07",
+      "name": "Mastering, delivery, release and lifecycle",
+      "source_stages": [
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64
+      ],
+      "outputs": [
+        "Master/Delivery Packages",
+        "Release Manifest",
+        "Localization Package",
+        "Archive Package",
+        "Post-release Issue Log",
+        "Retrospective"
+      ],
+      "gate_refs": [
+        "G15",
+        "G16"
+      ],
+      "parallel": true
+    },
+    {
+      "id": "P08",
+      "name": "Technology-specific branches",
+      "source_stages": [
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71
+      ],
+      "outputs": [
+        "Mode-specific assets",
+        "Capture/simulation/render packages",
+        "Rights and production-management evidence"
+      ],
+      "gate_refs": [],
+      "parallel": true
+    },
+    {
+      "id": "P09",
+      "name": "Continuous control plane",
+      "source_cross_cutting_processes": [
+        1561,
+        1562,
+        1563,
+        1564,
+        1565,
+        1566,
+        1567,
+        1568,
+        1569,
+        1570,
+        1571,
+        1572,
+        1573,
+        1574,
+        1575,
+        1576,
+        1577,
+        1578,
+        1579,
+        1580,
+        1581,
+        1582,
+        1583,
+        1584,
+        1585
+      ],
+      "outputs": [
+        "Project state",
+        "Approval and event history",
+        "Artifact lineage",
+        "Budget/schedule/risk reports",
+        "Backup and recovery evidence"
+      ],
+      "gate_refs": [],
+      "parallel": true
+    }
+  ],
+  "gates": [
+    {
+      "id": "G01",
+      "name": "Project Approval",
+      "accountable_role": "Producer / Showrunner",
+      "authority": "PROPOSED_ROLE_MAPPING_NOT_IMPLEMENTED"
+    },
+    {
+      "id": "G02",
+      "name": "Story Approval",
+      "accountable_role": "Director / Story Lead",
+      "authority": "PROPOSED_ROLE_MAPPING_NOT_IMPLEMENTED"
+    },
+    {
+      "id": "G03",
+      "name": "Visual Development Approval",
+      "accountable_role": "Art Director / Identity Owners",
+      "authority": "PROPOSED_ROLE_MAPPING_NOT_IMPLEMENTED"
+    },
+    {
+      "id": "G04",
+      "name": "Composition & Camera Approval",
+      "accountable_role": "Director / Cinematography Lead",
+      "authority": "PROPOSED_ROLE_MAPPING_NOT_IMPLEMENTED"
+    },
+    {
+      "id": "G05",
+      "name": "Storyboard & Animatic Approval",
+      "accountable_role": "Director / Editor",
+      "authority": "PROPOSED_ROLE_MAPPING_NOT_IMPLEMENTED"
+    },
+    {
+      "id": "G06",
+      "name": "Asset Readiness",
+      "accountable_role": "Asset Supervisor / Rigging Lead",
+      "authority": "PROPOSED_ROLE_MAPPING_NOT_IMPLEMENTED"
+    },
+    {
+      "id": "G07",
+      "name": "Animation Readiness",
+      "accountable_role": "Animation Supervisor",
+      "authority": "PROPOSED_ROLE_MAPPING_NOT_IMPLEMENTED"
+    },
+    {
+      "id": "G08",
+      "name": "Animation Approval",
+      "accountable_role": "Director / Animation Supervisor",
+      "authority": "PROPOSED_ROLE_MAPPING_NOT_IMPLEMENTED"
+    },
+    {
+      "id": "G09",
+      "name": "Effects & Lighting Approval",
+      "accountable_role": "FX/VFX and Lighting Supervisors",
+      "authority": "PROPOSED_ROLE_MAPPING_NOT_IMPLEMENTED"
+    },
+    {
+      "id": "G10",
+      "name": "Render Approval",
+      "accountable_role": "Render/Imaging Supervisor",
+      "authority": "PROPOSED_ROLE_MAPPING_NOT_IMPLEMENTED"
+    },
+    {
+      "id": "G11",
+      "name": "Picture Approval",
+      "accountable_role": "Director / Editor / Showrunner",
+      "authority": "PROPOSED_ROLE_MAPPING_NOT_IMPLEMENTED"
+    },
+    {
+      "id": "G12",
+      "name": "Sound Approval",
+      "accountable_role": "Sound Supervisor / Director",
+      "authority": "PROPOSED_ROLE_MAPPING_NOT_IMPLEMENTED"
+    },
+    {
+      "id": "G13",
+      "name": "Final Master Approval",
+      "accountable_role": "Director / Producer",
+      "authority": "PROPOSED_ROLE_MAPPING_NOT_IMPLEMENTED"
+    },
+    {
+      "id": "G14",
+      "name": "QC Approval",
+      "accountable_role": "QC Lead; domain owners retain verdicts",
+      "authority": "PROPOSED_ROLE_MAPPING_NOT_IMPLEMENTED"
+    },
+    {
+      "id": "G15",
+      "name": "Delivery Approval",
+      "accountable_role": "Producer / Delivery Lead",
+      "authority": "PROPOSED_ROLE_MAPPING_NOT_IMPLEMENTED"
+    },
+    {
+      "id": "G16",
+      "name": "Release Approval",
+      "accountable_role": "Authorized Producer / Project Owner",
+      "authority": "PROPOSED_ROLE_MAPPING_NOT_IMPLEMENTED"
+    }
+  ],
+  "asset_readiness_levels": [
+    {
+      "id": "ARL-1",
+      "meaning": "Concept/reference only"
+    },
+    {
+      "id": "ARL-2",
+      "meaning": "Proxy/blocking-safe"
+    },
+    {
+      "id": "ARL-3",
+      "meaning": "Functionally usable for defined tasks"
+    },
+    {
+      "id": "ARL-4",
+      "meaning": "Production-ready for approved downstream work"
+    },
+    {
+      "id": "ARL-5",
+      "meaning": "Final/published and validated"
+    }
+  ],
+  "verdicts": [
+    "APPROVED",
+    "APPROVED_FOR_PROTOTYPING",
+    "APPROVED_FOR_DEFINED_DOWNSTREAM_TASKS",
+    "APPROVED_WITH_CONDITIONS",
+    "NEEDS_REVISION",
+    "BLOCKED",
+    "REJECTED",
+    "REVOKED",
+    "NEEDS_RECHECK"
+  ],
+  "work_item_states": [
+    "DRAFT",
+    "READY",
+    "QUEUED",
+    "RUNNING",
+    "VALIDATING",
+    "SUCCEEDED",
+    "NEEDS_APPROVAL",
+    "NEEDS_REVISION",
+    "BLOCKED",
+    "RETRY_WAIT",
+    "FAILED",
+    "CANCELLED",
+    "SUPERSEDED",
+    "NEEDS_RECHECK"
+  ],
+  "shot_lifecycle": [
+    "BRIEFED",
+    "LAYOUT",
+    "BLOCKING",
+    "ANIMATION_REVIEW",
+    "POLISH",
+    "FX_LIGHTING",
+    "RENDER",
+    "SHOT_QC",
+    "EDITORIAL_REVIEW",
+    "APPROVED_FOR_CUT"
+  ],
+  "cross_cutting_processes": [
+    {
+      "source_id": 1561,
+      "name": "Story Continuity Management"
+    },
+    {
+      "source_id": 1562,
+      "name": "Character Identity Management"
+    },
+    {
+      "source_id": 1563,
+      "name": "Style Identity Management"
+    },
+    {
+      "source_id": 1564,
+      "name": "Visual Bible Management"
+    },
+    {
+      "source_id": 1565,
+      "name": "Asset Management"
+    },
+    {
+      "source_id": 1566,
+      "name": "Version Control"
+    },
+    {
+      "source_id": 1567,
+      "name": "Quality Assurance"
+    },
+    {
+      "source_id": 1568,
+      "name": "Technical Validation"
+    },
+    {
+      "source_id": 1569,
+      "name": "Production Tracking"
+    },
+    {
+      "source_id": 1570,
+      "name": "Change Management"
+    },
+    {
+      "source_id": 1571,
+      "name": "Risk Management"
+    },
+    {
+      "source_id": 1572,
+      "name": "Dependency Management"
+    },
+    {
+      "source_id": 1573,
+      "name": "Feedback Management"
+    },
+    {
+      "source_id": 1574,
+      "name": "Approval Management"
+    },
+    {
+      "source_id": 1575,
+      "name": "Documentation Management"
+    },
+    {
+      "source_id": 1576,
+      "name": "Backup Management"
+    },
+    {
+      "source_id": 1577,
+      "name": "Performance Monitoring"
+    },
+    {
+      "source_id": 1578,
+      "name": "Cost Management"
+    },
+    {
+      "source_id": 1579,
+      "name": "Schedule Management"
+    },
+    {
+      "source_id": 1580,
+      "name": "Rights Management"
+    },
+    {
+      "source_id": 1581,
+      "name": "Data Integrity Management"
+    },
+    {
+      "source_id": 1582,
+      "name": "Production Knowledge Management"
+    },
+    {
+      "source_id": 1583,
+      "name": "Error Detection and Recovery"
+    },
+    {
+      "source_id": 1584,
+      "name": "Automated Regression Testing"
+    },
+    {
+      "source_id": 1585,
+      "name": "Production Reporting"
+    }
+  ],
+  "candidate_extensions": [
+    {
+      "source_id": 1586,
+      "name": "AI Provenance & Copyright Safety Management",
+      "status": "CAPTURED_CANDIDATE_NOT_CANONICAL"
+    },
+    {
+      "source_id": 1587,
+      "name": "Transmedia & Community Co-creation",
+      "status": "CAPTURED_CANDIDATE_NOT_CANONICAL"
+    },
+    {
+      "source_id": 1588,
+      "name": "Workload Balancing & Anti-Crunch Management",
+      "status": "CAPTURED_CANDIDATE_NOT_CANONICAL"
+    }
+  ],
+  "existing_cycle_context": {
+    "registry": "AAPS-MCR-REC-002",
+    "canonical": false,
+    "known_ids": [
+      "C11",
+      "C12",
+      "C13",
+      "C14",
+      "C16",
+      "C17",
+      "I74",
+      "I75",
+      "F28",
+      "F29"
+    ],
+    "new_cycle_ids_created": [],
+    "notes": [
+      "C12/C13/C14/C16/C17/I74/I75 are reconstructed from prior user-approved context; runtime implementation is UNKNOWN.",
+      "F28 is REGISTERED_REPORTED, not canonically verified.",
+      "F29 is PROPOSED only."
+    ]
+  },
+  "reuse_boundaries": [
+    {
+      "capability": "Project acceptance and validator",
+      "owner": "GENESIS G0-G7 and PRODUCTION_VALIDATOR.py",
+      "mode": "READ_ONLY_CONSUMPTION"
+    },
+    {
+      "capability": "Generic DAG mathematics",
+      "owner": "COMMONS TaskGraph",
+      "mode": "EXISTING_READ_ONLY_ADAPTER"
+    },
+    {
+      "capability": "Evidence integrity audit",
+      "owner": "POLYMATH OS",
+      "mode": "REUSE_CANDIDATE_AFTER_REVIEW"
+    },
+    {
+      "capability": "Human consent/communication",
+      "owner": "SINGULYAR",
+      "mode": "EXISTING_INTENT_ADAPTER; NOT_VISUAL_QA"
+    },
+    {
+      "capability": "Editorial interchange",
+      "owner": "OpenTimelineIO",
+      "mode": "ADAPTER_CANDIDATE"
+    },
+    {
+      "capability": "Scene interchange",
+      "owner": "OpenUSD",
+      "mode": "ADAPTER_CANDIDATE"
+    },
+    {
+      "capability": "Render execution",
+      "owner": "Flamenco/OpenCue",
+      "mode": "BACKEND_CANDIDATE"
+    },
+    {
+      "capability": "Durable orchestration",
+      "owner": "PROD-024 research candidates",
+      "mode": "NO_RUNTIME_SELECTED"
+    }
+  ],
+  "pilot_acceptance": [
+    "Every pilot work item maps to source item, target artifact and owner.",
+    "Every artifact has stable ID, version, content hash, producer and input lineage.",
+    "Published shot versions return to editorial timeline and timing mismatches are detected.",
+    "Character/style constraints and unresolved canon conflicts are not silently overwritten.",
+    "Shot actions and interactions required by the brief are visible in motion; static cards cannot pass as full animation.",
+    "Checks have unique IDs, methods, expected values/tolerances and evidence.",
+    "Automated PASS is not represented as human signoff.",
+    "Upstream changes trigger scoped impact analysis and relevant rechecks.",
+    "Actual cost, time, queue delay and iteration count are recorded.",
+    "Retries are safe and backup restore is tested.",
+    "Rights and security evidence is complete.",
+    "Delivery matches the declared Delivery Profile."
+  ],
+  "open_evidence": [
+    "Canonical Master Cycle Registry and original cycle specifications",
+    "Exact contracts for C12/C13/C14/C16/C17/I74/I75/F28",
+    "AAPS G01-G16 versus GENESIS G0-G7 authority crosswalk",
+    "Character model-sheet status and line-A/line-B visual canon conflicts",
+    "Measured ARL thresholds and iteration budgets",
+    "Tracking, orchestration, render and interchange backend selection",
+    "Current legal/platform requirements by jurisdiction and destination",
+    "Delivery Profile values by destination",
+    "Primary-source verification for every external claim in Part XI"
+  ]
+}
