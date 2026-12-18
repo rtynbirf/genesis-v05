@@ -42,3 +42,6 @@
 
 
 **AAPS-ADR-016 verification addendum (2026-12-18):** CI run [50264793989](https://github.com/rtynbirf/genesis-v05/actions/runs/50264793989) completed successfully on implementation commit `87e861e6a307b70b26b2f727f4b60b8e39536411`. The real manifest produced 3 product observations, 24 gate records, 57 evidence references, 45 unique present files and zero missing/empty references. Gate states and absent signoffs were preserved. This closes the clean-checkout verification criterion for the read-only snapshot only; it does not authorize production execution or approval.
+
+
+| AAPS-ADR-017 | 2026-12-18 | Treat the machine-readable MCR snapshot as a provenance-labelled reconstruction only. Enforce source Git-blob fingerprint, unique cycle IDs, valid edge endpoints, non-executable reconstructed contours, UNKNOWN implementation status, and explicit non-canonical/no-execution authority in CI. A validator pass proves snapshot integrity, not canonical truth. | AAPS-MI-013; `AAPS/registry/validate_cycle_registry.py`; six regression tests; workflow run [50267265934](https://github.com/rtynbirf/genesis-v05/actions/runs/50267265934). | Implemented and CI verified. Original registry discovery and field-level reconciliation remain open. |
