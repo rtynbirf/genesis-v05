@@ -23,7 +23,25 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.12'
-      - name: Install EP002 render dependencies\n        run: |\n          sudo apt-get update\n          sudo apt-get install -y ffmpeg fonts-dejavu-core\n          python -m pip install Pillow\n      - name: Render EP002 audiovisual animatic\n        run: python3 AAPS/integrations/genesis/build_ep002_animatic.py\n      - name: Upload EP002 audiovisual animatic\n        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02\n        with:\n          name: ep002-audiovisual-animatic\n          path: |\n            GENESIS/production/apo-chemu/assets/video/ep002/ep002_animatic_v1.mp4\n            GENESIS/production/apo-chemu/assets/video/ep002/ep002_animatic_audio_v1.wav\n            GENESIS/production/apo-chemu/assets/video/ep002/ep002_captions_ru_v1.srt\n            GENESIS/production/apo-chemu/assets/video/ep002/ep002_animatic_qc.json\n          if-no-files-found: error\n          retention-days: 30\n      - name: Validate production artifacts and roadmap metrics
+      - name: Install EP002 render dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+          python -m pip install Pillow
+      - name: Render EP002 audiovisual animatic
+        run: python3 AAPS/integrations/genesis/build_ep002_animatic.py
+      - name: Upload EP002 audiovisual animatic
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ep002-audiovisual-animatic
+          path: |
+            GENESIS/production/apo-chemu/assets/video/ep002/ep002_animatic_v1.mp4
+            GENESIS/production/apo-chemu/assets/video/ep002/ep002_animatic_audio_v1.wav
+            GENESIS/production/apo-chemu/assets/video/ep002/ep002_captions_ru_v1.srt
+            GENESIS/production/apo-chemu/assets/video/ep002/ep002_animatic_qc.json
+          if-no-files-found: error
+          retention-days: 30
+      - name: Validate production artifacts and roadmap metrics
         run: python3 GENESIS/production/apo-chemu/PRODUCTION_VALIDATOR.py
       - name: Validate gate evidence without requiring release completion
         shell: bash
