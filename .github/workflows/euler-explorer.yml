@@ -1,0 +1,31 @@
+name: Euler Explorer
+
+on:
+  pull_request:
+    paths:
+      - "GENESIS/production/apo-chemu/nauka_prompts_pack/screens/euler-explorer.html"
+      - "GENESIS/production/apo-chemu/nauka_prompts_pack/tests/euler-explorer-topology.test.cjs"
+      - ".github/workflows/euler-explorer.yml"
+  push:
+    branches:
+      - main
+      - genesis/nauka-euler-interactive-screen
+      - fix/euler-explorer-clean-pr49
+    paths:
+      - "GENESIS/production/apo-chemu/nauka_prompts_pack/screens/euler-explorer.html"
+      - "GENESIS/production/apo-chemu/nauka_prompts_pack/tests/euler-explorer-topology.test.cjs"
+      - ".github/workflows/euler-explorer.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  topology-and-accessibility-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate polyhedron topology and Euler characteristic
+        run: node --test GENESIS/production/apo-chemu/nauka_prompts_pack/tests/euler-explorer-topology.test.cjs
