@@ -1,0 +1,35 @@
+name: AAPS target production cycle blueprint validation
+
+on:
+  pull_request:
+    paths:
+      - "AAPS/architecture/target_production_cycle.v0.1.0.*"
+      - "AAPS/architecture/validate_target_production_cycle.py"
+      - "AAPS/architecture/test_validate_target_production_cycle.py"
+      - "AAPS/registry/aaps_cycle_registry_reconstruction.v0.1.0.json"
+      - ".github/workflows/aaps-target-production-cycle.yml"
+  push:
+    paths:
+      - "AAPS/architecture/target_production_cycle.v0.1.0.*"
+      - "AAPS/architecture/validate_target_production_cycle.py"
+      - "AAPS/architecture/test_validate_target_production_cycle.py"
+      - "AAPS/registry/aaps_cycle_registry_reconstruction.v0.1.0.json"
+      - ".github/workflows/aaps-target-production-cycle.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-target-blueprint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.11"
+      - name: Validate source preservation and non-executable authority
+        run: python AAPS/architecture/validate_target_production_cycle.py
+      - name: Run blueprint regression tests
+        working-directory: AAPS/architecture
+        run: python -m unittest test_validate_target_production_cycle -v
