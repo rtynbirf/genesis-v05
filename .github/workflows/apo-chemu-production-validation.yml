@@ -1,0 +1,45 @@
+name: А ПОЧЕМУ? — production validation
+
+on:
+  pull_request:
+    paths:
+      - 'GENESIS/production/apo-chemu/**'
+      - '.github/workflows/apo-chemu-production-validation.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'GENESIS/production/apo-chemu/**'
+      - '.github/workflows/apo-chemu-production-validation.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  production-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Validate production artifacts and roadmap metrics
+        run: python3 GENESIS/production/apo-chemu/PRODUCTION_VALIDATOR.py
+      - name: Validate gate evidence without requiring release completion
+        shell: bash
+        run: |
+          set +e
+          python3 GENESIS/production/apo-chemu/validate_pipeline.py 2>&1 | tee pipeline-validation.log
+          status=${PIPESTATUS[0]}
+          set -e
+          if [ "$status" -eq 2 ]; then
+            echo "Pipeline configuration is invalid."
+            exit 2
+          fi
+          if ! grep -q "Нарушений: 0" pipeline-validation.log; then
+            echo "Pipeline evidence/configuration violations found."
+            exit 1
+          fi
+          if [ "$status" -eq 1 ]; then
+            echo "Expected work-in-progress: one or more production gates are not yet PASS."
+          fi
