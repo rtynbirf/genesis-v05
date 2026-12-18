@@ -27,6 +27,12 @@ AAPS не является частью конкретного мультсер�
 | Evidence-Labelled Capability Reuse & Gap Disposition | [MI-012](research/AAPS-MI-012_evidence_labelled_capability_reuse_and_gap_disposition.md) · [machine-readable map](architecture/ecosystem_capability_reuse_map.v0.1.0.json) | Existing owners and no-duplicate boundaries mapped across GENESIS, COMMONS, POLYMATH OS, SINGULYAR and AAPS; new engines deferred until a verified gap exists |
 | SINGULYAR Human-Intent Adapter | [adapter](integrations/singulyar_intent_adapter.py) · [tests](integrations/test_singulyar_intent_adapter.py) · [workflow](../.github/workflows/aaps-singulyar-integration.yml) | Reuses SINGULYAR Contracts V1 envelope semantics for AAPS human-review requests; decisions are immutable, reviewer-bound, and cannot trigger transport or release |
 
+## Runtime readiness и границы реализации
+
+| Реестр | Назначение | Статус |
+|---|---|---|
+| [Research-to-Runtime Readiness](architecture/research_to_runtime_readiness.v0.1.0.json) | Разделяет исследовательские досье, существующих владельцев механизмов, reuse-кандидатов и реально подключённые адаптеры для NAR-022, WM-012/WLD-023, PROD-024 и Quality Intelligence | Evidence-labelled baseline; не канонический MCR и не разрешение на production execution |
+
 ## Архитектурные принципы
 
 1. **Одна система — отдельная область ответственности.** AAPS не смешивает собственную готовность с готовностью конкретного мультфильма или серии.
