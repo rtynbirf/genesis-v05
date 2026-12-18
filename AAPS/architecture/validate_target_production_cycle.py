@@ -37,17 +37,26 @@ def validate(data: dict, registry: dict) -> list[str]:
         if row.get("target_phase") not in phase_ids:
             errors.append(f"stage {row.get('source_stage')} maps to unknown target phase")
     cross = data.get("cross_cutting_processes", [])
-    ids = [row.get("source_id") for row in cross]
-    if ids != list(range(1561, 1586)):
-        errors.append("cross-cutting source IDs must preserve exact range 1561-1585")
-    if len(cross) != 25:
-        errors.append("exactly 25 source cross-cutting processes must be preserved")
+    cross_ids = [row.get("source_id") for row in cross]
+    if cross_ids != list(range(1561, 1586)) or len(cross) != 25:
+        errors.append("25 cross-cutting source IDs must preserve exact range 1561-1585")
     gates = data.get("gates", [])
-    gate_ids = [g.get("id") for g in gates]
+    gate_ids = [gate.get("id") for gate in gates]
     if gate_ids != [f"G{i:02d}" for i in range(1, 17)]:
         errors.append("source gate identities G01-G16 must be retained in order")
     if len(gate_ids) != len(set(gate_ids)):
         errors.append("gate IDs must be unique")
+    for gate in gates:
+        for field in ("accountable_role", "inputs", "acceptance_criteria", "outputs", "gate_class", "failure_action"):
+            if not gate.get(field):
+                errors.append(f"{gate.get('id')}: gate contract missing {field}")
+    crosswalk = data.get("genesis_gate_crosswalk", [])
+    if [row.get("id") for row in crosswalk] != [f"G{i}" for i in range(8)]:
+        errors.append("GENESIS G0-G7 crosswalk must preserve all eight source gates")
+    if len(data.get("failure_modes", [])) < 10:
+        errors.append("initial failure-mode catalogue must contain at least 10 entries")
+    if data.get("iteration_policy", {}).get("universal_numeric_limit") is not None:
+        errors.append("universal numeric iteration limit must remain unset until pilot evidence")
     if not {"CORE", "STANDARD", "FULL"}.issubset({p.get("id") for p in data.get("profiles", [])}):
         errors.append("CORE/STANDARD/FULL profiles are required")
     if not data.get("production_modes"):
@@ -75,7 +84,7 @@ def main() -> int:
     if errors:
         print("\n".join(f"ERROR: {e}" for e in errors), file=sys.stderr)
         return 1
-    print("VALID: P00-P09; 71 stages; G01-G16; 1585 source positions; 25 cross-cutting processes; canonical=false; execution=false")
+    print("VALID: P00-P09; 71 stages; G01-G16; GENESIS G0-G7; 1585 positions; 25 cross-cutting processes; 10 failure modes; canonical=false; execution=false")
     return 0
 
 if __name__ == "__main__":
