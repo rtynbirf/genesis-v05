@@ -184,6 +184,35 @@ The cycle is **dependency-driven, not a rigid waterfall**. Phases have a primary
 | P08 — Technology-specific branches | 2D, 3D, stop-motion, hybrid, VFX, motion capture, virtual production/real-time, AI-assisted or generative workflows. Select only applicable branches. | Branch-specific assets, capture data, simulations, renders, provenance and validation | A branch has its own inputs, outputs, risks, cost model and checks; it rejoins the shared editorial/evidence path. |
 | P09 — Continuous control plane | All 25 source cross-cutting processes run throughout P00–P08, with project-specific owners and metrics. | Live project state, event history, approvals, lineage, budgets, risks, reports and recoverable backups | No process is treated as a one-time late-stage checklist item. |
 
+### 4.1.1 Production graph and feedback loops
+
+```mermaid
+flowchart LR
+  P00["P00 Mandate & feasibility"] --> P01["P01 Research, concept & story"]
+  P01 --> P02["P02 Creative pre-production"]
+  P02 --> P03["P03 Assets & technical readiness"]
+  P02 --> P04["P04 Shot production"]
+  P03 --> P04
+  P04 --> P05["P05 Editorial & finishing"]
+  P05 --> P06["P06 Quality & audience acceptance"]
+  P06 --> P07["P07 Delivery, release & lifecycle"]
+  P08["P08 Selected technology branches"] -. "mode-specific inputs" .-> P03
+  P08 -. "mode-specific work" .-> P04
+  P09["P09 Continuous control plane"] -. "governance / evidence / resources" .-> P00
+  P09 -.-> P01
+  P09 -.-> P02
+  P09 -.-> P03
+  P09 -.-> P04
+  P09 -.-> P05
+  P09 -.-> P06
+  P09 -.-> P07
+  P06 -- "defect / retake" --> P04
+  P05 -- "story or timing change" --> P02
+  P04 -- "asset / rig defect" --> P03
+```
+
+This diagram shows the main path, not a mandatory waterfall. P03 and P04 may overlap under ARL/soft-gate conditions; P08 is selected per production mode; P09 is continuously active. Every feedback edge is recorded as a change/retake with impact analysis.
+
 ### 4.1 Critical sequence corrections
 
 - **Editorial is a production hub from animatic onward**, not a late stage that starts after all shots are complete. Every publish returns to the current edit for contextual review.
@@ -215,6 +244,7 @@ Each project selects one primary mode and any secondary modes:
 - stop-motion;
 - hybrid 2D/3D/live-action;
 - VFX-heavy / live-action integration;
+- motion capture;
 - real-time / virtual production;
 - AI-assisted / generative asset or video production;
 - episodic/series mode;
@@ -388,6 +418,29 @@ GENESIS G0–G7 are project-specific gates and retain their original owner and v
 
 **GENESIS rule preserved:** technical `PASS` means the source artifacts and self-checks exist; it does not replace the separately recorded human `signoff`. AAPS consumes the evidence and never writes or overrides GENESIS verdicts.
 
+### 8.1.3 Gate RACI — proposed accountable / responsible / consulted roles
+
+| Gate | A — one accountable decision owner | R — responsible execution | C — consulted specialists |
+|---|---|---|---|
+| G01 | Producer | Producer | Project Owner, Director, Rights/Legal Lead, Pipeline TD |
+| G02 | Director | Director | Showrunner, Story Lead, Science/Pedagogy Reviewer, Producer |
+| G03 | Art Director | Art Director | Director, Character Identity Owner, Style Identity Owner, Asset Supervisor |
+| G04 | Director | Director | Cinematography Lead, Editor, Art Director |
+| G05 | Director | Director | Editor, Story Lead, Sound Supervisor, Audience Research Lead |
+| G06 | Asset Supervisor | Asset Supervisor | Rigging Lead, Modeling Lead, Animation Supervisor, Rights/Legal Lead |
+| G07 | Animation Supervisor | Animation Supervisor | Layout Lead, Rigging Lead, Editor, Pipeline TD |
+| G08 | Director | Director | Animation Supervisor, Character Identity Owner, Editor |
+| G09 | VFX/FX Supervisor | VFX/FX Supervisor | Lighting Supervisor, Render Supervisor, Director |
+| G10 | Render Supervisor | Render Supervisor | Imaging Supervisor, Pipeline TD, Director |
+| G11 | Editor | Editor | Director, Showrunner, Producer, VFX Supervisor |
+| G12 | Sound Supervisor | Sound Supervisor | Director, Composer, Dialogue Editor, Rights/Legal Lead |
+| G13 | Director | Director | Producer, Editor, Sound Supervisor, Post Supervisor |
+| G14 | QC Lead | QC Lead | Independent Verifier, Science/Safety Reviewer, Rights/Legal Lead, Accessibility Lead, Domain Owners |
+| G15 | Delivery Lead | Delivery Lead | Producer, Localization Lead, Rights/Legal Lead, Platform Operations |
+| G16 | Project Owner | Project Owner | Producer, Release Manager, Rights/Legal Lead, Project Owner |
+
+Combining hats is permitted on small productions; silently having multiple A roles is not. The accountable person is named in each gate record and must have the authority for that decision.
+
 ### 8.2 Hard gates and soft gates
 
 - **Hard gates:** rights/consent clearance for use; safety; factual/science correctness where applicable; approved story/canon decisions; final master; release authorization. No bypass through proxy status.
@@ -520,6 +573,20 @@ Series mode adds a series bible, season/episode canon, reusable asset library, s
 ### 9.6 Marketing and community
 
 Marketing is a lifecycle workstream, not a final-only task: positioning and audience learning begin during development; approved teasers, devlogs, BTS and community feedback can be staged later. No unreleased/private material, child data or uncleared asset is exposed. Community co-creation is opt-in, moderated and rights-cleared.
+
+### 9.7 Quality-system meta-audit
+
+A QC catalogue is not trustworthy merely because it contains many checks. Each check has one stable ID and one versioned definition: domain, owner, method/tool version, expected result or tolerance, severity, applicability (asset/shot/sequence/master), evidence schema and failure action. Stages and gates reference the check ID; they do not restate a competing criterion.
+
+The quality system itself is audited:
+- independently recheck a sample of passed outputs;
+- track defects that escape to later gates/releases;
+- measure false-positive and false-negative behavior where measurable;
+- compare reviewer agreement on calibrated samples;
+- audit check changes and benchmark drift;
+- preserve `PASS`, `FAIL`, `INCONCLUSIVE`, `UNAVAILABLE` and `SKIPPED` as distinct outcomes.
+
+A skipped or unavailable check is a visible coverage gap, not a pass. GENESIS remains owner of its own G0–G7 verdicts; this meta-audit does not replace the GENESIS validator.
 
 ## 10. Technical pipeline and interchange policy
 
