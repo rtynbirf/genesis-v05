@@ -60,7 +60,7 @@ def build_plan(manifest: dict[str, Any], *, manifest_sha256: str) -> dict[str, A
             dependencies = list(GATES[:index])
             prerequisites_pass = all(gates[d]["status"] == "PASS" for d in dependencies)
             if status == "PASS" and not prerequisites_pass:
-                readiness = "SOURCE_CONTRACT_VIOLATION"
+                raise ContractError(f"{product_id}/{gate_id}: PASS bypasses upstream gate dependency")
             elif status == "PASS":
                 readiness = "TECHNICAL_GATE_PASSED"
             elif not prerequisites_pass:
