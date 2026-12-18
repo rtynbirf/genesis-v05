@@ -311,23 +311,27 @@ Then one of:
 
 Artifact approval is version- and hash-specific. A later edit never inherits approval automatically.
 
-## 7. Editorial spine, parallelism and shot lifecycle
+## 7. Multi-center coordination, temporal models and shot subgraphs
 
-### 7.1 Editorial spine
+### 7.1 No universal production center
 
-The editorial timeline is the shared temporal reference for sequence/shot IDs, timing, frame ranges, current published shot versions, dialogue, temp/final sound, notes and picture-lock state. It is updated throughout production.
+AAPS does not designate editorial, assets, story, animation, rendering or any department as the universal production hub. The coordination center is selected per objective and can change as the graph evolves.
 
-OpenTimelineIO is a strong interchange candidate for editorial structure because it represents timeline, tracks, clips, gaps, transitions, markers and metadata while referencing external media rather than embedding it. It is an interchange contract candidate, not a mandate to replace the chosen editor.
+For sequence-based screen animation, a temporal/sequence model is often an important capability: it can coordinate sequence IDs, shot IDs, timing, frame ranges, dialogue, sound cues, current shot versions and picture-lock decisions. That does not make editorial the center of every production or the owner of all production state. A standalone character test, interactive experience, procedural world, real-time installation or sound-led work may have a different primary coordination model.
 
-### 7.2 Shot lifecycle
+OpenTimelineIO may be evaluated as one interchange adapter for editorial structure. It is not a mandate to replace the selected editor, nor the system's universal source of truth.
 
-`BRIEFED → LAYOUT → BLOCKING → ANIMATION_REVIEW → POLISH → FX/LIGHTING → RENDER → SHOT_QC → EDITORIAL_REVIEW → APPROVED_FOR_CUT`
+### 7.2 Shot lifecycle as a task-specific subgraph
 
-A shot may return to an earlier state only with a review note, root cause, owner and impact analysis. Editorial review occurs in the full sequence context, not only in isolation.
+For a conventional character-animation shot, one possible state path is:
 
-Each shot brief defines:
+`BRIEFED → LAYOUT → BLOCKING → ANIMATION_REVIEW → POLISH → FX/LIGHTING → RENDER → SHOT_QC → CONTEXT_REVIEW → APPROVED_FOR_USE`
+
+This is a candidate subgraph, not a mandatory serial recipe. Layout, rig/asset work, audio preparation, FX tests and other dependencies may be concurrent. A shot may skip inapplicable nodes, add specialized nodes, fork alternatives or return to an earlier node. The exact graph is generated from the shot brief, selected production mode and available capabilities.
+
+A shot brief defines:
 - story beat and intended audience effect;
-- composition/camera and timing;
+- composition/camera and timing where relevant;
 - character/asset identities and style constraints;
 - required actions, contacts, reactions and interaction;
 - sound/dialogue cues and lip-sync mode;
@@ -337,13 +341,15 @@ Each shot brief defines:
 
 **Fully animated shot acceptance:** the output must visibly realize the actions and interactions required by its brief across the shot's frame range. Where the brief calls for acting or interaction, static cards, isolated poses or a slideshow cannot pass as completed animation. Body mechanics, contact, reaction, facial performance, continuity and polish are checked according to the shot's actual demands; there is no universal screen-time percentage that replaces a director-authored brief.
 
-### 7.3 Dailies and turnover
+### 7.3 Contextual reviews and turnover events
 
-Every shot publish carries a turnover package: shot ID, editorial frame range, audio reference, current animatic/brief version, asset versions, camera/layout, current review notes, dependencies and next task. Dailies are a recurring review event with decisions and retake IDs, not an informal chat.
+A review is an event attached to an artifact version and its intended context, not a mandatory department ceremony. A shot review may show the shot alone, in sequence, with sound, with neighboring shots, against the visual bible or in a technical diagnostic view. The reviewer sees the context required for the decision.
 
-### 7.4 Parallel work and soft readiness
+A turnover package may include: shot ID, current frame range, audio reference, current brief/animatic version, asset versions, camera/layout, review notes, dependencies and next task. Its exact contents are consumer-driven; do not require irrelevant fields or omit a required dependency.
 
-Assets and shots may proceed with proxies when a downstream task can safely work with them. Use Asset Readiness Levels as proposed:
+### 7.4 Parallel readiness and bounded proxies
+
+Assets and shots may proceed with proxies when a downstream task can safely work with them. Use Asset Readiness Levels as a proposed vocabulary:
 
 - ARL-1 — concept/reference only;
 - ARL-2 — proxy/blocking-safe;
@@ -351,7 +357,7 @@ Assets and shots may proceed with proxies when a downstream task can safely work
 - ARL-4 — production-ready for approved downstream work;
 - ARL-5 — final/published and validated.
 
-These labels are calibrated in the pilot. A task declares the minimum ARL it accepts. A proxy cannot silently be promoted to final, and an asset change triggers dependency recheck.
+These labels and thresholds are calibrated in the pilot. A task declares the minimum readiness it accepts. A proxy cannot silently be promoted to final, and an asset change triggers dependency recheck only for affected consumers unless broader impact is demonstrated.
 
 ## 8. Gates, approvals and iteration loops
 
