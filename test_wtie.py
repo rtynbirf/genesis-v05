@@ -533,10 +533,7 @@ class TestWTIE(unittest.TestCase):
 
 
     def test_ed25519_witness_verifies_checkpoint_and_detects_rewritten_history(self):
-        try:
-            from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
-        except ImportError:
-            self.skipTest("cryptography package unavailable")
+        from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             ledger = root / "decisions.jsonl"
