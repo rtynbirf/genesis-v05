@@ -226,11 +226,15 @@ try:
     for line in cue.splitlines():
         if re.match(r"^\\| E3-S[0-9]+-[0-9]+ \\|", line):
             cols = [part.strip() for part in line.split("|")]
-            match = re.search(r"«([^»]*)»", cols[4])
+            if len(cols) < 5:
+                continue
+            raw_text = cols[4]
+            match = re.search(r"«([^»]*)»", raw_text)
+            cue_text = match.group(1) if match else raw_text
             cue_rows[cols[1]] = {
                 "scene": int(cols[2]),
                 "performer": cols[3],
-                "text": match.group(1) if match else None,
+                "text": cue_text,
             }
     manifest_rows = {x.get("cue_id"): x for x in items}
     content_aligned = all(
