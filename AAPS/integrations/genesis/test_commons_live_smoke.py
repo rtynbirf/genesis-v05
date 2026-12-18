@@ -1,5 +1,7 @@
 """Smoke test against the pinned, real COMMONS package (not a fake)."""
-import unittest
+import unittest, sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from commons_taskgraph_adapter import build_task_graph
 
 class CommonsLiveSmoke(unittest.TestCase):
