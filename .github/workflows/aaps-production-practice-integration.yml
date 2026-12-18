@@ -1,0 +1,21 @@
+name: AAPS production practice integration contract
+on:
+  pull_request:
+    paths: ['AAPS/architecture/PRODUCTION_PRACTICE_INTEGRATION_v0.1.0.md','AAPS/registry/validate_production_practice_integration.py','AAPS/registry/test_production_practice_integration.py','.github/workflows/aaps-production-practice-integration.yml']
+  push:
+    branches: [main]
+    paths: ['AAPS/architecture/PRODUCTION_PRACTICE_INTEGRATION_v0.1.0.md','AAPS/registry/validate_production_practice_integration.py','AAPS/registry/test_production_practice_integration.py','.github/workflows/aaps-production-practice-integration.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - run: |
+          python AAPS/registry/validate_production_practice_integration.py
+          python -m unittest discover -s AAPS/registry -p 'test_production_practice_integration.py' -v
