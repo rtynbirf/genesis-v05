@@ -12,7 +12,7 @@
     "source_basis",
     "profiles",
     "production_modes",
-    "phases",
+    "domains",
     "stage_catalogue",
     "gates",
     "cross_cutting_processes",
@@ -57,7 +57,7 @@
         }
       }
     },
-    "phases": {
+    "domains": {
       "type": "array",
       "minItems": 10,
       "maxItems": 10
@@ -71,7 +71,7 @@
         "required": [
           "source_stage",
           "title",
-          "target_phase"
+          "target_domain"
         ],
         "properties": {
           "source_stage": {
@@ -83,7 +83,7 @@
             "type": "string",
             "minLength": 1
           },
-          "target_phase": {
+          "target_domain": {
             "type": "string",
             "pattern": "^P[0-9]{2}$"
           }
