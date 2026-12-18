@@ -52,6 +52,23 @@ def validate_inventory(data):
             errors.append(f"{p}: reported registration must retain chat provenance")
         if cycle.get("specification") != "UNKNOWN" and cycle.get("contract_maturity") != "RECOVERED":
             errors.append(f"{p}: specification locator requires RECOVERED maturity")
+    # Dossier locators must resolve inside this checkout; a valid-looking JSON
+    # record must not point at a missing or path-traversing evidence file.
+    repo_root = Path(__file__).resolve().parents[2]
+    for i, cycle in enumerate(cycles):
+        if not isinstance(cycle, dict):
+            continue
+        dossier = cycle.get("dossier")
+        if isinstance(dossier, str) and dossier.strip():
+            candidate = (repo_root / dossier).resolve()
+            try:
+                candidate.relative_to(repo_root)
+            except ValueError:
+                errors.append(f"cycles[{i}].dossier escapes repository root")
+            else:
+                if not candidate.is_file():
+                    errors.append(f"cycles[{i}].dossier does not exist: {dossier}")
+
     edges = data.get("dependency_edges")
     if not isinstance(edges, list):
         return errors + ["dependency_edges must be an array"]
@@ -73,6 +90,27 @@ def validate_inventory(data):
             errors.append(f"{p}: edge contract must remain UNKNOWN")
         if edge.get("evidence_class") != "RECONSTRUCTED":
             errors.append(f"{p}: edge evidence must remain RECONSTRUCTED")
+    # Reconstructed edges are not executable, but a cycle in the claimed
+    # dependency contour is still a data-quality defect worth surfacing.
+    adjacency = {node: [] for node in ids}
+    for edge in edges:
+        if isinstance(edge, dict) and edge.get("from") in ids and edge.get("to") in ids:
+            adjacency[edge["from"]].append(edge["to"])
+    visiting, visited = set(), set()
+    def visit(node):
+        if node in visiting:
+            return True
+        if node in visited:
+            return False
+        visiting.add(node)
+        for child in adjacency[node]:
+            if visit(child):
+                return True
+        visiting.remove(node)
+        visited.add(node)
+        return False
+    if any(visit(node) for node in adjacency if node not in visited):
+        errors.append("dependency_edges contain a directed cycle")
     return errors
 
 def main():
