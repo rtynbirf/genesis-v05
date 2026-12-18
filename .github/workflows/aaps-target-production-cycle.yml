@@ -3,6 +3,10 @@ name: AAPS target production cycle blueprint validation
 on:
   pull_request:
     paths:
+      - "AAPS/architecture/validate_review_candidate_register.py"
+      - "AAPS/architecture/test_review_candidate_register.py"
+      - "AAPS/research/review_candidate_register.v0.1.0.jsonl"
+      - "AAPS/research/review_candidate_register.v0.1.0.manifest.json"
       - "AAPS/architecture/target_production_cycle.v0.1.0.*"
       - "AAPS/architecture/target_production_cycle.schema.v0.1.0.json"
       - "AAPS/architecture/validate_target_production_cycle.py"
@@ -15,6 +19,10 @@ on:
       - ".github/workflows/aaps-target-production-cycle.yml"
   push:
     paths:
+      - "AAPS/architecture/validate_review_candidate_register.py"
+      - "AAPS/architecture/test_review_candidate_register.py"
+      - "AAPS/research/review_candidate_register.v0.1.0.jsonl"
+      - "AAPS/research/review_candidate_register.v0.1.0.manifest.json"
       - "AAPS/architecture/validate_source_position_registry.py"
       - "AAPS/architecture/test_source_position_registry.py"
       - "AAPS/source/production_position_registry.v0.1.0.jsonl"
@@ -42,6 +50,8 @@ jobs:
         run: python AAPS/architecture/validate_target_production_cycle.py
       - name: Validate all 1,585 source positions against immutable source
         run: python AAPS/architecture/validate_source_position_registry.py
-      - name: Run blueprint and source-registry regression tests
+      - name: Validate enumerated critique and recommendation occurrences
+        run: python AAPS/architecture/validate_review_candidate_register.py
+      - name: Run blueprint, source and review regression tests
         working-directory: AAPS/architecture
-        run: python -m unittest test_validate_target_production_cycle test_source_position_registry -v
+        run: python -m unittest test_validate_target_production_cycle test_source_position_registry test_review_candidate_register -v
