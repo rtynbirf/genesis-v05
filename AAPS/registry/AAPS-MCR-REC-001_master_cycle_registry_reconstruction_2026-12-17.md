@@ -33,6 +33,7 @@ This snapshot restores those decisions to the repository so that they are not co
 | I75 | Style Identity Management | 1.0 | ACCEPTED / LOCKED | Critical; Automated + Human Approval | Owns versioned Style Identity Package and visual-language/style compliance constraints | User-approved; six architectural rules accepted |
 | F28 | Layout & Scene Blocking Engine | 1.0 | REGISTERED (reported) | L3; execution with human approval | Layout, environment/character/prop/camera placement, blocking and continuity validation | Prior registry update reported REGISTERED; verify canonical record |
 | F29 | Character Animation Engine | 1.0 | PROPOSED NEXT | UNKNOWN | Character animation following approved layout/blocking | Named as next cycle after F28; no acceptance evidence |
+| F30 | Facial Animation Engine | 1.0 | PROPOSED (chat-authored draft) | Critical; autonomous execution + human approval (proposed) | Facial expression, gaze, brows, eyelids, blinks, jaw and base-mouth animation; excludes final dialogue lip-sync | Draft recorded in AAPS/cycles; not accepted, canonical or executable |
 
 ## 4. Accepted architecture and dependency contour
 
