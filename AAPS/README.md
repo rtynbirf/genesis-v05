@@ -63,6 +63,7 @@ AAPS не является частью конкретного мультсер�
 | GENESIS Adapter Contract Hardening | [adapter](integrations/genesis/read_only_adapter.py) · [tests](integrations/genesis/test_read_only_adapter.py) | Strict validation for source refs, rules, gate namespace/status and optional metadata; read-only boundary retained; regression coverage added |
 | COMMONS TaskGraph Read-only Bridge | [adapter](integrations/commons_taskgraph_adapter.py) · [tests](integrations/test_commons_taskgraph_adapter.py) · [pinned dependency](integrations/commons-requirements.txt) | Translates explicit AAPS DAG inputs to COMMONS TaskGraph API pinned at `7e2020a`; deterministic topological validation; rejects unknown nodes, duplicate IDs/edges and cycles; no execution or run-history writes |
 | COMMONS Runtime Integration CI | [workflow](../.github/workflows/aaps-commons-integration.yml) | Installs the pinned upstream commit and runs adapter tests against the real `taskgraph` package, in addition to isolated contract fakes |
+| Quality Intelligence Reuse & Coverage Audit (Wave 10) | [AAPS-MI-010](research/AAPS-MI-010_quality_intelligence_reuse_coverage_audit.md) · [machine-readable coverage](architecture/quality_capability_coverage.v0.1.0.json) | Reuses GENESIS G0–G7/validator, POLYMATH proven-audit/evidence and SINGULYAR consent transport; identifies only unverified gaps; no duplicate QA engine |
 
 ## Связь с существующей архитектурой
 
