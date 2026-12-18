@@ -1,4 +1,5 @@
 import unittest
+import hashlib
 
 from AAPS.integrations.genesis.quality_evidence_adapter import (
     QualityEvidenceError, parse_quality_report,
