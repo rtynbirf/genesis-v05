@@ -1,0 +1,144 @@
+{
+  "schema": "aaps.genesis-cycle-artifact-reconciliation",
+  "schema_version": "0.1.0",
+  "audit_id": "AAPS-MI-015",
+  "created_at": "2026-12-18",
+  "source_ref": "main",
+  "status": "fingerprinted_read_only_mapping",
+  "authority": {
+    "artifact_owner": "GENESIS",
+    "AAPS_role": "read_only_inventory_and_impact_analysis",
+    "cycle_contracts": "not_recovered_or_approved",
+    "execution_authority": false
+  },
+  "records": [
+    {
+      "artifact_id": "ep002.claims",
+      "path": "GENESIS/production/apo-chemu/episodes/apo-chemu-002.json",
+      "git_blob_sha": "cd7bd345efff0002c8eef4cf367762807f8c0918",
+      "candidate_domain": "NAR-022",
+      "evidence": "story facts, science claims and boundaries",
+      "mapping_status": "CANDIDATE_NOT_CANONICAL"
+    },
+    {
+      "artifact_id": "ep002.screenplay",
+      "path": "GENESIS/production/apo-chemu/EPISODE_002_SCREENPLAY.md",
+      "git_blob_sha": "d7998451d4c14601c135fad4facf99f64b389a0e",
+      "candidate_domain": "NAR-022",
+      "evidence": "causal scene order, editorial lock and continuity",
+      "mapping_status": "CANDIDATE_NOT_CANONICAL"
+    },
+    {
+      "artifact_id": "ep002.storyboard",
+      "path": "GENESIS/production/apo-chemu/EPISODE_002_STORYBOARD.md",
+      "git_blob_sha": "e740215b9a95871eabbf23d80051a27c9e9c481d",
+      "candidate_domain": "C14",
+      "evidence": "shot composition, camera, action and timing",
+      "mapping_status": "CANDIDATE_NOT_CANONICAL"
+    },
+    {
+      "artifact_id": "ep002.safety",
+      "path": "GENESIS/production/apo-chemu/EPISODE_002_SAFETY_CARD.md",
+      "git_blob_sha": "c36a2f15019ffd4a9cda5646e920d9eddf4501f2",
+      "candidate_domain": "SAFE/G1",
+      "evidence": "adult-operated experiment constraints and risk mitigations",
+      "mapping_status": "CANDIDATE_NOT_CANONICAL"
+    },
+    {
+      "artifact_id": "ep002.science",
+      "path": "GENESIS/production/apo-chemu/EPISODE_002_SCIENCE_CARD.md",
+      "git_blob_sha": "a37ba60995fc32f4cecadaaf70150d104f69eeda",
+      "candidate_domain": "SCIENCE/G0",
+      "evidence": "scientific claims, evidence and review boundaries",
+      "mapping_status": "CANDIDATE_NOT_CANONICAL"
+    },
+    {
+      "artifact_id": "ep002.release-manifest",
+      "path": "GENESIS/production/apo-chemu/PILOT_002_RELEASE_MANIFEST.json",
+      "git_blob_sha": "0896b8c2267a8abbda0513380df6aa1feca77bf9",
+      "candidate_domain": "PROD-024",
+      "evidence": "production draft lineage; not a release acceptance",
+      "mapping_status": "CANDIDATE_NOT_CANONICAL"
+    },
+    {
+      "artifact_id": "ep003.claims",
+      "path": "GENESIS/production/apo-chemu/episodes/apo-chemu-003.json",
+      "git_blob_sha": "4e77d95a819afa8b63a87028145e975295b37596",
+      "candidate_domain": "NAR-022",
+      "evidence": "episode identity, learning goal and scientific claims",
+      "mapping_status": "CANDIDATE_NOT_CANONICAL"
+    },
+    {
+      "artifact_id": "ep003.screenplay",
+      "path": "GENESIS/production/apo-chemu/EPISODE_003_SCREENPLAY_v1.md",
+      "git_blob_sha": "4395ead919d8009652e252d33f9d6d147e88c034",
+      "candidate_domain": "NAR-022",
+      "evidence": "dramaturgical contract and causal scene order",
+      "mapping_status": "CANDIDATE_NOT_CANONICAL"
+    },
+    {
+      "artifact_id": "ep003.storyboard",
+      "path": "GENESIS/production/apo-chemu/EPISODE_003_STORYBOARD.md",
+      "git_blob_sha": "1db05dad7193fc8012ef23bc210e218160dd1603",
+      "candidate_domain": "C14",
+      "evidence": "G3 shot breakdown, vertical safe area and visual model rules",
+      "mapping_status": "CANDIDATE_NOT_CANONICAL"
+    },
+    {
+      "artifact_id": "ep003.safety",
+      "path": "GENESIS/production/apo-chemu/EPISODE_003_SAFETY_CARD.md",
+      "git_blob_sha": "b00f7028f084181bb82d9fe4a91aab688387d800",
+      "candidate_domain": "SAFE/G1",
+      "evidence": "prism and sunset observation safety constraints",
+      "mapping_status": "CANDIDATE_NOT_CANONICAL"
+    },
+    {
+      "artifact_id": "ep003.science",
+      "path": "GENESIS/production/apo-chemu/EPISODE_003_SCIENCE_CARD.md",
+      "git_blob_sha": "85ebaa0e08a5c0698e99e8c4f445306ad8d844af",
+      "candidate_domain": "SCIENCE/G0",
+      "evidence": "Rayleigh scattering claims and open ZAM-007",
+      "mapping_status": "CANDIDATE_NOT_CANONICAL"
+    },
+    {
+      "artifact_id": "ep003.wardrobe",
+      "path": "GENESIS/production/apo-chemu/EPISODE_003_WARDROBE_BREAKDOWN.md",
+      "git_blob_sha": "fdcaabd1e99dbd593c7f46e229a04b50b8e5b015",
+      "candidate_domain": "I74",
+      "evidence": "character wardrobe continuity and temporary states",
+      "mapping_status": "CANDIDATE_NOT_CANONICAL"
+    }
+  ],
+  "findings": [
+    {
+      "id": "EP002-STATUS",
+      "severity": "HIGH",
+      "finding": "EP002 screenplay explicitly says scientific/safety/directorial acceptance is pending and sign-off is absent. Its G0/G1 cards are pipeline evidence, not final expert approval.",
+      "action": "Preserve pending sign-off; do not mark episode production-ready."
+    },
+    {
+      "id": "EP003-STATUS",
+      "severity": "HIGH",
+      "finding": "EP003 screenplay is a draft for science, safety and director acceptance; science card explicitly requires final science-editor sign-off; science claim ZAM-007 remains OPEN.",
+      "action": "Keep draft status; ZAM-007 cannot be represented as resolved."
+    },
+    {
+      "id": "EP003-VISUAL",
+      "severity": "MEDIUM",
+      "finding": "EP003 storyboard and wardrobe breakdown explicitly describe model sheets as PROPOSED / no visual references, while per-character metadata for Tim and Mira says approved under VISUAL_CANON_v1.",
+      "action": "Retain asset-level provenance and flag per-asset status reconciliation; do not infer a blanket cast approval."
+    },
+    {
+      "id": "EP002-CONTINUITY",
+      "severity": "INFO",
+      "finding": "EP002 screenplay references EP003 science card and the next-episode hook; EP003 screenplay confirms the hook continuation. This is a concrete cross-episode dependency.",
+      "action": "Preserve explicit predecessor/successor edges in episode continuity data."
+    }
+  ],
+  "non_inferences": [
+    "AAPS domain labels are candidate mapping labels, not recovered canonical cycle IDs/contracts.",
+    "G0/G1/G3 are GENESIS production gates, not AAPS cycle IDs.",
+    "A production draft or pipeline PASS is not human acceptance.",
+    "No GENESIS source files were changed."
+  ]
+}
