@@ -104,3 +104,19 @@ Gate states were preserved, not reclassified:
 - apo-chemu-003: 4 PASS, 4 NOT_STARTED
 
 The unified snapshot command completed successfully after the adapter tests, normalization and evidence audit. No source mutation or human approval was performed.
+
+
+## 7. CI artifact publication — 2026-12-18
+
+The unified snapshot is now published as a run-scoped GitHub Actions artifact after all read-only checks pass.
+
+- Workflow commit: `846c789564d4bdecb6ed504cb35e570498f63729`
+- CI run: [50265428925](https://github.com/rtynbirf/genesis-v05/actions/runs/50265428925) — **success**
+- Artifact: `aaps-genesis-snapshot-846c789564d4bdecb6ed504cb35e570498f63729`
+- Artifact ID: `17211538755`
+- Size: `7,653 bytes`
+- GitHub artifact digest: `sha256:a1f25c99f9d41cef790c5866ed727445b1bab51e4954e2e7294d7cc07c8ac0b3`
+- Retention: 30 days
+- Upload action pinned to commit `65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08`.
+
+This makes the exact read-only integration result retrievable after CI. The artifact is not a release package, does not confer approval, and expires according to the configured retention policy.
