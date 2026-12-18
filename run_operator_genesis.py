@@ -51,7 +51,7 @@ def category_rules(f: dict) -> dict:
 
 
 def main(out: str = "operator_genesis_run.json") -> dict:
-    findings = json.load(open(Path(__file__).parent / "data" / "genesis-v04.json", encoding="utf-8"))
+    findings = json.loads((Path(__file__).parent / "data" / "genesis-v04.json").read_text(encoding="utf-8"))
     budget = Budget(max_rules=24)
     c = GenesisCompiler(budget=budget)
     init = {"identity": "PID1", "origin": ["forge-2026-11-28"], "history": [],
