@@ -49,8 +49,15 @@ def render(rows,out):
         renderer.run_render(args,dubs)
         if not dest.exists() or dest.stat().st_size==0: raise RuntimeError(f"empty render: {r['shot_id']}")
     manifest={"episode_id":"GEN-APO-001","fps":FPS,"duration_seconds":260,"total_frames":6500,"shots":rows}
-    (out/"shot_manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    print(f"RENDERED {len(rows)} shots; manifest={out/'shot_manifest.json'}",flush=True)
+    (out/"shot_manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+    concat=out/"concat.txt"
+    concat.write_text("".join("file '"+str(out/(r["shot_id"]+".mp4"))+"'\\n" for r in rows),encoding="utf-8")
+    frames=renderer.REL/"_frames_part.mp4"
+    subprocess.run(["ffmpeg","-hide_banner","-loglevel","error","-y","-f","concat","-safe","0","-i",str(concat),"-c","copy",str(frames)],check=True)
+    renderer.build_srt(dubs)
+    renderer.run_mux()
+    renderer.run_qc()
+    print(f"RENDERED + CONFORMED + QC: {len(rows)} shots; master={renderer.REL/'ep001_master_16x9_v1.mp4'}",flush=True)
 
 def main():
     ap=argparse.ArgumentParser()
