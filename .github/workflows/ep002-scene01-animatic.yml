@@ -7,6 +7,7 @@ on:
       - 'GENESIS/production/apo-chemu/assets/audio/ep002/**'
       - 'GENESIS/production/apo-chemu/assets/visual/ep002/**'
       - 'GENESIS/production/apo-chemu/tools/build_ep002_scene01_animatic.py'
+      - 'GENESIS/production/apo-chemu/tools/render_ep002_character_shot.py'
       - '.github/workflows/ep002-scene01-animatic.yml'
 permissions:
   contents: read
@@ -26,6 +27,19 @@ jobs:
           python GENESIS/production/apo-chemu/tools/build_ep002_scene01_animatic.py \
             --output /tmp/ep002_scene01_animatic_v001.mp4 \
             --report /tmp/ep002_scene01_animatic_v001_ffprobe.json
+      - name: Render real character animation shot 002-01-02
+        run: |
+          python GENESIS/production/apo-chemu/tools/render_ep002_character_shot.py \
+            --output /tmp/ep002_002-01-02_character_animation_v001.mp4 \
+            --report /tmp/ep002_002-01-02_character_animation_v001_qc.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ep002-character-shot-002-01-02-v001
+          path: |
+            /tmp/ep002_002-01-02_character_animation_v001.mp4
+            /tmp/ep002_002-01-02_character_animation_v001_qc.json
+          if-no-files-found: error
+          retention-days: 30
       - uses: actions/upload-artifact@v4
         with:
           name: ep002-scene01-animatic-v001
