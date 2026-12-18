@@ -155,3 +155,22 @@ EPF пока является архитектурным описанием, а 
 
 ---
 **Evidence boundary:** repository files and GitHub API observations named above; PR/CI states are tied to the exact SHA and run IDs stated in this document. This report does not authorize production writes, release, approval or task execution.
+
+
+## 9. Progress addendum — full enumerated critique assessment (2026-12-18)
+
+After the audit snapshot above, the append-only semantic assessment ledger was extended from 55 to **215 unique assessments**, covering every ID in `review_candidate_register.v0.1.0.jsonl` (215 source candidates; no missing or extra IDs on comparison).
+
+| Disposition | Count |
+|---|---:|
+| retain | 105 |
+| transform | 60 |
+| test | 25 |
+| defer | 17 |
+| not selected for this use case | 8 |
+
+All 215 entries retain `NOT_IMPLEMENTED_BY_THIS_ASSESSMENT` and `ASSESSMENT_PROPOSAL_ONLY`; this is complete first-pass decision coverage, not implementation, canonical approval or production execution. Compound source prose may still need finer semantic atomization, explicit links among repeated/conflicting candidates, and bounded validation pilots. The original source candidate register and the historical counts in sections 2 and 4 are preserved as observations from the earlier audit snapshot.
+
+The ledger is validated structurally against the source candidate IDs by `AAPS/architecture/validate_review_assessment_ledger.py`, with regression tests in `test_review_assessment_ledger.py`; the AAPS target-production workflow invokes both. On current PR HEAD `962e1c0de28334da25c19163ba6df39be26e9d40`, GitHub Actions returned `action_required` for runs [50354695665](https://github.com/rtynbirf/genesis-v05/actions/runs/50354695665) and [50354695641](https://github.com/rtynbirf/genesis-v05/actions/runs/50354695641); both returned no jobs. Therefore no fresh CI PASS is claimed for this HEAD. The PR remains open, unmerged and mergeable.
+
+The real-animation gap identified in this audit remains unchanged by the assessment ledger: source review is now fully dispositioned, but no character-animation pilot is thereby produced or verified. The next proof must be an actual rendered animated scene with character performance, interaction and continuity, not a renamed animatic or still-image zoom/pan assembly.
