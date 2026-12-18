@@ -1,7 +1,7 @@
 # AAPS-MI-019 — SINGULYAR Human Review Draft Adapter
 
 **Date:** 2026-12-18  
-**Status:** IMPLEMENTED / CI VERIFICATION PENDING  
+**Status:** IMPLEMENTED / CI PASSED  
 **Donor:** `rtynbirf/singulyar@rumu` — `ПАКЕТ_v0.1`  
 **Scope:** deterministic local mapping only
 
@@ -32,14 +32,16 @@ The mapping follows the recovered `singulyar.object.v0.1` schema: required envel
 
 This is a domain mapping proposal, not an owner-approved live adapter. It does not claim cryptographic security, durable consent, transport availability, or production readiness.
 
-## 4. Tests
+## 4. Tests — PASSED
 
-Nine unit tests cover valid mapping, UTC normalization, missing consent, PASS-vs-approval separation, schema rejection, missing recipient, timezone-naive timestamps, invalid review state, malformed evidence and deterministic output. CI has a dedicated discovery step for this integration.
+Nine unit tests cover valid mapping, UTC normalization, missing consent, PASS-vs-approval separation, schema rejection, missing recipient, timezone-naive timestamps, invalid review state, malformed evidence and deterministic output.
+
+GitHub Actions run [50232046834](https://github.com/rtynbirf/genesis-v05/actions/runs/50232046834) completed SUCCESS on HEAD `a0ef2c379c0cccdfd2e57353fe0c5e46ec8d94d8`. The `registry-tooling` job confirms successful COMMONS fetch, registry validation, AAPS tests, GENESIS tests, the dedicated SINGULYAR adapter test step, and compile.
 
 ## 5. Next gates
 
-1. Run corrected GitHub Actions on this commit.
-2. Add a formal AAPS review-event JSON Schema and validate compatibility against the pinned donor schema.
+1. **Completed:** corrected GitHub Actions verification for the mapper and full registry workflow.
+2. **Completed:** added the formal AAPS review-event JSON Schema.
 3. Obtain SINGULYAR owner approval for the mapping and adapter version.
 4. Design explicit per-object consent UX and persistence outside this mapper.
 5. Security-review transport implementation before any live send.
