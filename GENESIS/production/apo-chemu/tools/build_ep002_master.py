@@ -7,6 +7,7 @@ animated bubble/film-interference graphics, and hard-cut scene editing.
 """
 from __future__ import annotations
 import argparse, json, math, os, shutil, subprocess, sys
+from functools import lru_cache
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
@@ -69,9 +70,11 @@ def load_art():
         if x+1<w: q.append((x+1,y))
         if y: q.append((x,y-1))
         if y+1<h: q.append((x,y+1))
+    im.thumbnail((900,430),Image.Resampling.LANCZOS)
     return im
 
-def bg(scene,t):
+@lru_cache(maxsize=16)
+def bg(scene):
     palettes={
       "bubble":((95,164,188),(30,91,112)),
       "question":((105,171,168),(43,111,103)),
@@ -83,15 +86,14 @@ def bg(scene,t):
       "mission":((81,150,184),(25,77,119)),
       "endcard":((34,85,110),(13,39,62))}
     top,bot=palettes[scene]
-    im=Image.new("RGB",(W,H)); p=im.load()
+    grad=Image.new("RGB",(1,H)); gp=grad.load()
     for y in range(H):
-      u=y/(H-1)
-      c=tuple(int(top[k]*(1-u)+bot[k]*u) for k in range(3))
-      for x in range(W): p[x,y]=c
+      u=y/(H-1); gp[0,y]=tuple(int(top[k]*(1-u)+bot[k]*u) for k in range(3))
+    im=grad.resize((W,H),Image.Resampling.BILINEAR)
     d=ImageDraw.Draw(im,"RGBA")
     # Garden silhouettes / soft bokeh, kept calm and low-contrast.
     for i in range(8):
-      x=(i*197+int(t*9))%(W+120)-60
+      x=(i*197+70)%(W+120)-60
       y=90+(i*83)%300
       d.ellipse((x-35,y-35,x+35,y+35),fill=(196,231,220,18))
     d.rectangle((0,600,W,720),fill=(26,72,67,110))
@@ -107,7 +109,7 @@ def frame(art,n):
     t=n/FPS
     scene=next(s for s in SCENES if s[0]<=t<s[1])
     start,end,title,kind=scene
-    im=bg(kind,t).convert("RGBA")
+    im=bg(kind).copy().convert("RGBA")
     d=ImageDraw.Draw(im,"RGBA")
     local=t-start
     # Bubble with slowly flowing, non-flashing iridescent bands.
@@ -149,7 +151,6 @@ def frame(art,n):
       d.text((530,270),"?",font=font(150,True),fill=(255,255,255,235))
     # Canonical character lineup appears as a persistent illustrated cast plate.
     plate=art.copy()
-    plate.thumbnail((900,430),Image.Resampling.LANCZOS)
     alpha=plate.getchannel("A").point(lambda a:int(a*.96))
     plate.putalpha(alpha)
     bob=int(5*math.sin(t*2.1))
