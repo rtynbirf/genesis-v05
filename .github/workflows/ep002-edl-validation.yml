@@ -1,0 +1,31 @@
+name: EP002 EDL validation
+on:
+  push:
+    branches:
+      - "production/ep002-animatic-timing-v1"
+    paths:
+      - "GENESIS/production/apo-chemu/PILOT_002_ANIMATIC_TIMING.md"
+      - "GENESIS/production/apo-chemu/PILOT_002_AUDIO_CUE_SHEET.md"
+      - "GENESIS/production/apo-chemu/scripts/**"
+      - ".github/workflows/ep002-edl-validation.yml"
+  pull_request:
+    paths:
+      - "GENESIS/production/apo-chemu/PILOT_002_ANIMATIC_TIMING.md"
+      - "GENESIS/production/apo-chemu/PILOT_002_AUDIO_CUE_SHEET.md"
+      - "GENESIS/production/apo-chemu/scripts/**"
+      - ".github/workflows/ep002-edl-validation.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate-edl:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run EDL validator regression tests
+        run: python -m unittest discover -s GENESIS/production/apo-chemu/scripts -p "test_validate_ep002_animatic_timing.py" -v
+      - name: Validate EP002 timing and cue alignment
+        run: python GENESIS/production/apo-chemu/scripts/validate_ep002_animatic_timing.py
