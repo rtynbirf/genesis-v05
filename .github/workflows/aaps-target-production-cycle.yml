@@ -7,6 +7,10 @@ on:
       - "AAPS/architecture/target_production_cycle.schema.v0.1.0.json"
       - "AAPS/architecture/validate_target_production_cycle.py"
       - "AAPS/architecture/test_validate_target_production_cycle.py"
+      - "AAPS/architecture/validate_source_position_registry.py"
+      - "AAPS/architecture/test_source_position_registry.py"
+      - "AAPS/source/production_position_registry.v0.1.0.jsonl"
+      - "AAPS/source/production_position_registry.v0.1.0.manifest.json"
       - "AAPS/registry/aaps_cycle_registry_reconstruction.v0.1.0.json"
       - ".github/workflows/aaps-target-production-cycle.yml"
   push:
@@ -31,6 +35,8 @@ jobs:
           python-version: "3.11"
       - name: Validate source preservation and non-executable authority
         run: python AAPS/architecture/validate_target_production_cycle.py
-      - name: Run blueprint regression tests
+      - name: Validate all 1,585 source positions against immutable source
+        run: python AAPS/architecture/validate_source_position_registry.py
+      - name: Run blueprint and source-registry regression tests
         working-directory: AAPS/architecture
-        run: python -m unittest test_validate_target_production_cycle -v
+        run: python -m unittest test_validate_target_production_cycle test_source_position_registry -v
