@@ -174,3 +174,17 @@ All 215 entries retain `NOT_IMPLEMENTED_BY_THIS_ASSESSMENT` and `ASSESSMENT_PROP
 The ledger is validated structurally against the source candidate IDs by `AAPS/architecture/validate_review_assessment_ledger.py`, with regression tests in `test_review_assessment_ledger.py`; the AAPS target-production workflow invokes both. On current PR HEAD `962e1c0de28334da25c19163ba6df39be26e9d40`, GitHub Actions returned `action_required` for runs [50354695665](https://github.com/rtynbirf/genesis-v05/actions/runs/50354695665) and [50354695641](https://github.com/rtynbirf/genesis-v05/actions/runs/50354695641); both returned no jobs. Therefore no fresh CI PASS is claimed for this HEAD. The PR remains open, unmerged and mergeable.
 
 The real-animation gap identified in this audit remains unchanged by the assessment ledger: source review is now fully dispositioned, but no character-animation pilot is thereby produced or verified. The next proof must be an actual rendered animated scene with character performance, interaction and continuity, not a renamed animatic or still-image zoom/pan assembly.
+
+
+## 10. Latest branch and CI observation (2026-12-18)
+
+This addendum supersedes the older PR/CI snapshot in sections 2 and 9 for the branch state observed here; those earlier observations remain in place as historical evidence.
+
+- Observed PR #98 HEAD: `4f172e8ef4662be3f858b58cc4415b2441dbd482`.
+- PR state: OPEN, UNMERGED, mergeable=true; 122 commits ahead of main, 0 behind; 25 changed files, 9,941 additions, 13 deletions.
+- Current-HEAD workflow runs [50354907989](https://github.com/rtynbirf/genesis-v05/actions/runs/50354907989) and [50354907999](https://github.com/rtynbirf/genesis-v05/actions/runs/50354907999) returned `action_required` and no jobs. No CI PASS is claimed for this HEAD.
+- Latest completed AAPS validation evidence is [run 50354645050](https://github.com/rtynbirf/genesis-v05/actions/runs/50354645050) on the earlier HEAD `c47df8e42f9b03550336db4105a7d57b6b28e352`: all four validators passed, including 1,585 source-position checks, 215 review-candidate checks and 215 assessment-ledger checks; all 31 regression tests passed.
+- Agent PR-gate self-test [50354644910](https://github.com/rtynbirf/genesis-v05/actions/runs/50354644910) passed on that same earlier HEAD; its separate `agent-pr-gate` job was skipped.
+- Semantic assessment coverage remains 215/215, with all entries `NOT_IMPLEMENTED_BY_THIS_ASSESSMENT` / `ASSESSMENT_PROPOSAL_ONLY`. All 1,585 source production positions remain unassessed.
+
+The next required verification is a normal approved CI run against the exact current HEAD. No approval gate is bypassed, and PR #98 remains open and unmerged.
