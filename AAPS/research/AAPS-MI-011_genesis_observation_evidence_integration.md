@@ -1,0 +1,87 @@
+# AAPS-MI-011 — GENESIS Observation + Evidence Integration
+
+**Date:** 2026-12-18  
+**Status:** IMPLEMENTED / CLEAN-CHECKOUT CI VERIFICATION PENDING  
+**Scope:** One-way read-only integration of the GENESIS production manifest, AAPS observation adapter and evidence fingerprint audit.
+
+## 1. Change delivered
+
+AAPS previously ran three separate operations: normalize the GENESIS pipeline, check evidence file existence, and fingerprint referenced evidence. This wave composes the existing owners into one deterministic snapshot without introducing a second gate engine or evidence store.
+
+New integration entry point:
+
+`AAPS/integrations/genesis/build_aaps_snapshot.py`
+
+Contract:
+
+`AAPS/integrations/genesis/aaps-genesis-integration-snapshot.schema.json`
+
+Regression tests:
+
+`AAPS/integrations/genesis/test_build_aaps_snapshot.py`
+
+CI:
+
+`.github/workflows/aaps-genesis-integration.yml`
+
+## 2. Data path
+
+```text
+GENESIS/production/apo-chemu/PRODUCTION_PIPELINE.json
+                  |
+                  +--> read_only_adapter.normalize_pipeline()
+                  |       -> aaps.genesis-observation/0.1.0
+                  |
+                  +--> verify_manifest_evidence.audit()
+                          -> manifest SHA-256
+                          -> per-reference path / size / SHA-256
+                          -> missing/empty list
+                  |
+                  v
+       build_aaps_snapshot.build_snapshot()
+                  |
+                  v
+       aaps.genesis-integration-snapshot/0.1.0
+```
+
+The composer checks that both subreports refer to the exact same manifest fingerprint and that evidence product IDs exist in the normalized observation. The summary is derived from source gate records; it does not rewrite or reinterpret their verdicts.
+
+## 3. Ownership and safety invariants
+
+- GENESIS remains owner of project artifacts, gate state and acceptance.
+- AAPS is a read-only observer and evidence aggregator.
+- PASS is not human signoff.
+- Evidence paths are resolved inside the repository root; traversal is rejected by the evidence auditor.
+- No task execution, rendering, release, approval or source mutation is performed.
+- COMMONS taskgraph remains the generic graph solver; no cycle-to-task execution mapping is inferred.
+- The reconstructed AAPS cycle graph remains non-executable and is not consumed by this integration.
+
+## 4. Verification
+
+Added tests cover:
+- joined observation/evidence output;
+- one shared manifest fingerprint;
+- preservation of missing human signoff as null;
+- gate-record and evidence-reference summary;
+- rejection of manifests outside the repository root.
+
+CI run triggered by the integration commits:
+- [AAPS GENESIS read-only integration — run 50264793989](https://github.com/rtynbirf/genesis-v05/actions/runs/50264793989)
+- At initial documentation time the run was queued. Do not mark this integration CI-verified until the run completes successfully.
+
+Implementation commits:
+- snapshot composer: `dad19ee5e3420fa1cd19a96b42fc1c0724241e42`
+- snapshot tests: `45e186eb75f24c64f479794297d7b9de2e284d5b`
+- workflow integration: `87e861e6a307b70b26b2f727f4b60b8e39536411`
+- JSON Schema: `122b6d6b7073455cb4820e8d0dd2aaa4fff19010`
+
+## 5. Boundaries / open work
+
+This snapshot is a transport-neutral observation envelope, not a production scheduler and not a universal quality verdict. It does not:
+- establish semantic correctness of evidence;
+- verify signatures, rights or license status;
+- approve visual, motion, audio or narrative quality;
+- authorize execution from reconstructed AAPS dependencies;
+- write back to GENESIS or COMMONS.
+
+Next engineering step after CI passes: publish the snapshot as a CI artifact with retention and digest, then define the separately versioned read-only COMMONS planning input only after artifact ownership and cycle contracts are reconciled.
