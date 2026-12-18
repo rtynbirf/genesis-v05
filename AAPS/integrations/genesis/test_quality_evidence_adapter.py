@@ -20,7 +20,7 @@ class QualityEvidenceAdapterTests(unittest.TestCase):
         self.assertEqual(r["summary"]["verdict"], "PASS")
         self.assertEqual(r["summary"]["parsed_check_count"], 2)
         self.assertEqual(r["source"]["revision"], "abc123")
-        self.assertEqual(r["source"]["content_sha256"], hashlib.sha256(b"[PASS] V01 required files — 25/25\\n[PASS] V02 science cards").hexdigest())
+        self.assertEqual(r["source"]["content_sha256"], hashlib.sha256("[PASS] V01 required files — 25/25\n[PASS] V02 science cards".encode("utf-8")).hexdigest())
 
     def test_fail_dominates_pass(self):
         self.assertEqual(self.parse("[PASS] V01\n[FAIL] V02")["summary"]["verdict"], "FAIL")
