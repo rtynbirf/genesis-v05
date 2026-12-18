@@ -323,8 +323,12 @@ class TestWTIE(unittest.TestCase):
             record_profile_reclassification(path, project_id="P3", profile_id="WTIE-P3",
                                             version="2.0", proposed_profile=new,
                                             impact_report=impact, actor="producer")
+            approved_new = approve_profile(new, "producer", "DEC-P3-2")
+            record_profile_approval(path, project_id="P3", profile_id="WTIE-P3",
+                                    version="2.0", approved_profile=approved_new, actor="producer")
             restored = latest_profile_snapshot(path, project_id="P3", profile_id="WTIE-P3")
             self.assertEqual(restored["version"], "2.0")
+            self.assertEqual(restored["event"], "APPROVED")
             self.assertEqual(restored["profile"]["classification"]["work_form"], ["SERIES"])
 
     def test_ledger_verifier_rejects_sequence_corruption(self):
@@ -371,6 +375,21 @@ class TestWTIE(unittest.TestCase):
                                 version="1.0", event="APPROVED",
                                 payload={}, actor="producer")
             self.assertEqual(verify_ledger(path)["records"], 0)
+
+
+
+
+    def test_torn_final_record_is_detected_and_not_silently_repaired(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "decisions.jsonl"
+            append_decision(path, project_id="P6", profile_id="WTIE-P6",
+                            version="1.0", event="PROPOSED", payload={}, actor="system")
+            original = path.read_bytes()
+            path.write_bytes(original + b'{"sequence":2')
+            result = verify_ledger(path)
+            self.assertFalse(result["valid"])
+            self.assertEqual(result["error"], "TRUNCATED_FINAL_RECORD")
+            self.assertEqual(path.read_bytes(), original + b'{"sequence":2')
 
 
 if __name__ == "__main__":
