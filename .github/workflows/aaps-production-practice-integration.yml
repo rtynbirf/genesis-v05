@@ -1,7 +1,7 @@
 name: AAPS production practice integration contract
 on:
   pull_request:
-    paths: ['AAPS/architecture/PRODUCTION_PRACTICE_INTEGRATION_v0.1.0.md','AAPS/registry/validate_production_practice_integration.py','AAPS/registry/test_production_practice_integration.py','.github/workflows/aaps-production-practice-integration.yml']
+    paths: ['AAPS/architecture/PRODUCTION_PRACTICE_INTEGRATION_v0.1.0.md','AAPS/registry/validate_production_practice_integration.py','AAPS/registry/test_production_practice_integration.py','AAPS/integrations/genesis/build_production_workplan.py','AAPS/integrations/genesis/test_build_production_workplan.py','.github/workflows/aaps-production-practice-integration.yml']
   push:
     branches: [main]
     paths: ['AAPS/architecture/PRODUCTION_PRACTICE_INTEGRATION_v0.1.0.md','AAPS/registry/validate_production_practice_integration.py','AAPS/registry/test_production_practice_integration.py','.github/workflows/aaps-production-practice-integration.yml']
@@ -18,4 +18,4 @@ jobs:
           python-version: '3.12'
       - run: |
           python AAPS/registry/validate_production_practice_integration.py
-          python -m unittest discover -s AAPS/registry -p 'test_production_practice_integration.py' -v
+          python -m unittest discover -s AAPS/registry -p 'test_production_practice_integration.py' -v\n          python -m unittest discover -s AAPS/integrations/genesis -p 'test_build_production_workplan.py' -v
