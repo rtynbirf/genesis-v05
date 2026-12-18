@@ -1,0 +1,219 @@
+{
+  "schema": "aaps.master-cycle-registry-reconstruction",
+  "schema_version": "0.1.0",
+  "registry_id": "AAPS-MCR-REC-002",
+  "created_at": "2026-12-18",
+  "authority": "non_canonical_reconstruction",
+  "canonical_registry_found": false,
+  "execution_authority": false,
+  "source": {
+    "path": "AAPS/registry/AAPS-MCR-REC-001_master_cycle_registry_reconstruction_2026-12-17.md",
+    "blob_sha": "8542eab247b2503a0b8251b771e0295f65503361",
+    "evidence_class": "HISTORICAL_RECONSTRUCTION",
+    "note": "Transcribed from the existing provenance-labelled reconstruction; not promoted to original/canonical."
+  },
+  "status_vocabulary": {
+    "ACCEPTED_LOCKED": "User-approved architecture decision; implementation readiness is independent.",
+    "ACCEPTED": "User-approved cycle concept/specification; implementation readiness is independent.",
+    "REGISTERED_REPORTED": "Reported registry status; canonical record not independently verified.",
+    "PROPOSED": "Suggested next cycle; not accepted.",
+    "UNKNOWN": "Insufficient evidence."
+  },
+  "cycles": [
+    {
+      "id": "C11",
+      "name": null,
+      "version": null,
+      "status": "UNKNOWN",
+      "responsibility": "Upstream story/narrative input to composition and camera design.",
+      "confidence": "LOW",
+      "evidence": "Mentioned as predecessor in reconstructed accepted pipeline.",
+      "implementation": "UNKNOWN"
+    },
+    {
+      "id": "C12",
+      "name": "Composition Design Engine",
+      "version": "1.0",
+      "status": "ACCEPTED_LOCKED",
+      "responsibility": "Formalizes composition as Composition Blueprint before visual embodiment.",
+      "confidence": "USER_DECISION_REPORTED",
+      "evidence": "AAPS-MCR-REC-001 §3 and §5.",
+      "implementation": "UNKNOWN"
+    },
+    {
+      "id": "C13",
+      "name": "Camera & Cinematography Engine",
+      "version": "1.0",
+      "status": "ACCEPTED_LOCKED",
+      "responsibility": "Formalizes camera and cinematographic decisions before storyboard/animatic.",
+      "confidence": "USER_DECISION_REPORTED",
+      "evidence": "AAPS-MCR-REC-001 §3 and §4.",
+      "implementation": "UNKNOWN"
+    },
+    {
+      "id": "C14",
+      "name": "Storyboard & Animatic Production",
+      "version": "1.0",
+      "status": "ACCEPTED",
+      "responsibility": "Temporal, spatial and dramatic previsualization; animatic and production handoff.",
+      "confidence": "USER_DECISION_REPORTED",
+      "evidence": "AAPS-MCR-REC-001 §3 and §5.",
+      "implementation": "UNKNOWN"
+    },
+    {
+      "id": "C16",
+      "name": "Visual Generation & Reve Production Engine",
+      "version": "1.0",
+      "status": "ACCEPTED_LOCKED",
+      "responsibility": "Generates visual assets under composition, camera, identity and style constraints; emits Approved Visual Asset and Generation Record.",
+      "confidence": "USER_DECISION_REPORTED",
+      "evidence": "AAPS-MCR-REC-001 §3 and §5.",
+      "implementation": "UNKNOWN"
+    },
+    {
+      "id": "C17",
+      "name": "Visual Bible",
+      "version": "1.0",
+      "status": "ACCEPTED",
+      "responsibility": "Human-readable and machine-readable source of approved visual truth; preserves upstream identity/style ownership.",
+      "confidence": "USER_DECISION_REPORTED",
+      "evidence": "AAPS-MCR-REC-001 §3 and §5.",
+      "implementation": "UNKNOWN"
+    },
+    {
+      "id": "I74",
+      "name": "Character Identity Management",
+      "version": "1.0",
+      "status": "ACCEPTED_LOCKED",
+      "responsibility": "Owns immutable Character ID, immutable features, criticality and context-specific allowed variations.",
+      "confidence": "USER_DECISION_REPORTED",
+      "evidence": "AAPS-MCR-REC-001 §3 and §5.",
+      "implementation": "UNKNOWN"
+    },
+    {
+      "id": "I75",
+      "name": "Style Identity Management",
+      "version": "1.0",
+      "status": "ACCEPTED_LOCKED",
+      "responsibility": "Owns versioned Style Identity Package and visual-language/style compliance constraints.",
+      "confidence": "USER_DECISION_REPORTED",
+      "evidence": "AAPS-MCR-REC-001 §3 and §5.",
+      "implementation": "UNKNOWN"
+    },
+    {
+      "id": "F28",
+      "name": "Layout & Scene Blocking Engine",
+      "version": "1.0",
+      "status": "REGISTERED_REPORTED",
+      "responsibility": "Layout, environment/character/prop/camera placement, blocking and continuity validation.",
+      "confidence": "REPORTED_NOT_CANONICALLY_VERIFIED",
+      "evidence": "AAPS-MCR-REC-001 §3 and §6; reported priority L3.",
+      "implementation": "UNKNOWN"
+    },
+    {
+      "id": "F29",
+      "name": "Character Animation Engine",
+      "version": "1.0",
+      "status": "PROPOSED",
+      "responsibility": "Character animation following approved layout/blocking.",
+      "confidence": "PROPOSAL_ONLY",
+      "evidence": "Named as next cycle after F28 in AAPS-MCR-REC-001 §3 and §6.",
+      "implementation": "UNKNOWN"
+    }
+  ],
+  "dependency_contours": [
+    {
+      "from": "C11",
+      "to": [
+        "C12",
+        "C13"
+      ],
+      "relation": "reported_predecessor",
+      "evidence_class": "HISTORICAL_RECONSTRUCTION",
+      "executable": false
+    },
+    {
+      "from": "C12",
+      "to": [
+        "C14",
+        "C16",
+        "F28"
+      ],
+      "relation": "accepted_high_level_constraint",
+      "evidence_class": "HISTORICAL_RECONSTRUCTION",
+      "executable": false
+    },
+    {
+      "from": "C13",
+      "to": [
+        "C14",
+        "F28"
+      ],
+      "relation": "accepted_high_level_constraint",
+      "evidence_class": "HISTORICAL_RECONSTRUCTION",
+      "executable": false
+    },
+    {
+      "from": "C14",
+      "to": [
+        "F28"
+      ],
+      "relation": "accepted_high_level_sequence",
+      "evidence_class": "HISTORICAL_RECONSTRUCTION",
+      "executable": false
+    },
+    {
+      "from": "I74",
+      "to": [
+        "C16",
+        "F28"
+      ],
+      "relation": "identity_constraint",
+      "evidence_class": "HISTORICAL_RECONSTRUCTION",
+      "executable": false
+    },
+    {
+      "from": "I75",
+      "to": [
+        "C16",
+        "F28"
+      ],
+      "relation": "style_constraint",
+      "evidence_class": "HISTORICAL_RECONSTRUCTION",
+      "executable": false
+    },
+    {
+      "from": "C16",
+      "to": [
+        "C17"
+      ],
+      "relation": "approved_visual_truth_handoff",
+      "evidence_class": "HISTORICAL_RECONSTRUCTION",
+      "executable": false
+    },
+    {
+      "from": "C17",
+      "to": [
+        "F28"
+      ],
+      "relation": "reported_input",
+      "evidence_class": "HISTORICAL_RECONSTRUCTION",
+      "executable": false
+    }
+  ],
+  "non_inferences": [
+    "This file is not the canonical Master Cycle Registry.",
+    "Accepted architecture status does not imply implementation exists or passed tests.",
+    "Edges are reconstructed constraints, not an executable DAG.",
+    "No AAPS cycle is mapped to GENESIS G0-G7.",
+    "Missing IDs, names, versions, priorities, schemas and acceptance criteria remain unknown.",
+    "F29 remains proposed; F28 remains reported rather than canonically verified."
+  ],
+  "reconciliation_requirements": [
+    "Locate and record original registry repository/path/ref/commit.",
+    "Diff the complete canonical ID inventory and ordering.",
+    "Recover original specifications and machine contracts for each cycle.",
+    "Resolve conflicting names, versions, status and edge semantics without silent overwrite.",
+    "Promote fields only with direct source evidence and record the evidence locator."
+  ]
+}
