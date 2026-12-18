@@ -11,7 +11,8 @@
     "builder_sha256": "SEE_SHA256SUMS_release",
     "date": "2026-12-17",
     "reproducible": true,
-    "source_of_truth": "де-факто партитура фонограммы аниматика G5 (animatic_scratch_v1), восстановлена нормализованной взаимной корреляцией 27 дублей; тайминги планов — PILOT_001_STORYBOARD_SHOTLIST.md v1.0"
+    "source_of_truth": "де-факто партитура фонограммы аниматика G5 (animatic_scratch_v1), восстановлена нормализованной взаимной корреляцией 27 дублей; тайминги планов — PILOT_001_STORYBOARD_SHOTLIST.md v1.0",
+    "thumbnail_builder": "scripts/gen_ep001_final.py --thumbnail"
   },
   "assets": {
     "script": "EPISODE_001_SCREENPLAY_v2.md",
@@ -58,8 +59,10 @@
       "note": "расхождение реестра устранено: аниматик существует (G5 PASS), старое значение not_created было ошибкой манифеста"
     },
     "thumbnail": {
-      "status": "not_created",
-      "note": "честно: обложка выпуска не создана — отдельный арт-такт"
+      "file": "assets/release/ep001/ep001_thumbnail_16x9_v1.png",
+      "status": "generator_ready_not_built",
+      "format": "1280x720 PNG",
+      "note": "Deterministic thumbnail builder added to scripts/gen_ep001_final.py; run python3 scripts/gen_ep001_final.py --thumbnail. Not yet rendered or visually approved; remains PROPOSED until review."
     }
   },
   "acceptance": {
