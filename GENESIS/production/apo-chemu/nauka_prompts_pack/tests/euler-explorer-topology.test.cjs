@@ -110,5 +110,60 @@ test('screen keeps keyboard and assistive-technology affordances', () => {
   assert.match(html, /prefers-reduced-motion:\s*reduce/);
   assert.match(html, /Плоская схема проекции/);
   assert.match(html, /не интерактивная 3D-модель/);
-  assert.doesNotMatch(html, /<script\\s+src=/i, 'screen must remain self-contained');
+  assert.doesNotMatch(html, /<script\s+src=/i, 'screen must remain self-contained');
+});
+
+
+test('screen interactions update counts, equation, shape and reset state', () => {
+  const elements = new Map();
+  const makeElement = id => ({
+    id, textContent: '', innerHTML: '', style: {}, attributes: {},
+    listeners: {}, hidden: false, dataset: {},
+    parentElement: { attributes: {}, setAttribute(k, v) { this.attributes[k] = v; } },
+    setAttribute(k, v) { this.attributes[k] = v; },
+    getAttribute(k) { return this.attributes[k] ?? null; },
+    addEventListener(k, fn) { this.listeners[k] = fn; },
+    click() { this.listeners.click?.(); }
+  });
+  const ids = ['vertices','edges','faces','solid','vCount','eCount','fCount',
+    'vEq','eEq','fEq','answer','progress','message','faceToggle','reset',
+    'rule','showRule'];
+  ids.forEach(id => elements.set(id, makeElement(id)));
+  const shapeButtons = ['cube','tetra','prism','octa'].map(shape => {
+    const el = makeElement('shape-' + shape); el.dataset.shape = shape;
+    el.attributes['aria-pressed'] = String(shape === 'cube'); return el;
+  });
+  const countButtons = ['V','E','F'].map(key => {
+    const el = makeElement('count-' + key); el.dataset.count = key; return el;
+  });
+  const document = {
+    getElementById(id) { return elements.get(id); },
+    querySelectorAll(selector) {
+      if (selector === '[data-shape]') return shapeButtons;
+      if (selector === '[data-count]') return countButtons;
+      return [];
+    }
+  };
+  const script = html.match(/<script>([\\s\\S]*?)<\\/script>/i);
+  assert.ok(script, 'inline interaction script exists');
+  vm.runInNewContext(script[1], { document });
+  assert.equal(elements.get('vCount').textContent, '0 / 8');
+  countButtons[0].click(); countButtons[1].click(); countButtons[2].click();
+  assert.equal(elements.get('vCount').textContent, '1 / 8');
+  assert.equal(elements.get('eCount').textContent, '1 / 12');
+  assert.equal(elements.get('fCount').textContent, '1 / 6');
+  for (let i = 1; i < 8; i++) countButtons[0].click();
+  for (let i = 1; i < 12; i++) countButtons[1].click();
+  for (let i = 1; i < 6; i++) countButtons[2].click();
+  assert.equal(elements.get('answer').textContent, '2');
+  shapeButtons[1].click();
+  assert.equal(elements.get('vCount').textContent, '0 / 4');
+  assert.equal(elements.get('answer').textContent, '?');
+  countButtons[0].click(); countButtons[1].click(); countButtons[2].click();
+  assert.equal(elements.get('message').textContent.includes('из 14'), true);
+  elements.get('reset').click();
+  assert.equal(elements.get('vCount').textContent, '0 / 4');
+  elements.get('faceToggle').click();
+  assert.equal(elements.get('faceToggle').getAttribute('aria-pressed'), 'false');
+  assert.equal(elements.get('faces').style.opacity, '0');
 });
