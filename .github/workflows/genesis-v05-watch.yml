@@ -42,3 +42,32 @@ jobs:
         with:
           name: genesis-v05-runs
           path: "*_run.json"
+
+  ep002-audio-assembly:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - name: Install audio tooling
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m pip install pydub
+      - name: Assemble EP002 audio
+        run: python GENESIS/production/apo-chemu/scripts/assemble_ep002_audio.py
+      - name: Verify duration and cue count
+        run: |
+          ffprobe -v error -show_entries format=duration -of default=nw=1 dist/ep002/EP002_audio_assembly_rough_v01.wav
+          python - <<'PY'
+          import json
+          m=json.load(open('dist/ep002/assembly_manifest.json'))
+          assert m['runtime_ms']==260000 and m['cue_count']==30
+          assert m['sample_rate']==48000 and m['channels']==2
+          print('EP002 audio: 30 cues | 260s | 48kHz stereo')
+          PY
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: EP002-audio-assembly-rough
+          path: dist/ep002/
