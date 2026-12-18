@@ -223,13 +223,20 @@ try:
     unique = len(item_ids) == len(set(item_ids))
     complete = sorted(cue_ids) == sorted(item_ids) and len(items) == 20
     cue_rows = {}
-    for line in cue.splitlines():
+    for line_number, line in enumerate(cue.splitlines(), start=1):
         if re.match(r"^\\| E3-S[0-9]+-[0-9]+ \\|", line):
-            cols = [part.strip() for part in line.split("|")]
-            match = re.search(r"«([^»]*)»", cols[4])
-            cue_rows[cols[1]] = {
-                "scene": int(cols[2]),
-                "performer": cols[3],
+            # Parse fixed columns from the left and status from the right.
+            # Dialogue is free text and may itself contain literal pipe characters.
+            cols = [part.strip() for part in line.strip().strip("|").split("|", 3)]
+            if len(cols) != 4 or "|" not in cols[3]:
+                raise ValueError(
+                    f"malformed cue-sheet row at line {line_number}: expected ID, scene, performer, dialogue and status"
+                )
+            dialogue, _status = (part.strip() for part in cols[3].rsplit("|", 1))
+            match = re.search(r"«([^»]*)»", dialogue)
+            cue_rows[cols[0]] = {
+                "scene": int(cols[1]),
+                "performer": cols[2],
                 "text": match.group(1) if match else None,
             }
     manifest_rows = {x.get("cue_id"): x for x in items}
