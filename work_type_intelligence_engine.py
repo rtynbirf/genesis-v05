@@ -131,7 +131,8 @@ def work_type_intelligence_engine(brief: dict, evidence: dict | None = None) -> 
     """Return a deterministic proposal from structured inputs; no silent guessing."""
     if not isinstance(brief, dict):
         raise WTIEError("brief must be an object")
-    evidence = evidence or {}
+    if evidence is None:
+        evidence = {}
     if not isinstance(evidence, dict):
         raise WTIEError("evidence must be an object")
 
