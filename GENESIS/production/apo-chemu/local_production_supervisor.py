@@ -62,10 +62,11 @@ def main():
         c=db();c.execute("UPDATE jobs SET status='QUEUED',attempts=0,error=NULL WHERE id='EP001'");c.commit();c.close()
     signal.signal(signal.SIGTERM,lambda *_:globals().__setitem__("STOP",True));signal.signal(signal.SIGINT,lambda *_:globals().__setitem__("STOP",True))
     if not a.daemon:return execute(a.max_attempts)
+    c=db();c.execute("UPDATE jobs SET status='RETRY_WAIT',error=COALESCE(error,'Recovered after supervisor restart') WHERE id='EP001' AND status='RUNNING'");c.commit();c.close()
     log("LOCAL AUTONOMOUS SUPERVISOR ONLINE; no GitHub Actions/API needed")
     while not STOP:
         c=db();status=c.execute("SELECT status FROM jobs WHERE id='EP001'").fetchone()[0];c.close()
-        if status not in ("VERIFIED","RUNNING"):execute(a.max_attempts)
+        if status != "VERIFIED":execute(a.max_attempts)
         for _ in range(max(1,a.interval)):
             if STOP:break
             time.sleep(1)
