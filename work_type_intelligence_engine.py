@@ -78,8 +78,8 @@ def _hierarchy(work_form: str, narrative: list[str], brief: dict) -> list[str]:
             raise WTIEError("production_units contains an unsupported hierarchy node")
         if nodes[0] != "PROJECT" or len(nodes) != len(set(nodes)):
             raise WTIEError("hierarchy must start with PROJECT and contain no duplicate nodes")
-        if "EPISODE" in nodes and work_form not in {"SERIES", "ANTHOLOGY", "SPECIAL"}:
-            raise WTIEError("EPISODE requires SERIES, ANTHOLOGY, SPECIAL or explicit override")
+        # Keep invalid-but-representable structures so validation can return a
+        # structured conflict instead of aborting before the caller sees it.
         if "SEASON" in nodes and work_form != "SERIES":
             raise WTIEError("SEASON is only valid for SERIES")
         return nodes
