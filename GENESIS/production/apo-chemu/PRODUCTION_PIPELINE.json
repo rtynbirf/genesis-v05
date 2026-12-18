@@ -121,9 +121,20 @@
           "note": "G6 PASS: все производные собраны из одного оригинала (scripts/gen_ep001_final.py, воспроизводимый) и просмотрены; «потом доделаем» нет — обложка 1280×720 создана 2026-12-18; приёмочная батарея мастера: 12/12 PASS (qc/master_acceptance_record.md): ffprobe 1920×1080@25/260.0 с, мастер↔сведение corr 0.999925, окна 27/27 голосов, I=−16.38 LUFS / TP=−0.94 dBTP (независимый замер), фоточувствительность 6500 кадров max 1 скачок luma/с; честные наблюдения — ISSUES_LOG ЗАМ-012 (стемы — независимые рендеры, окна цифровой тишины по замыслу G5)"
         },
         "G7": {
-          "status": "NOT_STARTED",
-          "evidence": [],
-          "note": "релиз-фиксация не начиналась"
+          "status": "PASS",
+          "date": "2026-12-18",
+          "who": "полимат-агент (исполнитель release_producer, мандат владельца)",
+          "evidence": [
+            "PILOT_001_RELEASE_MANIFEST.json",
+            "assets/release/ep001/SHA256SUMS_release.txt",
+            "assets/release/ep001/ep001_thumb_1280x720_v1.jpg",
+            "assets/release/ep001/qc/master_acceptance_record.md",
+            "DECISIONS_LOG.md",
+            "ROADMAP_v1.1.md",
+            "PILOT_001_G6_ACCEPTANCE.md"
+          ],
+          "signoff": null,
+          "note": "первый выпущенный выпуск «А ПОЧЕМУ?»: released_episodes 0 → 1; GitHub Release ep001-v1.0.0 — https://github.com/rtynbirf/genesis-v05/releases/tag/ep001-v1.0.0 (мастер, 3 производных 9:16, субтитры, обложка); контрольные суммы SHA256SUMS_release.txt; ревью science_editor — reviews/apo-chemu-001__G7.r1.json (вервикт в review-PR); публикация на платформе YouTube — действие владельца канала по YOUTUBE_LAUNCH_PACKAGE.md (Definition of Ready to Publish выполнен: мастер+производные+субтитры+обложка, права самородные, аудитория made_for_kids)"
         }
       }
     },
@@ -294,11 +305,11 @@
   "progress_snapshot": {
     "source": "products[*].gates",
     "total_gates": 24,
-    "passed": 16,
+    "passed": 17,
     "blocked": 0,
-    "not_started": 8,
-    "gate_coverage_pct": 66.67,
-    "released_episodes": 0,
+    "not_started": 7,
+    "gate_coverage_pct": 70.83,
+    "released_episodes": 1,
     "calculated_from_statuses": true,
     "meaning": "gate coverage only; not percentage of completed video or release readiness"
   }
