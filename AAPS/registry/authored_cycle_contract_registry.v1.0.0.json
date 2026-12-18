@@ -1,0 +1,690 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "aaps_authored_cycle_contract_registry",
+  "registry_id": "AAPS-AUTHORED-CYCLE-CONTRACTS",
+  "status": "AUTHORED_BASELINE",
+  "canonical": false,
+  "owner_ratification_required": true,
+  "as_of": "2026-12-18",
+  "authority": "Newly authored AAPS design baseline under explicit user instruction; not recovered original MCR or source specifications.",
+  "evidence_policy": {
+    "historical_recovery": "Existing recovery dossiers and chat-recovered statuses remain unchanged and separate.",
+    "authored_contract": "Defines proposed normative AAPS interfaces and acceptance semantics from this revision forward, subject to owner ratification.",
+    "no_promotion": "No historic ACCEPTED/LOCKED/REGISTERED status is converted into contract approval."
+  },
+  "cycles": [
+    {
+      "id": "C12",
+      "title": "Composition Design",
+      "contract_version": "1.0.0",
+      "contract_path": "AAPS/contracts/cycles/C12_composition_design_v1.0.md",
+      "contract_status": "AUTHORED_BASELINE",
+      "owner": "AAPS cycle owner — role assignment required at ratification",
+      "human_approver": "AAPS owner / delegated domain authority",
+      "historical_status_ref": "AAPS/cycles/C12_recovery_dossier.md",
+      "primary_output": "Composition Blueprint",
+      "inputs": [
+        "Narrative Intent Package",
+        "Project Visual Constraints",
+        "Reference Set"
+      ],
+      "outputs": [
+        "Composition Blueprint",
+        "Composition Validation Report",
+        "Composition Change Record"
+      ],
+      "operations": [
+        {
+          "id": "c12-01",
+          "name": "intake_intent"
+        },
+        {
+          "id": "c12-02",
+          "name": "normalize_constraints"
+        },
+        {
+          "id": "c12-03",
+          "name": "decompose_visual_hierarchy"
+        },
+        {
+          "id": "c12-04",
+          "name": "allocate_spatial_zones"
+        },
+        {
+          "id": "c12-05",
+          "name": "define_focal_and_negative_space"
+        },
+        {
+          "id": "c12-06",
+          "name": "resolve_reference_authority"
+        },
+        {
+          "id": "c12-07",
+          "name": "validate_composition"
+        },
+        {
+          "id": "c12-08",
+          "name": "publish_blueprint"
+        }
+      ],
+      "dependencies": [
+        "C14",
+        "C16",
+        "F28"
+      ],
+      "acceptance_verdicts": [
+        "PASS",
+        "FAIL",
+        "UNKNOWN",
+        "BLOCKED"
+      ],
+      "production_enabled": false
+    },
+    {
+      "id": "C13",
+      "title": "Camera & Cinematography",
+      "contract_version": "1.0.0",
+      "contract_path": "AAPS/contracts/cycles/C13_camera_cinematography_v1.0.md",
+      "contract_status": "AUTHORED_BASELINE",
+      "owner": "AAPS cycle owner — role assignment required at ratification",
+      "human_approver": "AAPS owner / delegated domain authority",
+      "historical_status_ref": "AAPS/cycles/C13_recovery_dossier.md",
+      "primary_output": "Camera Package",
+      "inputs": [
+        "C12 Composition Blueprint",
+        "Narrative/Shot Intent",
+        "Production Camera Profile",
+        "Camera/Location References"
+      ],
+      "outputs": [
+        "Camera Package",
+        "Camera Validation Report",
+        "Camera Change Record"
+      ],
+      "operations": [
+        {
+          "id": "c13-01",
+          "name": "ingest_shot_intent"
+        },
+        {
+          "id": "c13-02",
+          "name": "pin_composition_version"
+        },
+        {
+          "id": "c13-03",
+          "name": "select_projection_and_lens"
+        },
+        {
+          "id": "c13-04",
+          "name": "derive_camera_transform"
+        },
+        {
+          "id": "c13-05",
+          "name": "set_framing_focus_and_depth"
+        },
+        {
+          "id": "c13-06",
+          "name": "plan_camera_motion"
+        },
+        {
+          "id": "c13-07",
+          "name": "validate_continuity"
+        },
+        {
+          "id": "c13-08",
+          "name": "publish_camera_package"
+        }
+      ],
+      "dependencies": [
+        "C14",
+        "C16",
+        "F28"
+      ],
+      "acceptance_verdicts": [
+        "PASS",
+        "FAIL",
+        "UNKNOWN",
+        "BLOCKED"
+      ],
+      "production_enabled": false
+    },
+    {
+      "id": "C14",
+      "title": "Storyboard & Animatic",
+      "contract_version": "1.0.0",
+      "contract_path": "AAPS/contracts/cycles/C14_storyboard_animatic_v1.0.md",
+      "contract_status": "AUTHORED_BASELINE",
+      "owner": "AAPS cycle owner — role assignment required at ratification",
+      "human_approver": "AAPS owner / delegated domain authority",
+      "historical_status_ref": "AAPS/cycles/C14_recovery_dossier.md",
+      "primary_output": "Animatic Package",
+      "inputs": [
+        "Narrative/Editorial Brief",
+        "C12 Composition Blueprints",
+        "C13 Camera Packages",
+        "Audio Timing Reference"
+      ],
+      "outputs": [
+        "Storyboard Package",
+        "Animatic Package",
+        "Editorial Validation Report",
+        "Revision Impact Record"
+      ],
+      "operations": [
+        {
+          "id": "c14-01",
+          "name": "ingest_story_beats"
+        },
+        {
+          "id": "c14-02",
+          "name": "build_shot_coverage"
+        },
+        {
+          "id": "c14-03",
+          "name": "assign_shot_ids"
+        },
+        {
+          "id": "c14-04",
+          "name": "attach_composition_and_camera"
+        },
+        {
+          "id": "c14-05",
+          "name": "author_panels_and_action"
+        },
+        {
+          "id": "c14-06",
+          "name": "establish_timebase_and_timing"
+        },
+        {
+          "id": "c14-07",
+          "name": "align_audio_cues"
+        },
+        {
+          "id": "c14-08",
+          "name": "validate_continuity_and_duration"
+        },
+        {
+          "id": "c14-09",
+          "name": "publish_storyboard_and_animatic"
+        }
+      ],
+      "dependencies": [
+        "F28"
+      ],
+      "acceptance_verdicts": [
+        "PASS",
+        "FAIL",
+        "UNKNOWN",
+        "BLOCKED"
+      ],
+      "production_enabled": false
+    },
+    {
+      "id": "C16",
+      "title": "Visual Generation & Asset Production",
+      "contract_version": "1.0.0",
+      "contract_path": "AAPS/contracts/cycles/C16_visual_generation_v1.0.md",
+      "contract_status": "AUTHORED_BASELINE",
+      "owner": "AAPS cycle owner — role assignment required at ratification",
+      "human_approver": "AAPS owner / delegated domain authority",
+      "historical_status_ref": "AAPS/cycles/C16_recovery_dossier.md",
+      "primary_output": "Visual Asset + Generation Record",
+      "inputs": [
+        "Generation Brief",
+        "C12 Composition Blueprint",
+        "C13 Camera Package",
+        "I74 Character Identity Package",
+        "I75 Style Identity Package",
+        "Provider/Model Capability Profile"
+      ],
+      "outputs": [
+        "Visual Asset Candidate",
+        "Generation Record",
+        "Validation Report",
+        "Approved Visual Asset"
+      ],
+      "operations": [
+        {
+          "id": "c16-01",
+          "name": "validate_generation_brief"
+        },
+        {
+          "id": "c16-02",
+          "name": "resolve_and_pin_constraints"
+        },
+        {
+          "id": "c16-03",
+          "name": "check_rights_and_policy"
+        },
+        {
+          "id": "c16-04",
+          "name": "execute_generation_provider"
+        },
+        {
+          "id": "c16-05",
+          "name": "capture_generation_provenance"
+        },
+        {
+          "id": "c16-06",
+          "name": "run_technical_and_semantic_checks"
+        },
+        {
+          "id": "c16-07",
+          "name": "route_human_review"
+        },
+        {
+          "id": "c16-08",
+          "name": "publish_candidate_or_approved_asset"
+        }
+      ],
+      "dependencies": [
+        "C17"
+      ],
+      "acceptance_verdicts": [
+        "PASS",
+        "FAIL",
+        "UNKNOWN",
+        "BLOCKED"
+      ],
+      "production_enabled": false
+    },
+    {
+      "id": "C17",
+      "title": "Visual Bible & Canon Registry",
+      "contract_version": "1.0.0",
+      "contract_path": "AAPS/contracts/cycles/C17_visual_bible_v1.0.md",
+      "contract_status": "AUTHORED_BASELINE",
+      "owner": "AAPS cycle owner — role assignment required at ratification",
+      "human_approver": "AAPS owner / delegated domain authority",
+      "historical_status_ref": "AAPS/cycles/C17_recovery_dossier.md",
+      "primary_output": "Visual Bible Release",
+      "inputs": [
+        "Approved Visual Assets from C16",
+        "I74 Character Identity Packages",
+        "I75 Style Identity Packages",
+        "Project Visual Governance"
+      ],
+      "outputs": [
+        "Visual Bible Human Layer",
+        "Visual Bible Machine Layer",
+        "Visual Bible Release Manifest",
+        "Conflict Report"
+      ],
+      "operations": [
+        {
+          "id": "c17-01",
+          "name": "collect_approved_assets"
+        },
+        {
+          "id": "c17-02",
+          "name": "resolve_identity_and_style_refs"
+        },
+        {
+          "id": "c17-03",
+          "name": "normalize_visual_entries"
+        },
+        {
+          "id": "c17-04",
+          "name": "classify_lifecycle_state"
+        },
+        {
+          "id": "c17-05",
+          "name": "detect_conflicts_and_supersession"
+        },
+        {
+          "id": "c17-06",
+          "name": "render_human_and_machine_layers"
+        },
+        {
+          "id": "c17-07",
+          "name": "validate_release_manifest"
+        },
+        {
+          "id": "c17-08",
+          "name": "publish_bible_release"
+        }
+      ],
+      "dependencies": [
+        "F28"
+      ],
+      "acceptance_verdicts": [
+        "PASS",
+        "FAIL",
+        "UNKNOWN",
+        "BLOCKED"
+      ],
+      "production_enabled": false
+    },
+    {
+      "id": "I74",
+      "title": "Character Identity",
+      "contract_version": "1.0.0",
+      "contract_path": "AAPS/contracts/cycles/I74_character_identity_v1.0.md",
+      "contract_status": "AUTHORED_BASELINE",
+      "owner": "AAPS cycle owner — role assignment required at ratification",
+      "human_approver": "AAPS owner / delegated domain authority",
+      "historical_status_ref": "AAPS/cycles/I74_recovery_dossier.md",
+      "primary_output": "Character Identity Package",
+      "inputs": [
+        "Character Source of Truth",
+        "Character Identity Brief",
+        "Variation Context",
+        "Measurement/Reference Profile"
+      ],
+      "outputs": [
+        "Character Identity Package",
+        "Identity Evaluation Report",
+        "Identity Change Proposal"
+      ],
+      "operations": [
+        {
+          "id": "i74-01",
+          "name": "register_character_id"
+        },
+        {
+          "id": "i74-02",
+          "name": "ingest_authoritative_references"
+        },
+        {
+          "id": "i74-03",
+          "name": "extract_identity_features"
+        },
+        {
+          "id": "i74-04",
+          "name": "assign_feature_criticality"
+        },
+        {
+          "id": "i74-05",
+          "name": "define_contextual_variations"
+        },
+        {
+          "id": "i74-06",
+          "name": "validate_feature_consistency"
+        },
+        {
+          "id": "i74-07",
+          "name": "evaluate_candidate_asset"
+        },
+        {
+          "id": "i74-08",
+          "name": "approve_or_reject_identity_package"
+        }
+      ],
+      "dependencies": [
+        "C16",
+        "F28"
+      ],
+      "acceptance_verdicts": [
+        "PASS",
+        "FAIL",
+        "UNKNOWN",
+        "BLOCKED"
+      ],
+      "production_enabled": false
+    },
+    {
+      "id": "I75",
+      "title": "Style Identity",
+      "contract_version": "1.0.0",
+      "contract_path": "AAPS/contracts/cycles/I75_style_identity_v1.0.md",
+      "contract_status": "AUTHORED_BASELINE",
+      "owner": "AAPS cycle owner — role assignment required at ratification",
+      "human_approver": "AAPS owner / delegated domain authority",
+      "historical_status_ref": "AAPS/cycles/I75_recovery_dossier.md",
+      "primary_output": "Style Identity Package",
+      "inputs": [
+        "Style Authority Brief",
+        "Style Axis Profile",
+        "Context Profile",
+        "Reference Assets"
+      ],
+      "outputs": [
+        "Style Identity Package",
+        "Style Evaluation Report",
+        "Style Recalibration Proposal"
+      ],
+      "operations": [
+        {
+          "id": "i75-01",
+          "name": "register_style_id"
+        },
+        {
+          "id": "i75-02",
+          "name": "ingest_style_authority"
+        },
+        {
+          "id": "i75-03",
+          "name": "define_style_axes"
+        },
+        {
+          "id": "i75-04",
+          "name": "set_targets_and_ranges"
+        },
+        {
+          "id": "i75-05",
+          "name": "mark_critical_axes"
+        },
+        {
+          "id": "i75-06",
+          "name": "define_contextual_deviations"
+        },
+        {
+          "id": "i75-07",
+          "name": "evaluate_candidate_asset"
+        },
+        {
+          "id": "i75-08",
+          "name": "propose_recalibration"
+        },
+        {
+          "id": "i75-09",
+          "name": "approve_version"
+        }
+      ],
+      "dependencies": [
+        "C16",
+        "C17",
+        "F28"
+      ],
+      "acceptance_verdicts": [
+        "PASS",
+        "FAIL",
+        "UNKNOWN",
+        "BLOCKED"
+      ],
+      "production_enabled": false
+    },
+    {
+      "id": "F28",
+      "title": "Layout & Scene Blocking",
+      "contract_version": "1.0.0",
+      "contract_path": "AAPS/contracts/cycles/F28_layout_scene_blocking_v1.0.md",
+      "contract_status": "AUTHORED_BASELINE",
+      "owner": "AAPS cycle owner — role assignment required at ratification",
+      "human_approver": "AAPS owner / delegated domain authority",
+      "historical_status_ref": "AAPS/cycles/F28_recovery_dossier.md",
+      "primary_output": "Layout Scene Package",
+      "inputs": [
+        "C12 Composition Blueprint",
+        "C13 Camera Package",
+        "C14 Storyboard/Animatic Package",
+        "I74 Character Identity Packages",
+        "I75 Style Identity Package",
+        "C17 Visual Bible Release",
+        "Scene Environment/Asset Catalog",
+        "Project Layout Profile"
+      ],
+      "outputs": [
+        "Layout Scene Package",
+        "Blocking Package",
+        "Continuity Validation Report",
+        "Upstream Conflict/Escalation Record",
+        "Layout Change Record"
+      ],
+      "operations": [
+        {
+          "id": "f28-01",
+          "name": "ingest_pinned_upstream_contracts"
+        },
+        {
+          "id": "f28-02",
+          "name": "normalize_scene_coordinate_system"
+        },
+        {
+          "id": "f28-03",
+          "name": "instantiate_scene_entities"
+        },
+        {
+          "id": "f28-04",
+          "name": "place_environment_and_props"
+        },
+        {
+          "id": "f28-05",
+          "name": "block_characters_and_actions"
+        },
+        {
+          "id": "f28-06",
+          "name": "evaluate_camera_and_composition"
+        },
+        {
+          "id": "f28-07",
+          "name": "validate_identity_style_and_continuity"
+        },
+        {
+          "id": "f28-08",
+          "name": "emit_layout_and_escalations"
+        }
+      ],
+      "dependencies": [],
+      "acceptance_verdicts": [
+        "PASS",
+        "FAIL",
+        "UNKNOWN",
+        "BLOCKED"
+      ],
+      "production_enabled": false
+    }
+  ],
+  "global_invariants": [
+    "Historical evidence and authored design authority are separate fields.",
+    "No production execution until owner ratification and implementation conformance.",
+    "No downstream mutation of upstream source-of-truth artifacts.",
+    "All artifacts immutable and SHA-256 identified.",
+    "Human approval distinct from automated validation.",
+    "UNKNOWN and BLOCKED never auto-promote to PASS."
+  ],
+  "standards_basis": [
+    {
+      "name": "W3C PROV-DM",
+      "url": "https://www.w3.org/TR/prov-dm/"
+    },
+    {
+      "name": "SLSA Provenance v1.2",
+      "url": "https://slsa.dev/spec/v1.2/provenance"
+    },
+    {
+      "name": "JSON Schema Draft 2020-12",
+      "url": "https://json-schema.org/draft/2020-12"
+    }
+  ],
+  "dependency_edges": [
+    {
+      "from": "C12",
+      "to": "C14",
+      "relation": "constrains_or_supplies_versioned_artifact",
+      "executable": false,
+      "activation": "requires_both_contracts_ratified_and_adapter_conformance"
+    },
+    {
+      "from": "C12",
+      "to": "C16",
+      "relation": "constrains_or_supplies_versioned_artifact",
+      "executable": false,
+      "activation": "requires_both_contracts_ratified_and_adapter_conformance"
+    },
+    {
+      "from": "C12",
+      "to": "F28",
+      "relation": "constrains_or_supplies_versioned_artifact",
+      "executable": false,
+      "activation": "requires_both_contracts_ratified_and_adapter_conformance"
+    },
+    {
+      "from": "C13",
+      "to": "C14",
+      "relation": "constrains_or_supplies_versioned_artifact",
+      "executable": false,
+      "activation": "requires_both_contracts_ratified_and_adapter_conformance"
+    },
+    {
+      "from": "C13",
+      "to": "C16",
+      "relation": "constrains_or_supplies_versioned_artifact",
+      "executable": false,
+      "activation": "requires_both_contracts_ratified_and_adapter_conformance"
+    },
+    {
+      "from": "C13",
+      "to": "F28",
+      "relation": "constrains_or_supplies_versioned_artifact",
+      "executable": false,
+      "activation": "requires_both_contracts_ratified_and_adapter_conformance"
+    },
+    {
+      "from": "C14",
+      "to": "F28",
+      "relation": "constrains_or_supplies_versioned_artifact",
+      "executable": false,
+      "activation": "requires_both_contracts_ratified_and_adapter_conformance"
+    },
+    {
+      "from": "I74",
+      "to": "C16",
+      "relation": "constrains_or_supplies_versioned_artifact",
+      "executable": false,
+      "activation": "requires_both_contracts_ratified_and_adapter_conformance"
+    },
+    {
+      "from": "I74",
+      "to": "F28",
+      "relation": "constrains_or_supplies_versioned_artifact",
+      "executable": false,
+      "activation": "requires_both_contracts_ratified_and_adapter_conformance"
+    },
+    {
+      "from": "I75",
+      "to": "C16",
+      "relation": "constrains_or_supplies_versioned_artifact",
+      "executable": false,
+      "activation": "requires_both_contracts_ratified_and_adapter_conformance"
+    },
+    {
+      "from": "I75",
+      "to": "C17",
+      "relation": "constrains_or_supplies_versioned_artifact",
+      "executable": false,
+      "activation": "requires_both_contracts_ratified_and_adapter_conformance"
+    },
+    {
+      "from": "I75",
+      "to": "F28",
+      "relation": "constrains_or_supplies_versioned_artifact",
+      "executable": false,
+      "activation": "requires_both_contracts_ratified_and_adapter_conformance"
+    },
+    {
+      "from": "C16",
+      "to": "C17",
+      "relation": "constrains_or_supplies_versioned_artifact",
+      "executable": false,
+      "activation": "requires_both_contracts_ratified_and_adapter_conformance"
+    },
+    {
+      "from": "C17",
+      "to": "F28",
+      "relation": "constrains_or_supplies_versioned_artifact",
+      "executable": false,
+      "activation": "requires_both_contracts_ratified_and_adapter_conformance"
+    }
+  ]
+}

@@ -129,3 +129,21 @@ The `GENESIS_RUMU_AAPS_working_pack_2026-12-17.zip` was ingested as provenance-l
 - [ADR-014 — intake boundaries](decisions/AAPS-ADR-014_working_pack_intake_boundaries.md) — ownership, provenance and non-execution constraints.
 
 Source bundle SHA-256: `ca6968f259066dada8650bd9cc61bf54739192d234abcc655bae7ab0352cada7`. The repository records are scoped intake/integration records, not byte-identical copies of the source files. No production execution, merge, release approval or MCR promotion was performed.
+
+
+## Authored cycle contract baseline v1.0
+
+The eight recovery dossiers remain historical evidence. The following eight contracts are newly authored AAPS design baselines, not recovered originals, and require owner ratification before production use:
+
+- [C12 — Composition Design](contracts/cycles/C12_composition_design_v1.0.md)
+- [C13 — Camera & Cinematography](contracts/cycles/C13_camera_cinematography_v1.0.md)
+- [C14 — Storyboard & Animatic](contracts/cycles/C14_storyboard_animatic_v1.0.md)
+- [C16 — Visual Generation & Asset Production](contracts/cycles/C16_visual_generation_v1.0.md)
+- [C17 — Visual Bible & Canon Registry](contracts/cycles/C17_visual_bible_v1.0.md)
+- [I74 — Character Identity](contracts/cycles/I74_character_identity_v1.0.md)
+- [I75 — Style Identity](contracts/cycles/I75_style_identity_v1.0.md)
+- [F28 — Layout & Scene Blocking](contracts/cycles/F28_layout_scene_blocking_v1.0.md)
+
+Machine-readable registry: [authored_cycle_contract_registry.v1.0.0.json](registry/authored_cycle_contract_registry.v1.0.0.json). JSON Schema: [aaps-cycle-contract-registry.v1.0.0.schema.json](contracts/aaps-cycle-contract-registry.v1.0.0.schema.json).
+
+Design basis: W3C PROV-DM provenance, SLSA artifact provenance and JSON Schema Draft 2020-12. Dependencies remain non-executable until ratification and adapter conformance. Production is disabled in this baseline.
