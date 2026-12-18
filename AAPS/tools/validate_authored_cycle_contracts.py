@@ -4,12 +4,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 REG = ROOT / "AAPS/registry/authored_cycle_contract_registry.v1.0.0.json"
 EXPECTED = {"C12","C13","C14","C16","C17","I74","I75","F28"}
-HEADINGS = ["## 1. Purpose and boundary","## 2. Inputs","## 3. Outputs","## 4. Operations","## 5. Invariants","## 6. Validation and acceptance","## 7. Interfaces and dependencies","## 8. Versioning and lifecycle","## 9. Security, rights and safety","## 10. Required evidence record","## 11. Explicit non-goals","## 12. Ratification checklist"]
+HEADINGS = ["## 1. Purpose and boundary","## 2. Inputs","## 3. Outputs","## 4. Operations","## 5. Invariants","## 6. Validation and acceptance","## 7. Interfaces and dependencies","## 8. Versioning and lifecycle","## 9. Security, rights and safety","## 10. Required evidence record","## 11. Explicit non-goals","## 12. Production activation checklist"]
 def validate(data):
     errors=[]
     if data.get("schema_version")!="1.0.0": errors.append("schema_version must be 1.0.0")
-    if data.get("canonical") is not False: errors.append("canonical must remain false")
-    if data.get("owner_ratification_required") is not True: errors.append("owner ratification required")
+    if data.get("canonical") is not True: errors.append("canonical must remain true")
+    if data.get("owner_ratification_required") is not False: errors.append("owner ratification must be false after explicit owner delegation")
     cycles=data.get("cycles",[])
     ids=[c.get("id") for c in cycles if isinstance(c,dict)]
     if set(ids)!=EXPECTED or len(ids)!=8: errors.append("must contain each target cycle exactly once")
@@ -17,7 +17,7 @@ def validate(data):
     for cid in EXPECTED:
         c=by.get(cid)
         if not c: continue
-        if c.get("contract_status")!="AUTHORED_BASELINE": errors.append(f"{cid}: wrong contract status")
+        if c.get("contract_status")!="CANONICAL_AUTHORED_BASELINE": errors.append(f"{cid}: wrong contract status")
         if c.get("production_enabled") is not False: errors.append(f"{cid}: production must remain disabled")
         for field in ("contract_path","historical_status_ref"):
             if not (ROOT / c.get(field,"")).is_file(): errors.append(f"{cid}: missing {field}")
@@ -28,7 +28,7 @@ def validate(data):
             body=p.read_text(encoding="utf-8")
             for h in HEADINGS:
                 if h not in body: errors.append(f"{cid}: missing {h}")
-            if "AUTHORED_BASELINE" not in body or "not represented as a recovered original" not in body: errors.append(f"{cid}: provenance label missing")
+            if "AUTHORED_BASELINE" not in body or "not a recovered historical original" not in body: errors.append(f"{cid}: provenance label missing")
     graph={cid:c.get("dependencies",[]) for cid,c in by.items()}
     visiting=set(); visited=set()
     def visit(n):

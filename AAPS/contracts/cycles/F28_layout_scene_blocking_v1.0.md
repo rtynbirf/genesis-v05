@@ -2,7 +2,7 @@
 
 **Contract ID:** AAPS-F28-CONTRACT  
 **Version:** 1.0.0  
-**Contract status:** AUTHORED_BASELINE / OWNER_RATIFICATION_REQUIRED  
+**Contract status:** CANONICAL_AUTHORED_BASELINE / PRODUCTION_GATED  
 **Historical status:** REGISTERED (reported) remains only in the recovery dossier  
 **Authority:** Newly authored AAPS design baseline; not represented as a recovered original.
 
@@ -92,13 +92,13 @@ Each operation result contains operation_id, contract_id/version, input_artifact
 
 F28 does not create a rendering engine, scheduler, task dispatcher, QA engine, asset repository or sign-off service. It defines a contract for existing scene/layout owners.
 
-## 12. Ratification checklist
+## 12. Production activation checklist
 
-- [ ] AAPS owner confirms F28 responsibility and boundaries.
+- [ ] Accountable F28 owner and independent reviewer are assigned for the target production.
 - [ ] Layout Scene Package and Blocking Package schemas reviewed.
 - [ ] Coordinate conventions and project tolerances supplied.
 - [ ] Adapter/tool owners and rights/security reviewed.
 - [ ] Independent reviewer approves exact contract version and digest.
-- [ ] Registry promotion occurs only through a recorded ratification event.
+- [ ] Production activation is approved for the exact project, contract versions and artifact digests.
 
-**Current verdict:** AUTHORED_BASELINE; production activation remains BLOCKED pending ratification and implementation conformance.
+**Current verdict:** CANONICAL_AUTHORED_BASELINE; this is the authoritative AAPS v1.0 design contract. Production execution remains BLOCKED until the production activation checklist and adapter conformance pass.

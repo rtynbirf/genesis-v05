@@ -121,7 +121,7 @@ AAPS не является частью конкретного мультсер�
 
 ## Authored eight-cycle contract baseline v1.0
 
-A complete newly authored AAPS design baseline is provided for all eight cycle IDs. These are authored specifications, not recovered originals; the historical recovery dossiers remain separate evidence. All contracts require owner ratification before production use.
+A complete canonical newly authored AAPS design baseline is provided for all eight cycle IDs. These are authored specifications, not recovered originals; the historical recovery dossiers remain separate evidence. The authored v1.0 design baseline is canonical from 2026-12-18 under the owner's explicit delegation; production execution remains separately gated.
 
 - [C12 — Composition Design](contracts/cycles/C12_composition_design_v1.0.md)
 - [C13 — Camera & Cinematography](contracts/cycles/C13_camera_cinematography_v1.0.md)
@@ -134,4 +134,4 @@ A complete newly authored AAPS design baseline is provided for all eight cycle I
 
 Machine registry: [authored_cycle_contract_registry.v1.0.0.json](registry/authored_cycle_contract_registry.v1.0.0.json). JSON Schema: [aaps-cycle-contract-registry.v1.0.0.schema.json](contracts/aaps-cycle-contract-registry.v1.0.0.schema.json). The validator and regression tests run in the dedicated AAPS workflow.
 
-Dependencies remain non-executable and production_enabled=false until owner ratification and adapter conformance. Design references: W3C PROV-DM, SLSA Provenance v1.2 and JSON Schema Draft 2020-12.
+Dependencies remain non-executable and production_enabled=false until implementation conformance, project-specific tolerances, accountable owners and production approval are evidenced. Design references: W3C PROV-DM, SLSA Provenance v1.2 and JSON Schema Draft 2020-12.

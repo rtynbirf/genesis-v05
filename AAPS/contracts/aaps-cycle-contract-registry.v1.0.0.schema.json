@@ -31,13 +31,13 @@
       "const": "AAPS-AUTHORED-CYCLE-CONTRACTS"
     },
     "status": {
-      "const": "AUTHORED_BASELINE"
+      "const": "CANONICAL_AUTHORED_BASELINE"
     },
     "canonical": {
-      "const": false
+      "const": true
     },
     "owner_ratification_required": {
-      "const": true
+      "const": false
     },
     "as_of": {
       "type": "string",
@@ -114,7 +114,7 @@
             "type": "string"
           },
           "contract_status": {
-            "const": "AUTHORED_BASELINE"
+            "const": "CANONICAL_AUTHORED_BASELINE"
           },
           "owner": {
             "type": "string"

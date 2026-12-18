@@ -2,10 +2,10 @@
 
 **Contract ID:** AAPS-C12-CONTRACT  
 **Version:** 1.0.0  
-**Contract status:** AUTHORED_BASELINE / OWNER_RATIFICATION_REQUIRED  
+**Contract status:** CANONICAL_AUTHORED_BASELINE / PRODUCTION_GATED  
 **Historical status:** retained separately in the recovery dossier; this document does not rewrite it  
-**Authority:** AAPS design baseline authored under delegated design instruction; not represented as a recovered original  
-**Effective use:** normative for new AAPS design work after owner ratification; before ratification, implementation is non-production and proposal-only.
+**Authority:** AAPS canonical design baseline under the owner's explicit delegation dated 2026-12-18; newly authored, not a recovered historical original  
+**Effective use:** canonical for AAPS architecture and design from 2026-12-18; production execution remains gated by implementation conformance and project-specific approval.
 
 ## 1. Purpose and boundary
 
@@ -97,13 +97,13 @@ Every operation result MUST contain: operation_id, contract_id, contract_version
 
 This contract does not create a new rendering engine, image model, scheduler, task dispatcher, QA engine, asset repository, messaging system or sign-off service. It defines interfaces and acceptance semantics; implementation is delegated to verified existing owners where available.
 
-## 12. Ratification checklist
+## 12. Production activation checklist
 
-- [ ] AAPS owner confirms title, responsibility and boundaries.
+- [ ] Accountable cycle owner and independent reviewer are assigned for the target production.
 - [ ] Artifact schemas and producer/consumer mappings are reviewed.
 - [ ] Numeric thresholds and project-specific tolerances are supplied where required; none are invented by this baseline.
 - [ ] Security/rights review completed for applicable inputs and outputs.
 - [ ] Independent reviewer approves exact contract version and digest.
-- [ ] Registry status changes from AUTHORED_BASELINE only through a recorded ratification event.
+- [ ] Production activation is approved for the exact project, contract versions and artifact digests.
 
-**Current verdict:** AUTHORED_BASELINE; implementation may be prototyped against this contract, but production activation and historical status promotion remain BLOCKED pending ratification.
+**Current verdict:** CANONICAL_AUTHORED_BASELINE; this is the authoritative AAPS v1.0 design contract. Production execution remains BLOCKED until the production activation checklist and adapter conformance pass.
