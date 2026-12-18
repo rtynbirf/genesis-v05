@@ -1,0 +1,2 @@
+# COMMONS TaskGraph is the single-owned planner; pin to the MI-007 inspected commit.
+git+https://github.com/rtynbirf/commons.git@7e2020a686d4e167aefd5b1be296558574d8091d#egg=commons-organism
