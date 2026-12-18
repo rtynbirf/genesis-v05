@@ -129,19 +129,19 @@ Every source stage is listed individually and mapped to a descriptive production
 
 ### 2.3 Every critique and alternative remains in scope
 
-The full post-list review is preserved in [AAPS-SOURCE-REVIEW-001](../research/AAPS-SOURCE-REVIEW-001_production_list_critique_alternatives_decision_input.md). No captured item is silently rejected. The following mapping shows where the major recommendation families enter the target model; the complete original text remains the controlling intake record.
+The full post-list review is preserved in [AAPS-SOURCE-REVIEW-001](../research/AAPS-SOURCE-REVIEW-001_production_list_critique_alternatives_decision_input.md). No captured item is silently rejected. The following table maps recommendation families to places where our current architecture can examine them. **Presence in the blueprint is not proof of adoption of the reviewer's recommendation:** each item must be assessed against our own objective, source evidence, existing mechanisms and pilot outcomes.
 
-| Source review area | Target destination | Disposition in this blueprint |
+| Source review area | Where our architecture examines it | Current disposition |
 |---|---|---|
-| Stable IDs, role ownership, duplicated QC, iteration budgets, Part VII/VIII overlap | §3, §6, §7, §9 | Adopted as structural design principles; exact IDs and role assignments require source reconciliation |
-| Finance, test screenings, AI governance, rights contracts, editorial hub, episodic mode, accessibility, technical specs, risk register, security | §4–§10 | Included as required capabilities; numeric/legal thresholds remain profile- and jurisdiction-specific |
-| Pixar/Disney naming, Elio date, voice-order and Ghibli practice claims | §11 and evidence register | Must be corrected or verified; no unverified studio lore becomes policy |
-| Real-time/virtual production, AI provenance, community co-creation, anti-crunch | §5, §9, §10 | Preserved as conditional modules / continuous capabilities; adopted only where project profile and evidence justify them |
-| Artifact-centric architecture, state machine, RACI, soft gates, ARL 1–5, failure modes, QC audit | §3, §6–§9 | Adopted as target system structures; readiness thresholds are calibrated in pilots |
-| Dailies, picture-lock-before-grade, ADR, animated-shot acceptance, rights clearance, regression | §4, §5, §8–§10 | Integrated as explicit operating rules |
-| Core/Standard/Full, format matrix, mocap, VFX, conform, DCP/HDR/SDR, source bibliography | §4, §5, §10, §11 | Preserved as selectable profile branches and delivery adapters, not forced into every project |
+| Stable IDs, role ownership, duplicated QC, iteration budgets, Part VII/VIII overlap | Source registry, capability/authority model, verification mesh, dynamic controls | Candidate family retained. Provenance IDs are our traceability decision; applicability and operational design remain separately assessed. |
+| Finance, test screenings, AI governance, rights contracts, editorial hub, episodic mode, accessibility, technical specs, risk register, security | Route constraints, capability graph, outcome metrics and project-specific controls | Candidate family retained. No universal central hub or fixed department design is accepted; each capability is selected by objective and risk. |
+| Pixar/Disney naming, Elio date, voice-order and Ghibli practice claims | Research/evidence register | Claims require independent verification; studio reputation does not establish truth or policy. |
+| Real-time/virtual production, AI provenance, community co-creation, anti-crunch | Capability registry and candidate-route space | Alternatives remain available; applicability and value are unassessed until a relevant project or bounded experiment tests them. |
+| Artifact-centric architecture, state machine, RACI, soft gates, ARL 1–5, failure modes, QC audit | Artifact/state fabric, human authority routing and verification mesh | Our architecture uses explicit artifact and evidence contracts for its own reasons; the review's particular implementation details and thresholds are not automatically adopted. |
+| Dailies, picture-lock-before-grade, ADR, animated-shot acceptance, rights clearance, regression | Candidate route graph and artifact dependency contracts | Preserved as candidate practices. Timing and mandatory status depend on the actual production mode and evidence. |
+| Core/Standard/Full, format matrix, mocap, VFX, conform, DCP/HDR/SDR, source bibliography | Route options, capability modules and delivery constraints | Preserved as alternatives; no project is forced to use every option or a single profile taxonomy. |
 
-A proposal may be selected, adapted, combined, piloted or deferred with a trigger and rationale. **No proposal disappears merely because it is not part of the first pilot.**
+A proposal may be selected, transformed, combined, tested, deferred or rejected by our own evidence-backed decision. Every disposition must retain the original wording, source location, rationale, owner, evidence and reopening condition. **No proposal disappears merely because it is not part of the first pilot.**
 
 ## 3. System architecture: five connected layers
 
