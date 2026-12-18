@@ -51,9 +51,9 @@ The source's numbered list is not flattened or replaced by this grouping. The ma
 
 ### 2.2 Stage-by-stage source crosswalk
 
-Every source stage is listed individually and mapped to a descriptive production domain. P00–P09 are navigation labels, not chronological phases, a mandatory route or new cycle IDs. Stage titles below are extracted from the preserved source snapshot; this table is a navigation map, not a rewrite of the source.
+Every source stage is listed individually and mapped to a descriptive production domain. P00–P09 are navigation labels, not chronological domains, a mandatory route or new cycle IDs. Stage titles below are extracted from the preserved source snapshot; this table is a navigation map, not a rewrite of the source.
 
-| Source stage | Original title | Target phase |
+| Source stage | Original title | Target domain |
 |---:|---|---|
 | 1 | Формирование проекта и производственной стратегии | P00 |
 | 2 | Исследование и сбор исходного материала | P01 |
@@ -262,7 +262,7 @@ Every source position is mapped to one of:
 - `PROFILE_REQUIRED` — required only for a named profile/mode;
 - `OPTIONAL` — may be selected with a recorded reason;
 - `NOT_APPLICABLE` — explicitly out of scope for this production, with reason;
-- `DEFERRED` — retained for a later phase/trigger.
+- `DEFERRED` — retained for a later domain/trigger.
 
 No source item is deleted. Every `NOT_APPLICABLE` or `DEFERRED` label is auditable.
 
