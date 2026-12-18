@@ -15,7 +15,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install pinned Ed25519 witness dependency
-        run: python -m pip install --disable-pip-version-check --only-binary=:all: -r requirements-wtie.txt
+        run: "python -m pip install --disable-pip-version-check --only-binary=:all: -r requirements-wtie.txt"
       - name: Тесты GENESIS v0.5 (31)
         run: python3 test_v05.py
       - name: Тесты WTIE v1.0
