@@ -1,0 +1,24 @@
+{
+ "video": "/home/z/my-project/genesis-v05-live/GENESIS/production/apo-chemu/assets/release/ep002/ep002_master_16x9_v1.mp4",
+ "mode": "master",
+ "checks": {
+  "duration": {
+   "duration_s": 260.0,
+   "target_s": 260.0,
+   "ok": true
+  },
+  "frames": {
+   "sampled": 2600,
+   "blank_pct": 0.19,
+   "ok_blank": true,
+   "flash_jumps_gt_0.30": 0,
+   "ok_flash": true
+  },
+  "audio_stream": true,
+  "loudness": {
+   "input_i": "-19.48",
+   "input_tp": "-1.06",
+   "ok": true
+  }
+ }
+}
