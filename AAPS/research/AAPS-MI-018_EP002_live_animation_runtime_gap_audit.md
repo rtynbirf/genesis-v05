@@ -155,3 +155,18 @@ These two checks are scoped repository-tree observations, not proof about every 
 - Tim expression/action/mouth reference completeness: INCOMPLETE per character metadata.
 - Local Blender render capability: BLOCKED (Blender executable unavailable in this container).
 - Faithful live animated EP002 scene: NOT YET PRODUCED / NOT ACCEPTED.
+
+
+### 9.4 Cast-wide model-sheet readiness
+
+All five character metadata files were inspected. Each points to an approved raster model sheet and each lists the same four missing v0.0.2 reference groups: rear view, expression row, action poses and mouth/phoneme references.
+
+| Character | Model-sheet SHA-256 | Missing reference groups |
+|---|---|---|
+| Бип | 7b0dcdd561f835426e22f776173d187dbd0b30fd61d064481793087f15d73d2a | rear / expressions / action poses / mouth-phonemes |
+| Бублик | 779e345a0b37c10b3c32a8f4fbe77eaf441e96b607938e2f2588314e8f1ddf5a | rear / expressions / action poses / mouth-phonemes |
+| Мира | 71645cf543e19f4a5ced5ec42d5ad8b892198f0ec5bb2b8a34928be971bc7dd4 | rear / expressions / action poses / mouth-phonemes |
+| Пиксель | 647492785c0704c2732edc280730b6849589f35995486aef10107ef47a0abae6 | rear / expressions / action poses / mouth-phonemes |
+| Тим | 495e544f073da428300770d0dcae1589ec1419331e9d11fa690110c59dea5587 | rear / expressions / action poses / mouth-phonemes |
+
+This is a cast-wide source-asset readiness gap, not a reason to postpone the whole project. The first pilot can be bounded to the approved action and the minimum views/parts it actually needs, while missing reference groups are produced incrementally under character-art ownership. No character identity or canon is to be silently altered.
