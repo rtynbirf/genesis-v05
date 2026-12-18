@@ -29,6 +29,7 @@ def validate_purpose_charter(charter: dict) -> dict:
     ids = set()
     primaries = []
     normalized = []
+    objective_records = {}
     for index, obj in enumerate(objectives):
         if not isinstance(obj, dict):
             errors.append(f"objective[{index}] must be an object")
@@ -56,8 +57,25 @@ def validate_purpose_charter(charter: dict) -> dict:
             primaries.append(oid)
 
         statement = str(obj.get("statement", "")).strip()
+        original_wording = str(obj.get("original_wording", "")).strip()
         if not statement:
             errors.append(f"{oid}: missing objective statement")
+        if not original_wording:
+            errors.append(f"{oid}: missing original_wording for traceability")
+
+        conflicts = obj.get("conflicts_with", [])
+        if not isinstance(conflicts, list) or any(
+            not isinstance(ref, str) or not ref.strip() for ref in conflicts
+        ):
+            errors.append(f"{oid}: conflicts_with must be a list of objective IDs")
+            conflicts = []
+        if oid:
+            objective_records[oid] = {
+                "conflicts_with": conflicts,
+                "conflict_rationale": str(obj.get("conflict_rationale", "")).strip(),
+            }
+        if conflicts and not str(obj.get("conflict_rationale", "")).strip():
+            errors.append(f"{oid}: declared goal conflicts require conflict_rationale")
 
         criteria = str(obj.get("success_criteria", "")).strip()
         method = str(obj.get("measurement_method", "")).strip()
@@ -82,11 +100,19 @@ def validate_purpose_charter(charter: dict) -> dict:
 
         normalized.append({
             **obj, "priority": priority, "level": level,
+            "original_wording": original_wording,
             "evidence_type": evidence, "attribution": attribution,
             "baseline": obj.get("baseline"),
             "target": obj.get("target"),
             "time_window": obj.get("time_window"),
         })
+
+    for oid, record in objective_records.items():
+        for conflict_id in record["conflicts_with"]:
+            if conflict_id not in ids:
+                errors.append(f"{oid}: conflicts_with references unknown objective {conflict_id}")
+            elif conflict_id == oid:
+                errors.append(f"{oid}: objective cannot conflict with itself")
 
     if len(primaries) != 1:
         errors.append(f"exactly one PRIMARY objective required; found {len(primaries)}")
