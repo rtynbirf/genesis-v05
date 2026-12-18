@@ -31,6 +31,10 @@ AAPS не является частью конкретного мультсер�
 
 [Машинно-читаемая сводная карта EP001–EP003](architecture/cycle_artifact_coverage.v0.1.0.json) · [валидатор](registry/validate_cycle_artifact_coverage.py) · [регрессионные тесты](registry/test_cycle_artifact_coverage.py). Сводит MI-014/MI-015, отдельно показывает подтверждённые candidate mappings, пробелы в охваченных источниках и конфликты; NAR-022/AU-015/PROD-024 остаются исследовательскими доменами, а не переименовываются в циклы MCR. Проверка включена в `aaps-cycle-registry.yml`.
 
+## Master Cycle Registry — machine-readable reconstruction
+
+[master_cycle_registry.reconstructed.v0.1.0.json](registry/master_cycle_registry.reconstructed.v0.1.0.json) — 10 cycle entries, 18 provenance-labelled dependency edges, explicit confidence/status semantics and unresolved discrepancies. This is a reconstruction, not the canonical MCR; default-branch-only search scope is recorded in the file.
+
 ## Runtime readiness и границы реализации
 
 | Реестр | Назначение | Статус |
