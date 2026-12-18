@@ -105,6 +105,6 @@ test('screen keeps keyboard and assistive-technology affordances', () => {
   assert.match(html, /aria-label="Выбор многогранника"/);
   assert.match(html, /aria-live="polite"/);
   assert.match(html, /button:focus-visible/);
-  assert.match(html, /prefers-reduced-motion:\\s*reduce/);
+  assert.match(html, /prefers-reduced-motion:\s*reduce/);
   assert.doesNotMatch(html, /<script\\s+src=/i, 'screen must remain self-contained');
 });
