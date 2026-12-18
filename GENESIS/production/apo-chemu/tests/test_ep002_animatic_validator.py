@@ -13,7 +13,7 @@ class EP002TimelineTests(unittest.TestCase):
         self.timeline={
           "episode_id":"apo-chemu-002","duration":{"core_sec":230,"total_sec":260},
           "scenes":[{"id":f"S{i:02}","start_sec":(i-1)*10,"end_sec":i*10,"duration_sec":10,
-            "voice_assets":groups[i-1],"shot_ids":[f"S{i:02}_SH01"],
+            "voice_assets":groups[i-1],"editorial_visual_beats":[f"S{i:02}_VB01"],
             "required_visual_assets":[f"assets/visual/ep002/S{i:02}.png"]} for i in range(1,9)],
           "series_mark":{"start_sec":80,"end_sec":110,"duration_sec":30,
             "music_asset":"assets/audio/system/jingle.wav",
