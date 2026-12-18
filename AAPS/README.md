@@ -61,6 +61,7 @@ AAPS не является частью конкретного мультсер�
 | Production Dependency Graph & Cross-System Data Flow (Wave 8) | [AAPS-MI-008](research/AAPS-MI-008_production_dependency_graph_cross_system_data_flow.md) | Provenance-labelled partial AAPS dependency graph and exact GENESIS 3×8 gate snapshot; namespaces separate; no execution authority or fabricated durations |
 | Artifact Ownership & Interface Contract Mapping (Wave 9) | [AAPS-MI-009](research/AAPS-MI-009_artifact_ownership_interface_contract_mapping.md) | Scoped GENESIS episode-001 artifact catalog with producer/consumer/custodian/approval boundaries; source provenance and unresolved AAPS cycle mappings retained |
 | Manifest Integrity & Provenance Validation (Wave 10) | [AAPS-MI-010](research/AAPS-MI-010_manifest_integrity_provenance_validation.md) | Duplicate dependency endpoint normalized without losing evidence classes; fail-closed graph/artifact/source validation; 10 regression tests and GitHub Actions CI passed on verified branch HEAD |
+| Clean-Checkout GENESIS Read-Only Integration Verification (Wave 11) | [AAPS-MI-011](research/AAPS-MI-011_clean_checkout_genesis_adapter_verification.md) | CI now runs the committed adapter tests and normalizes the actual GENESIS manifest; exact-head run pending |
 
 ## Связь с существующей архитектурой
 
