@@ -197,7 +197,7 @@ def audio_mix(video_path):
       if not f.is_file(): raise FileNotFoundError(f)
       inputs += ["-i",str(f)]
       delay=int(starts[i]*1000)
-      filters.append(f"[{len(inputs)//2-1}:a]adelay={delay}|{delay},volume=1.0[v{i}]")
+      filters.append(f"[{len(inputs)//2}:a]adelay={delay}|{delay},volume=1.0[v{i}]")
       labels.append(f"[v{i}]")
     sfx_specs=[
       ("shimmer",0,0.22),("plup",15.7,0.55),("click",43.0,0.7),
@@ -208,7 +208,7 @@ def audio_mix(video_path):
       f=SFX[key]
       if not f.is_file(): raise FileNotFoundError(f)
       inputs += ["-i",str(f)]
-      ix=(len(inputs)//2)-1; delay=int(start*1000)
+      ix=(len(inputs)//2); delay=int(start*1000)
       filters.append(f"[{ix}:a]adelay={delay}|{delay},volume={vol}[s{j}]")
       labels.append(f"[s{j}]")
     # 50s canopy ambience is looped only over scene 3.
