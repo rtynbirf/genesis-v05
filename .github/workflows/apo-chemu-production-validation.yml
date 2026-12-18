@@ -23,6 +23,16 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.12'
+      - name: Test dependency-aware production readiness adapter
+        run: |
+          cd GENESIS/production/apo-chemu/tools
+          python3 -m unittest ../tests/test_production_readiness.py -v
+      - name: Derive machine-readable production readiness plan
+        run: |
+          python3 GENESIS/production/apo-chemu/tools/production_readiness.py \
+            GENESIS/production/apo-chemu/PRODUCTION_PIPELINE.json \
+            --output /tmp/production-readiness.json
+          python3 -m json.tool /tmp/production-readiness.json > /dev/null
       - name: Validate production artifacts and roadmap metrics
         run: python3 GENESIS/production/apo-chemu/PRODUCTION_VALIDATOR.py
       - name: Validate gate evidence without requiring release completion
