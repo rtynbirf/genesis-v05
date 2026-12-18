@@ -188,3 +188,12 @@ This addendum supersedes the older PR/CI snapshot in sections 2 and 9 for the br
 - Semantic assessment coverage remains 215/215, with all entries `NOT_IMPLEMENTED_BY_THIS_ASSESSMENT` / `ASSESSMENT_PROPOSAL_ONLY`. All 1,585 source production positions remain unassessed.
 
 The next required verification is a normal approved CI run against the exact current HEAD. No approval gate is bypassed, and PR #98 remains open and unmerged.
+
+
+## 12. Source-position semantic assessment — first batch (2026-12-18)
+
+The first 30 of 1,585 source positions have now been assessed in a separate append-only ledger: SRC-POS-0001..SRC-POS-0030 (Stage 1, original lines 22–51). The immutable source-position registry itself remains unchanged and continues to report all records as UNASSESSED/UNASSIGNED; the separate assessment ledger is the only place where the first-pass dispositions live. 1,555 positions remain to be assessed.
+
+The batch identified a concrete model issue: the target blueprint's production_modes list mixes product form, distribution context and production technique. These dimensions should be separated; a production method should remain a candidate route, not a mandatory early lock. It also mapped project intake, goals, audience, delivery, constraints, resources, team/authority, task planning, versioning, storage, approvals, quality, changes and acceptance to existing GENESIS, COMMONS and AAPS mechanisms. No duplicate generic task manager, version engine, approval engine or QA engine is proposed.
+
+The ledger is protected by a new schema, validator and regression tests; the AAPS workflow now invokes them. A manual structural check in this session confirmed 30 unique IDs, matching source numbers/lines, matching Git blob SHA and no invalid relationships. A fresh CI PASS for the new validator is not yet available at the time of this addendum. Full rationale and evidence mapping: [AAPS-MI-019](AAPS-MI-019_source_position_semantic_assessment_batch_001.md).
