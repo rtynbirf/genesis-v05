@@ -1,0 +1,283 @@
+{
+  "schema": "aaps.genesis-cycle-artifact-reconciliation",
+  "schema_version": "0.1.0",
+  "audit_id": "AAPS-MI-014",
+  "created_at": "2026-12-18",
+  "status": "evidence_labelled_candidate_mapping",
+  "authority": {
+    "source_owner": "GENESIS / apo-chemu",
+    "aaps_role": "read_only_map_and_impact_analysis",
+    "cycle_registry": "non_canonical_reconstruction",
+    "execution_authority": false,
+    "source_verdict_authority": "GENESIS"
+  },
+  "source_ref": "main",
+  "records": [
+    {
+      "artifact_id": "apo-chemu.ep001.claims",
+      "path": "GENESIS/production/apo-chemu/episodes/apo-chemu-001.json",
+      "blob_sha": "c28ce1366646a5b689db920079f2644f968c8eba",
+      "kind": "episode_claims_and_story_facts",
+      "cycle_candidates": [
+        {
+          "cycle": "NAR-022",
+          "relation": "story_world_facts_and_claim_constraints",
+          "confidence": "CANDIDATE",
+          "evidence": "episode claims schema, science claims and boundaries"
+        }
+      ],
+      "mapping_status": "CANDIDATE_NOT_CANONICAL"
+    },
+    {
+      "artifact_id": "apo-chemu.ep001.screenplay",
+      "path": "GENESIS/production/apo-chemu/EPISODE_001_SCREENPLAY_v2.md",
+      "blob_sha": "96585bcfe442513b40e5f029b7a5b2cf027249b9",
+      "kind": "script_plot_and_narrative_order",
+      "cycle_candidates": [
+        {
+          "cycle": "NAR-022",
+          "relation": "causal_scene_sequence_and_information_revelation",
+          "confidence": "CANDIDATE",
+          "evidence": "eight scenes, dramatic function, editorial lock and hook continuity"
+        }
+      ],
+      "mapping_status": "CANDIDATE_NOT_CANONICAL"
+    },
+    {
+      "artifact_id": "apo-chemu.ep001.storyboard-shotlist",
+      "path": "GENESIS/production/apo-chemu/PILOT_001_STORYBOARD_SHOTLIST.md",
+      "blob_sha": "82586cb8fc9d8b5e790960bf5ff7709657a8f071",
+      "kind": "shot_composition_camera_and_action",
+      "cycle_candidates": [
+        {
+          "cycle": "C14",
+          "relation": "storyboard_shot_breakdown",
+          "confidence": "CANDIDATE",
+          "evidence": "35 shots with camera plan, action, dialogue, SFX and wardrobe"
+        }
+      ],
+      "mapping_status": "CANDIDATE_NOT_CANONICAL"
+    },
+    {
+      "artifact_id": "apo-chemu.ep001.animatic-timing",
+      "path": "GENESIS/production/apo-chemu/PILOT_001_ANIMATIC_TIMING.md",
+      "blob_sha": "97238b29f97126a3dba797b449814a8fea78f7fa",
+      "kind": "temporal_story_presentation",
+      "cycle_candidates": [
+        {
+          "cycle": "C14",
+          "relation": "shot_and_scene_timing",
+          "confidence": "CANDIDATE",
+          "evidence": "scene start/end/duration, action beats and transitions"
+        }
+      ],
+      "mapping_status": "CANDIDATE_NOT_CANONICAL"
+    },
+    {
+      "artifact_id": "apo-chemu.ep001.animatic-report",
+      "path": "GENESIS/production/apo-chemu/PILOT_001_ANIMATIC_REPORT.md",
+      "blob_sha": "d1b7e75ef1f0082b3b9b635b6dd096660d1b57e8",
+      "kind": "animatic_validation_evidence",
+      "cycle_candidates": [
+        {
+          "cycle": "C14",
+          "relation": "animatic_run_and_timing_review",
+          "confidence": "CANDIDATE",
+          "evidence": "G5 full-run self-check and identified remaining issue"
+        }
+      ],
+      "mapping_status": "CANDIDATE_NOT_CANONICAL"
+    },
+    {
+      "artifact_id": "apo-chemu.character-bible",
+      "path": "GENESIS/production/apo-chemu/CHARACTER_BIBLE.md",
+      "blob_sha": "68c91788810889e99a1cc2df0b3ff882a0217c99",
+      "kind": "character_identity_and_continuity",
+      "cycle_candidates": [
+        {
+          "cycle": "I74",
+          "relation": "character_identity_anchors",
+          "confidence": "CANDIDATE",
+          "evidence": "face, proportions, silhouette, markings, voice and character continuity"
+        }
+      ],
+      "mapping_status": "CANDIDATE_NOT_CANONICAL"
+    },
+    {
+      "artifact_id": "apo-chemu.model-sheet-spec",
+      "path": "GENESIS/production/apo-chemu/CHARACTER_MODEL_SHEETS_SPEC.md",
+      "blob_sha": "6f0de8a761e0ddb5a18c0e415c44820d14aa48dd",
+      "kind": "character_visual_reference_spec",
+      "cycle_candidates": [
+        {
+          "cycle": "I74",
+          "relation": "identity_reference_sheet_requirements",
+          "confidence": "CANDIDATE",
+          "evidence": "model-sheet format and identity anchor requirements"
+        }
+      ],
+      "mapping_status": "CANDIDATE_NOT_CANONICAL"
+    },
+    {
+      "artifact_id": "apo-chemu.visual-bible",
+      "path": "GENESIS/production/apo-chemu/VISUAL_BIBLE.md",
+      "blob_sha": "247685fac03d3f4980ec4ed1bfa472f5fe5ee5ea",
+      "kind": "visual_style_and_world_direction",
+      "cycle_candidates": [
+        {
+          "cycle": "I75",
+          "relation": "style_identity_and_visual_system",
+          "confidence": "CANDIDATE",
+          "evidence": "style, color, light, motion and delivery system"
+        }
+      ],
+      "mapping_status": "CANDIDATE_NOT_CANONICAL"
+    },
+    {
+      "artifact_id": "apo-chemu.visual-canon",
+      "path": "GENESIS/production/apo-chemu/VISUAL_CANON_v1.md",
+      "blob_sha": "dd697168cec01f7b236e290a1441d7defb3aaf75",
+      "kind": "approved_visual_direction",
+      "cycle_candidates": [
+        {
+          "cycle": "I75",
+          "relation": "approved_style_canon",
+          "confidence": "CANDIDATE",
+          "evidence": "explicit APPROVED status and style B decision"
+        }
+      ],
+      "mapping_status": "CANDIDATE_NOT_CANONICAL"
+    },
+    {
+      "artifact_id": "apo-chemu.audio-cue-sheet",
+      "path": "GENESIS/production/apo-chemu/PILOT_001_AUDIO_CUE_SHEET.md",
+      "blob_sha": "9b4b0b4c718d4ba47d1671f6ca55e60ef886c0b5",
+      "kind": "audio_cue_and_voice_performance",
+      "cycle_candidates": [
+        {
+          "cycle": "AU-015",
+          "relation": "audio_cue_and_sound_design_inputs",
+          "confidence": "CANDIDATE",
+          "evidence": "27 voice takes, music/SFX, balance targets and license notes"
+        }
+      ],
+      "mapping_status": "CANDIDATE_NOT_CANONICAL"
+    },
+    {
+      "artifact_id": "apo-chemu.visual-qc",
+      "path": "GENESIS/production/apo-chemu/assets/release/ep001/qc/agent_visual_qc.md",
+      "blob_sha": "7a14b7c6dd97fbf53f88d386edbf5229f1dea8f7",
+      "kind": "independent_visual_quality_evidence",
+      "cycle_candidates": [
+        {
+          "cycle": "GENESIS-G6",
+          "relation": "source_owned_visual_qc",
+          "confidence": "VERIFIED_SOURCE",
+          "evidence": "independent frame inspection and media checks"
+        }
+      ],
+      "mapping_status": "GENESIS_OWNER_NO_AAPS_VERDICT"
+    },
+    {
+      "artifact_id": "apo-chemu.sound-qc",
+      "path": "GENESIS/production/apo-chemu/assets/release/ep001/qc/agent_sound_qc.md",
+      "blob_sha": "1ac234fa4ba8b6fc2e707d9f624227650ce697df",
+      "kind": "independent_audio_quality_evidence",
+      "cycle_candidates": [
+        {
+          "cycle": "GENESIS-G6",
+          "relation": "source_owned_audio_qc",
+          "confidence": "VERIFIED_SOURCE",
+          "evidence": "independent loudness, duration, stem and sync measurements"
+        }
+      ],
+      "mapping_status": "GENESIS_OWNER_NO_AAPS_VERDICT"
+    },
+    {
+      "artifact_id": "apo-chemu.release-manifest",
+      "path": "GENESIS/production/apo-chemu/PILOT_001_RELEASE_MANIFEST.json",
+      "blob_sha": "e43fea59e1a45756a0fcf4516624643f96eee0e5",
+      "kind": "release_lineage_and_artifact_manifest",
+      "cycle_candidates": [
+        {
+          "cycle": "PROD-024",
+          "relation": "production_artifact_lineage_input",
+          "confidence": "CANDIDATE",
+          "evidence": "builder script, source artifacts, outputs and release state"
+        }
+      ],
+      "mapping_status": "CANDIDATE_NOT_CANONICAL"
+    }
+  ],
+  "contradictions": [
+    {
+      "id": "CONFLICT-001",
+      "topic": "character model sheet status",
+      "sources": [
+        {
+          "path": "GENESIS/production/apo-chemu/CHARACTER_BIBLE.md",
+          "blob_sha": "68c91788810889e99a1cc2df0b3ff882a0217c99",
+          "claim": "five v1 model sheets are CANON under decision РШ-018"
+        },
+        {
+          "path": "GENESIS/production/apo-chemu/assets/model-sheets/MODEL_SHEETS_INDEX.md",
+          "blob_sha": "20ba34add9321e8e4ec9ccc9c51cbbcfef5b09f8",
+          "claim": "all sheets PROPOSED pending owner approval"
+        },
+        {
+          "path": "GENESIS/production/apo-chemu/CHARACTER_MODEL_SHEETS_SPEC.md",
+          "blob_sha": "6f0de8a761e0ddb5a18c0e415c44820d14aa48dd",
+          "claim": "generated sheets PROPOSED until owner approval"
+        }
+      ],
+      "severity": "HIGH",
+      "disposition": "UNRESOLVED_SOURCE_CONTRADICTION",
+      "safe_rule": "Do not promote or demote model-sheet status in AAPS; require GENESIS owner to reconcile index/spec against РШ-018 and CHARACTER_BIBLE."
+    },
+    {
+      "id": "CONFLICT-002",
+      "topic": "G3 and line-A/line-B visual canon scope",
+      "sources": [
+        {
+          "path": "GENESIS/production/apo-chemu/PRODUCTION_GATES_G0_G7.md",
+          "blob_sha": "2cd2b13d07aea97f2ddb10e0b4142554688d3c5c",
+          "claim": "G3 requires approved visual concept and model sheets; proposed art cannot be represented as canon"
+        },
+        {
+          "path": "GENESIS/production/apo-chemu/DECISIONS_LOG.md",
+          "blob_sha": "91348339a6019681bfec6718dc14ef6ecef2716d",
+          "claim": "РШ-018 authorizes line-A five model sheets as canon; РШ-021 preserves separate line-B canon and defers unified choice"
+        }
+      ],
+      "severity": "HIGH",
+      "disposition": "SCOPE_BOUNDARY_REQUIRES_OWNER_RECONCILIATION",
+      "safe_rule": "Treat line A and line B as separate source-authorized tracks; do not infer one global visual canon."
+    },
+    {
+      "id": "CONFLICT-003",
+      "topic": "G6 technical completion versus acceptance",
+      "sources": [
+        {
+          "path": "GENESIS/production/apo-chemu/PILOT_001_RELEASE_MANIFEST.json",
+          "blob_sha": "e43fea59e1a45756a0fcf4516624643f96eee0e5",
+          "claim": "g6_built_pending_human_acceptance"
+        },
+        {
+          "path": "GENESIS/production/apo-chemu/PILOT_001_G6_ACCEPTANCE.md",
+          "blob_sha": "292c957bc2155ec85972f18489fad1fa62144042",
+          "claim": "G6 BLOCKED pending owner, sound, safety and platform review"
+        }
+      ],
+      "severity": "MEDIUM",
+      "disposition": "CONSISTENT_AFTER_SEMANTIC_NORMALIZATION",
+      "safe_rule": "Technical build status is not release acceptance; preserve BLOCKED and pending signoffs."
+    }
+  ],
+  "non_inferences": [
+    "Candidate cycle mapping is not a recovered canonical cycle contract.",
+    "GENESIS gate IDs G0-G7 are not AAPS cycle IDs.",
+    "Source QC PASS is not human signoff or AAPS verdict.",
+    "The current AAPS MCR reconstruction remains non-canonical.",
+    "No source production files, manifests, gate statuses or assets were modified."
+  ]
+}
