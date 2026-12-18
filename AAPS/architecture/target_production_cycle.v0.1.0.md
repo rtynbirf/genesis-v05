@@ -31,7 +31,7 @@ The target is not a copy of Pixar, Blender Studio, Netflix Animation, Ghibli, IL
 
 ### 2.1 Preserved base
 
-The supplied `ПРОИЗВОДСТВО.txt` contains 71 stages, 1,585 numbered positions, 25 cross-cutting processes (1561–1585) and 16 gates (G01–G16). Its original text remains the source inventory.
+The supplied `ПРОИЗВОДСТВО.txt` contains 71 stages, 1,585 numbered positions, 25 cross-cutting processes (1561–1585) and 16 gates (G01–G16). Its complete text is preserved at [`AAPS/source/PRODUCTION_INVENTORY_SOURCE_v1.txt`](../source/PRODUCTION_INVENTORY_SOURCE_v1.txt); the original line order and item numbering remain the source inventory.
 
 | Source region | Original coverage | Target treatment |
 |---|---|---|
@@ -41,14 +41,93 @@ The supplied `ПРОИЗВОДСТВО.txt` contains 71 stages, 1,585 numbered p
 | Part IV, stages 40–48 | Compositing, image finishing, edit, dialogue, music, mix, titles, assembly | P05; picture lock precedes final grade/conform; sound has three recording windows |
 | Part V, stages 49–56 | Art/technical/audio/QC, continuity, audience/platform requirements, fixes, acceptance | P06; central QA catalogue, audience tests and regression |
 | Part VI, stages 57–64 | Mastering, localization, marketing, publication, analytics, archive, improvement | P07; accessibility/localization are prepared upstream; lifecycle continues after release |
-| Part VII, stages 65–71 | 2D, stop-motion, hybrid, VFX, technical support, production management, IP/legal | P08 modules plus P09 control plane; not all are sequential stages |
+| Part VII, stages 65–68 | 2D, stop-motion, hybrid and VFX production branches | P08 selectable technology modules |
+| Part VII, stages 69–71 | Technical support, production/communications management, IP/legal | P09 continuous control plane and project governance |
 | Part VIII, 1561–1585 | 25 continuous management processes | P09 control plane, active throughout every phase |
 | Part IX, G01–G16 | Production gates | Gate framework in §8; exact source gate identities retained |
 | Parts X–XI | Principles and references | Research/evidence register; factual claims revalidated before being used as rules |
 
 The source's numbered list is not flattened or replaced by this grouping. The mapping is a navigation layer only.
 
-### 2.2 Every critique and alternative remains in scope
+### 2.2 Stage-by-stage source crosswalk
+
+Every source stage is listed individually and mapped to a target phase. Stage titles below are extracted from the preserved source snapshot; this table is a navigation map, not a rewrite of the source.
+
+| Source stage | Original title | Target phase |
+|---:|---|---|
+| 1 | Формирование проекта и производственной стратегии | P00 |
+| 2 | Исследование и сбор исходного материала | P00 |
+| 3 | Разработка идеи и концепции | P01 |
+| 4 | Разработка истории и драматургии | P01 |
+| 5 | Сценарная разработка | P01 |
+| 6 | Декомпозиция сценария и производственная аналитика | P01 |
+| 7 | Режиссёрская концепция и визуальный язык | P02 |
+| 8 | Разработка персонажей | P02 |
+| 9 | Разработка окружения, локаций и реквизита | P02 |
+| 10 | Разработка художественного стиля | P02 |
+| 11 | Разработка композиции и визуальной постановки | P02 |
+| 12 | Разработка камеры и кинематографии | P02 |
+| 13 | Разработка раскадровки | P02 |
+| 14 | Аниматик и предварительный монтаж | P02 |
+| 15 | Предварительная визуализация — Previsualization | P02 |
+| 16 | Подготовка диалогов и голосов | P02 |
+| 17 | Финальная подготовка звуковой основы | P02 |
+| 18 | Создание производственных ассетов | P03 |
+| 19 | Моделирование персонажей и объектов (3D) | P03 |
+| 20 | Моделирование для 2D и традиционной анимации | P03 |
+| 21 | Ретопология, UV и подготовка геометрии | P03 |
+| 22 | Материалы, текстуры и Shading | P03 |
+| 23 | Риггинг персонажей и объектов | P03 |
+| 24 | Создание окружения и декораций | P03 |
+| 25 | Подготовка персонажей к анимации | P03 |
+| 26 | Сборка производственных сцен | P03 |
+| 27 | Layout и постановка шотов | P04 |
+| 28 | Анимационная режиссура и Acting Reference | P04 |
+| 29 | Блокинг анимации | P04 |
+| 30 | Основная анимация персонажей | P04 |
+| 31 | Лицевая анимация и Lip Sync | P04 |
+| 32 | Взаимодействие персонажей | P04 |
+| 33 | Специальные виды анимации | P04 |
+| 34 | Вторичная анимация | P04 |
+| 35 | Доработка и полировка анимации | P04 |
+| 36 | Эффекты и симуляции | P04 |
+| 37 | Освещение | P04 |
+| 38 | Rendering Preparation | P04 |
+| 39 | Финальный рендеринг | P04 |
+| 40 | Compositing | P05 |
+| 41 | Постпроизводственная обработка изображения | P05 |
+| 42 | Монтаж изображения | P05 |
+| 43 | Звуковое производство | P05 |
+| 44 | Музыкальное производство | P05 |
+| 45 | Финальная работа с диалогами | P05 |
+| 46 | Финальное сведение звука | P05 |
+| 47 | Субтитры, титры и экранная графика | P05 |
+| 48 | Финальная сборка изображения и звука | P05 |
+| 49 | Художественный контроль качества | P06 |
+| 50 | Технический контроль качества изображения | P06 |
+| 51 | Технический контроль звука | P06 |
+| 52 | Автоматизированное тестирование | P06 |
+| 53 | Проверка непрерывности и согласованности | P06 |
+| 54 | Проверка соответствия требованиям аудитории и платформы | P06 |
+| 55 | Исправление обнаруженных ошибок | P06 |
+| 56 | Финальная художественная и техническая приёмка | P06 |
+| 57 | Финальное кодирование и мастеринг видео | P07 |
+| 58 | Локализация и адаптация | P07 |
+| 59 | Создание рекламных и презентационных материалов | P07 |
+| 60 | Подготовка к публикации | P07 |
+| 61 | Публикация и распространение | P07 |
+| 62 | Мониторинг и аналитика | P07 |
+| 63 | Архивирование и сохранение проекта | P07 |
+| 64 | Анализ производства и совершенствование системы | P07 |
+| 65 | Специализированное производство традиционной 2D-анимации | P08 |
+| 66 | Специализированное производство Stop-Motion | P08 |
+| 67 | Специализированная технология гибридной анимации | P08 |
+| 68 | Разработка и производство визуальных эффектов | P08 |
+| 69 | Техническое сопровождение производства | P09 |
+| 70 | Управление производством и коммуникациями | P09 |
+| 71 | Управление интеллектуальной собственностью и юридическая подготовка | P09 |
+
+### 2.3 Every critique and alternative remains in scope
 
 The full post-list review is preserved in [AAPS-SOURCE-REVIEW-001](../research/AAPS-SOURCE-REVIEW-001_production_list_critique_alternatives_decision_input.md). No captured item is silently rejected. The following mapping shows where the major recommendation families enter the target model; the complete original text remains the controlling intake record.
 
