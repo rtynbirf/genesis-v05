@@ -14,6 +14,16 @@ class TaskGraphAdapterError(ValueError):
     """Invalid or unsupported AAPS -> COMMONS graph contract."""
 
 
+def _is_finite_number(value: Any) -> bool:
+    """Reject booleans, non-numbers, infinities, NaN and overflowing integers."""
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return False
+    try:
+        return math.isfinite(value)
+    except (OverflowError, TypeError, ValueError):
+        return False
+
+
 def build_task_graph(payload: dict[str, Any], *, taskgraph_module=None):
     """Build and validate a COMMONS TaskGraph from a versioned AAPS payload.
 
@@ -58,9 +68,9 @@ def build_task_graph(payload: dict[str, Any], *, taskgraph_module=None):
             raise TaskGraphAdapterError(f"duplicate task id: {node}")
         duration = task.get("duration", 0)
         probability = task.get("probability", 1)
-        if isinstance(duration, bool) or not isinstance(duration, (int, float)) or not math.isfinite(duration):
+        if not _is_finite_number(duration):
             raise TaskGraphAdapterError(f"{node}.duration must be finite numeric")
-        if isinstance(probability, bool) or not isinstance(probability, (int, float)) or not math.isfinite(probability):
+        if not _is_finite_number(probability):
             raise TaskGraphAdapterError(f"{node}.probability must be finite numeric")
         try:
             graph.add(node, dur=duration, prob=probability)
@@ -81,11 +91,10 @@ def build_task_graph(payload: dict[str, Any], *, taskgraph_module=None):
         seen_edges.add((source, target))
         values = [edge.get("weight", 0), edge.get("cost", 0)]
         capacity = edge.get("capacity")
-        if any(isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v) for v in values):
+        if any(not _is_finite_number(v) for v in values):
             raise TaskGraphAdapterError(f"dependencies[{i}] weight/cost must be finite numeric")
         if capacity is not None and (
-            isinstance(capacity, bool) or not isinstance(capacity, (int, float))
-            or not math.isfinite(capacity) or capacity < 0
+            not _is_finite_number(capacity) or capacity < 0
         ):
             raise TaskGraphAdapterError(f"dependencies[{i}].capacity must be non-negative numeric or null")
         try:
