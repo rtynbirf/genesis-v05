@@ -1,0 +1,163 @@
+{
+  "schema": "aaps.cycle-contract.draft.v1",
+  "cycle_id": "F31",
+  "name": "Lip Sync & Dialogue Engine",
+  "version": "1.0-draft",
+  "provenance": {
+    "class": "RECONSTRUCTED",
+    "source": "conversation-history",
+    "original_source_located": false,
+    "canonical_mcr_registration": "UNKNOWN"
+  },
+  "lifecycle": {
+    "status": "DRAFT_NOT_REGISTERED",
+    "state": "INPUT_VALIDATION",
+    "approval": "PENDING",
+    "production_handoff_allowed": false
+  },
+  "ownership": {
+    "purpose": "Align approved dialogue audio to approved facial performance through rig-specific phoneme-viseme timing and lip/jaw curves.",
+    "does_not_own": [
+      "dialogue authoring",
+      "audio recording or mix",
+      "facial acting",
+      "body animation",
+      "layout or camera",
+      "character identity",
+      "style identity",
+      "rig topology"
+    ]
+  },
+  "inputs": [
+    {
+      "id": "IN-01",
+      "name": "approved_facial_animation_package",
+      "owner": "F30",
+      "required": true
+    },
+    {
+      "id": "IN-02",
+      "name": "approved_body_animation_package",
+      "owner": "F29",
+      "required": true
+    },
+    {
+      "id": "IN-03",
+      "name": "approved_layout_scene_and_shot_manifest",
+      "owner": "F28",
+      "required": true
+    },
+    {
+      "id": "IN-04",
+      "name": "approved_dialogue_script_with_line_and_speaker_ids",
+      "owner": "C14",
+      "required": true
+    },
+    {
+      "id": "IN-05",
+      "name": "locked_dialogue_audio_asset",
+      "owner": "AU-015",
+      "required": true
+    },
+    {
+      "id": "IN-06",
+      "name": "character_identity_package",
+      "owner": "I74",
+      "required": true
+    },
+    {
+      "id": "IN-07",
+      "name": "style_identity_package",
+      "owner": "I75",
+      "required": true
+    },
+    {
+      "id": "IN-08",
+      "name": "facial_rig_viseme_profile",
+      "owner": "E22-E25/CA-019",
+      "required": true
+    },
+    {
+      "id": "IN-09",
+      "name": "visual_bible",
+      "owner": "C17",
+      "required": true,
+      "mapping": "PENDING"
+    },
+    {
+      "id": "IN-10",
+      "name": "technical_production_standards",
+      "owner": "D20",
+      "required": true,
+      "mapping": "PENDING"
+    },
+    {
+      "id": "IN-11",
+      "name": "shot_manifest",
+      "owner": "I59",
+      "required": true,
+      "mapping": "PENDING"
+    }
+  ],
+  "outputs": [
+    "lip_sync_dialogue_package",
+    "phoneme_viseme_timing",
+    "jaw_lip_motion_curves",
+    "non_speech_vocal_alignment",
+    "dialogue_sync_validation",
+    "speech_mechanics_report",
+    "identity_style_compliance_report",
+    "continuity_report",
+    "technical_validation_report",
+    "approval_record",
+    "change_requests"
+  ],
+  "dependencies": {
+    "items": [
+      "F30",
+      "F29",
+      "F28",
+      "C14",
+      "AU-015",
+      "I74",
+      "I75",
+      "E22-E25",
+      "CA-019",
+      "C17",
+      "D20",
+      "I59"
+    ],
+    "canonical_mcr_reconciliation": "PENDING"
+  },
+  "validation": {
+    "input_provenance": "NOT_CHECKED",
+    "audio_transcript_integrity": "NOT_CHECKED",
+    "speaker_identity": "NOT_CHECKED",
+    "phoneme_viseme_coverage": "NOT_CHECKED",
+    "timing": "NOT_CHECKED",
+    "articulation": "NOT_CHECKED",
+    "facial_performance": "NOT_CHECKED",
+    "identity_style": "NOT_CHECKED",
+    "camera_visibility": "NOT_CHECKED",
+    "continuity": "NOT_CHECKED",
+    "technical_integrity": "NOT_CHECKED"
+  },
+  "approval": {
+    "status": "PENDING",
+    "approved_by": null,
+    "evidence_id": null,
+    "approved_package_sha256": null
+  },
+  "change_management": {
+    "impact_analysis_required": true,
+    "full_recheck_after_local_changes": true,
+    "upstream_escalation_required": true
+  },
+  "safety_invariants": [
+    "No silent mutation of upstream packages",
+    "No fabricated audio or animation artifacts",
+    "No numeric threshold treated as universal without calibration",
+    "UNKNOWN is not PASS",
+    "No production handoff before human approval"
+  ]
+}
