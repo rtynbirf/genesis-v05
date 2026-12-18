@@ -109,5 +109,33 @@
       "conclusion": "success",
       "url": "https://github.com/rtynbirf/genesis-v05/actions/runs/50382731889"
     }
+  },
+  "automation_policy": {
+    "pentad_push_scope": "main-only",
+    "reason": "Prevent the stateful Pentad writer from appending commits to pull-request branches and causing unrelated PR checks to re-enter action_required. Scheduled and manual dispatch remain available.",
+    "verified_on_branch": "integration/aaps-genesis-wtie-20261218"
+  },
+  "post_merge_observation": {
+    "commit": "b2f3d1417eccb24860c90bfa97daa222f4d4c16b",
+    "ledger_blob_sha": "5942866343ecced7d9a07324e1551f8a2f3c0dc0",
+    "state_blob_sha": "acd8623c4a07b2a1f7bea3dcaa16ebc77a68503c",
+    "record_count": 260,
+    "chain_valid": true,
+    "terminal_hash": "8ab324790f248daf031c09d0fd6e5de5a5e47a0098afe9218adc903b86fcb41b",
+    "last_event": {
+      "data": {
+        "archived": false,
+        "default_branch": "main",
+        "pushed_at": "2026-12-18T20:36:55Z",
+        "size": 196934
+      },
+      "h": "8ab324790f248daf031c09d0fd6e5de5a5e47a0098afe9218adc903b86fcb41b",
+      "n": 260,
+      "note": "мир изменился — автомат сработал",
+      "prev": "ce3574107e80319aa235d56d4e01a69e90a6b286caecd34a804803c414d385b0",
+      "src": "https://api.github.com/repos/rtynbirf/genesis-v05",
+      "t": "2026-12-18T20:37:18Z",
+      "type": "наблюдение"
+    }
   }
 }
