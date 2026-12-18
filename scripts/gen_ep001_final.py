@@ -56,6 +56,9 @@ PAL = {
     "hair_dark":   "#4A2E1F",
 }
 SCALE = {"tim": 1.0, "mira": 1.06, "beep": 0.42, "pixel": 0.25, "bublik": 0.27}
+# Stable per-character motion phases: built-in hash(str) is randomized between
+# Python processes and would make the supposedly reproducible render drift.
+CHARACTER_PHASE = {"tim": 0, "mira": 1, "beep": 2, "pixel": 3, "bublik": 4, "adult": 5}
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 FONT_B = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 
@@ -866,9 +869,10 @@ def render_frame(fi, dubs_cache):
                 mouth_env = (0.2 + 0.8 * ph) * min(1.0, dt / 0.08)
     def mk(ch, **over):
         x, y = POS[ch]
+        phase = CHARACTER_PHASE[ch]
         st = dict(ch=ch, x=x, y=y, s=SCALE.get(ch, 1.0), dir=1, emotion="calm",
-                  mouth=0.0, blink=0, arm=0, bob=3 * math.sin(2 * math.pi * 0.4 * t + hash(ch) % 7))
-        if (t % 3.7 + (hash(ch) % 13) / 13.0) % 3.7 < 0.12:
+                  mouth=0.0, blink=0, arm=0, bob=3 * math.sin(2 * math.pi * 0.4 * t + phase))
+        if (t % 3.7 + phase / 13.0) % 3.7 < 0.12:
             st["blink"] = 1
         st.update(over)
         return st
