@@ -1,6 +1,6 @@
 # AAPS — Animation Autonomous Production System
 
-**Статус:** архитектурный проект; рабочая область создана, спецификации циклов требуют сверки с Master Cycle Registry.  
+**Статус:** canonical authored design baseline v1.0 established for C12/C13/C14/C16/C17/I74/I75/F28; historical original-MCR recovery is tracked separately; production activation remains gated.  
 **Версия документа:** 0.1.0  
 **Дата основания:** 2026-12-17
 
@@ -117,3 +117,21 @@ AAPS не является частью конкретного мультсер�
 ## Правило обновления
 
 Каждый новый исследовательский этап фиксируется отдельным документом с датой, вопросом, источниками, уровнем доказательности, ограничениями, последствиями для AAPS и статусом предложений. После записи проверяется содержимое файла в GitHub. Нельзя заявлять о коммите или валидации без подтверждения GitHub.
+
+
+## Authored eight-cycle contract baseline v1.0
+
+A complete canonical newly authored AAPS design baseline is provided for all eight cycle IDs. These are authored specifications, not recovered originals; the historical recovery dossiers remain separate evidence. The authored v1.0 design baseline is canonical from 2026-12-18 under the owner's explicit delegation; production execution remains separately gated.
+
+- [C12 — Composition Design](contracts/cycles/C12_composition_design_v1.0.md)
+- [C13 — Camera & Cinematography](contracts/cycles/C13_camera_cinematography_v1.0.md)
+- [C14 — Storyboard & Animatic](contracts/cycles/C14_storyboard_animatic_v1.0.md)
+- [C16 — Visual Generation & Asset Production](contracts/cycles/C16_visual_generation_v1.0.md)
+- [C17 — Visual Bible & Canon Registry](contracts/cycles/C17_visual_bible_v1.0.md)
+- [I74 — Character Identity](contracts/cycles/I74_character_identity_v1.0.md)
+- [I75 — Style Identity](contracts/cycles/I75_style_identity_v1.0.md)
+- [F28 — Layout & Scene Blocking](contracts/cycles/F28_layout_scene_blocking_v1.0.md)
+
+Machine registry: [authored_cycle_contract_registry.v1.0.0.json](registry/authored_cycle_contract_registry.v1.0.0.json). JSON Schema: [aaps-cycle-contract-registry.v1.0.0.schema.json](contracts/aaps-cycle-contract-registry.v1.0.0.schema.json). The validator and regression tests run in the dedicated AAPS workflow.
+
+Dependencies remain non-executable and production_enabled=false until implementation conformance, project-specific tolerances, accountable owners and production approval are evidenced. Design references: W3C PROV-DM, SLSA Provenance v1.2 and JSON Schema Draft 2020-12.
