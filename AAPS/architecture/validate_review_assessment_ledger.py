@@ -63,6 +63,12 @@ def validate(source_records: list[dict], assessments: list[dict]) -> list[str]:
     missing = set(source_ids) - seen
     if missing:
         errors.append(f"coverage incomplete: {len(missing)} source candidates have no assessment")
+    blob_shas = {item.get("source_register_blob_sha") for item in assessments}
+    if len(blob_shas) > 1:
+        errors.append("assessments reference multiple source-register blob SHAs")
+    for sha in blob_shas:
+        if not isinstance(sha, str) or len(sha) != 40 or any(c not in "0123456789abcdef" for c in sha):
+            errors.append("source-register blob SHA must be a 40-character lowercase hex Git blob SHA")
     return errors
 
 def main() -> int:
