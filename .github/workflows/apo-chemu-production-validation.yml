@@ -43,3 +43,12 @@ jobs:
           if [ "$status" -eq 1 ]; then
             echo "Expected work-in-progress: one or more production gates are not yet PASS."
           fi
+      - name: Render motion-driven puppet animatic from canon character sheets
+        run: |
+          python -m pip install Pillow
+          python3 GENESIS/production/apo-chemu/tools/ep002_puppet_renderer.py
+      - name: Upload EP002 motion render
+        uses: actions/upload-artifact@v4
+        with:
+          name: ep002-puppet-animatic
+          path: GENESIS/production/apo-chemu/assets/video/ep002/ep002_puppet_animatic_v001.mp4
