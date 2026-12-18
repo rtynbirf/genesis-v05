@@ -1,0 +1,23 @@
+name: WTIE tests
+
+on:
+  push:
+    paths:
+      - "GENESIS/wtie/**"
+      - ".github/workflows/wtie-tests.yml"
+  pull_request:
+    paths:
+      - "GENESIS/wtie/**"
+      - ".github/workflows/wtie-tests.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run WTIE unit tests
+        working-directory: GENESIS/wtie
+        run: python -m unittest -v
