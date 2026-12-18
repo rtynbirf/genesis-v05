@@ -134,7 +134,7 @@
       "owner": "rtynbirf/singulyar",
       "ref": "rumu",
       "evidence_class": "HISTORICAL",
-      "maturity": "prototype_v0.1_local_only_plaintext_no_e2ee_no_live_transport; contract_source_verified",
+      "maturity": "source_verified_draft_only_mapper_implemented_CI_pending",
       "source_artifacts": [
         {
           "path": "ДОКУМЕНТЫ/ПОЛИМАТ_ВИТОК_3/СВЯЗЬ_ЧЕЛОВЕКА/v1.0-final/spec/04-ADAPTER-CONTRACT.md",
@@ -179,7 +179,8 @@
         "explicit scoped-consent and adapter operation contract",
         "observable delivery state vocabulary with evidence references",
         "local contacts/messages and JSON export/import in prototype only",
-        "threat model and privacy/security requirements"
+        "threat model and privacy/security requirements",
+        "AAPS review-event to SINGULYAR object v0.1 deterministic local draft mapping"
       ],
       "aaps_role": "reference_for_human_review_communication_contract_and_future_owner-approved_adapter; no_live_transport",
       "forbidden": [
@@ -187,16 +188,21 @@
         "interpret delivery or read receipt as AAPS approval",
         "claim E2EE, anonymity, secure local storage or real cross-device delivery",
         "treat prototype localStorage as secure storage",
-        "copy communicator or transport selector into AAPS"
+        "copy communicator or transport selector into AAPS",
+        "infer or manufacture human consent in mapper",
+        "send or probe external transport from AAPS mapper"
       ],
       "verification_gaps": [
-        "reconcile v0.1 object schema with v1.0-final adapter contract",
         "verify maintained owner and actual production transport implementation",
         "verify consent persistence, key management and E2EE independently",
         "execute package validator and full manual acceptance checklist",
         "verify replay/idempotency, cancellation and audit persistence",
-        "obtain SINGULYAR owner approval for versioned adapter boundary"
-      ]
+        "obtain SINGULYAR owner approval for versioned adapter boundary",
+        "execute new AAPS SINGULYAR mapper tests in corrected CI",
+        "obtain SINGULYAR owner approval for mapping semantics and versioned adapter boundary"
+      ],
+      "aaps_adapter": "AAPS/integrations/singulyar/human_review_adapter.py",
+      "aaps_input_contract": "AAPS/contracts/aaps-review-event.v0.1.schema.json"
     },
     {
       "id": "SINGULYAR-COMPOSITION-EXTENSION",
