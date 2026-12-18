@@ -4,6 +4,10 @@
 import unittest
 import json
 import tempfile
+import os
+import signal
+import subprocess
+import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from work_type_intelligence_engine import (
@@ -454,6 +458,33 @@ class TestWTIE(unittest.TestCase):
                     source, backup_path=backup, recovered_path=root / "other.jsonl",
                     approved_by="operator", approval_id="APP-2", approval_granted=True
                 )
+
+
+
+
+    @unittest.skipIf(os.name == "nt", "SIGKILL process semantics are POSIX-specific")
+    def test_sigkill_during_append_leaves_detectable_torn_tail(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "decisions.jsonl"
+            append_decision(path, project_id="P10", profile_id="WTIE-P10",
+                            version="1.0", event="PROPOSED",
+                            payload={"durable": True}, actor="system")
+            complete = path.read_bytes()
+            script = (
+                "import os, signal, sys\\n"
+                "fd=os.open(sys.argv[1], os.O_WRONLY|os.O_APPEND)\\n"
+                "os.write(fd, b'{\\\\\\"sequence\\\\\\":2,\\\\\\"partial\\\\\\":')\\n"
+                "os.fsync(fd)\\n"
+                "os.kill(os.getpid(), signal.SIGKILL)\\n"
+            )
+            child = subprocess.Popen([sys.executable, "-c", script, str(path)])
+            child.wait(timeout=10)
+            self.assertEqual(child.returncode, -signal.SIGKILL)
+            state = verify_ledger(path)
+            self.assertFalse(state["valid"])
+            self.assertEqual(state["error"], "TRUNCATED_FINAL_RECORD")
+            self.assertEqual(state["verified_records"], 1)
+            self.assertEqual(path.read_bytes()[:len(complete)], complete)
 
 
 if __name__ == "__main__":
