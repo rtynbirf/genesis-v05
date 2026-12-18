@@ -1,4 +1,4 @@
-name: AAPS reconstructed cycle registry validation
+name: AAPS reconstructed cycle registry validation # includes MI-017 coverage gate
 
 on:
   push:
