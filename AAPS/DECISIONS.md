@@ -45,3 +45,6 @@
 
 
 | AAPS-ADR-017 | 2026-12-18 | Treat the machine-readable MCR snapshot as a provenance-labelled reconstruction only. Enforce source Git-blob fingerprint, unique cycle IDs, valid edge endpoints, non-executable reconstructed contours, UNKNOWN implementation status, and explicit non-canonical/no-execution authority in CI. A validator pass proves snapshot integrity, not canonical truth. | AAPS-MI-013; `AAPS/registry/validate_cycle_registry.py`; six regression tests; workflow run [50267265934](https://github.com/rtynbirf/genesis-v05/actions/runs/50267265934). | Implemented and CI verified. Original registry discovery and field-level reconciliation remain open. |
+
+
+| AAPS-ADR-018 | 2026-12-18 | Map existing GENESIS production artifacts to AAPS domain-cycle candidates using source Git blob fingerprints. Candidate mappings are non-canonical; GENESIS retains artifact, gate and verdict authority. Preserve unresolved visual-canon conflicts rather than resolving them in AAPS. | AAPS-MI-014; `AAPS/architecture/genesis_ep001_cycle_artifact_reconciliation.v0.1.0.json`; 13 fingerprinted production artifacts; 2 HIGH visual-authority conflicts identified. | Implemented as read-only reconciliation. No GENESIS source artifact or production state changed. |
