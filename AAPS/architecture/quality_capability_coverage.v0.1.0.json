@@ -1,0 +1,141 @@
+{
+  "schema": "aaps.quality-capability-coverage",
+  "schema_version": "0.1.0",
+  "audit_id": "AAPS-MI-010",
+  "date": "2026-12-18",
+  "mode": "evidence_labelled_read_only_inventory",
+  "execution_authority": false,
+  "verdict_authority": "source_system_only",
+  "systems": [
+    {
+      "id": "GENESIS",
+      "repository": "rtynbirf/genesis-v05",
+      "ref": "main",
+      "owner": "project-specific production gates and acceptance",
+      "evidence": [
+        {
+          "path": "GENESIS/production/apo-chemu/PRODUCTION_GATES_G0_G7.md",
+          "blob_sha": "2cd2b13d07aea97f2ddb10e0b4142554688d3c5c",
+          "capability": "G0-G7 project acceptance gates"
+        },
+        {
+          "path": "GENESIS/production/apo-chemu/PRODUCTION_VALIDATOR.py",
+          "blob_sha": "59e7875292aa9ff5d9fab17fe4c34346360facc7",
+          "capability": "production artifact and consistency validator"
+        }
+      ]
+    },
+    {
+      "id": "POLYMATH_OS",
+      "repository": "rtynbirf/polymath-os",
+      "ref": "main",
+      "owner": "proven audit and evidence ledger patterns",
+      "evidence": [
+        {
+          "path": "runtime/src/proven_audit.py",
+          "blob_sha": "205da650ec2919e84ab93318066801403cbe401a",
+          "capability": "independent audit proofs"
+        },
+        {
+          "path": "runtime/schemas/evidence.schema.json",
+          "blob_sha": "4cddeb46025a52dfd845f53b5e8788a4d0dcd774",
+          "capability": "typed evidence record"
+        }
+      ]
+    },
+    {
+      "id": "SINGULYAR",
+      "repository": "rtynbirf/singulyar",
+      "ref": "rumu",
+      "owner": "human communication and consent-aware transport",
+      "evidence": [
+        {
+          "path": "ДОКУМЕНТЫ/ПОЛИМАТ_ВИТОК_3/СВЯЗЬ_ЧЕЛОВЕКА/v1.0-final/spec/04-ADAPTER-CONTRACT.md",
+          "blob_sha": "ed971754eee36318bf5787f98eb29e49db930e13",
+          "capability": "probe/prepare/consent-gated send/status/cancel"
+        },
+        {
+          "path": "БИБЛИОТЕКИ/рантайм-намерений/schemas/evidence.schema.json",
+          "blob_sha": "ffba19b743ebbbb7062291d120c59de90cf49297",
+          "capability": "typed evidence record"
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "id": "project_gates",
+      "owner": "GENESIS",
+      "status": "EXISTING",
+      "aaps_action": "read_only_consume"
+    },
+    {
+      "id": "artifact_validation",
+      "owner": "GENESIS",
+      "status": "EXISTING",
+      "aaps_action": "read_only_consume"
+    },
+    {
+      "id": "science_and_safety",
+      "owner": "GENESIS",
+      "status": "EXISTING",
+      "aaps_action": "map_evidence_and_signoff"
+    },
+    {
+      "id": "visual_identity_regression",
+      "owner": "UNVERIFIED",
+      "status": "PARTIAL",
+      "aaps_action": "audit_I74_I75_and_existing_tools"
+    },
+    {
+      "id": "audio_perceptual_qa",
+      "owner": "UNVERIFIED",
+      "status": "PARTIAL",
+      "aaps_action": "audit_AU_015_and_donor_tools"
+    },
+    {
+      "id": "motion_perceptual_qa",
+      "owner": "UNVERIFIED",
+      "status": "PARTIAL",
+      "aaps_action": "audit_MO_013_and_donor_tools"
+    },
+    {
+      "id": "cross_cycle_change_impact",
+      "owner": "UNVERIFIED",
+      "status": "GAP_UNVERIFIED",
+      "aaps_action": "defer_until_canonical_cycle_contracts"
+    },
+    {
+      "id": "evidence_integrity",
+      "owner": "POLYMATH_OS",
+      "status": "REUSE_CANDIDATE",
+      "aaps_action": "adapter_after_runtime_and_license_review"
+    },
+    {
+      "id": "human_consent_transport",
+      "owner": "SINGULYAR",
+      "status": "REUSE_CANDIDATE",
+      "aaps_action": "reuse_adapter_contract"
+    },
+    {
+      "id": "cross_project_quality_aggregation",
+      "owner": "AAPS_CANDIDATE",
+      "status": "GAP_UNVERIFIED",
+      "aaps_action": "aggregate_source_verdicts_without_overriding"
+    }
+  ],
+  "invariants": [
+    "source system remains verdict authority",
+    "technical PASS is not human signoff",
+    "SKIPPED, UNAVAILABLE and INCONCLUSIVE never coerce to PASS",
+    "preserve source verifier, evidence fingerprint, timestamp and signoff",
+    "no donor database writes or production execution"
+  ],
+  "limitations": [
+    "Scoped file inspection only",
+    "No test suites executed in this audit",
+    "No license review",
+    "No exhaustive visual/motion/audio donor audit",
+    "No canonical cycle reconciliation"
+  ]
+}
