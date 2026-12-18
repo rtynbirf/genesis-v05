@@ -125,5 +125,19 @@ class TestWTIE(unittest.TestCase):
             })
 
 
+    def test_hierarchy_parent_order_rejected(self):
+        with self.assertRaises(WTIEError):
+            work_type_intelligence_engine({
+                "work_form": "FEATURE", "purpose": "ENTERTAINMENT",
+                "narrative": "LINEAR", "production_units": ["PROJECT", "SHOT", "SCENE"]
+            })
+
+    def test_empty_primary_dimension_rejected(self):
+        with self.assertRaises(WTIEError):
+            work_type_intelligence_engine({
+                "work_form": [], "purpose": "ENTERTAINMENT", "narrative": "LINEAR"
+            })
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
