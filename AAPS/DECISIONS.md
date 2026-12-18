@@ -34,3 +34,5 @@
 ## Следующие решения
 
 Новые записи добавляются в конец таблицы. Существующие записи не удаляются и не переписываются. Коммит, подтверждающий запись, фиксируется в следующей записи или в истории Git.
+
+| AAPS-ADR-015 | 2026-12-18 | Publish a machine-readable reconstruction of the known cycle entries while explicitly retaining non-canonical authority, per-field evidence confidence, unknown implementation status and non-executable dependency contours. Never promote reconstructed or reported statuses to canonical without original registry evidence. | AAPS-MCR-REC-001 blob `8542eab247b2503a0b8251b771e0295f65503361`; new JSON registry `aaps_cycle_registry_reconstruction.v0.1.0.json` and schema. | Machine-readable snapshot created; canonical registry discovery, full ID inventory and original specification reconciliation remain open. |
