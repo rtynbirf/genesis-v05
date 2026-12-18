@@ -26,7 +26,7 @@ jobs:
       - name: Test dependency-aware production readiness adapter
         run: |
           cd GENESIS/production/apo-chemu/tools
-          python3 -m unittest ../tests/test_production_readiness.py -v
+          PYTHONPATH=. python3 -m unittest discover -s ../tests -p 'test_production_readiness.py' -v
       - name: Derive machine-readable production readiness plan
         run: |
           python3 GENESIS/production/apo-chemu/tools/production_readiness.py \
