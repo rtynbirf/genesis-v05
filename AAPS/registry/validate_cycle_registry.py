@@ -90,7 +90,7 @@ def validate(registry: dict, repo_root: Path) -> list[str]:
         src, targets = edge.get("from"), edge.get("to")
         src_valid = isinstance(src, str) and src in ids
         if not src_valid:
-            errors.append(f"dependency_contours[{i}]: unknown or invalid source cycle {src!r}")
+            errors.append(f"dependency_contours[{i}]: unknown source cycle or invalid value {src!r}")
         if not isinstance(targets, list) or not targets:
             errors.append(f"dependency_contours[{i}]: to must be a non-empty array")
             targets = []
@@ -99,7 +99,7 @@ def validate(registry: dict, repo_root: Path) -> list[str]:
         for target in targets:
             target_valid = isinstance(target, str) and target in ids
             if not target_valid:
-                errors.append(f"dependency_contours[{i}]: unknown or invalid target cycle {target!r}")
+                errors.append(f"dependency_contours[{i}]: unknown target cycle or invalid value {target!r}")
             if src_valid and target_valid and target == src:
                 errors.append(f"dependency_contours[{i}]: self-dependency {src}")
         if edge.get("evidence_class") != "HISTORICAL_RECONSTRUCTION":
