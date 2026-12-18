@@ -43,3 +43,35 @@ jobs:
           if [ "$status" -eq 1 ]; then
             echo "Expected work-in-progress: one or more production gates are not yet PASS."
           fi
+      - name: Build EP002 picture-and-sound master
+        run: |
+          python -m pip install Pillow
+          python3 GENESIS/production/apo-chemu/tools/build_ep002_master.py
+      - name: Upload EP002 master and QC evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: ep002-picture-sound-master
+          path: |
+            GENESIS/production/apo-chemu/assets/release/ep002/ep002_master_16x9_v001.mp4
+            GENESIS/production/apo-chemu/assets/release/ep002/qc/ep002_master_ffprobe.json
+            GENESIS/production/apo-chemu/assets/release/ep002/qc/ep002_master_qc.json
+
+  ep002-picture-sound-render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Install image renderer
+        run: python -m pip install Pillow
+      - name: Build EP002 picture-and-sound master
+        run: python3 GENESIS/production/apo-chemu/tools/build_ep002_master.py
+      - name: Upload EP002 master and QC evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: ep002-picture-sound-master
+          path: |
+            GENESIS/production/apo-chemu/assets/release/ep002/ep002_master_16x9_v001.mp4
+            GENESIS/production/apo-chemu/assets/release/ep002/qc/ep002_master_ffprobe.json
+            GENESIS/production/apo-chemu/assets/release/ep002/qc/ep002_master_qc.json
