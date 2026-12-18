@@ -20,7 +20,8 @@ class TestAudienceEngine(unittest.TestCase):
                 "motivations": ["curiosity"],
                 "viewing_context": ["CO_VIEWING"],
                 "barriers": ["dense on-screen text"],
-                "field_evidence": {"needs": "HYPOTHESIS", "motivations": "HYPOTHESIS"},
+                "field_evidence": {"needs": "HYPOTHESIS", "motivations": "HYPOTHESIS",
+                                 "viewing_context": "HYPOTHESIS", "barriers": "HYPOTHESIS"},
             }, {
                 "segment_id": "ADULT-COVIEWER",
                 "role": "CAREGIVER",
@@ -30,7 +31,8 @@ class TestAudienceEngine(unittest.TestCase):
                 "motivations": ["support the child"],
                 "viewing_context": ["CO_VIEWING"],
                 "barriers": [],
-                "field_evidence": {"needs": "HYPOTHESIS"},
+                "field_evidence": {"needs": "HYPOTHESIS", "motivations": "HYPOTHESIS",
+                                 "viewing_context": "HYPOTHESIS", "barriers": "UNKNOWN"},
             }]
         }
 
@@ -56,6 +58,20 @@ class TestAudienceEngine(unittest.TestCase):
         data["segments"][0]["synthetic_only"] = True
         result = validate_audience_profile(data)
         self.assertTrue(any("synthetic-only" in e for e in result["errors"]))
+
+    def test_requires_evidence_label_for_every_audience_dimension(self):
+        data = self.valid_profile()
+        del data["segments"][0]["field_evidence"]["barriers"]
+        result = validate_audience_profile(data)
+        self.assertTrue(any("missing evidence label for barriers" in e
+                            for e in result["errors"]))
+
+    def test_rejects_empty_segment_register(self):
+        data = self.valid_profile()
+        data["segments"] = []
+        result = validate_audience_profile(data)
+        self.assertTrue(any("at least one audience segment" in e
+                            for e in result["errors"]))
 
     def test_routes_age_and_platform_out_of_scope(self):
         data = self.valid_profile()
