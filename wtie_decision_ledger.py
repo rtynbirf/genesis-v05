@@ -250,3 +250,76 @@ def inspect_recovery(path):
     return {"status": "BLOCKED_CORRUPTION", "error": state["error"],
             "verified_records": state["records"],
             "line": state.get("line"), "mutation_performed": False}
+
+
+def recover_torn_tail(path, *, backup_path, recovered_path,
+                      approved_by, approval_id, approval_granted=False):
+    """Create forensic backup and a verified-prefix copy; never rewrite source."""
+    if approval_granted is not True:
+        raise LedgerError("explicit operator approval is required")
+    if not all(isinstance(v, str) and v.strip()
+               for v in (approved_by, approval_id)):
+        raise LedgerError("approved_by and approval_id are required")
+    source = Path(path)
+    backup = Path(backup_path)
+    recovered = Path(recovered_path)
+    if not source.is_file():
+        raise LedgerError("source ledger does not exist")
+    if backup.resolve() == source.resolve() or recovered.resolve() == source.resolve():
+        raise LedgerError("recovery outputs must not overwrite the source")
+    if backup.resolve() == recovered.resolve():
+        raise LedgerError("backup and recovered paths must differ")
+
+    with _exclusive_ledger_lock(source):
+        original = source.read_bytes()
+        state = verify_ledger(source)
+        if state["valid"]:
+            raise LedgerError("source ledger is already clean")
+        if state.get("error") != "TRUNCATED_FINAL_RECORD":
+            raise LedgerError("only a torn final record is eligible for this recovery")
+        prefix_size = state["verified_prefix_bytes"]
+        prefix = original[:prefix_size]
+        if not prefix.endswith(b"\n") and prefix:
+            raise LedgerError("verified prefix boundary is not a complete record")
+        backup.parent.mkdir(parents=True, exist_ok=True)
+        recovered.parent.mkdir(parents=True, exist_ok=True)
+        # Exclusive creation makes existing forensic evidence impossible to overwrite.
+        backup_fd = os.open(backup, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o400)
+        try:
+            with os.fdopen(backup_fd, "wb", closefd=False) as stream:
+                stream.write(original)
+                stream.flush()
+                os.fsync(stream.fileno())
+        finally:
+            os.close(backup_fd)
+        recovered_fd = os.open(recovered, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+        try:
+            with os.fdopen(recovered_fd, "wb", closefd=False) as stream:
+                stream.write(prefix)
+                stream.flush()
+                os.fsync(stream.fileno())
+        finally:
+            os.close(recovered_fd)
+
+    backup_hash = hashlib.sha256(backup.read_bytes()).hexdigest()
+    recovered_hash = hashlib.sha256(recovered.read_bytes()).hexdigest()
+    recovered_state = verify_ledger(recovered)
+    if not recovered_state["valid"] or recovered_state["records"] != state["verified_records"]:
+        raise LedgerError("recovered copy failed independent verification")
+    return {
+        "status": "RECOVERED_COPY_VERIFIED",
+        "source_path": str(source),
+        "backup_path": str(backup),
+        "recovered_path": str(recovered),
+        "source_sha256": hashlib.sha256(original).hexdigest(),
+        "backup_sha256": backup_hash,
+        "recovered_file_sha256": recovered_hash,
+        "recovered_head_hash": recovered_state["head_hash"],
+        "recovered_records": recovered_state["records"],
+        "discarded_unverified_tail_bytes": state["unverified_tail_bytes"],
+        "approved_by": approved_by,
+        "approval_id": approval_id,
+        "source_mutated": False,
+        "recovery_event_appended": False,
+        "note": "Recovery evidence is returned to the caller; no event is appended to the damaged source."
+    }
