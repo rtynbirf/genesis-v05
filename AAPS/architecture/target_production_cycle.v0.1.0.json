@@ -106,289 +106,6 @@
     "NOT_APPLICABLE",
     "DEFERRED"
   ],
-  "phases": [
-    {
-      "id": "P00",
-      "name": "Mandate, portfolio and feasibility",
-      "source_stages": [
-        1
-      ],
-      "outputs": [
-        "Project Brief",
-        "Audience & Platform Profile",
-        "Production Profile",
-        "Initial Budget/Schedule",
-        "Risk Register",
-        "Rights Intake"
-      ],
-      "gate_refs": [
-        "G01"
-      ],
-      "parallel": true
-    },
-    {
-      "id": "P01",
-      "name": "Research, concept and story",
-      "source_stages": [
-        2,
-        3,
-        4,
-        5,
-        6
-      ],
-      "outputs": [
-        "Research Dossier",
-        "Source Register",
-        "Concept Package",
-        "Story/Script Package",
-        "Fact & Pedagogy Record"
-      ],
-      "gate_refs": [
-        "G02"
-      ],
-      "parallel": true
-    },
-    {
-      "id": "P02",
-      "name": "Creative pre-production",
-      "source_stages": [
-        7,
-        8,
-        9,
-        10,
-        11,
-        12,
-        13,
-        14,
-        15,
-        16,
-        17
-      ],
-      "outputs": [
-        "Direction Package",
-        "Character/Style Inputs",
-        "Composition Blueprint",
-        "Camera Package",
-        "Storyboard Package",
-        "Animatic Package",
-        "Editorial Timeline",
-        "Scratch Dialogue",
-        "Temp Sound Map"
-      ],
-      "gate_refs": [
-        "G03",
-        "G04",
-        "G05"
-      ],
-      "parallel": true
-    },
-    {
-      "id": "P03",
-      "name": "Asset and technical readiness",
-      "source_stages": [
-        18,
-        19,
-        20,
-        21,
-        22,
-        23,
-        24,
-        25,
-        26
-      ],
-      "outputs": [
-        "Asset Packages",
-        "Rig Validation",
-        "Scene Packages",
-        "Pipeline Config",
-        "Technical Proof-of-Capability Report",
-        "Render Benchmark"
-      ],
-      "gate_refs": [
-        "G06",
-        "G07"
-      ],
-      "parallel": true
-    },
-    {
-      "id": "P04",
-      "name": "Shot production",
-      "source_stages": [
-        27,
-        28,
-        29,
-        30,
-        31,
-        32,
-        33,
-        34,
-        35,
-        36,
-        37,
-        38,
-        39
-      ],
-      "outputs": [
-        "Layout Package",
-        "Blocking Package",
-        "Animation Package",
-        "FX Package",
-        "Lighting Package",
-        "Render Package",
-        "Shot QC Evidence"
-      ],
-      "gate_refs": [
-        "G08",
-        "G09",
-        "G10"
-      ],
-      "parallel": true
-    },
-    {
-      "id": "P05",
-      "name": "Editorial and finishing",
-      "source_stages": [
-        40,
-        41,
-        42,
-        43,
-        44,
-        45,
-        46,
-        47,
-        48
-      ],
-      "outputs": [
-        "Editorial Timeline",
-        "Picture Lock",
-        "Conform Package",
-        "Color Master",
-        "Dialogue/ADR",
-        "Music/SFX Stems",
-        "Final Mix"
-      ],
-      "gate_refs": [
-        "G11",
-        "G12",
-        "G13"
-      ],
-      "parallel": true
-    },
-    {
-      "id": "P06",
-      "name": "Quality, audience and acceptance",
-      "source_stages": [
-        49,
-        50,
-        51,
-        52,
-        53,
-        54,
-        55,
-        56
-      ],
-      "outputs": [
-        "QA Matrix Results",
-        "Audience Test Report",
-        "Defect/Retake Log",
-        "Regression Report",
-        "Acceptance Package"
-      ],
-      "gate_refs": [
-        "G14"
-      ],
-      "parallel": true
-    },
-    {
-      "id": "P07",
-      "name": "Mastering, delivery, release and lifecycle",
-      "source_stages": [
-        57,
-        58,
-        59,
-        60,
-        61,
-        62,
-        63,
-        64
-      ],
-      "outputs": [
-        "Master/Delivery Packages",
-        "Release Manifest",
-        "Localization Package",
-        "Archive Package",
-        "Post-release Issue Log",
-        "Retrospective"
-      ],
-      "gate_refs": [
-        "G15",
-        "G16"
-      ],
-      "parallel": true
-    },
-    {
-      "id": "P08",
-      "name": "Technology-specific branches",
-      "source_stages": [
-        65,
-        66,
-        67,
-        68
-      ],
-      "outputs": [
-        "Mode-specific assets",
-        "Capture/simulation/render packages",
-        "Rights and production-management evidence"
-      ],
-      "gate_refs": [],
-      "parallel": true
-    },
-    {
-      "id": "P09",
-      "name": "Continuous control plane",
-      "source_cross_cutting_processes": [
-        1561,
-        1562,
-        1563,
-        1564,
-        1565,
-        1566,
-        1567,
-        1568,
-        1569,
-        1570,
-        1571,
-        1572,
-        1573,
-        1574,
-        1575,
-        1576,
-        1577,
-        1578,
-        1579,
-        1580,
-        1581,
-        1582,
-        1583,
-        1584,
-        1585
-      ],
-      "outputs": [
-        "Project state",
-        "Approval and event history",
-        "Artifact lineage",
-        "Budget/schedule/risk reports",
-        "Backup and recovery evidence"
-      ],
-      "gate_refs": [],
-      "parallel": true,
-      "source_stages": [
-        69,
-        70,
-        71
-      ]
-    }
-  ],
   "gates": [
     {
       "id": "G01",
@@ -1186,357 +903,357 @@
     {
       "source_stage": 1,
       "title": "Формирование проекта и производственной стратегии",
-      "target_phase": "P00"
+      "target_domain": "P00"
     },
     {
       "source_stage": 2,
       "title": "Исследование и сбор исходного материала",
-      "target_phase": "P01"
+      "target_domain": "P01"
     },
     {
       "source_stage": 3,
       "title": "Разработка идеи и концепции",
-      "target_phase": "P01"
+      "target_domain": "P01"
     },
     {
       "source_stage": 4,
       "title": "Разработка истории и драматургии",
-      "target_phase": "P01"
+      "target_domain": "P01"
     },
     {
       "source_stage": 5,
       "title": "Сценарная разработка",
-      "target_phase": "P01"
+      "target_domain": "P01"
     },
     {
       "source_stage": 6,
       "title": "Декомпозиция сценария и производственная аналитика",
-      "target_phase": "P01"
+      "target_domain": "P01"
     },
     {
       "source_stage": 7,
       "title": "Режиссёрская концепция и визуальный язык",
-      "target_phase": "P02"
+      "target_domain": "P02"
     },
     {
       "source_stage": 8,
       "title": "Разработка персонажей",
-      "target_phase": "P02"
+      "target_domain": "P02"
     },
     {
       "source_stage": 9,
       "title": "Разработка окружения, локаций и реквизита",
-      "target_phase": "P02"
+      "target_domain": "P02"
     },
     {
       "source_stage": 10,
       "title": "Разработка художественного стиля",
-      "target_phase": "P02"
+      "target_domain": "P02"
     },
     {
       "source_stage": 11,
       "title": "Разработка композиции и визуальной постановки",
-      "target_phase": "P02"
+      "target_domain": "P02"
     },
     {
       "source_stage": 12,
       "title": "Разработка камеры и кинематографии",
-      "target_phase": "P02"
+      "target_domain": "P02"
     },
     {
       "source_stage": 13,
       "title": "Разработка раскадровки",
-      "target_phase": "P02"
+      "target_domain": "P02"
     },
     {
       "source_stage": 14,
       "title": "Аниматик и предварительный монтаж",
-      "target_phase": "P02"
+      "target_domain": "P02"
     },
     {
       "source_stage": 15,
       "title": "Предварительная визуализация — Previsualization",
-      "target_phase": "P02"
+      "target_domain": "P02"
     },
     {
       "source_stage": 16,
       "title": "Подготовка диалогов и голосов",
-      "target_phase": "P02"
+      "target_domain": "P02"
     },
     {
       "source_stage": 17,
       "title": "Финальная подготовка звуковой основы",
-      "target_phase": "P02"
+      "target_domain": "P02"
     },
     {
       "source_stage": 18,
       "title": "Создание производственных ассетов",
-      "target_phase": "P03"
+      "target_domain": "P03"
     },
     {
       "source_stage": 19,
       "title": "Моделирование персонажей и объектов (3D)",
-      "target_phase": "P03"
+      "target_domain": "P03"
     },
     {
       "source_stage": 20,
       "title": "Моделирование для 2D и традиционной анимации",
-      "target_phase": "P03"
+      "target_domain": "P03"
     },
     {
       "source_stage": 21,
       "title": "Ретопология, UV и подготовка геометрии",
-      "target_phase": "P03"
+      "target_domain": "P03"
     },
     {
       "source_stage": 22,
       "title": "Материалы, текстуры и Shading",
-      "target_phase": "P03"
+      "target_domain": "P03"
     },
     {
       "source_stage": 23,
       "title": "Риггинг персонажей и объектов",
-      "target_phase": "P03"
+      "target_domain": "P03"
     },
     {
       "source_stage": 24,
       "title": "Создание окружения и декораций",
-      "target_phase": "P03"
+      "target_domain": "P03"
     },
     {
       "source_stage": 25,
       "title": "Подготовка персонажей к анимации",
-      "target_phase": "P03"
+      "target_domain": "P03"
     },
     {
       "source_stage": 26,
       "title": "Сборка производственных сцен",
-      "target_phase": "P03"
+      "target_domain": "P03"
     },
     {
       "source_stage": 27,
       "title": "Layout и постановка шотов",
-      "target_phase": "P04"
+      "target_domain": "P04"
     },
     {
       "source_stage": 28,
       "title": "Анимационная режиссура и Acting Reference",
-      "target_phase": "P04"
+      "target_domain": "P04"
     },
     {
       "source_stage": 29,
       "title": "Блокинг анимации",
-      "target_phase": "P04"
+      "target_domain": "P04"
     },
     {
       "source_stage": 30,
       "title": "Основная анимация персонажей",
-      "target_phase": "P04"
+      "target_domain": "P04"
     },
     {
       "source_stage": 31,
       "title": "Лицевая анимация и Lip Sync",
-      "target_phase": "P04"
+      "target_domain": "P04"
     },
     {
       "source_stage": 32,
       "title": "Взаимодействие персонажей",
-      "target_phase": "P04"
+      "target_domain": "P04"
     },
     {
       "source_stage": 33,
       "title": "Специальные виды анимации",
-      "target_phase": "P04"
+      "target_domain": "P04"
     },
     {
       "source_stage": 34,
       "title": "Вторичная анимация",
-      "target_phase": "P04"
+      "target_domain": "P04"
     },
     {
       "source_stage": 35,
       "title": "Доработка и полировка анимации",
-      "target_phase": "P04"
+      "target_domain": "P04"
     },
     {
       "source_stage": 36,
       "title": "Эффекты и симуляции",
-      "target_phase": "P04"
+      "target_domain": "P04"
     },
     {
       "source_stage": 37,
       "title": "Освещение",
-      "target_phase": "P04"
+      "target_domain": "P04"
     },
     {
       "source_stage": 38,
       "title": "Rendering Preparation",
-      "target_phase": "P04"
+      "target_domain": "P04"
     },
     {
       "source_stage": 39,
       "title": "Финальный рендеринг",
-      "target_phase": "P04"
+      "target_domain": "P04"
     },
     {
       "source_stage": 40,
       "title": "Compositing",
-      "target_phase": "P05"
+      "target_domain": "P05"
     },
     {
       "source_stage": 41,
       "title": "Постпроизводственная обработка изображения",
-      "target_phase": "P05"
+      "target_domain": "P05"
     },
     {
       "source_stage": 42,
       "title": "Монтаж изображения",
-      "target_phase": "P05"
+      "target_domain": "P05"
     },
     {
       "source_stage": 43,
       "title": "Звуковое производство",
-      "target_phase": "P05"
+      "target_domain": "P05"
     },
     {
       "source_stage": 44,
       "title": "Музыкальное производство",
-      "target_phase": "P05"
+      "target_domain": "P05"
     },
     {
       "source_stage": 45,
       "title": "Финальная работа с диалогами",
-      "target_phase": "P05"
+      "target_domain": "P05"
     },
     {
       "source_stage": 46,
       "title": "Финальное сведение звука",
-      "target_phase": "P05"
+      "target_domain": "P05"
     },
     {
       "source_stage": 47,
       "title": "Субтитры, титры и экранная графика",
-      "target_phase": "P05"
+      "target_domain": "P05"
     },
     {
       "source_stage": 48,
       "title": "Финальная сборка изображения и звука",
-      "target_phase": "P05"
+      "target_domain": "P05"
     },
     {
       "source_stage": 49,
       "title": "Художественный контроль качества",
-      "target_phase": "P06"
+      "target_domain": "P06"
     },
     {
       "source_stage": 50,
       "title": "Технический контроль качества изображения",
-      "target_phase": "P06"
+      "target_domain": "P06"
     },
     {
       "source_stage": 51,
       "title": "Технический контроль звука",
-      "target_phase": "P06"
+      "target_domain": "P06"
     },
     {
       "source_stage": 52,
       "title": "Автоматизированное тестирование",
-      "target_phase": "P06"
+      "target_domain": "P06"
     },
     {
       "source_stage": 53,
       "title": "Проверка непрерывности и согласованности",
-      "target_phase": "P06"
+      "target_domain": "P06"
     },
     {
       "source_stage": 54,
       "title": "Проверка соответствия требованиям аудитории и платформы",
-      "target_phase": "P06"
+      "target_domain": "P06"
     },
     {
       "source_stage": 55,
       "title": "Исправление обнаруженных ошибок",
-      "target_phase": "P06"
+      "target_domain": "P06"
     },
     {
       "source_stage": 56,
       "title": "Финальная художественная и техническая приёмка",
-      "target_phase": "P06"
+      "target_domain": "P06"
     },
     {
       "source_stage": 57,
       "title": "Финальное кодирование и мастеринг видео",
-      "target_phase": "P07"
+      "target_domain": "P07"
     },
     {
       "source_stage": 58,
       "title": "Локализация и адаптация",
-      "target_phase": "P07"
+      "target_domain": "P07"
     },
     {
       "source_stage": 59,
       "title": "Создание рекламных и презентационных материалов",
-      "target_phase": "P07"
+      "target_domain": "P07"
     },
     {
       "source_stage": 60,
       "title": "Подготовка к публикации",
-      "target_phase": "P07"
+      "target_domain": "P07"
     },
     {
       "source_stage": 61,
       "title": "Публикация и распространение",
-      "target_phase": "P07"
+      "target_domain": "P07"
     },
     {
       "source_stage": 62,
       "title": "Мониторинг и аналитика",
-      "target_phase": "P07"
+      "target_domain": "P07"
     },
     {
       "source_stage": 63,
       "title": "Архивирование и сохранение проекта",
-      "target_phase": "P07"
+      "target_domain": "P07"
     },
     {
       "source_stage": 64,
       "title": "Анализ производства и совершенствование системы",
-      "target_phase": "P07"
+      "target_domain": "P07"
     },
     {
       "source_stage": 65,
       "title": "Специализированное производство традиционной 2D-анимации",
-      "target_phase": "P08"
+      "target_domain": "P08"
     },
     {
       "source_stage": 66,
       "title": "Специализированное производство Stop-Motion",
-      "target_phase": "P08"
+      "target_domain": "P08"
     },
     {
       "source_stage": 67,
       "title": "Специализированная технология гибридной анимации",
-      "target_phase": "P08"
+      "target_domain": "P08"
     },
     {
       "source_stage": 68,
       "title": "Разработка и производство визуальных эффектов",
-      "target_phase": "P08"
+      "target_domain": "P08"
     },
     {
       "source_stage": 69,
       "title": "Техническое сопровождение производства",
-      "target_phase": "P09"
+      "target_domain": "P09"
     },
     {
       "source_stage": 70,
       "title": "Управление производством и коммуникациями",
-      "target_phase": "P09"
+      "target_domain": "P09"
     },
     {
       "source_stage": 71,
       "title": "Управление интеллектуальной собственностью и юридическая подготовка",
-      "target_phase": "P09"
+      "target_domain": "P09"
     }
   ],
   "genesis_gate_crosswalk": [
@@ -1735,5 +1452,288 @@
     "route_freedom": "No default preference for left/right/straight routes. Alternatives remain available unless a documented invariant, legal/rights/safety constraint or explicit owner decision excludes them.",
     "learning": "Capture predictions, outcomes, deviations, costs, defects and human decisions; update route-selection policies only through versioned evidence-backed changes.",
     "external_reference_policy": "External organizations and public workflows are research material only. No organization, brand, methodology or technology is an authority or mandatory target."
-  }
+  },
+  "domains": [
+    {
+      "id": "P00",
+      "name": "Mandate, portfolio and feasibility",
+      "source_stages": [
+        1
+      ],
+      "outputs": [
+        "Project Brief",
+        "Audience & Platform Profile",
+        "Production Profile",
+        "Initial Budget/Schedule",
+        "Risk Register",
+        "Rights Intake"
+      ],
+      "gate_refs": [
+        "G01"
+      ],
+      "parallel": true
+    },
+    {
+      "id": "P01",
+      "name": "Research, concept and story",
+      "source_stages": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "outputs": [
+        "Research Dossier",
+        "Source Register",
+        "Concept Package",
+        "Story/Script Package",
+        "Fact & Pedagogy Record"
+      ],
+      "gate_refs": [
+        "G02"
+      ],
+      "parallel": true
+    },
+    {
+      "id": "P02",
+      "name": "Creative pre-production",
+      "source_stages": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "outputs": [
+        "Direction Package",
+        "Character/Style Inputs",
+        "Composition Blueprint",
+        "Camera Package",
+        "Storyboard Package",
+        "Animatic Package",
+        "Editorial Timeline",
+        "Scratch Dialogue",
+        "Temp Sound Map"
+      ],
+      "gate_refs": [
+        "G03",
+        "G04",
+        "G05"
+      ],
+      "parallel": true
+    },
+    {
+      "id": "P03",
+      "name": "Asset and technical readiness",
+      "source_stages": [
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "outputs": [
+        "Asset Packages",
+        "Rig Validation",
+        "Scene Packages",
+        "Pipeline Config",
+        "Technical Proof-of-Capability Report",
+        "Render Benchmark"
+      ],
+      "gate_refs": [
+        "G06",
+        "G07"
+      ],
+      "parallel": true
+    },
+    {
+      "id": "P04",
+      "name": "Shot production",
+      "source_stages": [
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39
+      ],
+      "outputs": [
+        "Layout Package",
+        "Blocking Package",
+        "Animation Package",
+        "FX Package",
+        "Lighting Package",
+        "Render Package",
+        "Shot QC Evidence"
+      ],
+      "gate_refs": [
+        "G08",
+        "G09",
+        "G10"
+      ],
+      "parallel": true
+    },
+    {
+      "id": "P05",
+      "name": "Editorial and finishing",
+      "source_stages": [
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48
+      ],
+      "outputs": [
+        "Editorial Timeline",
+        "Picture Lock",
+        "Conform Package",
+        "Color Master",
+        "Dialogue/ADR",
+        "Music/SFX Stems",
+        "Final Mix"
+      ],
+      "gate_refs": [
+        "G11",
+        "G12",
+        "G13"
+      ],
+      "parallel": true
+    },
+    {
+      "id": "P06",
+      "name": "Quality, audience and acceptance",
+      "source_stages": [
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56
+      ],
+      "outputs": [
+        "QA Matrix Results",
+        "Audience Test Report",
+        "Defect/Retake Log",
+        "Regression Report",
+        "Acceptance Package"
+      ],
+      "gate_refs": [
+        "G14"
+      ],
+      "parallel": true
+    },
+    {
+      "id": "P07",
+      "name": "Mastering, delivery, release and lifecycle",
+      "source_stages": [
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64
+      ],
+      "outputs": [
+        "Master/Delivery Packages",
+        "Release Manifest",
+        "Localization Package",
+        "Archive Package",
+        "Post-release Issue Log",
+        "Retrospective"
+      ],
+      "gate_refs": [
+        "G15",
+        "G16"
+      ],
+      "parallel": true
+    },
+    {
+      "id": "P08",
+      "name": "Technology-specific branches",
+      "source_stages": [
+        65,
+        66,
+        67,
+        68
+      ],
+      "outputs": [
+        "Mode-specific assets",
+        "Capture/simulation/render packages",
+        "Rights and production-management evidence"
+      ],
+      "gate_refs": [],
+      "parallel": true
+    },
+    {
+      "id": "P09",
+      "name": "Continuous control plane",
+      "source_cross_cutting_processes": [
+        1561,
+        1562,
+        1563,
+        1564,
+        1565,
+        1566,
+        1567,
+        1568,
+        1569,
+        1570,
+        1571,
+        1572,
+        1573,
+        1574,
+        1575,
+        1576,
+        1577,
+        1578,
+        1579,
+        1580,
+        1581,
+        1582,
+        1583,
+        1584,
+        1585
+      ],
+      "outputs": [
+        "Project state",
+        "Approval and event history",
+        "Artifact lineage",
+        "Budget/schedule/risk reports",
+        "Backup and recovery evidence"
+      ],
+      "gate_refs": [],
+      "parallel": true,
+      "source_stages": [
+        69,
+        70,
+        71
+      ]
+    }
+  ]
 }
