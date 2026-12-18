@@ -7,6 +7,8 @@ from __future__ import annotations
 import argparse, hashlib, json, sys
 from pathlib import Path
 from typing import Any
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from commons_taskgraph_adapter import build_task_graph
 
 
