@@ -1,6 +1,12 @@
 name: EP001 Full Shot Render and Master Conform
 on:
   workflow_dispatch:
+  push:
+    branches: [feat/studio-grade-animation-engine]
+    paths:
+      - "GENESIS/production/apo-chemu/build_ep001_shot_queue.py"
+      - "scripts/gen_ep001_final.py"
+      - ".github/workflows/ep001-full-render.yml"
   pull_request:
     paths:
       - "GENESIS/production/apo-chemu/build_ep001_shot_queue.py"
