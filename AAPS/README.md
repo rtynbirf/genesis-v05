@@ -105,3 +105,12 @@ AAPS не является частью конкретного мультсер�
 ## Правило обновления
 
 Каждый новый исследовательский этап фиксируется отдельным документом с датой, вопросом, источниками, уровнем доказательности, ограничениями, последствиями для AAPS и статусом предложений. После записи проверяется содержимое файла в GitHub. Нельзя заявлять о коммите или валидации без подтверждения GitHub.
+
+
+## Recovered cycle drafts (not canonical registrations)
+
+| Cycle | Draft artifact | Machine contract | Status |
+|---|---|---|---|
+| F31 — Lip Sync & Dialogue Engine | [F31 recovery draft](recovery/F31_LIP_SYNC_DIALOGUE_ENGINE_v1.0_DRAFT.md) | [F31 draft contract](recovery/F31_LIP_SYNC_DIALOGUE_CONTRACT.v1.0-draft.json) | RECONSTRUCTED / NOT_REGISTERED / NOT_APPROVED |
+
+These files preserve the F31 role and boundaries found in conversation history while keeping missing original-source facts explicit. They do **not** extend or modify the canonical cycle registry, do not claim an original MCR source, and do not authorize production handoff. Reconcile against the original MCR and authoritative F28–F30 contracts before registration.
