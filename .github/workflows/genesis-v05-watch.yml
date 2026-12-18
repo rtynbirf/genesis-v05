@@ -18,6 +18,15 @@ jobs:
         run: python3 test_v05.py
       - name: Тесты WTIE v1.0
         run: python3 test_wtie.py
+      - name: WTIE integration in А ПОЧЕМУ? production validator
+        run: |
+          set +e
+          output=$(python3 GENESIS/production/apo-chemu/validate_pipeline.py 2>&1)
+          status=$?
+          set -e
+          echo "$output"
+          echo "$output" | grep -q 'OK DEV-WTIE-001'
+          test "$status" -le 1
       - name: Неподвижная точка x* = T(x*)
         run: python3 lattice.py fixed_point_run.json
       - name: Operator Genesis на реальных находках флота
