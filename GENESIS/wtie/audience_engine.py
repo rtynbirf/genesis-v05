@@ -27,6 +27,8 @@ def validate_audience_profile(profile: dict) -> dict:
 
     errors, warnings, normalized = [], [], []
     ids, primary_viewers = set(), []
+    if not segments:
+        errors.append("at least one audience segment is required")
     for i, segment in enumerate(segments):
         if not isinstance(segment, dict):
             errors.append(f"segment[{i}] must be an object")
@@ -67,13 +69,19 @@ def validate_audience_profile(profile: dict) -> dict:
         if not isinstance(provenance, dict):
             errors.append(f"{sid}: field_evidence must be an object")
             provenance = {}
-        for field, label in provenance.items():
-            if field not in {"needs", "motivations", "viewing_context", "barriers"}:
-                warnings.append(f"{sid}: unknown evidence field {field}")
-            elif _norm(label) not in EVIDENCE:
+        evidence_fields = {"needs", "motivations", "viewing_context", "barriers"}
+        for field in sorted(evidence_fields):
+            if field not in provenance:
+                errors.append(f"{sid}: missing evidence label for {field}")
+                continue
+            label = provenance[field]
+            if _norm(label) not in EVIDENCE:
                 errors.append(f"{sid}: invalid evidence label for {field}")
             elif _norm(label) == "HYPOTHESIS":
                 warnings.append(f"{sid}: {field} is a hypothesis, not validated evidence")
+        for field in provenance:
+            if field not in evidence_fields:
+                warnings.append(f"{sid}: unknown evidence field {field}")
 
         if priority in {"PRIMARY", "SECONDARY"} and (
             not fields["needs"] or not fields["motivations"]
