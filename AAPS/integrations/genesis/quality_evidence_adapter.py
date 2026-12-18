@@ -1,6 +1,7 @@
 """Read-only normalization of GENESIS validator and Markdown QC reports."""
 from __future__ import annotations
 import re
+import hashlib
 from typing import Any
 SCHEMA = "aaps.quality-evidence-observation"
 SCHEMA_VERSION = "0.2.0"
