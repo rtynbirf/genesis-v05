@@ -170,6 +170,36 @@ for f in ("episodes/apo-chemu-001.json", "episodes/apo-chemu-002.json", "episode
 add("V10 JSON-реестры эпизодов", "FAIL" if json_err else "PASS",
     "; ".join(json_err) if json_err else f"{len(json_ok)}/3 парсятся")
 
+# V11 — сверка дорожной карты с фактическими статусами pipeline (3 эпизода × 8 ворот)
+try:
+    pipeline = json.loads(read(BASE / "PRODUCTION_PIPELINE.json"))
+    products = pipeline.get("products", {})
+    gate_total = 0
+    gate_pass = 0
+    gate_bad = []
+    for pid, product in products.items():
+        gates = product.get("gates", {})
+        for gate in [f"G{i}" for i in range(8)]:
+            status = (gates.get(gate) or {}).get("status")
+            gate_total += 1
+            if status == "PASS":
+                gate_pass += 1
+            elif status not in {"FAIL", "BLOCKED", "NOT_STARTED"}:
+                gate_bad.append(f"{pid}/{gate}={status!r}")
+    pct = (100.0 * gate_pass / gate_total) if gate_total else 0.0
+    roadmap = read(BASE / "ROADMAP_v1.1.md")
+    pct_match = re.search(r"([0-9]+(?:[.,][0-9]+)?)% gate coverage", roadmap)
+    count_match = re.search(r"([0-9]+)/([0-9]+) PASS", roadmap)
+    declared_pct = float(pct_match.group(1).replace(",", ".")) if pct_match else None
+    declared_counts = (int(count_match.group(1)), int(count_match.group(2))) if count_match else None
+    ok = (len(products) == 3 and gate_total == 24 and not gate_bad
+          and declared_pct is not None and abs(declared_pct - pct) < 0.01
+          and declared_counts == (gate_pass, gate_total))
+    add("V11 дорожная карта ↔ pipeline", "PASS" if ok else "FAIL",
+        f"pipeline {gate_pass}/{gate_total} ({pct:.1f}%); roadmap {declared_counts}/{declared_pct}; invalid: {gate_bad}")
+except Exception as e:
+    add("V11 дорожная карта ↔ pipeline", "FAIL", f"ошибка сверки: {e}")
+
 # Отчёт
 print("GENESIS x «А ПОЧЕМУ?» — валидатор производственных материалов")
 print(f"База: {BASE}")
