@@ -1,0 +1,23 @@
+{
+  "blueprint_id": "C12_EP001_S01_v1",
+  "shot_id": "EP001_S01",
+  "version": "1.0.0",
+  "status": "DRAFT",
+  "what": "Tim and Mira discover missing corners in a familiar room",
+  "where": "Home interior, mid-shot, characters centered-left",
+  "why": "Establish curiosity and safe domestic space before discovery beat",
+  "how": "Clear silhouette separation, soft depth planes, readable faces",
+  "hierarchy": [
+    {"element": "TIM", "priority": 1, "role": "primary focus"},
+    {"element": "MIRA", "priority": 2, "role": "secondary focus"},
+    {"element": "room_geometry", "priority": 3, "role": "context"}
+  ],
+  "depth_planes": [
+    {"plane": "foreground", "elements": []},
+    {"plane": "midground", "elements": ["TIM", "MIRA"]},
+    {"plane": "background", "elements": ["walls", "furniture"]}
+  ],
+  "readability_score": 85,
+  "dependencies": ["C11", "I74:CHAR_TIM", "I74:CHAR_MIRA"],
+  "approval": {"approved_by": null, "approved_at": null}
+}
