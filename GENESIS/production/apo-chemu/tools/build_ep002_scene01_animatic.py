@@ -37,9 +37,10 @@ def main():
                 raise SystemExit(f"Missing shot input: {svgp} or {wavp}")
             png=tmp/f"shot{i}.png"
             cairosvg.svg2png(url=str(svgp),write_to=str(png),output_width=1280,output_height=720)
-            dur=float(probe(wavp)["format"]["duration"])
-            if dur<=0: raise SystemExit(f"Invalid dialogue duration: {wavp}")
-            durations.append(dur)
+            voice_dur=float(probe(wavp)["format"]["duration"])
+            if voice_dur<=0 or voice_dur>6: raise SystemExit(f"Dialogue must fit its 6-second shot: {wavp} ({voice_dur:.3f}s)")
+            durations.append(voice_dur)
+            shot_dur=6.0
             clip=tmp/f"shot{i}.mp4"
             # Every recorded line is kept at its native duration. Subtle camera drift adds life without inventing character motion.
             zoom="min(zoom+0.00035,1.045)" if motion=="push" else "1.015"
@@ -72,7 +73,7 @@ def main():
     meta=probe(out)
     v=next(s for s in meta["streams"] if s.get("codec_type")=="video") if any(s.get("codec_type")=="video" for s in meta["streams"]) else meta["streams"][0]
     duration=float(meta["format"]["duration"])
-    report={"episode":"EP002","sequence":"S01","status":"BUILT","output":str(out),"duration_sec":duration,"shot_voice_durations_sec":durations,"shot_hold_sec":6,"planned_scene_duration_sec":18,"resolution":f'{v.get("width")}x{v.get("height")}','frame_rate':v.get("r_frame_rate"),"video_codec":v.get("codec_name"),"audio_codec":next((s.get("codec_name") for s in meta["streams"] if s.get("codec_type")=="audio"),None),"ffprobe":"PASS","inputs":[x[0] for x in SHOTS]+[x[1] for x in SHOTS]}
+    report={"episode":"EP002","sequence":"S01","status":"BUILT","output":str(out),"duration_sec":duration,"shot_voice_durations_sec":durations,"shot_hold_sec":6,"planned_scene_duration_sec":18,"shot_hold_sec":6,"planned_scene_duration_sec":18,"resolution":f'{v.get("width")}x{v.get("height")}','frame_rate':v.get("r_frame_rate"),"video_codec":v.get("codec_name"),"audio_codec":next((s.get("codec_name") for s in meta["streams"] if s.get("codec_type")=="audio"),None),"ffprobe":"PASS","inputs":[x[0] for x in SHOTS]+[x[1] for x in SHOTS]}
     if report_path:=args.report:
         report_path.parent.mkdir(parents=True,exist_ok=True); report_path.write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     print(json.dumps(report,indent=2,ensure_ascii=False))
