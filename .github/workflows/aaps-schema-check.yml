@@ -5,11 +5,13 @@ on:
     paths:
       - 'AAPS/specs/**'
       - 'AAPS/packages/**'
+      - 'AAPS/runtime/**'
   push:
     branches: [main, 'aaps/**']
     paths:
       - 'AAPS/specs/**'
       - 'AAPS/packages/**'
+      - 'AAPS/runtime/**'
   workflow_dispatch:
 
 permissions:
@@ -27,3 +29,5 @@ jobs:
         run: python3 AAPS/specs/validate_schemas.py
       - name: Validate I74/I75 packages
         run: python3 AAPS/specs/validate_packages.py
+      - name: Impact engine unit tests
+        run: python3 AAPS/runtime/test_impact_engine.py

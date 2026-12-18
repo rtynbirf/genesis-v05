@@ -1,0 +1,16 @@
+{
+  "camera_package_id": "C13_EP001_S01_v1",
+  "shot_id": "EP001_S01",
+  "version": "1.0.0",
+  "status": "DRAFT",
+  "shot_size": "MS",
+  "camera_angle": "eye-level",
+  "lens_focal_length_mm": 35,
+  "camera_position": {"x": 0, "y": 1.1, "z": 3.2},
+  "camera_movement": "static",
+  "screen_direction": "L-R",
+  "rule_180_compliant": true,
+  "depth_of_field": "medium",
+  "composition_blueprint_id": "C12_EP001_S01_v1",
+  "approval": {"approved_by": null, "approved_at": null}
+}

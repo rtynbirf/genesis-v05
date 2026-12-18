@@ -1,0 +1,20 @@
+{
+  "generation_id": "C16_EP001_S01_g001",
+  "asset_id": "ASSET_EP001_S01_v0",
+  "status": "CANDIDATE",
+  "model": null,
+  "seed": null,
+  "model_version": null,
+  "reproducibility": "UNAVAILABLE",
+  "composition_blueprint_id": "C12_EP001_S01_v1",
+  "camera_package_id": "C13_EP001_S01_v1",
+  "character_package_refs": [
+    {"character_id": "CHAR_TIM", "package_version": "1.0.0"},
+    {"character_id": "CHAR_MIRA", "package_version": "1.0.0"}
+  ],
+  "style_package_ref": {"style_id": "STYLE_APOCHEMU", "package_version": "1.0.0"},
+  "identity_check": {"result": "FAIL", "scores": {}},
+  "style_check": {"result": "FAIL", "scores": {}},
+  "full_frame_recheck_after_edit": true,
+  "approval": {"approved_by": null, "approved_at": null}
+}
