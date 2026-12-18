@@ -227,3 +227,10 @@ The review confirmed substantial GENESIS character documentation (character bibl
 A further 17 positions, SRC-POS-0629..0645, have been assessed. The cumulative source-position ledger now contains 153/1,585 assessments: 30 Stage 1, 25 cross-cutting, 20 Stage 2 research, 42 Stage 8 character and 17 Stage 28 acting-intent positions; 1,432 remain. The source registry remains unchanged.
 
 The key boundary is ACT-020 CAB for dramatic/behavioral intent and MO-013 MBP for motion design/execution, with CA-019 rigging and FE-014 facial performance remaining separate owners. A generic Animation Brief should link these contracts rather than create a third overlapping system. GENESIS animatic evidence is not treated as proof of full acting animation. Full rationale: [AAPS-MI-023](AAPS-MI-023_stage_28_acting_intent_semantic_assessment_batch_001.md).
+
+
+## 17. Stage 29 key-pose/blocking semantic assessment (2026-12-18)
+
+A further 23 positions, SRC-POS-0646..0668, have been assessed. The cumulative source-position ledger now contains 176/1,585 assessments: 30 Stage 1, 25 cross-cutting, 20 Stage 2 research, 42 Stage 8 character, 17 Stage 28 acting-intent and 23 Stage 29 key-pose positions; 1,409 remain. The source registry remains unchanged.
+
+The review reused GENESIS storyboard/composition/silhouette and G0–G7 approval ownership, and mapped key poses, timing, spacing, pauses and accents to the proposed MO-013 MBP. The current still/keyframe animatic is not a character blocking playblast; a real rig/puppet and scene timeline are still required. Full findings: [AAPS-MI-024](AAPS-MI-024_stage_29_key_pose_blocking_semantic_assessment_batch_001.md).
