@@ -34,6 +34,16 @@ class TargetProductionCycleTests(unittest.TestCase):
         changed["existing_cycle_context"]["new_cycle_ids_created"] = ["F30"]
         self.assertIn("target blueprint must not mint new cycle IDs", validate(changed, REGISTRY))
 
+    def test_gate_contracts_are_complete(self):
+        self.assertEqual(len(DATA["gates"]), 16)
+        self.assertTrue(all(g.get("acceptance_criteria") and g.get("failure_action") for g in DATA["gates"]))
+
+    def test_genesis_crosswalk_preserves_all_eight_gates(self):
+        self.assertEqual([g["id"] for g in DATA["genesis_gate_crosswalk"]], [f"G{i}" for i in range(8)])
+
+    def test_failure_modes_are_explicit(self):
+        self.assertGreaterEqual(len(DATA["failure_modes"]), 10)
+
     def test_requires_source_review_dossier(self):
         changed = json.loads(json.dumps(DATA))
         changed["source_basis"]["review_dossier"]["id"] = "AAPS-MI-016"
