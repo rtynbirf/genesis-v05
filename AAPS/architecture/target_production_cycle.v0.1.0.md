@@ -129,7 +129,7 @@ Every source stage is listed individually and mapped to a descriptive production
 
 ### 2.3 Every critique and alternative remains in scope
 
-The full post-list review is preserved in [AAPS-SOURCE-REVIEW-001](../research/AAPS-SOURCE-REVIEW-001_production_list_critique_alternatives_decision_input.md). No captured item is silently rejected. The following table maps recommendation families to places where our current architecture can examine them. **Presence in the blueprint is not proof of adoption of the reviewer's recommendation:** each item must be assessed against our own objective, source evidence, existing mechanisms and pilot outcomes.
+The full post-list review is preserved in [AAPS-SOURCE-REVIEW-001](../research/AAPS-SOURCE-REVIEW-001_production_list_critique_alternatives_decision_input.md). Its enumerated critique/recommendation occurrences are indexed separately in [review_candidate_register.v0.1.0.jsonl](../research/review_candidate_register.v0.1.0.jsonl): 215 line-level units (72 numbered and 143 bulleted), all CAPTURED_NOT_ASSESSED. This is not yet a semantic atomization of compound prose; that assessment remains open. No captured item is silently rejected. The following table maps recommendation families to places where our current architecture can examine them. **Presence in the blueprint is not proof of adoption of the reviewer's recommendation:** each item must be assessed against our own objective, source evidence, existing mechanisms and pilot outcomes.
 
 | Source review area | Where our architecture examines it | Current disposition |
 |---|---|---|
