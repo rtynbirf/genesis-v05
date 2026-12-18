@@ -1,0 +1,101 @@
+{
+  "schema": "genesis-agent-work-rules",
+  "version": "1.0",
+  "note": "Правила работы агентов над воротами G0–G7. Читаются инструментом agent_pr_gate.py из БАЗОВОЙ ветки PR (агент не может изменить правила в собственном PR). Роли совпадают с ROLE в production_task_dispatcher.py (PR #33).",
+  "roles": {
+    "G0": "science_editor",
+    "G1": "child_safety_specialist",
+    "G2": "screenwriter_editor",
+    "G3": "director_visual_lead",
+    "G4": "sound_designer",
+    "G5": "animatic_editor",
+    "G6": "animation_postproduction",
+    "G7": "release_producer"
+  },
+  "reviewers": {
+    "G0": ["child_safety_specialist", "director_visual_lead"],
+    "G1": ["science_editor", "screenwriter_editor"],
+    "G2": ["science_editor", "director_visual_lead"],
+    "G3": ["screenwriter_editor", "child_safety_specialist"],
+    "G4": ["science_editor", "director_visual_lead"],
+    "G5": ["director_visual_lead", "child_safety_specialist"],
+    "G6": ["child_safety_specialist", "director_visual_lead"],
+    "G7": ["science_editor", "child_safety_specialist"]
+  },
+  "review_required": [
+    "apo-chemu-001:G4",
+    "apo-chemu-001:G5",
+    "apo-chemu-001:G6",
+    "apo-chemu-001:G7",
+    "apo-chemu-002:G5",
+    "apo-chemu-002:G6",
+    "apo-chemu-002:G7",
+    "apo-chemu-003:G4",
+    "apo-chemu-003:G5",
+    "apo-chemu-003:G6",
+    "apo-chemu-003:G7"
+  ],
+  "review_required_note": "Ворота, закрытые до введения системы (legacy), независимого ревью задним числом не требуют, КРОМЕ apo-chemu-001:G4 и :G5: они PASS без signoff (противоречие с критериями G4/G5, замечание координатора по PR #27) и переведены в in_review до независимого вердикта. Для перечисленных ворот следующий этап открывается только после вердикта accepted.",
+  "global_forbidden": [
+    "engine_v0_2.py",
+    "witness_v05.py",
+    "AGENTS.md",
+    "CODEOWNERS",
+    ".github/**",
+    "dm/**",
+    "GENESIS/production/apo-chemu/agent_pr_gate.py",
+    "GENESIS/production/apo-chemu/AGENT_WORK_RULES.json",
+    "GENESIS/production/apo-chemu/AGENT_WORK_PROTOCOL.md",
+    "GENESIS/production/apo-chemu/tests/test_agent_pr_gate.py",
+    "GENESIS/production/apo-chemu/reviews/**"
+  ],
+  "common_scope": [
+    "GENESIS/production/apo-chemu/ISSUES_LOG.md"
+  ],
+  "pipeline_top_free": ["updated", "version", "progress_snapshot"],
+  "scopes": {
+    "G0": [
+      "GENESIS/production/apo-chemu/{episode}_SCIENCE_CARD*.md"
+    ],
+    "G1": [
+      "GENESIS/production/apo-chemu/{episode}_SAFETY_CARD*.md"
+    ],
+    "G2": [
+      "GENESIS/production/apo-chemu/{episode}_SCREENPLAY*.md",
+      "GENESIS/production/apo-chemu/{episode}_STORYBOARD*.md"
+    ],
+    "G3": [
+      "GENESIS/production/apo-chemu/{episode}_STORYBOARD*.md",
+      "GENESIS/production/apo-chemu/{episode}_WARDROBE_BREAKDOWN*.md",
+      "GENESIS/production/apo-chemu/{pilot}_DIRECTOR_REVIEW*.md"
+    ],
+    "G4": [
+      "GENESIS/production/apo-chemu/assets/audio/{ep}/**",
+      "GENESIS/production/apo-chemu/{pilot}_AUDIO_CUE_SHEET*.md",
+      "GENESIS/production/apo-chemu/{pilot}_VOICE_DIRECTION*.md",
+      "GENESIS/production/apo-chemu/{pilot}_MUSIC_LYRICS*.md",
+      "GENESIS/production/apo-chemu/{episode_short}_AUDIO_SESSION_MANIFEST*.json"
+    ],
+    "G5": [
+      "GENESIS/production/apo-chemu/assets/video/{ep}/**",
+      "GENESIS/production/apo-chemu/assets/audio/{ep}/**",
+      "GENESIS/production/apo-chemu/{pilot}_ANIMATIC_*.md",
+      "GENESIS/production/apo-chemu/scripts/**"
+    ],
+    "G6": [
+      "GENESIS/production/apo-chemu/assets/video/{ep}/**",
+      "GENESIS/production/apo-chemu/assets/release/{ep}/**",
+      "GENESIS/production/apo-chemu/assets/subtitles/{ep}/**",
+      "GENESIS/production/apo-chemu/{pilot}_G6_ACCEPTANCE*.md",
+      "GENESIS/production/apo-chemu/{pilot}_RELEASE_MANIFEST.json"
+    ],
+    "G7": [
+      "GENESIS/production/apo-chemu/assets/release/{ep}/**",
+      "GENESIS/production/apo-chemu/{pilot}_RELEASE_PACK*.md",
+      "GENESIS/production/apo-chemu/{pilot}_RELEASE_MANIFEST.json",
+      "GENESIS/production/apo-chemu/YOUTUBE_LAUNCH_PACKAGE.md",
+      "GENESIS/production/apo-chemu/DECISIONS_LOG.md",
+      "GENESIS/production/apo-chemu/ROADMAP_v1.1.md"
+    ]
+  }
+}

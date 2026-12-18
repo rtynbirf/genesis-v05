@@ -1,0 +1,49 @@
+name: А ПОЧЕМУ? — agent PR gate
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Unit tests of the agent PR gate
+        run: python3 -m unittest discover -s GENESIS/production/apo-chemu/tests -p 'test_agent_pr_gate.py' -v
+
+  agent-pr-gate:
+    # Только для веток agent/* (исполнитель) и review/* (независимый ревьюер).
+    if: github.event_name == 'pull_request' && (startsWith(github.head_ref, 'agent/') || startsWith(github.head_ref, 'review/'))
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Take the checker from the BASE branch (an agent cannot rewrite its own judge)
+        env:
+          BASE: ${{ github.base_ref }}
+        run: |
+          git fetch --no-tags origin "$BASE"
+          TOOL=GENESIS/production/apo-chemu/agent_pr_gate.py
+          if git show "origin/$BASE:$TOOL" > /tmp/agent_pr_gate.py 2>/dev/null; then
+            echo "checker: from origin/$BASE"
+          else
+            cp "$TOOL" /tmp/agent_pr_gate.py
+            echo "::warning::checker not in base yet — bootstrap mode, using the PR copy"
+          fi
+      - name: Check the PR against the work rules
+        env:
+          BASE: ${{ github.base_ref }}
+          BRANCH: ${{ github.head_ref }}
+        run: python3 /tmp/agent_pr_gate.py check-pr --root . --base "origin/$BASE" --head HEAD --branch "$BRANCH"
