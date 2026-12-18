@@ -155,5 +155,42 @@ class TestWTIE(unittest.TestCase):
                 "work_form": [], "purpose": "ENTERTAINMENT", "narrative": "LINEAR"
             })
 
+
+    def test_conflicting_evidence_is_preserved_and_blocks_approval(self):
+        result = work_type_intelligence_engine(
+            {"work_form": "FEATURE", "purpose": "ENTERTAINMENT", "narrative": "LINEAR"},
+            {"work_form": [{"source": "brief-A", "value": "SERIES",
+                            "timestamp": "2026-12-18T12:00:00Z",
+                            "resolution_owner": "producer"}]}
+        )
+        self.assertEqual(result["status"], "NEEDS_HUMAN_REVIEW")
+        self.assertEqual(result["conflicts"][0]["code"], "EVIDENCE_VALUE_DISAGREEMENT")
+        self.assertEqual(result["conflicts"][0]["source"], "brief-A")
+        self.assertIn("CONFLICTING_CLASSIFICATION_EVIDENCE",
+                      [risk["code"] for risk in result["risks"]])
+
+    def test_output_record_contract_is_explicit(self):
+        result = work_type_intelligence_engine(
+            {"work_form": "FEATURE", "purpose": "ENTERTAINMENT", "narrative": "LINEAR"}
+        )
+        kinds = {record["record_type"] for record in result["output_records"]}
+        self.assertIn("WORK_TYPE_PROFILE", kinds)
+        self.assertIn("CLASSIFICATION_DECISION_RECORD", kinds)
+        self.assertIn("PROFILE_VALIDATION_REPORT", kinds)
+
+    def test_boolean_confidence_is_rejected(self):
+        with self.assertRaises(WTIEError):
+            work_type_intelligence_engine({
+                "work_form": "FEATURE", "purpose": "ENTERTAINMENT", "narrative": "LINEAR",
+                "confidence": {"work_form": True}
+            })
+
+    def test_blank_decision_id_is_rejected(self):
+        proposal = work_type_intelligence_engine({
+            "work_form": "FEATURE", "purpose": "ENTERTAINMENT", "narrative": "LINEAR"
+        })
+        with self.assertRaises(WTIEError):
+            approve_profile(proposal, "producer", "   ")
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
