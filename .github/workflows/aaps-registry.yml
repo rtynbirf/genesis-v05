@@ -34,6 +34,8 @@ jobs:
           git -C /tmp/aaps-commons checkout --detach FETCH_HEAD
       - name: Validate reconstructed registry
         run: python AAPS/tools/validate_registry.py
+      - name: Validate cycle contract inventory
+        run: python AAPS/tools/validate_cycle_inventory.py
       - name: Run AAPS unit tests
         env:
           AAPS_COMMONS_ROOT: /tmp/aaps-commons
