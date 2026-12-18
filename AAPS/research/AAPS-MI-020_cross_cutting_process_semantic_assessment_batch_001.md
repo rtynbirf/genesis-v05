@@ -81,3 +81,8 @@
 
 ---
 **Authority boundary:** this batch records first-pass assessments only. It does not create mandatory cross-cutting phases, modify the source registry, approve production policies, authorize execution or transfer GENESIS ownership.
+
+
+## Progress addendum (2026-12-18)
+
+Stage 2 research positions SRC-POS-0031..0050 have now also been assessed (20 records). The cumulative source-position ledger is 75/1,585, with 1,510 remaining. The next pilot-relevant clusters are Stage 8 character definition and Stages 28–32 (intention, key poses, in-betweens, audio analysis and relative character positioning); see [AAPS-MI-021](AAPS-MI-021_stage_2_research_semantic_assessment_batch_001.md).
