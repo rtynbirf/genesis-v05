@@ -243,6 +243,8 @@ def impact_analysis(previous: dict, proposed: dict) -> dict:
         raise WTIEError("previous and proposed profiles must be objects")
     old = previous.get("classification", {})
     new = proposed.get("classification", {})
+    if not isinstance(old, dict) or not isinstance(new, dict):
+        raise WTIEError("both profiles must contain classification objects")
     changed = sorted(k for k in set(old) | set(new) if old.get(k) != new.get(k))
     old_hierarchy, new_hierarchy = previous.get("hierarchy", []), proposed.get("hierarchy", [])
     affected = []
@@ -258,8 +260,24 @@ def impact_analysis(previous: dict, proposed: dict) -> dict:
         affected.extend(impact_map.get(dimension, []))
     if old_hierarchy != new_hierarchy:
         affected.extend(["production_units", "shot_tracking", "asset_assignments"])
+    impact_record = {
+        "record_type": "IMPACT_ANALYSIS_REPORT",
+        "stable_id": "WTIE-IMPACT-ANALYSIS-V1",
+        "version": "1.0",
+        "status": "GENERATED",
+        "owner": None,
+        "approver": None,
+        "evidence_refs": sorted({
+            ref for snapshot in (previous, proposed)
+            for record in snapshot.get("output_records", [])
+            for ref in record.get("evidence_refs", [])
+        }),
+        "created_at": datetime.now(timezone.utc).isoformat(),
+        "change_history": [],
+    }
     return {
         "schema": SCHEMA,
+        "output_record": impact_record,
         "previous_status": previous.get("status", "UNKNOWN"),
         "proposed_status": proposed.get("status", "UNKNOWN"),
         "changed_dimensions": changed,
