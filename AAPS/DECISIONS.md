@@ -39,3 +39,6 @@
 
 
 | AAPS-ADR-016 | 2026-12-18 | Compose the existing GENESIS read-only observation adapter and evidence fingerprint auditor into one versioned AAPS snapshot; GENESIS remains owner of project state and gate verdicts. The snapshot must bind both subreports to the same manifest SHA-256 and must not infer signoff or execution authority. | AAPS-MI-011; implementation `AAPS/integrations/genesis/build_aaps_snapshot.py`, schema `aaps-genesis-integration-snapshot.schema.json`, regression tests and workflow run 50264793989. | Integration implementation committed; clean-checkout CI result pending at decision time. No production mutation or approval is authorized. |
+
+
+**AAPS-ADR-016 verification addendum (2026-12-18):** CI run [50264793989](https://github.com/rtynbirf/genesis-v05/actions/runs/50264793989) completed successfully on implementation commit `87e861e6a307b70b26b2f727f4b60b8e39536411`. The real manifest produced 3 product observations, 24 gate records, 57 evidence references, 45 unique present files and zero missing/empty references. Gate states and absent signoffs were preserved. This closes the clean-checkout verification criterion for the read-only snapshot only; it does not authorize production execution or approval.
