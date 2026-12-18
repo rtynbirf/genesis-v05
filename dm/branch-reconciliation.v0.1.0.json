@@ -1,0 +1,113 @@
+{
+  "schema": "aaps.genesis.pentad-branch-reconciliation",
+  "version": "0.1.0",
+  "status": "PARALLEL_HISTORIES_PRESERVED",
+  "observed_at": "2026-12-18T20:33:07Z",
+  "purpose": "Preserve concurrent AAPS/GENESIS and WTIE branch work without silently discarding either append-only observation history.",
+  "merge": {
+    "target_branch": "main",
+    "target_parent_sha": "669a49f035be80e8d7cf0438d21a5a2bdef3d04a",
+    "additional_parent_shas": [
+      "8d898319987d88d581cdb2f916ad3f3a26138cd2",
+      "37c239f960e3867850ed53149e14c8803ce2b181"
+    ],
+    "strategy": "three-parent merge commit; main is first parent",
+    "source_file_count": 88
+  },
+  "ledgers": {
+    "common_prefix": {
+      "records": 249,
+      "terminal_hash": "0392a75588dd2cdceffd6901e7c5401f30dd42efd8e333020c0ecedc996bd9a8",
+      "first_divergent_sequence": 250
+    },
+    "carrier": {
+      "role": "canonical operational chain",
+      "branch": "work/wtie-runtime-validation-rebased-20261218",
+      "commit": "37c239f960e3867850ed53149e14c8803ce2b181",
+      "ledger_blob_sha": "bbe26d9527086ffab016220b4fa9fc1ff36eb7db",
+      "state_blob_sha": "7dea25e801c8ba17f7c9c2907885fd3157b31e80",
+      "records": 259,
+      "chain_valid": true,
+      "terminal_hash": "ce3574107e80319aa235d56d4e01a69e90a6b286caecd34a804803c414d385b0",
+      "divergent_tail_records": 10
+    },
+    "parallel": {
+      "role": "preserved parallel observation chain",
+      "branch": "docs/aaps-mi-016-production-critique-20261218",
+      "commit": "8d898319987d88d581cdb2f916ad3f3a26138cd2",
+      "ledger_blob_sha": "c725fb374e58e2a19eeac21434514c0c69ce6116",
+      "records": 252,
+      "chain_valid": true,
+      "terminal_hash": "2454722726a60f430ecd467f3a11ec08292e8c7f90ebfbd7e340078a16421b24",
+      "divergent_tail_records": 3,
+      "full_history_preserved_by_merge_parent": true,
+      "divergent_tail": [
+        {
+          "data": {
+            "archived": false,
+            "default_branch": "main",
+            "pushed_at": "2026-12-18T19:29:36Z",
+            "size": 196572
+          },
+          "h": "fa52a096377292ef7cb7051fa5ce4a3efcc2fa7a81dcaf9666413007a10c6cf1",
+          "n": 250,
+          "note": "мир изменился — автомат сработал",
+          "prev": "0392a75588dd2cdceffd6901e7c5401f30dd42efd8e333020c0ecedc996bd9a8",
+          "src": "https://api.github.com/repos/rtynbirf/genesis-v05",
+          "t": "2026-12-18T19:29:43Z",
+          "type": "наблюдение"
+        },
+        {
+          "data": {
+            "archived": false,
+            "default_branch": "main",
+            "pushed_at": "2026-12-18T19:45:49Z",
+            "size": 196572
+          },
+          "h": "1d8f4d0dc3944539065cffa42a1a51efc36b0faadcd6730024305782f01a35c8",
+          "n": 251,
+          "note": "мир изменился — автомат сработал",
+          "prev": "fa52a096377292ef7cb7051fa5ce4a3efcc2fa7a81dcaf9666413007a10c6cf1",
+          "src": "https://api.github.com/repos/rtynbirf/genesis-v05",
+          "t": "2026-12-18T19:46:23Z",
+          "type": "наблюдение"
+        },
+        {
+          "data": {
+            "archived": false,
+            "default_branch": "main",
+            "pushed_at": "2026-12-18T20:09:44Z",
+            "size": 196572
+          },
+          "h": "2454722726a60f430ecd467f3a11ec08292e8c7f90ebfbd7e340078a16421b24",
+          "n": 252,
+          "note": "мир изменился — автомат сработал",
+          "prev": "1d8f4d0dc3944539065cffa42a1a51efc36b0faadcd6730024305782f01a35c8",
+          "src": "https://api.github.com/repos/rtynbirf/genesis-v05",
+          "t": "2026-12-18T20:09:47Z",
+          "type": "наблюдение"
+        }
+      ]
+    },
+    "resolution": {
+      "semantic_conflicts_resolved": false,
+      "observations_discarded": false,
+      "carrier_selection_basis": "Later branch observation chain (259 records vs 252), valid Pentad chain, and passing GENESIS/WTIE CI at source head.",
+      "note": "The two histories diverge after record 249. Both remain preserved as parallel observations; carrier selection is operational, not a claim that the parallel branch was false."
+    }
+  },
+  "verification": {
+    "genesis_wtie_workflow": {
+      "run_id": 50382731949,
+      "head_sha": "9f75d87c3a0abc7da602b2f76c5005428273d688",
+      "conclusion": "success",
+      "url": "https://github.com/rtynbirf/genesis-v05/actions/runs/50382731949"
+    },
+    "pentad_workflow": {
+      "run_id": 50382731889,
+      "head_sha": "9f75d87c3a0abc7da602b2f76c5005428273d688",
+      "conclusion": "success",
+      "url": "https://github.com/rtynbirf/genesis-v05/actions/runs/50382731889"
+    }
+  }
+}

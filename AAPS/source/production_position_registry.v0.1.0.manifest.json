@@ -1,0 +1,534 @@
+{
+  "schema": "aaps.source-position-registry",
+  "schema_version": "0.1.0",
+  "registry_id": "AAPS-SOURCE-POSITION-REGISTRY-001",
+  "status": "SOURCE_NORMALIZATION_ONLY_NOT_APPROVED_WORKFLOW",
+  "source": {
+    "path": "AAPS/source/PRODUCTION_INVENTORY_SOURCE_v1.txt",
+    "sha256": "22b293d9725767ffb3e61b7a8fbafefc88e2004b07a1b5d868bb76742a96205d",
+    "numbered_positions_expected": 1585,
+    "sha256_note": "Computed by the GitHub Actions validator from the exact UTF-8 bytes checked out on the runner; supersedes the initially captured digest."
+  },
+  "generated": {
+    "path": "AAPS/source/production_position_registry.v0.1.0.jsonl",
+    "records": 1585,
+    "stage_operations": 1560,
+    "cross_cutting_processes": 25,
+    "first_source_number": 1,
+    "last_source_number": 1585,
+    "source_number_sequence_contiguous": true,
+    "unique_position_ids": 1585,
+    "record_encoding": "UTF-8 JSON Lines; one record per source position; exact source wording preserved"
+  },
+  "rules": [
+    "The registry adds traceability IDs; it does not replace or renumber source numbering.",
+    "No source position is approved, rejected, merged, deleted or operationalized by normalization.",
+    "Applicability, ownership, target domain, dependencies and implementation status remain UNASSESSED/UNASSIGNED until separately evaluated.",
+    "Repeated or overlapping source ideas remain separate records; consolidation requires explicit provenance-linked decision.",
+    "The 25 cross-cutting processes remain first-class records, not pseudo-stage tasks."
+  ],
+  "stage_ranges": [
+    {
+      "source_stage": 1,
+      "title": "Формирование проекта и производственной стратегии",
+      "first_position": 1,
+      "last_position": 30,
+      "count": 30
+    },
+    {
+      "source_stage": 2,
+      "title": "Исследование и сбор исходного материала",
+      "first_position": 31,
+      "last_position": 50,
+      "count": 20
+    },
+    {
+      "source_stage": 3,
+      "title": "Разработка идеи и концепции",
+      "first_position": 51,
+      "last_position": 69,
+      "count": 19
+    },
+    {
+      "source_stage": 4,
+      "title": "Разработка истории и драматургии",
+      "first_position": 70,
+      "last_position": 98,
+      "count": 29
+    },
+    {
+      "source_stage": 5,
+      "title": "Сценарная разработка",
+      "first_position": 99,
+      "last_position": 125,
+      "count": 27
+    },
+    {
+      "source_stage": 6,
+      "title": "Декомпозиция сценария и производственная аналитика",
+      "first_position": 126,
+      "last_position": 149,
+      "count": 24
+    },
+    {
+      "source_stage": 7,
+      "title": "Режиссёрская концепция и визуальный язык",
+      "first_position": 150,
+      "last_position": 170,
+      "count": 21
+    },
+    {
+      "source_stage": 8,
+      "title": "Разработка персонажей",
+      "first_position": 171,
+      "last_position": 212,
+      "count": 42
+    },
+    {
+      "source_stage": 9,
+      "title": "Разработка окружения, локаций и реквизита",
+      "first_position": 213,
+      "last_position": 242,
+      "count": 30
+    },
+    {
+      "source_stage": 10,
+      "title": "Разработка художественного стиля",
+      "first_position": 243,
+      "last_position": 266,
+      "count": 24
+    },
+    {
+      "source_stage": 11,
+      "title": "Разработка композиции и визуальной постановки",
+      "first_position": 267,
+      "last_position": 290,
+      "count": 24
+    },
+    {
+      "source_stage": 12,
+      "title": "Разработка камеры и кинематографии",
+      "first_position": 291,
+      "last_position": 316,
+      "count": 26
+    },
+    {
+      "source_stage": 13,
+      "title": "Разработка раскадровки",
+      "first_position": 317,
+      "last_position": 345,
+      "count": 29
+    },
+    {
+      "source_stage": 14,
+      "title": "Аниматик и предварительный монтаж",
+      "first_position": 346,
+      "last_position": 366,
+      "count": 21
+    },
+    {
+      "source_stage": 15,
+      "title": "Предварительная визуализация — Previsualization",
+      "first_position": 367,
+      "last_position": 382,
+      "count": 16
+    },
+    {
+      "source_stage": 16,
+      "title": "Подготовка диалогов и голосов",
+      "first_position": 383,
+      "last_position": 411,
+      "count": 29
+    },
+    {
+      "source_stage": 17,
+      "title": "Финальная подготовка звуковой основы",
+      "first_position": 412,
+      "last_position": 424,
+      "count": 13
+    },
+    {
+      "source_stage": 18,
+      "title": "Создание производственных ассетов",
+      "first_position": 425,
+      "last_position": 440,
+      "count": 16
+    },
+    {
+      "source_stage": 19,
+      "title": "Моделирование персонажей и объектов (3D)",
+      "first_position": 441,
+      "last_position": 466,
+      "count": 26
+    },
+    {
+      "source_stage": 20,
+      "title": "Моделирование для 2D и традиционной анимации",
+      "first_position": 467,
+      "last_position": 484,
+      "count": 18
+    },
+    {
+      "source_stage": 21,
+      "title": "Ретопология, UV и подготовка геометрии",
+      "first_position": 485,
+      "last_position": 497,
+      "count": 13
+    },
+    {
+      "source_stage": 22,
+      "title": "Материалы, текстуры и Shading",
+      "first_position": 498,
+      "last_position": 521,
+      "count": 24
+    },
+    {
+      "source_stage": 23,
+      "title": "Риггинг персонажей и объектов",
+      "first_position": 522,
+      "last_position": 555,
+      "count": 34
+    },
+    {
+      "source_stage": 24,
+      "title": "Создание окружения и декораций",
+      "first_position": 556,
+      "last_position": 574,
+      "count": 19
+    },
+    {
+      "source_stage": 25,
+      "title": "Подготовка персонажей к анимации",
+      "first_position": 575,
+      "last_position": 588,
+      "count": 14
+    },
+    {
+      "source_stage": 26,
+      "title": "Сборка производственных сцен",
+      "first_position": 589,
+      "last_position": 607,
+      "count": 19
+    },
+    {
+      "source_stage": 27,
+      "title": "Layout и постановка шотов",
+      "first_position": 608,
+      "last_position": 628,
+      "count": 21
+    },
+    {
+      "source_stage": 28,
+      "title": "Анимационная режиссура и Acting Reference",
+      "first_position": 629,
+      "last_position": 645,
+      "count": 17
+    },
+    {
+      "source_stage": 29,
+      "title": "Блокинг анимации",
+      "first_position": 646,
+      "last_position": 668,
+      "count": 23
+    },
+    {
+      "source_stage": 30,
+      "title": "Основная анимация персонажей",
+      "first_position": 669,
+      "last_position": 705,
+      "count": 37
+    },
+    {
+      "source_stage": 31,
+      "title": "Лицевая анимация и Lip Sync",
+      "first_position": 706,
+      "last_position": 726,
+      "count": 21
+    },
+    {
+      "source_stage": 32,
+      "title": "Взаимодействие персонажей",
+      "first_position": 727,
+      "last_position": 744,
+      "count": 18
+    },
+    {
+      "source_stage": 33,
+      "title": "Специальные виды анимации",
+      "first_position": 745,
+      "last_position": 762,
+      "count": 18
+    },
+    {
+      "source_stage": 34,
+      "title": "Вторичная анимация",
+      "first_position": 763,
+      "last_position": 778,
+      "count": 16
+    },
+    {
+      "source_stage": 35,
+      "title": "Доработка и полировка анимации",
+      "first_position": 779,
+      "last_position": 804,
+      "count": 26
+    },
+    {
+      "source_stage": 36,
+      "title": "Эффекты и симуляции",
+      "first_position": 805,
+      "last_position": 832,
+      "count": 28
+    },
+    {
+      "source_stage": 37,
+      "title": "Освещение",
+      "first_position": 833,
+      "last_position": 858,
+      "count": 26
+    },
+    {
+      "source_stage": 38,
+      "title": "Rendering Preparation",
+      "first_position": 859,
+      "last_position": 884,
+      "count": 26
+    },
+    {
+      "source_stage": 39,
+      "title": "Финальный рендеринг",
+      "first_position": 885,
+      "last_position": 902,
+      "count": 18
+    },
+    {
+      "source_stage": 40,
+      "title": "Compositing",
+      "first_position": 903,
+      "last_position": 925,
+      "count": 23
+    },
+    {
+      "source_stage": 41,
+      "title": "Постпроизводственная обработка изображения",
+      "first_position": 926,
+      "last_position": 943,
+      "count": 18
+    },
+    {
+      "source_stage": 42,
+      "title": "Монтаж изображения",
+      "first_position": 944,
+      "last_position": 960,
+      "count": 17
+    },
+    {
+      "source_stage": 43,
+      "title": "Звуковое производство",
+      "first_position": 961,
+      "last_position": 984,
+      "count": 24
+    },
+    {
+      "source_stage": 44,
+      "title": "Музыкальное производство",
+      "first_position": 985,
+      "last_position": 1005,
+      "count": 21
+    },
+    {
+      "source_stage": 45,
+      "title": "Финальная работа с диалогами",
+      "first_position": 1006,
+      "last_position": 1020,
+      "count": 15
+    },
+    {
+      "source_stage": 46,
+      "title": "Финальное сведение звука",
+      "first_position": 1021,
+      "last_position": 1048,
+      "count": 28
+    },
+    {
+      "source_stage": 47,
+      "title": "Субтитры, титры и экранная графика",
+      "first_position": 1049,
+      "last_position": 1067,
+      "count": 19
+    },
+    {
+      "source_stage": 48,
+      "title": "Финальная сборка изображения и звука",
+      "first_position": 1068,
+      "last_position": 1085,
+      "count": 18
+    },
+    {
+      "source_stage": 49,
+      "title": "Художественный контроль качества",
+      "first_position": 1086,
+      "last_position": 1112,
+      "count": 27
+    },
+    {
+      "source_stage": 50,
+      "title": "Технический контроль качества изображения",
+      "first_position": 1113,
+      "last_position": 1136,
+      "count": 24
+    },
+    {
+      "source_stage": 51,
+      "title": "Технический контроль звука",
+      "first_position": 1137,
+      "last_position": 1156,
+      "count": 20
+    },
+    {
+      "source_stage": 52,
+      "title": "Автоматизированное тестирование",
+      "first_position": 1157,
+      "last_position": 1182,
+      "count": 26
+    },
+    {
+      "source_stage": 53,
+      "title": "Проверка непрерывности и согласованности",
+      "first_position": 1183,
+      "last_position": 1203,
+      "count": 21
+    },
+    {
+      "source_stage": 54,
+      "title": "Проверка соответствия требованиям аудитории и платформы",
+      "first_position": 1204,
+      "last_position": 1218,
+      "count": 15
+    },
+    {
+      "source_stage": 55,
+      "title": "Исправление обнаруженных ошибок",
+      "first_position": 1219,
+      "last_position": 1236,
+      "count": 18
+    },
+    {
+      "source_stage": 56,
+      "title": "Финальная художественная и техническая приёмка",
+      "first_position": 1237,
+      "last_position": 1254,
+      "count": 18
+    },
+    {
+      "source_stage": 57,
+      "title": "Финальное кодирование и мастеринг видео",
+      "first_position": 1255,
+      "last_position": 1276,
+      "count": 22
+    },
+    {
+      "source_stage": 58,
+      "title": "Локализация и адаптация",
+      "first_position": 1277,
+      "last_position": 1290,
+      "count": 14
+    },
+    {
+      "source_stage": 59,
+      "title": "Создание рекламных и презентационных материалов",
+      "first_position": 1291,
+      "last_position": 1308,
+      "count": 18
+    },
+    {
+      "source_stage": 60,
+      "title": "Подготовка к публикации",
+      "first_position": 1309,
+      "last_position": 1330,
+      "count": 22
+    },
+    {
+      "source_stage": 61,
+      "title": "Публикация и распространение",
+      "first_position": 1331,
+      "last_position": 1346,
+      "count": 16
+    },
+    {
+      "source_stage": 62,
+      "title": "Мониторинг и аналитика",
+      "first_position": 1347,
+      "last_position": 1362,
+      "count": 16
+    },
+    {
+      "source_stage": 63,
+      "title": "Архивирование и сохранение проекта",
+      "first_position": 1363,
+      "last_position": 1387,
+      "count": 25
+    },
+    {
+      "source_stage": 64,
+      "title": "Анализ производства и совершенствование системы",
+      "first_position": 1388,
+      "last_position": 1411,
+      "count": 24
+    },
+    {
+      "source_stage": 65,
+      "title": "Специализированное производство традиционной 2D-анимации",
+      "first_position": 1412,
+      "last_position": 1440,
+      "count": 29
+    },
+    {
+      "source_stage": 66,
+      "title": "Специализированное производство Stop-Motion",
+      "first_position": 1441,
+      "last_position": 1462,
+      "count": 22
+    },
+    {
+      "source_stage": 67,
+      "title": "Специализированная технология гибридной анимации",
+      "first_position": 1463,
+      "last_position": 1480,
+      "count": 18
+    },
+    {
+      "source_stage": 68,
+      "title": "Разработка и производство визуальных эффектов",
+      "first_position": 1481,
+      "last_position": 1499,
+      "count": 19
+    },
+    {
+      "source_stage": 69,
+      "title": "Техническое сопровождение производства",
+      "first_position": 1500,
+      "last_position": 1520,
+      "count": 21
+    },
+    {
+      "source_stage": 70,
+      "title": "Управление производством и коммуникациями",
+      "first_position": 1521,
+      "last_position": 1546,
+      "count": 26
+    },
+    {
+      "source_stage": 71,
+      "title": "Управление интеллектуальной собственностью и юридическая подготовка",
+      "first_position": 1547,
+      "last_position": 1560,
+      "count": 14
+    }
+  ],
+  "cross_cutting_range": {
+    "first": 1561,
+    "last": 1585,
+    "count": 25
+  }
+}

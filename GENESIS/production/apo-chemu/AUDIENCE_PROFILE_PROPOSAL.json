@@ -1,0 +1,136 @@
+{
+  "schema": "genesis-audience-profile-proposal",
+  "schema_version": "0.1.0",
+  "project_id": "apo-chemu",
+  "engine_id": "DEV-ACIE-003",
+  "decision_state": "PROPOSAL_NOT_APPROVED",
+  "research_authorization": "NOT_GRANTED",
+  "age_and_platform_boundary": "No age band or platform is decided here. Age calibration belongs to source position 4; platform belongs to position 5.",
+  "source_basis": [
+    {
+      "path": "GENESIS/production/apo-chemu/EPISODE_001_SCREENPLAY_v2.md",
+      "claim": "The draft names children 4–10 with an adult and repeatedly frames observation as something done together with an adult; this is production intent, not empirical audience evidence."
+    },
+    {
+      "path": "GENESIS/production/apo-chemu/WORK_TYPE_PROFILE.json",
+      "claim": "The work-type profile is explicitly PROPOSAL_NOT_APPROVED."
+    },
+    {
+      "path": "GENESIS/architecture/DEV-ACIE-003-audience-context-intelligence-engine-v1.0.md",
+      "section": "8. GENESIS project application — provisional only",
+      "claim": "Child viewer and adult caregiver are separate hypotheses requiring research."
+    }
+  ],
+  "segments": [
+    {
+      "segment_id": "APO-CHILD-VIEWER",
+      "segment_name": "Child viewer",
+      "role": "VIEWER",
+      "priority": "PRIMARY",
+      "priority_rationale": "The current episode draft identifies the child as the intended viewer. This is a project-intent rationale only; it does not establish representativeness, actual viewing behavior or developmental suitability.",
+      "confidence": "LOW",
+      "needs": [
+        "A clear visual explanation embedded in a story."
+      ],
+      "motivations": [
+        "Curiosity and question-led discovery."
+      ],
+      "viewing_context": [
+        "CO_VIEWING"
+      ],
+      "barriers": [],
+      "field_evidence": {
+        "needs": "HYPOTHESIS",
+        "motivations": "HYPOTHESIS",
+        "viewing_context": "HYPOTHESIS",
+        "barriers": "UNKNOWN"
+      },
+      "evidence_refs": [
+        "GENESIS/production/apo-chemu/EPISODE_001_SCREENPLAY_v2.md",
+        "GENESIS/production/apo-chemu/WORK_TYPE_PROFILE.json"
+      ],
+      "evidence_strength": "LOW",
+      "hypotheses": [
+        "Story-led visual explanation may help the child follow the central idea.",
+        "The child may watch with an adult, as invited by the draft; actual co-viewing prevalence is unknown."
+      ],
+      "unknowns": [
+        "Actual comprehension and recall.",
+        "Actual motivations and interests across children.",
+        "Actual viewing context and frequency of co-viewing.",
+        "Language, access and sensory requirements."
+      ],
+      "exclusions": [
+        "No inference about an individual child's abilities or developmental level.",
+        "No population-level claim from production documents."
+      ],
+      "research_questions": [
+        "Can children explain the central idea in their own words after viewing?",
+        "Which visual or narrative elements support or obstruct understanding?",
+        "Do children actually co-view this material, and what role does the adult take?",
+        "What access, language or sensory barriers emerge in testing?"
+      ],
+      "sample_limitations": [
+        "No direct child or caregiver audience research is included in the source materials.",
+        "A screenplay describes intended design, not observed audience behavior."
+      ],
+      "review_date": null
+    },
+    {
+      "segment_id": "APO-ADULT-CAREGIVER",
+      "segment_name": "Adult caregiver / co-viewer",
+      "role": "CAREGIVER",
+      "priority": "SECONDARY",
+      "confidence": "LOW",
+      "needs": [
+        "Enough context to support a shared observation without replacing the child's own discovery."
+      ],
+      "motivations": [
+        "Supporting the child's curiosity and shared exploration."
+      ],
+      "viewing_context": [
+        "CO_VIEWING"
+      ],
+      "barriers": [],
+      "field_evidence": {
+        "needs": "HYPOTHESIS",
+        "motivations": "HYPOTHESIS",
+        "viewing_context": "HYPOTHESIS",
+        "barriers": "UNKNOWN"
+      },
+      "evidence_refs": [
+        "GENESIS/production/apo-chemu/EPISODE_001_SCREENPLAY_v2.md"
+      ],
+      "evidence_strength": "LOW",
+      "hypotheses": [
+        "An adult may mediate or scaffold the viewing experience."
+      ],
+      "unknowns": [
+        "Whether adults watch with the child in practice.",
+        "What information or controls caregivers need.",
+        "Whether caregiver goals conflict with the child's viewing goals."
+      ],
+      "exclusions": [
+        "Caregiver is not treated as a substitute for the child viewer."
+      ],
+      "research_questions": [
+        "What does the caregiver do during co-viewing?",
+        "What support does the caregiver need, if any?",
+        "Does the design preserve the child's agency and curiosity?"
+      ],
+      "sample_limitations": [
+        "No caregiver interviews or observational evidence are attached."
+      ],
+      "review_date": null
+    }
+  ],
+  "includes_children": true,
+  "child_research_safeguards": {
+    "guardian_consent": false,
+    "data_minimization": true,
+    "age_appropriate_method": false,
+    "status": "NOT_AUTHORIZED",
+    "note": "False values deliberately block approval. No child research is authorized by this proposal; guardian/ethics approval and a reviewed age-appropriate protocol are prerequisites."
+  },
+  "output_note": "This proposal must remain NEEDS_HUMAN_REVIEW / NEEDS_RESEARCH until child-research safeguards are authorized and audience assumptions are tested. It does not set an age band."
+}

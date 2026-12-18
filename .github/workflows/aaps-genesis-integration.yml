@@ -8,12 +8,14 @@ on:
       - "AAPS/integrations/commons-requirements.txt"
       - "GENESIS/production/apo-chemu/PRODUCTION_PIPELINE.json"
       - "GENESIS/production/apo-chemu/**"
+      - "GENESIS/wtie/**"
       - ".github/workflows/aaps-genesis-integration.yml"
   pull_request:
     paths:
       - "AAPS/integrations/genesis/**"
       - "GENESIS/production/apo-chemu/PRODUCTION_PIPELINE.json"
       - "GENESIS/production/apo-chemu/**"
+      - "GENESIS/wtie/**"
       - ".github/workflows/aaps-genesis-integration.yml"
   workflow_dispatch:
 
