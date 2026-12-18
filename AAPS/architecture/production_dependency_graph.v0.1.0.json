@@ -154,121 +154,142 @@
       "from": "C11",
       "to": "C12",
       "relation": "dependency_or_constraint",
-      "evidence_class": "reported_predecessor",
       "confidence": "source_reconstructed",
-      "execution_semantics": "not_authorized"
+      "execution_semantics": "not_authorized",
+      "evidence_classes": [
+        "reported_predecessor"
+      ]
     },
     {
       "from": "C11",
       "to": "C13",
       "relation": "dependency_or_constraint",
-      "evidence_class": "reported_predecessor",
       "confidence": "source_reconstructed",
-      "execution_semantics": "not_authorized"
+      "execution_semantics": "not_authorized",
+      "evidence_classes": [
+        "reported_predecessor"
+      ]
     },
     {
       "from": "C12",
       "to": "C14",
       "relation": "dependency_or_constraint",
-      "evidence_class": "accepted_high_level_sequence",
       "confidence": "source_reconstructed",
-      "execution_semantics": "not_authorized"
+      "execution_semantics": "not_authorized",
+      "evidence_classes": [
+        "accepted_high_level_sequence"
+      ]
     },
     {
       "from": "C13",
       "to": "C14",
       "relation": "dependency_or_constraint",
-      "evidence_class": "accepted_high_level_sequence",
       "confidence": "source_reconstructed",
-      "execution_semantics": "not_authorized"
+      "execution_semantics": "not_authorized",
+      "evidence_classes": [
+        "accepted_high_level_sequence"
+      ]
     },
     {
       "from": "C14",
       "to": "F28",
       "relation": "dependency_or_constraint",
-      "evidence_class": "accepted_high_level_sequence",
       "confidence": "source_reconstructed",
-      "execution_semantics": "not_authorized"
+      "execution_semantics": "not_authorized",
+      "evidence_classes": [
+        "accepted_high_level_sequence",
+        "reported_F28_input"
+      ]
     },
     {
       "from": "C12",
       "to": "F28",
       "relation": "dependency_or_constraint",
-      "evidence_class": "reported_F28_input",
       "confidence": "source_reconstructed",
-      "execution_semantics": "not_authorized"
+      "execution_semantics": "not_authorized",
+      "evidence_classes": [
+        "reported_F28_input"
+      ]
     },
     {
       "from": "C13",
       "to": "F28",
       "relation": "dependency_or_constraint",
-      "evidence_class": "reported_F28_input",
       "confidence": "source_reconstructed",
-      "execution_semantics": "not_authorized"
-    },
-    {
-      "from": "C14",
-      "to": "F28",
-      "relation": "dependency_or_constraint",
-      "evidence_class": "reported_F28_input",
-      "confidence": "source_reconstructed",
-      "execution_semantics": "not_authorized"
+      "execution_semantics": "not_authorized",
+      "evidence_classes": [
+        "reported_F28_input"
+      ]
     },
     {
       "from": "I74",
       "to": "F28",
       "relation": "dependency_or_constraint",
-      "evidence_class": "reported_F28_input",
       "confidence": "source_reconstructed",
-      "execution_semantics": "not_authorized"
+      "execution_semantics": "not_authorized",
+      "evidence_classes": [
+        "reported_F28_input"
+      ]
     },
     {
       "from": "I75",
       "to": "F28",
       "relation": "dependency_or_constraint",
-      "evidence_class": "reported_F28_input",
       "confidence": "source_reconstructed",
-      "execution_semantics": "not_authorized"
+      "execution_semantics": "not_authorized",
+      "evidence_classes": [
+        "reported_F28_input"
+      ]
     },
     {
       "from": "C17",
       "to": "F28",
       "relation": "dependency_or_constraint",
-      "evidence_class": "reported_F28_input",
       "confidence": "source_reconstructed",
-      "execution_semantics": "not_authorized"
+      "execution_semantics": "not_authorized",
+      "evidence_classes": [
+        "reported_F28_input"
+      ]
     },
     {
       "from": "I74",
       "to": "C16",
       "relation": "dependency_or_constraint",
-      "evidence_class": "accepted_visual_constraint",
       "confidence": "source_reconstructed",
-      "execution_semantics": "not_authorized"
+      "execution_semantics": "not_authorized",
+      "evidence_classes": [
+        "accepted_visual_constraint"
+      ]
     },
     {
       "from": "I75",
       "to": "C16",
       "relation": "dependency_or_constraint",
-      "evidence_class": "accepted_visual_constraint",
       "confidence": "source_reconstructed",
-      "execution_semantics": "not_authorized"
+      "execution_semantics": "not_authorized",
+      "evidence_classes": [
+        "accepted_visual_constraint"
+      ]
     },
     {
       "from": "C12",
       "to": "C16",
       "relation": "dependency_or_constraint",
-      "evidence_class": "accepted_composition_before_visual_embodiment",
       "confidence": "source_reconstructed",
-      "execution_semantics": "not_authorized"
+      "execution_semantics": "not_authorized",
+      "evidence_classes": [
+        "accepted_composition_before_visual_embodiment"
+      ]
     },
     {
       "from": "C16",
       "to": "C17",
       "relation": "dependency_or_constraint",
-      "evidence_class": "accepted_visual_truth_handoff",
       "confidence": "source_reconstructed",
-      "execution_semantics": "not_authorized"
+      "execution_semantics": "not_authorized",
+      "evidence_classes": [
+        "accepted_visual_truth_handoff"
+      ]
     }
   ],
   "gate_instances": [
