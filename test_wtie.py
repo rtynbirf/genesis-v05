@@ -4,6 +4,7 @@
 import unittest
 import json
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from work_type_intelligence_engine import (
     WTIEError, work_type_intelligence_engine, impact_analysis, approve_profile
@@ -308,6 +309,9 @@ class TestWTIE(unittest.TestCase):
             })
             record_profile_proposal(path, project_id="P3", profile_id="WTIE-P3",
                                     version="1.0", profile=old, actor="system")
+            old_approved = approve_profile(old, "producer", "DEC-P3-1")
+            record_profile_approval(path, project_id="P3", profile_id="WTIE-P3",
+                                    version="1.0", approved_profile=old_approved, actor="producer")
             new = work_type_intelligence_engine({
                 "work_form": "SERIES", "purpose": "ENTERTAINMENT", "narrative": "EPISODIC"
             })
@@ -338,6 +342,35 @@ class TestWTIE(unittest.TestCase):
             record["record_hash"] = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
             path.write_text(json.dumps(record) + chr(10), encoding="utf-8")
             self.assertEqual(verify_ledger(path)["error"], "INVALID_SEQUENCE")
+
+
+
+
+    def test_concurrent_writers_preserve_unique_sequence_and_hash_chain(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "decisions.jsonl"
+            def write_one(index):
+                return append_decision(
+                    path, project_id=f"PX{index}", profile_id=f"WTIE-PX{index}",
+                    version="1.0", event="PROPOSED", payload={"index": index},
+                    actor="test", idempotency_key=f"parallel-{index}"
+                )
+            with ThreadPoolExecutor(max_workers=8) as pool:
+                results = list(pool.map(write_one, range(24)))
+            state = verify_ledger(path)
+            self.assertTrue(state["valid"])
+            self.assertEqual(state["records"], 24)
+            sequences = sorted(item["sequence"] for item in results)
+            self.assertEqual(sequences, list(range(1, 25)))
+
+    def test_approval_without_matching_proposal_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "decisions.jsonl"
+            with self.assertRaises(LedgerError):
+                append_decision(path, project_id="P5", profile_id="WTIE-P5",
+                                version="1.0", event="APPROVED",
+                                payload={}, actor="producer")
+            self.assertEqual(verify_ledger(path)["records"], 0)
 
 
 if __name__ == "__main__":
