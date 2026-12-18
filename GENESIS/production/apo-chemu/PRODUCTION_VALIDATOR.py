@@ -224,7 +224,7 @@ try:
     complete = sorted(cue_ids) == sorted(item_ids) and len(items) == 20
     cue_rows = {}
     for line_number, line in enumerate(cue.splitlines(), start=1):
-        if re.match(r"^\\| E3-S[0-9]+-[0-9]+ \\|", line):
+        if re.match(r"^\| E3-S[0-9]+-[0-9]+ \|", line):
             # Cue dialogue may contain a literal pipe (|); preserve it in the text
             # column instead of shifting the status column or truncating the cue.
             cols = [part.strip() for part in line.split("|", 5)]
