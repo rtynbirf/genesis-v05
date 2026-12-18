@@ -1,0 +1,25 @@
+{
+  "character_id": "CHAR_TIM",
+  "package_version": "1.0.0",
+  "status": "APPROVED",
+  "immutable_features": [
+    {"feature_id": "head_shape", "name": "Head shape", "criticality": "CRITICAL", "description": "Rounded child head, soft cheeks"},
+    {"feature_id": "eye_shape", "name": "Eye shape", "criticality": "CRITICAL", "description": "Large round curious eyes"},
+    {"feature_id": "hoodie_color", "name": "Turquoise hoodie", "criticality": "IMPORTANT", "description": "Бирюзовый худи"},
+    {"feature_id": "silhouette", "name": "Body silhouette", "criticality": "CRITICAL", "description": "Compact child proportions"}
+  ],
+  "allowed_variations": [
+    {"variation_id": "emotion_curious", "context": "emotion", "description": "Default curious expression"},
+    {"variation_id": "emotion_surprise", "context": "emotion", "description": "Wide eyes, open mouth"},
+    {"variation_id": "pose_standing", "context": "pose", "description": "Neutral standing"}
+  ],
+  "identity_score_thresholds": {
+    "geometry": 0.90,
+    "silhouette": 0.92,
+    "color": 0.85,
+    "distinctive_marks": 0.90,
+    "costume": 0.88,
+    "minimum_overall": 0.90
+  },
+  "approval": {"approved_by": "РШ-018", "approved_at": "2026-12-17"}
+}

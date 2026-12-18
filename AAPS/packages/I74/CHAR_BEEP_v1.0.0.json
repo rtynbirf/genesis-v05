@@ -1,0 +1,23 @@
+{
+  "character_id": "CHAR_BEEP",
+  "package_version": "1.0.0",
+  "status": "APPROVED",
+  "immutable_features": [
+    {"feature_id": "robot_silhouette", "name": "Robot silhouette", "criticality": "CRITICAL", "description": "Compact robot body"},
+    {"feature_id": "eye_lights", "name": "Eye lights", "criticality": "CRITICAL", "description": "Glowing eye indicators"},
+    {"feature_id": "color_scheme", "name": "Primary colors", "criticality": "IMPORTANT", "description": "Defined robot palette"}
+  ],
+  "allowed_variations": [
+    {"variation_id": "emotion_neutral", "context": "emotion", "description": "Default"},
+    {"variation_id": "emotion_alert", "context": "emotion", "description": "Bright eyes"}
+  ],
+  "identity_score_thresholds": {
+    "geometry": 0.92,
+    "silhouette": 0.94,
+    "color": 0.88,
+    "distinctive_marks": 0.92,
+    "costume": 0.90,
+    "minimum_overall": 0.92
+  },
+  "approval": {"approved_by": "РШ-018", "approved_at": "2026-12-17"}
+}

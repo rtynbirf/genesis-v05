@@ -1,0 +1,24 @@
+{
+  "character_id": "CHAR_MIRA",
+  "package_version": "1.0.0",
+  "status": "APPROVED",
+  "immutable_features": [
+    {"feature_id": "head_shape", "name": "Head shape", "criticality": "CRITICAL", "description": "Soft oval, longer hair silhouette"},
+    {"feature_id": "jacket_color", "name": "Yellow jacket", "criticality": "IMPORTANT", "description": "Жёлтая куртка"},
+    {"feature_id": "backpack", "name": "Purple backpack", "criticality": "IMPORTANT", "description": "Фиолетовый рюкзак"},
+    {"feature_id": "silhouette", "name": "Body silhouette", "criticality": "CRITICAL", "description": "Child proportions, active posture"}
+  ],
+  "allowed_variations": [
+    {"variation_id": "emotion_curious", "context": "emotion", "description": "Default"},
+    {"variation_id": "emotion_joy", "context": "emotion", "description": "Bright smile"}
+  ],
+  "identity_score_thresholds": {
+    "geometry": 0.90,
+    "silhouette": 0.92,
+    "color": 0.85,
+    "distinctive_marks": 0.90,
+    "costume": 0.88,
+    "minimum_overall": 0.90
+  },
+  "approval": {"approved_by": "РШ-018", "approved_at": "2026-12-17"}
+}

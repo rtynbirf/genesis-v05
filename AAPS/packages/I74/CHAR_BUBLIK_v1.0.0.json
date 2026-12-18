@@ -1,0 +1,23 @@
+{
+  "character_id": "CHAR_BUBLIK",
+  "package_version": "1.0.0",
+  "status": "APPROVED",
+  "immutable_features": [
+    {"feature_id": "wool_body", "name": "Wool body", "criticality": "CRITICAL", "description": "Графитовая / кремовая шерсть"},
+    {"feature_id": "scarf", "name": "Orange scarf", "criticality": "IMPORTANT", "description": "Оранжевый платок"},
+    {"feature_id": "silhouette", "name": "Round soft silhouette", "criticality": "CRITICAL", "description": "Soft rounded creature"}
+  ],
+  "allowed_variations": [
+    {"variation_id": "emotion_calm", "context": "emotion", "description": "Default calm"},
+    {"variation_id": "emotion_happy", "context": "emotion", "description": "Warm expression"}
+  ],
+  "identity_score_thresholds": {
+    "geometry": 0.90,
+    "silhouette": 0.93,
+    "color": 0.88,
+    "distinctive_marks": 0.90,
+    "costume": 0.88,
+    "minimum_overall": 0.90
+  },
+  "approval": {"approved_by": "РШ-018", "approved_at": "2026-12-17"}
+}

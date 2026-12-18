@@ -1,0 +1,21 @@
+{
+  "character_id": "CHAR_PIXEL",
+  "package_version": "1.0.0",
+  "status": "APPROVED",
+  "immutable_features": [
+    {"feature_id": "pixel_form", "name": "Pixel creature form", "criticality": "CRITICAL", "description": "Distinct pixel-like body language"},
+    {"feature_id": "color_blocks", "name": "Color blocks", "criticality": "IMPORTANT", "description": "Signature block colors"}
+  ],
+  "allowed_variations": [
+    {"variation_id": "emotion_default", "context": "emotion", "description": "Default"}
+  ],
+  "identity_score_thresholds": {
+    "geometry": 0.90,
+    "silhouette": 0.92,
+    "color": 0.88,
+    "distinctive_marks": 0.90,
+    "costume": 0.85,
+    "minimum_overall": 0.90
+  },
+  "approval": {"approved_by": "РШ-018", "approved_at": "2026-12-17"}
+}
