@@ -88,20 +88,39 @@ def validate(registry: dict, repo_root: Path) -> list[str]:
             errors.append(f"dependency_contours[{i}] must be an object")
             continue
         src, targets = edge.get("from"), edge.get("to")
-        if src not in ids:
-            errors.append(f"dependency_contours[{i}]: unknown source cycle {src}")
+        src_valid = isinstance(src, str) and src in ids
+        if not src_valid:
+            errors.append(f"dependency_contours[{i}]: unknown or invalid source cycle {src!r}")
         if not isinstance(targets, list) or not targets:
             errors.append(f"dependency_contours[{i}]: to must be a non-empty array")
             targets = []
+        if len(targets) != len(set(t for t in targets if isinstance(t, str))):
+            errors.append(f"dependency_contours[{i}]: duplicate target cycle")
         for target in targets:
-            if target not in ids:
-                errors.append(f"dependency_contours[{i}]: unknown target cycle {target}")
-            if target == src:
+            target_valid = isinstance(target, str) and target in ids
+            if not target_valid:
+                errors.append(f"dependency_contours[{i}]: unknown or invalid target cycle {target!r}")
+            if src_valid and target_valid and target == src:
                 errors.append(f"dependency_contours[{i}]: self-dependency {src}")
         if edge.get("evidence_class") != "HISTORICAL_RECONSTRUCTION":
             errors.append(f"dependency_contours[{i}]: unsupported evidence class")
         if edge.get("executable") is not False:
             errors.append(f"dependency_contours[{i}]: reconstructed edge must not be executable")
+
+    # Contours are documentary relations, not an executable DAG. Still reject
+    # duplicate source/target relations so provenance is not silently ambiguous.
+    seen_relations: set[tuple[str, str, str]] = set()
+    for i, edge in enumerate(contours):
+        if not isinstance(edge, dict):
+            continue
+        src, targets, relation = edge.get("from"), edge.get("to"), edge.get("relation")
+        if isinstance(src, str) and isinstance(targets, list) and isinstance(relation, str):
+            for target in targets:
+                if isinstance(target, str):
+                    key = (src, target, relation)
+                    if key in seen_relations:
+                        errors.append(f"dependency_contours[{i}]: duplicate relation {key}")
+                    seen_relations.add(key)
 
     if not registry.get("non_inferences"):
         errors.append("non_inferences must explicitly document limits")
