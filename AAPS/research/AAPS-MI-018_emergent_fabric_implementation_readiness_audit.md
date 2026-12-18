@@ -197,3 +197,12 @@ The first 30 of 1,585 source positions have now been assessed in a separate appe
 The batch identified a concrete model issue: the target blueprint's production_modes list mixes product form, distribution context and production technique. These dimensions should be separated; a production method should remain a candidate route, not a mandatory early lock. It also mapped project intake, goals, audience, delivery, constraints, resources, team/authority, task planning, versioning, storage, approvals, quality, changes and acceptance to existing GENESIS, COMMONS and AAPS mechanisms. No duplicate generic task manager, version engine, approval engine or QA engine is proposed.
 
 The ledger is protected by a new schema, validator and regression tests; the AAPS workflow now invokes them. A manual structural check in this session confirmed 30 unique IDs, matching source numbers/lines, matching Git blob SHA and no invalid relationships. A fresh CI PASS for the new validator is not yet available at the time of this addendum. Full rationale and evidence mapping: [AAPS-MI-019](AAPS-MI-019_source_position_semantic_assessment_batch_001.md).
+
+
+## 13. Cross-cutting source-position assessment — second batch (2026-12-18)
+
+A further 25 positions, SRC-POS-1561..1585, have been assessed. The separate ledger now covers 55/1,585 source positions (30 Stage 1 + 25 cross-cutting); 1,530 remain. The immutable source registry remains unchanged and still marks all source positions UNASSESSED/UNASSIGNED.
+
+The cross-cutting review confirmed existing owners for character identity, visual bible, Git/versioning, QA, technical validation, change logs, dependencies, approvals, documentation, integrity, regression and reporting. These should be reused rather than rebuilt. Backup/restore and live render/compute performance telemetry remain GAP_UNVERIFIED; cost, schedule, rights, cross-project asset lifecycle and event/knowledge integration remain partial. These are evidence gaps, not claims that no solution exists anywhere.
+
+Full rationale and evidence mapping: [AAPS-MI-020](AAPS-MI-020_cross_cutting_process_semantic_assessment_batch_001.md). The source assessment schema/validator/tests now cover null-stage cross-cutting records and reject self-referential semantic links. New assessment records remain proposal-only; no production authority changes.
