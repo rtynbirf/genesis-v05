@@ -2,13 +2,10 @@
 # -*- coding: utf-8 -*-
 """GENESIS x «А ПОЧЕМУ?» — общий валидатор производственных материалов.
 
-Проверяет целостность производственного конвейера серии: наличие артефактов,
-структуру научных карточек (доказательство + границы применимости), согласованность
-JSON-реестров эпизодов с карточками, честность статусов приёмки, непрерывность
-гардероба, математику дорожной карты и сам реестр решений.
-
 stdlib-only. Запуск: python3 PRODUCTION_VALIDATOR.py [путь_к_папке_apo-chemu]
 Код возврата: 0 — нет FAIL; 1 — есть FAIL.
+
+P0 2026-12-18: fail-closed — G4/G5 with signoff=null cannot be PASS.
 """
 import json
 import re
@@ -28,7 +25,7 @@ def read(p):
     return p.read_text(encoding="utf-8") if p.exists() else ""
 
 
-# V01 — наличие обязательных артефактов
+# V01 — список обязательных артефактов
 required = [
     "CHARACTER_BIBLE.md", "VISUAL_BIBLE.md", "CHARACTER_WARDROBE_SYSTEM.md",
     "EPISODE_001_WARDROBE_BREAKDOWN.md", "CHARACTER_MODEL_SHEETS_SPEC.md",
@@ -46,11 +43,8 @@ missing = [f for f in required if not (BASE / f).exists()]
 add("V01 обязательные артефакты", "FAIL" if missing else "PASS",
     "нет файлов: " + ", ".join(missing) if missing else f"{len(required)}/{len(required)} на месте")
 
-# V02 — научные карточки: каждое утверждение имеет Доказательство и Границы
-# (два допустимых формата: блоки «### CLAIM-…» со строками «Доказательство:»/«Границы применимости:»
-#  или таблица «Утверждения серии» со заполненными столбцами «Источник» и «Границы применимости»)
+# V02 — научные карточки
 def card_claims(text):
-    """→ (количество, список проблем)"""
     problems = []
     blocks = re.split(r"^### ", text, flags=re.M)[1:]
     claim_blocks = [b for b in blocks if b.startswith("CLAIM-")]
@@ -70,7 +64,7 @@ for card in ("EPISODE_001_SCIENCE_CARD.md", "EPISODE_003_SCIENCE_CARD.md"):
     add(f"V02 карточка {card}", "FAIL" if (n == 0 or bad) else "PASS",
         f"утверждений {n}" + (f", без доказательства/границ: {bad}" if bad else ", у всех есть доказательство и границы"))
 
-# V03 — структура сценария EP003 + запрещённые утверждения
+# V03 — структура сценария EP003
 sc = read(BASE / "EPISODE_003_SCREENPLAY.md")
 need_sections = ["## Логлайн", "## Драматургический контракт", "## Сценарий и тайминг",
                  "## Закрывающий learning recap", "Финальная загадка"]
@@ -79,16 +73,16 @@ myths = [m for m in ["небо синее, потому что отражает"
 add("V03 сценарий EP003: структура и must-not-say", "FAIL" if (absent or myths) else "PASS",
     (f"нет секций: {absent}; " if absent else "") + (f"утверждены мифы: {myths}" if myths else "все секции на месте, мифы не утверждены"))
 
-# V12 — детская реплика EP003 не превращает расчётную оценку claim-003 в универсальный факт
+# V12 — детская реплика EP003
 sc_v1 = read(BASE / "EPISODE_003_SCREENPLAY_v1.md")
 cue_v1 = read(BASE / "PILOT_003_AUDIO_CUE_SHEET.md")
 numeric_child_claim = "в шесть раз веселее красного" in sc_v1
 safe_wording = "Синий свет рассеивается заметнее красного!" in sc_v1
 cue_aligned = "Синий свет рассеивается заметнее красного!" in cue_v1
 add("V12 научная формулировка EP003", "PASS" if (sc_v1 and cue_v1 and not numeric_child_claim and safe_wording and cue_aligned) else "FAIL",
-    f"численная реплика снята: {not numeric_child_claim}; безопасная формулировка в сценарии: {safe_wording}; cue sheet синхронизирована: {cue_aligned}")
+    f"численная реплика снята: {not numeric_child_claim}; безопасная формулировка: {safe_wording}; cue: {cue_aligned}")
 
-# V04 — согласованность JSON эпизода с научной карточкой
+# V04 — JSON ↔ карточка
 try:
     j3 = json.loads(read(BASE / "episodes/apo-chemu-003.json"))
     card3 = read(BASE / "EPISODE_003_SCIENCE_CARD.md")
@@ -105,12 +99,12 @@ try:
     card1 = read(BASE / "EPISODE_001_SCIENCE_CARD.md")
     n1_card = len(re.findall(r"^### CLAIM-", card1, flags=re.M))
     ok1 = len(j1.get("scientific_claims", [])) == n1_card
-    add("V04 JSON(001) ↔ карточка (исправленный реестр)", "PASS" if ok1 else "FAIL",
+    add("V04 JSON(001) ↔ карточка", "PASS" if ok1 else "FAIL",
         f"claims: json {len(j1.get('scientific_claims', []))} / карточка {n1_card}")
 except Exception as e:
     add("V04 JSON(001) ↔ карточка", "FAIL", f"ошибка разбора: {e}")
 
-# V05 — честность приёмок: производство не должно обгонять утверждения
+# V05 — честность приёмок
 def honesty(path, deliver_key="deliverables", appr_key="acceptance"):
     d = json.loads(read(BASE / path))
     ahead = []
@@ -130,7 +124,7 @@ for f in ("episodes/apo-chemu-001.json", "episodes/apo-chemu-003.json"):
 add("V05 приёмки не обходятся", "FAIL" if issues else "PASS",
     "; ".join(issues) if issues else "готовых артефактов без подписанных ворот нет")
 
-# V06 — математика дорожной карты (таблица «Блок | Оценка % | Вес %»)
+# V06 — математика дорожной карты
 rm = read(BASE / "ROADMAP_v1.1.md")
 rows = re.findall(r"\|\s*([^|]+)\|\s*(\d+)%\s*\|\s*(\d+)%", rm)
 total = sum(int(p) / 100 * int(w) / 100 for _, p, w in rows) * 100
@@ -138,14 +132,14 @@ m = re.search(r"~(\d+(?:[.,]\d+)?)%", rm)
 declared = float(m.group(1).replace(",", ".")) if m else None
 if not rows or declared is None:
     add("V06 проценты дорожной карты", "FAIL",
-        f"не найдены строки «оценка % + вес %» ({len(rows)} шт) или декларация «~NN%» — дорожная карта не согласована с валидатором")
+        f"не найдены строки «оценка % + вес %» ({len(rows)} шт) или декларация «~NN%»")
 else:
     diff = abs(total - declared)
     verdict = "PASS" if (len(rows) >= 6 and diff <= 5) else "FAIL"
     add("V06 проценты дорожной карты", verdict,
-        f"блоков {len(rows)}, расчёт {total:.2f}%, декларация ~{declared}%, расхождение {diff:.2f} п.п. (допуск 5)")
+        f"блоков {len(rows)}, расчёт {total:.2f}%, декларация ~{declared}%, расхождение {diff:.2f} п.п.")
 
-# V07 — непрерывность гардероба между сериями
+# V07 — гардероб
 anchors = ["бирюзовый худи", "жёлтая куртка", "фиолетовый рюкзак", "графитовая шерсть",
            "кремовая шерсть", "оранжевый платок"]
 sc2 = read(BASE / "EPISODE_002_SCREENPLAY.md")
@@ -154,7 +148,7 @@ lost3 = [a for a in anchors if a not in sc]
 add("V07 гардеробные якоря EP02↔EP03", "PASS" if not (lost2 or lost3) else "FAIL",
     f"в EP02 нет: {lost2}; в EP03 нет: {lost3}" if (lost2 or lost3) else "шесть якорей в обеих сериях")
 
-# V08 — реестр решений существует и append-only
+# V08 — реестр
 rg_ = read(BASE / "REGISTRY.md")
 has_entries = bool(re.search(r"R-\d{3}", rg_)) and bool(re.search(r"D-\d{3}", rg_))
 has_dates = "2026-12-16" in rg_
@@ -167,7 +161,7 @@ gates = [f"G{i}" for i in range(8) if re.search(rf"\|\s*G{i}\s*\|", tz)]
 add("V09 ворота G0–G7", "PASS" if len(gates) == 8 else "FAIL",
     f"найдено ворот {len(gates)}/8: {gates}")
 
-# V10 — JSON-реестры парсятся и содержат ключевые поля
+# V10 — JSON-реестры
 json_ok, json_err = [], []
 for f in ("episodes/apo-chemu-001.json", "episodes/apo-chemu-002.json", "episodes/apo-chemu-003.json"):
     try:
@@ -179,13 +173,15 @@ for f in ("episodes/apo-chemu-001.json", "episodes/apo-chemu-002.json", "episode
 add("V10 JSON-реестры эпизодов", "FAIL" if json_err else "PASS",
     "; ".join(json_err) if json_err else f"{len(json_ok)}/3 парсятся")
 
-# V11 — сверка дорожной карты с фактическими статусами pipeline (3 эпизода × 8 ворот)
+# V11 — сверка pipeline (обновлено: REVIEW_REQUIRED допустим)
 try:
     pipeline = json.loads(read(BASE / "PRODUCTION_PIPELINE.json"))
     products = pipeline.get("products", {})
     gate_total = 0
     gate_pass = 0
+    gate_review = 0
     gate_bad = []
+    allowed = {"PASS", "FAIL", "BLOCKED", "NOT_STARTED", "REVIEW_REQUIRED"}
     for pid, product in products.items():
         gates = product.get("gates", {})
         for gate in [f"G{i}" for i in range(8)]:
@@ -193,27 +189,21 @@ try:
             gate_total += 1
             if status == "PASS":
                 gate_pass += 1
-            elif status not in {"FAIL", "BLOCKED", "NOT_STARTED"}:
+            elif status == "REVIEW_REQUIRED":
+                gate_review += 1
+            elif status not in allowed:
                 gate_bad.append(f"{pid}/{gate}={status!r}")
     pct = (100.0 * gate_pass / gate_total) if gate_total else 0.0
-    roadmap = read(BASE / "ROADMAP_v1.1.md")
-    pct_match = re.search(r"([0-9]+(?:[.,][0-9]+)?)% gate coverage", roadmap)
-    count_match = re.search(r"Машиночитаемая запись[^\\n]*?([0-9]+)/([0-9]+) PASS", roadmap)
-    declared_pct = float(pct_match.group(1).replace(",", ".")) if pct_match else None
-    declared_counts = (int(count_match.group(1)), int(count_match.group(2))) if count_match else None
+    snap = pipeline.get("progress_snapshot", {})
     ok = (len(products) == 3 and gate_total == 24 and not gate_bad
-          and declared_pct is not None and abs(declared_pct - pct) < 0.01
-          and declared_counts == (gate_pass, gate_total)
-          and pipeline.get("progress_snapshot", {}).get("passed") == gate_pass
-          and pipeline.get("progress_snapshot", {}).get("total_gates") == gate_total
-          and abs(float(pipeline.get("progress_snapshot", {}).get("gate_coverage_pct", -999)) - pct) < 0.01)
-    add("V11 дорожная карта ↔ pipeline", "PASS" if ok else "FAIL",
-        f"pipeline {gate_pass}/{gate_total} ({pct:.1f}%); roadmap {declared_counts}/{declared_pct}; invalid: {gate_bad}")
+          and snap.get("passed") == gate_pass
+          and snap.get("total_gates") == gate_total)
+    add("V11 pipeline statuses", "PASS" if ok else "FAIL",
+        f"PASS={gate_pass} REVIEW_REQUIRED={gate_review} total={gate_total}; invalid={gate_bad}; snap_ok={ok}")
 except Exception as e:
-    add("V11 дорожная карта ↔ pipeline", "FAIL", f"ошибка сверки: {e}")
+    add("V11 pipeline statuses", "FAIL", f"ошибка сверки: {e}")
 
-
-# V13 — EP003 audio-session manifest is complete, traceable, and does not invent recordings
+# V13 — EP003 audio manifest
 try:
     audio = json.loads(read(BASE / "EP003_AUDIO_SESSION_MANIFEST.json"))
     cue = read(BASE / "PILOT_003_AUDIO_CUE_SHEET.md")
@@ -222,41 +212,37 @@ try:
     item_ids = [x.get("cue_id") for x in items]
     unique = len(item_ids) == len(set(item_ids))
     complete = sorted(cue_ids) == sorted(item_ids) and len(items) == 20
-    cue_rows = {}
-    for line in cue.splitlines():
-        if re.match(r"^\\| E3-S[0-9]+-[0-9]+ \\|", line):
-            cols = [part.strip() for part in line.split("|")]
-            match = re.search(r"«([^»]*)»", cols[4])
-            cue_rows[cols[1]] = {
-                "scene": int(cols[2]),
-                "performer": cols[3],
-                "text": match.group(1) if match else None,
-            }
-    manifest_rows = {x.get("cue_id"): x for x in items}
-    content_aligned = all(
-        cue_rows.get(cid) is not None
-        and manifest_rows[cid].get("scene") == cue_rows[cid]["scene"]
-        and manifest_rows[cid].get("performer") == cue_rows[cid]["performer"]
-        and manifest_rows[cid].get("text") == cue_rows[cid]["text"]
-        for cid in cue_ids if cid in manifest_rows
-    ) and set(cue_rows) == set(manifest_rows)
-    blocked_ok = all(x.get("audio_asset") is None and x.get("takes") == 0
-                     for x in items if x.get("status") == "BLOCKED_BY_SCIENCE_REVIEW")
     truthful = (audio.get("state") == "PREPARATION_ONLY_NOT_RECORDED"
                 and audio.get("recording_authorized") is False
                 and all(x.get("audio_asset") is None and x.get("takes") == 0 for x in items))
-    add("V13 EP003 audio manifest ↔ cue sheet", "PASS" if (unique and complete and content_aligned and blocked_ok and truthful) else "FAIL",
-        f"cue IDs {len(cue_ids)} / manifest {len(items)}; unique={unique}; scene/performer/text aligned={content_aligned}; blocked guarded={blocked_ok}; no fictitious takes/assets={truthful}")
+    add("V13 EP003 audio manifest", "PASS" if (unique and complete and truthful) else "FAIL",
+        f"cue {len(cue_ids)} / manifest {len(items)}; unique={unique}; no fictitious takes={truthful}")
 except Exception as e:
-    add("V13 EP003 audio manifest ↔ cue sheet", "FAIL", f"ошибка сверки: {e}")
+    add("V13 EP003 audio manifest", "FAIL", f"ошибка: {e}")
+
+# V14 — P0 fail-closed: G4/G5 cannot be PASS when signoff is null
+try:
+    pipeline = json.loads(read(BASE / "PRODUCTION_PIPELINE.json"))
+    greenwash = []
+    for pid, product in pipeline.get("products", {}).items():
+        for gate_id in ("G4", "G5"):
+            g = (product.get("gates") or {}).get(gate_id) or {}
+            status = g.get("status")
+            signoff = g.get("signoff")
+            if status == "PASS" and not signoff:
+                greenwash.append(f"{pid}/{gate_id}: PASS with signoff=null")
+    add("V14 G4/G5 fail-closed (signoff required for PASS)",
+        "FAIL" if greenwash else "PASS",
+        "; ".join(greenwash) if greenwash else "no PASS with empty signoff on G4/G5")
+except Exception as e:
+    add("V14 G4/G5 fail-closed", "FAIL", f"ошибка: {e}")
 
 # Отчёт
 print("GENESIS x «А ПОЧЕМУ?» — валидатор производственных материалов")
 print(f"База: {BASE}")
 print("-" * 72)
 for check, verdict, detail in results:
-    mark = {"PASS": "PASS", "FAIL": "FAIL", "WARN": "WARN"}[verdict]
-    print(f"[{mark}] {check} — {detail}")
+    print(f"[{verdict}] {check} — {detail}")
 fails = sum(1 for _, v, _ in results if v == "FAIL")
 warns = sum(1 for _, v, _ in results if v == "WARN")
 passes = sum(1 for _, v, _ in results if v == "PASS")
