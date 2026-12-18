@@ -45,10 +45,10 @@ def build_rig():
     tim = next(n for n in root if n.tag == NS+"g" and n.get("transform") == "translate(365 370)")
     parts = list(tim)
     head = ET.Element(NS+"g", {"id":"tim_head_rig"})
-    for node in parts[:4]:
+    for node in parts[:5]:
         tim.remove(node); head.append(node)
     arm = ET.Element(NS+"g", {"id":"tim_reaching_arm_rig"})
-    for node in list(tim)[1:]:
+    for node in list(tim)[-2:]:
         tim.remove(node); arm.append(node)
     tim.insert(0, head)
     tim.append(arm)
