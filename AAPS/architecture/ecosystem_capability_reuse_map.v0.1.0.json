@@ -1,0 +1,168 @@
+{
+  "schema": "aaps.ecosystem-capability-reuse-map",
+  "schema_version": "0.1.0",
+  "audit_id": "AAPS-MI-012",
+  "date": "2026-12-18",
+  "status": "evidence_labelled_scoped_baseline",
+  "policy": {
+    "reuse_before_build": true,
+    "one_owner_per_mechanism": true,
+    "adapters_read_only_by_default": true,
+    "no_new_engine_without_verified_gap": true,
+    "source_verdicts_and_human_signoff_are_distinct": true,
+    "unknown_is_not_absence": true
+  },
+  "capabilities": [
+    {
+      "id": "production.project_acceptance",
+      "domain": "quality",
+      "owner": "GENESIS / apo-chemu",
+      "evidence": [
+        {
+          "repository": "rtynbirf/genesis-v05",
+          "ref": "main",
+          "path": "GENESIS/production/apo-chemu/PRODUCTION_GATES_G0_G7.md"
+        },
+        {
+          "repository": "rtynbirf/genesis-v05",
+          "ref": "main",
+          "path": "GENESIS/production/apo-chemu/PRODUCTION_VALIDATOR.py"
+        }
+      ],
+      "state": "EXISTING_VERIFIED_SOURCE_AND_CI_OBSERVATION",
+      "aaps_role": "read_only_observe_and_map",
+      "prohibited_duplicate": "AAPS-owned replacement for G0-G7 or project validator"
+    },
+    {
+      "id": "evidence.integrity_audit",
+      "domain": "quality",
+      "owner": "POLYMATH OS",
+      "evidence": [
+        {
+          "repository": "rtynbirf/polymath-os",
+          "ref": "main",
+          "path": "runtime/src/proven_audit.py"
+        },
+        {
+          "repository": "rtynbirf/polymath-os",
+          "ref": "main",
+          "path": "runtime/schemas/evidence.schema.json"
+        }
+      ],
+      "state": "SOURCE_INSPECTED_REUSE_CANDIDATE",
+      "aaps_role": "preserve_verifier_verdict_and_provenance_via_adapter",
+      "prohibited_duplicate": "second evidence ledger or audit engine before runtime and license review"
+    },
+    {
+      "id": "human.communication_consent",
+      "domain": "human_interface",
+      "owner": "SINGULYAR",
+      "evidence": [
+        {
+          "repository": "rtynbirf/singulyar",
+          "ref": "rumu",
+          "path": "ДОКУМЕНТЫ/ПОЛИМАТ_ВИТОК_3/СВЯЗЬ_ЧЕЛОВЕКА/v1.0-final/spec/04-ADAPTER-CONTRACT.md"
+        },
+        {
+          "repository": "rtynbirf/singulyar",
+          "ref": "rumu",
+          "path": "БИБЛИОТЕКИ/рантайм-намерений/schemas/evidence.schema.json"
+        }
+      ],
+      "state": "CONTRACT_PATTERN_INSPECTED_NOT_INTEGRATED",
+      "aaps_role": "domain_adapter_for_consent_aware_notifications_and_handoffs",
+      "prohibited_duplicate": "AAPS-owned general human communication transport"
+    },
+    {
+      "id": "production.generic_dependency_graph",
+      "domain": "orchestration",
+      "owner": "COMMONS taskgraph",
+      "evidence": [
+        {
+          "repository": "rtynbirf/commons",
+          "ref": "7e2020a686d4e167aefd5b1be296558574d8091d",
+          "path": ""
+        }
+      ],
+      "state": "PINNED_READ_ONLY_ADAPTER_RUNTIME_CI_PASSED",
+      "aaps_role": "consume_graph_math_through_commons_taskgraph_adapter",
+      "prohibited_duplicate": "second generic DAG solver or scheduler"
+    },
+    {
+      "id": "production.durable_execution_and_agent_runtime",
+      "domain": "orchestration",
+      "owner": "POLYMATH OS",
+      "evidence": [
+        {
+          "repository": "rtynbirf/polymath-os",
+          "ref": "main",
+          "path": ""
+        }
+      ],
+      "state": "CANDIDATE_NOT_SELECTED_FOR_AAPS_EXECUTION",
+      "aaps_role": "reuse_only_after_permission_policy_and_runtime_contract_review",
+      "prohibited_duplicate": "new generic multi-agent runtime inside AAPS"
+    },
+    {
+      "id": "narrative.story_plot_narrative_model",
+      "domain": "narrative",
+      "owner": "AAPS NAR-022 (proposed domain model)",
+      "evidence": [
+        {
+          "repository": "rtynbirf/genesis-v05",
+          "ref": "main",
+          "path": "AAPS/research/NAR-022_narrative_intelligence_story_architecture.md"
+        }
+      ],
+      "state": "RESEARCH_SPECIFICATION_ONLY",
+      "aaps_role": "retain distinct story_plot_narrative objects; seek source-owner contracts before implementation",
+      "prohibited_duplicate": "unverified claim that GENESIS already implements a complete narrative engine"
+    },
+    {
+      "id": "world.persistent_state_and_rules",
+      "domain": "world_model",
+      "owner": "AAPS WM-012 / WLD-023 (proposed domain model)",
+      "evidence": [
+        {
+          "repository": "rtynbirf/genesis-v05",
+          "ref": "main",
+          "path": "AAPS/research/WM-012_multimodal_world_models.md"
+        },
+        {
+          "repository": "rtynbirf/genesis-v05",
+          "ref": "main",
+          "path": "AAPS/research/WLD-023_world_intelligence_persistent_environment_architecture.md"
+        }
+      ],
+      "state": "RESEARCH_SPECIFICATION_ONLY",
+      "aaps_role": "reuse existing asset/state stores only after source audit; no second world-state engine",
+      "prohibited_duplicate": "new persistent world database without verified source-system gap"
+    },
+    {
+      "id": "production.cross_cycle_quality_impact",
+      "domain": "quality",
+      "owner": "AAPS integration boundary (proposed)",
+      "evidence": [
+        {
+          "repository": "rtynbirf/genesis-v05",
+          "ref": "main",
+          "path": "AAPS/research/AAPS-MI-010_quality_intelligence_reuse_coverage_audit.md"
+        },
+        {
+          "repository": "rtynbirf/genesis-v05",
+          "ref": "main",
+          "path": "AAPS/contracts/artifact_ownership_interface_map.v0.1.0.json"
+        }
+      ],
+      "state": "GAP_UNVERIFIED_PENDING_CANONICAL_CYCLE_CONTRACTS",
+      "aaps_role": "map source-owned verdicts and compute impact only after cycle I/O contracts recovered",
+      "prohibited_duplicate": "new verdict engine or inferred acceptance"
+    }
+  ],
+  "integration_evidence": {
+    "genesis_snapshot_workflow_run": "50265428925",
+    "genesis_snapshot_artifact_id": "17211538755",
+    "genesis_snapshot_sha256": "a1f25c99f9d41cef790c5866ed727445b1bab51e4954e2e7294d7cc07c8ac0b3",
+    "commons_runtime_workflow_run": "50244597409"
+  }
+}
