@@ -77,6 +77,38 @@ def wrap(draw,text,f,maxw):
             cur=word
     if cur: lines.append(cur)
     return lines
+SCENE_CAST = {
+    1: ("tim", "mira"), 2: ("tim", "mira", "beep"),
+    3: ("tim", "mira", "beep"), 4: ("beep", "mira"),
+    5: ("tim", "mira"), 6: ("tim", "mira", "beep"),
+    7: ("tim", "mira"), 8: ("tim", "mira", "beep"),
+    9: ("tim", "mira", "beep"),
+}
+def add_model_reference(draw, im, index):
+    """Show a source-owned model-sheet reference on the editorial board."""
+    cast = SCENE_CAST.get(index, ())
+    if not cast:
+        return
+    panel = Image.new("RGB", (350, 190), (18, 38, 55))
+    pd = ImageDraw.Draw(panel)
+    slot_w = max(1, 330 // len(cast))
+    for j, character in enumerate(cast):
+        candidates = [
+            MODEL / f"MS_{character.upper()}_v1.png",
+            BASE / "characters" / character / f"{character}_model_sheet_v001.png",
+        ]
+        source = next((p for p in candidates if p.is_file()), None)
+        if source is None:
+            continue
+        with Image.open(source) as raw:
+            thumb = raw.convert("RGB")
+            thumb.thumbnail((slot_w - 8, 145), Image.Resampling.LANCZOS)
+            x = 10 + j * slot_w + (slot_w - thumb.width) // 2
+            y = 8 + (145 - thumb.height) // 2
+            panel.paste(thumb, (x, y))
+        pd.text((10 + j * slot_w, 160), character.upper(), font=font(13, True), fill=(150, 225, 235))
+    im.paste(panel, (90, 455))
+    draw.rounded_rectangle((86, 451, 444, 649), radius=12, outline=(100, 205, 225, 190), width=2)
 def make_card(index,scene,out):
     title,desc=scene[1],scene[2]
     im=Image.new("RGB",(W,H),(9,24,39)); px=im.load()
@@ -117,6 +149,7 @@ def make_card(index,scene,out):
         d.rounded_rectangle((700,265,1050,510),radius=20,outline=(255,255,255,180),width=5)
         d.line((730,300,1015,470),fill=(255,220,140,200),width=7)
         d.text((750,535),"СВЕТ НА ПЛЁНКУ",font=font(20,True),fill=(255,220,140))
+    add_model_reference(d, im, index)
     lines=wrap(d,desc,font(27),560)
     yy=260
     for line in lines:
