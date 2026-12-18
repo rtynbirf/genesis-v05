@@ -46,10 +46,3 @@ jobs:
             --product-id apo-chemu-002 \
             --output /tmp/ep002-production-workplan.json
           cat /tmp/ep002-production-workplan.json
-      - name: Publish generated EP002 workplan artifact
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: ep002-production-workplan
-          path: /tmp/ep002-production-workplan.json
-          if-no-files-found: error
-          retention-days: 14
