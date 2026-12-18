@@ -224,7 +224,7 @@ try:
     complete = sorted(cue_ids) == sorted(item_ids) and len(items) == 20
     cue_rows = {}
     for line_number, line in enumerate(cue.splitlines(), start=1):
-        if re.match(r"^\\| E3-S[0-9]+-[0-9]+ \\|", line):
+        if line.startswith("| E3-S") and re.match(r"^\| E3-S[0-9]+-[0-9]+ \|", line):
             # Parse fixed columns from the left and status from the right.
             # Dialogue is free text and may itself contain literal pipe characters.
             cols = [part.strip() for part in line.strip().strip("|").split("|", 3)]
