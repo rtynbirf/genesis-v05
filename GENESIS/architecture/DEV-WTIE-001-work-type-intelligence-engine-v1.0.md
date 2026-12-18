@@ -3,7 +3,7 @@
 - **Source position:** Part I → Stage 1 → Item 1 (original list, item 1)
 - **Source wording:** “Определение типа произведения: полнометражный мультфильм, короткометражка, сериал, эпизод, образовательное видео, рекламный ролик или иной формат.”
 - **Stable ID:** `DEV-WTIE-001`
-- **Status:** `DESIGNED` (not yet production-validated)
+- **Status:** `IMPLEMENTED — CI VALIDATION PENDING`
 - **Decision mode:** automated classification proposal + human approval
 - **Purpose:** classify the work and derive the correct production structure without conflating work format, purpose, narrative structure, medium, deliverables, or distribution.
 
@@ -243,6 +243,15 @@ Each record must have a stable ID, version, status, owner/approver, evidence ref
 
 The project appears to be an educational animated series with episodic production, but this is a provisional classification to be confirmed against the authoritative project brief. The engine must not infer the final medium, episode duration, season count or distribution commitments from an individual episode or proof-of-motion alone.
 
-## 11. Status
+## 11. Executable implementation
 
-`DESIGNED` — specification written. This status does not mean implemented, tested, approved or deployed. Those states require separate evidence and repository/CI verification.
+- Runtime module: `work_type_intelligence_engine.py` (repository root; Python standard library only).
+- Acceptance tests: `test_wtie.py` (stdlib `unittest`).
+- CI: `.github/workflows/genesis-v05-watch.yml` runs `python3 test_wtie.py` in addition to the existing GENESIS suite.
+- API: `work_type_intelligence_engine(brief, evidence)`, `impact_analysis(previous, proposed)`, `approve_profile(proposal, approver, decision_id)`.
+- Scope: deterministic classification from structured input. Natural-language extraction is intentionally not claimed as implemented; it must supply candidate fields and evidence to this engine.
+- Safety: unresolved critical unknowns/conflicts block approval; approval returns a new immutable envelope and does not mutate the proposal; reclassification returns a before/after impact record.
+
+## 12. Verification status
+
+`IMPLEMENTED — CI VALIDATION PENDING` — source and tests committed; the workflow run triggered by the CI integration commit must complete successfully before the item can be called tested. This does not yet claim production-pipeline integration or validation on a live animation project.
