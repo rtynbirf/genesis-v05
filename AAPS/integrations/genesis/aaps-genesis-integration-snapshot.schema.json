@@ -243,7 +243,8 @@
         "warnings",
         "requires_human_approval",
         "primary_ids",
-        "segment_roles"
+        "segment_roles",
+        "research_authorization"
       ],
       "properties": {
         "status": {
@@ -326,6 +327,9 @@
               }
             }
           }
+        },
+        "research_authorization": {
+          "type": "string"
         }
       }
     }
