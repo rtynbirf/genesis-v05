@@ -52,7 +52,10 @@
       "maximum": 1585
     },
     "source_stage": {
-      "type": "integer",
+      "type": [
+        "integer",
+        "null"
+      ],
       "minimum": 1,
       "maximum": 71
     },
