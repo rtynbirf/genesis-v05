@@ -4,6 +4,9 @@ on:
   pull_request:
     paths:
       - "AAPS/architecture/validate_review_candidate_register.py"
+      - "AAPS/architecture/validate_review_assessment_ledger.py"
+      - "AAPS/architecture/test_review_assessment_ledger.py"
+      - "AAPS/research/review_assessment_ledger.v0.1.0.jsonl"
       - "AAPS/architecture/test_review_candidate_register.py"
       - "AAPS/research/review_candidate_register.v0.1.0.jsonl"
       - "AAPS/research/review_candidate_register.v0.1.0.manifest.json"
@@ -52,6 +55,8 @@ jobs:
         run: python AAPS/architecture/validate_source_position_registry.py
       - name: Validate enumerated critique and recommendation occurrences
         run: python AAPS/architecture/validate_review_candidate_register.py
+      - name: Validate semantic assessment ledger and source references
+        run: python AAPS/architecture/validate_review_assessment_ledger.py
       - name: Run blueprint, source and review regression tests
         working-directory: AAPS/architecture
-        run: python -m unittest test_validate_target_production_cycle test_source_position_registry test_review_candidate_register -v
+        run: python -m unittest test_validate_target_production_cycle test_source_position_registry test_review_candidate_register test_review_assessment_ledger -v
