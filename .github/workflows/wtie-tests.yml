@@ -4,10 +4,12 @@ on:
   push:
     paths:
       - "GENESIS/wtie/**"
+      - "GENESIS/production/apo-chemu/*_PROPOSAL.json"
       - ".github/workflows/wtie-tests.yml"
   pull_request:
     paths:
       - "GENESIS/wtie/**"
+      - "GENESIS/production/apo-chemu/*_PROPOSAL.json"
       - ".github/workflows/wtie-tests.yml"
 
 jobs:
@@ -18,6 +20,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Run WTIE unit tests
+      - name: Run WTIE unit tests and project proposal contracts
         working-directory: GENESIS/wtie
         run: python -m unittest -v
