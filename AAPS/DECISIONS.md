@@ -31,6 +31,9 @@
 
 | AAPS-ADR-014 | 2026-12-18 | Manifest validation is fail-closed and read-only. A dependency endpoint pair is unique, but a single edge may retain multiple independent provenance/evidence classes. Validation must reject stale source hashes, invalid graph structure, artifact path escapes/missing artifacts, source gate-state drift, or any activation of execution authority/scheduling. | AAPS-MI-010: validator, regression tests and path-filtered CI implemented; workflow run 50235515074 passed on commit `5478c9ba0d8eef0f656c37094fa7c81cab30da94`. | Integrity checks become a repeatable CI gate for the manifest baseline. No scheduler, execution permission, production mutation, or human approval is implied. |
 
+
+| AAPS-ADR-015 | 2026-12-18 | Every read-only system adapter must be executed in CI against the real source manifest as well as its unit fixtures. The smoke test must assert the versioned output contract and explicit non-mutation policy; output is written only to runner-temporary storage. | MI-007 left the amended GENESIS adapter's exact committed runtime execution unverified; MI-011 closes that gap by adding clean-checkout adapter tests and a live-manifest smoke test to the AAPS workflow. | A passing CI run proves adapter runtime compatibility with the checked-out manifest only. It does not validate referenced evidence files, establish signoff, or authorize production operations. |
+
 ## Следующие решения
 
 Новые записи добавляются в конец таблицы. Существующие записи не удаляются и не переписываются. Коммит, подтверждающий запись, фиксируется в следующей записи или в истории Git.
