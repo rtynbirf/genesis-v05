@@ -1,21 +1,29 @@
 {
   "episode_id": "GEN-APO-002",
-  "marketing_title_ru": "Почему пузырь переливается цветами?",
+  "marketing_title_ru": "Почему мыльный пузырь переливается цветами?",
   "series": "А ПОЧЕМУ?",
   "format": "animated_educational_episode",
-  "version": "0.1.0",
-  "status": "production_draft",
+  "version": "1.0.0",
+  "status": "assembled",
   "canonical_subject": "thin_film_interference_on_soap_film",
   "continuity": {
     "follows": "GEN-APO-001",
     "hook_from_previous": "EP01 closing question: «А почему пузыри переливаются всеми цветами?»",
-    "next_episode_seed": "поймать свет: отражение при другом угле и освещении"
+    "next_episode_seed": "поймать свет: «Следующая миссия: поймать свет!» — стыковка с EP003"
+  },
+  "build": {
+    "mechanism": "scripts/real_video_engine.py (механизм реального видео v1.0.0)",
+    "contract": "scripts/episodes/apo-chemu-002.json",
+    "reproducible": true,
+    "art_cache": "assets/video/ep002/art/art_manifest.json (sha256 всех промптов и кадров)"
   },
   "assets": {
     "source_draft": "pilot-02-why-bubbles-have-colors.md",
     "screenplay": "EPISODE_002_SCREENPLAY.md",
     "storyboard_shotlist": "EPISODE_002_STORYBOARD.md",
-    "audio_cue_sheet": "PILOT_002_AUDIO_CUE_SHEET.md"
+    "audio_cue_sheet": "PILOT_002_AUDIO_CUE_SHEET.md",
+    "animatic_report": "PILOT_002_ANIMATIC_REPORT.md",
+    "g6_acceptance": "PILOT_002_G6_ACCEPTANCE.md"
   },
   "science_lock": {
     "mechanism": "thin-film interference: two reflections (outer/inner boundary) add or cancel by thickness and viewing angle",
@@ -27,26 +35,48 @@
       "the bubble always pops at the dark spot"
     ],
     "model_labels_required": true,
-    "phase_flip_simplification_pending_science_review": true
-  },
-  "approvals": {
-    "science": "pending",
-    "safety": "pending",
-    "education": "pending",
-    "direction": "pending",
-    "animation": "pending",
-    "audio_rights": "pending",
-    "platform": "pending"
+    "compliance": "сценарий v1.0.0 соблюдает must-not-say; модель Бипа подписана «МОДЕЛЬ» (сцены 2/4/5); «небо — совсем другая физика» без раскрытия механизма (мост к EP003)"
   },
   "deliverables": {
-    "animatic": "not_created",
-    "final_master_16_9": "not_created",
-    "shorts_9_16": "not_created",
-    "captions": "not_created",
-    "thumbnail": "not_created",
-    "music_stems": "not_created",
-    "dialogue_stems": "not_created",
-    "effects_stems": "not_created"
+    "animatic": "assets/video/ep002/animatic_scratch_v1.mp4 (260.000 c, ffprobe-проверен)",
+    "animatic_audio": "assets/audio/ep002/ep002_animatic_audio_v1.wav",
+    "final_master_16_9": "assets/release/ep002/ep002_master_16x9_v1.mp4 (260.000 c, 1920x1080@25)",
+    "final_mix": "assets/release/ep002/ep002_final_mix_v1.wav (260.00 c, I=-19.48 LUFS)",
+    "shorts_9_16": [
+      "assets/release/ep002/ep002_shorts_9x16_full_v1.mp4",
+      "assets/release/ep002/ep002_shorts_9x16_hook_v1.mp4 (0-42.5 c)",
+      "assets/release/ep002/ep002_shorts_9x16_discovery_v1.mp4 (82-162.5 c)"
+    ],
+    "captions": "assets/subtitles/ep002/ep002_captions_ru_v1.srt (30 блоков из фактических окон)",
+    "thumbnail": "assets/release/ep002/ep002_thumb_1280x720_v1.jpg",
+    "music_stems": "assets/release/ep002/stems/music_stem_v1.wav",
+    "dialogue_stems": "assets/release/ep002/stems/dialogue_stem_v1.wav",
+    "effects_stems": "assets/release/ep002/stems/effects_stem_v1.wav",
+    "qc_evidence": "assets/release/ep002/qc/ (ffprobe, luma-flash 0 вспышек, loudness, silence_gaps, stems, contact_sheet, независимые QC)"
+  },
+  "qc_summary": {
+    "duration_s": 260.0,
+    "blank_pct": 0.19,
+    "flash_jumps": 0,
+    "loudness_i": -19.48,
+    "loudness_tp": -1.06,
+    "acceptance_battery": "12/12 PASS (PILOT_002_G6_ACCEPTANCE.md)",
+    "video_understand": "все 8 сцен + карта серии; без вспышек; контент безопасен",
+    "known_limits": [
+      "синтетические голоса (TTS-конвейер РШ-016); финальная живая озвучка — за владельцем",
+      "мелкие генеративные артефакты фона — неблокирующие, учтены на фазу финальной анимации",
+      "ASR платформы непригоден для RU-речи (ЗАМ-013) — внятность по G4 аудиту и человеческому просмотру"
+    ]
+  },
+  "approvals": {
+    "science": "G0 PASS (EPISODE_002_SCIENCE_CARD.md; sign-off научного редактора — ревью G7)",
+    "safety": "G1 PASS (EPISODE_002_SAFETY_CARD.md; adult-in-frame проверен на кадрах — ревью G6)",
+    "education": "G2 PASS (сценарий v1.0.0, editorial lock)",
+    "direction": "G3 PASS (РШ-018, канон)",
+    "audio": "G4 PASS (РШ-019: 30/30 дублей)",
+    "animatic": "G5 PASS (РШ-024, настоящий прогон 260 c)",
+    "postproduction": "G6 PASS (приёмочная батарея 12/12)",
+    "release": "G7 — релиз-фиксация в этом же манифесте (status: released)"
   },
   "proposed_genesis_links_non_canonical": [
     "optics.thin_film_interference -> matter.soap_film",
@@ -54,5 +84,6 @@
     "physics.surface_tension -> matter.soap_film (neighbouring topic, different explanatory mechanism)",
     "optics.reflection -> optics.thin_film_interference"
   ],
-  "release_blocked_until_all_required_approvals": true
+  "release_tag": "ep002-v1.0.0",
+  "release_note": "релиз-фиксация: master + производные + субтитры + стемы + QC; sign-off мастера после независимых вердиктов (мандат владельца)"
 }

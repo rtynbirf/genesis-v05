@@ -1,0 +1,24 @@
+{
+ "schema": "genesis-stems-check",
+ "stems": {
+  "dialogue_stem_v1.wav": {
+   "duration_s": 260.0,
+   "rate": 24000,
+   "channels": 1,
+   "bytes": 12480044
+  },
+  "effects_stem_v1.wav": {
+   "duration_s": 260.0,
+   "rate": 24000,
+   "channels": 1,
+   "bytes": 12480044
+  },
+  "music_stem_v1.wav": {
+   "duration_s": 260.0,
+   "rate": 24000,
+   "channels": 1,
+   "bytes": 12480044
+  }
+ },
+ "ok": true
+}

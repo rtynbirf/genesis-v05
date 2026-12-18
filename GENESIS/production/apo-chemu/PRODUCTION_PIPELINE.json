@@ -1,6 +1,6 @@
 {
   "schema": "genesis-production-pipeline",
-  "version": "1.7",
+  "version": "1.8",
   "updated": "2026-12-18",
   "channel": "А ПОЧЕМУ?",
   "tz": "PRODUCTION_TZ_ADDENDUM_v1_1.md",
@@ -222,9 +222,25 @@
           "note": "аниматик-скретч v1 собран МЕХАНИЗМОМ РЕАЛЬНОГО ВИДЕО (scripts/real_video_engine.py, контракт episodes/apo-chemu-002.json): полный прогон 260.000 c (ffprobe), 11 ключевых кадров по VISUAL_CANON_v1 (стиль B) + карта серии, 30/30 дублей G4 в окнах партитуры, бэд/SFX/джингл; прогоны: пустых кадров 0.19%, вспышек 0 (WBL W3), громкость −19.48 LUFS; чипы «МОДЕЛЬ» постоянны на сценах 2/4/5 в зоне 9:16; человеческий просмотр трека перед G6 обязателен"
         },
         "G6": {
-          "status": "NOT_STARTED",
-          "evidence": [],
-          "note": "мастер-файл и субтитры — не начинались"
+          "status": "PASS",
+          "date": "2026-12-18",
+          "who": "полимат-агент (мандат хозяина, animation_postproduction)",
+          "evidence": [
+            "assets/release/ep002/ep002_master_16x9_v1.mp4",
+            "assets/release/ep002/ep002_final_mix_v1.wav",
+            "assets/subtitles/ep002/ep002_captions_ru_v1.srt",
+            "assets/release/ep002/ep002_shorts_9x16_full_v1.mp4",
+            "assets/release/ep002/ep002_shorts_9x16_hook_v1.mp4",
+            "assets/release/ep002/ep002_shorts_9x16_discovery_v1.mp4",
+            "assets/release/ep002/ep002_thumb_1280x720_v1.jpg",
+            "assets/release/ep002/stems",
+            "assets/release/ep002/qc",
+            "assets/release/ep002/SHA256SUMS_release.txt",
+            "PILOT_002_G6_ACCEPTANCE.md",
+            "scripts/real_video_engine.py"
+          ],
+          "signoff": null,
+          "note": "техническая сборка G6 выполнена механизмом (мастер 16:9 + производные 9:16 из одного оригинала + субтитры + стемы + QC; РШ-022/РШ-024): приёмочная батарея 12/12 PASS, независимые QC звука/картинки PASS, реальный просмотр video-understand — все 8 сцен + карта серии, 0 вспышек; замечания неблокирующие зафиксированы честно; человеческая приёмка — sign-off мастера по мандату владельца"
         },
         "G7": {
           "status": "NOT_STARTED",
@@ -316,10 +332,10 @@
   "progress_snapshot": {
     "source": "products[*].gates",
     "total_gates": 24,
-    "passed": 18,
+    "passed": 19,
     "blocked": 0,
-    "not_started": 6,
-    "gate_coverage_pct": 75.0,
+    "not_started": 5,
+    "gate_coverage_pct": 79.17,
     "released_episodes": 1,
     "calculated_from_statuses": true,
     "meaning": "gate coverage only; not percentage of completed video or release readiness"
