@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/rtynbirf/genesis-v05/blob/main/AAPS/integrations/genesis/aaps-genesis-integration-snapshot.schema.json",
+  "title": "AAPS GENESIS Integration Snapshot",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "schema_version", "mode", "source", "observation", "evidence_audit", "derived_summary", "authority"],
+  "properties": {
+    "schema": { "const": "aaps.genesis-integration-snapshot" },
+    "schema_version": { "const": "0.1.0" },
+    "mode": { "const": "read_only" },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repository", "ref", "manifest_path", "manifest_sha256"],
+      "properties": {
+        "repository": { "const": "rtynbirf/genesis-v05" },
+        "ref": { "type": "string", "minLength": 1 },
+        "manifest_path": { "type": "string", "minLength": 1 },
+        "manifest_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+      }
+    },
+    "observation": { "type": "object", "required": ["schema", "schema_version", "observation_mode", "source", "products", "policy"] },
+    "evidence_audit": { "type": "object", "required": ["schema", "schema_version", "mode", "source", "summary", "references", "missing", "policy"] },
+    "derived_summary": {
+      "type": "object",
+      "required": ["products", "gate_records", "gate_status_counts_by_product", "evidence_references", "unique_evidence_files", "missing_or_empty_evidence"],
+      "properties": {
+        "products": { "type": "integer", "minimum": 0 },
+        "gate_records": { "type": "integer", "minimum": 0 },
+        "gate_status_counts_by_product": { "type": "object" },
+        "evidence_references": { "type": "integer", "minimum": 0 },
+        "unique_evidence_files": { "type": "integer", "minimum": 0 },
+        "missing_or_empty_evidence": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["genesis_remains_gate_and_project_state_owner", "aaps_is_observation_and_aggregation_only", "source_gate_verdicts_unchanged", "human_signoff_not_inferred", "no_execution_or_source_mutation"],
+      "properties": {
+        "genesis_remains_gate_and_project_state_owner": { "const": true },
+        "aaps_is_observation_and_aggregation_only": { "const": true },
+        "source_gate_verdicts_unchanged": { "const": true },
+        "human_signoff_not_inferred": { "const": true },
+        "no_execution_or_source_mutation": { "const": true }
+      }
+    }
+  }
+}
