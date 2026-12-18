@@ -121,3 +121,5 @@ AAPS не является частью конкретного мультсер�
 ## Правило обновления
 
 Каждый новый исследовательский этап фиксируется отдельным документом с датой, вопросом, источниками, уровнем доказательности, ограничениями, последствиями для AAPS и статусом предложений. После записи проверяется содержимое файла в GitHub. Нельзя заявлять о коммите или валидации без подтверждения GitHub.
+
+The GENESIS integration also includes a manifest-driven production workplan builder: [build_production_workplan.py](integrations/genesis/build_production_workplan.py). It reads the authoritative pipeline and episode release manifest, emits a hash-bound task proposal for pending human approvals and missing deliverables, and fails closed on unknown products/gates. It does not execute DCC/render/audio jobs or alter gate verdicts. The dedicated CI runs its regression tests and builds the current EP002 workplan from the real manifests.
