@@ -42,5 +42,9 @@ jobs:
         run: python -m unittest discover -s AAPS/integrations/genesis -p 'test_*.py' -v
       - name: Run SINGULYAR adapter unit tests
         run: python -m unittest discover -s AAPS/integrations/singulyar -p 'test_*.py' -v
+      - name: Run GENESIS quality evidence adapter unit tests
+        run: python -m unittest AAPS.integrations.genesis.test_quality_evidence_adapter -v
+      - name: Run SINGULYAR adapter unit tests
+        run: python -m unittest discover -s AAPS/integrations/singulyar -p 'test_*.py' -v
       - name: Compile AAPS tooling and adapters
         run: python -m compileall -q AAPS/tools AAPS/integrations AAPS/tests
