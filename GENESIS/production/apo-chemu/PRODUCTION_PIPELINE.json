@@ -1,7 +1,7 @@
 {
   "schema": "genesis-production-pipeline",
-  "version": "1.5",
-  "updated": "2026-12-17",
+  "version": "1.6",
+  "updated": "2026-12-18",
   "channel": "А ПОЧЕМУ?",
   "tz": "PRODUCTION_TZ_ADDENDUM_v1_1.md",
   "roadmap": "ROADMAP_v1.1.md",
@@ -13,7 +13,8 @@
     "поле signoff — человеческая приёмка; null означает: приёмка не поставлена",
     "незаписанные файлы и несуществующие ролики не засчитываются",
     "готовность ядра GENESIS не смешивается с готовностью мультсериала",
-    "модельные листы статуса PROPOSED каноном не являются (canon rule CHARACTER_BIBLE.md; РШ-018)"
+    "модельные листы статуса PROPOSED каноном не являются (canon rule CHARACTER_BIBLE.md; РШ-018)",
+    "Внешние sign-off по TZ v1.2 обязательны; null не заменяется внутренним PASS."
   ],
   "products": {
     "apo-chemu-001": {
@@ -275,5 +276,16 @@
         }
       }
     }
+  },
+  "progress_snapshot": {
+    "source": "products[*].gates",
+    "total_gates": 24,
+    "passed": 15,
+    "blocked": 1,
+    "not_started": 8,
+    "gate_coverage_pct": 62.5,
+    "released_episodes": 0,
+    "calculated_from_statuses": true,
+    "meaning": "gate coverage only; not percentage of completed video or release readiness"
   }
 }
