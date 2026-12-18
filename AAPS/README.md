@@ -20,6 +20,10 @@ AAPS не является частью конкретного мультсер�
 - `singulyar` — самостоятельная офлайн-вселенная караоке RUVSON; смешивать её продуктовую архитектуру с AAPS нецелесообразно.
 - Существующие файлы GENESIS и «А ПОЧЕМУ?» не переписываются. Связь AAPS с конкретной серией оформляется отдельным адаптером после проверки совместимости.
 
+## Реализованные интеграционные пилоты
+
+| GENESIS Observation + Evidence Integration | [MI-011](research/AAPS-MI-011_genesis_observation_evidence_integration.md) · [snapshot builder](integrations/genesis/build_aaps_snapshot.py) · [schema](integrations/genesis/aaps-genesis-integration-snapshot.schema.json) | Read-only joined snapshot; CI verification pending |
+
 ## Архитектурные принципы
 
 1. **Одна система — отдельная область ответственности.** AAPS не смешивает собственную готовность с готовностью конкретного мультфильма или серии.
