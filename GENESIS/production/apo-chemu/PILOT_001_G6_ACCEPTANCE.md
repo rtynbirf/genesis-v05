@@ -109,3 +109,8 @@ Episode ID: apo-chemu-001 (GEN-APO-001) · Версия: 1.0 · Дата: 2026-1
 Мастер и производные собраны из одного оригинала скриптом `scripts/gen_ep001_final.py`; валидатор конвейера 12/12 PASS; `validate_pipeline.py` — конфигурация валидна (G6=BLOCKED ждёт только приёмку). Ни один файл не помечен «потом доделаем»: манифест честно держит `thumbnail: not_created` и человеческие приёмки в `pending`.
 
 **Решение арт-директора (мандат владельца): техническая сборка G6 ПРИНЯТА к человеческой приёмке. PASS не ставится.**
+
+
+## Thumbnail production task — 2026-12-18
+
+The missing EP001 thumbnail now has a deterministic generator in `scripts/gen_ep001_final.py` (`python3 scripts/gen_ep001_final.py --thumbnail`). It uses the canonical rendered EP001 frame at 6.5 s, outputs `assets/release/ep001/ep001_thumbnail_16x9_v1.png` at 1280×720, and overlays the episode title in the established series palette. The release manifest records `generator_ready_not_built`; no image is claimed to exist until the command is run, and the thumbnail remains PROPOSED pending visual review.
