@@ -39,7 +39,10 @@ def validate(index: dict, registry: dict, sources: list[dict]) -> list[str]:
                     external[cid] = external.get(cid, 0) + 1
             domain = record.get("candidate_domain")
             if domain:
-                external[domain] = external.get(domain, 0) + 1
+                if domain in cycle_ids:
+                    observed[domain] = observed.get(domain, 0) + 1
+                else:
+                    external[domain] = external.get(domain, 0) + 1
     for row in index.get("cycle_coverage", []):
         cid = row.get("cycle")
         if cid not in cycle_ids:
