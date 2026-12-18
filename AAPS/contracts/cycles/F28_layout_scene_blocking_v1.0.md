@@ -4,7 +4,7 @@
 **Version:** 1.0.0  
 **Contract status:** CANONICAL_AUTHORED_BASELINE / PRODUCTION_GATED  
 **Historical status:** REGISTERED (reported) remains only in the recovery dossier  
-**Authority:** Newly authored AAPS design baseline; not represented as a recovered original.
+**Authority:** AAPS canonical design baseline under the owner's explicit delegation dated 2026-12-18; newly authored, not a recovered historical original.
 
 ## 1. Purpose and boundary
 
