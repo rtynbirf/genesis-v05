@@ -36,6 +36,9 @@ def normalize_pipeline(data: dict[str, Any], *, source_ref: str) -> dict[str, An
     if not isinstance(products, dict) or not products:
         raise AdapterError("products must be a non-empty object")
 
+    if not all(isinstance(key, str) and key.strip() for key in products):
+        raise AdapterError("product ids must be non-empty strings")
+
     normalized_products: list[dict[str, Any]] = []
     for product_id in sorted(products):
         product = products[product_id]
@@ -65,6 +68,8 @@ def normalize_pipeline(data: dict[str, Any], *, source_ref: str) -> dict[str, An
                 isinstance(item, str) and item.strip() for item in evidence
             ):
                 raise AdapterError(f"{product_id}/{gate_id}: evidence must be string paths")
+            if len(evidence) != len(set(evidence)):
+                raise AdapterError(f"{product_id}/{gate_id}: duplicate evidence path")
             signoff = gate.get("signoff")
             if signoff is not None and not isinstance(signoff, str):
                 raise AdapterError(f"{product_id}/{gate_id}: signoff must be string or null")
