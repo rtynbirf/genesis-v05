@@ -15,6 +15,11 @@ on:
       - ".github/workflows/aaps-target-production-cycle.yml"
   push:
     paths:
+      - "AAPS/architecture/validate_source_position_registry.py"
+      - "AAPS/architecture/test_source_position_registry.py"
+      - "AAPS/source/production_position_registry.v0.1.0.jsonl"
+      - "AAPS/source/production_position_registry.v0.1.0.manifest.json"
+      - "AAPS/architecture/EMERGENT_PRODUCTION_FABRIC.v0.1.0.md"
       - "AAPS/architecture/target_production_cycle.v0.1.0.*"
       - "AAPS/architecture/validate_target_production_cycle.py"
       - "AAPS/architecture/test_validate_target_production_cycle.py"
