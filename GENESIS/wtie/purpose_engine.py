@@ -1,0 +1,98 @@
+"""Primary Purpose Intelligence Engine (PPIE), GENESIS DEV-PPIE-002.
+
+Validates an explicitly authored purpose/objective register. It does not infer
+intent, fabricate targets, or reduce qualitative artistic goals to vanity KPIs.
+Standard library only.
+"""
+from __future__ import annotations
+
+ALLOWED_PRIORITIES = {"PRIMARY", "SECONDARY", "GUARDRAIL"}
+ALLOWED_LEVELS = {"WORK_OUTPUT", "AUDIENCE_EXPERIENCE",
+                  "AUDIENCE_OUTCOME", "DOWNSTREAM_ACTION"}
+ALLOWED_EVIDENCE = {"QUALITATIVE", "QUANTITATIVE", "MIXED", "UNKNOWN"}
+ALLOWED_ATTRIBUTION = {"DIRECT", "CONTRIBUTORY", "WEAK", "UNKNOWN"}
+VANITY_ONLY = {"VIEWS", "IMPRESSIONS", "LIKES", "FOLLOWERS"}
+
+
+def _norm(value):
+    return str(value or "UNKNOWN").strip().upper().replace("-", "_").replace(" ", "_")
+
+
+def validate_purpose_charter(charter: dict) -> dict:
+    if not isinstance(charter, dict):
+        raise TypeError("charter must be a dictionary")
+    objectives = charter.get("objectives", [])
+    errors, warnings = [], []
+    if not isinstance(objectives, list):
+        raise TypeError("objectives must be a list")
+
+    ids = set()
+    primaries = []
+    normalized = []
+    for index, obj in enumerate(objectives):
+        if not isinstance(obj, dict):
+            errors.append(f"objective[{index}] must be an object")
+            continue
+        oid = str(obj.get("objective_id", "")).strip()
+        if not oid:
+            errors.append(f"objective[{index}] missing objective_id")
+        elif oid in ids:
+            errors.append(f"duplicate objective_id: {oid}")
+        ids.add(oid)
+
+        priority = _norm(obj.get("priority"))
+        level = _norm(obj.get("level"))
+        evidence = _norm(obj.get("evidence_type"))
+        attribution = _norm(obj.get("attribution"))
+        if priority not in ALLOWED_PRIORITIES:
+            errors.append(f"{oid}: invalid priority {priority}")
+        if level not in ALLOWED_LEVELS:
+            errors.append(f"{oid}: invalid level {level}")
+        if evidence not in ALLOWED_EVIDENCE:
+            errors.append(f"{oid}: invalid evidence_type {evidence}")
+        if attribution not in ALLOWED_ATTRIBUTION:
+            errors.append(f"{oid}: invalid attribution {attribution}")
+        if priority == "PRIMARY":
+            primaries.append(oid)
+
+        criteria = str(obj.get("success_criteria", "")).strip()
+        method = str(obj.get("measurement_method", "")).strip()
+        metrics = {_norm(x) for x in obj.get("metrics", [])}
+        if not criteria:
+            errors.append(f"{oid}: missing success_criteria")
+        if evidence in {"QUANTITATIVE", "MIXED"} and not method:
+            errors.append(f"{oid}: quantitative/mixed evidence requires measurement_method")
+        if metrics and metrics <= VANITY_ONLY and level in {
+            "AUDIENCE_EXPERIENCE", "AUDIENCE_OUTCOME", "DOWNSTREAM_ACTION"
+        }:
+            warnings.append(f"{oid}: vanity metrics cannot be sole audience-impact evidence")
+        if attribution in {"WEAK", "UNKNOWN"} and obj.get("claims_causation") is True:
+            errors.append(f"{oid}: causal claim exceeds attribution strength")
+
+        normalized.append({
+            **obj, "priority": priority, "level": level,
+            "evidence_type": evidence, "attribution": attribution,
+            "baseline": obj.get("baseline"),
+            "target": obj.get("target"),
+            "time_window": obj.get("time_window"),
+        })
+
+    if len(primaries) != 1:
+        errors.append(f"exactly one PRIMARY objective required; found {len(primaries)}")
+
+    if charter.get("purpose_domain") == "EDUCATION" and not charter.get(
+        "learning_objectives_handoff", False
+    ):
+        warnings.append("educational purpose must hand off detailed learning objectives to item 11")
+
+    status = "NEEDS_HUMAN_REVIEW" if errors else "READY_FOR_APPROVAL"
+    return {
+        "engine_id": "DEV-PPIE-002",
+        "engine_version": "1.0.0",
+        "objectives": normalized,
+        "primary_objective_ids": primaries,
+        "errors": errors,
+        "warnings": warnings,
+        "status": status,
+        "requires_human_approval": True,
+    }
