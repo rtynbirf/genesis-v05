@@ -10,7 +10,7 @@ import argparse, json, math, os, shutil, subprocess, wave
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 BASE = ROOT / "GENESIS/production/apo-chemu"
 AUDIO = BASE / "assets/audio/ep002"
 MODEL = BASE / "assets/model-sheets"
