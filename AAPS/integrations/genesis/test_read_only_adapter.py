@@ -56,6 +56,34 @@ class AdapterTests(unittest.TestCase):
         with self.assertRaises(AdapterError):
             normalize_pipeline(data, source_ref="abc123")
 
+    def test_rejects_empty_source_ref(self):
+        with self.assertRaises(AdapterError):
+            normalize_pipeline(sample(), source_ref=" ")
+
+    def test_rejects_malformed_rules(self):
+        data = sample()
+        data["rules"] = "PASS requires evidence"
+        with self.assertRaises(AdapterError):
+            normalize_pipeline(data, source_ref="abc123")
+
+    def test_rejects_unknown_gate_key(self):
+        data = sample()
+        data["products"]["ep-001"]["gates"]["G8"] = {"status": "PASS"}
+        with self.assertRaises(AdapterError):
+            normalize_pipeline(data, source_ref="abc123")
+
+    def test_rejects_unhashable_status_without_leaking_type_error(self):
+        data = sample()
+        data["products"]["ep-001"]["gates"]["G0"]["status"] = ["PASS"]
+        with self.assertRaises(AdapterError):
+            normalize_pipeline(data, source_ref="abc123")
+
+    def test_rejects_non_string_gate_metadata(self):
+        data = sample()
+        data["products"]["ep-001"]["gates"]["G0"]["who"] = {"agent": "x"}
+        with self.assertRaises(AdapterError):
+            normalize_pipeline(data, source_ref="abc123")
+
     def test_rejects_non_string_evidence(self):
         data = sample()
         data["products"]["ep-001"]["gates"]["G0"]["evidence"] = [42]
