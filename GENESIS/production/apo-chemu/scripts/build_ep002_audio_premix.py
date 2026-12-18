@@ -29,7 +29,7 @@ for p in extras: inputs += ["-i",str(p)]
 filters=[]
 voice_labels=[]
 for i,(p,d) in enumerate(zip(files,VOICE_DUR)):
-    scene=(i if i<3 else 3 if i<7 else 4 if i<11 else 5 if i<16 else 6 if i<20 else 7 if i<25 else 8)
+    scene=(1 if i<3 else 2 if i<7 else 3 if i<11 else 4 if i<16 else 5 if i<20 else 6 if i<25 else 7 if i<27 else 8)
     a,b=SCENES[scene-1]
     group=[k for k in range(30) if ((k<3 and scene==1) or (3<=k<7 and scene==2) or (7<=k<11 and scene==3) or (11<=k<16 and scene==4) or (16<=k<20 and scene==5) or (20<=k<25 and scene==6) or (25<=k<27 and scene==7) or (27<=k<30 and scene==8))]
     rank=group.index(i)
