@@ -5,7 +5,7 @@ import re
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[0]
 EDL = ROOT / "PILOT_002_ANIMATIC_TIMING.md"
 CUES = ROOT / "PILOT_002_AUDIO_CUE_SHEET.md"
 ROW = re.compile(r"^\|\s*(ID\d{2}|\d{2}[A-Z]{1,2})\s*\|\s*(\d{2}:\d{2})\s*\|\s*(\d{2}:\d{2})\s*\|\s*(\d+)\s*\|(.+)$")
