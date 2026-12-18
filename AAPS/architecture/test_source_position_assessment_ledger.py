@@ -59,6 +59,12 @@ class SourcePositionAssessmentTests(unittest.TestCase):
         changed[0]["evidence_refs"] = []
         self.assertTrue(any("evidence_refs must be non-empty" in e for e in validate(SOURCE, MANIFEST, SOURCE_TEXT, SOURCE_BYTES, changed)))
 
+
+    def test_rejects_null_evidence_ref(self):
+        changed = copy.deepcopy(LEDGER)
+        changed[0]["evidence_refs"][0] = None
+        self.assertTrue(any("evidence ref 1 must be an object" in e for e in validate(SOURCE, MANIFEST, SOURCE_TEXT, SOURCE_BYTES, changed)))
+
     def test_source_registry_is_not_mutated(self):
         changed_source = copy.deepcopy(SOURCE)
         changed_source[0]["applicability"] = "CORE"
