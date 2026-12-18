@@ -29,19 +29,18 @@ Use the existing approved model sheets, voice takes, music/SFX stems and episode
 | 15 | 02:20–02:30 | Beep demonstrates destructive interference | Opposite-phase waves reduce each other | Other colours become weaker |
 | 16 | 02:30–02:40 | The bubble swirls; bands travel across its surface | Macro tracking; organic but physically plausible shimmer | The film is uneven and moving |
 | 17 | 02:40–02:50 | Tim notices the colours change as the bubble floats | Reaction close-up into a moving wide shot | The bubble keeps changing angle and thickness |
-| 18 | 02:50–02:59 | A dark background makes the colours easier to see | Cut to shaded garden; preserve bubble design | Contrast improves visibility |
-| 19 | 02:59–03:08 | A very thin patch loses most visible colour | Macro; pale transparent region appears | Extremely thin areas can look dark or clear |
-| 20 | 03:08–03:17 | The bubble gently pops; droplets catch the light | Slow motion; safe, playful, no startling impact | The film breaks |
-| 21 | 03:17–03:26 | Tim sums up: light reflects from both sides | Medium group shot; concise visual recap | Two reflections meet |
-| 22 | 03:26–03:35 | Mira: some colours strengthen, others weaken | Close-up; colour bands reinforce the line | Interference selects the colours we see |
-| 23 | 03:35–03:44 | Beep shows angle and thickness changing together | Two-panel recap graphic | Angle and film thickness both matter |
-| 24 | 03:44–03:53 | The team makes a new bubble together | Warm wide; clear character blocking | Repeat the experiment |
-| 25 | 03:53–04:02 | The bubble floats upward, shimmering softly | Crane up; keep highlights restrained | Wonder beat |
-| 26 | 04:02–04:11 | All five look up; final memorable bubble image | Hero group composition; hold for end card | Answer lands emotionally |
-| 27 | 04:11–04:11 | Reserved end-card handle / tail | No new action; duration to be allocated from final edit | Editorial placeholder; do not render as zero-length shot |
+| 18 | 02:50–03:00 | A dark background makes the colours easier to see | Cut to shaded garden; preserve bubble design | Contrast improves visibility |
+| 19 | 03:00–03:10 | A very thin patch loses most visible colour | Macro; pale transparent region appears | Extremely thin areas can look dark or clear |
+| 20 | 03:10–03:20 | The bubble gently pops; droplets catch the light | Slow motion; safe, playful, no startling impact | The film breaks |
+| 21 | 03:20–03:30 | Tim sums up: light reflects from both sides | Medium group shot; concise visual recap | Two reflections meet |
+| 22 | 03:30–03:40 | Mira: some colours strengthen, others weaken | Close-up; colour bands reinforce the line | Interference selects the colours we see |
+| 23 | 03:40–03:50 | Beep shows angle and thickness changing together | Two-panel recap graphic | Angle and film thickness both matter |
+| 24 | 03:50–04:00 | The team makes a new bubble together | Warm wide; clear character blocking | Repeat the experiment |
+| 25 | 04:00–04:10 | The bubble floats upward, shimmering softly | Crane up; keep highlights restrained | Wonder beat |
+| 26 | 04:10–04:20 | All five look up; final memorable bubble image | Hero group composition; hold for end card | Answer lands emotionally |
 
-**Timing note:** the 26 timed picture beats currently occupy 04:20 exactly; shot 27 is a zero-duration editorial marker and must be omitted from render. End-card duration must be taken from the final approved edit, not added on top of 04:20.
 
+**Timing note:** 26 picture beats × 10 seconds = 04:20 exactly. No zero-duration editorial shot is included.
 ## Assembly order
 1. Import the existing narration/voice takes and lock dialogue timing.
 2. Place the 26 timed picture beats above; replace descriptions with available storyboard frames / model-sheet poses.
