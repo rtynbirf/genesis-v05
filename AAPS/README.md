@@ -33,7 +33,7 @@ AAPS не является частью конкретного мультсер�
 
 ## Master Cycle Registry — machine-readable reconstruction
 
-[master_cycle_registry.reconstructed.v0.1.0.json](registry/master_cycle_registry.reconstructed.v0.1.0.json) — 10 cycle entries, 18 provenance-labelled dependency edges, explicit confidence/status semantics and unresolved discrepancies. This is a reconstruction, not the canonical MCR; default-branch-only search scope is recorded in the file.
+[master_cycle_registry.reconstructed.v0.1.0.json](registry/master_cycle_registry.reconstructed.v0.1.0.json) — 10 cycle entries, 18 provenance-labelled dependency edges, explicit confidence/status semantics and unresolved discrepancies. This is a reconstruction, not the canonical MCR; default-branch-only search scope is recorded in the file. Validation: [validator](registry/validate_cycle_registry.py) · [regression tests](registry/test_validate_cycle_registry.py) · [CI workflow](../.github/workflows/aaps-cycle-registry.yml).
 
 ## Runtime readiness и границы реализации
 
