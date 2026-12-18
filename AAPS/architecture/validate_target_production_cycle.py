@@ -26,6 +26,18 @@ def validate(data: dict, registry: dict) -> list[str]:
         errors.append("source inventory counts must remain 71 stages / 1585 positions")
     if source.get("repository_path") != "AAPS/source/PRODUCTION_INVENTORY_SOURCE_v1.txt":
         errors.append("immutable source snapshot path is missing")
+    position_registry = data.get("source_basis", {}).get("position_registry", {})
+    if position_registry.get("id") != "AAPS-SOURCE-POSITION-REGISTRY-001" or position_registry.get("records") != 1585:
+        errors.append("complete source-position registry reference is required")
+    if position_registry.get("status") != "NORMALIZED_NOT_ASSESSED":
+        errors.append("source positions must remain unassessed by normalization")
+    execution = data.get("execution_semantics", {})
+    if execution.get("model") != "EMERGENT_CAPABILITY_GRAPH":
+        errors.append("execution model must remain emergent capability graph")
+    if "not chronological phases" not in execution.get("domain_catalogue", ""):
+        errors.append("P00-P09 must be explicitly non-chronological domains")
+    if "not normative" not in execution.get("external_reference_policy", ""):
+        errors.append("external organizations must remain non-normative")
     stage_rows = data.get("stage_catalogue", [])
     stage_ids = [row.get("source_stage") for row in stage_rows]
     if len(stage_rows) != 71 or stage_ids != list(range(1, 72)):
@@ -36,6 +48,8 @@ def validate(data: dict, registry: dict) -> list[str]:
     for row in stage_rows:
         if row.get("target_phase") not in phase_ids:
             errors.append(f"stage {row.get('source_stage')} maps to unknown target phase")
+    if next((row.get("target_phase") for row in stage_rows if row.get("source_stage") == 2), None) != "P01":
+        errors.append("source stage 2 must map to research domain P01")
     cross = data.get("cross_cutting_processes", [])
     cross_ids = [row.get("source_id") for row in cross]
     if cross_ids != list(range(1561, 1586)) or len(cross) != 25:
