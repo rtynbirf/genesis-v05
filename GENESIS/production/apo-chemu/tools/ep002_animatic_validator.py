@@ -74,7 +74,7 @@ def main():
     a.report.parent.mkdir(parents=True,exist_ok=True)
     a.report.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(json.dumps({k:result[k] for k in ("timeline_valid","audio_ready","visual_ready","render_authorized","scene_count","shot_count","voice_clip_count","total_duration_sec","decision")},ensure_ascii=False))
-    return 0 if result["timeline_valid"] and result["audio_ready"] else 1
+    return 0 if result["timeline_valid"] and result["audio_ready"] else 1  # missing approved visuals are reported blockers, not CI code defects
 
 if __name__=="__main__":
     raise SystemExit(main())
