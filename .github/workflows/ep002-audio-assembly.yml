@@ -1,6 +1,15 @@
 name: EP002 audio assembly
 on:
   workflow_dispatch:
+  push:
+    branches: ['production/ep002-audio-assembly-v1']
+    paths:
+      - 'GENESIS/production/apo-chemu/assets/audio/ep002/**'
+      - 'GENESIS/production/apo-chemu/assets/audio/ep001/sfx_plup_v1.wav'
+      - 'GENESIS/production/apo-chemu/assets/audio/ep001/sfx_blip_bip_v1.wav'
+      - 'GENESIS/production/apo-chemu/assets/audio/system/jingle_apochemu_v1.wav'
+      - 'GENESIS/production/apo-chemu/scripts/assemble_ep002_audio.py'
+      - '.github/workflows/ep002-audio-assembly.yml'
   pull_request:
     paths:
       - 'GENESIS/production/apo-chemu/assets/audio/ep002/**'
