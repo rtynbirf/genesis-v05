@@ -28,7 +28,7 @@ def validate(data):
             body=p.read_text(encoding="utf-8")
             for h in HEADINGS:
                 if h not in body: errors.append(f"{cid}: missing {h}")
-            if "AUTHORED_BASELINE" not in body or "not a recovered original" not in body: errors.append(f"{cid}: provenance label missing")
+            if "AUTHORED_BASELINE" not in body or "not represented as a recovered original" not in body: errors.append(f"{cid}: provenance label missing")
     graph={cid:c.get("dependencies",[]) for cid,c in by.items()}
     visiting=set(); visited=set()
     def visit(n):
