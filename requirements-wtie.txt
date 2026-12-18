@@ -1,0 +1,2 @@
+# Pinned dependency for WTIE's externally verifiable Ed25519 ledger witness.
+cryptography==51.0.1
