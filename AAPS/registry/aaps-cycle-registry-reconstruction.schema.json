@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rtynbirf.github.io/genesis-v05/AAPS/registry/aaps-cycle-registry-reconstruction.schema.json",
+  "title": "AAPS Master Cycle Registry Reconstruction",
+  "type": "object",
+  "required": [
+    "schema",
+    "schema_version",
+    "registry_id",
+    "authority",
+    "canonical_registry_found",
+    "execution_authority",
+    "source",
+    "cycles",
+    "dependency_contours",
+    "non_inferences",
+    "reconciliation_requirements"
+  ],
+  "properties": {
+    "schema": {
+      "const": "aaps.master-cycle-registry-reconstruction"
+    },
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "registry_id": {
+      "type": "string"
+    },
+    "authority": {
+      "const": "non_canonical_reconstruction"
+    },
+    "canonical_registry_found": {
+      "const": false
+    },
+    "execution_authority": {
+      "const": false
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "path",
+        "blob_sha",
+        "evidence_class"
+      ],
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "blob_sha": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "evidence_class": {
+          "const": "HISTORICAL_RECONSTRUCTION"
+        }
+      },
+      "additionalProperties": true
+    },
+    "cycles": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "status",
+          "responsibility",
+          "confidence",
+          "evidence",
+          "implementation"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Z][0-9]{2}$"
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "version": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "enum": [
+              "ACCEPTED_LOCKED",
+              "ACCEPTED",
+              "REGISTERED_REPORTED",
+              "PROPOSED",
+              "UNKNOWN"
+            ]
+          },
+          "responsibility": {
+            "type": "string"
+          },
+          "confidence": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "string"
+          },
+          "implementation": {
+            "const": "UNKNOWN"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "dependency_contours": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "from",
+          "to",
+          "relation",
+          "evidence_class",
+          "executable"
+        ],
+        "properties": {
+          "from": {
+            "type": "string"
+          },
+          "to": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "relation": {
+            "type": "string"
+          },
+          "evidence_class": {
+            "const": "HISTORICAL_RECONSTRUCTION"
+          },
+          "executable": {
+            "const": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "non_inferences": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "reconciliation_requirements": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": true
+}
