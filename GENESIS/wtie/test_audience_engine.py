@@ -15,6 +15,7 @@ class TestAudienceEngine(unittest.TestCase):
                 "segment_id": "CHILD-VIEWER",
                 "role": "VIEWER",
                 "priority": "PRIMARY",
+                "priority_rationale": "The child is the intended viewer; caregiver is a separate support role.",
                 "confidence": "MEDIUM",
                 "needs": ["clear visual storytelling"],
                 "motivations": ["curiosity"],
@@ -71,6 +72,20 @@ class TestAudienceEngine(unittest.TestCase):
         data["segments"] = []
         result = validate_audience_profile(data)
         self.assertTrue(any("at least one audience segment" in e
+                            for e in result["errors"]))
+
+    def test_requires_rationale_for_primary_viewer(self):
+        data = self.valid_profile()
+        del data["segments"][0]["priority_rationale"]
+        result = validate_audience_profile(data)
+        self.assertTrue(any("priority_rationale" in e for e in result["errors"]))
+
+    def test_empty_audience_field_must_be_explicitly_unknown(self):
+        data = self.valid_profile()
+        data["segments"][1]["barriers"] = []
+        data["segments"][1]["field_evidence"]["barriers"] = "OBSERVED"
+        result = validate_audience_profile(data)
+        self.assertTrue(any("empty barriers must be explicitly labelled UNKNOWN" in e
                             for e in result["errors"]))
 
     def test_routes_age_and_platform_out_of_scope(self):
