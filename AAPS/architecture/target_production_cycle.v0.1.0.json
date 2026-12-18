@@ -43,19 +43,31 @@
       "id": "AAPS-MCR-REC-002",
       "status": "RECONSTRUCTED_NOT_CANONICAL",
       "canonical_source_found": false
+    },
+    "position_registry": {
+      "id": "AAPS-SOURCE-POSITION-REGISTRY-001",
+      "path": "AAPS/source/production_position_registry.v0.1.0.jsonl",
+      "manifest_path": "AAPS/source/production_position_registry.v0.1.0.manifest.json",
+      "status": "NORMALIZED_NOT_ASSESSED",
+      "records": 1585,
+      "stage_operations": 1560,
+      "cross_cutting_processes": 25,
+      "position_id_pattern": "SRC-POS-NNNN",
+      "decision": "Traceability only; no source position adopted, rejected, merged or operationalized by normalization."
     }
   },
   "principles": [
     "Preserve all source positions and recommendations; no silent deletion or adoption.",
-    "Use artifact and dependency contracts, not filenames or chat state as the sole source of truth.",
-    "Keep editorial timeline as the temporal production spine from animatic through final cut.",
-    "Allow parallel work only when declared inputs and readiness levels satisfy consumer contracts.",
+    "Production routes are emergent, purpose-built graphs; no single linear sequence or privileged central spine is universal.",
+    "Use artifacts, capability contracts, dependencies and evidence as the production substrate; do not make chat state or filenames the sole source of truth.",
+    "Allow multiple concurrent creative and technical centers to coordinate through explicit artifact contracts.",
+    "Generate, compare and test alternative routes; a selected route never prohibits other routes unless a separately justified safety, rights or hard constraint applies.",
     "Separate technical validation from creative, legal, safety and release approval.",
     "Bind approvals to exact artifact versions and content hashes.",
-    "Use one canonical definition per QC check and reference it from stages, shots and gates.",
+    "Use shared QC definitions without forcing every check onto every asset or production profile.",
     "Run rights, consent, AI provenance, cost, schedule, risk, security and workload controls continuously.",
-    "Reuse existing source-owned mechanisms before building new infrastructure.",
-    "Keep humans accountable for creative canon, high-risk decisions and release."
+    "Reuse, transform or replace existing mechanisms based on evidence; no external studio, vendor or framework is normative by reputation.",
+    "Humans remain accountable for creative intent, high-risk decisions, rights and release; automation earns autonomy through demonstrated reliability."
   ],
   "profiles": [
     {
@@ -99,8 +111,7 @@
       "id": "P00",
       "name": "Mandate, portfolio and feasibility",
       "source_stages": [
-        1,
-        2
+        1
       ],
       "outputs": [
         "Project Brief",
@@ -119,6 +130,7 @@
       "id": "P01",
       "name": "Research, concept and story",
       "source_stages": [
+        2,
         3,
         4,
         5,
@@ -1179,7 +1191,7 @@
     {
       "source_stage": 2,
       "title": "Исследование и сбор исходного материала",
-      "target_phase": "P00"
+      "target_phase": "P01"
     },
     {
       "source_stage": 3,
@@ -1712,5 +1724,16 @@
       "Human decision required at hard stop",
       "Thresholds calibrated from pilot evidence"
     ]
+  },
+  "execution_semantics": {
+    "model": "EMERGENT_CAPABILITY_GRAPH",
+    "domain_catalogue": "P00-P09 are descriptive production domains for navigation and source mapping, not chronological phases, a mandatory route, or a waterfall.",
+    "route_generation": "For each production objective, constraints and current evidence, generate one or more candidate graphs from available capabilities, existing cycles, agents, tools and human roles.",
+    "route_selection": "Compare candidates by objective fit, quality potential, feasibility, cost, latency, risk, reversibility, evidence strength and owner priorities; preserve alternatives and decision provenance.",
+    "route_execution": "Execute only dependency-ready nodes; permit parallelism, branching, merging, recursion and local replanning. A node may be human, automated, hybrid or deferred.",
+    "route_change": "Any material new evidence may trigger graph re-planning. Revalidate only affected descendants unless the impact analysis proves broader regression is needed.",
+    "route_freedom": "No default preference for left/right/straight routes. Alternatives remain available unless a documented invariant, legal/rights/safety constraint or explicit owner decision excludes them.",
+    "learning": "Capture predictions, outcomes, deviations, costs, defects and human decisions; update route-selection policies only through versioned evidence-backed changes.",
+    "external_reference_policy": "External organizations and public workflows are research material only. No organization, brand, methodology or technology is an authority or mandatory target."
   }
 }
