@@ -20,6 +20,7 @@ class QualityEvidenceAdapterTests(unittest.TestCase):
         self.assertEqual(r["summary"]["verdict"], "PASS")
         self.assertEqual(r["summary"]["parsed_check_count"], 2)
         self.assertEqual(r["source"]["revision"], "abc123")
+        self.assertEqual(r["source"]["content_sha256"], hashlib.sha256(b"[PASS] V01 required files — 25/25\\n[PASS] V02 science cards").hexdigest())
 
     def test_fail_dominates_pass(self):
         self.assertEqual(self.parse("[PASS] V01\n[FAIL] V02")["summary"]["verdict"], "FAIL")
@@ -88,6 +89,21 @@ class QualityEvidenceAdapterTests(unittest.TestCase):
         r = self.parse("[PASS] V01 files\nИТОГО: PASS=12 FAIL=0 WARN=0")
         self.assertEqual(r["summary"]["verdict"], "UNKNOWN")
         self.assertEqual(r["summary"]["evidence_status"], "declared_totals_do_not_match_parsed_checks")
+        r_fail = self.parse("[FAIL] V01 files\\nИТОГО: PASS=12 FAIL=0 WARN=0")
+        self.assertEqual(r_fail["summary"]["verdict"], "UNKNOWN")
+
+    def test_real_genesis_visual_report_shape(self):
+        fixture = (
+            "| № | Пункт / тайминг | Что видно | Вердикт |\\n"
+            "|---|---|---|---|\\n"
+            "| 1 | Мастер @ 21.0 | Полный кадр без обрезки | **PASS** |\\n"
+            "| 2 | Вспышки | Не обнаружены | **PASS** |\\n"
+            "**ИТОГ: 2 PASS / 0 FAIL**"
+        )
+        r = self.parse(fixture)
+        self.assertEqual(r["summary"]["verdict"], "PASS")
+        self.assertEqual(r["summary"]["parsed_check_count"], 2)
+        self.assertEqual(r["summary"]["declared_totals"], {"PASS": 2, "FAIL": 0, "WARN": 0})
 
     def test_unknown_format(self):
         self.assertEqual(self.parse("Release readiness: NO")["summary"]["verdict"], "UNKNOWN")
