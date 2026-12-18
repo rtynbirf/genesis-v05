@@ -199,15 +199,27 @@ def work_type_intelligence_engine(brief: dict, evidence: dict | None = None) -> 
                       "count": len(evidence_conflicts)})
     if "UNKNOWN" in profile["medium"] or "UNKNOWN" in profile["distribution"]:
         risks.append({"code": "TECHNICAL_DELIVERY_UNRESOLVED", "severity": "MEDIUM"})
-    output_records = [
-        {"record_type": "WORK_TYPE_PROFILE", "status": "PROPOSED"},
-        {"record_type": "PRODUCTION_HIERARCHY", "status": "DERIVED"},
-        {"record_type": "PRODUCTION_BRANCH_MATRIX", "status": "DERIVED"},
-        {"record_type": "DELIVERABLE_MANIFEST", "status": "DERIVED"},
-        {"record_type": "CLASSIFICATION_EVIDENCE_RECORD", "status": "RECORDED"},
-        {"record_type": "CLASSIFICATION_DECISION_RECORD", "status": "PENDING_HUMAN_APPROVAL"},
-        {"record_type": "PROFILE_VALIDATION_REPORT", "status": "GENERATED"},
-    ]
+    generated_at = datetime.now(timezone.utc).isoformat()
+    output_statuses = {
+        "WORK_TYPE_PROFILE": "PROPOSED",
+        "PRODUCTION_HIERARCHY": "DERIVED",
+        "PRODUCTION_BRANCH_MATRIX": "DERIVED",
+        "DELIVERABLE_MANIFEST": "DERIVED",
+        "CLASSIFICATION_EVIDENCE_RECORD": "RECORDED",
+        "CLASSIFICATION_DECISION_RECORD": "PENDING_HUMAN_APPROVAL",
+        "PROFILE_VALIDATION_REPORT": "GENERATED",
+    }
+    output_records = [{
+        "record_type": kind,
+        "stable_id": f"WTIE-{kind}-V1",
+        "version": "1.0",
+        "status": status,
+        "owner": None,
+        "approver": None,
+        "evidence_refs": sorted({r["source"] for records in evidence_map.values() for r in records}),
+        "created_at": generated_at,
+        "change_history": [],
+    } for kind, status in output_statuses.items()]
     return {
         "schema": SCHEMA,
         "engine_id": "DEV-WTIE-001",
