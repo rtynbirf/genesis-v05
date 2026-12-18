@@ -13,7 +13,7 @@ All ranges are timeline-relative, inclusive start / exclusive end. The cut is de
 | # | In | Out | Dur. | Picture / action | Sound / editorial intent |
 |---|---:|---:|---:|---|---|
 | 01A | 00:00 | 00:05 | 5 | Wide: giant drifting bubble over workbench; cast below | Open on image, no title; soft room tone |
-| 01B | 00:05 | 00:12 | 7 | Close: Tim reaches for a turquoise patch; patch slowly drifts away | Tim line v01; shimmer bed, no fast color cycling |
+| 01B | 00:05 | 00:12 | 7 | Close: Tim reaches for a turquoise patch; patch slowly drifts away | Tim v01 + Mira v02 + Tim v03; shimmer bed, no fast color cycling |
 | 01C | 00:12 | 00:18 | 6 | Medium: soft pop; Tim blinks; Bublik peeks, Pixel tracks the fading glint | Soft plup; end beat lands before cut |
 | 02A | 00:18 | 00:25 | 7 | Wide: adult holds film frame at outdoor table; children observe | Mira v04 begins scene; establish adult clearly |
 | 02B | 00:25 | 00:34 | 9 | Medium: Tim offers «rainbow inside» hypothesis; Mira takes it seriously | Tim v05; no ridicule or comic sting |
