@@ -3,10 +3,12 @@
 """WTIE v1.0 executable acceptance tests (stdlib unittest)."""
 import unittest
 import json
+import tempfile
 from pathlib import Path
 from work_type_intelligence_engine import (
     WTIEError, work_type_intelligence_engine, impact_analysis, approve_profile
 )
+from wtie_decision_ledger import LedgerError, append_decision, verify_ledger
 
 
 class TestWTIE(unittest.TestCase):
@@ -228,6 +230,50 @@ class TestWTIE(unittest.TestCase):
         })
         with self.assertRaises(WTIEError):
             approve_profile(proposal, "producer", "   ")
+
+
+    def test_decision_history_is_append_only_and_hash_chained(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "decisions.jsonl"
+            append_decision(path, project_id="P1", profile_id="WTIE-P1",
+                            version="1.0", event="PROPOSED",
+                            payload={"work_form": "SHORT_FILM"}, actor="system")
+            append_decision(path, project_id="P1", profile_id="WTIE-P1",
+                            version="1.0", event="APPROVED",
+                            payload={"decision_id": "D1"}, actor="producer")
+            append_decision(path, project_id="P1", profile_id="WTIE-P1",
+                            version="2.0", event="RECLASSIFIED",
+                            payload={"work_form": "SERIES"}, actor="producer")
+            result = verify_ledger(path)
+            self.assertTrue(result["valid"])
+            self.assertEqual(result["records"], 3)
+            lines = path.read_text(encoding="utf-8").splitlines()
+            self.assertEqual([json.loads(x)["version"] for x in lines], ["1.0", "1.0", "2.0"])
+
+    def test_decision_history_detects_tampering(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "decisions.jsonl"
+            append_decision(path, project_id="P1", profile_id="WTIE-P1",
+                            version="1.0", event="PROPOSED",
+                            payload={"work_form": "SHORT_FILM"}, actor="system")
+            record = json.loads(path.read_text(encoding="utf-8"))
+            record["payload"]["work_form"] = "FEATURE"
+            path.write_text(json.dumps(record) + chr(10), encoding="utf-8")
+            self.assertFalse(verify_ledger(path)["valid"])
+
+    def test_reclassification_requires_prior_version_and_new_version(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "decisions.jsonl"
+            with self.assertRaises(LedgerError):
+                append_decision(path, project_id="P1", profile_id="WTIE-P1",
+                                version="2.0", event="RECLASSIFIED",
+                                payload={}, actor="producer")
+            append_decision(path, project_id="P1", profile_id="WTIE-P1",
+                            version="1.0", event="PROPOSED", payload={}, actor="system")
+            with self.assertRaises(LedgerError):
+                append_decision(path, project_id="P1", profile_id="WTIE-P1",
+                                version="1.0", event="RECLASSIFIED",
+                                payload={}, actor="producer")
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
