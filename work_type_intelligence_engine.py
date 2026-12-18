@@ -30,6 +30,8 @@ DIMENSIONS = {
 MULTI_VALUE = {"purpose", "medium", "distribution", "deliverables"}
 CRITICAL = {"work_form", "purpose", "narrative"}
 HIERARCHY_NODES = {"PROJECT", "SEASON", "EPISODE", "SPECIAL", "SEQUENCE", "SCENE", "SHOT"}
+HIERARCHY_ORDER = {"PROJECT": 0, "SEASON": 1, "EPISODE": 2, "SPECIAL": 2,
+                   "SEQUENCE": 3, "SCENE": 4, "SHOT": 5}
 
 
 class WTIEError(ValueError):
@@ -38,6 +40,10 @@ class WTIEError(ValueError):
 
 def _values(value: Any, dimension: str) -> list[str]:
     values = value if isinstance(value, (list, tuple, set)) else [value]
+    if isinstance(values, set):
+        values = sorted(values)
+    if not values and dimension not in MULTI_VALUE:
+        raise WTIEError(f"{dimension}: at least one value is required")
     if not values and dimension in MULTI_VALUE:
         return ["UNKNOWN"] if dimension != "deliverables" else []
     normalized = []
@@ -78,6 +84,9 @@ def _hierarchy(work_form: str, narrative: list[str], brief: dict) -> list[str]:
             raise WTIEError("production_units contains an unsupported hierarchy node")
         if nodes[0] != "PROJECT" or len(nodes) != len(set(nodes)):
             raise WTIEError("hierarchy must start with PROJECT and contain no duplicate nodes")
+        order = [HIERARCHY_ORDER[x] for x in nodes]
+        if order != sorted(order):
+            raise WTIEError("hierarchy nodes must follow parent-to-child production order")
         # Keep invalid-but-representable structures so validation can return a
         # structured conflict instead of aborting before the caller sees it.
         if "SEASON" in nodes and work_form != "SERIES":
