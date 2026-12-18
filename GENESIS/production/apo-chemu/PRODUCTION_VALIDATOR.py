@@ -79,6 +79,15 @@ myths = [m for m in ["небо синее, потому что отражает"
 add("V03 сценарий EP003: структура и must-not-say", "FAIL" if (absent or myths) else "PASS",
     (f"нет секций: {absent}; " if absent else "") + (f"утверждены мифы: {myths}" if myths else "все секции на месте, мифы не утверждены"))
 
+# V12 — детская реплика EP003 не превращает расчётную оценку claim-003 в универсальный факт
+sc_v1 = read(BASE / "EPISODE_003_SCREENPLAY_v1.md")
+cue_v1 = read(BASE / "PILOT_003_AUDIO_CUE_SHEET.md")
+numeric_child_claim = "в шесть раз веселее красного" in sc_v1
+safe_wording = "Синий свет рассеивается заметнее красного!" in sc_v1
+cue_aligned = "Синий свет рассеивается заметнее красного!" in cue_v1
+add("V12 научная формулировка EP003", "PASS" if (sc_v1 and cue_v1 and not numeric_child_claim and safe_wording and cue_aligned) else "FAIL",
+    f"численная реплика снята: {not numeric_child_claim}; безопасная формулировка в сценарии: {safe_wording}; cue sheet синхронизирована: {cue_aligned}")
+
 # V04 — согласованность JSON эпизода с научной карточкой
 try:
     j3 = json.loads(read(BASE / "episodes/apo-chemu-003.json"))
