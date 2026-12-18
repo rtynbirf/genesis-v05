@@ -68,6 +68,7 @@ REQUIRED_PRODUCTS = {
         'EPISODE_003_SCIENCE_CARD.md',
         'EPISODE_003_SAFETY_CARD.md',
         'EPISODE_003_SCREENPLAY_v1.md',
+        'PILOT_003_AUDIO_CUE_SHEET.md',
     ],
 }
 
