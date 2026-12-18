@@ -21,7 +21,7 @@ main{max-width:1440px;margin:auto;padding:clamp(18px,3vw,44px)}header{display:fl
 <g id="vertices"><circle class="vertex" cx="180" cy="120" r="10"/><circle class="vertex" cx="370" cy="120" r="10"/><circle class="vertex" cx="470" cy="200" r="10"/><circle class="vertex" cx="280" cy="200" r="10"/><circle class="vertex" cx="180" cy="300" r="10"/><circle class="vertex" cx="280" cy="380" r="10"/><circle class="vertex" cx="470" cy="380" r="10"/></g>
 </svg></div>
 <div class="count-controls"><button class="count-btn" data-count="V"><span>Вершины</span><strong id="vCount">0 / 8</strong></button><button class="count-btn" data-count="E"><span>Рёбра</span><strong id="eCount">0 / 12</strong></button><button class="count-btn" data-count="F"><span>Грани</span><strong id="fCount">0 / 6</strong></button></div>
-<div class="progress" aria-label="Прогресс подсчёта"><span id="progress"></span></div>
+<div class="progress" role="progressbar" aria-label="Прогресс подсчёта" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progress"></span></div>
 <div class="shape-row"><button id="faceToggle" aria-pressed="true">Показать / скрыть грани</button><button id="reset">Начать заново</button></div>
 </section>
 <aside class="panel"><div class="eyebrow">Открытие</div><h2>Формула Эйлера</h2><div class="equation"><span class="slot" id="vEq">V</span><span>−</span><span class="slot" id="eEq">E</span><span>+</span><span class="slot" id="fEq">F</span><span>=</span><span class="result" id="answer">?</span></div>
@@ -50,7 +50,7 @@ $("solid").setAttribute("aria-label","Модель "+s.name+": "+s.V+" верш�
 $("vCount").textContent=counts.V+" / "+s.V;$("eCount").textContent=counts.E+" / "+s.E;$("fCount").textContent=counts.F+" / "+s.F;
 $("vEq").textContent=counts.V||"V";$("eEq").textContent=counts.E||"E";$("fEq").textContent=counts.F||"F";
 const done=counts.V===s.V&&counts.E===s.E&&counts.F===s.F;$("answer").textContent=done?(s.V-s.E+s.F):"?";
-$("progress").style.width=(100*(counts.V+counts.E+counts.F)/(s.V+s.E+s.F))+"%";
+const progress=Math.round(100*(counts.V+counts.E+counts.F)/(s.V+s.E+s.F));$("progress").style.width=progress+"%";$("progress").parentElement.setAttribute("aria-valuenow",String(progress));
 $("message").textContent=done?"Все элементы посчитаны: "+s.V+" − "+s.E+" + "+s.F+" = "+(s.V-s.E+s.F)+". Проверь, получилось ли 2.":"Посчитано: "+(counts.V+counts.E+counts.F)+" из "+(s.V+s.E+s.F)+". Продолжай исследование.";
 }
 document.querySelectorAll("[data-shape]").forEach(b=>b.addEventListener("click",()=>{current=b.dataset.shape;counts={V:0,E:0,F:0};document.querySelectorAll("[data-shape]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));$("rule").hidden=true;render()}));
