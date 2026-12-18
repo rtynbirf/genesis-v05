@@ -2,6 +2,8 @@
 # -*- coding: utf-8 -*-
 """WTIE v1.0 executable acceptance tests (stdlib unittest)."""
 import unittest
+import json
+from pathlib import Path
 from work_type_intelligence_engine import (
     WTIEError, work_type_intelligence_engine, impact_analysis, approve_profile
 )
@@ -109,6 +111,16 @@ class TestWTIE(unittest.TestCase):
         proposal = work_type_intelligence_engine({"work_form": "UNKNOWN"})
         with self.assertRaises(WTIEError):
             approve_profile(proposal, "producer", "DEC-002")
+
+    def test_current_production_profile_is_engine_derived_and_evidence_backed(self):
+        path = Path(__file__).parent / "GENESIS/production/apo-chemu/WORK_TYPE_PROFILE.json"
+        profile = json.loads(path.read_text(encoding="utf-8"))
+        result = work_type_intelligence_engine(profile["brief"], profile["evidence"])
+        self.assertEqual(result["status"], "READY_FOR_APPROVAL")
+        self.assertEqual(result["classification"], profile["expected_classification"])
+        self.assertEqual(profile["decision_state"], "PROPOSAL_NOT_APPROVED")
+        self.assertNotIn("SEASON", result["hierarchy"])
+        self.assertEqual(result["classification"]["medium"], ["UNKNOWN"])
 
     def test_confidence_range_validation(self):
         with self.assertRaises(WTIEError):
