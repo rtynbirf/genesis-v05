@@ -36,6 +36,8 @@ jobs:
         run: python AAPS/tools/validate_registry.py
       - name: Validate cycle contract inventory
         run: python AAPS/tools/validate_cycle_inventory.py
+      - name: Validate authored eight-cycle contract baseline
+        run: python AAPS/tools/validate_authored_cycle_contracts.py
       - name: Run AAPS unit tests
         env:
           AAPS_COMMONS_ROOT: /tmp/aaps-commons
