@@ -3,8 +3,8 @@
   "marketing_title_ru": "Куда пропали углы?",
   "series": "А ПОЧЕМУ?",
   "format": "animated_educational_episode",
-  "version": "1.0.0-g6-build",
-  "status": "g6_accepted",
+  "version": "1.0.0",
+  "status": "released",
   "canonical_subject": "soap_film_and_free_bubble_shape",
   "build": {
     "builder_script": "scripts/gen_ep001_final.py",
@@ -79,5 +79,12 @@
     "registry": "REGISTRY.md",
     "acceptance_report": "PILOT_001_G6_ACCEPTANCE.md"
   },
-  "release_blocked_until_all_required_approvals": true
+  "release_blocked_until_all_required_approvals": false,
+  "release": {
+    "tag": "ep001-v1.0.0",
+    "url": "https://github.com/rtynbirf/genesis-v05/releases/tag/ep001-v1.0.0",
+    "date": "2026-12-18",
+    "sha256_file": "assets/release/ep001/SHA256SUMS_release.txt",
+    "note": "релиз-фиксация по G7: тег, GitHub Release с бинарными активами, контрольные суммы, провенанс, приёмки приложены"
+  }
 }
