@@ -1,4 +1,4 @@
-name: AAPS manifest integrity
+name: AAPS manifest integrity and GENESIS adapter
 
 on:
   pull_request:
@@ -24,7 +24,28 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Run validator unit tests
+      - name: Run AAPS manifest validator tests
         run: python -m unittest discover -s AAPS/validation -p "test_*.py" -v
       - name: Validate repository manifests
         run: python AAPS/validation/validate_aaps_manifests.py
+      - name: Run GENESIS read-only adapter contract tests
+        run: python -m unittest discover -s AAPS/integrations/genesis -p "test_*.py" -v
+      - name: Execute adapter against the actual GENESIS manifest
+        run: |
+          python AAPS/integrations/genesis/read_only_adapter.py \
+            GENESIS/production/apo-chemu/PRODUCTION_PIPELINE.json \
+            --source-ref "$GITHUB_SHA" \
+            --output "$RUNNER_TEMP/aaps-genesis-observation.json"
+          python - "$RUNNER_TEMP/aaps-genesis-observation.json" <<'PY'
+          import json, sys
+          from pathlib import Path
+          observation = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+          assert observation["schema"] == "aaps.genesis-observation"
+          assert observation["schema_version"] == "0.1.0"
+          assert observation["observation_mode"] == "read_only"
+          assert observation["policy"]["no_source_mutations_performed"] is True
+          products = observation["products"]
+          assert len(products) == 3, f"expected 3 products, got {len(products)}"
+          assert all(len(product["gates"]) == 8 for product in products)
+          print("PASS: actual GENESIS manifest normalized into 3 products × 8 gates; read-only policy preserved")
+          PY
