@@ -146,11 +146,33 @@ def work_type_intelligence_engine(brief: dict, evidence: dict | None = None) -> 
     confidence = {}
     for dimension, records in evidence_map.items():
         explicit = brief.get("confidence", {}).get(dimension) if isinstance(brief.get("confidence", {}), dict) else None
-        if explicit is not None and (not isinstance(explicit, (int, float)) or not 0 <= explicit <= 1):
+        if explicit is not None and (isinstance(explicit, bool) or not isinstance(explicit, (int, float)) or not 0 <= explicit <= 1):
             raise WTIEError(f"confidence.{dimension} must be between 0 and 1")
         confidence[dimension] = float(explicit) if explicit is not None else (1.0 if records else 0.0)
 
     conflicts = []
+    # Evidence may carry an explicit normalized candidate value. Preserve
+    # disagreement as a reviewable record; never silently choose a source.
+    evidence_conflicts = []
+    for dimension, records in evidence_map.items():
+        declared = profile[dimension]
+        for record in records:
+            candidate = record.get("value")
+            if candidate is None:
+                continue
+            candidates = _values(candidate, dimension)
+            if candidates != declared:
+                evidence_conflicts.append({
+                    "code": "EVIDENCE_VALUE_DISAGREEMENT",
+                    "dimension": dimension,
+                    "declared_values": declared,
+                    "evidence_values": candidates,
+                    "source": record["source"],
+                    "timestamp": record.get("timestamp"),
+                    "severity": record.get("severity", "HIGH"),
+                    "resolution_owner": record.get("resolution_owner"),
+                })
+    conflicts.extend(evidence_conflicts)
     # Episode is a production unit, not an independent work-form substitute.
     if "EPISODE" in brief.get("production_units", []) and profile["work_form"][0] not in {"SERIES", "ANTHOLOGY", "SPECIAL"}:
         conflicts.append({"code": "EPISODE_WITHOUT_PARENT_WORK", "severity": "HIGH",
@@ -168,6 +190,24 @@ def work_type_intelligence_engine(brief: dict, evidence: dict | None = None) -> 
     status = "NEEDS_HUMAN_REVIEW" if conflicts or critical_unknowns else "READY_FOR_APPROVAL"
     production_branches = _production_branches(profile, hierarchy)
     artifacts = sorted({a for b in production_branches for a in b.get("artifacts", [])})
+    risks = []
+    if critical_unknowns:
+        risks.append({"code": "CRITICAL_CLASSIFICATION_UNKNOWN", "severity": "HIGH",
+                      "dimensions": critical_unknowns})
+    if evidence_conflicts:
+        risks.append({"code": "CONFLICTING_CLASSIFICATION_EVIDENCE", "severity": "HIGH",
+                      "count": len(evidence_conflicts)})
+    if "UNKNOWN" in profile["medium"] or "UNKNOWN" in profile["distribution"]:
+        risks.append({"code": "TECHNICAL_DELIVERY_UNRESOLVED", "severity": "MEDIUM"})
+    output_records = [
+        {"record_type": "WORK_TYPE_PROFILE", "status": "PROPOSED"},
+        {"record_type": "PRODUCTION_HIERARCHY", "status": "DERIVED"},
+        {"record_type": "PRODUCTION_BRANCH_MATRIX", "status": "DERIVED"},
+        {"record_type": "DELIVERABLE_MANIFEST", "status": "DERIVED"},
+        {"record_type": "CLASSIFICATION_EVIDENCE_RECORD", "status": "RECORDED"},
+        {"record_type": "CLASSIFICATION_DECISION_RECORD", "status": "PENDING_HUMAN_APPROVAL"},
+        {"record_type": "PROFILE_VALIDATION_REPORT", "status": "GENERATED"},
+    ]
     return {
         "schema": SCHEMA,
         "engine_id": "DEV-WTIE-001",
@@ -178,6 +218,8 @@ def work_type_intelligence_engine(brief: dict, evidence: dict | None = None) -> 
         "production_branches": production_branches,
         "required_artifacts": artifacts,
         "conflicts": conflicts,
+        "risks": risks,
+        "output_records": output_records,
         "critical_unknowns": critical_unknowns,
         "status": status,  # proposal only; never APPROVED
     }
@@ -221,8 +263,12 @@ def impact_analysis(previous: dict, proposed: dict) -> dict:
 
 def approve_profile(proposal: dict, approver: str, decision_id: str) -> dict:
     """Create an approval envelope; input proposal remains unchanged."""
-    if not isinstance(approver, str) or not approver.strip() or not decision_id:
-        raise WTIEError("approver and decision_id are required")
+    if not isinstance(proposal, dict):
+        raise WTIEError("proposal must be an object")
+    if not isinstance(approver, str) or not approver.strip():
+        raise WTIEError("approver is required")
+    if not isinstance(decision_id, str) or not decision_id.strip():
+        raise WTIEError("decision_id is required")
     if proposal.get("status") != "READY_FOR_APPROVAL":
         raise WTIEError("proposal is not ready for approval")
     result = deepcopy(proposal)
