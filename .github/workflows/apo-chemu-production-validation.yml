@@ -45,8 +45,10 @@ jobs:
           fi
       - name: Render motion-driven puppet animatic from canon character sheets
         run: |
-          python -m pip install Pillow
-          python3 GENESIS/production/apo-chemu/tools/ep002_puppet_renderer.py
+          python -m pip install Pillow pytest
+          python3 GENESIS/production/apo-chemu/tools/ep002_motion_engine.py --check
+          pytest -q GENESIS/production/apo-chemu/tests/test_ep002_puppet_renderer.py
+          python3 GENESIS/production/apo-chemu/tools/ep002_motion_engine.py --render
       - name: Upload EP002 motion render
         uses: actions/upload-artifact@v4
         with:
