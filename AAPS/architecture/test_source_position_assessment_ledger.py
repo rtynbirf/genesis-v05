@@ -72,6 +72,12 @@ class SourcePositionAssessmentTests(unittest.TestCase):
         self.assertEqual([x["source_position_id"] for x in stage_two],
                          [f"SRC-POS-{i:04d}" for i in range(31, 51)])
 
+
+    def test_stage_eight_character_batch(self):
+        stage_eight = [x for x in LEDGER if x["source_stage"] == 8]
+        self.assertEqual([x["source_position_id"] for x in stage_eight],
+                         [f"SRC-POS-{i:04d}" for i in range(171, 213)])
+
     def test_cross_cutting_batch_preserves_null_stage(self):
         cross = [x for x in LEDGER if x["source_number"] >= 1561]
         self.assertEqual([x["source_position_id"] for x in cross],
