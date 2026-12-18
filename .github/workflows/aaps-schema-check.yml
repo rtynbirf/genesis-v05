@@ -1,0 +1,27 @@
+name: AAPS schema check
+
+on:
+  pull_request:
+    paths:
+      - 'AAPS/specs/**'
+      - 'AAPS/packages/**'
+  push:
+    branches: [main, 'aaps/**']
+    paths:
+      - 'AAPS/specs/**'
+      - 'AAPS/packages/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  schema-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate Visual Contour schemas
+        run: python3 AAPS/specs/validate_schemas.py

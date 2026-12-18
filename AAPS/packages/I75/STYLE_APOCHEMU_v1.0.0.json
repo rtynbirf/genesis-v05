@@ -1,0 +1,28 @@
+{
+  "style_id": "STYLE_APOCHEMU",
+  "package_version": "1.0.0",
+  "status": "APPROVED",
+  "visual_language": {
+    "line": "Soft clean outlines, minimal harsh edges",
+    "form": "Rounded, child-friendly volumes",
+    "palette": ["#40E0D0", "#FFD700", "#9B59B6", "#2C3E50", "#F5F0E6", "#FF8C42"],
+    "light": "Soft diffuse, readable faces, no harsh noir contrast",
+    "materials": ["matte fabric", "soft wool", "gentle plastic (robot)"],
+    "stylization_degree": "stylized-realistic cartoon, preschool-safe"
+  },
+  "hard_prohibitions": [
+    "photoreal skin pores",
+    "horror distortion",
+    "weapon-like props",
+    "adult sexualization",
+    "flashing high-contrast strobe"
+  ],
+  "reference_board_asset_ids": [
+    "assets/model-sheets/MS_TIM_v1.png",
+    "assets/model-sheets/MS_MIRA_v1.png",
+    "assets/model-sheets/MS_BEEP_v1.png",
+    "assets/model-sheets/MS_PIXEL_v1.png",
+    "assets/model-sheets/MS_BUBLIK_v1.png"
+  ],
+  "approval": {"approved_by": "РШ-018", "approved_at": "2026-12-17"}
+}
