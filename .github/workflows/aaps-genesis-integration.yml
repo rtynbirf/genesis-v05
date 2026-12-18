@@ -32,6 +32,8 @@ jobs:
         run: python -m pip install -r AAPS/integrations/commons-requirements.txt
       - name: Install EP002 visual-render test dependency
         run: python -m pip install Pillow
+      - name: Validate 31-stage studio animation pipeline
+        run: python -m unittest AAPS/integrations/genesis/test_animation_pipeline_contract.py -v
       - name: Test GENESIS observation adapter and COMMONS bridge
         run: python -m unittest discover -s AAPS/integrations/genesis -p 'test_*.py' -v
       - name: Exercise pinned COMMONS runtime adapter
