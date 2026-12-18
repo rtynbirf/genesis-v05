@@ -98,3 +98,8 @@ PR #98 remains open and unmerged. No GENESIS production source, canonical charac
 ## Progress addendum — Stage 30 (2026-12-18)
 
 After the audit snapshot, Stage 30 motion-refinement positions SRC-POS-0669..0705 (37 positions) were added to the separate production-position assessment ledger. Current cumulative coverage is **213/1,585**: Stage 1 30, Stage 2 20, Stage 3 19, Stage 8 42, Stage 28 17, Stage 29 23, Stage 30 37 and cross-cutting 25; **1,372 remain**. This later batch does not alter the critique ledger's 215/215 coverage or the audit's historical 176/1,585 snapshot. See AAPS-MI-025 for the Stage 30 semantic assessment.
+
+
+## Regression finding and correction (2026-12-18)
+
+Workflow run [50360531577](https://github.com/rtynbirf/genesis-v05/actions/runs/50360531577) executed the validators successfully, including the strengthened critique-ledger provenance validator, and executed the regression suite. The suite exposed one stale assertion in the original Stage 1 source-position test: it assumed the entire append-only ledger would always contain exactly 30 records. With 213 valid assessments now present, the test failed even though the Stage 1 batch itself remained intact. The test was corrected at commit `c4ae3fdf56ccba8381437a71f2c59083834c70e9` to filter and assert only Stage 1 records. This is a test-scope correction, not a relaxation of validation. The corrected test has not yet been confirmed by a completed CI run; automated verification remains pending.
