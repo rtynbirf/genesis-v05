@@ -62,6 +62,7 @@ AAPS не является частью конкретного мультсер�
 | Artifact Ownership & Interface Contract Mapping (Wave 9) | [AAPS-MI-009](research/AAPS-MI-009_artifact_ownership_interface_contract_mapping.md) | Scoped GENESIS episode-001 artifact catalog with producer/consumer/custodian/approval boundaries; source provenance and unresolved AAPS cycle mappings retained |
 | Manifest Integrity & Provenance Validation (Wave 10) | [AAPS-MI-010](research/AAPS-MI-010_manifest_integrity_provenance_validation.md) | Duplicate dependency endpoint normalized without losing evidence classes; fail-closed graph/artifact/source validation; 10 regression tests and GitHub Actions CI passed on verified branch HEAD |
 | Clean-Checkout GENESIS Read-Only Integration Verification (Wave 11) | [AAPS-MI-011](research/AAPS-MI-011_clean_checkout_genesis_adapter_verification.md) | CI now runs the committed adapter tests and normalizes the actual GENESIS manifest; exact-head run pending |
+| COMMONS TaskGraph Read-Only Adapter (Wave 12) | [AAPS-MI-012](research/AAPS-MI-012_commons_taskgraph_readonly_adapter.md) | Pinned COMMONS TaskGraph integrated through dependency-only adapter; live graph contract tests and exact-head CI pending |
 
 ## Связь с существующей архитектурой
 
