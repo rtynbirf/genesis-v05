@@ -23,6 +23,45 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.12'
+      - name: Test dependency-aware production readiness adapter
+        run: |
+          cd GENESIS/production/apo-chemu/tools
+          PYTHONPATH=. python3 -m unittest discover -s ../tests -p 'test_production_readiness.py' -v
+      - name: Derive machine-readable production readiness plan
+        run: |
+          python3 GENESIS/production/apo-chemu/tools/production_readiness.py \
+            GENESIS/production/apo-chemu/PRODUCTION_PIPELINE.json \
+            --output /tmp/production-readiness.json
+          python3 -m json.tool /tmp/production-readiness.json > /dev/null
+      - name: Test EP002 animatic timeline and media validator
+        run: |
+          cd GENESIS/production/apo-chemu/tools
+          PYTHONPATH=. python3 -m unittest discover -s ../tests -p 'test_ep002_animatic_validator.py' -v
+      - name: Validate EP002 animatic timeline and report media blockers
+        run: |
+          python3 GENESIS/production/apo-chemu/tools/ep002_animatic_validator.py \
+            --root GENESIS/production/apo-chemu \
+            --report /tmp/ep002-animatic-validation.json
+          python3 -m json.tool /tmp/ep002-animatic-validation.json
+      - name: Install FFmpeg and SVG renderer
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python3 -m pip install cairosvg
+      - name: Build EP002 scene 01 animatic and verify MP4
+        run: |
+          python3 GENESIS/production/apo-chemu/tools/build_ep002_scene01_animatic.py \
+            --output /tmp/ep002_scene01_animatic_v001.mp4 \
+            --report /tmp/ep002_scene01_animatic_v001_ffprobe.json
+      - name: Upload scene 01 animatic and FFprobe report
+        uses: actions/upload-artifact@v4
+        with:
+          name: ep002-scene01-animatic-v001
+          path: |
+            /tmp/ep002_scene01_animatic_v001.mp4
+            /tmp/ep002_scene01_animatic_v001_ffprobe.json
+          if-no-files-found: error
+          retention-days: 30
       - name: Validate production artifacts and roadmap metrics
         run: python3 GENESIS/production/apo-chemu/PRODUCTION_VALIDATOR.py
       - name: Validate gate evidence without requiring release completion

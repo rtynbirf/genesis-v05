@@ -1,0 +1,38 @@
+name: EP002 Scene 01 Animatic
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - integration/animation-industry-practices-runtime-2026-12-18
+    paths:
+      - 'GENESIS/production/apo-chemu/assets/audio/ep002/**'
+      - 'GENESIS/production/apo-chemu/assets/visual/ep002/**'
+      - 'GENESIS/production/apo-chemu/tools/build_ep002_scene01_animatic.py'
+      - '.github/workflows/ep002-scene01-animatic.yml'
+permissions:
+  contents: read
+actions: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: FedericoCarboni/setup-ffmpeg@v3
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install SVG renderer
+        run: python -m pip install cairosvg
+      - name: Build scene 01 animatic and verify with FFprobe
+        run: |
+          python GENESIS/production/apo-chemu/tools/build_ep002_scene01_animatic.py \
+            --output /tmp/ep002_scene01_animatic_v001.mp4 \
+            --report /tmp/ep002_scene01_animatic_v001_ffprobe.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ep002-scene01-animatic-v001
+          path: |
+            /tmp/ep002_scene01_animatic_v001.mp4
+            /tmp/ep002_scene01_animatic_v001_ffprobe.json
+          if-no-files-found: error
+          retention-days: 30

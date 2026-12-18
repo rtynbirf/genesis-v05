@@ -58,3 +58,15 @@ python3 validate_pipeline.py
 
 ## Связь с эпизодными паспортами
 episodes/apo-chemu-00x.json остаются машинными паспортами эпизодов (утверждения, deliverables, safety-флаги); pipeline.json — машинный статус ворот всего конвейера. Оба файла проверяются валидатором на согласованность путей и существование.
+
+## Dependency-aware readiness integration (2026-12-18)
+
+The existing GENESIS G0–G7 manifest remains the sole owner of project gate statuses. CI additionally runs `tools/production_readiness.py` to derive a machine-readable dependency plan from that manifest. The adapter reports upstream blockers, technical gate state, evidence references, and whether a human sign-off record exists. It does not edit the manifest, invent timing, dispatch production work, or convert technical PASS into approval.
+
+Run:
+```bash
+PYTHONPATH=GENESIS/production/apo-chemu/tools python3 -m unittest discover -s GENESIS/production/apo-chemu/tests -p 'test_production_readiness.py' -v
+python3 GENESIS/production/apo-chemu/tools/production_readiness.py GENESIS/production/apo-chemu/PRODUCTION_PIPELINE.json --output /tmp/production-readiness.json
+```
+
+This is the first executable integration seam, not a claim that the full autonomous AAPS production orchestrator is deployed. Durable execution, scheduling, DCC/render dispatch, perceptual review and final human approvals remain gated on verified source contracts and donor integrations.
