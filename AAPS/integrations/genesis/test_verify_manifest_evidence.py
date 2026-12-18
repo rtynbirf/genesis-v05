@@ -61,6 +61,25 @@ class EvidenceAuditTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             audit(self.manifest, self.root)
 
+    def test_rejects_non_object_manifest_root(self):
+        self.manifest.write_text("[]", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "root must be an object"):
+            audit(self.manifest, self.root)
+
+    def test_rejects_non_string_product_ids(self):
+        data = manifest([])
+        data["products"] = {"p1": data["products"]["p1"], 7: data["products"]["p1"]}
+        self.write_manifest(data)
+        with self.assertRaisesRegex(ValueError, "product IDs must be non-empty strings"):
+            audit(self.manifest, self.root)
+
+    def test_rejects_blank_product_ids(self):
+        data = manifest([])
+        data["products"] = {" ": data["products"]["p1"]}
+        self.write_manifest(data)
+        with self.assertRaisesRegex(ValueError, "product IDs must be non-empty strings"):
+            audit(self.manifest, self.root)
+
     def test_rejects_manifest_outside_root(self):
         with tempfile.TemporaryDirectory() as outside:
             foreign = Path(outside) / "pipeline.json"
