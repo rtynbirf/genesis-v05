@@ -144,7 +144,7 @@ test('screen interactions update counts, equation, shape and reset state', () =>
       return [];
     }
   };
-  const script = html.match(/<script>([\\s\\S]*?)<\\/script>/i);
+  const script = html.match(/<script>([\s\S]*?)<\/script>/i);
   assert.ok(script, 'inline interaction script exists');
   vm.runInNewContext(script[1], { document });
   assert.equal(elements.get('vCount').textContent, '0 / 8');
