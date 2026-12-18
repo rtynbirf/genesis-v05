@@ -1,6 +1,6 @@
 {
   "schema": "genesis-production-pipeline",
-  "version": "1.8",
+  "version": "1.9",
   "updated": "2026-12-18",
   "channel": "А ПОЧЕМУ?",
   "tz": "PRODUCTION_TZ_ADDENDUM_v1_1.md",
@@ -243,9 +243,18 @@
           "note": "техническая сборка G6 выполнена механизмом (мастер 16:9 + производные 9:16 из одного оригинала + субтитры + стемы + QC; РШ-022/РШ-024): приёмочная батарея 12/12 PASS, независимые QC звука/картинки PASS, реальный просмотр video-understand — все 8 сцен + карта серии, 0 вспышек; замечания неблокирующие зафиксированы честно; человеческая приёмка — sign-off мастера по мандату владельца"
         },
         "G7": {
-          "status": "NOT_STARTED",
-          "evidence": [],
-          "note": "релиз-фиксация не начиналась"
+          "status": "PASS",
+          "date": "2026-12-18",
+          "who": "полимат-агент (мандат хозяина, release_producer)",
+          "evidence": [
+            "PILOT_002_RELEASE_MANIFEST.json",
+            "PILOT_002_RELEASE_PACK.md",
+            "assets/release/ep002/SHA256SUMS_release.txt",
+            "ROADMAP_v1.1.md",
+            "DECISIONS_LOG.md"
+          ],
+          "signoff": null,
+          "note": "релиз-фиксация EP002 v1.0.0: манифест с проверенными deliverables (противоречие «animatic: not_created» устранено фактом), SHA256SUMS_release.txt (17 артефактов), GitHub Release ep002-v1.0.0, ROADMAP 20/24 (83.33%), released_episodes 2"
         }
       }
     },
@@ -332,11 +341,11 @@
   "progress_snapshot": {
     "source": "products[*].gates",
     "total_gates": 24,
-    "passed": 19,
+    "passed": 20,
     "blocked": 0,
-    "not_started": 5,
-    "gate_coverage_pct": 79.17,
-    "released_episodes": 1,
+    "not_started": 4,
+    "gate_coverage_pct": 83.33,
+    "released_episodes": 2,
     "calculated_from_statuses": true,
     "meaning": "gate coverage only; not percentage of completed video or release readiness"
   }
