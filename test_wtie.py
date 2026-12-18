@@ -1,0 +1,129 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""WTIE v1.0 executable acceptance tests (stdlib unittest)."""
+import unittest
+from work_type_intelligence_engine import (
+    WTIEError, work_type_intelligence_engine, impact_analysis, approve_profile
+)
+
+
+class TestWTIE(unittest.TestCase):
+    def setUp(self):
+        self.brief = {
+            "work_form": "SERIES",
+            "purpose": ["EDUCATION", "ENTERTAINMENT"],
+            "narrative": "EPISODIC",
+            "medium": "3D",
+            "distribution": ["STREAMING", "WEB"],
+            "deliverables": ["MAIN_RELEASE", "TRAILER"],
+            "seasonal": True,
+        }
+        self.evidence = {
+            "work_form": [{"source": "approved-project-brief", "quote": "series"}],
+            "purpose": [{"source": "learning-design-brief", "quote": "educational entertainment"}],
+            "narrative": [{"source": "series-outline", "quote": "episodes"}],
+        }
+
+    def test_series_multidimensional_profile(self):
+        result = work_type_intelligence_engine(self.brief, self.evidence)
+        self.assertEqual(result["status"], "READY_FOR_APPROVAL")
+        self.assertEqual(result["classification"]["purpose"], ["EDUCATION", "ENTERTAINMENT"])
+        self.assertEqual(result["hierarchy"], ["PROJECT", "SEASON", "EPISODE", "SEQUENCE", "SCENE", "SHOT"])
+        self.assertIn("SERIES_BIBLE", result["required_artifacts"])
+        self.assertIn("LEARNING_OBJECTIVES", result["required_artifacts"])
+
+    def test_unknown_critical_fields_are_not_guessed(self):
+        result = work_type_intelligence_engine({"work_form": "UNKNOWN"})
+        self.assertEqual(result["status"], "NEEDS_HUMAN_REVIEW")
+        self.assertIn("purpose", result["critical_unknowns"])
+        self.assertEqual(result["classification"]["medium"], ["UNKNOWN"])
+
+    def test_feature_does_not_get_episode_or_season(self):
+        result = work_type_intelligence_engine({
+            "work_form": "FEATURE", "purpose": "ENTERTAINMENT",
+            "narrative": "LINEAR", "medium": "3D"
+        })
+        self.assertEqual(result["hierarchy"], ["PROJECT", "SEQUENCE", "SCENE", "SHOT"])
+        self.assertNotIn("EPISODE", result["hierarchy"])
+        self.assertNotIn("SEASON", result["hierarchy"])
+
+    def test_episode_without_parent_conflict(self):
+        result = work_type_intelligence_engine({
+            "work_form": "SHORT_FILM", "purpose": "ENTERTAINMENT",
+            "narrative": "LINEAR", "production_units": ["PROJECT", "EPISODE"]
+        })
+        self.assertEqual(result["status"], "NEEDS_HUMAN_REVIEW")
+        self.assertEqual(result["conflicts"][0]["code"], "EPISODE_WITHOUT_PARENT_WORK")
+
+    def test_trailer_is_deliverable_not_work_form(self):
+        result = work_type_intelligence_engine({
+            "work_form": "SHORT_FILM", "purpose": "ADVERTISING",
+            "narrative": "LINEAR", "deliverables": ["TRAILER"]
+        })
+        self.assertEqual(result["classification"]["work_form"], ["SHORT_FILM"])
+        self.assertEqual(result["classification"]["deliverables"], ["TRAILER"])
+
+    def test_multiple_primary_forms_flagged(self):
+        result = work_type_intelligence_engine({
+            "work_form": ["FEATURE", "SERIES"], "purpose": "ENTERTAINMENT",
+            "narrative": "HYBRID"
+        })
+        self.assertEqual(result["status"], "NEEDS_HUMAN_REVIEW")
+        self.assertIn("MULTIPLE_PRIMARY_WORK_FORMS", [c["code"] for c in result["conflicts"]])
+
+    def test_invalid_category_rejected(self):
+        with self.assertRaises(WTIEError):
+            work_type_intelligence_engine({"work_form": "PODCAST"})
+
+    def test_evidence_required_to_claim_confidence(self):
+        result = work_type_intelligence_engine({
+            "work_form": "FEATURE", "purpose": "ENTERTAINMENT", "narrative": "LINEAR"
+        })
+        self.assertEqual(result["confidence"]["work_form"], 0.0)
+        self.assertEqual(result["status"], "READY_FOR_APPROVAL")
+
+    def test_reclassification_impact_is_non_destructive(self):
+        old = work_type_intelligence_engine({
+            "work_form": "SHORT_FILM", "purpose": "ENTERTAINMENT", "narrative": "LINEAR"
+        })
+        new = work_type_intelligence_engine({
+            "work_form": "SERIES", "purpose": "ENTERTAINMENT", "narrative": "EPISODIC"
+        })
+        old_copy = repr(old)
+        report = impact_analysis(old, new)
+        self.assertIn("work_form", report["changed_dimensions"])
+        self.assertTrue(report["hierarchy_changed"])
+        self.assertTrue(report["approval_required"])
+        self.assertFalse(report["history_mutated"])
+        self.assertEqual(repr(old), old_copy)
+
+    def test_approval_is_explicit_and_immutable(self):
+        proposal = work_type_intelligence_engine({
+            "work_form": "FEATURE", "purpose": "ENTERTAINMENT", "narrative": "LINEAR"
+        })
+        approved = approve_profile(proposal, "producer", "DEC-001")
+        self.assertEqual(approved["status"], "APPROVED")
+        self.assertEqual(proposal["status"], "READY_FOR_APPROVAL")
+
+    def test_cannot_approve_unresolved_proposal(self):
+        proposal = work_type_intelligence_engine({"work_form": "UNKNOWN"})
+        with self.assertRaises(WTIEError):
+            approve_profile(proposal, "producer", "DEC-002")
+
+    def test_confidence_range_validation(self):
+        with self.assertRaises(WTIEError):
+            work_type_intelligence_engine({
+                "work_form": "FEATURE", "purpose": "ENTERTAINMENT",
+                "narrative": "LINEAR", "confidence": {"work_form": 1.5}
+            })
+
+    def test_hierarchy_validation(self):
+        with self.assertRaises(WTIEError):
+            work_type_intelligence_engine({
+                "work_form": "FEATURE", "purpose": "ENTERTAINMENT",
+                "narrative": "LINEAR", "production_units": ["SEASON", "EPISODE"]
+            })
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
