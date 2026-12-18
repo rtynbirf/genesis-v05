@@ -27,6 +27,11 @@ def normalize_pipeline(data: dict[str, Any], *, source_ref: str) -> dict[str, An
         raise AdapterError("pipeline root must be an object")
     if data.get("schema") != "genesis-production-pipeline":
         raise AdapterError("unsupported source schema")
+    if not isinstance(source_ref, str) or not source_ref.strip():
+        raise AdapterError("source_ref must be a non-empty string")
+    rules = data.get("rules", [])
+    if not isinstance(rules, list) or not all(isinstance(item, str) and item.strip() for item in rules):
+        raise AdapterError("rules must be a list of non-empty strings")
     products = data.get("products")
     if not isinstance(products, dict) or not products:
         raise AdapterError("products must be a non-empty object")
@@ -36,9 +41,16 @@ def normalize_pipeline(data: dict[str, Any], *, source_ref: str) -> dict[str, An
         product = products[product_id]
         if not isinstance(product, dict):
             raise AdapterError(f"{product_id}: product must be an object")
+        for field in ("title", "tz_code"):
+            value = product.get(field)
+            if value is not None and not isinstance(value, str):
+                raise AdapterError(f"{product_id}: {field} must be string or null")
         gates = product.get("gates")
         if not isinstance(gates, dict):
             raise AdapterError(f"{product_id}: gates must be an object")
+        unknown_gates = set(gates) - set(GATES)
+        if unknown_gates:
+            raise AdapterError(f"{product_id}: unknown gates {sorted(unknown_gates)!r}")
 
         normalized_gates = []
         for gate_id in GATES:
@@ -46,7 +58,7 @@ def normalize_pipeline(data: dict[str, Any], *, source_ref: str) -> dict[str, An
             if not isinstance(gate, dict):
                 raise AdapterError(f"{product_id}/{gate_id}: missing gate object")
             status = gate.get("status")
-            if status not in VALID_STATUSES:
+            if not isinstance(status, str) or status not in VALID_STATUSES:
                 raise AdapterError(f"{product_id}/{gate_id}: invalid status {status!r}")
             evidence = gate.get("evidence", [])
             if not isinstance(evidence, list) or not all(
@@ -56,6 +68,10 @@ def normalize_pipeline(data: dict[str, Any], *, source_ref: str) -> dict[str, An
             signoff = gate.get("signoff")
             if signoff is not None and not isinstance(signoff, str):
                 raise AdapterError(f"{product_id}/{gate_id}: signoff must be string or null")
+            for field in ("date", "who", "note"):
+                value = gate.get(field)
+                if value is not None and not isinstance(value, str):
+                    raise AdapterError(f"{product_id}/{gate_id}: {field} must be string or null")
 
             normalized_gates.append({
                 "gate_id": gate_id,
@@ -88,7 +104,7 @@ def normalize_pipeline(data: dict[str, Any], *, source_ref: str) -> dict[str, An
                 "roadmap": data.get("roadmap"),
                 "gates_doc": data.get("gates_doc"),
                 "validator": data.get("validator"),
-                "rules": list(data.get("rules", [])),
+                "rules": list(rules),
             },
             "ref": source_ref,
         },
