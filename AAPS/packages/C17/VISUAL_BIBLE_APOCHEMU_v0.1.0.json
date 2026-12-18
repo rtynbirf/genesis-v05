@@ -1,0 +1,32 @@
+{
+  "bible_version": "0.1.0",
+  "status": "DRAFT",
+  "dependencies": {
+    "character_packages": [
+      {"character_id": "CHAR_TIM", "package_version": "1.0.0"},
+      {"character_id": "CHAR_MIRA", "package_version": "1.0.0"},
+      {"character_id": "CHAR_BEEP", "package_version": "1.0.0"},
+      {"character_id": "CHAR_PIXEL", "package_version": "1.0.0"},
+      {"character_id": "CHAR_BUBLIK", "package_version": "1.0.0"}
+    ],
+    "style_package": {"style_id": "STYLE_APOCHEMU", "package_version": "1.0.0"}
+  },
+  "assets": [
+    {"asset_id": "MS_TIM_v1", "status": "Approved", "source_cycle": "G3"},
+    {"asset_id": "MS_MIRA_v1", "status": "Approved", "source_cycle": "G3"},
+    {"asset_id": "MS_BEEP_v1", "status": "Approved", "source_cycle": "G3"},
+    {"asset_id": "MS_PIXEL_v1", "status": "Approved", "source_cycle": "G3"},
+    {"asset_id": "MS_BUBLIK_v1", "status": "Approved", "source_cycle": "G3"}
+  ],
+  "human_readable_uri": "GENESIS/production/apo-chemu/VISUAL_BIBLE.md",
+  "machine_readable_uri": "AAPS/packages/C17/VISUAL_BIBLE_APOCHEMU_v0.1.0.json",
+  "rules_provenance": [
+    {
+      "rule_id": "RSH-018",
+      "source": "CHARACTER_BIBLE.md",
+      "version": "1.0.1",
+      "author": "host mandate",
+      "reason": "Model sheets promoted to CANON"
+    }
+  ]
+}
