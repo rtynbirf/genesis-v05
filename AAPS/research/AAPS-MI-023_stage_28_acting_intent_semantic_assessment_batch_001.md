@@ -83,3 +83,8 @@ AAPS ACT-020/MO-013/FE-014/CA-019 описывают исследователь�
 
 ---
 **Authority boundary:** this batch does not approve an acting concept, implement CAB/MBP, create a rig or authorize production execution.
+
+
+## Progress addendum (2026-12-18)
+
+Stage 29 key-pose/blocking positions SRC-POS-0646..0668 have now been assessed (23 records). The cumulative ledger is 176/1,585, with 1,409 remaining. Existing GENESIS storyboard/composition/silhouette/review ownership is reused; MO-013 MBP owns proposed key-pose/timing/spacing fields. The current animatic is not treated as a character blocking playblast. See [AAPS-MI-024](AAPS-MI-024_stage_29_key_pose_blocking_semantic_assessment_batch_001.md).
