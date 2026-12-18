@@ -32,6 +32,8 @@ class ReadinessTests(unittest.TestCase):
 
     def test_rejects_pass_after_skipped_gate(self):
         data = manifest()
+        data["products"]["ep"]["gates"]["G0"]["status"] = "NOT_STARTED"
+        data["products"]["ep"]["gates"]["G0"]["evidence"] = []
         data["products"]["ep"]["gates"]["G1"]["status"] = "PASS"
         data["products"]["ep"]["gates"]["G1"]["evidence"] = ["evidence/G1.md"]
         with self.assertRaises(ContractError):
