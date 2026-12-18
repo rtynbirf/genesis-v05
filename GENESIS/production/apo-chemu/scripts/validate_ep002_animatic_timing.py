@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 EDL = ROOT / "PILOT_002_ANIMATIC_TIMING.md"
 CUES = ROOT / "PILOT_002_AUDIO_CUE_SHEET.md"
-ROW = re.compile(r"^\|\s*(\d{2}[A-Z]{1,2})\s*\|\s*(\d{2}:\d{2})\s*\|\s*(\d{2}:\d{2})\s*\|\s*(\d+)\s*\|(.+)$")
+ROW = re.compile(r"^\|\s*(ID\d{2}|\d{2}[A-Z]{1,2})\s*\|\s*(\d{2}:\d{2})\s*\|\s*(\d{2}:\d{2})\s*\|\s*(\d+)\s*\|(.+)$")
 CUE = re.compile(r"v(\d{2})")
 CUE_ROW = re.compile(r"\|\s*v(\d{2})_[^|]+\|\s*(\d+)\s*\|")
 
