@@ -87,7 +87,7 @@
 | P0 | EP001 G6 | Мастер, производные, SRT и QC-отчёт существуют; G6 BLOCKED | Получить внешний просмотр и три sign-off; замечания фиксировать, не обходить | G6 PASS только по подписанным доказательствам |
 | P0 | EP002 G5 | G0–G4 PASS; EDL/shot-level timing разрабатывается в открытом PR #52 | Проверить PR #52 и тесты; не считать до merge и CI | EDL + детерминированная проверка + аниматик-файл и G5 review |
 | P1 | EP002 G4 integration | Звуковые исходники и cue sheet существуют; PR #53/#54 открыты | Свести премикс, реплики, SFX и джингл; сверить длительность с EDL | Полный premix, stem map, no-clipping/loudness QC, лицензии |
-| P1 | EP003 G4 | Научная карточка, safety и сценарий есть; музыка имеет scratch-demo | Завершить cue sheet, реплики, SFX и синхронный аудиотрек | Воспроизводимый audio package + review |
+| P1 | EP003 G4 | Cue sheet v1 создана; мелодия scratch-demo есть; диалоги/SFX/premix отсутствуют | Создать и проверить дубляж, SFX, stems и premix; научно проверить текст песни | Воспроизводимый audio package + QC + human review |
 | P1 | EP003 G5 | Тайминг/аниматик не подтверждены в pipeline | После G4 собрать shot-level EDL и scratch animatic | Воспроизводимый файл, тесты mute/audio/pause/mobile |
 | P2 | Все эпизоды G6/G7 | Не пройдены | Не начинать публикацию до закрытия ворот | Release package + человеческая приёмка + SHA |
 
