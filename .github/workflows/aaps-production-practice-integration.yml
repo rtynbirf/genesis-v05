@@ -1,0 +1,68 @@
+name: AAPS production practice integration contract
+on:
+  pull_request:
+    paths:
+      - 'AAPS/architecture/PRODUCTION_PRACTICE_INTEGRATION_v0.1.0.md'
+      - 'AAPS/registry/validate_production_practice_integration.py'
+      - 'AAPS/registry/test_production_practice_integration.py'
+      - 'AAPS/integrations/genesis/build_production_workplan.py'
+      - 'AAPS/integrations/genesis/test_build_production_workplan.py'
+      - 'AAPS/integrations/genesis/build_ep002_animatic.py'
+      - '.github/workflows/aaps-production-practice-integration.yml'
+      - 'GENESIS/production/apo-chemu/PRODUCTION_PIPELINE.json'
+      - 'GENESIS/production/apo-chemu/PILOT_002_RELEASE_MANIFEST.json'
+  push:
+    branches: [main]
+    paths:
+      - 'AAPS/architecture/PRODUCTION_PRACTICE_INTEGRATION_v0.1.0.md'
+      - 'AAPS/registry/validate_production_practice_integration.py'
+      - 'AAPS/registry/test_production_practice_integration.py'
+      - 'AAPS/integrations/genesis/build_production_workplan.py'
+      - 'AAPS/integrations/genesis/test_build_production_workplan.py'
+      - 'AAPS/integrations/genesis/build_ep002_animatic.py'
+      - '.github/workflows/aaps-production-practice-integration.yml'
+      - 'GENESIS/production/apo-chemu/PRODUCTION_PIPELINE.json'
+      - 'GENESIS/production/apo-chemu/PILOT_002_RELEASE_MANIFEST.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Install FFmpeg and Pillow for EP002 render
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+          python -m pip install Pillow
+      - name: Validate practice contract
+        run: python AAPS/registry/validate_production_practice_integration.py
+      - name: Run contract regression tests
+        run: python -m unittest discover -s AAPS/registry -p 'test_production_practice_integration.py' -v
+      - name: Run production workplan regression tests
+        run: python -m unittest discover -s AAPS/integrations/genesis -p 'test_build_production_workplan.py' -v
+      - name: Render EP002 audiovisual animatic from GENESIS assets
+        run: python AAPS/integrations/genesis/build_ep002_animatic.py
+      - name: Upload EP002 audiovisual animatic and QC
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ep002-audiovisual-animatic
+          path: |
+            GENESIS/production/apo-chemu/assets/video/ep002/ep002_animatic_v1.mp4
+            GENESIS/production/apo-chemu/assets/video/ep002/ep002_animatic_audio_v1.wav
+            GENESIS/production/apo-chemu/assets/video/ep002/ep002_captions_ru_v1.srt
+            GENESIS/production/apo-chemu/assets/video/ep002/ep002_animatic_qc.json
+          if-no-files-found: error
+          retention-days: 30
+      - name: Build current EP002 workplan from authoritative manifests
+        run: |
+          python AAPS/integrations/genesis/build_production_workplan.py \
+            --pipeline GENESIS/production/apo-chemu/PRODUCTION_PIPELINE.json \
+            --release-manifest GENESIS/production/apo-chemu/PILOT_002_RELEASE_MANIFEST.json \
+            --product-id apo-chemu-002 \
+            --output /tmp/ep002-production-workplan.json
+          cat /tmp/ep002-production-workplan.json

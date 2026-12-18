@@ -27,6 +27,10 @@ AAPS не является частью конкретного мультсер�
 | Evidence-Labelled Capability Reuse & Gap Disposition | [MI-012](research/AAPS-MI-012_evidence_labelled_capability_reuse_and_gap_disposition.md) · [machine-readable map](architecture/ecosystem_capability_reuse_map.v0.1.0.json) | Existing owners and no-duplicate boundaries mapped across GENESIS, COMMONS, POLYMATH OS, SINGULYAR and AAPS; new engines deferred until a verified gap exists |
 | SINGULYAR Human-Intent Adapter | [adapter](integrations/singulyar_intent_adapter.py) · [tests](integrations/test_singulyar_intent_adapter.py) · [workflow](../.github/workflows/aaps-singulyar-integration.yml) | Reuses SINGULYAR Contracts V1 envelope semantics for AAPS human-review requests; decisions are immutable, reviewer-bound, and cannot trigger transport or release |
 
+## Production practice integration baseline
+
+[PRODUCTION_PRACTICE_INTEGRATION_v0.1.0.md](architecture/PRODUCTION_PRACTICE_INTEGRATION_v0.1.0.md) maps industry-proven practices to existing source owners and AAPS adapters: story, visual development, layout, animation, world continuity, FX, audio, editorial, rendering, publishing, dependency planning, durable execution, evidence and human approvals. It enforces reuse-before-build, fail-closed evidence, exact-version approvals and source-owned verdicts. Contract validator/tests: [validate_production_practice_integration.py](registry/validate_production_practice_integration.py), [tests](registry/test_production_practice_integration.py), [CI](../.github/workflows/aaps-production-practice-integration.yml). This is an integration contract; unconnected external execution backends remain explicitly NOT ACTIVE.
+
 ## Cycle ↔ Artifact Coverage (MI-017)
 
 [Машинно-читаемая сводная карта EP001–EP003](architecture/cycle_artifact_coverage.v0.1.0.json) · [валидатор](registry/validate_cycle_artifact_coverage.py) · [регрессионные тесты](registry/test_cycle_artifact_coverage.py). Сводит MI-014/MI-015, отдельно показывает подтверждённые candidate mappings, пробелы в охваченных источниках и конфликты; NAR-022/AU-015/PROD-024 остаются исследовательскими доменами, а не переименовываются в циклы MCR. Проверка включена в `aaps-cycle-registry.yml`.
@@ -117,3 +121,10 @@ AAPS не является частью конкретного мультсер�
 ## Правило обновления
 
 Каждый новый исследовательский этап фиксируется отдельным документом с датой, вопросом, источниками, уровнем доказательности, ограничениями, последствиями для AAPS и статусом предложений. После записи проверяется содержимое файла в GitHub. Нельзя заявлять о коммите или валидации без подтверждения GitHub.
+
+The GENESIS integration also includes a manifest-driven production workplan builder: [build_production_workplan.py](integrations/genesis/build_production_workplan.py). It reads the authoritative pipeline and episode release manifest, emits a hash-bound task proposal for pending human approvals and missing deliverables, and fails closed on unknown products/gates. It does not execute DCC/render/audio jobs or alter gate verdicts. The dedicated CI runs its regression tests and builds the current EP002 workplan from the real manifests.
+
+
+### EP002 executable audiovisual animatic
+
+[AAPS EP002 renderer](integrations/genesis/build_ep002_animatic.py) consumes the GENESIS-owned EP002 dialogue WAVs and cue sheet, builds a 9-scene 25 fps editorial animatic, mixes the 30 recorded scratch lines with available episode ambience/SFX and series jingle, writes Russian SRT captions, and runs ffprobe duration/stream QC. The renderer is wired into the existing GENESIS production-validation workflow and the AAPS contract workflow; the MP4/audio/SRT/QC are uploaded as the `ep002-audiovisual-animatic` Actions artifact. This is a timed editorial animatic with designed scene cards and restrained camera movement, **not** final character animation or a release master. GENESIS G5/G6/G7 and human sign-offs remain authoritative and unchanged.
