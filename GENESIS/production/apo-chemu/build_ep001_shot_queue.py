@@ -19,7 +19,7 @@ def parse():
         n=int(cells[0]); tm=re.fullmatch(r"(\d+):(\d{2})–(\d+):(\d{2})",cells[2])
         if not tm: raise ValueError(f"shot {n}: invalid timecode {cells[2]!r}")
         a=int(tm[1])*60+int(tm[2]); b=int(tm[3])*60+int(tm[4])
-        rows.append({"shot_id":f"EP001-S{n:02d}","number":n,"scene":int(re.match(r"\\d+",cells[1]).group()),"start_seconds":a,"end_seconds":b,"duration_frames":(b-a)*FPS,"framing":cells[3],"action":cells[4],"dialogue":cells[5],"sfx":cells[6],"wardrobe":cells[7],"notes":cells[8]})
+        rows.append({"shot_id":f"EP001-S{n:02d}","number":n,"scene":int(re.match(r"\d+",cells[1]).group()),"start_seconds":a,"end_seconds":b,"duration_frames":(b-a)*FPS,"framing":cells[3],"action":cells[4],"dialogue":cells[5],"sfx":cells[6],"wardrobe":cells[7],"notes":cells[8]})
     return rows
 
 def validate(rows):
