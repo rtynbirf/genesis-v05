@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.invalid/aaps/target-production-cycle.schema.json",
+  "$id": "https://github.com/rtynbirf/genesis-v05/blob/main/AAPS/architecture/target_production_cycle.schema.v0.1.0.json",
   "title": "AAPS Target Production Cycle Blueprint",
   "type": "object",
   "required": [
