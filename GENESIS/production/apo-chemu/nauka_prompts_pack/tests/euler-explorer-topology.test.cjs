@@ -156,7 +156,7 @@ test('screen interactions update counts, equation, shape and reset state', () =>
   for (let i = 1; i < 8; i++) countButtons[0].click();
   for (let i = 1; i < 12; i++) countButtons[1].click();
   for (let i = 1; i < 6; i++) countButtons[2].click();
-  assert.equal(elements.get('answer').textContent, '2');
+  assert.equal(elements.get('answer').textContent, 2);
   shapeButtons[1].click();
   assert.equal(elements.get('vCount').textContent, '0 / 4');
   assert.equal(elements.get('answer').textContent, '?');
