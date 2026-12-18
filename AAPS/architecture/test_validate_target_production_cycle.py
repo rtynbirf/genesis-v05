@@ -11,6 +11,9 @@ class TargetProductionCycleTests(unittest.TestCase):
     def test_baseline_valid(self):
         self.assertEqual(validate(DATA, REGISTRY), [])
 
+    def test_preserves_all_71_source_stages(self):
+        self.assertEqual([x["source_stage"] for x in DATA["stage_catalogue"]], list(range(1, 72)))
+
     def test_cannot_grant_execution_authority(self):
         changed = json.loads(json.dumps(DATA))
         changed["authority"]["execution_authority"] = True
