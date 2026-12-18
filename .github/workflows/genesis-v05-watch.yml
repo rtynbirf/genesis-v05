@@ -1,5 +1,10 @@
 name: genesis-v05-watch
 on:
+  pull_request:
+    paths:
+      - "scripts/gen_ep001_final.py"
+      - "tests/test_ep001_render_determinism.py"
+      - ".github/workflows/genesis-v05-watch.yml"
   push:
   workflow_dispatch:
   schedule:
@@ -16,6 +21,8 @@ jobs:
           python-version: "3.12"
       - name: Тесты (31)
         run: python3 test_v05.py
+      - name: EP001 renderer deterministic contract
+        run: python3 -m unittest discover -s tests -p 'test_ep001_render_determinism.py' -v
       - name: Неподвижная точка x* = T(x*)
         run: python3 lattice.py fixed_point_run.json
       - name: Operator Genesis на реальных находках флота
