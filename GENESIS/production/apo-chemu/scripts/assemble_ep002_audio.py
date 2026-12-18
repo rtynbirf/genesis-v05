@@ -33,7 +33,10 @@ cue_log = []
 assert len(CUES) == 30 and len({name for name, _, _ in CUES}) == 30, "EP002 must contain exactly 30 unique dialogue cues"
 previous_end = 0
 for filename, scene, offset in sorted(CUES, key=lambda item: SCENES[item[1]][0] + item[2]):
-    audio = AudioSegment.from_wav(EP / filename).set_frame_rate(48000).set_channels(2)
+    source = EP / filename
+    if not source.is_file():
+        raise FileNotFoundError(f"Required dialogue source missing: {source}")
+    audio = AudioSegment.from_wav(source).set_frame_rate(48000).set_channels(2)
     start = SCENES[scene][0] + offset
     if start < previous_end:
         raise ValueError(f"{filename} overlaps the previous dialogue cue by {previous_end-start} ms")
@@ -45,19 +48,24 @@ for filename, scene, offset in sorted(CUES, key=lambda item: SCENES[item[1]][0] 
 
 # Quiet, continuous shaded-day ambience only under scene 3.
 bed = AudioSegment.from_wav(EP / "bed_canopy_shade_v1.wav").set_frame_rate(48000).set_channels(2) - 24
+bed = bed.fade_in(500).fade_out(500)
 for pos in range(SCENES[3][0], SCENES[3][1], len(bed)):
     effects = effects.overlay(bed[:min(len(bed), SCENES[3][1]-pos)], position=pos)
 
 click = AudioSegment.from_wav(EP / "sfx_flashlight_click_v1.wav").set_frame_rate(48000).set_channels(2) - 12
+click = click.fade_in(5).fade_out(30)
 effects = effects.overlay(click, position=SCENES[3][0] + 10_000)
 # Reuse approved EP001 one-shot motifs: soft bubble pop and Beep blips.
 legacy = ROOT / "ep001"
 plup = AudioSegment.from_wav(legacy / "sfx_plup_v1.wav").set_frame_rate(48000).set_channels(2) - 10
+plup = plup.fade_in(5).fade_out(40)
 blip = AudioSegment.from_wav(legacy / "sfx_blip_bip_v1.wav").set_frame_rate(48000).set_channels(2) - 14
+blip = blip.fade_in(5).fade_out(30)
 effects = effects.overlay(plup, position=12_000)
 effects = effects.overlay(blip, position=29_000)
 effects = effects.overlay(blip, position=226_000)
 shimmer = AudioSegment.from_wav(EP / "sfx_gliss_shimmer_v1.wav").set_frame_rate(48000).set_channels(2) - 23
+shimmer = shimmer.fade_in(100).fade_out(250)
 for pos in (2_000, 92_000, 132_000):
     effects = effects.overlay(shimmer[:min(len(shimmer), DURATION_MS-pos)], position=pos)
 
