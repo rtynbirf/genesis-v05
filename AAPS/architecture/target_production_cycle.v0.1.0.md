@@ -1,4 +1,4 @@
-# AAPS Target Production Cycle — Architecture Blueprint v0.1.0
+# AAPS Emergent Production Architecture — Target Blueprint v0.1.0
 
 **Blueprint ID:** `AAPS-TARGET-PRODUCTION-CYCLE-001`  
 **Status:** `PROPOSED_TARGET_MODEL` — design baseline for evaluation and pilot, not an approved runtime or canonical Master Cycle Registry.  
@@ -8,9 +8,9 @@
 
 ## 1. Executive decision
 
-The 1,585-item source inventory is retained as a complete coverage catalogue. It is not treated as a universal linear checklist and is not deleted, renumbered or compressed. The target production system is built as a **versioned artifact-and-dependency system with a persistent editorial spine, profile-based work selection, parallel specialist branches, explicit review loops, evidence-based gates and a continuous control plane**.
+The 1,585-item source inventory is retained as a complete coverage catalogue. It is not treated as a universal linear checklist and is not deleted, renumbered or compressed. The target production system is built as an **emergent capability graph**: multiple creative, technical, operational and experience centers coordinate through versioned artifacts, declared capabilities, constraints and evidence. It has no mandatory universal sequence and no privileged single center.
 
-The target is not a copy of Pixar, Blender Studio, Netflix Animation, Ghibli, ILM or any other studio. It is our own production operating model, informed by verifiable public practices, the supplied inventory, every captured critique and alternative, and the existing GENESIS/AAPS architecture.
+The target is not a copy of Pixar, Blender Studio, Netflix Animation, Ghibli, ILM or any other studio. These organizations are not our authorities, standards or orientation. Their public materials, where relevant, are merely optional research inputs to test; our architecture is derived from our own objectives, supplied inventory, all captured critiques and alternatives, and existing GENESIS/AAPS mechanisms.
 
 ### The core operating principle
 
@@ -20,7 +20,7 @@ The target is not a copy of Pixar, Blender Studio, Netflix Animation, Ghibli, IL
 
 1. **From a flat list to a three-level catalogue:** production domains → processes/stages → atomic operations and checks. Existing 1–1,585 positions remain as immutable source locators; stable IDs are added as aliases, not as destructive renumbering.
 2. **From one mandatory checklist to production profiles:** CORE / STANDARD / FULL plus format- and technology-specific modules.
-3. **From a linear chain to a dependency graph:** editorial remains the central temporal reference; independent assets and shots can proceed in parallel when readiness contracts allow it.
+3. **From a presumed production spine to an emergent capability graph:** the system composes temporary routes for each objective; story, visual identity, world/assets, performance, time, sound, audience experience, technology, rights and delivery can each become coordinating centers when the task requires them.
 4. **From vague gates to evidence-backed decisions:** hard gates protect irreversible/high-risk transitions; soft gates permit bounded prototyping with explicit readiness levels.
 5. **From duplicated QC text to a single check catalogue:** one canonical definition per check, referenced from stages, shots and gates.
 6. **From informal iteration to managed loops:** iteration budgets, stop/escalation rules, root-cause records and impact-based regression.
@@ -43,7 +43,7 @@ The supplied `ПРОИЗВОДСТВО.txt` contains 71 stages, 1,585 numbered p
 | Part VI, stages 57–64 | Mastering, localization, marketing, publication, analytics, archive, improvement | P07; accessibility/localization are prepared upstream; lifecycle continues after release |
 | Part VII, stages 65–68 | 2D, stop-motion, hybrid and VFX production branches | P08 selectable technology modules |
 | Part VII, stages 69–71 | Technical support, production/communications management, IP/legal | P09 continuous control plane and project governance |
-| Part VIII, 1561–1585 | 25 continuous management processes | P09 control plane, active throughout every phase |
+| Part VIII, 1561–1585 | 25 continuous management processes | Cross-domain capabilities active wherever relevant; not confined to P09 |
 | Part IX, G01–G16 | Production gates | Gate framework in §8; exact source gate identities retained |
 | Parts X–XI | Principles and references | Research/evidence register; factual claims revalidated before being used as rules |
 
@@ -51,12 +51,12 @@ The source's numbered list is not flattened or replaced by this grouping. The ma
 
 ### 2.2 Stage-by-stage source crosswalk
 
-Every source stage is listed individually and mapped to a target phase. Stage titles below are extracted from the preserved source snapshot; this table is a navigation map, not a rewrite of the source.
+Every source stage is listed individually and mapped to a descriptive production domain. P00–P09 are navigation labels, not chronological phases, a mandatory route or new cycle IDs. Stage titles below are extracted from the preserved source snapshot; this table is a navigation map, not a rewrite of the source.
 
 | Source stage | Original title | Target phase |
 |---:|---|---|
 | 1 | Формирование проекта и производственной стратегии | P00 |
-| 2 | Исследование и сбор исходного материала | P00 |
+| 2 | Исследование и сбор исходного материала | P01 |
 | 3 | Разработка идеи и концепции | P01 |
 | 4 | Разработка истории и драматургии | P01 |
 | 5 | Сценарная разработка | P01 |
@@ -184,34 +184,36 @@ The cycle is **dependency-driven, not a rigid waterfall**. Phases have a primary
 | P08 — Technology-specific branches | 2D, 3D, stop-motion, hybrid, VFX, motion capture, virtual production/real-time, AI-assisted or generative workflows. Select only applicable branches. | Branch-specific assets, capture data, simulations, renders, provenance and validation | A branch has its own inputs, outputs, risks, cost model and checks; it rejoins the shared editorial/evidence path. |
 | P09 — Continuous control plane | All 25 source cross-cutting processes run throughout P00–P08, with project-specific owners and metrics. | Live project state, event history, approvals, lineage, budgets, risks, reports and recoverable backups | No process is treated as a one-time late-stage checklist item. |
 
-### 4.1.1 Production graph and feedback loops
+### 4.1.1 Emergent multi-center production graph
 
 ```mermaid
-flowchart LR
-  P00["P00 Mandate & feasibility"] --> P01["P01 Research, concept & story"]
-  P01 --> P02["P02 Creative pre-production"]
-  P02 --> P03["P03 Assets & technical readiness"]
-  P02 --> P04["P04 Shot production"]
-  P03 --> P04
-  P04 --> P05["P05 Editorial & finishing"]
-  P05 --> P06["P06 Quality & audience acceptance"]
-  P06 --> P07["P07 Delivery, release & lifecycle"]
-  P08["P08 Selected technology branches"] -. "mode-specific inputs" .-> P03
-  P08 -. "mode-specific work" .-> P04
-  P09["P09 Continuous control plane"] -. "governance / evidence / resources" .-> P00
-  P09 -.-> P01
-  P09 -.-> P02
-  P09 -.-> P03
-  P09 -.-> P04
-  P09 -.-> P05
-  P09 -.-> P06
-  P09 -.-> P07
-  P06 -- "defect / retake" --> P04
-  P05 -- "story or timing change" --> P02
-  P04 -- "asset / rig defect" --> P03
+flowchart TB
+  INTENT["Intent + desired outcome"] --> SYNTH["Route synthesizer"]
+  CONSTRAINTS["Constraints, invariants, risk and resources"] --> SYNTH
+  CAP["Capability registry: cycles, agents, tools, people"] --> SYNTH
+  SYNTH --> ALT["Candidate routes A / B / C"]
+  ALT --> EVAL["Multi-objective evaluation + bounded experiments"]
+  EVAL --> GRAPH["Selected temporary capability graph"]
+  GRAPH --> ART["Artifact + state fabric"]
+  GRAPH --> WORK["Human / automated / hybrid execution"]
+  WORK --> ART
+  ART --> EVID["Evidence + provenance ledger"]
+  EVID --> VERIFY["Verification mesh + risk-triggered decisions"]
+  VERIFY --> OUT["Accepted outcome / explicit exception / blocked"]
+  OUT --> LEARN["Outcome learning + model/policy versioning"]
+  LEARN -. "new evidence; re-plan when useful" .-> SYNTH
+  STORY["Story & meaning"] <--> GRAPH
+  IDENTITY["Character, style & world identity"] <--> GRAPH
+  PERFORMANCE["Action, acting & interaction"] <--> GRAPH
+  TIME["Temporal structure, rhythm & editorial"] <--> GRAPH
+  SOUND["Voice, music & sound"] <--> GRAPH
+  EXPERIENCE["Audience understanding & accessibility"] <--> GRAPH
+  TECH["Technology, compute & rendering"] <--> GRAPH
+  RIGHTS["Rights, consent & safety"] <--> GRAPH
+  RELEASE["Delivery & lifecycle"] <--> GRAPH
 ```
 
-This diagram shows the main path, not a mandatory waterfall. P03 and P04 may overlap under ARL/soft-gate conditions; P08 is selected per production mode; P09 is continuously active. Every feedback edge is recorded as a change/retake with impact analysis.
+The graph is not a prescribed route. Its nodes are independent capability centers; the selected graph is temporary and objective-specific. Any center may initiate work, request another center, fork alternatives or trigger replanning. The system must not force every project through every node.
 
 ### 4.1 Critical sequence corrections
 
@@ -683,16 +685,16 @@ Pilot metrics establish real thresholds; this blueprint does not invent universa
 
 ## 14. Build sequence
 
-1. Reconcile source inventory and every critique into a candidate/decision map; retain original line and item references.
-2. Recover the canonical Master Cycle Registry and original cycle specifications; do not promote reconstructed entries.
-3. Build the artifact, check, role and gate contracts; preserve GENESIS ownership and existing validator.
-4. Map all 1,585 positions to applicability profiles and stable IDs without deleting or renumbering source positions.
-5. Reconcile source gate G01–G16 with GENESIS G0–G7 without equating their IDs or authorities.
-6. Close or explicitly carry forward visual-canon and identity conflicts.
-7. Run the vertical-slice pilot; measure actual cost, iterations, review latency, failure and quality.
-8. Select runtime, tracking, editorial, scene and render adapters only after integration/license/operations tests.
-9. Expand from one shot to one sequence, one episode, then series/portfolio mode.
-10. Publish a new version only through append-only ADR and evidence-backed owner approval.
+1. Normalize all 1,585 source positions into stable provenance records without deciding their applicability or implementation.
+2. Evaluate every critique, alternative and addition as a distinct candidate; preserve duplicates and conflicting proposals until their relationships are understood.
+3. Recover the canonical Master Cycle Registry and original cycle specifications; do not promote reconstructed entries.
+4. Map existing capabilities, agents, tools, owners and authority boundaries; identify reuse, adaptation, replacement and genuine gaps.
+5. Build the emergent route composer, artifact/state fabric, evidence ledger and verification mesh as separate testable capabilities.
+6. Generate alternative production graphs for real objectives; compare routes without assuming a universal central spine.
+7. Reconcile source gate G01–G16 with GENESIS G0–G7 without equating their IDs or authorities.
+8. Close or explicitly carry forward visual-canon and identity conflicts.
+9. Run a real vertical-slice pilot; measure quality, cost, iterations, review latency, failure, autonomy and recovery.
+10. Expand only where pilot evidence shows the mechanism generalizes; publish changes through append-only ADR and owner decisions.
 
 ## 15. Open evidence and decisions (not silently resolved)
 
@@ -707,7 +709,7 @@ Pilot metrics establish real thresholds; this blueprint does not invent universa
 - Delivery profile values per destination (resolution, FPS, color, loudness, codec, DCP/IMF/HDR/SDR).
 - Verification of source claims and links in Part XI; studio examples are not assumed to be universal internal rules.
 
-## 16. Public practice references and what is borrowed
+## 16. Non-normative external research archive
 
 - [Blender Studio — Design Principles](https://studio.blender.org/tools/overview/design-principles): editorial-centric workflow, centralized review/approval and version control.
 - [Blender Studio — Workflow](https://studio.blender.org/tools/pipeline/workflow): edit → shot build → publish → review → update edit → render → approve → deliver loop.
@@ -722,8 +724,8 @@ Pilot metrics establish real thresholds; this blueprint does not invent universa
 - [The Science Behind Pixar — Story and Art](https://sciencebehindpixar.org/pipeline/story-and-art): story development and storyboard function.
 - [The Science Behind Pixar — Rendering](https://sciencebehindpixar.org/pipeline/rendering): rendering as the final image calculation and optimization domain.
 
-These public sources establish observable workflows and technical capabilities. They do not prove private studio procedures, universal best practice, or a one-size-fits-all pipeline.
+These links are retained only as optional research leads and provenance for claims in the source material. They are not our benchmarks, authorities, templates, mandatory dependencies or acceptance criteria. No design decision is accepted because a named studio uses it. Any external claim must be independently verified and any candidate practice must outperform or complement our own measured baseline in a bounded test before it can influence implementation.
 
 ---
 
-**Bottom line:** this is the proposed target production operating model. It preserves the full source inventory and all review alternatives, but turns them into a profile-driven, artifact-centered, editorial-led, dependency-aware and evidence-controlled system. It is not yet a canonical MCR, deployed autonomous runtime or production approval.
+**Bottom line:** this is a proposed emergent production architecture. It preserves the full source inventory and every review alternative, but does not turn them into a mandatory sequence. It composes production routes from objectives, capabilities, constraints, evidence and observed outcomes. It is not yet a canonical MCR, deployed autonomous runtime or production approval.
