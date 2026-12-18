@@ -217,4 +217,14 @@ Line B не может подменять отсутствующие источ�
 4. Сверить найденные версии с REC-001/002 и восемью dossiers; обновлять только новые evidence records.
 5. После появления ORIGINAL candidates выполнить field-level reconciliation и подготовить решение о canonical или derived registry.
 
-**Текущий статус:** ACTIVE. Оригинальный MCR и полные исходные спецификации восьми циклов пока NOT LOCATED IN THE INSPECTED SOURCES. PR #45 остаётся Draft; точный HEAD baseline не имеет наблюдаемых CI runs/statuses. Производственные действия и canonical promotion не разрешены.
+## 11. Проверка документационного коммита
+
+На документационном HEAD faa28b17b2a6c19b82c24a9359aada6cf129cb40 все три push-triggered workflow завершились SUCCESS:
+
+- AAPS Registry Tooling — run 50285925125; валидатор cycle inventory, 29 тестов AAPS/tests, 18 тестов GENESIS integration, 9 тестов SINGULYAR integration, 14 дополнительных тестов quality evidence adapter, compileall.
+- pentad — run 50285925203.
+- genesis-v05-watch — run 50285925231.
+
+Это доказательство CI только для указанного SHA. Любой последующий commit требует проверки заново. PR #45 остаётся Draft и не слит.
+
+**Текущий статус:** ACTIVE. Оригинальный MCR и полные исходные спецификации восьми циклов пока NOT LOCATED IN THE INSPECTED SOURCES. Документационный коммит проверен CI; это не подтверждает оригинальность MCR, полноту cycle contracts или production readiness. Производственные действия и canonical promotion не разрешены.
