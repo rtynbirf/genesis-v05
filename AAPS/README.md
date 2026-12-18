@@ -62,6 +62,7 @@ AAPS не является частью конкретного мультсер�
 | Artifact Ownership & Interface Contract Mapping (Wave 9) | [AAPS-MI-009](research/AAPS-MI-009_artifact_ownership_interface_contract_mapping.md) | Scoped GENESIS episode-001 artifact catalog with producer/consumer/custodian/approval boundaries; source provenance and unresolved AAPS cycle mappings retained |
 | GENESIS Adapter Contract Hardening | [adapter](integrations/genesis/read_only_adapter.py) · [tests](integrations/genesis/test_read_only_adapter.py) | Strict validation for source refs, rules, gate namespace/status and optional metadata; read-only boundary retained; regression coverage added |
 | COMMONS TaskGraph Read-only Bridge | [adapter](integrations/commons_taskgraph_adapter.py) · [tests](integrations/test_commons_taskgraph_adapter.py) · [pinned dependency](integrations/commons-requirements.txt) | Translates explicit AAPS DAG inputs to COMMONS TaskGraph API pinned at `7e2020a`; deterministic topological validation; rejects unknown nodes, duplicate IDs/edges and cycles; no execution or run-history writes |
+| COMMONS Runtime Integration CI | [workflow](../.github/workflows/aaps-commons-integration.yml) | Installs the pinned upstream commit and runs adapter tests against the real `taskgraph` package, in addition to isolated contract fakes |
 
 ## Связь с существующей архитектурой
 
