@@ -117,7 +117,7 @@
             "PILOT_001_G6_ACCEPTANCE.md",
             "../../../scripts/gen_ep001_final.py"
           ],
-          "signoff": null,
+          "signoff": "мастер проекта (мандат владельца, 2026-12-18): приёмка подписана после независимых вердиктов accepted (G4/G5/G6 — reviews/*.r1.json); доказательства — qc/master_acceptance_record.md",
           "note": "G6 PASS: все производные собраны из одного оригинала (scripts/gen_ep001_final.py, воспроизводимый) и просмотрены; «потом доделаем» нет — обложка 1280×720 создана 2026-12-18; приёмочная батарея мастера: 12/12 PASS (qc/master_acceptance_record.md): ffprobe 1920×1080@25/260.0 с, мастер↔сведение corr 0.999925, окна 27/27 голосов, I=−16.38 LUFS / TP=−0.94 dBTP (независимый замер), фоточувствительность 6500 кадров max 1 скачок luma/с; честные наблюдения — ISSUES_LOG ЗАМ-012 (стемы — независимые рендеры, окна цифровой тишины по замыслу G5)"
         },
         "G7": {
@@ -133,7 +133,7 @@
             "ROADMAP_v1.1.md",
             "PILOT_001_G6_ACCEPTANCE.md"
           ],
-          "signoff": null,
+          "signoff": "мастер проекта (мандат владельца, 2026-12-18): релиз-фиксация подтверждена, ревью accepted (reviews/apo-chemu-001__G7.r1.json); Release ep001-v1.0.0",
           "note": "первый выпущенный выпуск «А ПОЧЕМУ?»: released_episodes 0 → 1; GitHub Release ep001-v1.0.0 — https://github.com/rtynbirf/genesis-v05/releases/tag/ep001-v1.0.0 (мастер, 3 производных 9:16, субтитры, обложка); контрольные суммы SHA256SUMS_release.txt; ревью science_editor — reviews/apo-chemu-001__G7.r1.json (вервикт в review-PR); публикация на платформе YouTube — действие владельца канала по YOUTUBE_LAUNCH_PACKAGE.md (Definition of Ready to Publish выполнен: мастер+производные+субтитры+обложка, права самородные, аудитория made_for_kids)"
         }
       }

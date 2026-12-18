@@ -224,7 +224,7 @@ try:
     complete = sorted(cue_ids) == sorted(item_ids) and len(items) == 20
     cue_rows = {}
     for line in cue.splitlines():
-        if re.match(r"^\\| E3-S[0-9]+-[0-9]+ \\|", line):
+        if re.match(r"^\| E3-S[0-9]+-[0-9]+ \|", line):
             cols = [part.strip() for part in line.split("|")]
             match = re.search(r"«([^»]*)»", cols[4])
             cue_rows[cols[1]] = {
