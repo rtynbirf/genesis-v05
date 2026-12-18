@@ -7,6 +7,7 @@ class TestPurposeEngine(unittest.TestCase):
         return {"purpose_domain": "EDUCATION", "learning_objectives_handoff": True,
                 "objectives": [{
                     "objective_id": "OBJ-1", "statement": "Help viewers understand the core idea",
+                    "original_wording": "Help viewers understand the core idea",
                     "priority": "PRIMARY",
                     "level": "AUDIENCE_EXPERIENCE", "evidence_type": "QUALITATIVE",
                     "attribution": "CONTRIBUTORY",
@@ -50,6 +51,32 @@ class TestPurposeEngine(unittest.TestCase):
         data["objectives"][0]["statement"] = " "
         result = validate_purpose_charter(data)
         self.assertTrue(any("missing objective statement" in e for e in result["errors"]))
+
+    def test_requires_original_wording_for_traceability(self):
+        data = self.valid()
+        del data["objectives"][0]["original_wording"]
+        result = validate_purpose_charter(data)
+        self.assertTrue(any("missing original_wording" in e for e in result["errors"]))
+
+    def test_requires_rationale_for_declared_goal_conflict(self):
+        data = self.valid()
+        data["objectives"].append({
+            "objective_id": "OBJ-2", "statement": "Keep the episode under two minutes",
+            "original_wording": "Keep the episode under two minutes",
+            "priority": "SECONDARY", "level": "WORK_OUTPUT",
+            "evidence_type": "QUALITATIVE", "attribution": "DIRECT",
+            "success_criteria": "Runtime is under two minutes",
+            "conflicts_with": ["OBJ-1"],
+        })
+        result = validate_purpose_charter(data)
+        self.assertTrue(any("conflict_rationale" in e for e in result["errors"]))
+
+    def test_rejects_unknown_conflict_reference(self):
+        data = self.valid()
+        data["objectives"][0]["conflicts_with"] = ["OBJ-MISSING"]
+        data["objectives"][0]["conflict_rationale"] = "Potential scope trade-off"
+        result = validate_purpose_charter(data)
+        self.assertTrue(any("unknown objective OBJ-MISSING" in e for e in result["errors"]))
 
     def test_rejects_unsupported_causal_claim(self):
         data = self.valid()
