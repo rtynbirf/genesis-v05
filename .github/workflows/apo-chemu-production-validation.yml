@@ -43,6 +43,25 @@ jobs:
             --root GENESIS/production/apo-chemu \
             --report /tmp/ep002-animatic-validation.json
           python3 -m json.tool /tmp/ep002-animatic-validation.json
+      - name: Install FFmpeg and SVG renderer
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python3 -m pip install cairosvg
+      - name: Build EP002 scene 01 animatic and verify MP4
+        run: |
+          python3 GENESIS/production/apo-chemu/tools/build_ep002_scene01_animatic.py \
+            --output /tmp/ep002_scene01_animatic_v001.mp4 \
+            --report /tmp/ep002_scene01_animatic_v001_ffprobe.json
+      - name: Upload scene 01 animatic and FFprobe report
+        uses: actions/upload-artifact@v4
+        with:
+          name: ep002-scene01-animatic-v001
+          path: |
+            /tmp/ep002_scene01_animatic_v001.mp4
+            /tmp/ep002_scene01_animatic_v001_ffprobe.json
+          if-no-files-found: error
+          retention-days: 30
       - name: Validate production artifacts and roadmap metrics
         run: python3 GENESIS/production/apo-chemu/PRODUCTION_VALIDATOR.py
       - name: Validate gate evidence without requiring release completion
