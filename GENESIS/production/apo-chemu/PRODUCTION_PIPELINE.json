@@ -1,6 +1,6 @@
 {
   "schema": "genesis-production-pipeline",
-  "version": "1.6",
+  "version": "1.7",
   "updated": "2026-12-18",
   "channel": "А ПОЧЕМУ?",
   "tz": "PRODUCTION_TZ_ADDENDUM_v1_1.md",
@@ -206,9 +206,20 @@
           "note": "партия звука записана полностью (РШ-016/РШ-019): 30/30 дублей по паспортам голосов (24 прямым синтезом, 6 восстановлены WSOLA/ресемплингом без сдвига тона при детерминированном растяжении синтеза), 3 оригинальные фонограммы серии, демо-сведение сцены 2; аудит темпа 30/30 в норме; человеческий sign-off звукорежиссёра перед G6"
         },
         "G5": {
-          "status": "NOT_STARTED",
-          "evidence": [],
-          "note": "аниматик не создавался"
+          "status": "PASS",
+          "date": "2026-12-18",
+          "who": "полимат-агент (мандат хозяина, animatic_editor)",
+          "evidence": [
+            "PILOT_002_ANIMATIC_REPORT.md",
+            "PILOT_002_ANIMATIC_TIMING.md",
+            "assets/video/ep002/animatic_scratch_v1.mp4",
+            "assets/audio/ep002/ep002_animatic_audio_v1.wav",
+            "assets/video/ep002/qc/animatic_scratch_v1_verify.json",
+            "scripts/real_video_engine.py",
+            "scripts/episodes/apo-chemu-002.json"
+          ],
+          "signoff": null,
+          "note": "аниматик-скретч v1 собран МЕХАНИЗМОМ РЕАЛЬНОГО ВИДЕО (scripts/real_video_engine.py, контракт episodes/apo-chemu-002.json): полный прогон 260.000 c (ffprobe), 11 ключевых кадров по VISUAL_CANON_v1 (стиль B) + карта серии, 30/30 дублей G4 в окнах партитуры, бэд/SFX/джингл; прогоны: пустых кадров 0.19%, вспышек 0 (WBL W3), громкость −19.48 LUFS; чипы «МОДЕЛЬ» постоянны на сценах 2/4/5 в зоне 9:16; человеческий просмотр трека перед G6 обязателен"
         },
         "G6": {
           "status": "NOT_STARTED",
@@ -305,10 +316,10 @@
   "progress_snapshot": {
     "source": "products[*].gates",
     "total_gates": 24,
-    "passed": 17,
+    "passed": 18,
     "blocked": 0,
-    "not_started": 7,
-    "gate_coverage_pct": 70.83,
+    "not_started": 6,
+    "gate_coverage_pct": 75.0,
     "released_episodes": 1,
     "calculated_from_statuses": true,
     "meaning": "gate coverage only; not percentage of completed video or release readiness"
