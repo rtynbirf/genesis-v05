@@ -65,5 +65,16 @@ class AssessmentLedgerTests(unittest.TestCase):
         item = dict(BASE, source_text_locator="unrelated")
         self.assertTrue(any("does not identify candidate" in e for e in validate(SOURCE, [item])))
 
+    def test_malformed_source_blob_sha_rejected(self):
+        item = dict(BASE, source_register_blob_sha="not-a-sha")
+        self.assertTrue(any("40-character lowercase hex" in e for e in validate(SOURCE, [item])))
+
+    def test_mixed_source_blob_shas_rejected(self):
+        second = dict(BASE, assessment_id="AAPS-REV-ASSESS-0002",
+                      source_candidate_id="REV-ITEM-0002",
+                      source_register_blob_sha="abcdef0123456789abcdef0123456789abcdef01")
+        source = SOURCE + [{"candidate_id":"REV-ITEM-0002","source_dossier":"dossier.md","source_line":13}]
+        self.assertTrue(any("multiple source-register blob SHAs" in e for e in validate(source, [BASE, second])))
+
 if __name__ == "__main__":
     unittest.main()
