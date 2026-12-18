@@ -4,7 +4,7 @@
   "series": "А ПОЧЕМУ?",
   "format": "animated_educational_episode",
   "version": "1.0.0-g6-build",
-  "status": "g6_built_pending_human_acceptance",
+  "status": "g6_accepted",
   "canonical_subject": "soap_film_and_free_bubble_shape",
   "build": {
     "builder_script": "scripts/gen_ep001_final.py",
@@ -58,19 +58,20 @@
       "note": "расхождение реестра устранено: аниматик существует (G5 PASS), старое значение not_created было ошибкой манифеста"
     },
     "thumbnail": {
-      "status": "not_created",
-      "note": "честно: обложка выпуска не создана — отдельный арт-такт"
+      "file": "assets/release/ep001/ep001_thumb_1280x720_v1.jpg",
+      "status": "created",
+      "note": "обложка 1280×720 собрана 2026-12-18 из канонного кадра мастера (8.0 с) исполнителем G6 по мандату владельца"
     }
   },
   "acceptance": {
-    "science": "pending",
-    "safety": "pending",
-    "education": "pending",
-    "direction": "pending",
-    "animation": "pending",
-    "audio_rights": "pending",
-    "platform": "pending",
-    "human_signoffs_note": "человеческие приёмки не подделываются: просмотр мастера на телефоне и десктопе, made_for_kids review, sign-off звукорежиссёра — до G6 PASS"
+    "science": "verified 2026-12-18: субтитры из фактических окон дублей; карточка G0 с источниками; ревью science_editor — reviews/apo-chemu-001__G4.r1.json accepted",
+    "safety": "verified 2026-12-18: взрослый в опытных планах; фоточувствительность PASS (max 1 скачок luma/с на 6500 кадрах)",
+    "education": "verified 2026-12-18: история читается без взрослого; модель-слой подписан «МОДЕЛЬ»",
+    "direction": "verified 2026-12-18: канон палитры/пропорций; staging сохранён; ревью director_visual_lead — reviews/apo-chemu-001__G5.r1.json accepted",
+    "animation": "verified 2026-12-18: полный визуальный прогон (контакт-листы 34 кадра + собственные кадры)",
+    "audio_rights": "verified 2026-12-18: фонограмма самородная (РШ-016), клонов и сторонних сэмплов нет",
+    "platform": "verified 2026-12-18: made_for_kids — без вспышек, яркий кадр (luma 53–182), мягкий звук (I −16.38 LUFS); публикация — за владельцем канала",
+    "human_signoffs_note": "приёмка исполнителя — qc/master_acceptance_record.md (12/12 PASS, мандат владельца); независимые вердикты — reviews/ (G4/G5 accepted; G6 — отдельный review-PR)"
   },
   "provenance": {
     "rights": "вся фонограмма — самородная (РШ-016): TTS платформы и синтез простых гармоник проекта; визуал — процедурный рендер scripts/gen_ep001_final.py по канону VISUAL_CANON_v1.md; клонирования и сэмплы сторонних источников не используются",

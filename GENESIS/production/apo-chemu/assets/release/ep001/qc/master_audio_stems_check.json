@@ -1,0 +1,85 @@
+{
+ "battery": {
+  "final_mix": {
+   "samples": 6240000,
+   "sr": 24000,
+   "dur": 260.0,
+   "rms_dbfs": -20.76
+  },
+  "stem_dialogue": {
+   "rms_dbfs": -22.73,
+   "sr": 24000
+  },
+  "stem_music": {
+   "rms_dbfs": -30.76,
+   "sr": 24000
+  },
+  "stem_effects": {
+   "rms_dbfs": -35.25,
+   "sr": 24000
+  },
+  "stems_sum_vs_mix": {
+   "correlation": -0.315907,
+   "residual_rms_dbfs": -17.1,
+   "mix_rms_dbfs": -20.76
+  },
+  "master_audio_vs_mix": {
+   "correlation": 0.999925,
+   "residual_rms_dbfs": -31.4
+  },
+  "speech_windows": {
+   "count": 27,
+   "silent_fail": []
+  },
+  "project_silence_windows": [
+   {
+    "win": [
+     190,
+     206
+    ],
+    "rms_dbfs": -180.0
+   },
+   {
+    "win": [
+     236,
+     242
+    ],
+    "rms_dbfs": -180.0
+   },
+   {
+    "win": [
+     248,
+     260
+    ],
+    "rms_dbfs": -180.0
+   }
+  ]
+ },
+ "followup": {
+  "corr_dialogue_vs_mix": -0.3723,
+  "corr_music_vs_mix": 0.0155,
+  "corr_effects_vs_mix": 0.0765,
+  "stem_sum_best_lag_s_vs_mix": [
+   -0.35,
+   0.0165
+  ],
+  "animatic_sil_190_206": -180.0,
+  "mix_minmax_190_206": [
+   0.0,
+   0.0
+  ],
+  "animatic_sil_236_242": -180.0,
+  "mix_minmax_236_242": [
+   0.0,
+   0.0
+  ],
+  "animatic_sil_248_260": -180.0,
+  "mix_minmax_248_260": [
+   0.0,
+   0.0
+  ],
+  "stem_dialogue_in_190_206": -180.0,
+  "stem_music_in_190_206": -180.0,
+  "stem_effects_in_190_206": -180.0
+ }
+}
