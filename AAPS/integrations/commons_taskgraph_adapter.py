@@ -7,6 +7,7 @@ edges as executable authority.
 from __future__ import annotations
 
 from typing import Any
+import math
 
 
 class TaskGraphAdapterError(ValueError):
@@ -57,10 +58,10 @@ def build_task_graph(payload: dict[str, Any], *, taskgraph_module=None):
             raise TaskGraphAdapterError(f"duplicate task id: {node}")
         duration = task.get("duration", 0)
         probability = task.get("probability", 1)
-        if isinstance(duration, bool) or not isinstance(duration, (int, float)):
-            raise TaskGraphAdapterError(f"{node}.duration must be numeric")
-        if isinstance(probability, bool) or not isinstance(probability, (int, float)):
-            raise TaskGraphAdapterError(f"{node}.probability must be numeric")
+        if isinstance(duration, bool) or not isinstance(duration, (int, float)) or not math.isfinite(duration):
+            raise TaskGraphAdapterError(f"{node}.duration must be finite numeric")
+        if isinstance(probability, bool) or not isinstance(probability, (int, float)) or not math.isfinite(probability):
+            raise TaskGraphAdapterError(f"{node}.probability must be finite numeric")
         try:
             graph.add(node, dur=duration, prob=probability)
         except (TypeError, ValueError) as exc:
@@ -72,18 +73,19 @@ def build_task_graph(payload: dict[str, Any], *, taskgraph_module=None):
         if not isinstance(edge, dict):
             raise TaskGraphAdapterError(f"dependencies[{i}] must be an object")
         source, target = edge.get("from"), edge.get("to")
-        if source not in ids or target not in ids:
+        if (not isinstance(source, str) or not isinstance(target, str)
+                or source not in ids or target not in ids):
             raise TaskGraphAdapterError(f"dependencies[{i}] references unknown task")
         if (source, target) in seen_edges:
             raise TaskGraphAdapterError(f"duplicate dependency: {source}->{target}")
         seen_edges.add((source, target))
         values = [edge.get("weight", 0), edge.get("cost", 0)]
         capacity = edge.get("capacity")
-        if any(isinstance(v, bool) or not isinstance(v, (int, float)) for v in values):
-            raise TaskGraphAdapterError(f"dependencies[{i}] weight/cost must be numeric")
+        if any(isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v) for v in values):
+            raise TaskGraphAdapterError(f"dependencies[{i}] weight/cost must be finite numeric")
         if capacity is not None and (
             isinstance(capacity, bool) or not isinstance(capacity, (int, float))
-            or capacity < 0
+            or not math.isfinite(capacity) or capacity < 0
         ):
             raise TaskGraphAdapterError(f"dependencies[{i}].capacity must be non-negative numeric or null")
         try:
