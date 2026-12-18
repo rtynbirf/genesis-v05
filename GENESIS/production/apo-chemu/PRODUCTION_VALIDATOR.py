@@ -212,6 +212,26 @@ try:
 except Exception as e:
     add("V11 дорожная карта ↔ pipeline", "FAIL", f"ошибка сверки: {e}")
 
+
+# V13 — EP003 audio-session manifest is complete, traceable, and does not invent recordings
+try:
+    audio = json.loads(read(BASE / "EP003_AUDIO_SESSION_MANIFEST.json"))
+    cue = read(BASE / "PILOT_003_AUDIO_CUE_SHEET.md")
+    cue_ids = re.findall(r"^\\| (E3-S[0-9]+-[0-9]+) \\|", cue, re.M)
+    items = audio.get("items", [])
+    item_ids = [x.get("cue_id") for x in items]
+    unique = len(item_ids) == len(set(item_ids))
+    complete = sorted(cue_ids) == sorted(item_ids) and len(items) == 20
+    blocked_ok = all(x.get("audio_asset") is None and x.get("takes") == 0
+                     for x in items if x.get("status") == "BLOCKED_BY_SCIENCE_REVIEW")
+    truthful = (audio.get("state") == "PREPARATION_ONLY_NOT_RECORDED"
+                and audio.get("recording_authorized") is False
+                and all(x.get("audio_asset") is None and x.get("takes") == 0 for x in items))
+    add("V13 EP003 audio manifest ↔ cue sheet", "PASS" if (unique and complete and blocked_ok and truthful) else "FAIL",
+        f"cue IDs {len(cue_ids)} / manifest {len(items)}; unique={unique}; blocked guarded={blocked_ok}; no fictitious takes/assets={truthful}")
+except Exception as e:
+    add("V13 EP003 audio manifest ↔ cue sheet", "FAIL", f"ошибка сверки: {e}")
+
 # Отчёт
 print("GENESIS x «А ПОЧЕМУ?» — валидатор производственных материалов")
 print(f"База: {BASE}")
