@@ -8,7 +8,7 @@ from pathlib import Path
 from work_type_intelligence_engine import (
     WTIEError, work_type_intelligence_engine, impact_analysis, approve_profile
 )
-from wtie_decision_ledger import LedgerError, append_decision, verify_ledger
+from wtie_decision_ledger import (LedgerError, append_decision, verify_ledger, latest_profile_snapshot, record_profile_proposal, record_profile_approval, record_profile_reclassification)
 
 
 class TestWTIE(unittest.TestCase):
@@ -274,6 +274,71 @@ class TestWTIE(unittest.TestCase):
                 append_decision(path, project_id="P1", profile_id="WTIE-P1",
                                 version="1.0", event="RECLASSIFIED",
                                 payload={}, actor="producer")
+
+
+
+    def test_profile_lifecycle_persists_and_restores_snapshots(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "decisions.jsonl"
+            proposal = work_type_intelligence_engine({
+                "work_form": "SHORT_FILM", "purpose": "ENTERTAINMENT", "narrative": "LINEAR"
+            })
+            record_profile_proposal(path, project_id="P2", profile_id="WTIE-P2",
+                                   version="1.0", profile=proposal, actor="system",
+                                   idempotency_key="proposal-v1")
+            # A retry with the same idempotency key returns the original record.
+            repeated = record_profile_proposal(path, project_id="P2", profile_id="WTIE-P2",
+                                               version="1.0", profile=proposal, actor="system",
+                                               idempotency_key="proposal-v1")
+            self.assertEqual(repeated["sequence"], 1)
+            approved = approve_profile(proposal, "producer", "DEC-P2-1")
+            record_profile_approval(path, project_id="P2", profile_id="WTIE-P2",
+                                    version="1.0", approved_profile=approved, actor="producer",
+                                    idempotency_key="approval-v1")
+            restored = latest_profile_snapshot(path, project_id="P2", profile_id="WTIE-P2")
+            self.assertEqual(restored["event"], "APPROVED")
+            self.assertEqual(restored["profile"]["status"], "APPROVED")
+            self.assertEqual(verify_ledger(path)["records"], 2)
+
+    def test_reclassification_requires_impact_gate_and_restores_new_version(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "decisions.jsonl"
+            old = work_type_intelligence_engine({
+                "work_form": "SHORT_FILM", "purpose": "ENTERTAINMENT", "narrative": "LINEAR"
+            })
+            record_profile_proposal(path, project_id="P3", profile_id="WTIE-P3",
+                                    version="1.0", profile=old, actor="system")
+            new = work_type_intelligence_engine({
+                "work_form": "SERIES", "purpose": "ENTERTAINMENT", "narrative": "EPISODIC"
+            })
+            impact = impact_analysis(old, new)
+            with self.assertRaises(LedgerError):
+                record_profile_reclassification(path, project_id="P3", profile_id="WTIE-P3",
+                                                version="2.0", proposed_profile=new,
+                                                impact_report={}, actor="producer")
+            record_profile_reclassification(path, project_id="P3", profile_id="WTIE-P3",
+                                            version="2.0", proposed_profile=new,
+                                            impact_report=impact, actor="producer")
+            restored = latest_profile_snapshot(path, project_id="P3", profile_id="WTIE-P3")
+            self.assertEqual(restored["version"], "2.0")
+            self.assertEqual(restored["profile"]["classification"]["work_form"], ["SERIES"])
+
+    def test_ledger_verifier_rejects_sequence_corruption(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "decisions.jsonl"
+            append_decision(path, project_id="P4", profile_id="WTIE-P4",
+                            version="1.0", event="PROPOSED", payload={}, actor="system")
+            record = json.loads(path.read_text(encoding="utf-8"))
+            record["sequence"] = 7
+            # Re-signing the altered record must still fail sequence validation.
+            unsigned = dict(record)
+            unsigned.pop("record_hash", None)
+            import hashlib
+            canonical = json.dumps(unsigned, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+            record["record_hash"] = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+            path.write_text(json.dumps(record) + chr(10), encoding="utf-8")
+            self.assertEqual(verify_ledger(path)["error"], "INVALID_SEQUENCE")
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
