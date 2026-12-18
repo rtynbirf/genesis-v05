@@ -94,3 +94,8 @@ Stage 28 сначала связывает мотивацию и поведен�
 
 ---
 **Authority boundary:** this batch does not approve character assets, alter GENESIS canon, create a rig, implement a Motion Blueprint or authorize production execution.
+
+
+## Progress addendum (2026-12-18)
+
+Stage 28 acting-intent positions SRC-POS-0629..0645 have now been assessed (17 records). The cumulative ledger is 153/1,585, with 1,432 remaining. The assessment separates ACT-020 CAB (dramatic/behavioral intent) from MO-013 MBP (motion design/execution), with CA-019 and FE-014 retaining their rig and facial-performance boundaries. The generic Animation Brief is treated as a linked package, not a third subsystem. See [AAPS-MI-023](AAPS-MI-023_stage_28_acting_intent_semantic_assessment_batch_001.md).
