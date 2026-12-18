@@ -39,3 +39,11 @@ jobs:
           python AAPS/integrations/genesis/verify_manifest_evidence.py \
             GENESIS/production/apo-chemu/PRODUCTION_PIPELINE.json \
             --repository-root .
+
+      - name: Build unified AAPS read-only snapshot
+        run: |
+          python AAPS/integrations/genesis/build_aaps_snapshot.py \
+            GENESIS/production/apo-chemu/PRODUCTION_PIPELINE.json \
+            --repository-root . \
+            --source-ref "$GITHUB_SHA" \
+            --output "$RUNNER_TEMP/aaps-genesis-snapshot.json"
