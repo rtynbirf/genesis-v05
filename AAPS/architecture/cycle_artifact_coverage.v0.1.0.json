@@ -1,0 +1,150 @@
+{
+  "schema": "aaps.cycle-artifact-coverage",
+  "schema_version": "0.1.0",
+  "audit_id": "AAPS-MI-017",
+  "created_at": "2026-12-18",
+  "status": "consolidated_read_only_candidate_index",
+  "authority": {
+    "registry": "AAPS-MCR-REC-002_non_canonical",
+    "artifact_owner": "GENESIS",
+    "aaps_role": "read_only_inventory_and_impact_analysis",
+    "execution_authority": false,
+    "source_verdict_authority": "GENESIS"
+  },
+  "inputs": [
+    {
+      "audit_id": "AAPS-MI-014",
+      "path": "AAPS/architecture/genesis_ep001_cycle_artifact_reconciliation.v0.1.0.json",
+      "scope": "EP001"
+    },
+    {
+      "audit_id": "AAPS-MI-015",
+      "path": "AAPS/architecture/genesis_ep002_ep003_cycle_artifact_reconciliation.v0.1.0.json",
+      "scope": "EP002_EP003"
+    }
+  ],
+  "cycle_coverage": [
+    {
+      "cycle": "NAR-022",
+      "evidence_records": 6,
+      "coverage": "CANDIDATE",
+      "note": "Story facts and screenplay artifacts across EP001-EP003; no canonical cycle contract recovered."
+    },
+    {
+      "cycle": "C14",
+      "evidence_records": 5,
+      "coverage": "CANDIDATE",
+      "note": "Storyboard and animatic artifacts; C14 implementation/acceptance not inferred."
+    },
+    {
+      "cycle": "I74",
+      "evidence_records": 3,
+      "coverage": "CANDIDATE_WITH_STATUS_CONFLICT",
+      "note": "Character Bible, model-sheet spec and EP003 wardrobe; preserve asset-level authority conflict."
+    },
+    {
+      "cycle": "I75",
+      "evidence_records": 2,
+      "coverage": "CANDIDATE_WITH_CANON_SCOPE_CONFLICT",
+      "note": "Visual Bible and Visual Canon; preserve line-A/line-B split."
+    },
+    {
+      "cycle": "AU-015",
+      "evidence_records": 1,
+      "coverage": "CANDIDATE",
+      "note": "Audio cue sheet is input evidence, not proof of audio runtime."
+    },
+    {
+      "cycle": "PROD-024",
+      "evidence_records": 3,
+      "coverage": "CANDIDATE",
+      "note": "Release manifests are lineage inputs, not orchestration runtime proof."
+    },
+    {
+      "cycle": "C12",
+      "evidence_records": 0,
+      "coverage": "NO_DIRECT_ARTIFACT_MAPPING",
+      "note": "No direct composition blueprint artifact in the two inspected reconciliation maps."
+    },
+    {
+      "cycle": "C13",
+      "evidence_records": 0,
+      "coverage": "NO_DIRECT_ARTIFACT_MAPPING",
+      "note": "No direct camera package artifact in the two inspected reconciliation maps."
+    },
+    {
+      "cycle": "C16",
+      "evidence_records": 0,
+      "coverage": "NO_DIRECT_ARTIFACT_MAPPING",
+      "note": "No generation record/approved visual asset pair mapped in these two maps."
+    },
+    {
+      "cycle": "C17",
+      "evidence_records": 0,
+      "coverage": "NO_DIRECT_ARTIFACT_MAPPING",
+      "note": "No machine-readable Visual Bible package artifact mapped in these two maps."
+    },
+    {
+      "cycle": "F28",
+      "evidence_records": 0,
+      "coverage": "NO_DIRECT_ARTIFACT_MAPPING",
+      "note": "No layout scene package or blocking report mapped in these two maps."
+    },
+    {
+      "cycle": "C11",
+      "evidence_records": 0,
+      "coverage": "UNKNOWN",
+      "note": "Canonical identity and artifacts remain unknown."
+    },
+    {
+      "cycle": "F29",
+      "evidence_records": 0,
+      "coverage": "PROPOSED_ONLY",
+      "note": "Not part of accepted registry baseline."
+    }
+  ],
+  "cross_domain_evidence": [
+    {
+      "domain": "SAFE/G1",
+      "evidence_records": 2,
+      "meaning": "GENESIS safety cards; GENESIS gate/domain, not AAPS cycle ID."
+    },
+    {
+      "domain": "SCIENCE/G0",
+      "evidence_records": 2,
+      "meaning": "GENESIS science cards; GENESIS gate/domain, not AAPS cycle ID."
+    },
+    {
+      "domain": "GENESIS-G6",
+      "evidence_records": 2,
+      "meaning": "Source-owned visual/audio QC; no AAPS verdict authority."
+    }
+  ],
+  "preserved_conflicts": [
+    {
+      "id": "CONFLICT-001",
+      "severity": "HIGH",
+      "status": "UNRESOLVED_SOURCE_CONTRADICTION",
+      "topic": "Character model-sheet CANON versus PROPOSED status"
+    },
+    {
+      "id": "CONFLICT-002",
+      "severity": "HIGH",
+      "status": "SCOPE_BOUNDARY_REQUIRES_OWNER_RECONCILIATION",
+      "topic": "Separate line-A and line-B visual canon"
+    },
+    {
+      "id": "CONFLICT-003",
+      "severity": "MEDIUM",
+      "status": "CONSISTENT_AFTER_SEMANTIC_NORMALIZATION",
+      "topic": "G6 build completion versus human acceptance"
+    }
+  ],
+  "safety_invariants": [
+    "Candidate mapping never promotes a reconstructed cycle or artifact to canonical.",
+    "GENESIS remains owner of production artifacts, gate verdicts and signoffs.",
+    "GENESIS G0-G7 labels are not AAPS cycle IDs.",
+    "Missing mapping means not found in these two scoped maps; it does not prove system-wide absence.",
+    "No edge in this index is executable and no production action is authorized."
+  ]
+}
