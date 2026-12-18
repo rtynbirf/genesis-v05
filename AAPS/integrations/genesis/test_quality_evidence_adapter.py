@@ -32,6 +32,52 @@ class QualityEvidenceAdapterTests(unittest.TestCase):
         self.assertEqual(r["summary"]["parsed_check_count"], 2)
         self.assertTrue(all(c["format"] == "markdown_table" for c in r["checks"]))
 
+    def test_visual_qc_russian_verdict_column(self):
+        fixture = (
+            "| № | Пункт / тайминг | Что видно | Вердикт |\\n"
+            "|---|---|---|---|\\n"
+            "| 5 | 40.0 с | Взрослый виден | **PASS** |\\n"
+            "| 6 | 47.0 с | Шов устранён | **PASS** |"
+        )
+        r = self.parse(fixture)
+        self.assertEqual(r["summary"]["verdict"], "PASS")
+        self.assertEqual(r["summary"]["parsed_check_count"], 2)
+        self.assertEqual([x["verdict"] for x in r["checks"]], ["PASS", "PASS"])
+
+    def test_audio_qc_russian_verdict_column(self):
+        fixture = (
+            "| # | Пункт | Метод | Измерено | Вердикт |\\n"
+            "|---|---|---|---|---|\\n"
+            "| 1a | Мастер | ffprobe | 260.0 с | PASS |\\n"
+            "| 2a | Громкость | ffmpeg | -16.38 LUFS | PASS |"
+        )
+        r = self.parse(fixture)
+        self.assertEqual(r["summary"]["parsed_check_count"], 2)
+        self.assertEqual(r["summary"]["verdict"], "PASS")
+
+    def test_pass_word_outside_verdict_column_is_ignored(self):
+        fixture = (
+            "Историческая заметка: прежний статус PASS не является приёмкой.\\n"
+            "| # | Описание | Примечание |\\n"
+            "|---|---|---|\\n"
+            "| 1 | PASS указан в старом отчёте | не проверено |"
+        )
+        r = self.parse(fixture)
+        self.assertEqual(r["summary"]["verdict"], "UNKNOWN")
+        self.assertEqual(r["summary"]["parsed_check_count"], 0)
+
+    def test_markdown_fail_and_warn_are_not_hidden(self):
+        fixture = (
+            "| Check | Verdict |\\n"
+            "|---|---|\\n"
+            "| Visual continuity | PASS |\\n"
+            "| Rights evidence | FAIL |\\n"
+            "| Metadata freshness | WARN |"
+        )
+        r = self.parse(fixture)
+        self.assertEqual(r["summary"]["verdict"], "FAIL")
+        self.assertEqual([x["verdict"] for x in r["checks"]], ["PASS", "FAIL", "WARN"])
+
     def test_validator_summary_totals(self):
         r = self.parse("[PASS] V01 files\n[PASS] V02 science\nИТОГО: PASS=2 FAIL=0 WARN=0")
         self.assertEqual(r["summary"]["declared_totals"], {"PASS": 2, "FAIL": 0, "WARN": 0})
