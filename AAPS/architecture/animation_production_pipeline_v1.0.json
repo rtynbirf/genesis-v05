@@ -1,0 +1,342 @@
+{
+  "schema": "aaps.animation-production-pipeline",
+  "schema_version": "1.0.0",
+  "policy": {
+    "editorial_animatic_is_intermediate": true,
+    "final_acceptance_requires_rendered_animated_shots": true,
+    "source_owner_verdicts_preserved": true,
+    "missing_or_stale_evidence": "BLOCKED",
+    "technical_pass_is_not_artistic_signoff": true,
+    "approval_bound_to_artifact_sha256": true,
+    "shot_is_unit_of_work": true,
+    "parallel_departments_require_approved_inputs": true
+  },
+  "phases": [
+    {
+      "id": "PRE",
+      "name": "Pre-production",
+      "stages": [
+        [
+          "01",
+          "Concept / pitch",
+          "story",
+          "logline, audience, emotional_goal"
+        ],
+        [
+          "02",
+          "Synopsis / treatment",
+          "story",
+          "synopsis, character_arcs"
+        ],
+        [
+          "03",
+          "Screenplay lock",
+          "story",
+          "script, dialogue_timing"
+        ],
+        [
+          "04",
+          "Scratch voice",
+          "audio",
+          "scratch_dialogue_wav, cue_manifest"
+        ],
+        [
+          "05",
+          "Visual development",
+          "visual",
+          "style_guide, color_script"
+        ],
+        [
+          "06",
+          "Character design",
+          "character",
+          "turnarounds, expression_sheets, proportions"
+        ],
+        [
+          "07",
+          "Environment and prop design",
+          "art",
+          "environment_sheets, prop_sheets"
+        ],
+        [
+          "08",
+          "Storyboard",
+          "editorial",
+          "storyboard_panels, camera_axes"
+        ],
+        [
+          "09",
+          "Animatic / story reel",
+          "editorial",
+          "timed_story_reel, scratch_audio"
+        ],
+        [
+          "10",
+          "Shot list / X-sheet",
+          "editorial",
+          "shot_ids, frame_ranges, timing_sheets"
+        ],
+        [
+          "11",
+          "Story lock gate",
+          "review",
+          "director_story_signoff"
+        ]
+      ]
+    },
+    {
+      "id": "PROD",
+      "name": "Production",
+      "stages": [
+        [
+          "12",
+          "Modeling",
+          "asset",
+          "approved_character_and_prop_models"
+        ],
+        [
+          "13",
+          "Surfacing / shading",
+          "asset",
+          "materials, texture_maps"
+        ],
+        [
+          "14",
+          "Rigging",
+          "character",
+          "skeleton,_controls,facial_rig,rig_tests"
+        ],
+        [
+          "15",
+          "Scene assembly",
+          "layout",
+          "versioned_scene_packages,asset_references"
+        ],
+        [
+          "16",
+          "Layout / previs",
+          "layout",
+          "camera_layout,blocking,continuity"
+        ],
+        [
+          "17",
+          "Animation blocking",
+          "animation",
+          "key_poses,blocking_playblast"
+        ],
+        [
+          "18",
+          "Animation polish",
+          "animation",
+          "approved_motion_curves,polished_playblast"
+        ],
+        [
+          "19",
+          "Dailies / shot review",
+          "review",
+          "review_notes,shot_approval"
+        ],
+        [
+          "20",
+          "FX / simulation",
+          "fx",
+          "fx_caches,simulation_notes"
+        ],
+        [
+          "21",
+          "Lighting",
+          "lighting",
+          "lighting_setup,light_passes"
+        ],
+        [
+          "22",
+          "Rendering",
+          "render",
+          "rendered_frames,render_metadata,passes"
+        ],
+        [
+          "23",
+          "2D cleanup / inbetween",
+          "animation_2d",
+          "cleaned_frames,exposure_sheets"
+        ]
+      ]
+    },
+    {
+      "id": "POST",
+      "name": "Post-production",
+      "stages": [
+        [
+          "24",
+          "Compositing",
+          "compositing",
+          "composited_shots,comp_script"
+        ],
+        [
+          "25",
+          "Editing / picture lock",
+          "editorial",
+          "final_timeline,edit_decision_list"
+        ],
+        [
+          "26",
+          "Final voice / ADR",
+          "audio",
+          "approved_final_dialogue"
+        ],
+        [
+          "27",
+          "Sound design",
+          "audio",
+          "foley,ambience,sfx_stems"
+        ],
+        [
+          "28",
+          "Music score",
+          "audio",
+          "music_stems,composer_cue_sheet"
+        ],
+        [
+          "29",
+          "Sound mix",
+          "audio",
+          "final_mix,loudness_qc"
+        ],
+        [
+          "30",
+          "Subtitles / localization",
+          "localization",
+          "caption_files,locale_manifest"
+        ],
+        [
+          "31",
+          "Mastering / final QC",
+          "delivery",
+          "master_file,technical_qc,artistic_signoff,release_package"
+        ]
+      ]
+    }
+  ],
+  "gates": [
+    {
+      "id": "G_STORY",
+      "after_stage": "11",
+      "requires": [
+        "director_story_signoff"
+      ],
+      "blocks": [
+        "12",
+        "16",
+        "17"
+      ]
+    },
+    {
+      "id": "G_ASSET",
+      "after_stage": "14",
+      "requires": [
+        "approved_models",
+        "rig_validation"
+      ],
+      "blocks": [
+        "17"
+      ]
+    },
+    {
+      "id": "G_SHOT",
+      "after_stage": "19",
+      "requires": [
+        "shot_review_approval"
+      ],
+      "blocks": [
+        "22",
+        "24"
+      ]
+    },
+    {
+      "id": "G_PICTURE",
+      "after_stage": "25",
+      "requires": [
+        "picture_lock_signoff"
+      ],
+      "blocks": [
+        "26",
+        "27",
+        "28",
+        "29"
+      ]
+    },
+    {
+      "id": "G_RELEASE",
+      "after_stage": "31",
+      "requires": [
+        "technical_qc",
+        "artistic_signoff",
+        "release_approval"
+      ],
+      "blocks": []
+    }
+  ],
+  "shot_lifecycle": [
+    "PROPOSED",
+    "READY",
+    "BLOCKED",
+    "LAYOUT",
+    "BLOCKING",
+    "POLISH",
+    "REVIEW",
+    "APPROVED",
+    "RENDERED",
+    "COMPOSITED",
+    "CUT_IN",
+    "FINAL_QC",
+    "ACCEPTED"
+  ],
+  "handoff_contract": {
+    "required_fields": [
+      "project_id",
+      "episode_id",
+      "scene_id",
+      "shot_id",
+      "stage_id",
+      "owner_system",
+      "owner_capability",
+      "contract_version",
+      "input_artifacts",
+      "output_artifacts",
+      "dependency_ids",
+      "acceptance_checks",
+      "evidence_refs",
+      "reviewer_role",
+      "approval_artifact_sha256",
+      "created_at"
+    ],
+    "artifact_reference": [
+      "uri",
+      "sha256",
+      "version",
+      "media_type",
+      "frame_rate",
+      "resolution",
+      "color_space"
+    ],
+    "invalidation": "A changed upstream artifact hash invalidates dependent downstream approvals and renders."
+  },
+  "episode_acceptance": {
+    "intermediate": [
+      "storyboard",
+      "animatic",
+      "shot_list"
+    ],
+    "final_required": [
+      "animated_shots",
+      "shot_reviews",
+      "final_edit",
+      "final_audio_mix",
+      "subtitles",
+      "master",
+      "technical_qc",
+      "artistic_signoff"
+    ],
+    "animated_shot_definition": "A shot with actual time-varying character/object performance or camera action rendered as frames; static cards, pans over stills, and model-sheet boards do not qualify."
+  }
+}
