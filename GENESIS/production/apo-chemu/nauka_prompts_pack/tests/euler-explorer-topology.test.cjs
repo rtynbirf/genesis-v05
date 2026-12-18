@@ -129,6 +129,7 @@ test('screen interactions update counts, equation, shape and reset state', () =>
     'vEq','eEq','fEq','answer','progress','message','faceToggle','reset',
     'rule','showRule'];
   ids.forEach(id => elements.set(id, makeElement(id)));
+  elements.get('faceToggle').attributes['aria-pressed'] = 'true';
   const shapeButtons = ['cube','tetra','prism','octa'].map(shape => {
     const el = makeElement('shape-' + shape); el.dataset.shape = shape;
     el.attributes['aria-pressed'] = String(shape === 'cube'); return el;
