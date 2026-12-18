@@ -223,9 +223,15 @@ try:
     unique = len(item_ids) == len(set(item_ids))
     complete = sorted(cue_ids) == sorted(item_ids) and len(items) == 20
     cue_rows = {}
-    for line in cue.splitlines():
+    for line_number, line in enumerate(cue.splitlines(), start=1):
         if re.match(r"^\\| E3-S[0-9]+-[0-9]+ \\|", line):
-            cols = [part.strip() for part in line.split("|")]
+            # Cue dialogue may contain a literal pipe (|); preserve it in the text
+            # column instead of shifting the status column or truncating the cue.
+            cols = [part.strip() for part in line.split("|", 5)]
+            if len(cols) < 6:
+                raise ValueError(
+                    f"malformed cue-sheet row at line {line_number}: expected 6 pipe columns, got {len(cols)}"
+                )
             match = re.search(r"«([^»]*)»", cols[4])
             cue_rows[cols[1]] = {
                 "scene": int(cols[2]),
