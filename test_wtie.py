@@ -471,13 +471,12 @@ class TestWTIE(unittest.TestCase):
                             payload={"durable": True}, actor="system")
             complete = path.read_bytes()
             script = (
-                "import os, signal, sys\\n"
-                "fd=os.open(sys.argv[1], os.O_WRONLY|os.O_APPEND)\\n"
-                "os.write(fd, b'{\\\\\\"sequence\\\\\\":2,\\\\\\"partial\\\\\\":')\\n"
-                "os.fsync(fd)\\n"
-                "os.kill(os.getpid(), signal.SIGKILL)\\n"
-            )
-            child = subprocess.Popen([sys.executable, "-c", script, str(path)])
+                "import os, signal, sys\n"
+                "fd = os.open(sys.argv[1], os.O_WRONLY | os.O_APPEND)\n"
+                "os.write(fd, b'{\"sequence\":2,\"partial\":')\n"
+                "os.fsync(fd)\n"
+                "os.kill(os.getpid(), signal.SIGKILL)\n"
+            )            child = subprocess.Popen([sys.executable, "-c", script, str(path)])
             child.wait(timeout=10)
             self.assertEqual(child.returncode, -signal.SIGKILL)
             state = verify_ledger(path)
