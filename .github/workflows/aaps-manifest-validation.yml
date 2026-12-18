@@ -28,6 +28,36 @@ jobs:
         run: python -m unittest discover -s AAPS/validation -p "test_*.py" -v
       - name: Validate repository manifests
         run: python AAPS/validation/validate_aaps_manifests.py
+      - name: Checkout pinned COMMONS TaskGraph source
+        uses: actions/checkout@v4
+        with:
+          repository: rtynbirf/commons
+          ref: 7e2020a686d4e167aefd5b1be296558574d8091d
+          path: .external/commons
+      - name: Run COMMONS adapter contract tests
+        env:
+          PYTHONPATH: ${{ github.workspace }}/.external/commons
+        run: python -m unittest discover -s AAPS/integrations/commons -p "test_*.py" -v
+      - name: Execute adapter against the actual AAPS dependency graph
+        env:
+          PYTHONPATH: ${{ github.workspace }}/.external/commons
+        run: |
+          python AAPS/integrations/commons/commons_taskgraph_adapter.py \
+            AAPS/architecture/production_dependency_graph.v0.1.0.json \
+            --output "$RUNNER_TEMP/aaps-commons-taskgraph-observation.json"
+          python - "$RUNNER_TEMP/aaps-commons-taskgraph-observation.json" <<'PY'
+          import json, sys
+          from pathlib import Path
+          result = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+          assert result["commons"]["commit"] == "7e2020a686d4e167aefd5b1be296558574d8091d"
+          assert result["projection"]["mode"] == "dependency_only"
+          assert result["projection"]["durations"] == "UNKNOWN_NOT_ASSIGNED"
+          assert result["projection"]["critical_path"] == "NOT_COMPUTED"
+          assert result["policy"]["read_only"] is True
+          assert result["policy"]["execution_authority"] is False
+          assert result["policy"]["scheduling_enabled"] is False
+          print("PASS: live AAPS dependency graph validated by pinned COMMONS TaskGraph")
+          PY
       - name: Run GENESIS read-only adapter contract tests
         run: python -m unittest discover -s AAPS/integrations/genesis -p "test_*.py" -v
       - name: Execute adapter against the actual GENESIS manifest
