@@ -93,3 +93,8 @@ PR #98 remains open and unmerged. No GENESIS production source, canonical charac
 
 ---
 **Conclusion:** the 215/215 critique review is now source-line and source-snapshot traceable. It is a complete first-pass decision record, not proof that the decisions have been implemented or that their outcomes have been verified.
+
+
+## Progress addendum — Stage 30 (2026-12-18)
+
+After the audit snapshot, Stage 30 motion-refinement positions SRC-POS-0669..0705 (37 positions) were added to the separate production-position assessment ledger. Current cumulative coverage is **213/1,585**: Stage 1 30, Stage 2 20, Stage 3 19, Stage 8 42, Stage 28 17, Stage 29 23, Stage 30 37 and cross-cutting 25; **1,372 remain**. This later batch does not alter the critique ledger's 215/215 coverage or the audit's historical 176/1,585 snapshot. See AAPS-MI-025 for the Stage 30 semantic assessment.
