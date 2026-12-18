@@ -68,7 +68,7 @@ class WatcherContractTests(unittest.TestCase):
             self.cfg["products"]["ep"]["gates"]["G0"].update(
                 status="NOT_STARTED", evidence=["../outside-evidence.tmp"]
             )
-            self.assertTrue(any("escapes production root" in e for e in self.errors()))
+            self.assertTrue(any("escapes repository root" in e for e in self.errors()))
         finally:
             outside.unlink(missing_ok=True)
 
@@ -87,6 +87,30 @@ class WatcherContractTests(unittest.TestCase):
         report = WATCH.build(self.root)
         self.assertEqual(report["products"][0]["approval_gaps"], ["G0"])
         self.assertIsNone(report["products"][0]["gates"][0]["human_signoff"])
+
+    def test_repository_local_relative_evidence_is_allowed(self):
+        repo = self.root / "repo"
+        production = repo / "GENESIS" / "production" / "apo-chemu"
+        production.mkdir(parents=True)
+        scripts = repo / "scripts"
+        scripts.mkdir()
+        (scripts / "build.py").write_text("script", encoding="utf-8")
+        result = WATCH.inspect_evidence(
+            production, "../../../scripts/build.py", repo
+        )
+        self.assertTrue(result["ok"], result["reason"])
+
+    def test_path_outside_repository_boundary_is_rejected(self):
+        repo = self.root / "repo"
+        production = repo / "GENESIS" / "production" / "apo-chemu"
+        production.mkdir(parents=True)
+        outside = self.root / "outside.txt"
+        outside.write_text("x", encoding="utf-8")
+        result = WATCH.inspect_evidence(
+            production, "../../../../outside.txt", repo
+        )
+        self.assertFalse(result["ok"])
+        self.assertEqual(result["reason"], "path escapes repository root")
 
     def test_build_is_read_only(self):
         self.write_cfg()
