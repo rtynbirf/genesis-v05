@@ -1,0 +1,28 @@
+name: AAPS SINGULYAR human-intent integration
+
+on:
+  push:
+    paths:
+      - "AAPS/integrations/singulyar_intent_adapter.py"
+      - "AAPS/integrations/test_singulyar_intent_adapter.py"
+      - ".github/workflows/aaps-singulyar-integration.yml"
+  pull_request:
+    paths:
+      - "AAPS/integrations/singulyar_intent_adapter.py"
+      - "AAPS/integrations/test_singulyar_intent_adapter.py"
+      - ".github/workflows/aaps-singulyar-integration.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  human-intent-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.11"
+      - name: Run SINGULYAR contract adapter tests
+        run: python -m unittest AAPS.integrations.test_singulyar_intent_adapter -v
