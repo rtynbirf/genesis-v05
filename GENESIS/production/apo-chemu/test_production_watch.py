@@ -83,6 +83,7 @@ class WatcherContractTests(unittest.TestCase):
         gate = self.cfg["products"]["ep"]["gates"]["G0"]
         gate.update(status="PASS", evidence=["evidence.md"],
                     date="2026-12-18", who="artist")
+        self.write_cfg()
         report = WATCH.build(self.root)
         self.assertEqual(report["products"][0]["approval_gaps"], ["G0"])
         self.assertIsNone(report["products"][0]["gates"][0]["human_signoff"])
