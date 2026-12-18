@@ -24,7 +24,7 @@ def parse_quality_report(report_text: str, *, source_system: str, source_path: s
     verdict_headers = {"verdict", "вердикт", "результат", "status"}
     active_verdict_column = None
     for line_no, line in enumerate(lines, start=1):
-        match = re.match(r"^\\s*\\[(PASS|FAIL|WARN)\\]\\s+(.+?)\\s*$", line, re.I)
+        match = re.match(r"^\s*\[(PASS|FAIL|WARN)\]\s+(.+?)\s*$", line, re.I)
         if match:
             body = match.group(2)
             name, sep, detail = body.partition(" — ")
