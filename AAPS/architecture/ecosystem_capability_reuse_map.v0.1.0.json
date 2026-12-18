@@ -67,10 +67,25 @@
           "repository": "rtynbirf/singulyar",
           "ref": "rumu",
           "path": "БИБЛИОТЕКИ/рантайм-намерений/schemas/evidence.schema.json"
+        },
+        {
+          "repository": "rtynbirf/genesis-v05",
+          "ref": "main",
+          "path": "AAPS/integrations/singulyar_intent_adapter.py"
+        },
+        {
+          "repository": "rtynbirf/genesis-v05",
+          "ref": "main",
+          "path": "AAPS/integrations/test_singulyar_intent_adapter.py"
+        },
+        {
+          "repository": "rtynbirf/genesis-v05",
+          "ref": "main",
+          "path": ".github/workflows/aaps-singulyar-integration.yml"
         }
       ],
-      "state": "CONTRACT_PATTERN_INSPECTED_NOT_INTEGRATED",
-      "aaps_role": "domain_adapter_for_consent_aware_notifications_and_handoffs",
+      "state": "LOCAL_AAPS_REVIEW_INTENT_ADAPTER_IMPLEMENTED_CI_PENDING",
+      "aaps_role": "reuse SINGULYAR envelope semantics for reviewer-bound approval requests; transport and capability authorization remain separate and unimplemented",
       "prohibited_duplicate": "AAPS-owned general human communication transport"
     },
     {
