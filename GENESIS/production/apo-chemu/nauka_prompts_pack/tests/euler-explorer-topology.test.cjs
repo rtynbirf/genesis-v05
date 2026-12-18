@@ -25,10 +25,33 @@ test('all displayed solids are closed polyhedra with Euler characteristic 2', ()
     }));
     assert.equal(edges.size, solid.E, name + ': no duplicate edges');
 
+    const usedVertices = new Set();
+    for (const [a, b] of solid.edges) {
+      usedVertices.add(a);
+      usedVertices.add(b);
+      const [ax, ay] = solid.vertices[a];
+      const [bx, by] = solid.vertices[b];
+      assert.ok(ax !== bx || ay !== by, name + ': projected edge must not collapse to a point');
+    }
+    assert.equal(usedVertices.size, solid.V, name + ': every vertex belongs to the edge graph');
+
+    const faceKeys = new Set();
+
     const incidence = new Map([...edges].map(key => [key, 0]));
     for (const face of solid.faces) {
       assert.ok(face.length >= 3, name + ': face has at least three vertices');
       assert.equal(new Set(face).size, face.length, name + ': face has no repeated vertices');
+
+      const faceKey = [...face].sort((a, b) => a - b).join(':');
+      assert.ok(!faceKeys.has(faceKey), name + ': no duplicate faces');
+      faceKeys.add(faceKey);
+      let twiceArea = 0;
+      for (let i = 0; i < face.length; i++) {
+        const [x1, y1] = solid.vertices[face[i]];
+        const [x2, y2] = solid.vertices[face[(i + 1) % face.length]];
+        twiceArea += x1 * y2 - x2 * y1;
+      }
+      assert.notEqual(twiceArea, 0, name + ': projected face must have non-zero area');
       for (let i = 0; i < face.length; i++) {
         const a = face[i], b = face[(i + 1) % face.length];
         assert.ok(a >= 0 && b >= 0 && a < solid.V && b < solid.V, name + ': valid face vertex');
