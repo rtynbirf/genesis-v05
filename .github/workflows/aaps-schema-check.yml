@@ -25,3 +25,5 @@ jobs:
           python-version: '3.12'
       - name: Validate Visual Contour schemas
         run: python3 AAPS/specs/validate_schemas.py
+      - name: Validate I74/I75 packages
+        run: python3 AAPS/specs/validate_packages.py
