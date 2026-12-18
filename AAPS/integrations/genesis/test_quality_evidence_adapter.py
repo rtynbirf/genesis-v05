@@ -34,9 +34,9 @@ class QualityEvidenceAdapterTests(unittest.TestCase):
 
     def test_visual_qc_russian_verdict_column(self):
         fixture = (
-            "| № | Пункт / тайминг | Что видно | Вердикт |\\n"
-            "|---|---|---|---|\\n"
-            "| 5 | 40.0 с | Взрослый виден | **PASS** |\\n"
+            "| № | Пункт / тайминг | Что видно | Вердикт |\n"
+            "|---|---|---|---|\n"
+            "| 5 | 40.0 с | Взрослый виден | **PASS** |\n"
             "| 6 | 47.0 с | Шов устранён | **PASS** |"
         )
         r = self.parse(fixture)
@@ -46,9 +46,9 @@ class QualityEvidenceAdapterTests(unittest.TestCase):
 
     def test_audio_qc_russian_verdict_column(self):
         fixture = (
-            "| # | Пункт | Метод | Измерено | Вердикт |\\n"
-            "|---|---|---|---|---|\\n"
-            "| 1a | Мастер | ffprobe | 260.0 с | PASS |\\n"
+            "| # | Пункт | Метод | Измерено | Вердикт |\n"
+            "|---|---|---|---|---|\n"
+            "| 1a | Мастер | ffprobe | 260.0 с | PASS |\n"
             "| 2a | Громкость | ffmpeg | -16.38 LUFS | PASS |"
         )
         r = self.parse(fixture)
@@ -57,9 +57,9 @@ class QualityEvidenceAdapterTests(unittest.TestCase):
 
     def test_pass_word_outside_verdict_column_is_ignored(self):
         fixture = (
-            "Историческая заметка: прежний статус PASS не является приёмкой.\\n"
-            "| # | Описание | Примечание |\\n"
-            "|---|---|---|\\n"
+            "Историческая заметка: прежний статус PASS не является приёмкой.\n"
+            "| # | Описание | Примечание |\n"
+            "|---|---|---|\n"
             "| 1 | PASS указан в старом отчёте | не проверено |"
         )
         r = self.parse(fixture)
@@ -68,10 +68,10 @@ class QualityEvidenceAdapterTests(unittest.TestCase):
 
     def test_markdown_fail_and_warn_are_not_hidden(self):
         fixture = (
-            "| Check | Verdict |\\n"
-            "|---|---|\\n"
-            "| Visual continuity | PASS |\\n"
-            "| Rights evidence | FAIL |\\n"
+            "| Check | Verdict |\n"
+            "|---|---|\n"
+            "| Visual continuity | PASS |\n"
+            "| Rights evidence | FAIL |\n"
             "| Metadata freshness | WARN |"
         )
         r = self.parse(fixture)
