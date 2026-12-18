@@ -24,6 +24,10 @@ class ExitCodeContractTests(unittest.TestCase):
     def test_release_ready_requires_no_integrity_errors(self):
         self.assertEqual(MODULE.classify_exit_code(False, True), 0)
 
+    def test_result_is_an_integer_exit_code(self):
+        self.assertIs(type(MODULE.classify_exit_code(False, True)), int)
+        self.assertIs(type(MODULE.classify_exit_code(True, False)), int)
+
 
 if __name__ == "__main__":
     unittest.main()
