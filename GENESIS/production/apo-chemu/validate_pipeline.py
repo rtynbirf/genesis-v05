@@ -24,7 +24,7 @@ import sys
 import datetime
 import pathlib
 
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[3]))
 from work_type_intelligence_engine import work_type_intelligence_engine, WTIEError
 
 ROOT = pathlib.Path(__file__).resolve().parent
