@@ -90,6 +90,18 @@ class AdapterTests(unittest.TestCase):
         with self.assertRaises(AdapterError):
             normalize_pipeline(data, source_ref="abc123")
 
+    def test_rejects_non_string_product_ids(self):
+        data = sample()
+        data["products"][7] = data["products"].pop("ep-001")
+        with self.assertRaises(AdapterError):
+            normalize_pipeline(data, source_ref="abc123")
+
+    def test_rejects_duplicate_evidence_paths(self):
+        data = sample()
+        data["products"]["ep-001"]["gates"]["G0"]["evidence"] = ["proof.md", "proof.md"]
+        with self.assertRaises(AdapterError):
+            normalize_pipeline(data, source_ref="abc123")
+
 
 if __name__ == "__main__":
     unittest.main()
