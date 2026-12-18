@@ -127,3 +127,9 @@ AAPS не является частью конкретного мультсер�
 ## Target production cycle architecture (proposed)
 
 [Original 71-stage source inventory](source/PRODUCTION_INVENTORY_SOURCE_v1.txt) · [Target Production Cycle Blueprint v0.1.0](architecture/target_production_cycle.v0.1.0.md) · [machine-readable model](architecture/target_production_cycle.v0.1.0.json) · [schema](architecture/target_production_cycle.schema.v0.1.0.json) · [validator](architecture/validate_target_production_cycle.py) · [tests](architecture/test_validate_target_production_cycle.py) · [CI workflow](../.github/workflows/aaps-target-production-cycle.yml). This is a proposed, non-canonical target model; it preserves the 71-stage/1,585-position source inventory, 25 cross-cutting processes and G01–G16, creates no new cycle IDs, and grants no execution or production-write authority.
+
+## Emergent production architecture
+
+[Emergent Production Fabric v0.1.0](architecture/EMERGENT_PRODUCTION_FABRIC.v0.1.0.md) defines our own multi-center capability-graph approach: routes are generated for objectives and evidence, not copied from studio templates or fixed as one universal sequence. P00–P09 are descriptive navigation domains, not chronological phases.
+
+[Normalized source-position registry](source/production_position_registry.v0.1.0.jsonl) · [registry manifest](source/production_position_registry.v0.1.0.manifest.json) · [source integrity validator](architecture/validate_source_position_registry.py) · [regression tests](architecture/test_source_position_registry.py). All 1,585 source positions have stable provenance IDs; normalization does not assess or adopt them.
