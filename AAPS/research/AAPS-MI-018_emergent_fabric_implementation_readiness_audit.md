@@ -213,3 +213,10 @@ Full rationale and evidence mapping: [AAPS-MI-020](AAPS-MI-020_cross_cutting_pro
 A further 20 source positions, SRC-POS-0031..0050, have been assessed. The cumulative source-position ledger now contains 75/1,585 assessments: 30 Stage 1, 25 cross-cutting and 20 Stage 2 research positions; 1,510 remain. The source registry remains unchanged and all 1,585 source records retain UNASSESSED/UNASSIGNED.
 
 The review confirmed existing GENESIS science cards, science-safety review, visual/audio reference artifacts and AAPS research-intelligence studies. It also kept audience study, trend/competitor analysis and rights/license clearance conditional or unverified; reference presence is not rights clearance. Research-to-creative handoff should be bidirectional and evidence-linked, not a one-way mandatory phase. Detailed findings: [AAPS-MI-021](AAPS-MI-021_stage_2_research_semantic_assessment_batch_001.md).
+
+
+## 15. Stage 8 character identity/design semantic assessment (2026-12-18)
+
+A further 42 positions, SRC-POS-0171..0212, have been assessed. The cumulative source-position ledger now contains 117/1,585 assessments: 30 Stage 1, 25 cross-cutting, 20 Stage 2 research and 42 Stage 8 character positions; 1,468 remain. The source registry remains unchanged and all 1,585 source rows remain UNASSESSED/UNASSIGNED.
+
+The review confirmed substantial GENESIS character documentation (character bible, five character metadata records, model-sheet spec/index, wardrobe system, visual canon and cast lineup) and AAPS research in acting, motion, rigging, facial animation and narrative intelligence. It also found a status conflict: CHARACTER_BIBLE and per-character metadata indicate approved/canon, while MODEL_SHEETS_INDEX marks all five model sheets PROPOSED. AAPS preserves this for GENESIS owner resolution. Rear views, expression rows, action poses and mouth/phoneme sheets are marked pending; static references do not prove rigged animation or continuous acting. Full findings: [AAPS-MI-022](AAPS-MI-022_stage_8_character_identity_semantic_assessment_batch_001.md).
