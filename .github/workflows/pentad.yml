@@ -1,6 +1,8 @@
 name: pentad
 on:
   push:
+    branches:
+      - main
     paths-ignore:
       - 'dm/**'
   schedule:
@@ -9,7 +11,10 @@ on:
 permissions:
   contents: write
 jobs:
+  # dm/ is a single main-branch SSOT. Never let a feature-branch push or
+  # manually selected feature ref mutate its own lineage or move a PR HEAD.
   pentad:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # был v4 — канон М-28
