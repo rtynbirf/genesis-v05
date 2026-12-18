@@ -24,18 +24,24 @@ def validate(data: dict, registry: dict) -> list[str]:
     source = data.get("source_basis", {}).get("production_inventory", {})
     if source.get("stages") != 71 or source.get("numbered_positions") != 1585:
         errors.append("source inventory counts must remain 71 stages / 1585 positions")
+    if source.get("repository_path") != "AAPS/source/PRODUCTION_INVENTORY_SOURCE_v1.txt":
+        errors.append("immutable source snapshot path is missing")
+    stage_rows = data.get("stage_catalogue", [])
+    stage_ids = [row.get("source_stage") for row in stage_rows]
+    if len(stage_rows) != 71 or stage_ids != list(range(1, 72)):
+        errors.append("all 71 source stages must be preserved in exact order")
+    phase_ids = {row.get("id") for row in data.get("phases", [])}
+    if len(phase_ids) != 10 or phase_ids != {f"P{i:02d}" for i in range(10)}:
+        errors.append("phase IDs must be exactly P00-P09")
+    for row in stage_rows:
+        if row.get("target_phase") not in phase_ids:
+            errors.append(f"stage {row.get('source_stage')} maps to unknown target phase")
     cross = data.get("cross_cutting_processes", [])
     ids = [row.get("source_id") for row in cross]
     if ids != list(range(1561, 1586)):
         errors.append("cross-cutting source IDs must preserve exact range 1561-1585")
     if len(cross) != 25:
         errors.append("exactly 25 source cross-cutting processes must be preserved")
-    phases = data.get("phases", [])
-    phase_ids = [p.get("id") for p in phases]
-    if len(phase_ids) != len(set(phase_ids)) or len(phase_ids) != 10:
-        errors.append("phase IDs must be unique and contain P00-P09")
-    if set(phase_ids) != {f"P{i:02d}" for i in range(10)}:
-        errors.append("phase IDs must be exactly P00-P09")
     gates = data.get("gates", [])
     gate_ids = [g.get("id") for g in gates]
     if gate_ids != [f"G{i:02d}" for i in range(1, 17)]:
@@ -54,10 +60,8 @@ def validate(data: dict, registry: dict) -> list[str]:
         errors.append("target blueprint must not mint new cycle IDs")
     if data.get("source_basis", {}).get("review_dossier", {}).get("id") != "AAPS-SOURCE-REVIEW-001":
         errors.append("source review dossier reference is missing or incorrect")
-    if not data.get("reuse_boundaries"):
-        errors.append("reuse boundaries are required")
-    if not data.get("pilot_acceptance"):
-        errors.append("pilot acceptance criteria are required")
+    if not data.get("reuse_boundaries") or not data.get("pilot_acceptance"):
+        errors.append("reuse boundaries and pilot acceptance criteria are required")
     return errors
 
 def main() -> int:
@@ -71,7 +75,7 @@ def main() -> int:
     if errors:
         print("\n".join(f"ERROR: {e}" for e in errors), file=sys.stderr)
         return 1
-    print("VALID: P00-P09; G01-G16; source 71 stages/1585 positions; 25 cross-cutting processes; canonical=false; execution=false")
+    print("VALID: P00-P09; 71 stages; G01-G16; 1585 source positions; 25 cross-cutting processes; canonical=false; execution=false")
     return 0
 
 if __name__ == "__main__":
