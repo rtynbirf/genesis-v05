@@ -34,6 +34,9 @@
 
 | AAPS-ADR-015 | 2026-12-18 | Every read-only system adapter must be executed in CI against the real source manifest as well as its unit fixtures. The smoke test must assert the versioned output contract and explicit non-mutation policy; output is written only to runner-temporary storage. | MI-007 left the amended GENESIS adapter's exact committed runtime execution unverified; MI-011 closes that gap by adding clean-checkout adapter tests and a live-manifest smoke test to the AAPS workflow. | A passing CI run proves adapter runtime compatibility with the checked-out manifest only. It does not validate referenced evidence files, establish signoff, or authorize production operations. |
 
+
+| AAPS-ADR-016 | 2026-12-18 | Reuse COMMONS TaskGraph through an immutable, read-only adapter. The first projection validates DAG structure and returns topological order only; unknown durations remain unknown, no makespan/critical path/ETA is computed, and no COMMONS run history or production state is written. | MI-004/006/007 established COMMONS SPEC-0011 as the single-owned generic DAG engine and pinned commit `7e2020a686d4e167aefd5b1be296558574d8091d`; MI-012 adds a thin adapter using the upstream TaskGraph/kahn API. Apache-2.0 license checked. | Integration remains experimental until clean-checkout CI passes. This adapter does not authorize scheduling or execution and does not resolve partial-registry uncertainty. |
+
 ## Следующие решения
 
 Новые записи добавляются в конец таблицы. Существующие записи не удаляются и не переписываются. Коммит, подтверждающий запись, фиксируется в следующей записи или в истории Git.
