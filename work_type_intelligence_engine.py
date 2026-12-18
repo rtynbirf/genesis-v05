@@ -260,6 +260,28 @@ def impact_analysis(previous: dict, proposed: dict) -> dict:
         affected.extend(impact_map.get(dimension, []))
     if old_hierarchy != new_hierarchy:
         affected.extend(["production_units", "shot_tracking", "asset_assignments"])
+
+    old_artifacts = set(previous.get("required_artifacts", []))
+    new_artifacts = set(proposed.get("required_artifacts", []))
+    added_artifacts = sorted(new_artifacts - old_artifacts)
+    removed_artifacts = sorted(old_artifacts - new_artifacts)
+
+    def branch_key(branch: dict) -> str:
+        return str(branch.get("branch", branch.get("name", "")))
+
+    old_branches = {branch_key(b): b for b in previous.get("production_branches", [])}
+    new_branches = {branch_key(b): b for b in proposed.get("production_branches", [])}
+    added_branches = sorted(set(new_branches) - set(old_branches))
+    removed_branches = sorted(set(old_branches) - set(new_branches))
+    changed_branches = sorted(
+        key for key in set(old_branches) & set(new_branches)
+        if old_branches[key] != new_branches[key]
+    )
+    if added_artifacts or removed_artifacts:
+        affected.extend(["artifact_dependencies", "asset_assignments", "schedule", "budget"])
+    if added_branches or removed_branches or changed_branches:
+        affected.extend(["production_graph", "task_dependencies", "resource_assignments"])
+
     impact_record = {
         "record_type": "IMPACT_ANALYSIS_REPORT",
         "stable_id": "WTIE-IMPACT-ANALYSIS-V1",
@@ -282,6 +304,11 @@ def impact_analysis(previous: dict, proposed: dict) -> dict:
         "proposed_status": proposed.get("status", "UNKNOWN"),
         "changed_dimensions": changed,
         "hierarchy_changed": old_hierarchy != new_hierarchy,
+        "artifact_delta": {"added": added_artifacts, "removed": removed_artifacts},
+        "production_branch_delta": {
+            "added": added_branches, "removed": removed_branches,
+            "changed": changed_branches,
+        },
         "affected_domains": sorted(set(affected)),
         "previous_snapshot": deepcopy(previous),
         "proposed_snapshot": deepcopy(proposed),
