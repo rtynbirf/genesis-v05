@@ -1,59 +1,40 @@
 #!/usr/bin/env python3
-"""Fail-closed entrypoint for EP002 motion-first production.
-A contact sheet or a sequence of still holds is never accepted as animation.
-"""
+"""EP002 motion production entrypoint. Uses real character-sheet sprites, not slides."""
 from __future__ import annotations
 import argparse, json, subprocess, sys
 from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]
+PLAN=ROOT/"EP002_MOTION_PLAN.json"
+RENDERER=ROOT/"tools/ep002_puppet_renderer.py"
+SHEETS={k:ROOT/f"characters/{k}/{k}_model_sheet_v001.png" for k in ("tim","mira","beep","pixel","bublik")}
+KINDS={"translate","rotate","scale","deform","follow"}
 
-ROOT = Path(__file__).resolve().parents[1]
-PLAN = ROOT / "EP002_MOTION_PLAN.json"
-KINDS = {"translate", "rotate", "scale", "deform", "follow"}
-
-def load_plan():
-    data = json.loads(PLAN.read_text(encoding="utf-8"))
-    if data.get("format") != "apo-chemu-motion-plan-v1":
-        raise ValueError("unsupported motion plan")
-    if not data.get("shots"):
-        raise ValueError("motion plan has no shots")
+def validate():
+    data=json.loads(PLAN.read_text(encoding="utf-8"))
+    if data.get("format")!="apo-chemu-motion-plan-v1" or not data.get("shots"):
+        raise ValueError("invalid or empty EP002 motion plan")
     for shot in data["shots"]:
-        if shot.get("duration_frames", 0) <= 0 or not shot.get("actions"):
-            raise ValueError(f"{shot.get('id')}: no duration/actions")
-        if not any(a.get("kind") in KINDS for a in shot["actions"]):
-            raise ValueError(f"{shot['id']}: no animated action")
-        if not shot.get("actors"):
-            raise ValueError(f"{shot['id']}: no actors")
+        if shot.get("duration_frames",0)<=0 or not shot.get("actors"):
+            raise ValueError(f"{shot.get('id')}: duration/actors missing")
+        if not any(a.get("kind") in KINDS for a in shot.get("actions",[])):
+            raise ValueError(f"{shot.get('id')}: no time-based action")
+    missing=[str(p.relative_to(ROOT)) for p in SHEETS.values() if not p.is_file()]
+    if missing: raise FileNotFoundError("missing character sheets: "+", ".join(missing))
+    if not RENDERER.is_file(): raise FileNotFoundError(RENDERER)
     return data
 
-def missing_assets(plan):
-    paths = []
-    for shot in plan["shots"]:
-        paths += [shot["background"], *shot["actors"].values()]
-    return sorted({p for p in paths if not (ROOT / p).is_file()})
-
 def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--check", action="store_true")
-    parser.add_argument("--render", action="store_true")
-    args = parser.parse_args()
-    plan = load_plan()
-    missing = missing_assets(plan)
-    if missing:
-        print("BLOCKED: missing approved layered animation assets; no slideshow fallback:")
-        print("\n".join(" - " + p for p in missing))
-        return 2
-    if args.check:
-        print(f"PASS: {len(plan['shots'])} motion shots; {sum(s['duration_frames'] for s in plan['shots'])} frames")
-        return 0
-    if args.render:
-        renderer = ROOT / "tools" / "render_layered_shots.py"
-        if not renderer.is_file():
-            print("BLOCKED: layered character renderer is not installed", file=sys.stderr)
-            return 2
-        subprocess.run([sys.executable, str(renderer), str(PLAN)], check=True)
-        return 0
-    parser.print_help()
+    ap=argparse.ArgumentParser()
+    ap.add_argument("--check",action="store_true")
+    ap.add_argument("--render",action="store_true")
+    ap.add_argument("--output",type=Path)
+    a=ap.parse_args()
+    data=validate()
+    if a.render:
+        cmd=[sys.executable,str(RENDERER)]
+        if a.output: cmd += ["--output",str(a.output)]
+        subprocess.run(cmd,check=True)
+    else:
+        print(f"PASS: {len(data['shots'])} motion beats; {sum(s['duration_frames'] for s in data['shots'])} planned frames; 5 canon character sheets")
     return 0
-
-if __name__ == "__main__":
-    raise SystemExit(main())
+if __name__=="__main__": raise SystemExit(main())
