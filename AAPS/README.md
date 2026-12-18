@@ -60,6 +60,9 @@ AAPS не является частью конкретного мультсер�
 | Runtime Verification & First End-to-End Integration (Wave 7) | [AAPS-MI-007](research/AAPS-MI-007_runtime_verification_first_end_to_end_integration.md) | GENESIS manifest 3×8 gate contract checked; COMMONS pinned to full commit; adapter metadata-loss corrected; clean-checkout runtime remains open |
 | Production Dependency Graph & Cross-System Data Flow (Wave 8) | [AAPS-MI-008](research/AAPS-MI-008_production_dependency_graph_cross_system_data_flow.md) | Provenance-labelled partial AAPS dependency graph and exact GENESIS 3×8 gate snapshot; namespaces separate; no execution authority or fabricated durations |
 | Artifact Ownership & Interface Contract Mapping (Wave 9) | [AAPS-MI-009](research/AAPS-MI-009_artifact_ownership_interface_contract_mapping.md) | Scoped GENESIS episode-001 artifact catalog with producer/consumer/custodian/approval boundaries; source provenance and unresolved AAPS cycle mappings retained |
+| Manifest Integrity & Provenance Validation (Wave 10) | [AAPS-MI-010](research/AAPS-MI-010_manifest_integrity_provenance_validation.md) | Duplicate dependency endpoint normalized without losing evidence classes; fail-closed graph/artifact/source validation; 10 regression tests and GitHub Actions CI passed on verified branch HEAD |
+| Clean-Checkout GENESIS Read-Only Integration Verification (Wave 11) | [AAPS-MI-011](research/AAPS-MI-011_clean_checkout_genesis_adapter_verification.md) | CI now runs the committed adapter tests and normalizes the actual GENESIS manifest; exact-head run pending |
+| COMMONS TaskGraph Read-Only Adapter (Wave 12) | [AAPS-MI-012](research/AAPS-MI-012_commons_taskgraph_readonly_adapter.md) | Pinned COMMONS TaskGraph integrated through dependency-only adapter; six contract tests + actual graph smoke test passed on SHA `48416ca7d238b4698f99784d4692413c769d398b` (run 50239366807) |
 
 ## Связь с существующей архитектурой
 
