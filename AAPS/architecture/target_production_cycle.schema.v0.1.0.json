@@ -18,7 +18,8 @@
     "cross_cutting_processes",
     "genesis_gate_crosswalk",
     "failure_modes",
-    "iteration_policy"
+    "iteration_policy",
+    "execution_semantics"
   ],
   "properties": {
     "schema": {
@@ -178,6 +179,99 @@
         },
         "rules": {
           "type": "array"
+        }
+      }
+    },
+    "execution_semantics": {
+      "type": "object",
+      "required": [
+        "model",
+        "domain_catalogue",
+        "route_generation",
+        "route_selection",
+        "route_execution",
+        "route_change",
+        "route_freedom",
+        "learning",
+        "external_reference_policy"
+      ],
+      "properties": {
+        "model": {
+          "const": "EMERGENT_CAPABILITY_GRAPH"
+        },
+        "domain_catalogue": {
+          "type": "string"
+        },
+        "route_generation": {
+          "type": "string"
+        },
+        "route_selection": {
+          "type": "string"
+        },
+        "route_execution": {
+          "type": "string"
+        },
+        "route_change": {
+          "type": "string"
+        },
+        "route_freedom": {
+          "type": "string"
+        },
+        "learning": {
+          "type": "string"
+        },
+        "external_reference_policy": {
+          "type": "string"
+        }
+      }
+    },
+    "source_basis": {
+      "type": "object",
+      "required": [
+        "production_inventory",
+        "review_dossier",
+        "cycle_registry",
+        "position_registry"
+      ],
+      "properties": {
+        "position_registry": {
+          "type": "object",
+          "required": [
+            "id",
+            "path",
+            "manifest_path",
+            "status",
+            "records",
+            "stage_operations",
+            "cross_cutting_processes",
+            "decision"
+          ],
+          "properties": {
+            "id": {
+              "const": "AAPS-SOURCE-POSITION-REGISTRY-001"
+            },
+            "path": {
+              "type": "string"
+            },
+            "manifest_path": {
+              "type": "string"
+            },
+            "status": {
+              "const": "NORMALIZED_NOT_ASSESSED"
+            },
+            "records": {
+              "const": 1585
+            },
+            "stage_operations": {
+              "const": 1560
+            },
+            "cross_cutting_processes": {
+              "const": 25
+            },
+            "decision": {
+              "type": "string"
+            }
+          }
         }
       }
     }
