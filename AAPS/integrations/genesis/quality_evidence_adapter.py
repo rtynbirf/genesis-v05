@@ -71,11 +71,11 @@ def parse_quality_report(report_text: str, *, source_system: str, source_path: s
         verdict, status = "PASS", "explicit_passes_observed"
     if declared is not None and declared != observed:
         status = "declared_totals_do_not_match_parsed_checks"
-        if verdict == "PASS":
-            verdict = "UNKNOWN"
+        verdict = "UNKNOWN"
     return {"schema": SCHEMA, "schema_version": SCHEMA_VERSION, "observation_mode": "read_only",
         "source": {"system": system, "path": path, "revision": revision,
-                   "report_date": report_date, "domain": domain},
+                   "report_date": report_date, "domain": domain,
+                   "content_sha256": hashlib.sha256(report_text.encode("utf-8")).hexdigest()},
         "summary": {"verdict": verdict, "evidence_status": status,
                     "parsed_check_count": len(checks), "observed_totals": observed,
                     "declared_totals": declared},
