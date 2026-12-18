@@ -1,7 +1,7 @@
 # AAPS-MI-007 — Runtime Verification & First End-to-End Integration
 
 **Date:** 2026-12-17  
-**Status:** SOURCE CONTRACT CHECK PASSED; LOCAL TEST HARNESS BASELINE PASSED; CLEAN-CHECKOUT RUNTIME AND COMMONS EXECUTION NOT YET VERIFIED  
+**Status:** COMMONS CLEAN-CHECKOUT RUNTIME CONTRACT PASSED; GENESIS CLEAN-CHECKOUT RUNTIME AND EVIDENCE-FILE AUDIT STILL OPEN  
 **Canonical workspace:** `AAPS/`
 
 ## 1. Verification performed
@@ -99,3 +99,27 @@ For COMMONS, check out the pinned commit, run its own taskgraph tests, and creat
 MI-007 does not declare the adapter production-ready and does not change any GENESIS gate. It establishes a verified source-manifest shape, pins the graph donor, records the mapping correction and identifies the remaining runtime proof.
 
 **Next gate:** clean-checkout verification of the amended GENESIS adapter, followed by a minimal COMMONS graph contract test. Only after both pass should AAPS claim its first verified read-only cross-system data path.
+
+
+## 7. COMMONS clean-checkout runtime verification (2026-12-18)
+
+GitHub Actions workflow: [AAPS COMMONS integration](https://github.com/rtynbirf/genesis-v05/actions/runs/50244597409)
+
+- Run: `50244597409`
+- Commit: `b2d1a889eceddeb1572538d49591e404c21a976f`
+- Job `commons-runtime-contract`: **success**
+- Pinned COMMONS package installation: **success**
+- AAPS adapter contract test against the real upstream `taskgraph` implementation: **success**
+
+This closes the COMMONS runtime contract item only. It does not execute production tasks, authorize reconstructed AAPS edges, verify GENESIS evidence files, or establish a production scheduler.
+
+Updated stage table:
+| Stage | Result | Evidence |
+|---|---|---|
+| Read current GENESIS manifest | PASS | Source blob SHA and 3×8 gate structural check |
+| Validate status vocabulary and gate coverage | PASS | 24 records, no invalid/missing gates |
+| GENESIS adapter clean-checkout runtime | NOT VERIFIED | No corresponding clean-checkout run recorded here |
+| Verify GENESIS evidence files on disk | NOT RUN | Separate GENESIS validator/audit required |
+| Pin COMMONS graph implementation | PASS | Full commit SHA recorded |
+| COMMONS adapter against pinned upstream runtime | PASS | Actions run 50244597409, job commons-runtime-contract |
+| Production mutation/render/release | PROHIBITED | No execution adapter or approval contract |
