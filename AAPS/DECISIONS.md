@@ -32,3 +32,6 @@
 ## Следующие решения
 
 Новые записи добавляются в конец таблицы. Существующие записи не удаляются и не переписываются. Коммит, подтверждающий запись, фиксируется в следующей записи или в истории Git.
+
+
+| AAPS-ADR-019 | 2026-12-18 | Execute Master Cycle Recovery as a source-first, provenance-graded operation for C12, C13, C14, C16, C17, I74, I75 and F28. Keep original sources, historical evidence, reconstructed claims and UNKNOWN separate; distinguish Git blob OID from byte-level SHA-256; search distributed specifications and full accessible refs before concluding; prefer existing capability owners over duplicate engines. No automatic canonical promotion, executable DAG, production dispatch, sign-off or release is authorized. | AAPS-MCR-TZ-001; AAPS-MCR-ROADMAP-001; REC-001/002/003; MI-010/011; W3C PROV-DM, PREMIS 3.0, SLSA Provenance v1.2 and Git fsck methodology. | Process specification and roadmap published on the AAPS recovery branch. Original MCR and full primary cycle specifications remain NOT LOCATED IN THE INSPECTED SOURCES; registry remains PARTIAL/non-canonical; exact PR HEAD CI is not yet observed. |
