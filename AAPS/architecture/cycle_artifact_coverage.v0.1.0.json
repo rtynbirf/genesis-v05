@@ -25,12 +25,6 @@
   ],
   "cycle_coverage": [
     {
-      "cycle": "NAR-022",
-      "evidence_records": 6,
-      "coverage": "CANDIDATE",
-      "note": "Story facts and screenplay artifacts across EP001-EP003; no canonical cycle contract recovered."
-    },
-    {
       "cycle": "C14",
       "evidence_records": 5,
       "coverage": "CANDIDATE",
@@ -47,18 +41,6 @@
       "evidence_records": 2,
       "coverage": "CANDIDATE_WITH_CANON_SCOPE_CONFLICT",
       "note": "Visual Bible and Visual Canon; preserve line-A/line-B split."
-    },
-    {
-      "cycle": "AU-015",
-      "evidence_records": 1,
-      "coverage": "CANDIDATE",
-      "note": "Audio cue sheet is input evidence, not proof of audio runtime."
-    },
-    {
-      "cycle": "PROD-024",
-      "evidence_records": 3,
-      "coverage": "CANDIDATE",
-      "note": "Release manifests are lineage inputs, not orchestration runtime proof."
     },
     {
       "cycle": "C12",
@@ -146,5 +128,25 @@
     "GENESIS G0-G7 labels are not AAPS cycle IDs.",
     "Missing mapping means not found in these two scoped maps; it does not prove system-wide absence.",
     "No edge in this index is executable and no production action is authorized."
+  ],
+  "domain_coverage": [
+    {
+      "domain": "NAR-022",
+      "evidence_records": 6,
+      "coverage": "CANDIDATE",
+      "note": "Story facts and screenplay artifacts across EP001-EP003; no canonical cycle contract recovered."
+    },
+    {
+      "domain": "AU-015",
+      "evidence_records": 1,
+      "coverage": "CANDIDATE",
+      "note": "Audio cue sheet is input evidence, not proof of audio runtime."
+    },
+    {
+      "domain": "PROD-024",
+      "evidence_records": 3,
+      "coverage": "CANDIDATE",
+      "note": "Release manifests are lineage inputs, not orchestration runtime proof."
+    }
   ]
 }
