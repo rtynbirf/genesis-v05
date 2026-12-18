@@ -39,13 +39,13 @@ def validate_records(source_text: str, records: list[dict], manifest: dict) -> l
             continue
         raw = lines[line_no - 1]
         if record.get("record_type") == "STAGE_OPERATION":
-            match = re.match(r"^\\s*(\\d{1,4})[.)]\\s+(.+)$", raw)
+            match = re.match(r"^\s*(\d{1,4})[.)]\s+(.+)$", raw)
             if not match or int(match.group(1)) != n or match.group(2) != record.get("source_text"):
                 errors.append(f"{record.get('position_id')}: source text/line mismatch")
             if not isinstance(record.get("source_stage"), int) or not 1 <= record["source_stage"] <= 71:
                 errors.append(f"{record.get('position_id')}: invalid source stage")
         elif record.get("record_type") == "CROSS_CUTTING_PROCESS":
-            match = re.match(r"^\\|\\s*(15\\d\\d)\\s*\\|\\s*(.*?)\\s*\\|\\s*(.*?)\\s*\\|", raw)
+            match = re.match(r"^\|\s*(15\d\d)\s*\|\s*(.*?)\s*\|\s*(.*?)\s*\|", raw)
             if not match or int(match.group(1)) != n or match.group(2) != record.get("source_text") or match.group(3) != record.get("source_timing"):
                 errors.append(f"{record.get('position_id')}: cross-cutting source text/line mismatch")
         else:
@@ -68,7 +68,7 @@ def main() -> int:
         return 2
     errors = validate_records(source_text, records, manifest)
     if errors:
-        print("\\n".join(f"ERROR: {e}" for e in errors), file=sys.stderr)
+        print("\n".join(f"ERROR: {e}" for e in errors), file=sys.stderr)
         return 1
     print("VALID: 1,560 stage operations + 25 cross-cutting processes = 1,585 source positions; IDs, source lines, exact text, UNASSESSED status and source SHA-256 verified.")
     return 0
