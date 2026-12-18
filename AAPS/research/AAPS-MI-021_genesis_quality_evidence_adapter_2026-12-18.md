@@ -23,7 +23,7 @@ The parser normalizes explicit `[PASS]`, `[FAIL]`, and `[WARN]` report lines int
 
 ## Tests
 
-Six focused unit tests cover explicit parsing, verdict precedence, UNKNOWN fallback, required provenance and historical-report semantics. GitHub Actions verification is pending.
+Nine focused unit tests cover validator-log parsing, Markdown QC-table parsing, verdict precedence, summary-total reconciliation, UNKNOWN fallback, required provenance and human-acceptance separation. Earlier adapter CI run 50232756503 passed. Expanded parser v0.2.0 and nine tests were committed afterward; this revision is awaiting its own CI run.
 
 ## Next
 
