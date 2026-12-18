@@ -189,7 +189,7 @@ try:
     pct = (100.0 * gate_pass / gate_total) if gate_total else 0.0
     roadmap = read(BASE / "ROADMAP_v1.1.md")
     pct_match = re.search(r"([0-9]+(?:[.,][0-9]+)?)% gate coverage", roadmap)
-    count_match = re.search(r"([0-9]+)/([0-9]+) PASS", roadmap)
+    count_match = re.search(r"Машиночитаемая запись[^\\n]*?([0-9]+)/([0-9]+) PASS", roadmap)
     declared_pct = float(pct_match.group(1).replace(",", ".")) if pct_match else None
     declared_counts = (int(count_match.group(1)), int(count_match.group(2))) if count_match else None
     ok = (len(products) == 3 and gate_total == 24 and not gate_bad
