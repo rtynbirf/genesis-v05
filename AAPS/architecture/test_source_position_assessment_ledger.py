@@ -65,6 +65,18 @@ class SourcePositionAssessmentTests(unittest.TestCase):
         changed[0]["evidence_refs"][0] = None
         self.assertTrue(any("evidence ref 1 must be an object" in e for e in validate(SOURCE, MANIFEST, SOURCE_TEXT, SOURCE_BYTES, changed)))
 
+
+    def test_cross_cutting_batch_preserves_null_stage(self):
+        cross = [x for x in LEDGER if x["source_number"] >= 1561]
+        self.assertEqual([x["source_position_id"] for x in cross],
+                         [f"SRC-POS-{i:04d}" for i in range(1561, 1586)])
+        self.assertTrue(all(x["source_stage"] is None for x in cross))
+
+    def test_rejects_self_reference(self):
+        changed = copy.deepcopy(LEDGER)
+        changed[0]["related_position_ids"].append(changed[0]["source_position_id"])
+        self.assertTrue(any("invalid related position" in e for e in validate(SOURCE, MANIFEST, SOURCE_TEXT, SOURCE_BYTES, changed)))
+
     def test_source_registry_is_not_mutated(self):
         changed_source = copy.deepcopy(SOURCE)
         changed_source[0]["applicability"] = "CORE"
