@@ -30,11 +30,16 @@ def silence():
 
 dialogue, effects, music = silence(), silence(), silence()
 cue_log = []
-for filename, scene, offset in CUES:
+assert len(CUES) == 30 and len({name for name, _, _ in CUES}) == 30, "EP002 must contain exactly 30 unique dialogue cues"
+previous_end = 0
+for filename, scene, offset in sorted(CUES, key=lambda item: SCENES[item[1]][0] + item[2]):
     audio = AudioSegment.from_wav(EP / filename).set_frame_rate(48000).set_channels(2)
     start = SCENES[scene][0] + offset
+    if start < previous_end:
+        raise ValueError(f"{filename} overlaps the previous dialogue cue by {previous_end-start} ms")
     if start + len(audio) > SCENES[scene][1]:
         raise ValueError(f"{filename} exceeds scene {scene} window")
+    previous_end = start + len(audio)
     dialogue = dialogue.overlay(audio, position=start)
     cue_log.append({"file": filename, "scene": scene, "start_ms": start, "duration_ms": len(audio)})
 
