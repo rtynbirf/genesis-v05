@@ -26,7 +26,7 @@ def validate(root: Path, timeline: dict) -> dict:
         for asset in scene["voice_assets"]:
             if not (root / "assets/audio/ep002" / asset).is_file():
                 missing_audio.append(asset)
-        for shot in scene["shot_ids"]:
+        for shot in scene["editorial_visual_beats"]:
             if shot in seen_shots:
                 errors.append(f"duplicate shot id: {shot}")
             seen_shots.add(shot)
@@ -55,7 +55,7 @@ def validate(root: Path, timeline: dict) -> dict:
         "audio_ready":not missing_audio,
         "visual_ready":not missing_visuals,
         "render_authorized":not errors and not missing_audio and not missing_visuals,
-        "scene_count":len(scenes),"shot_count":len(seen_shots),"voice_clip_count":voice_count,
+        "scene_count":len(scenes),"visual_beat_count":len(seen_shots),"voice_clip_count":voice_count,
         "core_duration_sec":timeline["duration"]["core_sec"],
         "total_duration_sec":timeline["duration"]["total_sec"],
         "errors":errors,"missing_audio_assets":sorted(set(missing_audio)),
