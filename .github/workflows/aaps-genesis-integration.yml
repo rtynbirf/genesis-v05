@@ -47,3 +47,11 @@ jobs:
             --repository-root . \
             --source-ref "$GITHUB_SHA" \
             --output "$RUNNER_TEMP/aaps-genesis-snapshot.json"
+
+      - name: Publish immutable run snapshot
+        uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08
+        with:
+          name: aaps-genesis-snapshot-${{ github.sha }}
+          path: ${{ runner.temp }}/aaps-genesis-snapshot.json
+          if-no-files-found: error
+          retention-days: 30
