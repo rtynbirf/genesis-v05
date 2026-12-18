@@ -132,7 +132,7 @@ def append_decision(path, *, project_id, profile_id, version, event, payload, ac
         if event == "PROPOSED" and last and last["event"] not in {"REJECTED", "SUPERSEDED"}:
             raise LedgerError("proposal requires a new profile_id or a terminal prior event")
         if event == "APPROVED" and (
-            last is None or last["event"] != "PROPOSED" or last["version"] != version
+            last is None or last["event"] not in {"PROPOSED", "RECLASSIFIED"} or last["version"] != version
         ):
             raise LedgerError("approval must follow a proposal of the same version")
         if event == "RECLASSIFIED" and (
