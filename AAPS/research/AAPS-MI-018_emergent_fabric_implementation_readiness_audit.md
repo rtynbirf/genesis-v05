@@ -206,3 +206,10 @@ A further 25 positions, SRC-POS-1561..1585, have been assessed. The separate led
 The cross-cutting review confirmed existing owners for character identity, visual bible, Git/versioning, QA, technical validation, change logs, dependencies, approvals, documentation, integrity, regression and reporting. These should be reused rather than rebuilt. Backup/restore and live render/compute performance telemetry remain GAP_UNVERIFIED; cost, schedule, rights, cross-project asset lifecycle and event/knowledge integration remain partial. These are evidence gaps, not claims that no solution exists anywhere.
 
 Full rationale and evidence mapping: [AAPS-MI-020](AAPS-MI-020_cross_cutting_process_semantic_assessment_batch_001.md). The source assessment schema/validator/tests now cover null-stage cross-cutting records and reject self-referential semantic links. New assessment records remain proposal-only; no production authority changes.
+
+
+## 14. Stage 2 research semantic assessment (2026-12-18)
+
+A further 20 source positions, SRC-POS-0031..0050, have been assessed. The cumulative source-position ledger now contains 75/1,585 assessments: 30 Stage 1, 25 cross-cutting and 20 Stage 2 research positions; 1,510 remain. The source registry remains unchanged and all 1,585 source records retain UNASSESSED/UNASSIGNED.
+
+The review confirmed existing GENESIS science cards, science-safety review, visual/audio reference artifacts and AAPS research-intelligence studies. It also kept audience study, trend/competitor analysis and rights/license clearance conditional or unverified; reference presence is not rights clearance. Research-to-creative handoff should be bidirectional and evidence-linked, not a one-way mandatory phase. Detailed findings: [AAPS-MI-021](AAPS-MI-021_stage_2_research_semantic_assessment_batch_001.md).
