@@ -24,6 +24,9 @@ import sys
 import datetime
 import pathlib
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
+from work_type_intelligence_engine import work_type_intelligence_engine, WTIEError
+
 ROOT = pathlib.Path(__file__).resolve().parent
 CFG = ROOT / 'PRODUCTION_PIPELINE.json'
 
@@ -46,6 +49,7 @@ REQUIRED_GLOBAL = [
     'CHARACTER_WARDROBE_SYSTEM.md',
     'MUSIC_SONG_SOUND_SYSTEM.md',
     'WARDROBE_MATRIX_v1_1.md',
+    'WORK_TYPE_PROFILE.json',
 ]
 
 REQUIRED_PRODUCTS = {
@@ -117,6 +121,25 @@ def main():
         print('КРИТИЧНО: в pipeline.json нет изделий (products)')
         sys.exit(2)
     print('Конфигурация: PRODUCTION_PIPELINE.json | версия:', cfg.get('version'))
+
+    print('\\n-- Профиль типа произведения (WTIE) --')
+    try:
+        profile_path = ROOT / 'WORK_TYPE_PROFILE.json'
+        project_profile = json.loads(profile_path.read_text(encoding='utf-8'))
+        if project_profile.get('engine_id') != 'DEV-WTIE-001':
+            raise WTIEError('неверный engine_id в WORK_TYPE_PROFILE.json')
+        proposal = work_type_intelligence_engine(project_profile.get('brief', {}), project_profile.get('evidence', {}))
+        if proposal.get('classification') != project_profile.get('expected_classification'):
+            raise WTIEError('фактическая классификация не совпадает с зафиксированной')
+        if proposal.get('status') != 'READY_FOR_APPROVAL':
+            raise WTIEError('профиль содержит критические неизвестные или конфликты')
+        if project_profile.get('decision_state') != 'PROPOSAL_NOT_APPROVED':
+            raise WTIEError('WTIE proposal must not silently become approved')
+        print('   OK DEV-WTIE-001: профиль пересчитан; medium/season remain un-inferred; approval not assumed')
+    except Exception as exc:
+        message = f'WTIE profile invalid: {exc}'
+        errors.append(message)
+        print('   X', message)
 
     total_files = len(REQUIRED_GLOBAL) + sum(len(v) for v in REQUIRED_PRODUCTS.values())
     missing = []
