@@ -194,7 +194,10 @@ try:
     declared_counts = (int(count_match.group(1)), int(count_match.group(2))) if count_match else None
     ok = (len(products) == 3 and gate_total == 24 and not gate_bad
           and declared_pct is not None and abs(declared_pct - pct) < 0.01
-          and declared_counts == (gate_pass, gate_total))
+          and declared_counts == (gate_pass, gate_total)
+          and pipeline.get("progress_snapshot", {}).get("passed") == gate_pass
+          and pipeline.get("progress_snapshot", {}).get("total_gates") == gate_total
+          and abs(float(pipeline.get("progress_snapshot", {}).get("gate_coverage_pct", -999)) - pct) < 0.01)
     add("V11 дорожная карта ↔ pipeline", "PASS" if ok else "FAIL",
         f"pipeline {gate_pass}/{gate_total} ({pct:.1f}%); roadmap {declared_counts}/{declared_pct}; invalid: {gate_bad}")
 except Exception as e:
