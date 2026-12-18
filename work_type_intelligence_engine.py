@@ -30,6 +30,8 @@ DIMENSIONS = {
 MULTI_VALUE = {"purpose", "medium", "distribution", "deliverables"}
 CRITICAL = {"work_form", "purpose", "narrative"}
 HIERARCHY_NODES = {"PROJECT", "SEASON", "EPISODE", "SPECIAL", "SEQUENCE", "SCENE", "SHOT"}
+HIERARCHY_ORDER = {"PROJECT": 0, "SEASON": 1, "EPISODE": 2, "SPECIAL": 3,
+                   "SEQUENCE": 4, "SCENE": 5, "SHOT": 6}
 
 
 class WTIEError(ValueError):
@@ -38,6 +40,8 @@ class WTIEError(ValueError):
 
 def _values(value: Any, dimension: str) -> list[str]:
     values = value if isinstance(value, (list, tuple, set)) else [value]
+    if isinstance(values, set):
+        values = sorted(values)
     if not values and dimension in MULTI_VALUE:
         return ["UNKNOWN"] if dimension != "deliverables" else []
     normalized = []
@@ -78,8 +82,12 @@ def _hierarchy(work_form: str, narrative: list[str], brief: dict) -> list[str]:
             raise WTIEError("production_units contains an unsupported hierarchy node")
         if nodes[0] != "PROJECT" or len(nodes) != len(set(nodes)):
             raise WTIEError("hierarchy must start with PROJECT and contain no duplicate nodes")
-        if "EPISODE" in nodes and work_form not in {"SERIES", "ANTHOLOGY", "SPECIAL"}:
-            raise WTIEError("EPISODE requires SERIES, ANTHOLOGY, SPECIAL or explicit override")
+        order = [HIERARCHY_ORDER[x] for x in nodes]
+        if order != sorted(order):
+            raise WTIEError("hierarchy nodes must follow parent-to-child production order")
+        # A non-series EPISODE is returned as an explicit proposed structure so
+        # the caller can receive the conflict record instead of losing it to an
+        # exception. SEASON remains structurally invalid outside SERIES.
         if "SEASON" in nodes and work_form != "SERIES":
             raise WTIEError("SEASON is only valid for SERIES")
         return nodes
