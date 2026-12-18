@@ -121,4 +121,4 @@ AAPS не является частью конкретного мультсер�
 
 ## Production-list critique and alternatives — decision input
 
-[AAPS-MI-016](research/AAPS-MI-016_production_list_critique_alternatives_decision_input.md) preserves the complete post-list review from `ПРОИЗВОДСТВО.txt` (source lines 2052–2776): every critique, alternative, addition, priority and repeated formulation. This is a decision-input dossier, **not an implementation mandate**. No candidate is automatically accepted or rejected; our own path is selected through evidence, comparison with existing mechanisms, owner decisions and bounded pilots.
+[AAPS-SOURCE-REVIEW-001](research/AAPS-SOURCE-REVIEW-001_production_list_critique_alternatives_decision_input.md) preserves the complete post-list review from `ПРОИЗВОДСТВО.txt` (source lines 2052–2776): every critique, alternative, addition, priority and repeated formulation. This is a decision-input dossier, **not an implementation mandate**. No candidate is automatically accepted or rejected; our own path is selected through evidence, comparison with existing mechanisms, owner decisions and bounded pilots.
