@@ -4,7 +4,7 @@
 **Version:** 1.0.0  
 **Contract status:** AUTHORED_BASELINE / OWNER_RATIFICATION_REQUIRED  
 **Historical status:** REGISTERED (reported) remains only in the recovery dossier  
-**Authority:** Newly authored AAPS design baseline; not a recovered original.
+**Authority:** Newly authored AAPS design baseline; not represented as a recovered original.
 
 ## 1. Purpose and boundary
 
@@ -88,7 +88,7 @@ External references and assets are untrusted until validated. Rights, consent, l
 
 Each operation result contains operation_id, contract_id/version, input_artifacts, output_artifacts, actor, toolchain, UTC start/end, verdict, findings, provenance, approval_ref and idempotency_key. Each artifact binds artifact_id, version, media_type, SHA-256, immutable URI and authority reference.
 
-## 11. Non-goals
+## 11. Explicit non-goals
 
 F28 does not create a rendering engine, scheduler, task dispatcher, QA engine, asset repository or sign-off service. It defines a contract for existing scene/layout owners.
 
