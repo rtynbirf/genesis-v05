@@ -1,6 +1,6 @@
 # AAPS — Animation Autonomous Production System
 
-**Статус:** архитектурный проект; рабочая область создана, спецификации циклов требуют сверки с Master Cycle Registry.  
+**Статус:** canonical authored design baseline v1.0 established for C12/C13/C14/C16/C17/I74/I75/F28; historical original-MCR recovery is tracked separately; production activation remains gated.  
 **Версия документа:** 0.1.0  
 **Дата основания:** 2026-12-17
 
