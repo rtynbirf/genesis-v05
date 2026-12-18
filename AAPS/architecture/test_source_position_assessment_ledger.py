@@ -16,10 +16,10 @@ class SourcePositionAssessmentTests(unittest.TestCase):
         self.assertEqual(validate(SOURCE, MANIFEST, SOURCE_TEXT, SOURCE_BYTES, LEDGER), [])
 
     def test_first_batch_covers_exactly_stage_one_positions(self):
-        self.assertEqual(len(LEDGER), 30)
-        self.assertEqual([x["source_position_id"] for x in LEDGER],
+        stage_one = [x for x in LEDGER if x["source_stage"] == 1]
+        self.assertEqual(len(stage_one), 30)
+        self.assertEqual([x["source_position_id"] for x in stage_one],
                          [f"SRC-POS-{i:04d}" for i in range(1, 31)])
-        self.assertTrue(all(x["source_stage"] == 1 for x in LEDGER))
 
     def test_rejects_unknown_source_position(self):
         changed = copy.deepcopy(LEDGER)
