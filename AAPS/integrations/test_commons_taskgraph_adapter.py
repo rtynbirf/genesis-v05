@@ -107,6 +107,18 @@ class CommonsTaskGraphAdapterTests(unittest.TestCase):
         with self.assertRaises(TaskGraphAdapterError):
             build_task_graph(data, taskgraph_module=FAKE)
 
+    def test_rejects_integer_too_large_for_finite_float(self):
+        data = payload()
+        data["tasks"][0]["duration"] = 10 ** 10000
+        with self.assertRaises(TaskGraphAdapterError):
+            build_task_graph(data, taskgraph_module=FAKE)
+
+    def test_rejects_negative_dependency_capacity(self):
+        data = payload()
+        data["dependencies"][0]["capacity"] = -1
+        with self.assertRaises(TaskGraphAdapterError):
+            build_task_graph(data, taskgraph_module=FAKE)
+
     def test_rejects_non_finite_duration(self):
         data = payload()
         data["tasks"][0]["duration"] = float("nan")
