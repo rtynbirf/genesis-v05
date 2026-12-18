@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://genesis.local/aaps/C14_animatic_package.schema.json",
+  "title": "C14 Storyboard & Animatic Package",
+  "type": "object",
+  "required": ["animatic_id", "episode_id", "version", "status", "shots", "timing"],
+  "properties": {
+    "animatic_id": {"type": "string"},
+    "episode_id": {"type": "string"},
+    "version": {"type": "string"},
+    "status": {"type": "string", "enum": ["DRAFT", "READY", "APPROVED", "LOCKED", "REVIEW_REQUIRED"]},
+    "shots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["shot_id", "duration_frames"],
+        "properties": {
+          "shot_id": {"type": "string"},
+          "duration_frames": {"type": "integer"},
+          "composition_blueprint_id": {"type": "string"},
+          "camera_package_id": {"type": "string"},
+          "dialogue_markers": {"type": "array", "items": {"type": "string"}},
+          "sound_cues": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "timing": {
+      "type": "object",
+      "properties": {
+        "total_frames": {"type": "integer"},
+        "fps": {"type": "number"},
+        "target_duration_sec": {"type": "number"}
+      }
+    },
+    "pacing_report_id": {"type": ["string", "null"]},
+    "approval": {
+      "type": "object",
+      "properties": {
+        "approved_by": {"type": ["string", "null"]},
+        "approved_at": {"type": ["string", "null"]}
+      }
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://genesis.local/aaps/handoff_package.schema.json",
+  "title": "AAPS Handoff Package",
+  "type": "object",
+  "required": ["handoff_id", "from_cycle", "to_cycle", "version", "artifacts", "quality_report_id", "dependency_snapshot"],
+  "properties": {
+    "handoff_id": {"type": "string"},
+    "from_cycle": {"type": "string"},
+    "to_cycle": {"type": "string"},
+    "version": {"type": "string"},
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["artifact_id", "uri"],
+        "properties": {
+          "artifact_id": {"type": "string"},
+          "uri": {"type": "string"},
+          "content_type": {"type": "string"}
+        }
+      }
+    },
+    "quality_report_id": {"type": "string"},
+    "dependency_snapshot": {
+      "type": "object",
+      "additionalProperties": {"type": "string"}
+    },
+    "impact_flags": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "created_at": {"type": "string"},
+    "created_by": {"type": "string"}
+  }
+}

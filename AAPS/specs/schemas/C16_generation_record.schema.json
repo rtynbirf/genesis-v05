@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://genesis.local/aaps/C16_generation_record.schema.json",
+  "title": "C16 Generation Record",
+  "type": "object",
+  "required": ["generation_id", "asset_id", "status", "identity_check", "style_check"],
+  "properties": {
+    "generation_id": {"type": "string"},
+    "asset_id": {"type": "string"},
+    "status": {"type": "string", "enum": ["CANDIDATE", "APPROVED", "REJECTED", "DEPRECATED"]},
+    "model": {"type": ["string", "null"]},
+    "seed": {"type": ["string", "number", "null"]},
+    "model_version": {"type": ["string", "null"]},
+    "reproducibility": {"type": "string", "enum": ["FULL", "PARTIAL", "UNAVAILABLE"]},
+    "composition_blueprint_id": {"type": "string"},
+    "camera_package_id": {"type": "string"},
+    "character_package_refs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "character_id": {"type": "string"},
+          "package_version": {"type": "string"}
+        }
+      }
+    },
+    "style_package_ref": {
+      "type": "object",
+      "properties": {
+        "style_id": {"type": "string"},
+        "package_version": {"type": "string"}
+      }
+    },
+    "identity_check": {
+      "type": "object",
+      "required": ["result"],
+      "properties": {
+        "result": {"type": "string", "enum": ["PASS", "FAIL"]},
+        "scores": {"type": "object"}
+      }
+    },
+    "style_check": {
+      "type": "object",
+      "required": ["result"],
+      "properties": {
+        "result": {"type": "string", "enum": ["PASS", "FAIL"]},
+        "scores": {"type": "object"}
+      }
+    },
+    "full_frame_recheck_after_edit": {"type": "boolean"},
+    "approval": {
+      "type": "object",
+      "properties": {
+        "approved_by": {"type": ["string", "null"]},
+        "approved_at": {"type": ["string", "null"]}
+      }
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://genesis.local/aaps/F28_layout_scene.schema.json",
+  "title": "F28 Layout Scene Package",
+  "type": "object",
+  "required": ["layout_id", "episode_id", "version", "status", "scene_graph_ref", "cameras"],
+  "properties": {
+    "layout_id": {"type": "string"},
+    "episode_id": {"type": "string"},
+    "version": {"type": "string"},
+    "status": {"type": "string", "enum": ["DRAFT", "READY", "APPROVED", "LOCKED", "REVIEW_REQUIRED"]},
+    "scene_graph_ref": {"type": "string"},
+    "coordinate_system": {"type": "string"},
+    "characters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "character_id": {"type": "string"},
+          "transform": {"type": "object"},
+          "blocking_ref": {"type": "string"}
+        }
+      }
+    },
+    "cameras": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "camera_package_id": {"type": "string"},
+          "shot_id": {"type": "string"}
+        }
+      }
+    },
+    "animatic_ref": {"type": "string"},
+    "continuity_report_id": {"type": ["string", "null"]},
+    "approval": {
+      "type": "object",
+      "properties": {
+        "approved_by": {"type": ["string", "null"]},
+        "approved_at": {"type": ["string", "null"]}
+      }
+    }
+  }
+}

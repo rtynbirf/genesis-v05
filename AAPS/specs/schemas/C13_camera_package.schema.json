@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://genesis.local/aaps/C13_camera_package.schema.json",
+  "title": "C13 Camera Package",
+  "type": "object",
+  "required": ["camera_package_id", "shot_id", "version", "status", "shot_size", "camera_angle"],
+  "properties": {
+    "camera_package_id": {"type": "string"},
+    "shot_id": {"type": "string"},
+    "version": {"type": "string"},
+    "status": {"type": "string", "enum": ["DRAFT", "READY", "APPROVED", "LOCKED"]},
+    "shot_size": {"type": "string"},
+    "camera_angle": {"type": "string"},
+    "lens_focal_length_mm": {"type": ["number", "null"]},
+    "camera_position": {"type": "object"},
+    "camera_movement": {"type": "string"},
+    "screen_direction": {"type": "string"},
+    "rule_180_compliant": {"type": "boolean"},
+    "depth_of_field": {"type": "string"},
+    "composition_blueprint_id": {"type": "string"},
+    "approval": {
+      "type": "object",
+      "properties": {
+        "approved_by": {"type": ["string", "null"]},
+        "approved_at": {"type": ["string", "null"]}
+      }
+    }
+  }
+}
