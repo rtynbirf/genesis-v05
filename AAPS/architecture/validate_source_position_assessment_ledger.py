@@ -29,7 +29,7 @@ AUTHORITY = "ASSESSMENT_PROPOSAL_ONLY; no canonical cycle or production executio
 RELATIONSHIP_SEMANTICS = "SEMANTIC_LINK_ONLY_NOT_EXECUTION_OR_SCHEDULING_EDGE"
 
 def git_blob_sha(data: bytes) -> str:
-    header = b"blob " + str(len(data)).encode("ascii") + b"\\0"
+    header = b"blob " + str(len(data)).encode("ascii") + bytes([0])
     return hashlib.sha1(header + data).hexdigest()
 
 def validate(source_records: list[dict], manifest: dict, source_text: bytes,
@@ -69,6 +69,12 @@ def validate(source_records: list[dict], manifest: dict, source_text: bytes,
         for field in ("source_number", "source_stage", "source_line"):
             if item.get(field) != source.get(field):
                 errors.append(f"assessment {i}: {field} does not match source registry")
+        if item.get("source_registry_path") != "AAPS/source/production_position_registry.v0.1.0.jsonl":
+            errors.append(f"assessment {i}: source registry path mismatch")
+        if item.get("source_inventory_path") != manifest.get("source", {}).get("path"):
+            errors.append(f"assessment {i}: source inventory path mismatch")
+        if item.get("source_text_locator") != f"AAPS/source/production_position_registry.v0.1.0.jsonl#{pid}":
+            errors.append(f"assessment {i}: source text locator mismatch")
         if item.get("source_registry_blob_sha") != actual_registry_sha:
             errors.append(f"assessment {i}: source registry blob SHA mismatch")
         if item.get("source_inventory_sha256") != expected_text_sha:
@@ -85,7 +91,7 @@ def validate(source_records: list[dict], manifest: dict, source_text: bytes,
             errors.append(f"assessment {i}: related positions cannot imply execution/scheduling edges")
         if not isinstance(item.get("atomic_ideas"), list) or not item["atomic_ideas"]:
             errors.append(f"assessment {i}: atomic_ideas must be a non-empty list")
-        for field in ("purpose", "applicability_reason", "own_decision", "existing_mechanism_mapping",
+        for field in ("assessment_method", "purpose", "applicability_reason", "own_decision", "existing_mechanism_mapping",
                       "evidence_basis", "uncertainty", "reopening_condition", "source_text_locator"):
             if not isinstance(item.get(field), str) or not item[field].strip():
                 errors.append(f"assessment {i}: {field} must be non-empty")
@@ -103,6 +109,8 @@ def validate(source_records: list[dict], manifest: dict, source_text: bytes,
                     errors.append(f"assessment {i}: evidence ref {j} is incomplete")
                 if ev.get("evidence_kind") not in ALLOWED_EVIDENCE_KINDS:
                     errors.append(f"assessment {i}: evidence ref {j} has invalid evidence_kind")
+                if len(ev.get("blob_sha", "")) != 40 or any(ch not in "0123456789abcdef" for ch in ev.get("blob_sha", "")):
+                    errors.append(f"assessment {i}: evidence ref {j} has invalid blob SHA")
         if item.get("implementation_status") != "NOT_IMPLEMENTED_BY_THIS_ASSESSMENT":
             errors.append(f"assessment {i}: assessment cannot claim implementation")
         if item.get("authority") != AUTHORITY:
