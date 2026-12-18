@@ -97,7 +97,14 @@ class TestWTIE(unittest.TestCase):
         self.assertTrue(report["hierarchy_changed"])
         self.assertTrue(report["approval_required"])
         self.assertFalse(report["history_mutated"])
+        self.assertEqual(report["output_record"]["record_type"], "IMPACT_ANALYSIS_REPORT")
+        self.assertEqual(report["output_record"]["stable_id"], "WTIE-IMPACT-ANALYSIS-V1")
+        self.assertEqual(report["output_record"]["status"], "GENERATED")
         self.assertEqual(repr(old), old_copy)
+
+    def test_impact_analysis_rejects_malformed_classification(self):
+        with self.assertRaises(WTIEError):
+            impact_analysis({"classification": []}, {"classification": {}})
 
     def test_approval_is_explicit_and_immutable(self):
         proposal = work_type_intelligence_engine({
