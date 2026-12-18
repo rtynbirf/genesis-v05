@@ -131,7 +131,9 @@ def read_wav(path):
     import array
     a=array.array("h"); a.frombytes(raw)
     if ch>1: a=array.array("h",[int(sum(a[i:i+ch])/ch) for i in range(0,len(a),ch)])
-    if sr!=24000: raise ValueError(f"{path}: expected 24 kHz, got {sr}")
+    if sr!=24000:
+        old=list(a); count=round(len(old)*24000/sr)
+        a=array.array("h",(int(old[min(len(old)-1,round(i*sr/24000))]) for i in range(count)))
     return a
 def write_wav(path,arr):
     import array
@@ -208,7 +210,7 @@ def main():
     concat.write_text("\n".join(rows)+"\n",encoding="utf-8")
     silent=a.out/"ep002_picture_temp.mp4"
     run(["ffmpeg","-y","-hide_banner","-loglevel","error","-safe","0","-i",str(concat),
-         "-vf",f"scale={W}:{H},fps={a.fps},format=yuv420p","-t",str(TOTAL),
+         "-vf",f"scale={W}:{H},zoompan=z='min(zoom+0.00008,1.035)':d=1:s={W}x{H}:fps={a.fps},format=yuv420p","-t",str(TOTAL),
          "-c:v","libx264","-preset","veryfast","-crf","20",str(silent)])
     master=a.out/"ep002_animatic_v1.mp4"
     run(["ffmpeg","-y","-hide_banner","-loglevel","error","-i",str(silent),
