@@ -9,7 +9,7 @@ from pathlib import Path
 from work_type_intelligence_engine import (
     WTIEError, work_type_intelligence_engine, impact_analysis, approve_profile
 )
-from wtie_decision_ledger import (LedgerError, append_decision, verify_ledger, latest_profile_snapshot, record_profile_proposal, record_profile_approval, record_profile_reclassification)
+from wtie_decision_ledger import (LedgerError, append_decision, verify_ledger, latest_profile_snapshot, record_profile_proposal, record_profile_approval, record_profile_reclassification, inspect_recovery)
 
 
 class TestWTIE(unittest.TestCase):
@@ -389,7 +389,32 @@ class TestWTIE(unittest.TestCase):
             result = verify_ledger(path)
             self.assertFalse(result["valid"])
             self.assertEqual(result["error"], "TRUNCATED_FINAL_RECORD")
+            self.assertEqual(result["verified_records"], 1)
+            report = inspect_recovery(path)
+            self.assertEqual(report["status"], "RECOVERY_CANDIDATE")
+            self.assertEqual(report["verified_records"], 1)
+            self.assertTrue(report["requires_explicit_operator_approval"])
+            self.assertFalse(report["mutation_performed"])
             self.assertEqual(path.read_bytes(), original + b'{"sequence":2')
+
+
+
+
+    def test_mid_ledger_corruption_is_blocked_not_recovery_candidate(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "decisions.jsonl"
+            append_decision(path, project_id="P7", profile_id="WTIE-P7",
+                            version="1.0", event="PROPOSED", payload={}, actor="system")
+            append_decision(path, project_id="P8", profile_id="WTIE-P8",
+                            version="1.0", event="PROPOSED", payload={}, actor="system")
+            lines = path.read_bytes().splitlines(keepends=True)
+            lines[0] = lines[0].replace(b'"actor":"system"', b'"actor":"tampered"')
+            path.write_bytes(b"".join(lines))
+            before = path.read_bytes()
+            report = inspect_recovery(path)
+            self.assertEqual(report["status"], "BLOCKED_CORRUPTION")
+            self.assertFalse(report["mutation_performed"])
+            self.assertEqual(path.read_bytes(), before)
 
 
 if __name__ == "__main__":
