@@ -13,9 +13,9 @@ main{max-width:1440px;margin:auto;padding:clamp(18px,3vw,44px)}header{display:fl
 <body><main>
 <header><div><div class="eyebrow">Лаборатория открытий · Геометрия</div><h1>Секрет многогранника</h1><p class="lead">Можно ли найти правило, которое работает для куба, пирамиды и других замкнутых тел?</p></div><div class="eyebrow">Экран 16:9 · T-017</div></header>
 <div class="layout">
-<section class="panel"><h2>Исследуй фигуру</h2><p class="hint">Выбери, что будем считать. Переключай грани, чтобы увидеть объёмную форму.</p>
+<section class="panel"><h2>Исследуй фигуру</h2><p class="hint">Выбери, что будем считать. Переключай грани, чтобы изучить схему проекции многогранника.</p>
 <div class="shape-row" role="group" aria-label="Выбор многогранника"><button data-shape="cube" aria-pressed="true">Куб</button><button data-shape="tetra" aria-pressed="false">Тетраэдр</button><button data-shape="prism" aria-pressed="false">Треугольная призма</button><button data-shape="octa" aria-pressed="false">Октаэдр</button></div>
-<div class="scene"><svg id="solid" viewBox="0 0 640 440" role="img" aria-label="Объёмная модель куба с вершинами и рёбрами">
+<div class="scene"><svg id="solid" viewBox="0 0 640 440" role="img" aria-label="Плоская схема проекции куба с вершинами, рёбрами и гранями">
 <g id="faces"><polygon class="face" points="180,120 370,120 470,200 280,200"/><polygon class="face" points="180,120 280,200 280,380 180,300"/><polygon class="face" points="280,200 470,200 470,380 280,380"/></g>
 <g id="edges"><path class="edge" d="M180 120H370L470 200V380H280L180 300Z M180 120L280 200H470 M280 200V380 M370 120L470 200"/></g>
 <g id="vertices"><circle class="vertex" cx="180" cy="120" r="10"/><circle class="vertex" cx="370" cy="120" r="10"/><circle class="vertex" cx="470" cy="200" r="10"/><circle class="vertex" cx="280" cy="200" r="10"/><circle class="vertex" cx="180" cy="300" r="10"/><circle class="vertex" cx="280" cy="380" r="10"/><circle class="vertex" cx="470" cy="380" r="10"/></g>
@@ -29,7 +29,7 @@ main{max-width:1440px;margin:auto;padding:clamp(18px,3vw,44px)}header{display:fl
 <div class="reveal" id="message" aria-live="polite">Начни с вершин — это углы, в которых встречаются рёбра.</div>
 <div class="shape-row"><button id="showRule">Показать закономерность</button></div>
 <div class="reveal" id="rule" hidden>Для выпуклого многогранника без отверстий: <strong>V − E + F = 2</strong>. Это характеристика Эйлера. Мы проверили её на нескольких телах — но не доказали одним подсчётом для всех возможных тел.</div>
-<p class="foot">Модель показывает выпуклые многогранники. Схема условная: числа и подписи добавлены интерфейсом, а не встроены в иллюстрацию.</p></aside>
+<p class="foot">Это плоские схемы проекций выпуклых многогранников, а не интерактивная 3D-модель: перспективу и видимые/скрытые рёбра здесь не рассчитываем. Числа и подписи добавлены интерфейсом.</p></aside>
 </div>
 <p class="foot">GENESIS × «А ПОЧЕМУ?» · Nauka Prompts Pack · T-017 · Учебный экран без внешних библиотек.</p>
 </main>
@@ -46,7 +46,7 @@ function render(){const s=shapes[current];const v=$("vertices"),e=$("edges"),f=$
 v.innerHTML=s.vertices.map(([x,y],i)=>'<circle class="vertex" cx="'+x+'" cy="'+y+'" r="10" data-i="'+i+'"/>').join("");
 e.innerHTML=s.edges.map(([a,b])=>'<path class="edge" d="M'+s.vertices[a][0]+' '+s.vertices[a][1]+'L'+s.vertices[b][0]+' '+s.vertices[b][1]+'"/>').join("");
 f.innerHTML=s.faces.map(poly=>'<polygon class="face" points="'+poly.map(i=>s.vertices[i].join(",")).join(" ")+'"/>').join("");
-$("solid").setAttribute("aria-label","Модель "+s.name+": "+s.V+" вершин, "+s.E+" рёбер, "+s.F+" граней");
+$("solid").setAttribute("aria-label","Плоская схема проекции "+s.name+": "+s.V+" вершин, "+s.E+" рёбер, "+s.F+" граней");
 $("vCount").textContent=counts.V+" / "+s.V;$("eCount").textContent=counts.E+" / "+s.E;$("fCount").textContent=counts.F+" / "+s.F;
 $("vEq").textContent=counts.V||"V";$("eEq").textContent=counts.E||"E";$("fEq").textContent=counts.F||"F";
 const done=counts.V===s.V&&counts.E===s.E&&counts.F===s.F;$("answer").textContent=done?(s.V-s.E+s.F):"?";
