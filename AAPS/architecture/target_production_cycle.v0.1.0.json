@@ -1451,7 +1451,7 @@
     "route_change": "Any material new evidence may trigger graph re-planning. Revalidate only affected descendants unless the impact analysis proves broader regression is needed.",
     "route_freedom": "No default preference for left/right/straight routes. Alternatives remain available unless a documented invariant, legal/rights/safety constraint or explicit owner decision excludes them.",
     "learning": "Capture predictions, outcomes, deviations, costs, defects and human decisions; update route-selection policies only through versioned evidence-backed changes.",
-    "external_reference_policy": "External organizations and public workflows are research material only. No organization, brand, methodology or technology is an authority or mandatory target."
+    "external_reference_policy": "External organizations and public workflows are research material only and are not normative. No organization, brand, methodology or technology is an authority, benchmark or mandatory target."
   },
   "domains": [
     {
