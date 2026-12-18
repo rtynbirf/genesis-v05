@@ -23,6 +23,8 @@ def git_blob_sha(data: bytes) -> str:
 
 def validate(registry: dict, repo_root: Path) -> list[str]:
     errors: list[str] = []
+    if not isinstance(registry, dict):
+        return ["registry root must be an object"]
     if registry.get("schema") != "aaps.master-cycle-registry-reconstruction":
         errors.append("schema identifier mismatch")
     if registry.get("schema_version") != "0.1.0":
@@ -35,6 +37,9 @@ def validate(registry: dict, repo_root: Path) -> list[str]:
         errors.append("reconstructed registry must not grant execution authority")
 
     source = registry.get("source") or {}
+    if not isinstance(source, dict):
+        errors.append("source must be an object")
+        source = {}
     source_path = source.get("path")
     if source.get("evidence_class") != "HISTORICAL_RECONSTRUCTION":
         errors.append("source evidence_class must be HISTORICAL_RECONSTRUCTION")
