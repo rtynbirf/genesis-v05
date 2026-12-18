@@ -9,6 +9,7 @@ class RigReadinessTests(unittest.TestCase):
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory()
         root=Path(self.tmp.name)
+        rig.ROOT=root
         rig.MODEL=root/"model-sheets"
         rig.RIG_SOURCE=root/"rig-source"
         rig.OUT=root/"rigs"
