@@ -66,6 +66,12 @@ class SourcePositionAssessmentTests(unittest.TestCase):
         self.assertTrue(any("evidence ref 1 must be an object" in e for e in validate(SOURCE, MANIFEST, SOURCE_TEXT, SOURCE_BYTES, changed)))
 
 
+
+    def test_stage_two_batch_covers_research_positions(self):
+        stage_two = [x for x in LEDGER if x["source_stage"] == 2]
+        self.assertEqual([x["source_position_id"] for x in stage_two],
+                         [f"SRC-POS-{i:04d}" for i in range(31, 51)])
+
     def test_cross_cutting_batch_preserves_null_stage(self):
         cross = [x for x in LEDGER if x["source_number"] >= 1561]
         self.assertEqual([x["source_position_id"] for x in cross],
