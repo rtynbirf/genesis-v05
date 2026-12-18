@@ -1,6 +1,6 @@
 # AAPS-MI-012 — COMMONS TaskGraph Read-Only Adapter
 
-**Status:** IMPLEMENTED; CI VERIFICATION PENDING  
+**Status:** IMPLEMENTED; CLEAN-CHECKOUT CI PASS  
 **COMMONS pin:** `rtynbirf/commons@7e2020a686d4e167aefd5b1be296558574d8091d`  
 **License checked:** Apache-2.0  
 **Contract:** dependency-only; no schedule, ETA, run-history write, or execution authority.
@@ -22,7 +22,7 @@ CI checks out COMMONS at the full immutable commit above, runs six adapter contr
 - [x] Preserve AAPS/GENESIS namespaces.
 - [x] Reject duplicate edges, unknown endpoints, cycles, and authority escalation.
 - [x] Preserve unknown durations; do not publish ETA/critical path.
-- [ ] Clean-checkout CI pass on exact PR HEAD.
+- [x] Clean-checkout CI pass on exact PR HEAD `48416ca7d238b4698f99784d4692413c769d398b` — [run 50239366807](https://github.com/rtynbirf/genesis-v05/actions/runs/50239366807), all steps PASS.
 - [ ] Independent review and normal protected merge.
 
 ## Limits
