@@ -53,8 +53,9 @@ def validate_records(source_text: str, records: list[dict], manifest: dict) -> l
         if record.get("assessment_status") != "UNASSESSED" or record.get("applicability") != "UNASSESSED" or record.get("ownership") != "UNASSIGNED" or record.get("target_domain") != "UNASSIGNED":
             errors.append(f"{record.get('position_id')}: normalization must not silently assess or assign the source item")
     source_hash = hashlib.sha256(source_text.encode("utf-8")).hexdigest()
-    if manifest.get("source", {}).get("sha256") != source_hash:
-        errors.append("manifest source SHA-256 does not match immutable source snapshot")
+    expected_hash = manifest.get("source", {}).get("sha256")
+    if expected_hash != source_hash:
+        errors.append(f"manifest source SHA-256 mismatch: expected {expected_hash}, actual {source_hash}")
     return errors
 
 def main() -> int:
