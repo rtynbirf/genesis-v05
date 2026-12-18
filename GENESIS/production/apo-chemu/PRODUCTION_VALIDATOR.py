@@ -222,13 +222,31 @@ try:
     item_ids = [x.get("cue_id") for x in items]
     unique = len(item_ids) == len(set(item_ids))
     complete = sorted(cue_ids) == sorted(item_ids) and len(items) == 20
+    cue_rows = {}
+    for line in cue.splitlines():
+        if re.match(r"^\\| E3-S[0-9]+-[0-9]+ \\|", line):
+            cols = [part.strip() for part in line.split("|")]
+            match = re.search(r"«([^»]*)»", cols[4])
+            cue_rows[cols[1]] = {
+                "scene": int(cols[2]),
+                "performer": cols[3],
+                "text": match.group(1) if match else None,
+            }
+    manifest_rows = {x.get("cue_id"): x for x in items}
+    content_aligned = all(
+        cue_rows.get(cid) is not None
+        and manifest_rows[cid].get("scene") == cue_rows[cid]["scene"]
+        and manifest_rows[cid].get("performer") == cue_rows[cid]["performer"]
+        and manifest_rows[cid].get("text") == cue_rows[cid]["text"]
+        for cid in cue_ids if cid in manifest_rows
+    ) and set(cue_rows) == set(manifest_rows)
     blocked_ok = all(x.get("audio_asset") is None and x.get("takes") == 0
                      for x in items if x.get("status") == "BLOCKED_BY_SCIENCE_REVIEW")
     truthful = (audio.get("state") == "PREPARATION_ONLY_NOT_RECORDED"
                 and audio.get("recording_authorized") is False
                 and all(x.get("audio_asset") is None and x.get("takes") == 0 for x in items))
-    add("V13 EP003 audio manifest ↔ cue sheet", "PASS" if (unique and complete and blocked_ok and truthful) else "FAIL",
-        f"cue IDs {len(cue_ids)} / manifest {len(items)}; unique={unique}; blocked guarded={blocked_ok}; no fictitious takes/assets={truthful}")
+    add("V13 EP003 audio manifest ↔ cue sheet", "PASS" if (unique and complete and content_aligned and blocked_ok and truthful) else "FAIL",
+        f"cue IDs {len(cue_ids)} / manifest {len(items)}; unique={unique}; scene/performer/text aligned={content_aligned}; blocked guarded={blocked_ok}; no fictitious takes/assets={truthful}")
 except Exception as e:
     add("V13 EP003 audio manifest ↔ cue sheet", "FAIL", f"ошибка сверки: {e}")
 
