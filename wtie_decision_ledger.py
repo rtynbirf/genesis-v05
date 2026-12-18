@@ -3,6 +3,8 @@
 import hashlib
 import json
 import os
+import time
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -45,7 +47,53 @@ def verify_ledger(path):
         count += 1
     return {"valid": True, "records": count, "head_hash": previous}
 
-def append_decision(path, *, project_id, profile_id, version, event, payload, actor, idempotency_key=None):
+@contextmanager
+def _exclusive_ledger_lock(path, timeout=30.0):
+    """Cross-process advisory lock; lock file is separate from append-only data."""
+    lock_path = Path(str(path) + ".lock")
+    lock_path.parent.mkdir(parents=True, exist_ok=True)
+    fd = os.open(lock_path, os.O_CREAT | os.O_RDWR, 0o600)
+    acquired = False
+    deadline = time.monotonic() + timeout
+    try:
+        if os.name == "nt":
+            import msvcrt
+            if os.fstat(fd).st_size == 0:
+                os.write(fd, b"\0")
+            while time.monotonic() < deadline:
+                try:
+                    os.lseek(fd, 0, os.SEEK_SET)
+                    msvcrt.locking(fd, msvcrt.LK_NBLCK, 1)
+                    acquired = True
+                    break
+                except OSError:
+                    time.sleep(0.025)
+        else:
+            import fcntl
+            while time.monotonic() < deadline:
+                try:
+                    fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                    acquired = True
+                    break
+                except BlockingIOError:
+                    time.sleep(0.025)
+        if not acquired:
+            raise LedgerError("timed out acquiring ledger writer lock")
+        yield
+    finally:
+        if acquired:
+            if os.name == "nt":
+                import msvcrt
+                os.lseek(fd, 0, os.SEEK_SET)
+                msvcrt.locking(fd, msvcrt.LK_UNLCK, 1)
+            else:
+                import fcntl
+                fcntl.flock(fd, fcntl.LOCK_UN)
+        os.close(fd)
+
+
+def append_decision(path, *, project_id, profile_id, version, event, payload, actor,
+                    idempotency_key=None, lock_timeout=30.0):
     required = (project_id, profile_id, version, event, actor)
     if not all(isinstance(x, str) and x.strip() for x in required):
         raise LedgerError("project_id, profile_id, version, event and actor are required")
@@ -53,43 +101,68 @@ def append_decision(path, *, project_id, profile_id, version, event, payload, ac
         raise LedgerError("unsupported decision event")
     if not isinstance(payload, dict):
         raise LedgerError("payload must be an object")
+    if idempotency_key is not None and (
+        not isinstance(idempotency_key, str) or not idempotency_key.strip()
+    ):
+        raise LedgerError("idempotency_key must be non-empty")
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    state = verify_ledger(path)
-    if not state["valid"]:
-        raise LedgerError("ledger integrity failure: " + state["error"])
-    records = [json.loads(x) for x in path.read_text(encoding="utf-8").splitlines()] if path.exists() else []
-    if idempotency_key is not None:
-        if not isinstance(idempotency_key, str) or not idempotency_key.strip():
-            raise LedgerError("idempotency_key must be non-empty")
-        prior = next((r for r in records if r.get("idempotency_key") == idempotency_key), None)
-        if prior:
-            if (prior.get("project_id"), prior.get("profile_id"), prior.get("version"), prior.get("event"), prior.get("payload")) != (project_id, profile_id, version, event, payload):
-                raise LedgerError("idempotency key reused for a different event")
-            return prior
-    previous_version = next((r["version"] for r in reversed(records)
-                             if r["project_id"] == project_id and r["profile_id"] == profile_id), None)
-    if event == "RECLASSIFIED" and previous_version is None:
-        raise LedgerError("cannot reclassify without prior history")
-    if event == "RECLASSIFIED" and previous_version == version:
-        raise LedgerError("reclassification must create a new version")
-    body = {
-        "sequence": len(records) + 1, "project_id": project_id,
-        "profile_id": profile_id, "version": version, "event": event,
-        "actor": actor, "created_at": datetime.now(timezone.utc).isoformat(),
-        "previous_hash": state["head_hash"], "payload": payload,
-        "idempotency_key": idempotency_key,
-    }
-    body["record_hash"] = hashlib.sha256(_canonical(body).encode("utf-8")).hexdigest()
-    encoded = (_canonical(body) + "\n").encode("utf-8")
-    fd = os.open(path, os.O_CREAT | os.O_WRONLY | os.O_APPEND, 0o600)
-    try:
-        if os.write(fd, encoded) != len(encoded):
-            raise OSError("short append; ledger recovery required")
-        os.fsync(fd)
-    finally:
-        os.close(fd)
-    return body
+
+    # The lock covers verification, idempotency lookup, transition validation,
+    # sequence allocation and append. This prevents competing writers from
+    # allocating the same sequence or forking the hash chain.
+    with _exclusive_ledger_lock(path, timeout=lock_timeout):
+        state = verify_ledger(path)
+        if not state["valid"]:
+            raise LedgerError("ledger integrity failure: " + state["error"])
+        records = [json.loads(x) for x in path.read_text(encoding="utf-8").splitlines()] if path.exists() else []
+        if idempotency_key is not None:
+            prior = next((r for r in records if r.get("idempotency_key") == idempotency_key), None)
+            if prior:
+                same = (prior.get("project_id"), prior.get("profile_id"), prior.get("version"),
+                        prior.get("event"), prior.get("payload")) == (
+                        project_id, profile_id, version, event, payload)
+                if not same:
+                    raise LedgerError("idempotency key reused for a different event")
+                return prior
+
+        history = [r for r in records
+                   if r["project_id"] == project_id and r["profile_id"] == profile_id]
+        last = history[-1] if history else None
+        if event == "PROPOSED" and last and last["event"] not in {"REJECTED", "SUPERSEDED"}:
+            raise LedgerError("proposal requires a new profile_id or a terminal prior event")
+        if event == "APPROVED" and (
+            last is None or last["event"] != "PROPOSED" or last["version"] != version
+        ):
+            raise LedgerError("approval must follow a proposal of the same version")
+        if event == "RECLASSIFIED" and (
+            last is None or last["event"] != "APPROVED" or last["version"] == version
+        ):
+            raise LedgerError("reclassification must follow an approved prior version and use a new version")
+        if event == "REJECTED" and (
+            last is None or last["event"] != "PROPOSED" or last["version"] != version
+        ):
+            raise LedgerError("rejection must follow a proposal of the same version")
+        if event == "SUPERSEDED" and (last is None or last["event"] != "APPROVED"):
+            raise LedgerError("only an approved profile can be superseded")
+
+        body = {
+            "sequence": len(records) + 1, "project_id": project_id,
+            "profile_id": profile_id, "version": version, "event": event,
+            "actor": actor, "created_at": datetime.now(timezone.utc).isoformat(),
+            "previous_hash": state["head_hash"], "payload": payload,
+            "idempotency_key": idempotency_key,
+        }
+        body["record_hash"] = hashlib.sha256(_canonical(body).encode("utf-8")).hexdigest()
+        encoded = (_canonical(body) + "\n").encode("utf-8")
+        fd = os.open(path, os.O_CREAT | os.O_WRONLY | os.O_APPEND, 0o600)
+        try:
+            if os.write(fd, encoded) != len(encoded):
+                raise OSError("short append; ledger recovery required")
+            os.fsync(fd)
+        finally:
+            os.close(fd)
+        return body
 
 
 def latest_profile_snapshot(path, *, project_id, profile_id):
