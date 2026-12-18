@@ -1,27 +1,48 @@
 name: pentad
+
 on:
   push:
-    branches: [main]
     paths-ignore:
       - 'dm/**'
+  pull_request:
+    paths:
+      - 'dm/**'
+      - 'pentad/**'
+      - '.github/workflows/pentad.yml'
   schedule:
     - cron: '23 21 * * 3'
   workflow_dispatch:
+
 permissions:
-  contents: write
+  contents: read
+
 jobs:
-  pentad:
+  verify:
+    name: read-only ledger verification
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # был v4 — канон М-28
-      - name: испытание автомата (selftest)
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: selftest
         run: python3 pentad/pentad.py --selftest
-      - name: тик автомата (наблюдение -> переход -> состояние)
+      - name: replay and verify append-only ledger
+        run: python3 pentad/pentad.py --replay dm/ledger.jsonl
+
+  tick:
+    name: stateful main-branch observation
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: selftest before state transition
+        run: python3 pentad/pentad.py --selftest
+      - name: observe and emit next state
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           python3 pentad/pentad.py --tick dm/ledger.jsonl --observe "https://api.github.com/repos/rtynbirf/genesis-v05" --emit dm/state.json || echo "наблюдение не состоялось (сеть/лимиты) — автомат переждал"
-      - name: запись (ЗАПИСАТЬ)
+      - name: append verified state on main only
         run: |
           if [ -n "$(git status --porcelain dm/)" ]; then
             git config user.name "pentad-bot"
