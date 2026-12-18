@@ -1,0 +1,266 @@
+{
+  "format": "apo-chemu-motion-plan-v1",
+  "episode": "apo-chemu-002",
+  "fps": 24,
+  "master": "1920x1080",
+  "acceptance": "Actual character acting and object motion required. Missing layered rigs hard-fail; never emit still-image slideshow.",
+  "shots": [
+    {
+      "id": "S01",
+      "duration_frames": 432,
+      "background": "assets/animation/ep002/bg_garden_workbench.png",
+      "actors": {
+        "tim": "assets/animation/ep002/rig_tim.png",
+        "bublik": "assets/animation/ep002/rig_bublik.png",
+        "pixel": "assets/animation/ep002/rig_pixel.png",
+        "bubble": "assets/animation/ep002/bubble_iridescent.png"
+      },
+      "actions": [
+        {
+          "kind": "translate",
+          "actor": "bubble",
+          "from": [
+            0.78,
+            0.22
+          ],
+          "to": [
+            0.3,
+            0.18
+          ],
+          "ease": "sine"
+        },
+        {
+          "kind": "follow",
+          "actor": "tim",
+          "part": "hand",
+          "target": "bubble",
+          "offset": [
+            0.08,
+            0.02
+          ]
+        },
+        {
+          "kind": "deform",
+          "actor": "bubble",
+          "event": "pop",
+          "at_frame": 390
+        },
+        {
+          "kind": "rotate",
+          "actor": "bublik",
+          "from": 0,
+          "to": -18,
+          "at_frame": 390
+        }
+      ],
+      "dialogue": [
+        "v01_s1_tim",
+        "v02_s1_mira",
+        "v03_s1_tim"
+      ],
+      "sfx": [
+        "sfx_shimmer",
+        "sfx_plup"
+      ]
+    },
+    {
+      "id": "S02",
+      "duration_frames": 576,
+      "background": "assets/animation/ep002/bg_garden_table.png",
+      "actors": {
+        "tim": "assets/animation/ep002/rig_tim.png",
+        "mira": "assets/animation/ep002/rig_mira.png",
+        "beep": "assets/animation/ep002/rig_beep.png",
+        "pixel": "assets/animation/ep002/rig_pixel.png",
+        "bublik": "assets/animation/ep002/rig_bublik.png",
+        "bubble": "assets/animation/ep002/bubble_iridescent.png"
+      },
+      "actions": [
+        {
+          "kind": "translate",
+          "actor": "bubble",
+          "from": [
+            0.82,
+            0.48
+          ],
+          "to": [
+            0.66,
+            0.42
+          ],
+          "ease": "sine"
+        },
+        {
+          "kind": "rotate",
+          "actor": "tim",
+          "from": -6,
+          "to": 8,
+          "cycle": 2
+        },
+        {
+          "kind": "translate",
+          "actor": "beep",
+          "from": [
+            0.45,
+            0.75
+          ],
+          "to": [
+            0.45,
+            0.52
+          ],
+          "ease": "overshoot"
+        },
+        {
+          "kind": "scale",
+          "actor": "beep",
+          "from": 1,
+          "to": 1.12,
+          "cycle": 2
+        }
+      ],
+      "dialogue": [
+        "v04_s2_mira",
+        "v05_s2_tim",
+        "v06_s2_bip",
+        "v07_s2_mira"
+      ],
+      "sfx": [
+        "sfx_blip"
+      ]
+    },
+    {
+      "id": "S03",
+      "duration_frames": 960,
+      "background": "assets/animation/ep002/bg_canopy.png",
+      "actors": {
+        "tim": "assets/animation/ep002/rig_tim.png",
+        "mira": "assets/animation/ep002/rig_mira.png",
+        "beep": "assets/animation/ep002/rig_beep.png",
+        "bublik": "assets/animation/ep002/rig_bublik.png",
+        "pixel": "assets/animation/ep002/rig_pixel.png",
+        "flashlight": "assets/animation/ep002/flashlight_beam.png",
+        "film": "assets/animation/ep002/soap_film.png"
+      },
+      "actions": [
+        {
+          "kind": "translate",
+          "actor": "flashlight",
+          "from": [
+            0.22,
+            0.62
+          ],
+          "to": [
+            0.48,
+            0.4
+          ],
+          "ease": "sine"
+        },
+        {
+          "kind": "scale",
+          "actor": "film",
+          "from": 0.92,
+          "to": 1.04,
+          "cycle": 2
+        },
+        {
+          "kind": "deform",
+          "actor": "film",
+          "event": "iridescence_bloom",
+          "at_frame": 210
+        },
+        {
+          "kind": "rotate",
+          "actor": "tim",
+          "from": 0,
+          "to": 10,
+          "at_frame": 480
+        },
+        {
+          "kind": "translate",
+          "actor": "bublik",
+          "from": [
+            0.12,
+            0.82
+          ],
+          "to": [
+            0.24,
+            0.82
+          ],
+          "at_frame": 650
+        }
+      ],
+      "dialogue": [
+        "v08_s3_tim",
+        "v09_s3_bip",
+        "v10_s3_tim",
+        "v11_s3_mira"
+      ],
+      "sfx": [
+        "sfx_flashlight_click",
+        "sfx_gliss_shimmer"
+      ]
+    },
+    {
+      "id": "S04",
+      "duration_frames": 912,
+      "background": "assets/animation/ep002/bg_canopy.png",
+      "actors": {
+        "tim": "assets/animation/ep002/rig_tim.png",
+        "mira": "assets/animation/ep002/rig_mira.png",
+        "beep": "assets/animation/ep002/rig_beep.png",
+        "pixel": "assets/animation/ep002/rig_pixel.png",
+        "model": "assets/animation/ep002/thin_film_wave_model.png"
+      },
+      "actions": [
+        {
+          "kind": "translate",
+          "actor": "beep",
+          "from": [
+            0.5,
+            0.76
+          ],
+          "to": [
+            0.5,
+            0.46
+          ],
+          "ease": "overshoot"
+        },
+        {
+          "kind": "translate",
+          "actor": "model",
+          "from": [
+            0.88,
+            0.5
+          ],
+          "to": [
+            0.5,
+            0.5
+          ],
+          "ease": "sine"
+        },
+        {
+          "kind": "deform",
+          "actor": "model",
+          "event": "two_reflections_meet",
+          "at_frame": 340
+        },
+        {
+          "kind": "rotate",
+          "actor": "pixel",
+          "from": 0,
+          "to": 15,
+          "at_frame": 520
+        }
+      ],
+      "dialogue": [
+        "v12_s4_bip",
+        "v13_s4_mira",
+        "v14_s4_mira",
+        "v15_s4_tim",
+        "v16_s4_bip"
+      ],
+      "sfx": [
+        "sfx_gliss_shimmer"
+      ]
+    }
+  ]
+}
