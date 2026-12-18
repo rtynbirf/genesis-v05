@@ -9,7 +9,7 @@ from pathlib import Path
 from work_type_intelligence_engine import (
     WTIEError, work_type_intelligence_engine, impact_analysis, approve_profile
 )
-from wtie_decision_ledger import (LedgerError, append_decision, verify_ledger, latest_profile_snapshot, record_profile_proposal, record_profile_approval, record_profile_reclassification, inspect_recovery)
+from wtie_decision_ledger import (LedgerError, append_decision, verify_ledger, latest_profile_snapshot, record_profile_proposal, record_profile_approval, record_profile_reclassification, inspect_recovery, recover_torn_tail)
 
 
 class TestWTIE(unittest.TestCase):
@@ -415,6 +415,45 @@ class TestWTIE(unittest.TestCase):
             self.assertEqual(report["status"], "BLOCKED_CORRUPTION")
             self.assertFalse(report["mutation_performed"])
             self.assertEqual(path.read_bytes(), before)
+
+
+
+
+    def test_recovery_requires_approval_and_creates_verified_copy(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / "damaged.jsonl"
+            backup = root / "evidence" / "damaged.original.jsonl"
+            recovered = root / "recovered" / "decisions.jsonl"
+            append_decision(source, project_id="P9", profile_id="WTIE-P9",
+                            version="1.0", event="PROPOSED",
+                            payload={"safe": True}, actor="system")
+            complete = source.read_bytes()
+            damaged = complete + b'{"partial":'
+            source.write_bytes(damaged)
+            with self.assertRaises(LedgerError):
+                recover_torn_tail(source, backup_path=backup, recovered_path=recovered,
+                                   approved_by="operator", approval_id="APP-1")
+            self.assertFalse(backup.exists())
+            self.assertFalse(recovered.exists())
+            report = recover_torn_tail(
+                source, backup_path=backup, recovered_path=recovered,
+                approved_by="operator", approval_id="APP-1",
+                approval_granted=True
+            )
+            self.assertEqual(report["status"], "RECOVERED_COPY_VERIFIED")
+            self.assertEqual(backup.read_bytes(), damaged)
+            self.assertEqual(recovered.read_bytes(), complete)
+            self.assertTrue(verify_ledger(recovered)["valid"])
+            self.assertEqual(report["recovered_records"], 1)
+            self.assertEqual(report["discarded_unverified_tail_bytes"], len(b'{"partial":'))
+            self.assertFalse(report["source_mutated"])
+            self.assertEqual(source.read_bytes(), damaged)
+            with self.assertRaises(FileExistsError):
+                recover_torn_tail(
+                    source, backup_path=backup, recovered_path=root / "other.jsonl",
+                    approved_by="operator", approval_id="APP-2", approval_granted=True
+                )
 
 
 if __name__ == "__main__":
