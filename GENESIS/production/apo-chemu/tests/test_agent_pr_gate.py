@@ -212,6 +212,29 @@ class RealRules(unittest.TestCase):
                          [f"{APO}/assets/video/ep001/x.mp4"])
         self.assertTrue(any("не приняты" in x for x in e))
 
+    def test_g4_requires_a_distinct_sound_engineer_reviewer(self):
+        self.assertEqual(RULES["roles"]["G4"], "sound_designer")
+        self.assertEqual(RULES["reviewers"]["G4"], ["sound_engineer"])
+        self.assertNotIn(RULES["roles"]["G4"], RULES["reviewers"]["G4"])
+
+    def test_ep001_g6_remains_closed_until_g4_and_g5_are_accepted(self):
+        p = copy.deepcopy(REAL_PIPE)
+        p["products"]["apo-chemu-001"]["gates"]["G4"]["status"] = "PASS"
+        p["products"]["apo-chemu-001"]["gates"]["G5"]["status"] = "PASS"
+        rv = {}
+        # G4 and G5 have no accepted independent reviews: G6 must stay closed.
+        e = g.check_work(RULES, p, p, rv, "animation_postproduction", "apo-chemu-001", "G6",
+                         [f"{APO}/assets/video/ep001/x.mp4"])
+        self.assertTrue(any("G4" in x or "G5" in x for x in e))
+        # Only after both independent verdicts are accepted may G6 work begin.
+        rv = {
+            "apo-chemu-001:G4": [(1, {"verdict": "accepted"})],
+            "apo-chemu-001:G5": [(1, {"verdict": "accepted"})],
+        }
+        e = g.check_work(RULES, p, p, rv, "animation_postproduction", "apo-chemu-001", "G6",
+                         [f"{APO}/assets/video/ep001/x.mp4"])
+        self.assertEqual(e, [])
+
     def test_real_status_computes(self):
         for prod, p in REAL_PIPE["products"].items():
             for gate in g.GATES:
