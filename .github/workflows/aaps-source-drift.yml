@@ -1,0 +1,35 @@
+name: AAPS source artifact drift gate
+
+on:
+  push:
+    paths:
+      - "AAPS/architecture/genesis_ep*_cycle_artifact_reconciliation.v0.1.0.json"
+      - "AAPS/registry/check_source_fingerprints.py"
+      - "AAPS/registry/test_source_fingerprints.py"
+      - "GENESIS/production/apo-chemu/**"
+      - ".github/workflows/aaps-source-drift.yml"
+  pull_request:
+    paths:
+      - "AAPS/architecture/genesis_ep*_cycle_artifact_reconciliation.v0.1.0.json"
+      - "AAPS/registry/check_source_fingerprints.py"
+      - "AAPS/registry/test_source_fingerprints.py"
+      - "GENESIS/production/apo-chemu/**"
+      - ".github/workflows/aaps-source-drift.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  source-drift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.11"
+      - name: Check mapped GENESIS source fingerprints
+        run: python AAPS/registry/check_source_fingerprints.py --repo-root .
+      - name: Test fail-closed drift behavior
+        working-directory: AAPS/registry
+        run: python -m unittest -v test_source_fingerprints.py
