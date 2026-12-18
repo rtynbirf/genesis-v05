@@ -79,6 +79,7 @@ def build_plan(manifest: dict[str, Any], *, manifest_sha256: str) -> dict[str, A
                 "depends_on": dependencies,
                 "evidence_refs": list(evidence),
                 "human_signoff_recorded": signoff is not None,
+                "stage_handoff_ready": status == "PASS" and signoff is not None,
                 "human_signoff_value": signoff,
                 "reported_by": gate.get("who"),
                 "reported_date": gate.get("date"),
@@ -90,7 +91,7 @@ def build_plan(manifest: dict[str, Any], *, manifest_sha256: str) -> dict[str, A
             "product_id": product_id,
             "title": product.get("title"),
             "gates": rows,
-            "release_eligible": all(g["source_status"] == "PASS" for g in rows),
+            "release_eligible": all(g["source_status"] == "PASS" and g["human_signoff_recorded"] for g in rows),
         })
 
     return {
@@ -107,6 +108,8 @@ def build_plan(manifest: dict[str, Any], *, manifest_sha256: str) -> dict[str, A
             "genesis_remains_source_of_truth": True,
             "source_gate_statuses_are_not_modified": True,
             "technical_pass_is_not_human_signoff": True,
+            "release_requires_all_gate_passes_and_recorded_signoffs": True,
+            "stage_handoff_requires_pass_and_signoff": True,
             "missing_signoff_is_never_inferred": True,
             "unknown_duration_is_not_estimated": True,
             "no_work_is_dispatched": True,
