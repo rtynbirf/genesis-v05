@@ -13,6 +13,7 @@ from pathlib import Path
 from work_type_intelligence_engine import (
     WTIEError, work_type_intelligence_engine, impact_analysis, approve_profile
 )
+from wtie_witness import create_witness, verify_witness, export_public_key, write_witness
 from wtie_decision_ledger import (LedgerError, append_decision, verify_ledger, latest_profile_snapshot, record_profile_proposal, record_profile_approval, record_profile_reclassification, inspect_recovery, recover_torn_tail)
 
 
@@ -527,6 +528,51 @@ class TestWTIE(unittest.TestCase):
             self.assertEqual(recovered.read_bytes(), complete)
             self.assertEqual(source.read_bytes(), complete + b'{"unfinished":')
             self.assertTrue(verify_ledger(recovered)["valid"])
+
+
+
+
+    def test_ed25519_witness_verifies_checkpoint_and_detects_rewritten_history(self):
+        try:
+            from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+        except ImportError:
+            self.skipTest("cryptography package unavailable")
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            ledger = root / "decisions.jsonl"
+            append_decision(ledger, project_id="P12", profile_id="WTIE-P12",
+                            version="1.0", event="PROPOSED",
+                            payload={"work_form": "SHORT_FILM"}, actor="system")
+            private_key = Ed25519PrivateKey.generate()
+            public_key = export_public_key(private_key)
+            witness = create_witness(ledger, private_key, key_id="genesis-test-key-1")
+            witness_path = root / "external-witness.json"
+            digest = write_witness(witness_path, witness)
+            self.assertEqual(len(digest), 64)
+            self.assertTrue(verify_witness(ledger, witness, public_key)["valid"])
+            self.assertEqual(verify_witness(ledger, witness, bytes(32))["error"],
+                             "SIGNATURE_INVALID")
+            altered = dict(witness)
+            altered["chain_head"] = "f" * 64
+            self.assertEqual(verify_witness(ledger, altered, public_key)["error"],
+                             "SIGNATURE_INVALID")
+            # Rewrite the complete history with a valid new hash chain.
+            record = json.loads(ledger.read_text(encoding="utf-8"))
+            record["payload"]["work_form"] = "FEATURE"
+            unsigned = dict(record)
+            unsigned.pop("record_hash", None)
+            import hashlib
+            canonical = json.dumps(unsigned, ensure_ascii=False, sort_keys=True,
+                                   separators=(",", ":"))
+            record["record_hash"] = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+            ledger.write_text(json.dumps(record, ensure_ascii=False,
+                                         sort_keys=True, separators=(",", ":")) + chr(10),
+                              encoding="utf-8")
+            self.assertTrue(verify_ledger(ledger)["valid"])
+            self.assertEqual(verify_witness(ledger, witness, public_key)["error"],
+                             "CHECKPOINT_MISMATCH")
+            with self.assertRaises(FileExistsError):
+                write_witness(witness_path, witness)
 
 
 if __name__ == "__main__":
