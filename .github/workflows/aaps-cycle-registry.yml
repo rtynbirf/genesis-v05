@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - "AAPS/registry/**"
+      - "AAPS/architecture/cycle_artifact_coverage.v0.1.0.json"
       - ".github/workflows/aaps-cycle-registry.yml"
   pull_request:
     paths:
@@ -30,3 +31,8 @@ jobs:
       - name: Run registry regression tests
         working-directory: AAPS/registry
         run: python -m unittest -v
+      - name: Validate consolidated EP001-EP003 artifact coverage
+        run: python AAPS/registry/validate_cycle_artifact_coverage.py
+      - name: Run artifact coverage regression tests
+        working-directory: AAPS/registry
+        run: python -m unittest test_cycle_artifact_coverage -v
