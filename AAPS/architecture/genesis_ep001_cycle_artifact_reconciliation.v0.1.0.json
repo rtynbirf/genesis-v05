@@ -196,7 +196,7 @@
     {
       "artifact_id": "apo-chemu.release-manifest",
       "path": "GENESIS/production/apo-chemu/PILOT_001_RELEASE_MANIFEST.json",
-      "blob_sha": "e43fea59e1a45756a0fcf4516624643f96eee0e5",
+      "blob_sha": "d6328b9212b7040a052e8154796a6726d8ce2e09",
       "kind": "release_lineage_and_artifact_manifest",
       "cycle_candidates": [
         {
@@ -206,7 +206,9 @@
           "evidence": "builder script, source artifacts, outputs and release state"
         }
       ],
-      "mapping_status": "CANDIDATE_NOT_CANONICAL"
+      "mapping_status": "CANDIDATE_NOT_CANONICAL",
+      "git_blob_sha": "d6328b9212b7040a052e8154796a6726d8ce2e09",
+      "evidence": "; re-pinned to actual blob sha on artifact progression (EP001 G7 released 2026-12-17/18; EP002 v1.0.0 assembled→released 2026-12-18, D-014)"
     }
   ],
   "contradictions": [
