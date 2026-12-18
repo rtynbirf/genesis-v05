@@ -34,6 +34,7 @@ This snapshot restores those decisions to the repository so that they are not co
 | F28 | Layout & Scene Blocking Engine | 1.0 | REGISTERED (reported) | L3; execution with human approval | Layout, environment/character/prop/camera placement, blocking and continuity validation | Prior registry update reported REGISTERED; verify canonical record |
 | F29 | Character Animation Engine | 1.0 | PROPOSED NEXT | UNKNOWN | Character animation following approved layout/blocking | Named as next cycle after F28; no acceptance evidence |
 | F30 | Facial Animation Engine | 1.0 | PROPOSED (chat-authored draft) | Critical; autonomous execution + human approval (proposed) | Facial expression, gaze, brows, eyelids, blinks, jaw and base-mouth animation; excludes final dialogue lip-sync | Draft recorded in AAPS/cycles; not accepted, canonical or executable |
+| F32 | Secondary Animation Engine | 1.0 | SOURCE-CLAIMED REGISTERED; CANONICAL STATUS UNKNOWN | Critical; autonomous execution + human approval (L3 source-declared) | Secondary dynamics: hair, cloth, accessories, animal tails/ears, attached props and limited scene reactions | Recovered from working-pack; exact canonical registration, schemas and executable dependencies unverified |
 
 ## 4. Accepted architecture and dependency contour
 
