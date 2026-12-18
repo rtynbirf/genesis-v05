@@ -47,8 +47,8 @@ class TestProjectDecisionProposals(unittest.TestCase):
         for segment in profile["segments"]:
             self.assertNotIn("age_range", segment)
             self.assertNotIn("platform", segment)
-        self.assertIn("item 4", profile["age_and_platform_boundary"])
-        self.assertIn("item 5", profile["age_and_platform_boundary"])
+        self.assertIn("source position 4", profile["age_and_platform_boundary"])
+        self.assertIn("position 5", profile["age_and_platform_boundary"])
 
     def test_audience_evidence_is_explicitly_hypothesis_or_unknown(self):
         profile = load_json("AUDIENCE_PROFILE_PROPOSAL.json")
