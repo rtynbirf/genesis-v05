@@ -9,6 +9,7 @@ on:
       - 'GENESIS/production/apo-chemu/assets/audio/ep001/sfx_blip_bip_v1.wav'
       - 'GENESIS/production/apo-chemu/assets/audio/system/jingle_apochemu_v1.wav'
       - 'GENESIS/production/apo-chemu/scripts/assemble_ep002_audio.py'
+      - 'GENESIS/production/apo-chemu/assets/video/ep002/**'
       - '.github/workflows/ep002-audio-assembly.yml'
   pull_request:
     paths:
