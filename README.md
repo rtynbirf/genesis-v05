@@ -62,8 +62,8 @@ python3 test_v05.py            # 31 тест
 
 Серия живёт в `GENESIS/production/apo-chemu/` и не смешивает свою готовность с готовностью ядра:
 
-- **ТЗ и ворота:** [GENESIS/production/apo-chemu/TZ_ADDENDUM_v1.1.md](GENESIS/production/apo-chemu/TZ_ADDENDUM_v1.1.md) — обязательные требования и производственные ворота G0–G7.
-- **Дорожная карта серии:** [GENESIS/production/apo-chemu/ROADMAP_v1.1.md](GENESIS/production/apo-chemu/ROADMAP_v1.1.md) — статусы со ссылками на файлы и пересчётом процентов.
+- **ТЗ и ворота:** [GENESIS/production/apo-chemu/PRODUCTION_TZ_ADDENDUM_v1_1.md](GENESIS/production/apo-chemu/PRODUCTION_TZ_ADDENDUM_v1_1.md) — производственное ТЗ v1.2: обязательные требования, человеческие sign-off, provenance и ворота G0–G7.
+- **Дорожная карта серии:** [GENESIS/production/apo-chemu/ROADMAP_v1.1.md](GENESIS/production/apo-chemu/ROADMAP_v1.1.md) — дорожная карта v1.4: фактические статусы ворот и машинно-проверяемая метрика 15/24.
 - **Реестр решений:** [GENESIS/production/apo-chemu/REGISTRY.md](GENESIS/production/apo-chemu/REGISTRY.md) — ничего не исправляется молча.
 - **Валидатор:** `python3 GENESIS/production/apo-chemu/PRODUCTION_VALIDATOR.py` — наличие артефактов, научные карточки, честность приёмок, гардероб, математика карты.
 - **Визуальный канон (утверждён):** [GENESIS/production/apo-chemu/VISUAL_CANON_v1.md](GENESIS/production/apo-chemu/VISUAL_CANON_v1.md) — стиль, палитра HEX, пропорции; модельные листы и lineup — в `characters/`.
