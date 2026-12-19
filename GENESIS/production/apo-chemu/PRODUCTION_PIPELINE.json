@@ -328,22 +328,26 @@
             "MUSIC_SONG_SOUND_SYSTEM.md",
             "assets/audio/system/ep03_blue_light_song_ref.wav"
           ],
-          "note": "Подготовка G4 зафиксирована: cue sheet и 20-позиционный session manifest сверены с актуальным сценарием; запись не выполнялась. Диалоги, SFX, stems и premix отсутствуют; текст песни требует построчного science sign-off. G4 остаётся NOT_STARTED до фактических аудиофайлов, QC и human review."
+          "note": "Подготовка G4 зафиксирована: cue sheet и 20-позиционный session manifest сверены с актуальным сценарием; запись не выполнялась. Диалоги, SFX, stems и premix отсутствуют; текст песни требует построчного science sign-off. G4 остаётся NOT_STARTED до фактических аудиофайлов, QC и human review.",
+          "signoff": null
         },
         "G5": {
           "status": "NOT_STARTED",
           "evidence": [],
-          "note": "аниматик не создавался"
+          "note": "аниматик не создавался",
+          "signoff": null
         },
         "G6": {
           "status": "NOT_STARTED",
           "evidence": [],
-          "note": "мастер-файл и субтитры — не начинались"
+          "note": "мастер-файл и субтитры — не начинались",
+          "signoff": null
         },
         "G7": {
           "status": "NOT_STARTED",
           "evidence": [],
-          "note": "релиз-фиксация не начиналась"
+          "note": "релиз-фиксация не начиналась",
+          "signoff": null
         }
       }
     }
