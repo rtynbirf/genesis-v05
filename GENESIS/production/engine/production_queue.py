@@ -295,6 +295,25 @@ class ProductionQueue:
             "requested_from": request["requested_from"],
         })
 
+    def requeue_revision(self, item_id: str, actor: str, reason: str) -> Status:
+        """Put revised work back into the worker queue without reusing stale evidence."""
+        item = self._item(item_id)
+        if item.status != Status.NEEDS_REVISION:
+            raise ValueError(f"{item_id} is not in NEEDS_REVISION")
+        if not actor.strip() or not reason.strip():
+            raise ValueError("actor identity and revision reason are required")
+        if item.attempts > item.retry_limit:
+            item.status = Status.BLOCKED_WITH_EVIDENCE
+            item.reason = reason
+        else:
+            item.status = Status.READY
+            item.reason = None
+        item.evidence = []
+        self.events.append("REVISION_REQUEUED" if item.status == Status.READY else "REVISION_RETRY_EXHAUSTED",
+            item_id, {"actor": actor, "reason": reason, "attempts": item.attempts,
+                      "retry_limit": item.retry_limit, "next_status": item.status.value})
+        return item.status
+
     def _item(self, item_id: str) -> WorkItem:
         try:
             return self.items[item_id]
