@@ -36,3 +36,34 @@ The runtime validates causal parent existence, duplicate IDs, operator/state val
 **Storage contract:** one writer per ledger. Do not mount one writable ledger into concurrent replicas. This first OCI release is a working single-writer runtime, not a distributed database or multi-writer consensus service.
 
 The container runs as non-root UID 10001. Persistent state belongs in the mounted `/var/lib/genesis` volume.
+
+## Goal-specific dependency planning
+
+The planner accepts a goal-specific DAG. It does not impose a universal sequence.
+Independent operations are grouped into deterministic parallel waves; unresolved
+dependencies and cycles are rejected.
+
+Example `plan.json`:
+
+```json
+{
+  "plan_id": "scene-001",
+  "goal": "produce a verified animated scene",
+  "processes": [
+    {"process_id": "storyboard", "requires": []},
+    {"process_id": "assets", "requires": []},
+    {"process_id": "layout", "requires": ["storyboard", "assets"]},
+    {"process_id": "animation", "requires": ["layout"]},
+    {"process_id": "review", "requires": ["animation"]}
+  ]
+}
+```
+
+Run:
+
+```sh
+cat plan.json | docker run --rm -i ghcr.io/rtynbirf/genesis-runtime:latest plan
+```
+
+The output contains topologically ordered execution waves. This is planning
+output only: the CLI does not yet dispatch workers or claim that processes ran.
