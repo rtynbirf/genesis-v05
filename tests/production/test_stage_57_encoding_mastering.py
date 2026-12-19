@@ -8,5 +8,5 @@ class Stage57Tests(unittest.TestCase):
  def test_missing_input(self):
   p=sample(); p.pop(FIELDS[0][1]); self.assertTrue(any(x.code=="MISSING" for x in validate(p)))
  def test_bad_hash(self):
-  r=build_package(sample(),upstream_sha256="bad"); self.assertTrue(any(x.code=="INVALID_UPSTREAM_HASH" for x in r["validation_issues"]))
+  r=build_package(sample(),upstream_sha256="bad"); self.assertTrue(any(x["code"] == "INVALID_UPSTREAM_HASH" for x in r["validation_issues"]))
 if __name__=="__main__": unittest.main()
