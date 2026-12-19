@@ -3,7 +3,7 @@
 GENESIS is a process, not a catalogue. Its governing question is not only **what exists**, but **what arises, interacts, changes, becomes understandable, is tested, is transmitted, is reconfigured and generates what follows**.
 
 ## Architecture
-- [Emergence Ontology v1.0](architecture/GENESIS_EMERGENCE_ONTOLOGY.v1.0.md) — twelve generative operators and their non-linear semantics.
+- [Emergence Ontology v1.0](architecture/GENESIS_EMERGENCE_ONTOLOGY.v1.0.md) — five foundational dynamics (возникать, различаться, взаимодействовать, изменяться, повторяться) plus seven secondary operations; non-linear causal semantics.
 - [Machine contract v1.0](architecture/GENESIS_EMERGENCE_CONTRACT.v1.0.json) — machine-readable invariants.
 - [Emergence trace validator](architecture/validate_emergence_trace.py) — checks the bounded scenario pilot.
 - [Causal event graph runtime](architecture/emergence_event_graph.py) — append-only JSONL reference runtime with parallel branches, multi-parent joins and explicit TRANSMIT for cross-process causality.
