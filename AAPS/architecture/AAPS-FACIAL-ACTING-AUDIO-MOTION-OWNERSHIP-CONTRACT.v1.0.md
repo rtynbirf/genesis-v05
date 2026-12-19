@@ -179,3 +179,15 @@ Primary recovered baseline:
 - Existing F31 proposal text is treated as a candidate, not as registry authority.
 
 **Decision:** reuse first, adapt second, create only for a demonstrated gap. Preserve parallel alternatives. One owner per responsibility; shared contracts, not duplicated engines.
+
+
+## 11. Additional registry reconciliation discovered on 2026-12-19
+
+The parent branch also contains `AAPS/registry/authored_cycle_contract_registry.v1.0.0.json`, explicitly labelled `CANONICAL_AUTHORED_BASELINE` (as of 2026-12-18). Its machine-readable registry contains exactly eight authored entries: C12, C13, C14, C16, C17, I74, I75 and F28. It does not contain F29, F30, F31, FE-014, AU-015, ACT-020, CA-019 or MO-013 as production-cycle registrations. The associated schema fixes this eight-entry set and keeps `production_enabled: false`.
+
+This is distinct from the historical partial MCR reconstruction in Section 10. The two artifacts have different provenance and must not be conflated:
+- the recovery snapshot records partial historical decisions and explicitly marks unknowns;
+- the authored registry is the current authored design baseline for eight cycle contracts, not a recovered full historical registry;
+- the mechanism dossiers are capability/research records and are not thereby production-cycle registrations.
+
+**Consequence:** no F29/F30/F31 registration or production activation is implied by this integration contract. Any future extension of the authored registry requires a deliberate versioned registry change, schema update, validator/test update, dependency review and explicit production activation evidence. The existing eight-cycle validator is not to be weakened or silently expanded to make a new ID pass.
