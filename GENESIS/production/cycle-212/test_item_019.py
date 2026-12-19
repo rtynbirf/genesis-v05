@@ -134,7 +134,3 @@ class CalendarPlanTests(unittest.TestCase):
         second = MODULE.compile_calendar_plan(data)
         self.assertEqual(first["plan_sha256"], second["plan_sha256"])
         self.assertEqual(first["tasks"], second["tasks"])
-
-
-if __python__:
-    pass
