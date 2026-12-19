@@ -199,10 +199,23 @@ class RealRules(unittest.TestCase):
                 for forb in RULES["global_forbidden"]:
                     self.assertFalse(g.glob_match(forb, sample), f"{gate}: {pat} пересекает {forb}")
 
-    def test_review_required_pairs_exist_in_real_pipeline(self):
-        for key in RULES["review_required"]:
+    def test_legacy_exempt_pairs_exist_in_real_pipeline(self):
+        for key in RULES["legacy_exempt"]:
             prod, gate = key.split(":")
             self.assertIn(gate, REAL_PIPE["products"][prod]["gates"], key)
+
+    def test_default_deny_for_unlisted_and_new_products(self):
+        pl = pipe(p3G4="PASS")
+        pl["products"]["apo-chemu-099"] = copy.deepcopy(pl["products"]["apo-chemu-003"])
+        pl["products"]["apo-chemu-099"]["gates"]["G0"]["status"] = "PASS"
+        # новое изделие без записи в правилах: PASS без ревью = in_review, а не accepted
+        self.assertEqual(g.gate_state(RULES, pl, {}, "apo-chemu-099", "G0"), "in_review")
+        # а legacy-ворота прежних изделий остаются accepted
+        self.assertEqual(g.gate_state(RULES, pl, {}, "apo-chemu-003", "G0"), "accepted")
+
+    def test_ep004_is_governed(self):
+        for gate in g.GATES:
+            self.assertNotIn(f"apo-chemu-004:{gate}", RULES["legacy_exempt"])
 
     def test_ep001_g4_g5_await_independent_review(self):
         for gate in ("G4", "G5"):
