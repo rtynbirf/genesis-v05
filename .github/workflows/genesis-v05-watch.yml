@@ -20,6 +20,8 @@ jobs:
         run: python3 test_v05.py
       - name: Тесты WTIE v1.0
         run: python3 test_wtie.py
+      - name: WTIE PID0/PID1 interoperability
+        run: python3 test_wtie_interop.py
       - name: WTIE integration in А ПОЧЕМУ? production validator
         run: |
           set +e

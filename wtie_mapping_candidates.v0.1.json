@@ -1,0 +1,74 @@
+{
+  "schema": "GENESIS-WTIE-MAPPING-CANDIDATES-0.1",
+  "status": "CANDIDATES_ONLY_NOT_EXECUTABLE",
+  "canonical_pid1_dimensions": {
+    "work_identity": "stable identity of the creative work",
+    "editorial_structure": "conceptual work and editorial grouping/segments",
+    "production_realization": "production jobs, assets and physical/digital media resources",
+    "provenance": "who/what performed which activity and generated/derived which entity"
+  },
+  "candidates": [
+    {
+      "id": "MAP-EBU-001",
+      "source": "PID0-EBUCOREPLUS@v2.1.0",
+      "source_term": "EditorialObject",
+      "source_iri": "NOT_YET_EXTRACTED_FROM_PINNED_OWL",
+      "evidence": "EBU TECH 3397 v2 §5.4.1: umbrella concept covering ideas, descriptions, stories and editorially decided content; subclasses include EditorialGroup, EditorialWork and EditorialSegment.",
+      "candidate_pid1_dimension": "editorial_structure",
+      "relation": "candidate_broader_than",
+      "status": "REVIEW_REQUIRED",
+      "reason": "Not every EditorialObject is itself a finished playable work."
+    },
+    {
+      "id": "MAP-EBU-002",
+      "source": "PID0-EBUCOREPLUS@v2.1.0",
+      "source_term": "EditorialWork",
+      "source_iri": "NOT_YET_EXTRACTED_FROM_PINNED_OWL",
+      "evidence": "EBU TECH 3397 Figure 5 identifies EditorialWork as a subclass of EditorialObject; Programme is shown as a subclass of EditorialWork.",
+      "candidate_pid1_dimension": "work_identity",
+      "relation": "candidate_related_to",
+      "status": "REVIEW_REQUIRED",
+      "reason": "Editorial work is a creator-side description; distinguish it from media realization and release identity."
+    },
+    {
+      "id": "MAP-EBU-003",
+      "source": "PID0-EBUCOREPLUS@v2.1.0",
+      "source_term": "MediaResource",
+      "source_iri": "NOT_YET_EXTRACTED_FROM_PINNED_OWL",
+      "evidence": "EBU TECH 3397 §5.4.1 distinguishes MediaResource as physical realization such as a file, stream or broadcast signal.",
+      "candidate_pid1_dimension": "production_realization",
+      "relation": "candidate_related_to",
+      "status": "REVIEW_REQUIRED",
+      "reason": "A media realization is not interchangeable with the abstract work."
+    },
+    {
+      "id": "MAP-ML-001",
+      "source": "PID0-MOVIELABS-OMC@v2.6",
+      "source_term": "CreativeWork",
+      "source_iri": "http://mc.movielabs.com/cw#CreativeWork",
+      "evidence": "MovieLabs RDF documentation defines CreativeWork as a uniquely identified playable production such as a movie, video or TV program; OMC v2.6 extends its episodic production coverage.",
+      "candidate_pid1_dimension": "work_identity",
+      "relation": "candidate_related_to",
+      "status": "REVIEW_REQUIRED",
+      "reason": "MovieLabs explicitly scopes CreativeWork to playable media; must not equate to all editorial ideas or all production artifacts."
+    },
+    {
+      "id": "MAP-ML-002",
+      "source": "PID0-MOVIELABS-OMC@v2.6",
+      "source_term": "Context",
+      "source_iri": "NOT_YET_EXTRACTED_FROM_PINNED_RDF",
+      "evidence": "MovieLabs OMC groups scope-setting context with assets, participants, tasks and workflow relationships.",
+      "candidate_pid1_dimension": "production_realization",
+      "relation": "candidate_related_to",
+      "status": "REVIEW_REQUIRED",
+      "reason": "Context is a scoping structure, not a work type."
+    }
+  ],
+  "activation_gate": [
+    "Extract the exact term IRI from the pinned release distribution.",
+    "Capture normative label and definition with source file digest.",
+    "Decide exact relation: equivalent, broader, narrower or related; do not infer equivalence from label.",
+    "Add positive and negative fixtures showing boundary cases.",
+    "Run PID1 round-trip, unknown preservation and conflict rejection tests."
+  ]
+}

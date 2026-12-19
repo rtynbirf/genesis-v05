@@ -1,0 +1,62 @@
+{
+  "schema": "GENESIS-WTIE-PID0-SOURCES-0.1",
+  "status": "SOURCE_CATALOGUED_MAPPINGS_NOT_YET_ASSERTED",
+  "policy": {
+    "pid0_role": "non-authoritative source vocabularies and capabilities",
+    "pid1_role": "GENESIS-owned canonical model and executable transformations",
+    "mapping_rule": "A mapping may be activated only when its source term, definition, identifier, version and semantic relation are evidenced by the cited source release.",
+    "unknown_rule": "Unmapped source terms remain losslessly represented and do not block unrelated mappings.",
+    "conflict_rule": "Conflicting mappings remain separate candidates; no silent precedence."
+  },
+  "sources": [
+    {
+      "id": "PID0-EBUCOREPLUS",
+      "name": "EBUCorePlus",
+      "role": ["media_enterprise_semantics", "descriptive_metadata"],
+      "official_url": "https://github.com/ebu/ebucoreplus",
+      "version_evidence": "EBU TECH 3397 v2, published 2025-04-15",
+      "version_url": "https://tech.ebu.ch/publications/tech3397",
+      "compatibility_note": "EBUCorePlus is a revised namespace and is not backward-compatible with predecessor EBUCore/CCDM; adapters must pin the exact vocabulary release.",
+      "mapping_status": "SOURCE_IDENTIFIED_TERMS_NOT_YET_EXTRACTED"
+    },
+    {
+      "id": "PID0-MOVIELABS-OMC",
+      "name": "MovieLabs Ontology for Media Creation",
+      "role": ["creative_work_context", "participants", "tasks", "assets", "workflow_relationships"],
+      "official_url": "https://movielabs.com/ontology-for-media-creation/",
+      "version_evidence": "MovieLabs OMC 2.6, December 2024",
+      "version_url": "https://movielabs.org/ontology-for-media-creation/",
+      "mapping_status": "SOURCE_IDENTIFIED_TERMS_NOT_YET_EXTRACTED"
+    },
+    {
+      "id": "PID0-KITSU",
+      "name": "Kitsu Production Structure",
+      "role": ["production_hierarchy", "episode_sequence_shot", "asset_tracking"],
+      "official_url": "https://kitsu.cg-wire.com/guides/production-structure/",
+      "mapping_status": "DOCUMENTED_OPERATIONAL_MODEL_NOT_A_UNIVERSAL_WORK_ONTOLOGY"
+    },
+    {
+      "id": "PID0-ISAN",
+      "name": "ISAN / ISO 15706-1:2023 and ISO 15706-2",
+      "role": ["persistent_audiovisual_work_identity", "version_identity"],
+      "official_url": "https://www.isan.org/standard",
+      "iso_part_1_url": "https://www.iso.org/standard/83123.html",
+      "mapping_status": "IDENTIFIER_INTEROP_NOT_WORK_TYPE_CLASSIFICATION"
+    },
+    {
+      "id": "PID0-W3C-PROV-O",
+      "name": "W3C PROV-O",
+      "role": ["entity_activity_agent_provenance"],
+      "official_url": "https://www.w3.org/TR/prov-o/",
+      "mapping_status": "PROVENANCE_INTEROP_NOT_WORK_TYPE_CLASSIFICATION"
+    }
+  ],
+  "mapping_sets": [],
+  "next_required_evidence": [
+    "Pin EBUCorePlus release/tag and extract authoritative class/property IRIs plus definitions.",
+    "Pin MovieLabs OMC release and extract Creative Work, Context and relevant production vocabulary IRIs.",
+    "Record Kitsu hierarchy as an adapter profile, not as the canonical ontology.",
+    "Keep ISAN identifiers distinct from internal GENESIS IDs and version identifiers.",
+    "Map provenance events to PROV-O only where entity/activity/agent semantics actually match."
+  ]
+}
