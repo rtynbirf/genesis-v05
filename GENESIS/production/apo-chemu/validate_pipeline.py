@@ -196,6 +196,21 @@ def main():
             print(f'   {gate} {GATE_NAMES[gate]}: {status}{suffix}')
             considered = considered and status in {'PASS', 'FAIL', 'BLOCKED'}
 
+        # A gate's human sign-off is required before its immediate successor
+        # may be entered. A BLOCKED successor is not evidence that entry occurred.
+        for index, gate in enumerate(GATES[:-1]):
+            gate_item = gates.get(gate) or {}
+            next_gate = gates[index + 1]
+            next_item = gates.get(next_gate) or {}
+            successor_entered = next_item.get('status') in {'PASS', 'FAIL'}
+            if successor_entered and not gate_item.get('signoff'):
+                message = (
+                    f'{pid}/{gate}: отсутствует signoff перед переходом к {next_gate}; '
+                    'автоматический PASS не заменяет человеческую приёмку'
+                )
+                errors.append(message)
+                print(f'   X {gate} SIGN-OFF: {message}')
+
     print('\n== ИТОГ ==')
     if errors:
         print(f'Нарушений: {len(errors)}')
