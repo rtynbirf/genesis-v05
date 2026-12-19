@@ -290,6 +290,38 @@
         "GEN-PROD-001..012"
       ],
       "next_item": 14
+    },
+    "14": {
+      "item_id": "GEN-PROD-014",
+      "source_title": "Определение технических характеристик будущего продукта",
+      "module": "item_014_technical_profile.py",
+      "entrypoint": "compile_profile",
+      "specification": "ITEM_014_SPEC.md",
+      "tests": "test_item_014.py",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "project_brief.json",
+        "GEN-PROD-001..013 decisions"
+      ],
+      "outputs": [
+        "Technical Profile"
+      ],
+      "depends_on": [
+        "GEN-PROD-001",
+        "GEN-PROD-002",
+        "GEN-PROD-003",
+        "GEN-PROD-004",
+        "GEN-PROD-005",
+        "GEN-PROD-006",
+        "GEN-PROD-007",
+        "GEN-PROD-008",
+        "GEN-PROD-009",
+        "GEN-PROD-010",
+        "GEN-PROD-011",
+        "GEN-PROD-012",
+        "GEN-PROD-013"
+      ],
+      "next_item": 15
     }
   },
   "execution_policy": {
@@ -297,4 +329,4 @@
     "human_approval_required": true,
     "never_mark_done_without_evidence": true
   }
-}
+}\n
