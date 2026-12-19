@@ -39,6 +39,22 @@ class TestWTIEInterop(unittest.TestCase):
         self.assertEqual(len(graph["edges"]), 1)
         self.assertIn("Production", graph["unmapped_terms"])
 
+    def test_edge_tampering_is_detected(self):
+        records = [
+            {"source_system": "A", "source_id": "parent", "source_term": "P"},
+            {"source_system": "B", "source_id": "child", "source_term": "C",
+             "target_source_system": "A", "target_source_id": "parent"},
+        ]
+        graph = normalize_graph(records, [])
+        graph["edges"][0]["to"] = "A:forged"
+        self.assertFalse(verify_round_trip(graph))
+
+    def test_unmapped_index_tampering_is_detected(self):
+        graph = normalize_graph([{"source_system": "X", "source_id": "1",
+                                  "source_term": "Unknown"}], [])
+        graph["unmapped_terms"] = []
+        self.assertFalse(verify_round_trip(graph))
+
     def test_payload_tampering_is_detected(self):
         graph = normalize_graph([{"source_system": "X", "source_id": "1",
                                   "source_term": "A", "title": "Original"}], [])
