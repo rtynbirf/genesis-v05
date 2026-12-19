@@ -70,3 +70,5 @@ The event ledger is an append-only scenario-design record: it does not claim tha
 python3 GENESIS/architecture/validate_emergence_trace.py
 python3 -m unittest -v GENESIS/architecture/test_emergence_trace.py
 ```
+
+Event-ledger v1.0 is retained as historical evidence; the registry points to v1.1, which binds the current canonical EP003 screenplay.
