@@ -1,4 +1,4 @@
-name: production-cycle-212
+name: production-cycle-212 # validates numbered production algorithms 001–006
 on:
   pull_request:
     paths:
