@@ -752,6 +752,36 @@
       ],
       "next_item": 33,
       "example": "examples/item_032_context_study.json"
+    },
+    "33": {
+      "item_id": "GEN-PROD-033",
+      "source_title": "Проверка достоверности исходных фактов",
+      "module": "item_033_fact_check.py",
+      "entrypoint": "compile_fact_check",
+      "specification": "ITEM_033_SPEC.md",
+      "tests": "test_item_033.py",
+      "example": "examples/item_033_fact_check.json",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "GEN-PROD-031 Theme Research Dossier",
+        "GEN-PROD-032 Context Study Dossier",
+        "team roster",
+        "claim/source/assessment records"
+      ],
+      "outputs": [
+        "Fact Check Register",
+        "claim statuses",
+        "evidence assessments",
+        "conflicts and gaps",
+        "manifest_sha256"
+      ],
+      "depends_on": [
+        "GEN-PROD-020",
+        "GEN-PROD-021",
+        "GEN-PROD-031",
+        "GEN-PROD-032"
+      ],
+      "next_item": 34
     }
   },
   "execution_policy": {
