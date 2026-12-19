@@ -47,7 +47,7 @@ def compile_audio_references(b: dict) -> dict:
                "intended_uses": strings(ctx["intended_uses"], "intended_uses"),
                "delivery_formats": strings(ctx["delivery_formats"], "delivery_formats")}
     source_fields = {"source_id", "title", "creator", "work_title", "source_url", "source_type", "kind", "date_created", "accessed_at",
-                     "composition_rights", "recording_rights", "license", "attribution", "permitted_uses", "territory", "expiry_date",
+                     "composition_rights", "recording_rights", "composition_license", "recording_license", "composition_attribution", "recording_attribution", "permitted_uses", "territory", "expiry_date",
                      "restrictions", "technical_profile", "relevance_note", "reviewer_id", "owner_id"}
     sources = {}
     for s in b.get("sources", []):
@@ -76,9 +76,11 @@ def compile_audio_references(b: dict) -> dict:
             raise ValueError("music requires recording rights assessment")
         if s["kind"] != "music" and rec == "not_applicable":
             raise ValueError("sound recordings require recording rights assessment")
-        for label, status in (("composition", comp), ("recording", rec)):
-            if status in CLEARED and len(required(s["license"], "license")) < 8:
-                raise ValueError(f"{label} rights require a documented license or basis")
+        for label, status, field in (("composition", comp, "composition_license"), ("recording", rec, "recording_license")):
+            if status in CLEARED and len(required(s[field], field)) < 8:
+                raise ValueError(f"{label} rights require a separate documented license or basis")
+        required(s["composition_attribution"], "composition_attribution")
+        required(s["recording_attribution"], "recording_attribution")
         uses = strings(s["permitted_uses"], "permitted_uses", True)
         if set(uses) - USES:
             raise ValueError("invalid permitted use")
@@ -91,10 +93,7 @@ def compile_audio_references(b: dict) -> dict:
             if comp == "restricted" or rec == "restricted":
                 if uses:
                     raise ValueError("restricted reference cannot have permitted uses")
-        attribution = s["attribution"]
-        if not isinstance(attribution, str) or not attribution.strip():
-            raise ValueError("attribution must be explicit, including a reason when not applicable")
-        restrictions = strings(s["restrictions"], "restrictions", True)
+         restrictions = strings(s["restrictions"], "restrictions", True)
         tech = s["technical_profile"]
         tech_fields = {"duration", "sample_rate", "channels", "tempo_bpm", "mood", "instrumentation", "sonic_tags"}
         if not isinstance(tech, dict) or set(tech) != tech_fields:
