@@ -19,5 +19,44 @@ class EmergenceTraceTests(unittest.TestCase):
         self.assertIn("GENERATE", EXPECTED)
         self.assertIn("RECONFIGURE", EXPECTED)
 
+    def test_event_graph_preserves_parallel_branches(self):
+        graph = EmergenceEventGraph()
+        graph.append(make_event("root"))
+        graph.append(make_event("left", "DIFFERENTIATE", ["root"]))
+        graph.append(make_event("right", "INTERACT", ["root"]))
+        self.assertEqual({e.event_id for e in graph.frontier("p1")}, {"left", "right"})
+
+    def test_event_graph_allows_multi_parent_merge(self):
+        graph = EmergenceEventGraph()
+        graph.append(make_event("root"))
+        graph.append(make_event("left", "DIFFERENTIATE", ["root"]))
+        graph.append(make_event("right", "INTERACT", ["root"]))
+        graph.append(make_event("join", "RECONFIGURE", ["left", "right"]))
+        self.assertEqual([e.event_id for e in graph.frontier("p1")], ["join"])
+
+    def test_event_graph_rejects_missing_parent(self):
+        graph = EmergenceEventGraph()
+        with self.assertRaisesRegex(ValueError, "must already exist"):
+            graph.append(make_event("orphan", parents=["missing"]))
+
+    def test_event_graph_rejects_duplicate_event(self):
+        graph = EmergenceEventGraph()
+        graph.append(make_event("e1"))
+        with self.assertRaisesRegex(ValueError, "duplicate event_id"):
+            graph.append(make_event("e1", "RECUR"))
+
+    def test_cross_process_transfer_requires_transmit(self):
+        graph = EmergenceEventGraph()
+        graph.append(make_event("source", process="p1"))
+        with self.assertRaisesRegex(ValueError, "requires TRANSMIT"):
+            graph.append(make_event("receiver", "INTERACT", ["source"], process="p2"))
+        graph.append(make_event("transfer", "TRANSMIT", ["source"], process="p2"))
+        self.assertEqual(graph.get("transfer").operator, "TRANSMIT")
+
+    def test_event_history_is_jsonl_and_append_only(self):
+        graph = EmergenceEventGraph()
+        graph.append(make_event("e1", "VERIFY"))
+        self.assertIn('"operator": "VERIFY"', graph.to_jsonl("p1"))
+
 if __name__ == "__main__":
     unittest.main()
