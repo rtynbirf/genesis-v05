@@ -80,6 +80,32 @@
         "GEN-PROD-003"
       ],
       "next_item": 5
+    },
+    "5": {
+      "item_id": "GEN-PROD-005",
+      "source_title": "Определение предполагаемой платформы просмотра",
+      "module": "item_005_platform_classifier.py",
+      "entrypoint": "classify",
+      "specification": "ITEM_005_SPEC.md",
+      "tests": "test_item_005.py",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "project_brief.json",
+        "GEN-PROD-001 decision",
+        "GEN-PROD-002 decision",
+        "GEN-PROD-003 decision",
+        "GEN-PROD-004 decision"
+      ],
+      "outputs": [
+        "Platform Decision Record"
+      ],
+      "depends_on": [
+        "GEN-PROD-001",
+        "GEN-PROD-002",
+        "GEN-PROD-003",
+        "GEN-PROD-004"
+      ],
+      "next_item": 6
     }
   },
   "execution_policy": {
