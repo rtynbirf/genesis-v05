@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[2]
 ONTOLOGY = ROOT / "GENESIS/architecture/GENESIS_EMERGENCE_CONTRACT.v1.0.json"
 TRACE = ROOT / "GENESIS/production/apo-chemu/GENESIS_EMERGENCE_TRACE.v1.0.json"
 PIPELINE = ROOT / "GENESIS/production/apo-chemu/PRODUCTION_PIPELINE.json"
-EVENT_LEDGER = ROOT / "GENESIS/production/apo-chemu/GENESIS_EVENT_LEDGER.v1.0.jsonl"
+EVENT_LEDGER = ROOT / "GENESIS/production/apo-chemu/GENESIS_EVENT_LEDGER.v1.1.jsonl"
 EXPECTED = {
     "EMERGE", "DIFFERENTIATE", "INTERACT", "CHANGE", "RECUR",
     "DISCOVER_PATTERN", "ORGANIZE", "VERIFY", "GENERALIZE",
