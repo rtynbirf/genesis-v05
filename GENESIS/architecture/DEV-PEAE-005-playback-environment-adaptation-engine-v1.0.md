@@ -77,3 +77,8 @@ Project context indicates child-oriented educational/entertainment animation, bu
 
 ## 9. Status
 Deterministic playback-environment profile validator and unit tests implemented. GitHub CI and physical-device tests pending. No claim of platform certification or release readiness.
+
+
+## Cross-cutting GENESIS Emergence Narrative interface
+
+ENA (GENESIS-EMERGENCE-NARRATIVE-001) treats the work as becoming and causal transformation, not a static catalog. This engine retains its own decision ownership and exchanges transformation context through the shared contract: initial conditions → trigger/difference → interaction → state transition → observable consequence → evidence. The twelve ENA verbs are non-linear operators, not a mandatory stage order. This interface does not transfer authority, infer fields, or alter existing approval/gate ownership. See GENESIS/architecture/GENESIS-EMERGENCE-NARRATIVE-001.md.
