@@ -20,7 +20,7 @@ class TestWorkTypeIntelligenceEngine(unittest.TestCase):
 
     def test_orthogonal_facets_can_coexist(self):
         result = validate_work_form(self.base())
-        self.assertEqual(result["status"], "READY_FOR_REVIEW")
+        self.assertEqual(result["status"], "READY_FOR_REVIEW")\n        self.assertEqual(result["engine_id"], "DEV-WTIE-001-INTAKE")
         self.assertEqual(result["facets"]["intent_modes"], ["EDUCATION", "ENTERTAINMENT"])
         self.assertEqual(result["facets"]["content_modes"], ["ANIMATION"])
 
