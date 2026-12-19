@@ -118,3 +118,19 @@ Episode ID: apo-chemu-003 (= СПМ-002 редакции хозяина v1.1; Р
 6. Связка с EP02: хвост EP02 «поймать свет» и хук EP03 согласованы в порядке выхода.
 
 **Это сценарий v1 на редактуре: не записанная голосовая дорожка, не готовый аниматик и не законченный эпизод.**
+
+
+## GENESIS emergence-process review (v1.0 · PROPOSED)
+
+| Scene | Process function | State / interaction / visible change | Review |
+|---|---|---|---|
+| 1 — Хук | Возникать | A visible sky/light puzzle creates the question. | MATCH |
+| 2 — Ставка и гипотезы | Различаться | Competing explanations are stated without ridicule. | MATCH |
+| 3 — Испытание: призма | Проверять / обнаруживать | White light is separated into component colours; a test changes what can be observed. | MATCH |
+| 4 — Модель: море шариков | Упорядочивать / объяснять взаимодействие | Scattering model explains why blue light is scattered more strongly. | MATCH; model/reality boundary required |
+| 5 — Дорога света на закате | Изменяться / передавать | Longer atmospheric path changes which colours reach the observer. | MATCH |
+| 6 — Песенка | Повторять / закреплять | Song may reinforce the relationship. | CONDITIONAL: must not introduce unsupported claims or replace evidence |
+| 7 — Чёрное небо | Перестраивать / порождать новое | New context challenges the model and opens the next question. | MATCH |
+| 8 — Серия-марка | Передавать | Carries the question into the next story. | MATCH |
+
+**Open audit items:** the prism test is explicit, but the storyboard/animatic must make the observed result and the inference about atmospheric scattering distinct. A repeat/control condition is not explicit in the current scene list: GAP pending animatic review. Do not claim a repeated experiment that is not shown. Process map migration remains NOT_ASSESSED.
