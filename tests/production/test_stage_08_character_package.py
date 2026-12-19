@@ -49,12 +49,12 @@ class Stage08CharacterTests(unittest.TestCase):
     def test_duplicate_character_ids_across_roles_rejected(self):
         payload = valid_payload()
         payload["supporting_characters"] = [dict(payload["main_characters"][0])]
-        self.assertTrue(any(x["code"] == "DUPLICATE_CHARACTER_ID" for x in validate_character_inputs(payload)))
+        self.assertTrue(any(x.code == "DUPLICATE_CHARACTER_ID" for x in validate_character_inputs(payload)))
 
     def test_identity_package_must_cover_all_characters(self):
         payload = valid_payload()
         payload["character_identity_package"]["characters"] = {}
-        self.assertTrue(any(x["code"] == "IDENTITY_COVERAGE_MISMATCH" for x in validate_character_inputs(payload)))
+        self.assertTrue(any(x.code == "IDENTITY_COVERAGE_MISMATCH" for x in validate_character_inputs(payload)))
 
     def test_approval_blocked_by_failed_animation_review(self):
         payload = valid_payload()
