@@ -1,4 +1,4 @@
-name: WTIE intake validator tests
+name: WTIE intake validator tests # includes production-profile integration regression
 
 on:
   push:
