@@ -16,7 +16,7 @@ class Stage22Tests(unittest.TestCase):
   self.assertEqual(r["validation_issues"],[]); self.assertEqual(r["status"],"HUMAN_APPROVAL_REQUIRED"); self.assertEqual(r["source_items"],list(range(498,522)))
  def test_style_failure_blocks(self):
   p=payload(); p["style_compliance_review"]["result"]="fail"
-  self.assertTrue(any(x.code=="REVIEW_FAILED" for x in validate_shading(p)))
+  self.assertTrue(any(x["code"]=="REVIEW_FAILED" for x in validate_shading(p)))
  def test_missing_shader_detected(self):
   p=payload(); p.pop("shaders")
   self.assertTrue(any(x.source_number==509 for x in validate_shading(p)))
