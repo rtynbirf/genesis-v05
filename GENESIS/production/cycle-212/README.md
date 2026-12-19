@@ -9,8 +9,9 @@ This package adds a real, evidence-backed execution layer for source steps 1–2
 - `engine.py plan` builds a queue and reports readiness from persisted dependency states.
 - Tasks in the same stage are parallelizable; each stage's first task waits for the prior stage's final task. Add reviewed finer-grained dependencies in the dependency overlay before enabling production execution.
 - A step is never marked DONE by planning, prompting, or creating a placeholder.
-- `accept` requires a real evidence file. Human approval gates additionally require JSON with `{"decision":"APPROVED","approved_by":"..."}`.
-- Evidence is SHA-256 hashed and appended to an event log in the state file.
+- `accept` requires JSON evidence bound to the exact source SHA-256, `validation.status=PASS`, and at least one output file with a matching SHA-256. Output paths are relative to the evidence file and cannot escape its directory.
+- Human gates additionally require an explicit `approval` attestation with `decision=APPROVED`, `approved_by`, `approved_at`, and `scope`. This is an auditable declaration, **not a cryptographic signature**; approver identity and authority must be verified by the external human-governance process.
+- Evidence, verified output hashes, and the source hash are recorded in the state event log.
 - No worker adapter is fabricated: content-generation, rendering, audio, and publishing workers must be connected and tested before those operations can execute.
 
 ## Run
