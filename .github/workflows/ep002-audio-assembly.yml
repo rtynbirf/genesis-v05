@@ -1,0 +1,47 @@
+name: EP002 audio assembly
+on:
+  workflow_dispatch:
+  push:
+    branches: ['production/ep002-audio-assembly-v1']
+    paths:
+      - 'GENESIS/production/apo-chemu/assets/audio/ep002/**'
+      - 'GENESIS/production/apo-chemu/assets/audio/ep001/sfx_plup_v1.wav'
+      - 'GENESIS/production/apo-chemu/assets/audio/ep001/sfx_blip_bip_v1.wav'
+      - 'GENESIS/production/apo-chemu/assets/audio/system/jingle_apochemu_v1.wav'
+      - 'GENESIS/production/apo-chemu/scripts/assemble_ep002_audio.py'
+      - 'GENESIS/production/apo-chemu/assets/video/ep002/**'
+      - '.github/workflows/ep002-audio-assembly.yml'
+  pull_request:
+    paths:
+      - 'GENESIS/production/apo-chemu/assets/audio/ep002/**'
+      - 'GENESIS/production/apo-chemu/assets/audio/ep001/sfx_plup_v1.wav'
+      - 'GENESIS/production/apo-chemu/assets/audio/ep001/sfx_blip_bip_v1.wav'
+      - 'GENESIS/production/apo-chemu/assets/audio/system/jingle_apochemu_v1.wav'
+      - 'GENESIS/production/apo-chemu/scripts/assemble_ep002_audio.py'
+      - '.github/workflows/ep002-audio-assembly.yml'
+permissions:
+  contents: read
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install audio tooling
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m pip install pydub
+      - name: Assemble dialogue, effects and jingle
+        run: python GENESIS/production/apo-chemu/scripts/assemble_ep002_audio.py
+      - name: Verify render
+        run: |
+          ffprobe -v error -show_entries format=duration -of default=nw=1 dist/ep002/EP002_audio_assembly_rough_v01.wav
+          test "$(python -c "import json;print(json.load(open('dist/ep002/assembly_manifest.json'))['cue_count'])")" = "30"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: EP002-audio-assembly-rough
+          path: dist/ep002/
+          if-no-files-found: error
