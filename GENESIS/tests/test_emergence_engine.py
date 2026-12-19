@@ -44,6 +44,12 @@ class EmergenceEngineTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "cross-process parent"):
             self.engine.append(event("e2", "interact", ["e1"], process="p2"))
 
+    def test_explicit_transmit_can_cross_process_boundary(self):
+        self.engine.append(event("source", process="p1"))
+        transmitted = event("transfer", "transmit", ["source"], process="p2")
+        self.engine.append(transmitted)
+        self.assertEqual(self.engine.get("transfer").verb, "transmit")
+
     def test_jsonl_keeps_event_provenance(self):
         self.engine.append(event("e1", "verify"))
         self.assertIn('"verb": "verify"', self.engine.to_jsonl("p1"))
