@@ -223,15 +223,32 @@ try:
     unique = len(item_ids) == len(set(item_ids))
     complete = sorted(cue_ids) == sorted(item_ids) and len(items) == 20
     cue_rows = {}
-    for line in cue.splitlines():
-        if re.match(r"^\| E3-S[0-9]+-[0-9]+ \|", line):
-            cols = [part.strip() for part in line.split("|")]
-            match = re.search(r"«([^»]*)»", cols[4])
-            cue_rows[cols[1]] = {
-                "scene": int(cols[2]),
-                "performer": cols[3],
-                "text": match.group(1) if match else None,
-            }
+    allowed_statuses = {"TODO", "BLOCKED_BY_SCIENCE_REVIEW"}
+    for line_number, line in enumerate(cue.splitlines(), start=1):
+        if not re.match(r"^\\| E3-S[0-9]+-[0-9]+ \\|", line):
+            continue
+        # Parse the three fixed columns from the left; dialogue is free text and
+        # may contain literal pipes. The final status is the right-most cell.
+        cells = [part.strip() for part in line.strip().strip("|").split("|", 3)]
+        if len(cells) != 4 or "|" not in cells[3]:
+            raise ValueError(
+                f"malformed EP003 cue row at line {line_number}: expected ID, scene, performer, dialogue and status"
+            )
+        dialogue, status = (part.strip() for part in cells[3].rsplit("|", 1))
+        if status not in allowed_statuses:
+            raise ValueError(
+                f"invalid EP003 cue status at line {line_number}: {status!r}"
+            )
+        if not cells[1].isdigit() or not cells[2]:
+            raise ValueError(
+                f"malformed EP003 cue metadata at line {line_number}: scene and performer are required"
+            )
+        match = re.search(r"«([^»]*)»", dialogue)
+        cue_rows[cells[0]] = {
+            "scene": int(cells[1]),
+            "performer": cells[2],
+            "text": match.group(1) if match else None,
+        }
     manifest_rows = {x.get("cue_id"): x for x in items}
     content_aligned = all(
         cue_rows.get(cid) is not None
