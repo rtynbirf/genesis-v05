@@ -51,20 +51,20 @@ class Stage03ConceptTests(unittest.TestCase):
         payload = valid_payload()
         payload["evaluations"].pop()
         issues = validate_concept_inputs(payload)
-        self.assertTrue(any(x.code == "EVALUATION_COVERAGE" for x in issues))
+        self.assertTrue(any(x["code"] == "EVALUATION_COVERAGE" for x in issues))
 
     def test_selection_must_reference_existing_variant(self):
         payload = valid_payload()
         payload["selected_concept_id"] = "UNKNOWN"
         issues = validate_concept_inputs(payload)
-        self.assertTrue(any(x.code == "UNKNOWN_CONCEPT" for x in issues))
+        self.assertTrue(any(x["code"] == "UNKNOWN_CONCEPT" for x in issues))
 
     def test_approval_cannot_precede_selection(self):
         payload = valid_payload()
         payload["selected_concept_id"] = ""
         payload["approval"]["approved"] = True
         issues = validate_concept_inputs(payload)
-        self.assertTrue(any(x.code == "APPROVAL_WITHOUT_SELECTION" for x in issues))
+        self.assertTrue(any(x["code"] == "APPROVAL_WITHOUT_SELECTION" for x in issues))
 
 if __name__ == "__main__":
     unittest.main()
