@@ -6,10 +6,13 @@ import json
 from pathlib import Path
 import sys
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "GENESIS" / "architecture"))
 
 from emergence_event_graph import EmergenceEventGraph, GenesisEvent
-from artifact_registry import ArtifactRegistry\nfrom dependency_planner import DependencyPlanner
+from artifact_registry import ArtifactRegistry
+from dependency_planner import DependencyPlanner
+from process_state_machine import ProcessStateMachine
 
 
 def graph_prefix_digest(graph, event_count):
@@ -26,6 +29,7 @@ def main():
     parser = argparse.ArgumentParser(description="GENESIS causal production runtime")
     parser.add_argument("--ledger", default="/var/lib/genesis/events.jsonl")
     parser.add_argument("--artifact-ledger", default="/var/lib/genesis/artifacts.jsonl")
+    parser.add_argument("--state-ledger", default="/var/lib/genesis/process-states.jsonl")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("verify")
     sub.add_parser("snapshot")
@@ -38,11 +42,44 @@ def main():
     register.add_argument("--event-id")
     inspect = sub.add_parser("verify-artifact")
     inspect.add_argument("--id", required=True)
-    sub.add_parser("list-artifacts")\n    plan = sub.add_parser("plan")\n    plan.add_argument("--input", default="-")
+    sub.add_parser("list-artifacts")
+    plan = sub.add_parser("plan")
+    plan.add_argument("--input", default="-")
+    transition = sub.add_parser("transition")
+    transition.add_argument("--process-id", required=True)
+    transition.add_argument("--to-state", required=True)
+    transition.add_argument("--expected-version", required=True, type=int)
+    transition.add_argument("--reason", required=True)
+    transition.add_argument("--evidence", action="append", default=[])
+    transition.add_argument("--verification-state", default="UNKNOWN")
+    transition.add_argument("--idempotency-key", required=True)
+    transition.add_argument("--actor", default="cli")
+    inspect_state = sub.add_parser("process-state")
+    inspect_state.add_argument("--process-id", required=True)
     args = parser.parse_args()
     ledger = Path(args.ledger)
     try:
-        if args.command == "plan":\n            raw = sys.stdin.read() if args.input == "-" else Path(args.input).read_text(encoding="utf-8")\n            data = json.loads(raw)\n            result = DependencyPlanner(data["operations"]).plan(\n                data.get("targets", []), data.get("available_capabilities", []),\n                data.get("available_resources", []))\n            print(json.dumps(result, ensure_ascii=False, indent=2))\n        elif args.command == "register-artifact":
+        if args.command == "plan":
+            raw = sys.stdin.read() if args.input == "-" else Path(args.input).read_text(encoding="utf-8")
+            data = json.loads(raw)
+            result = DependencyPlanner(data["operations"]).plan(
+                data.get("targets", []), data.get("available_capabilities", []),
+                data.get("available_resources", []))
+            print(json.dumps(result, ensure_ascii=False, indent=2))
+        elif args.command == "transition":
+            row = ProcessStateMachine(args.state_ledger).transition(
+                args.process_id, args.to_state, expected_version=args.expected_version,
+                reason=args.reason, evidence=args.evidence,
+                verification_state=args.verification_state,
+                idempotency_key=args.idempotency_key, actor=args.actor)
+            print(json.dumps({"transition": row}, ensure_ascii=False))
+        elif args.command == "process-state":
+            machine = ProcessStateMachine(args.state_ledger)
+            print(json.dumps({"process_id": args.process_id,
+                              "state": machine.current(args.process_id),
+                              "version": machine.version(args.process_id),
+                              "history": machine.history(args.process_id)}, ensure_ascii=False))
+        elif args.command == "register-artifact":
             graph_sha = None
             event_count = None
             if args.event_id:
@@ -88,7 +125,8 @@ def main():
             graph = EmergenceEventGraph.from_jsonl(ledger) if ledger.exists() else EmergenceEventGraph()
             event = GenesisEvent(**data)
             graph.append_to_ledger(event, ledger)
-            print(json.dumps({"appended": event.event_id, "snapshot": graph.snapshot_manifest()}, ensure_ascii=False))
+            print(json.dumps({"appended": event.event_id,
+                              "snapshot": graph.snapshot_manifest()}, ensure_ascii=False))
         elif args.command == "verify":
             graph = EmergenceEventGraph.from_jsonl(ledger)
             print(json.dumps({"valid": True, **graph.snapshot_manifest()}, ensure_ascii=False))
