@@ -244,12 +244,12 @@ class ProductionQueue:
 
     def request_human_approval(self, item_id: str, reason: str) -> None:
         item = self._item(item_id)
+        if item_id in self._approval_requests:
+            raise ValueError(f"{item_id} already has a pending approval request")
         if item.status not in {Status.IN_PROGRESS, Status.REVIEW}:
             raise ValueError("human approval can only be requested for active work")
         if not reason.strip():
             raise ValueError("approval reason is required")
-        if item_id in self._approval_requests:
-            raise ValueError(f"{item_id} already has a pending approval request")
         prior_status = item.status
         self._approval_requests[item_id] = {
             "reason": reason,
