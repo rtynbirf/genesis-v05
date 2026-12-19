@@ -726,6 +726,30 @@
         "GEN-PROD-030"
       ],
       "next_item": 32
+    },
+    "32": {
+      "item_id": "GEN-PROD-032",
+      "source_title": "Изучение исторического, научного, культурного или художественного контекста",
+      "module": "item_032_context_study.py",
+      "entrypoint": "compile_context_study",
+      "specification": "ITEM_032_SPEC.md",
+      "tests": "test_item_032.py",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "GEN-PROD-031 Theme Research Dossier",
+        "GEN-PROD-020 team roster",
+        "context source records"
+      ],
+      "outputs": [
+        "Context Study Dossier"
+      ],
+      "depends_on": [
+        "GEN-PROD-020",
+        "GEN-PROD-021",
+        "GEN-PROD-029",
+        "GEN-PROD-031"
+      ],
+      "next_item": 33
     }
   },
   "execution_policy": {
