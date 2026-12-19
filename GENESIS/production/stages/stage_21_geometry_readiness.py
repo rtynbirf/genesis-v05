@@ -15,7 +15,7 @@ def validate_geometry(p:Mapping[str,Any]):
         v=p.get(f)
         if f not in p and k=="optional_artifact_map": continue
         if k=="review": ok=isinstance(v,Mapping) and v.get("result")=="pass" and _s(v.get("reviewer")) and _s(v.get("notes"))
-        elif k in ("artifact_map","optional_artifact_map"): ok=(v is None if k=="optional_artifact_map" and f in p else isinstance(v,Mapping) and (not v if k=="optional_artifact_map" else bool(v)) and all(_s(x) and _a(y) for x,y in v.items()))
+        elif k in ("artifact_map","optional_artifact_map"): ok=(v is None or (isinstance(v,Mapping) and all(_s(x) and _a(y) for x,y in v.items()))) if k=="optional_artifact_map" else (isinstance(v,Mapping) and bool(v) and all(_s(x) and _a(y) for x,y in v.items()))
         else: ok=isinstance(v,Mapping) and v.get("approved") in (True,False) and _s(v.get("approver")) and _s(v.get("decision_id"))
         if not ok: out.append(GeometryIssue(n,f,"INVALID",f"Source item {n} is missing or invalid"))
     for f in ("uv_island_review","uv_overlap_review","deformation_suitability_review","subdivision_geometry_review","subdivision_surface_review","detail_level_review","mesh_density_review"):
