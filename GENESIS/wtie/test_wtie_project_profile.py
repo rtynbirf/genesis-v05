@@ -10,6 +10,8 @@ ENGINE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(ENGINE)
 work_type_intelligence_engine = ENGINE.work_type_intelligence_engine
 impact_analysis = ENGINE.impact_analysis
+approve_profile = ENGINE.approve_profile
+WTIEError = ENGINE.WTIEError
 
 PROFILE = ROOT / "GENESIS" / "production" / "apo-chemu" / "WORK_TYPE_PROFILE.json"
 
@@ -119,6 +121,62 @@ class TestWTIEProductionProfile(unittest.TestCase):
             branches["deliverable_packaging"]["deliverables"],
             mapping["branches"]["deliverable_packaging"]["engine_deliverable_values"],
         )
+
+
+    def test_canonical_engine_keeps_work_form_purpose_medium_and_delivery_orthogonal(self):
+        proposal = work_type_intelligence_engine({
+            "work_form": "SHORT_FILM",
+            "purpose": ["EDUCATION", "ENTERTAINMENT"],
+            "narrative": "LINEAR",
+            "medium": "UNKNOWN",
+            "distribution": ["WEB", "STREAMING"],
+            "deliverables": ["MAIN_RELEASE", "ACCESSIBILITY_VERSION"],
+        })
+        self.assertEqual(proposal["classification"]["work_form"], ["SHORT_FILM"])
+        self.assertEqual(proposal["classification"]["purpose"], ["EDUCATION", "ENTERTAINMENT"])
+        self.assertEqual(proposal["classification"]["medium"], ["UNKNOWN"])
+        self.assertEqual(proposal["classification"]["distribution"], ["WEB", "STREAMING"])
+        self.assertEqual(proposal["classification"]["deliverables"], ["MAIN_RELEASE", "ACCESSIBILITY_VERSION"])
+        self.assertNotEqual(proposal["status"], "APPROVED")
+
+    def test_multiple_primary_work_forms_are_flagged_not_silently_resolved(self):
+        proposal = work_type_intelligence_engine({
+            "work_form": ["SHORT_FILM", "SERIES"],
+            "purpose": "ENTERTAINMENT",
+            "narrative": "EPISODIC",
+        })
+        self.assertIn("MULTIPLE_PRIMARY_WORK_FORMS", {item["code"] for item in proposal["conflicts"]})
+        self.assertEqual(proposal["status"], "NEEDS_HUMAN_REVIEW")
+
+    def test_invalid_dimension_value_is_rejected(self):
+        with self.assertRaises(WTIEError):
+            work_type_intelligence_engine({
+                "work_form": "SHORT_FILM",
+                "purpose": "ENTERTAINMENT",
+                "narrative": "LINEAR",
+                "medium": "MAGIC",
+            })
+
+    def test_approval_envelope_does_not_mutate_proposal(self):
+        proposal = work_type_intelligence_engine({
+            "work_form": "SHORT_FILM",
+            "purpose": "ENTERTAINMENT",
+            "narrative": "LINEAR",
+        })
+        before = json.loads(json.dumps(proposal))
+        approved = approve_profile(proposal, "test-authority", "TEST-DECISION-001")
+        self.assertEqual(proposal, before)
+        self.assertEqual(approved["status"], "APPROVED")
+        self.assertEqual(approved["decision"]["decision_id"], "TEST-DECISION-001")
+
+    def test_conflicted_proposal_cannot_be_approved(self):
+        proposal = work_type_intelligence_engine({
+            "work_form": ["SHORT_FILM", "SERIES"],
+            "purpose": "ENTERTAINMENT",
+            "narrative": "EPISODIC",
+        })
+        with self.assertRaises(WTIEError):
+            approve_profile(proposal, "test-authority", "TEST-DECISION-002")
 
 
 if __name__ == "__main__":
