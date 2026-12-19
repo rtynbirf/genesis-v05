@@ -366,6 +366,28 @@
         "GEN-PROD-015"
       ],
       "next_item": 17
+    },
+    "17": {
+      "item_id": "GEN-PROD-017",
+      "source_title": "Определение производственных ограничений",
+      "module": "item_017_constraints_register.py",
+      "entrypoint": "compile_constraints_register",
+      "specification": "ITEM_017_SPEC.md",
+      "tests": "test_item_017.py",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "project_brief.json",
+        "GEN-PROD-001..016 decisions"
+      ],
+      "outputs": [
+        "Production Constraints Register"
+      ],
+      "depends_on": [
+        "GEN-PROD-014",
+        "GEN-PROD-015",
+        "GEN-PROD-016"
+      ],
+      "next_item": 18
     }
   },
   "execution_policy": {
