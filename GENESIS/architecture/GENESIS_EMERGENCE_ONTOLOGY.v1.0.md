@@ -132,4 +132,6 @@ The scenario traces are stored separately so they can be validated without rewri
 
 ## 9. Explicit non-claims
 
-This document does not claim that GENESIS has already deployed a general-purpose emergence runtime, autonomous scenario generator or live event graph. It establishes a versioned semantic contract and a bounded, machine-validated pilot trace. Runtime execution, live observability and production adoption require separate implementation evidence.
+A bounded causal event-graph reference runtime now exists in `GENESIS/architecture/emergence_event_graph.py`: it preserves parallel branches and multi-parent joins, enforces existing causal parents, and requires TRANSMIT for cross-process causality. Its JSONL persistence uses a single-writer contract. Unit tests exercise these behaviors. This is an implemented reference runtime, not yet a deployed general-purpose production orchestrator or live production event stream.
+
+The 36 records in the scenario-design event ledger are interpretive mappings to screenplay anchors; they are not runtime observations, production approvals or gate evidence. Runtime events must be appended separately through the causal event graph and carry their own evidence and verification state.
