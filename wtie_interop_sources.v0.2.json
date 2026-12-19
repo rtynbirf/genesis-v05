@@ -1,0 +1,65 @@
+{
+  "schema": "GENESIS-WTIE-PID0-SOURCES-0.2",
+  "status": "SOURCE_RELEASES_PINNED_MAPPING_EVIDENCE_IN_PROGRESS",
+  "policy": {
+    "pid0_role": "non-authoritative external vocabularies and operational models",
+    "pid1_role": "GENESIS-owned canonical model and executable transformations",
+    "mapping_activation": "Requires exact source release, stable term IRI or schema path, normative definition, semantic relation, review status and regression fixture.",
+    "unknown_rule": "Unknown source terms remain losslessly represented as UNMAPPED.",
+    "conflict_rule": "Conflicting mappings are retained as candidates; activation fails closed."
+  },
+  "sources": [
+    {
+      "id": "PID0-EBUCOREPLUS",
+      "name": "EBUCorePlus",
+      "release": "v2.1.0",
+      "release_url": "https://github.com/ebu/ebucoreplus/releases/tag/v2.1.0",
+      "normative_document": "EBU TECH 3397 v2",
+      "normative_document_url": "https://tech.ebu.ch/publications/tech3397",
+      "ontology_repository": "https://github.com/ebu/ebucoreplus",
+      "authoritative_distribution": "ebucoreplus.owl",
+      "release_notes": "v2.1.0 updates definitions and multilingual distributions; release notes state no intended changes to model, classes, properties or identifiers.",
+      "semantic_scope": ["EditorialObject", "EditorialGroup", "EditorialWork", "EditorialSegment", "MediaResource", "ProductionJob", "Agent", "Participation"],
+      "mapping_status": "PINNED_RELEASE_CLASS_DEFINITIONS_PARTIALLY_EVIDENCED"
+    },
+    {
+      "id": "PID0-MOVIELABS-OMC",
+      "name": "MovieLabs Ontology for Media Creation",
+      "release": "v2.6",
+      "release_url": "https://movielabs.org/news/movielabs-releases-v2-6-of-the-ontology-for-media-creation/",
+      "documentation": "https://mc.movielabs.com/resources/omc/latest/",
+      "vocabulary": "https://mc.movielabs.com/vmc/",
+      "semantic_scope": ["Creative Work", "Context", "Assets", "Participants", "Tasks", "Relationships", "Infrastructure"],
+      "release_notes": "v2.6 includes Creative Work expansion for episodic content, CG asset additions and audio workflow additions; production-focused episodic subset is not a full distribution nesting model.",
+      "mapping_status": "PINNED_RELEASE_CORE_TERMS_EVIDENCED_MORE_IRIS_REQUIRED"
+    },
+    {
+      "id": "PID0-KITSU",
+      "name": "Kitsu Production Structure",
+      "documentation": "https://kitsu.cg-wire.com/guides/production-structure/",
+      "semantic_scope": ["production hierarchy", "episode", "sequence", "shot", "asset tracking"],
+      "mapping_status": "OPERATIONAL_ADAPTER_PROFILE_NOT_CANONICAL_WORK_ONTOLOGY"
+    },
+    {
+      "id": "PID0-ISAN",
+      "name": "ISAN / ISO 15706",
+      "standard_url": "https://www.isan.org/standard",
+      "semantic_scope": ["persistent audiovisual work identifier", "version identifier"],
+      "mapping_status": "IDENTIFIER_ADAPTER_ONLY"
+    },
+    {
+      "id": "PID0-W3C-PROV-O",
+      "name": "W3C PROV-O",
+      "recommendation": "https://www.w3.org/TR/prov-o/",
+      "semantic_scope": ["Entity", "Activity", "Agent", "derivation", "generation", "association"],
+      "mapping_status": "PROVENANCE_ADAPTER_ONLY"
+    }
+  ],
+  "mapping_policy": {
+    "source_label_is_not_iri": true,
+    "similar_names_are_not_equivalence": true,
+    "equivalence_requires_definition_and_context_review": true,
+    "broader_narrower_related_are_distinct_relations": true,
+    "source_release_is_part_of_mapping_identity": true
+  }
+}
