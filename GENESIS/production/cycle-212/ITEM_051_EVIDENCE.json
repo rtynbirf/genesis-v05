@@ -1,0 +1,29 @@
+{
+  "item_id": "GEN-PROD-051",
+  "title": "Initial creative idea set",
+  "artifacts": [
+    "item_051_initial_idea_generator.py",
+    "ITEM_051_SPEC.md",
+    "test_item_051.py",
+    "examples/item_051_initial_idea_generator.json",
+    "ITEM_051_EVIDENCE.json"
+  ],
+  "contract_test_count": 14,
+  "coverage": [
+    "research package and brief linkage",
+    "idea schema and unique IDs",
+    "idea status lifecycle",
+    "minimum diversity warning",
+    "shortlist warning",
+    "single human-approved selection",
+    "deterministic idea-set hash"
+  ],
+  "example_data": "synthetic placeholder only",
+  "automatic_idea_generation": false,
+  "test_execution_status": "PENDING",
+  "limitations": [
+    "No automatic creative generation",
+    "No originality or plagiarism assessment",
+    "No automatic source-link resolution"
+  ]
+}
