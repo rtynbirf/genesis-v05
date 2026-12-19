@@ -6,7 +6,7 @@ GENESIS is a process, not a catalogue. Its governing question is not only **what
 - [Emergence Ontology v1.0](architecture/GENESIS_EMERGENCE_ONTOLOGY.v1.0.md) — twelve generative operators and their non-linear semantics.
 - [Machine contract v1.0](architecture/GENESIS_EMERGENCE_CONTRACT.v1.0.json) — machine-readable invariants.
 - [Emergence trace validator](architecture/validate_emergence_trace.py) — checks the bounded scenario pilot.
-- [Event schema](architecture/GENESIS_EVENT_SCHEMA.v1.0.json) and [append-only event ledger](production/apo-chemu/GENESIS_EVENT_LEDGER.v1.0.jsonl) — record scenario transformations as events, not just static inventory.
+- [Event schema](architecture/GENESIS_EVENT_SCHEMA.v1.0.json) and [append-only event ledger](production/apo-chemu/GENESIS_EVENT_LEDGER.v1.1.jsonl) — record scenario transformations as events, not just static inventory.
 
 ## Production
 The current «А ПОЧЕМУ?» scenario pilot maps the operators to EP001–EP003 in [GENESIS_EMERGENCE_TRACE.v1.0.json](production/apo-chemu/GENESIS_EMERGENCE_TRACE.v1.0.json). The trace is an interpretation layer and does not change scientific/safety approvals or G0–G7 sign-offs.
@@ -16,3 +16,5 @@ The current «А ПОЧЕМУ?» scenario pilot maps the operators to EP001–EP
 - WTIE and other engines are capabilities, not the whole GENESIS ontology.
 - Existing project gates retain their authority.
 - Evidence and event history are append-only; unknown remains unknown.
+
+Historical event ledger v1.0 is retained unchanged; v1.1 is the current scenario-event projection after canonical EP003 screenplay reconciliation.
