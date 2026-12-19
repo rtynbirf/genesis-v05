@@ -79,6 +79,7 @@ def compile_fact_check(brief:dict[str,Any])->dict[str,Any]:
         if not aids: raise ValueError(f"{aid}: at least one source required")
         for sid in aids:
             if sid not in sources or sources[sid]["access_status"]=="unavailable": raise ValueError(f"{aid}: source missing or unavailable: {sid}")
+            if sid not in claims[cid]["source_ids"]: raise ValueError(f"{aid}: source {sid} is not declared for claim {cid}")
         dimensions=[text(a[k],k) for k in ("methodology","independence","directness","currency")]
         if any(x not in {"strong","moderate","weak","unknown","not_applicable"} for x in dimensions): raise ValueError(f"{aid}: invalid evidence dimension")
         limitations=strings(a["limitations"],"limitations")
