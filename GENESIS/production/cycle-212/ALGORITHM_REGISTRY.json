@@ -546,13 +546,18 @@
       "entrypoint": "compile_version_register",
       "specification": "ITEM_025_SPEC.md",
       "tests": "test_item_025.py",
+      "example": "examples/item_025_versioning.json",
       "status": "IMPLEMENTED_TESTS_PENDING",
       "inputs": [
-        "project_brief.json",
-        "GEN-PROD-001..024 decisions"
+        "project_id",
+        "versioning_reviewed",
+        "artifacts",
+        "optional human approval"
       ],
       "outputs": [
-        "Version Register Manifest"
+        "Version Register Manifest",
+        "version history graph",
+        "content identity declarations"
       ],
       "depends_on": [
         "GEN-PROD-023",
