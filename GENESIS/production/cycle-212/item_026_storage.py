@@ -102,12 +102,16 @@ def compile_storage_manifest(brief: dict[str, Any]) -> dict[str, Any]:
         raise ValueError("storage_reviewed должен быть boolean")
     team_ids = set(_strings(brief.get("team_member_ids"), "team_member_ids"))
     version_ids = set(_strings(brief.get("version_ids"), "version_ids"))
+    if not version_ids:
+        missing_version_catalog = True
+    else:
+        missing_version_catalog = False
 
     raw_locations = brief.get("storage_locations")
     raw_materials = brief.get("materials")
     if not isinstance(raw_locations, list) or not isinstance(raw_materials, list):
         raise ValueError("storage_locations и materials должны быть массивами")
-    missing: list[str] = []
+    missing: list[str] = ["version_ids"] if missing_version_catalog else []
     if not raw_locations:
         missing.append("storage_locations")
     if not raw_materials:
@@ -180,7 +184,7 @@ def compile_storage_manifest(brief: dict[str, Any]) -> dict[str, Any]:
             version_id = None
         else:
             version_id = _text(version_id, f"{label}.version_id")
-            if version_ids and version_id not in version_ids:
+            if version_id not in version_ids:
                 raise ValueError(f"{material_id}: version_id отсутствует в GEN-PROD-025")
         content_hash = _text(raw.get("content_sha256"), f"{label}.content_sha256").lower()
         if not re.fullmatch(r"[0-9a-f]{64}", content_hash):
