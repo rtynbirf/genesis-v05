@@ -1,0 +1,68 @@
+{
+  "project_id": "EXAMPLE-GENESIS-ANATOMY",
+  "review_completed": true,
+  "team_member_ids": [
+    "character-artist",
+    "research-lead"
+  ],
+  "scope": {
+    "application": "Stylized character development",
+    "stylization_level": "Stylized anatomy",
+    "subjects": [
+      "generic fictional adult character"
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "SRC-FICTIONAL-001",
+      "title": "Illustrative anatomy notes",
+      "creator": "Fictional research unit",
+      "source_url": "https://example.org/fictional-anatomy",
+      "source_type": "Synthetic reference note",
+      "published_at": "2026-01",
+      "accessed_at": "2026-02",
+      "rights_status": "cleared",
+      "permitted_use": "internal_reference",
+      "reviewer_id": "research-lead",
+      "limitations": [
+        "Fictional example; not medical or biological guidance"
+      ]
+    }
+  ],
+  "profiles": [
+    {
+      "profile_id": "PROFILE-FICTIONAL-001",
+      "source_id": "SRC-FICTIONAL-001",
+      "subject_kind": "fictional",
+      "subject_name": "Generic fictional adult",
+      "anatomical_systems": [
+        "musculoskeletal"
+      ],
+      "structures": [
+        "shoulder",
+        "upper limb"
+      ],
+      "joint_or_linkage_model": "Illustrative multi-axis articulation",
+      "range_of_motion": "Qualitative only; no numeric range asserted",
+      "load_and_force": "Not quantified",
+      "biomechanical_constraints": [
+        "joint continuity",
+        "muscle leverage"
+      ],
+      "variation_factors": [
+        "individual design choices"
+      ],
+      "evidence_type": "documented",
+      "confidence": "low",
+      "production_translation": [
+        "maintain readable shoulder silhouette"
+      ],
+      "safety_notes": [
+        "Synthetic example; not medical advice"
+      ]
+    }
+  ],
+  "open_questions": [
+    "Replace the illustrative profile with project-appropriate reviewed research."
+  ]
+}
