@@ -725,7 +725,8 @@
         "GEN-PROD-029",
         "GEN-PROD-030"
       ],
-      "next_item": 32
+      "next_item": 32,
+      "example": "examples/item_031_theme_research.json"
     },
     "32": {
       "item_id": "GEN-PROD-032",
