@@ -69,9 +69,9 @@ def gate_state(rules: dict, pipeline: dict, reviews: dict, product: str, gate: s
         verdict = revs[-1][1].get("verdict")
         if verdict in ("accepted", "changes_requested"):
             return verdict
-    if key not in rules["review_required"]:
+    if key in rules.get("legacy_exempt", []):
         return "accepted" if status == "PASS" else "open"  # legacy: закрыто до введения системы
-    return "in_review" if status == "PASS" else "open"
+    return "in_review" if status == "PASS" else "open"  # default-deny: ревью обязательно
 
 
 def pipeline_changes(base: dict, head: dict) -> set[tuple]:
@@ -192,8 +192,8 @@ def check_review(rules: dict, base_pipe: dict, reviews: dict, role: str, product
         errs.append("ревьюер не может совпадать с исполнителем ворот")
     if role not in rules["reviewers"].get(gate, []):
         errs.append(f"роль {role} не вправе ревьюить {gate} (допустимы: {rules['reviewers'].get(gate)})")
-    if key not in rules["review_required"]:
-        errs.append(f"{key} не входит в review_required — вердикт не нужен")
+    if key in rules.get("legacy_exempt", []):
+        errs.append(f"{key} в legacy_exempt — вердикт не нужен")
     state = gate_state(rules, base_pipe, reviews, product, gate)
     if state not in ("in_review", "changes_requested"):
         errs.append(f"{key} в состоянии «{state}» — ревью сейчас не принимается")
