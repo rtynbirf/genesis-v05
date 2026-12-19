@@ -1,0 +1,93 @@
+{
+  "project_id": "DEMO-LIGHT-044",
+  "note": "Synthetic planning example only. No scientific measurements or empirical claims.",
+  "sources": [
+    {
+      "id": "SRC-1",
+      "title": "Synthetic optics reference",
+      "creator": "Example Author",
+      "url": "https://example.invalid/optics",
+      "published_date": "2026-01-01",
+      "accessed_date": "2026-02-01",
+      "rights_status": "unknown",
+      "permitted_use": [
+        "internal_research"
+      ],
+      "reviewer_id": "REV-1",
+      "limitations": "Fictional placeholder; URL is not asserted to resolve."
+    }
+  ],
+  "lighting_setups": [
+    {
+      "id": "LIGHT-1",
+      "light_type": "area",
+      "position_or_direction": "above-left in local coordinates",
+      "color_representation": "neutral white, illustrative",
+      "intensity_representation": "relative 0-1, uncalibrated",
+      "size_representation": "large emitter; no physical dimension",
+      "falloff_description": "not specified",
+      "shadow_behavior": "soft penumbra, illustrative",
+      "environment_or_medium": "clear air assumed",
+      "camera_context": "virtual camera A",
+      "target_surfaces": [
+        "matte sphere"
+      ],
+      "visual_goals": [
+        "readable form"
+      ],
+      "coordinate_system": "local right-handed",
+      "units": "arbitrary scene units",
+      "color_space": "sRGB",
+      "source_ids": [
+        "SRC-1"
+      ],
+      "evidence_type": "hypothesis",
+      "confidence": "low",
+      "limitations": "Synthetic creative hypothesis.",
+      "intended_use": "internal_research"
+    }
+  ],
+  "optical_observations": [
+    {
+      "id": "OPT-1",
+      "effect": "reflection",
+      "medium": "air/material interface",
+      "incident_conditions": "broad source assumed",
+      "observed_response": "broad highlight, illustrative",
+      "measurement_or_visual_basis": "synthetic visual hypothesis",
+      "source_ids": [
+        "SRC-1"
+      ],
+      "evidence_type": "hypothesis",
+      "confidence": "low",
+      "limitations": "Not a measured observation.",
+      "intended_use": "internal_research"
+    }
+  ],
+  "perception_profiles": [
+    {
+      "id": "PER-1",
+      "adaptation_context": "indoor adaptation assumed",
+      "contrast_context": "mid-tone background assumed",
+      "luminance_range_representation": "relative and uncalibrated",
+      "exposure_representation": "exposure index unspecified",
+      "white_balance": "neutral assumed",
+      "display_assumptions": "uncalibrated SDR display",
+      "color_appearance_notes": "illustrative only",
+      "color_space": "sRGB",
+      "related_setup_ids": [
+        "LIGHT-1"
+      ],
+      "source_ids": [
+        "SRC-1"
+      ],
+      "evidence_type": "hypothesis",
+      "confidence": "low",
+      "limitations": "No observer study or display calibration.",
+      "intended_use": "internal_research"
+    }
+  ],
+  "approval": {
+    "requested": false
+  }
+}
