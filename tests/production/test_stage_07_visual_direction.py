@@ -43,12 +43,12 @@ class Stage07VisualDirectionTests(unittest.TestCase):
         payload = valid_payload()
         payload["approval"]["approved"] = True
         payload.pop("visual_direction_bible")
-        self.assertTrue(any(x["code"] == "APPROVAL_WITHOUT_ARTIFACTS" for x in validate_visual_direction_inputs(payload)))
+        self.assertTrue(any(x.code == "APPROVAL_WITHOUT_ARTIFACTS" for x in validate_visual_direction_inputs(payload)))
 
     def test_reference_provenance_is_required(self):
         payload = valid_payload()
         payload["visual_reference_sets"][0]["references"][0].pop("creator")
-        self.assertTrue(any(x["code"] == "INVALID" and x.source_number == 165 for x in validate_visual_direction_inputs(payload)))
+        self.assertTrue(any(x.code == "INVALID" and x.source_number == 165 for x in validate_visual_direction_inputs(payload)))
 
     def test_invalid_upstream_hash_blocks_package(self):
         result = build_visual_direction_package(valid_payload(), breakdown_package_sha256="invalid")
