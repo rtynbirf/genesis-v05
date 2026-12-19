@@ -250,6 +250,26 @@
         "GEN-PROD-001..010"
       ],
       "next_item": 12
+    },
+    "12": {
+      "item_id": "GEN-PROD-012",
+      "source_title": "Определение продолжительности произведения",
+      "module": "item_012_runtime.py",
+      "entrypoint": "classify",
+      "specification": "ITEM_012_SPEC.md",
+      "tests": "test_item_012.py",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "project_brief.json",
+        "GEN-PROD-001..011 decisions"
+      ],
+      "outputs": [
+        "Runtime Brief"
+      ],
+      "depends_on": [
+        "GEN-PROD-001..011"
+      ],
+      "next_item": 13
     }
   },
   "execution_policy": {
