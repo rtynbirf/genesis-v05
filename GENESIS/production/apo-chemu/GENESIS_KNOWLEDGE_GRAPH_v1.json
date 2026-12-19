@@ -112,5 +112,75 @@
     "to": "NOETHER_THEOREM",
     "type": "structural_analogy",
     "statement": "Сопоставление вопросов об изменении и сохраняющихся отношениях; не утверждение исторического влияния."
-  }
+  },
+  "episodes": [
+    {
+      "id": "EP004",
+      "title": "Как знак сохраняет знание?",
+      "status": "DRAFT",
+      "chapter_ids": [
+        "CH-I",
+        "CH-II"
+      ],
+      "knowledge_operations": [
+        "symbolization",
+        "recording",
+        "accounting",
+        "external_memory"
+      ],
+      "historical_anchor": "Proto-cuneiform tablets at Uruk, c. 3350–3000 BCE",
+      "life_consequences": [
+        "record keeping",
+        "administration",
+        "transmission beyond immediate memory"
+      ],
+      "artifacts": [
+        "EPISODE_004_RESEARCH_DOSSIER.md",
+        "EPISODE_004_SCREENPLAY_v1.md",
+        "EPISODE_004_STORYBOARD_v1.md"
+      ],
+      "evidence_status": "G0 NOT_STARTED"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "EP004_WRITING_ORIGINS",
+      "type": "EVENT",
+      "label": "Emergence of early writing systems in southern Mesopotamia",
+      "date_range": "c. 3350–3000 BCE",
+      "location": "Uruk, southern Mesopotamia",
+      "status": "RESEARCH_DRAFT",
+      "evidence": [
+        "turn244423search1",
+        "turn244423search6",
+        "turn244423search8"
+      ],
+      "note": "Avoid monocausal token-to-writing narrative."
+    },
+    {
+      "id": "EP004_TOKEN_HYPOTHESIS",
+      "type": "HYPOTHESIS",
+      "label": "Some clay counters contributed to the development of writing",
+      "status": "DEBATED",
+      "evidence": [
+        "turn244423search0",
+        "turn244423search5",
+        "turn244423search6",
+        "turn244423search10"
+      ],
+      "note": "Not a universal or proven direct chain."
+    }
+  ],
+  "edges": [
+    {
+      "from": "EP004_TOKEN_HYPOTHESIS",
+      "relation": "DEBATED_POSSIBLE_CONTRIBUTION_TO",
+      "to": "EP004_WRITING_ORIGINS",
+      "confidence": "DEBATED",
+      "sources": [
+        "turn244423search6",
+        "turn244423search10"
+      ]
+    }
+  ]
 }
