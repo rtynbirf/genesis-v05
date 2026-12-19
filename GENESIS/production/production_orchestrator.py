@@ -1,6 +1,7 @@
 """Executable dispatcher for the 71 sequential GENESIS production stages and WP17 cross-cutting systems."""
 from __future__ import annotations
 from importlib import import_module
+from inspect import Parameter, signature
 from typing import Any, Mapping
 
 STAGE_MODULES = {
@@ -83,15 +84,29 @@ def run_stage(stage_number: int, payload: Mapping[str, Any], **upstream: str) ->
     if stage_number not in STAGE_MODULES:
         raise ValueError(f"Unknown sequential production stage: {stage_number}")
     module = import_module(f"GENESIS.production.stages.{STAGE_MODULES[stage_number]}")
-    if hasattr(module, "build_package"):
-        return module.build_package(payload, **upstream)
-    if stage_number == 1 and hasattr(module, "build_project_charter"):
-        return module.build_project_charter(payload, approvals=payload.get("_approvals"))
-    builders = [getattr(module, name) for name in dir(module)
-                if name.startswith("build_") and callable(getattr(module, name))]
-    if len(builders) != 1:
-        raise TypeError(f"Stage {stage_number} must expose build_package or one unambiguous build_* function")
-    return builders[0](payload)
+    builder = getattr(module, "build_package", None)
+    if builder is None:
+        builders = [getattr(module, name) for name in dir(module)
+                    if name.startswith("build_") and callable(getattr(module, name))]
+        if len(builders) != 1:
+            raise TypeError(f"Stage {stage_number} must expose build_package or one unambiguous build_* function")
+        builder = builders[0]
+    params = signature(builder).parameters
+    kwargs = dict(upstream)
+    if "approvals" in params and "approvals" not in kwargs and "_approvals" in payload:
+        kwargs["approvals"] = payload["_approvals"]
+    accepted = {name for name, param in params.items()
+                if name not in ("self",) and param.kind in (Parameter.POSITIONAL_OR_KEYWORD, Parameter.KEYWORD_ONLY)}
+    unknown = sorted(set(kwargs) - accepted)
+    if unknown and not any(param.kind == Parameter.VAR_KEYWORD for param in params.values()):
+        raise TypeError(f"Stage {stage_number} received unsupported upstream fields: {unknown}")
+    missing = [name for name, param in params.items()
+               if name not in ("self",) and param.default is Parameter.empty
+               and param.kind in (Parameter.POSITIONAL_OR_KEYWORD, Parameter.KEYWORD_ONLY)
+               and name != next(iter(params), None) and name not in kwargs]
+    if missing:
+        raise ValueError(f"Stage {stage_number} requires explicit upstream evidence: {missing}")
+    return builder(payload, **kwargs)
 
 def run_cross_cutting_systems(payload: Mapping[str, Any], **upstream: str) -> dict[str, Any]:
     """Validate the lifecycle-wide WP17 systems; these are not a sequential stage."""
