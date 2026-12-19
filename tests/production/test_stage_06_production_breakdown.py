@@ -41,17 +41,17 @@ class Stage06BreakdownTests(unittest.TestCase):
     def test_shot_count_must_match(self):
         payload = valid_payload()
         payload["shot_count"] = 2
-        self.assertTrue(any(x["code"] == "SHOT_COUNT_MISMATCH" for x in validate_breakdown_inputs(payload)))
+        self.assertTrue(any(x.code == "SHOT_COUNT_MISMATCH" for x in validate_breakdown_inputs(payload)))
 
     def test_unknown_scene_is_rejected(self):
         payload = valid_payload()
         payload["shot_breakdown"][0]["scene_id"] = "SC-404"
-        self.assertTrue(any(x["code"] == "UNKNOWN_SCENE_REFERENCE" for x in validate_breakdown_inputs(payload)))
+        self.assertTrue(any(x.code == "UNKNOWN_SCENE_REFERENCE" for x in validate_breakdown_inputs(payload)))
 
     def test_unknown_shot_in_queue_is_rejected(self):
         payload = valid_payload()
         payload["initial_production_queue"][0]["shot_id"] = "SH-404"
-        self.assertTrue(any(x["code"] == "UNKNOWN_SHOT_REFERENCE" for x in validate_breakdown_inputs(payload)))
+        self.assertTrue(any(x.code == "UNKNOWN_SHOT_REFERENCE" for x in validate_breakdown_inputs(payload)))
 
     def test_invalid_upstream_hash_blocks_package(self):
         result = build_breakdown_package(valid_payload(), script_package_sha256="bad")
