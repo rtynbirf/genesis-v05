@@ -1,0 +1,50 @@
+{
+  "project_id": "DEMO-048",
+  "note": "Synthetic placeholder data only; no factual verification has been performed.",
+  "team_member_ids": [
+    "RESEARCH",
+    "EDITOR"
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "source_title": "Synthetic source record",
+      "source_url": "https://example.invalid/source",
+      "source_type": "document",
+      "accessed_on": "2026-01-01",
+      "recorded_by": "RESEARCH",
+      "excerpt_or_locator": "section 1 (fictional)",
+      "limitations": "Not a real source"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "statement": "Example claim for schema demonstration",
+      "kind": "fact",
+      "status": "supported",
+      "owner_id": "EDITOR",
+      "rationale": "Synthetic demonstration only",
+      "impact": "No production impact",
+      "reviewed_on": "2026-01-01",
+      "evidence_ids": [
+        "E1"
+      ]
+    },
+    {
+      "id": "C2",
+      "statement": "Audience may prefer a shorter opening",
+      "kind": "assumption",
+      "status": "unverified",
+      "owner_id": "RESEARCH",
+      "rationale": "Creative hypothesis",
+      "impact": "Pacing",
+      "reviewed_on": "2026-01-01",
+      "evidence_ids": [],
+      "validation_plan": "Test two animatics with representative viewers"
+    }
+  ],
+  "decision": {
+    "requested": false
+  }
+}
