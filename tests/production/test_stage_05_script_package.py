@@ -67,7 +67,7 @@ class Stage05ScriptTests(unittest.TestCase):
     def test_invalid_upstream_hash_blocks_package(self):
         result = build_script_package(valid_payload(), story_package_sha256="not-a-hash")
         self.assertEqual(result["status"], "NEEDS_INPUT")
-        self.assertTrue(any(x.code == "INVALID_UPSTREAM_EVIDENCE" for x in validate_script_inputs(valid_payload())))
+        self.assertTrue(any(x["code"] == "INVALID_UPSTREAM_EVIDENCE" for x in result["validation_issues"]))
 
 if __name__ == "__main__":
     unittest.main()
