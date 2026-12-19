@@ -1177,6 +1177,34 @@
         "GEN-PROD-044"
       ],
       "next_item": 46
+    },
+    "46": {
+      "item_id": "GEN-PROD-046",
+      "source_title": "Проверка лицензий на изображения, музыку, шрифты, модели и другие ресурсы.",
+      "module": "item_046_license_matrix.py",
+      "entrypoint": "compile_license_matrix",
+      "specification": "ITEM_046_SPEC.md",
+      "tests": "test_item_046.py",
+      "example": "examples/item_046_license_matrix.json",
+      "evidence_manifest": "ITEM_046_EVIDENCE.json",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "asset inventory",
+        "required project use cases",
+        "license and evidence declarations",
+        "GEN-PROD-045 rights record IDs",
+        "team roster"
+      ],
+      "outputs": [
+        "asset-specific license matrix",
+        "permitted/prohibited use coverage",
+        "attribution and territory gaps",
+        "license_matrix_sha256"
+      ],
+      "depends_on": [
+        "GEN-PROD-045"
+      ],
+      "next_item": 47
     }
   },
   "execution_policy": {
