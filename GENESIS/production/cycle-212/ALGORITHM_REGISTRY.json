@@ -750,7 +750,8 @@
         "GEN-PROD-029",
         "GEN-PROD-031"
       ],
-      "next_item": 33
+      "next_item": 33,
+      "example": "examples/item_032_context_study.json"
     }
   },
   "execution_policy": {
