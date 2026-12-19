@@ -22,13 +22,13 @@ class Stage11Tests(unittest.TestCase):
         self.assertEqual(r["source_items"],list(range(267,291))); self.assertEqual(len(r["sha256"]),64)
     def test_scene_coverage_is_enforced(self):
         p=payload(); p["prop_placement"].pop("SC-02")
-        self.assertTrue(any(x.code=="SCENE_COVERAGE_MISMATCH" and x.field=="prop_placement" for x in validate_composition_inputs(p)))
+        self.assertTrue(any(x["code"]=="SCENE_COVERAGE_MISMATCH" and x.field=="prop_placement" for x in validate_composition_inputs(p)))
     def test_selected_alternative_must_exist(self):
         p=payload(); p["alternative_comparison"]["selected_option_id"]="C"
-        self.assertTrue(any(x.code=="UNKNOWN_SELECTED_OPTION" for x in validate_composition_inputs(p)))
+        self.assertTrue(any(x["code"]=="UNKNOWN_SELECTED_OPTION" for x in validate_composition_inputs(p)))
     def test_failed_small_screen_review_blocks_approval(self):
         p=payload(); p["approval"]["approved"]=True; p["small_screen_review"]["result"]="revise"
-        self.assertTrue(any(x.code=="REVIEW_NOT_PASSED" for x in validate_composition_inputs(p)))
+        self.assertTrue(any(x["code"]=="REVIEW_NOT_PASSED" for x in validate_composition_inputs(p)))
     def test_upstream_hashes_required(self):
         r=build_composition_package(payload(),style_package_sha256="bad",environment_package_sha256="b"*64,script_package_sha256="c"*64)
         self.assertEqual(r["status"],"NEEDS_INPUT")
