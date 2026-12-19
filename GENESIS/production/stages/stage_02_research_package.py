@@ -51,6 +51,7 @@ def _nonempty_text(value: Any) -> bool:
 def _evidence_list(value: Any) -> bool:
     return isinstance(value, list) and all(
         isinstance(item, Mapping)
+        and _nonempty_text(item.get("evidence_id"))
         and _nonempty_text(item.get("claim"))
         and _nonempty_text(item.get("source_title"))
         and _nonempty_text(item.get("source_uri"))
@@ -139,6 +140,14 @@ def validate_research_inputs(payload: Mapping[str, Any]) -> list[ResearchIssue]:
                     if record["evidence_id"] in evidence_ids:
                         issues.append(ResearchIssue(31, key, "DUPLICATE_EVIDENCE_ID", f"Duplicate evidence_id: {record['evidence_id']}"))
                     evidence_ids.add(record["evidence_id"])
+    claims = payload.get("claims_register", [])
+    if isinstance(claims, list):
+        for claim in claims:
+            if isinstance(claim, Mapping) and claim.get("status") == "verified":
+                refs = claim.get("evidence_ids", [])
+                if not refs or any(ref not in evidence_ids for ref in refs):
+                    issues.append(ResearchIssue(48, "claims_register", "UNSUPPORTED_VERIFIED_CLAIM",
+                                                "A verified claim must reference existing evidence IDs"))
     for field in ("copyright_reviews", "license_reviews"):
         records = payload.get(field, [])
         if isinstance(records, list):
