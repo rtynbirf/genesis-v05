@@ -160,9 +160,10 @@ def compile_theme_research(brief:dict[str,Any])->dict[str,Any]:
     next_questions=_list(synthesis["next_questions"],"synthesis.next_questions")
     if not gaps: missing.append("synthesis.knowledge_gaps")
     open_questions=sorted(qid for qid,q in questions.items() if q["status"]!="answered")
-    missing.extend(f"{qid}.answer" for qid in open_questions)
     if not reviewed: missing.append("research_brief_reviewed")
-    status="NEEDS_INPUT" if missing else "READY_FOR_APPROVAL"
+    structural_missing=bool(missing)
+    missing.extend(f"{qid}.answer" for qid in open_questions)
+    status="NEEDS_INPUT" if structural_missing else ("OPEN_RESEARCH" if open_questions else "READY_FOR_APPROVAL")
     dossier={"item_id":ITEM_ID,"algorithm_version":VERSION,"project_id":project_id,"topic":topic,"scope":normalized_scope,
       "research_questions":[questions[k] for k in sorted(questions)],"sources":[sources[k] for k in sorted(sources)],
       "findings":[findings[k] for k in sorted(findings)],
@@ -178,7 +179,7 @@ def compile_theme_research(brief:dict[str,Any])->dict[str,Any]:
     if decision is not None:
         if not isinstance(decision,dict) or set(decision)-{"status","approved_by","approved_at"}: raise ValueError("decision: ожидаются status, approved_by, approved_at")
         state=decision.get("status")
-        if state=="APPROVED" and not missing:
+        if state=="APPROVED" and status=="READY_FOR_APPROVAL":
             dossier["status"]="LOCKED"
             dossier["approval"]={"status":"APPROVED","approved_by":_text(decision.get("approved_by"),"decision.approved_by"),
               "approved_at":_timestamp(decision.get("approved_at"),"decision.approved_at"),"identity_verified":False}
