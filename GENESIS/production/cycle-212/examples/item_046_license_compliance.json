@@ -1,0 +1,59 @@
+{
+  "project_id": "DEMO-046",
+  "note": "Synthetic placeholder only; no actual license review or legal conclusion.",
+  "team_member_ids": [
+    "PROD",
+    "LEGAL"
+  ],
+  "resources": [
+    {
+      "id": "R1",
+      "resource_type": "image",
+      "title": "Demo image",
+      "creator": "Artist",
+      "source_url": "https://example.invalid/image",
+      "intended_use": "production",
+      "license_ids": [
+        "L1"
+      ],
+      "owner_or_supplier": "Supplier",
+      "limitations": "Fictional data",
+      "commercial_context": false,
+      "distribution_required": false,
+      "attribution_placement": "credits"
+    }
+  ],
+  "licenses": [
+    {
+      "id": "L1",
+      "resource_id": "R1",
+      "license_family": "cc_by",
+      "license_name": "CC BY",
+      "license_version": "4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "licensor": "Artist",
+      "status": "granted",
+      "verified_by": "LEGAL",
+      "verified_on": "2026-01-01",
+      "evidence_reference": "DEMO-EVIDENCE",
+      "limitations": "Synthetic only",
+      "permitted_uses": [
+        "research",
+        "internal",
+        "production",
+        "distribution"
+      ],
+      "obligations": [
+        "Provide attribution"
+      ],
+      "attribution_required": true,
+      "attribution_text": "Artist — Demo image — CC BY 4.0",
+      "modification_allowed": true,
+      "commercial_use_allowed": true,
+      "redistribution_allowed": true
+    }
+  ],
+  "decision": {
+    "requested": false
+  }
+}
