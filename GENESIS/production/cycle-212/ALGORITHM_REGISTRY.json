@@ -1235,6 +1235,33 @@
         "GEN-PROD-046"
       ],
       "next_item": 48
+    },
+    "48": {
+      "item_id": "GEN-PROD-048",
+      "source_title": "Фиксация подтверждённых фактов и спорных предположений.",
+      "module": "item_048_claim_ledger.py",
+      "entrypoint": "compile_claim_ledger",
+      "specification": "ITEM_048_SPEC.md",
+      "tests": "test_item_048.py",
+      "example": "examples/item_048_claim_ledger.json",
+      "evidence_manifest": "ITEM_048_EVIDENCE.json",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "claim statements",
+        "GEN-PROD-047 reference IDs",
+        "project team roster",
+        "supporting and contradicting evidence"
+      ],
+      "outputs": [
+        "typed claim ledger",
+        "fact/hypothesis/dispute indexes",
+        "unresolved evidence gaps",
+        "claim_ledger_sha256"
+      ],
+      "depends_on": [
+        "GEN-PROD-047"
+      ],
+      "next_item": 49
     }
   },
   "execution_policy": {
