@@ -105,6 +105,14 @@ class EventLog:
     def export_jsonl(self) -> str:
         return "".join(_canonical(event) + "\n" for event in self._events)
 
+    @classmethod
+    def restore(cls, events: Iterable[Mapping[str, Any]]) -> "EventLog":
+        log = cls()
+        log._events = [dict(event) for event in events]
+        if not log.verify():
+            raise ValueError("checkpoint event log hash chain is invalid")
+        return log
+
     @property
     def events(self) -> tuple[dict[str, Any], ...]:
         return tuple(self._events)
@@ -319,6 +327,81 @@ class ProductionQueue:
             return self.items[item_id]
         except KeyError as exc:
             raise KeyError(f"unknown work item: {item_id}") from exc
+
+    def checkpoint(self) -> dict[str, Any]:
+        """Return a lossless, JSON-serializable recovery point."""
+        return {
+            "schema_version": 1,
+            "items": [
+                {
+                    "id": item.id,
+                    "source_number": item.source_number,
+                    "title": item.title,
+                    "owner": item.owner,
+                    "dependencies": list(item.dependencies),
+                    "status": item.status.value,
+                    "attempts": item.attempts,
+                    "retry_limit": item.retry_limit,
+                    "evidence": [asdict(record) for record in item.evidence],
+                    "reason": item.reason,
+                    "schedule_enabled": item.schedule_enabled,
+                    "stage_number": item.stage_number,
+                    "stage_title": item.stage_title,
+                    "work_package": item.work_package,
+                }
+                for item in sorted(self.items.values(), key=lambda row: row.source_number)
+            ],
+            "approval_requests": {
+                key: dict(value) for key, value in sorted(self._approval_requests.items())
+            },
+            "events": list(self.events.events),
+        }
+
+    @classmethod
+    def from_checkpoint(cls, data: Mapping[str, Any]) -> "ProductionQueue":
+        """Restore a checkpoint only when its schema, references and event chain validate."""
+        if data.get("schema_version") != 1:
+            raise ValueError("unsupported production checkpoint schema_version")
+        rows = data.get("items")
+        if not isinstance(rows, list) or not rows:
+            raise ValueError("checkpoint items must be a non-empty list")
+        items: list[WorkItem] = []
+        for row in rows:
+            try:
+                items.append(WorkItem(
+                    id=row["id"],
+                    source_number=int(row["source_number"]),
+                    title=row["title"],
+                    owner=row["owner"],
+                    dependencies=tuple(row.get("dependencies", [])),
+                    status=Status(row["status"]),
+                    attempts=int(row.get("attempts", 0)),
+                    retry_limit=int(row.get("retry_limit", 2)),
+                    evidence=[Evidence(**record) for record in row.get("evidence", [])],
+                    reason=row.get("reason"),
+                    schedule_enabled=bool(row.get("schedule_enabled", False)),
+                    stage_number=row.get("stage_number"),
+                    stage_title=row.get("stage_title"),
+                    work_package=row.get("work_package"),
+                ))
+            except (KeyError, TypeError, ValueError) as exc:
+                raise ValueError(f"invalid checkpoint work item: {exc}") from exc
+        queue = cls(items)
+        approvals = data.get("approval_requests", {})
+        if not isinstance(approvals, dict):
+            raise ValueError("checkpoint approval_requests must be an object")
+        for item_id, request in approvals.items():
+            item = queue._item(item_id)
+            if item.status != Status.HUMAN_APPROVAL_REQUIRED or not isinstance(request, dict):
+                raise ValueError(f"invalid pending approval for {item_id}")
+            if not request.get("reason") or not request.get("requested_from"):
+                raise ValueError(f"incomplete pending approval for {item_id}")
+        for item in queue.items.values():
+            if item.status == Status.HUMAN_APPROVAL_REQUIRED and item.id not in approvals:
+                raise ValueError(f"missing pending approval record for {item.id}")
+        queue._approval_requests = {key: dict(value) for key, value in approvals.items()}
+        queue.events = EventLog.restore(data.get("events", []))
+        return queue
 
     def snapshot(self) -> dict[str, Any]:
         counts: dict[str, int] = {}
