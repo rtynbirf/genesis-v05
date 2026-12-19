@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parents[2]
 ONTOLOGY = ROOT / "GENESIS/architecture/GENESIS_EMERGENCE_CONTRACT.v1.0.json"
 TRACE = ROOT / "GENESIS/production/apo-chemu/GENESIS_EMERGENCE_TRACE.v1.0.json"
 PIPELINE = ROOT / "GENESIS/production/apo-chemu/PRODUCTION_PIPELINE.json"
+EVENT_LEDGER = ROOT / "GENESIS/production/apo-chemu/GENESIS_EVENT_LEDGER.v1.0.jsonl"
 EXPECTED = {
     "EMERGE", "DIFFERENTIATE", "INTERACT", "CHANGE", "RECUR",
     "DISCOVER_PATTERN", "ORGANIZE", "VERIFY", "GENERALIZE",
@@ -49,6 +50,8 @@ def validate() -> list[str]:
         errors.append("production registry must preserve non-linear causal semantics")
     if registry_contract.get("gates_authority") != "G0-G7_UNCHANGED":
         errors.append("production registry must preserve G0-G7 authority")
+    if registry_contract.get("event_ledger") != "GENESIS_EVENT_LEDGER.v1.0.jsonl":
+        errors.append("production registry must point to the GENESIS event ledger")
     scenarios = trace.get("scenarios", [])
     if {s.get("product_id") for s in scenarios} != {"apo-chemu-001", "apo-chemu-002", "apo-chemu-003"}:
         errors.append("scenario trace must cover EP001, EP002 and EP003 exactly")
@@ -75,6 +78,32 @@ def validate() -> list[str]:
                 errors.append(f"{scenario.get('product_id')}: screenplay anchor missing for {op}: {anchor}")
             if not isinstance(explanation, str) or not explanation.strip():
                 errors.append(f"{scenario.get('product_id')}: explanation missing for {op}")
+    try:
+        event_rows = [json.loads(line) for line in EVENT_LEDGER.read_text(encoding="utf-8").splitlines() if line.strip()]
+    except (OSError, json.JSONDecodeError) as exc:
+        errors.append(f"event ledger unreadable: {exc}")
+        event_rows = []
+    event_ids = [row.get("event_id") for row in event_rows]
+    if len(event_ids) != len(set(event_ids)):
+        errors.append("event ledger contains duplicate event_id values")
+    expected_events = {
+        (scenario.get("product_id"), operator, anchor)
+        for scenario in scenarios
+        for operator, anchor, _ in scenario.get("operators", [])
+    }
+    actual_events = {
+        (row.get("product_id"), row.get("operator"), row.get("scene_anchor"))
+        for row in event_rows
+    }
+    if actual_events != expected_events or len(event_rows) != len(expected_events):
+        errors.append("event ledger must contain exactly one event for each scenario/operator/anchor mapping")
+    for row in event_rows:
+        if row.get("event_layer") != "SCENARIO_DESIGN":
+            errors.append(f"{row.get('event_id')}: event_layer must be SCENARIO_DESIGN")
+        if row.get("runtime_observed") is not False or row.get("production_approval") is not False:
+            errors.append(f"{row.get('event_id')}: scenario design event must not claim runtime observation or approval")
+        if row.get("status") != "SCENARIO_TRACE_ONLY":
+            errors.append(f"{row.get('event_id')}: unexpected event status")
     return errors
 
 if __name__ == "__main__":
