@@ -1,6 +1,7 @@
 name: AAPS Registry Tooling
 
 on:
+  workflow_dispatch:
   pull_request:
     paths:
       - "AAPS/**"
