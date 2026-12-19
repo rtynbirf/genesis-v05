@@ -1,3 +1,7 @@
+# HISTORICAL / SUPPLEMENTAL — NOT THE CANONICAL PRODUCTION TZ
+
+> Authority notice (2026-12-19): this file is retained for history and supplemental context only. The sole canonical production specification is `PRODUCTION_TZ_ADDENDUM_v1_1.md`, referenced by `PRODUCTION_PIPELINE.json`. If wording conflicts, the canonical specification and machine pipeline/gate contract govern. This file must not be used to set gate status or human sign-off.
+
 # GENESIS × «А ПОЧЕМУ?» — Дополнение к ТЗ и дорожной карте — v1.1
 
 Версия: 1.2 · Дата: 2026-12-18 · предыдущая редакция сохранена ниже как база · Статус: принятая редакция стандарта (коммит фиксирует SHA)

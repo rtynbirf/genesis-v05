@@ -102,6 +102,34 @@ def check_file(rel):
     return None
 
 
+def validate_authority(errors):
+    """Fail closed if canonical control-plane pointers are missing or drift."""
+    try:
+        pipeline = json.loads(CFG.read_text(encoding='utf-8'))
+    except Exception as exc:
+        errors.append(f'PRODUCTION_PIPELINE.json: не удалось прочитать для проверки authority: {exc}')
+        return
+    expected = {
+        'tz': 'PRODUCTION_TZ_ADDENDUM_v1_1.md',
+        'roadmap': 'ROADMAP_v1.1.md',
+        'gates_doc': 'PRODUCTION_GATES_G0_G7.md',
+        'validator': 'validate_pipeline.py',
+    }
+    for key, rel in expected.items():
+        if pipeline.get(key) != rel:
+            errors.append(f'control-plane: {key} должен указывать на {rel!r}, получено {pipeline.get(key)!r}')
+        target = ROOT / rel
+        if not target.is_file() or target.stat().st_size == 0:
+            errors.append(f'control-plane: {key} указывает на отсутствующий/пустой файл {rel}')
+    # Historical alias is deliberately retained, but must never become an authority pointer.
+    legacy = ROOT / 'TZ_ADDENDUM_v1.1.md'
+    if legacy.is_file():
+        text = legacy.read_text(encoding='utf-8')
+        if 'NOT THE CANONICAL PRODUCTION TZ' not in text:
+            errors.append('control-plane: TZ_ADDENDUM_v1.1.md должен быть явно помечен как historical/supplemental')
+    return
+
+
 def main():
     print('== ВАЛИДАТОР КОНВЕЙЕРА «А ПОЧЕМУ?» (ТЗ v1.1) ==')
     if not CFG.exists():
