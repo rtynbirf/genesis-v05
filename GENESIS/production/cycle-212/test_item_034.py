@@ -54,4 +54,22 @@ class AudienceResearchTests(unittest.TestCase):
   d=brief();d["segments"].append(dict(d["segments"][0]))
   with self.assertRaises(ValueError):M.compile_audience_research(d)
  def test_deterministic_hash(self): self.assertEqual(M.compile_audience_research(brief())["audience_research_sha256"],M.compile_audience_research(brief())["audience_research_sha256"])
+ def test_non_hypothesis_evidence_requires_source_reference(self):
+  d=brief();d["evidence"][0]["source_reference"]=None
+  with self.assertRaises(ValueError):M.compile_audience_research(d)
+ def test_invalid_collection_date_rejected(self):
+  d=brief();d["evidence"][0]["collected_at"]="sometime yesterday"
+  with self.assertRaises(ValueError):M.compile_audience_research(d)
+ def test_evidence_limitations_required(self):
+  d=brief();d["evidence"][0]["limitations"]=[]
+  self.assertEqual(M.compile_audience_research(d)["status"],"NEEDS_INPUT")
+ def test_hypothesis_alone_cannot_support_perception_profile(self):
+  d=brief();d["evidence"][0]["evidence_type"]="hypothesis";d["evidence"][0]["source_reference"]=None
+  with self.assertRaises(ValueError):M.compile_audience_research(d)
+ def test_hypothesis_cannot_be_given_source_reference(self):
+  d=brief();d["evidence"][0]["evidence_type"]="hypothesis"
+  with self.assertRaises(ValueError):M.compile_audience_research(d)
+ def test_duplicate_team_member_rejected(self):
+  d=brief();d["team_member_ids"].append("researcher-01")
+  with self.assertRaises(ValueError):M.compile_audience_research(d)
 if __name__=="__main__":unittest.main()
