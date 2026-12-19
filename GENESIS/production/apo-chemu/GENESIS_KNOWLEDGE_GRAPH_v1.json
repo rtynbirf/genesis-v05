@@ -1,0 +1,116 @@
+{
+  "version": "1.0",
+  "status": "PROPOSED",
+  "source": "EPISODE_MAP_v1.csv",
+  "chapters": [
+    {
+      "id": "CH-I",
+      "title": "Мир даёт задачу",
+      "episodes": [
+        "EP001",
+        "EP002",
+        "EP003",
+        "EP004",
+        "EP005",
+        "EP006"
+      ]
+    },
+    {
+      "id": "CH-II",
+      "title": "Знание получает форму",
+      "episodes": [
+        "EP007",
+        "EP008",
+        "EP009",
+        "EP010",
+        "EP011"
+      ]
+    },
+    {
+      "id": "CH-III",
+      "title": "От правила к доказательству",
+      "episodes": [
+        "EP012",
+        "EP013",
+        "EP014",
+        "EP015",
+        "EP016"
+      ]
+    },
+    {
+      "id": "CH-IV",
+      "title": "Мир становится измеримым",
+      "episodes": [
+        "EP017",
+        "EP018",
+        "EP019",
+        "EP020",
+        "EP021"
+      ]
+    },
+    {
+      "id": "CH-V",
+      "title": "Структура сквозь различия",
+      "episodes": [
+        "EP022",
+        "EP023",
+        "EP024",
+        "EP025",
+        "EP026",
+        "EP027"
+      ]
+    },
+    {
+      "id": "CH-VI",
+      "title": "Знание меняет жизненный процесс",
+      "episodes": [
+        "EP028",
+        "EP029",
+        "EP030",
+        "EP031",
+        "EP032"
+      ]
+    }
+  ],
+  "link_types": [
+    "historical_influence",
+    "prerequisite",
+    "shared_method",
+    "structural_analogy",
+    "later_application",
+    "independent_discovery"
+  ],
+  "guardrails": [
+    "chronology_is_not_causality",
+    "structural_analogy_is_not_historical_influence",
+    "fact_model_reconstruction_hypothesis_separated",
+    "catalog_100_scientists_100_theorems_is_candidate_library_not_episode_order"
+  ],
+  "special_nodes": [
+    {
+      "id": "GOETHE_MORPHOLOGY",
+      "episode": "EP022",
+      "concepts": [
+        "morphology",
+        "metamorphosis",
+        "form",
+        "transformation"
+      ]
+    },
+    {
+      "id": "NOETHER_THEOREM",
+      "episode": "EP025",
+      "concepts": [
+        "continuous_symmetry",
+        "invariant",
+        "conservation_law"
+      ]
+    }
+  ],
+  "structural_comparison": {
+    "from": "GOETHE_MORPHOLOGY",
+    "to": "NOETHER_THEOREM",
+    "type": "structural_analogy",
+    "statement": "Сопоставление вопросов об изменении и сохраняющихся отношениях; не утверждение исторического влияния."
+  }
+}
