@@ -13,7 +13,11 @@
     "rights and license gating",
     "permitted-use classification",
     "team owner and reviewer validation",
-    "deterministic SHA-256"
+    "deterministic SHA-256",
+    "unresolved rights restricted to internal research only",
+    "restricted references cannot be used",
+    "absolute HTTP(S) source URL and required metadata",
+    "separate human approval gate"
   ],
   "status": "IMPLEMENTED_TESTS_PENDING",
   "limitations": [
@@ -21,5 +25,8 @@
     "A rights status is a declared record, not independent legal verification",
     "Example data is fictional"
   ],
-  "next_item": 40
+  "next_item": 40,
+  "test_cases": 25,
+  "execution_status": "PENDING_CI",
+  "acceptance_status": "IMPLEMENTED_NOT_ACCEPTED"
 }
