@@ -1,0 +1,370 @@
+{
+  "schema_version": "1.0.0",
+  "source_catalog": "SOURCE_ITEMS_001_212.md",
+  "source_total_items": 1585,
+  "implementation_tranche": {
+    "first": 1,
+    "last": 212,
+    "count": 212
+  },
+  "stage_ranges": [
+    {
+      "stage": 1,
+      "first": 1,
+      "last": 30
+    },
+    {
+      "stage": 2,
+      "first": 31,
+      "last": 50
+    },
+    {
+      "stage": 3,
+      "first": 51,
+      "last": 69
+    },
+    {
+      "stage": 4,
+      "first": 70,
+      "last": 98
+    },
+    {
+      "stage": 5,
+      "first": 99,
+      "last": 125
+    },
+    {
+      "stage": 6,
+      "first": 126,
+      "last": 149
+    },
+    {
+      "stage": 7,
+      "first": 150,
+      "last": 170
+    },
+    {
+      "stage": 8,
+      "first": 171,
+      "last": 212
+    }
+  ],
+  "work_packages": [
+    {
+      "id": "WP01",
+      "role": "Production architect",
+      "name": "project strategy",
+      "range": [
+        1,
+        30
+      ],
+      "stage": "Project formation and production strategy",
+      "depends": [],
+      "outputs": [
+        "Project Charter",
+        "Production Plan",
+        "decision-rights/RACI",
+        "project ID and versioning policy",
+        "approval and QC contracts"
+      ],
+      "scope": "Audit items 001–013 already present; do not overwrite without tests. Implement/audit items 014–030 and define shared project-level schemas.",
+      "issue": 151,
+      "branch": "agent/wp01-project-strategy",
+      "owned_paths": [
+        "GENESIS/production/cycle-212/work_packages/WP01/"
+      ],
+      "deliverables": [
+        "README.md",
+        "items/GEN-PROD-NNN/spec.md",
+        "items/GEN-PROD-NNN/algorithm.py",
+        "items/GEN-PROD-NNN/example_input.json",
+        "items/GEN-PROD-NNN/example_output.json",
+        "items/GEN-PROD-NNN/test_algorithm.py",
+        "evidence/manifest.json"
+      ]
+    },
+    {
+      "id": "WP02",
+      "role": "Research and rights analyst",
+      "name": "research rights",
+      "range": [
+        31,
+        50
+      ],
+      "stage": "Research and source material",
+      "depends": [
+        "WP01"
+      ],
+      "outputs": [
+        "Research Package",
+        "source/provenance register",
+        "fact-check records",
+        "rights/licensing clearance records"
+      ],
+      "scope": "Research claims with traceable sources; separate verified facts, hypotheses and creative assumptions. Rights are CLEAR/PENDING/BLOCKED, never inferred.",
+      "issue": 152,
+      "branch": "agent/wp02-research-rights",
+      "owned_paths": [
+        "GENESIS/production/cycle-212/work_packages/WP02/"
+      ],
+      "deliverables": [
+        "README.md",
+        "items/GEN-PROD-NNN/spec.md",
+        "items/GEN-PROD-NNN/algorithm.py",
+        "items/GEN-PROD-NNN/example_input.json",
+        "items/GEN-PROD-NNN/example_output.json",
+        "items/GEN-PROD-NNN/test_algorithm.py",
+        "evidence/manifest.json"
+      ]
+    },
+    {
+      "id": "WP03",
+      "role": "Concept designer",
+      "name": "concept",
+      "range": [
+        51,
+        69
+      ],
+      "stage": "Idea and concept",
+      "depends": [
+        "WP01"
+      ],
+      "outputs": [
+        "Idea alternatives",
+        "Concept Package",
+        "concept comparison matrix",
+        "concept approval record"
+      ],
+      "scope": "Generate and compare concept candidates against audience, originality, dramatic/visual potential and feasibility; human owns final selection.",
+      "issue": 153,
+      "branch": "agent/wp03-concept",
+      "owned_paths": [
+        "GENESIS/production/cycle-212/work_packages/WP03/"
+      ],
+      "deliverables": [
+        "README.md",
+        "items/GEN-PROD-NNN/spec.md",
+        "items/GEN-PROD-NNN/algorithm.py",
+        "items/GEN-PROD-NNN/example_input.json",
+        "items/GEN-PROD-NNN/example_output.json",
+        "items/GEN-PROD-NNN/test_algorithm.py",
+        "evidence/manifest.json"
+      ]
+    },
+    {
+      "id": "WP04",
+      "role": "Story editor / dramaturg",
+      "name": "story",
+      "range": [
+        70,
+        98
+      ],
+      "stage": "Story and dramaturgy",
+      "depends": [
+        "WP02",
+        "WP03"
+      ],
+      "outputs": [
+        "Story Outline",
+        "Treatment",
+        "Story Bible",
+        "continuity and character-arc checks"
+      ],
+      "scope": "Model causal story structure, stakes, turns, emotional arcs, character motivations and age appropriateness. Story approval is a human gate.",
+      "issue": 154,
+      "branch": "agent/wp04-story",
+      "owned_paths": [
+        "GENESIS/production/cycle-212/work_packages/WP04/"
+      ],
+      "deliverables": [
+        "README.md",
+        "items/GEN-PROD-NNN/spec.md",
+        "items/GEN-PROD-NNN/algorithm.py",
+        "items/GEN-PROD-NNN/example_input.json",
+        "items/GEN-PROD-NNN/example_output.json",
+        "items/GEN-PROD-NNN/test_algorithm.py",
+        "evidence/manifest.json"
+      ]
+    },
+    {
+      "id": "WP05",
+      "role": "Screenwriter",
+      "name": "script",
+      "range": [
+        99,
+        125
+      ],
+      "stage": "Script development",
+      "depends": [
+        "WP04"
+      ],
+      "outputs": [
+        "Versioned screenplay",
+        "scene records",
+        "dialogue and action validation",
+        "script approval record"
+      ],
+      "scope": "Produce versioned scenes with IDs, dialogue, action, sound/music cues and scene timing; validate continuity, speakability and character voice.",
+      "issue": 155,
+      "branch": "agent/wp05-script",
+      "owned_paths": [
+        "GENESIS/production/cycle-212/work_packages/WP05/"
+      ],
+      "deliverables": [
+        "README.md",
+        "items/GEN-PROD-NNN/spec.md",
+        "items/GEN-PROD-NNN/algorithm.py",
+        "items/GEN-PROD-NNN/example_input.json",
+        "items/GEN-PROD-NNN/example_output.json",
+        "items/GEN-PROD-NNN/test_algorithm.py",
+        "evidence/manifest.json"
+      ]
+    },
+    {
+      "id": "WP06",
+      "role": "Production analyst",
+      "name": "breakdown",
+      "range": [
+        126,
+        149
+      ],
+      "stage": "Script breakdown and production analytics",
+      "depends": [
+        "WP05"
+      ],
+      "outputs": [
+        "Shot List",
+        "Asset Breakdown",
+        "Production Breakdown",
+        "shot complexity/cost/risk estimates",
+        "initial production queue"
+      ],
+      "scope": "Decompose approved screenplay into scenes/shots/assets/dependencies; distinguish reusable/new assets; estimates expose assumptions.",
+      "issue": 156,
+      "branch": "agent/wp06-breakdown",
+      "owned_paths": [
+        "GENESIS/production/cycle-212/work_packages/WP06/"
+      ],
+      "deliverables": [
+        "README.md",
+        "items/GEN-PROD-NNN/spec.md",
+        "items/GEN-PROD-NNN/algorithm.py",
+        "items/GEN-PROD-NNN/example_input.json",
+        "items/GEN-PROD-NNN/example_output.json",
+        "items/GEN-PROD-NNN/test_algorithm.py",
+        "evidence/manifest.json"
+      ]
+    },
+    {
+      "id": "WP07",
+      "role": "Director and visual-development lead",
+      "name": "visual direction",
+      "range": [
+        150,
+        170
+      ],
+      "stage": "Directorial concept and visual language",
+      "depends": [
+        "WP03",
+        "WP04"
+      ],
+      "outputs": [
+        "Visual Direction Bible",
+        "composition/color/light/motion rules",
+        "Moodboard/Style Frame briefs",
+        "visual-direction approval record"
+      ],
+      "scope": "Define coherent visual grammar; separate artistic intent from technical standards; human approval required.",
+      "issue": 157,
+      "branch": "agent/wp07-visual-direction",
+      "owned_paths": [
+        "GENESIS/production/cycle-212/work_packages/WP07/"
+      ],
+      "deliverables": [
+        "README.md",
+        "items/GEN-PROD-NNN/spec.md",
+        "items/GEN-PROD-NNN/algorithm.py",
+        "items/GEN-PROD-NNN/example_input.json",
+        "items/GEN-PROD-NNN/example_output.json",
+        "items/GEN-PROD-NNN/test_algorithm.py",
+        "evidence/manifest.json"
+      ]
+    },
+    {
+      "id": "WP08",
+      "role": "Character design lead",
+      "name": "characters",
+      "range": [
+        171,
+        212
+      ],
+      "stage": "Character development",
+      "depends": [
+        "WP04",
+        "WP07"
+      ],
+      "outputs": [
+        "Character Concept Art briefs",
+        "Turnaround/Model/Expression/Pose/Gesture/Mouth Shape sheets",
+        "Character Lineup",
+        "Relationship Map",
+        "Character Identity Package"
+      ],
+      "scope": "Create identity-safe character specifications and measurable checks for silhouette, proportions, expression, recognizability and animation readiness; human approves design.",
+      "issue": 158,
+      "branch": "agent/wp08-characters",
+      "owned_paths": [
+        "GENESIS/production/cycle-212/work_packages/WP08/"
+      ],
+      "deliverables": [
+        "README.md",
+        "items/GEN-PROD-NNN/spec.md",
+        "items/GEN-PROD-NNN/algorithm.py",
+        "items/GEN-PROD-NNN/example_input.json",
+        "items/GEN-PROD-NNN/example_output.json",
+        "items/GEN-PROD-NNN/test_algorithm.py",
+        "evidence/manifest.json"
+      ]
+    }
+  ],
+  "integration_owner": {
+    "id": "INT",
+    "role": "Integration engineer",
+    "owns": [
+      "engine.py",
+      "ALGORITHM_REGISTRY.json",
+      "dependency_overlay.json",
+      ".github/workflows/production-cycle-212.yml"
+    ],
+    "deliverables": [
+      "explicit stage mapping",
+      "DAG validation",
+      "agent worker adapter interface",
+      "integrated registry",
+      "CI and evidence validation"
+    ],
+    "issue": 159
+  },
+  "qa_owner": {
+    "id": "QA",
+    "role": "Independent QA engineer",
+    "owns": [
+      "integration test reports",
+      "regression test suite"
+    ],
+    "deliverables": [
+      "source integrity report",
+      "cross-package contract tests",
+      "DAG cycle test",
+      "full unittest report",
+      "evidence completeness report"
+    ],
+    "issue": 160
+  },
+  "execution_policy": {
+    "human_approval_required": true,
+    "mark_done_only_with_evidence": true,
+    "fail_closed_on_unknown_items": true,
+    "agent_may_not_edit_shared_integration_files": true
+  }
+}
