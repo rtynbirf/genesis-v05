@@ -1021,31 +1021,33 @@
     "41": {
       "item_id": "GEN-PROD-041",
       "source_title": "Исследование движения, поведения и пластики объектов",
-      "module": "item_041_movement_study.py",
-      "entrypoint": "compile_movement_study",
+      "module": "item_041_motion_research.py",
+      "entrypoint": "compile_motion_research",
       "specification": "ITEM_041_SPEC.md",
       "tests": "test_item_041.py",
-      "example": "examples/item_041_movement_study.json",
+      "example": "examples/item_041_motion_research.json",
       "evidence_manifest": "ITEM_041_EVIDENCE.json",
       "status": "IMPLEMENTED_TESTS_PENDING",
       "inputs": [
-        "GEN-PROD-020 team roster",
-        "project creative context",
-        "movement subjects",
-        "source records and evidence locators"
+        "GEN-PROD-037 Trend Intelligence Dossier",
+        "GEN-PROD-038 Technology Assessment Dossier",
+        "GEN-PROD-039 Visual Reference Library",
+        "team roster",
+        "movement, behaviour, biomechanics and observation source records"
       ],
       "outputs": [
-        "Movement, Behaviour and Physicality Study Dossier",
-        "subject/source catalogue",
-        "movement phase and property analysis",
-        "animation translation notes",
-        "uncertainty and rights gaps",
-        "movement_study_sha256"
+        "Motion and Behaviour Research Dossier",
+        "source-linked movement studies",
+        "biomechanical and timing observations",
+        "evidence/confidence classification",
+        "rights and permitted-use register",
+        "motion_research_sha256"
       ],
       "depends_on": [
         "GEN-PROD-020",
-        "GEN-PROD-033",
-        "GEN-PROD-038"
+        "GEN-PROD-037",
+        "GEN-PROD-038",
+        "GEN-PROD-039"
       ],
       "next_item": 42
     }
