@@ -31,6 +31,13 @@ class EngineTests(unittest.TestCase):
         self.assertEqual([x.step_id for x in steps], list(range(1, 213)))
         self.assertEqual(ENGINE.validate_registry(steps), [])
 
+    def test_committed_authoritative_catalogue_parses_exactly_212(self):
+        source = HERE / "SOURCE_ITEMS_001_212.md"
+        steps = ENGINE.parse_source(source)
+        self.assertEqual(len(steps), 212)
+        self.assertEqual(steps[0].title, "Определение типа произведения: полнометражный мультфильм, короткометражка, сериал, эпизод, образовательное видео, рекламный ролик или иной формат.")
+        self.assertEqual(steps[-1].title, "Утверждение дизайна персонажей.")
+
     def test_missing_source_id_fails_closed(self):
         self.source.write_text("\n".join(f"{i}. Test step {i}" for i in range(1, 212)),
                                encoding="utf-8")
