@@ -106,6 +106,26 @@ class ProductionQueueTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "no pending human approval"):
             queue.reject_human_request("unknown", "producer", "no")
 
+    def test_rejected_work_can_be_revised_and_resubmitted_with_fresh_evidence(self):
+        queue = ProductionQueue([WorkItem("A", 1, "Brief", "WP01", retry_limit=1)])
+        queue.start("A")
+        queue.submit("A", [proof()])
+        queue.request_human_approval("A", "producer sign-off")
+        queue.reject_human_request("A", "producer", "revise the cut")
+        self.assertEqual(queue.requeue_revision("A", "worker", "updated edit"), Status.READY)
+        self.assertEqual(queue.items["A"].evidence, [])
+        queue.start("A")
+        queue.submit("A", [proof("revised-cut.json")])
+        self.assertEqual(queue.items["A"].status, Status.REVIEW)
+
+    def test_revision_retry_exhaustion_blocks_with_evidence(self):
+        queue = ProductionQueue([WorkItem("A", 1, "Brief", "WP01", retry_limit=0)])
+        queue.start("A")
+        queue.request_human_approval("A", "sign-off")
+        queue.reject_human_request("A", "producer", "not acceptable")
+        self.assertEqual(queue.requeue_revision("A", "worker", "retry budget exhausted"),
+                         Status.BLOCKED_WITH_EVIDENCE)
+
     def test_event_log_is_hash_chained(self):
         queue = ProductionQueue([WorkItem("A", 1, "Brief", "WP01")])
         queue.start("A")
