@@ -1205,6 +1205,36 @@
         "GEN-PROD-045"
       ],
       "next_item": 47
+    },
+    "47": {
+      "item_id": "GEN-PROD-047",
+      "source_title": "Формирование библиотеки референсов с указанием источников.",
+      "module": "item_047_reference_library.py",
+      "entrypoint": "compile_reference_library",
+      "specification": "ITEM_047_SPEC.md",
+      "tests": "test_item_047.py",
+      "example": "examples/item_047_reference_library.json",
+      "evidence_manifest": "ITEM_047_EVIDENCE.json",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "source records",
+        "claim IDs",
+        "project team roster",
+        "rights record references"
+      ],
+      "outputs": [
+        "typed reference library",
+        "claim-to-source index",
+        "source verification coverage",
+        "unresolved source gaps",
+        "reference_library_sha256"
+      ],
+      "depends_on": [
+        "GEN-PROD-039",
+        "GEN-PROD-045",
+        "GEN-PROD-046"
+      ],
+      "next_item": 48
     }
   },
   "execution_policy": {
