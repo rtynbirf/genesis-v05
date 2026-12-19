@@ -245,7 +245,9 @@ class ProductionQueue:
                     "id": item.id, "source_number": item.source_number,
                     "title": item.title, "owner": item.owner,
                     "dependencies": list(item.dependencies), "status": item.status.value,
-                    "attempts": item.attempts, "reason": item.reason,\n                    "stage_number": item.stage_number, "stage_title": item.stage_title,\n                    "work_package": item.work_package,
+                    "attempts": item.attempts, "reason": item.reason,
+                    "stage_number": item.stage_number, "stage_title": item.stage_title,
+                    "work_package": item.work_package,
                 }
                 for item in sorted(self.items.values(), key=lambda row: row.source_number)
             ],
