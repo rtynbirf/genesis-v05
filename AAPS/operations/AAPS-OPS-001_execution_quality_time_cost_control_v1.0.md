@@ -90,3 +90,22 @@ Each increment records:
 ## 7. Initial self-assessment of the assistant
 
 At adoption, the assistant must not retroactively claim compliance. It must audit its latest handoff against Section 3, disclose unsupported claims, and correct the repository/status record before continuing. This document itself is a proposed standard on a draft PR branch; it is not yet ratified, merged or active in production.
+
+
+## 8. First assistant self-audit — 2026-12-19
+
+**Scope assessed:** the assistant's immediately preceding status/handoff, before this policy was added, plus the corrective repository action in this same work session. This is a self-rating, not independent review.
+
+| Dimension | Score / 2 | Evidence / gap |
+|---|---:|---|
+| Correctness & provenance | 1 | Re-opened repository, README and PR #45; earlier progress claims were not consistently tied to a single current ref. |
+| Architectural integrity | 2 | Preserved non-canonical recovery evidence, draft PR status and production authorization boundaries. |
+| Practical delivery | 2 | Added this policy and indexed it in AAPS README on the PR branch. |
+| Verification | 1 | Both files were fetched back at commit `152a17980297b0bacf1f886e1611d91989b1ce3a`; no workflow run was returned for that exact new head yet. |
+| Efficiency | 1 | Chose one bounded policy/index change; prior updates included unnecessary narration and repeated status discussion. |
+| Time/cost discipline | 0 | No measured timebox or actual effort record was captured; cannot claim this criterion passed. |
+| Communication | 1 | Corrected the report and separated known from unknown, but the prior progress view lacked stable denominators and clear independent measures. |
+| Accountability | 2 | Explicitly disclosed the shortfall and recorded it rather than retroactively claiming compliance. |
+| **Total** | **10 / 16** | **CONDITIONAL — not ready for an unconditional completion claim.** |
+
+**Immediate corrective action:** use this scorecard before the next handoff; report the missing CI result as NOT_RUN until an exact-head run is visible; establish denominators before presenting percentages. The owner must ratify this operating standard before it becomes binding project policy.
