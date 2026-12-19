@@ -129,8 +129,8 @@ def validate_research_inputs(payload: Mapping[str, Any]) -> list[ResearchIssue]:
             issues.append(ResearchIssue(number, field, "INVALID", f"Invalid research record for source item {number}: {title}"))
 
     evidence_ids = set()
-    for key in ("topic_research", "context_research", "fact_checks", "audience_research",
-                "comparable_works", "project_analysis", "trend_analysis", "technology_analysis",
+    for key in ("topic_research", "context_research", "comparable_works",
+                "project_analysis", "trend_analysis", "technology_analysis",
                 "motion_research", "physical_processes"):
         records = payload.get(key, [])
         if isinstance(records, list):
