@@ -79,3 +79,25 @@ This verifies the current integration branch's workflow jobs, not production rel
 6. Keep the project profile at `PROPOSAL_NOT_APPROVED` until a valid decision record exists.
 
 The three preceding CI workflows are green. The additional production-graph routing regression is committed and awaits its own CI result. The registry remains `UNASSESSED`.
+
+
+## Production branch evidence map — 2026-12-19
+
+Added `GENESIS/production/apo-chemu/WTIE_PRODUCTION_BRANCH_MAP.json`. It binds the three WTIE branches emitted by the live `apo-chemu` profile to existing repository artifacts:
+
+- `series_continuity`: pipeline, all three episode data records and the shared character bible.
+- `learning_design`: science cards, episode screenplay and science/safety review.
+- `deliverable_packaging`: release manifest, checksums, master, vertical derivative, captions and thumbnail.
+
+All 15 mapped source paths were checked against GitHub. Text artifacts were fetched as UTF-8; media binaries were verified via base64 retrieval because the file API correctly does not decode binary assets as UTF-8. This proves artifact existence, not editorial acceptance or independent quality.
+
+Added `test_wtie_branches_resolve_to_real_production_evidence` to `GENESIS/wtie/test_wtie_project_profile.py`. It checks that all three branches are generated, every mapped artifact exists in the checkout, and medium/approval remain UNKNOWN / PROPOSAL_NOT_APPROVED. The earlier graph-contract test remains in place.
+
+Latest CI for commit `373463beb79d3668e4bb40f714ca624067abe3c3`:
+- WTIE intake and real-project evidence tests: queued (run 50459737120).
+- WTIE tests: queued (run 50459737104).
+- AAPS GENESIS read-only integration: queued (run 50459737096).
+- GENESIS watch: queued (run 50459737100).
+- PENTAD: queued (run 50459737093).
+
+No PASS is claimed for this new test until the corresponding CI job completes. Registry record SRC-POS-0001 remains UNASSESSED; this assessment is evidence for review, not a decision or acceptance.
