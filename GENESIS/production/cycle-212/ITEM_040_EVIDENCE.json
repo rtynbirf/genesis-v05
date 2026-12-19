@@ -1,0 +1,27 @@
+{
+  "item_id": "GEN-PROD-040",
+  "source_item": "40. Сбор звуковых и музыкальных референсов.",
+  "artifacts": [
+    "item_040_audio_references.py",
+    "ITEM_040_SPEC.md",
+    "test_item_040.py",
+    "examples/item_040_audio_references.json"
+  ],
+  "validation": [
+    "separate composition and sound-recording rights status and license evidence",
+    "source URL, creator, technical profile and team provenance",
+    "permitted-use and restricted-rights gates",
+    "music and non-music source rules",
+    "human approval gate",
+    "deterministic SHA-256"
+  ],
+  "test_cases": 30,
+  "execution_status": "PENDING_CI",
+  "acceptance_status": "IMPLEMENTED_NOT_ACCEPTED",
+  "limitations": [
+    "No audio is downloaded, played, fingerprinted or copied",
+    "Declared rights are not independently authenticated",
+    "Example data are fictional placeholders"
+  ],
+  "next_item": 41
+}
