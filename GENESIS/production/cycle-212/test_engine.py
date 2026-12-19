@@ -56,6 +56,63 @@ class EngineTests(unittest.TestCase):
             ENGINE.record_evidence(1, Path(self.tmp.name) / "missing.json",
                                    self.state, self.source)
 
+    def _write_valid_evidence(self, output_name="output.txt", output_bytes=b"artifact"):
+        import hashlib
+        import json
+        output = Path(self.tmp.name) / output_name
+        output.write_bytes(output_bytes)
+        evidence = {
+            "source_sha256": ENGINE.digest(self.source),
+            "validation": {"status": "PASS", "validator": "test"},
+            "outputs": [{"path": output_name, "sha256": hashlib.sha256(output_bytes).hexdigest()}],
+        }
+        path = Path(self.tmp.name) / "evidence.json"
+        path.write_text(json.dumps(evidence), encoding="utf-8")
+        return path, output
+
+    def test_accept_requires_source_bound_validated_output(self):
+        evidence, _ = self._write_valid_evidence()
+        result = ENGINE.record_evidence(1, evidence, self.state, self.source)
+        self.assertEqual(result["status"], "DONE")
+        self.assertEqual(result["evidence"][0]["source_sha256"], ENGINE.digest(self.source))
+        self.assertEqual(len(result["evidence"][0]["outputs"]), 1)
+
+    def test_accept_rejects_output_hash_mismatch(self):
+        evidence, output = self._write_valid_evidence()
+        output.write_bytes(b"tampered")
+        with self.assertRaisesRegex(ValueError, "SHA-256"):
+            ENGINE.record_evidence(1, evidence, self.state, self.source)
+
+    def test_accept_rejects_path_escape(self):
+        import json
+        evidence, _ = self._write_valid_evidence()
+        data = json.loads(evidence.read_text(encoding="utf-8"))
+        data["outputs"][0]["path"] = "../outside.txt"
+        evidence.write_text(json.dumps(data), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "выходит за каталог"):
+            ENGINE.record_evidence(1, evidence, self.state, self.source)
+
+    def test_human_gate_requires_explicit_attestation(self):
+        import json
+        lines = self.source.read_text(encoding="utf-8").splitlines()
+        lines[0] = "1. Утверждение владельцем результата"
+        self.source.write_text("\\n".join(lines), encoding="utf-8")
+        evidence, _ = self._write_valid_evidence()
+        data = json.loads(evidence.read_text(encoding="utf-8"))
+        data["source_sha256"] = ENGINE.digest(self.source)
+        data["approval"] = {"decision": "APPROVED", "approved_by": "owner",
+                            "approved_at": "2026-12-19T17:00:00Z", "scope": "step 1"}
+        evidence.write_text(json.dumps(data), encoding="utf-8")
+        result = ENGINE.record_evidence(1, evidence, self.state, self.source)
+        self.assertIn("approval_attestation", result["evidence"][0])
+
+    def test_duplicate_source_id_fails_closed(self):
+        self.source.write_text("1. First\\n1. Duplicate\\n" +
+                               "\\n".join(f"{i}. Test step {i}" for i in range(2, 213)),
+                               encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "Повторный ID"):
+            ENGINE.parse_source(self.source)
+
 
 if __name__ == "__main__":
     unittest.main()
