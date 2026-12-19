@@ -61,5 +61,24 @@ class TestWTIEProductionProfile(unittest.TestCase):
         self.assertEqual(before["classification"]["distribution"], ["WEB"])
 
 
+    def test_wtie_branches_cover_real_production_graph_without_mutating_gates(self):
+        pipeline_path = ROOT / "GENESIS" / "production" / "apo-chemu" / "PRODUCTION_PIPELINE.json"
+        pipeline = json.loads(pipeline_path.read_text(encoding="utf-8"))
+        before = json.loads(json.dumps(pipeline["products"]))
+        branches = {item["branch"] for item in self.result["production_branches"]}
+
+        self.assertTrue(pipeline["products"])
+        self.assertIn("series_continuity", branches)
+        self.assertIn("learning_design", branches)
+        self.assertIn("deliverable_packaging", branches)
+
+        # WTIE proposes routing requirements; it never edits gate status or sign-off.
+        self.assertEqual(pipeline["products"], before)
+        for product in pipeline["products"].values():
+            self.assertEqual(set(product["gates"]), {f"G{i}" for i in range(8)})
+            self.assertTrue(all("status" in gate and "signoff" in gate
+                                for gate in product["gates"].values()))
+
+
 if __name__ == "__main__":
     unittest.main()
