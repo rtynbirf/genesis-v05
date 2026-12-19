@@ -1,0 +1,38 @@
+{
+  "project_id": "DEMO-052",
+  "work_title": "Synthetic central-idea example",
+  "research_package_id": "RP-DEMO-049",
+  "creative_brief_id": "CB-DEMO-050",
+  "facilitator_id": "CREATIVE",
+  "prepared_on": "2026-01-01",
+  "team_member_ids": [
+    "CREATIVE",
+    "PRODUCER"
+  ],
+  "central_idea": "A community becomes resilient when its members share responsibility.",
+  "thematic_question": "How does shared responsibility change a community?",
+  "intended_audience_takeaway": "Cooperation can transform fear into collective courage.",
+  "why_now": "Placeholder rationale; replace with project-specific context.",
+  "dramatic_engine": {
+    "protagonist_or_subject": "A young lighthouse keeper",
+    "desire_or_goal": "Protect the coastal village",
+    "obstacle_or_tension": "Distrust between neighbours",
+    "stakes": "The village faces danger alone",
+    "transformation_or_discovery": "The keeper learns to unite the village"
+  },
+  "research_links": [
+    "CLAIM-DEMO-1"
+  ],
+  "creative_boundaries": [
+    "Synthetic example only",
+    "Clear all rights before use"
+  ],
+  "validation_checks": {
+    "clarity": "pass",
+    "cohesion": "pass",
+    "audience_relevance": "not_assessed",
+    "distinctiveness": "not_assessed",
+    "dramatic_potential": "not_assessed"
+  },
+  "decision": {}
+}
