@@ -49,24 +49,24 @@ class Stage08CharacterTests(unittest.TestCase):
     def test_duplicate_character_ids_across_roles_rejected(self):
         payload = valid_payload()
         payload["supporting_characters"] = [dict(payload["main_characters"][0])]
-        self.assertTrue(any(x.code == "DUPLICATE_CHARACTER_ID" for x in validate_character_inputs(payload)))
+        self.assertTrue(any(x["code"] == "DUPLICATE_CHARACTER_ID" for x in validate_character_inputs(payload)))
 
     def test_identity_package_must_cover_all_characters(self):
         payload = valid_payload()
         payload["character_identity_package"]["characters"] = {}
-        self.assertTrue(any(x.code == "IDENTITY_COVERAGE_MISMATCH" for x in validate_character_inputs(payload)))
+        self.assertTrue(any(x["code"] == "IDENTITY_COVERAGE_MISMATCH" for x in validate_character_inputs(payload)))
 
     def test_approval_blocked_by_failed_animation_review(self):
         payload = valid_payload()
         payload["approval"]["approved"] = True
         payload["animation_feasibility_review"]["CHAR-01"]["result"] = "revise"
-        self.assertTrue(any(x.code in {"REVIEW_NOT_PASSED", "APPROVAL_WITH_FAILED_REVIEWS"}
+        self.assertTrue(any(x["code"] in {"REVIEW_NOT_PASSED", "APPROVAL_WITH_FAILED_REVIEWS"}
                             for x in validate_character_inputs(payload)))
 
     def test_unknown_relationship_character_rejected(self):
         payload = valid_payload()
         payload["relationship_map"] = [{"character_a": "CHAR-01", "character_b": "CHAR-404", "relationship": "friend"}]
-        self.assertTrue(any(x.code == "UNKNOWN_CHARACTER_REFERENCE" and x.source_number == 206
+        self.assertTrue(any(x["code"] == "UNKNOWN_CHARACTER_REFERENCE" and x.source_number == 206
                             for x in validate_character_inputs(payload)))
 
     def test_invalid_upstream_hash_blocks_package(self):
