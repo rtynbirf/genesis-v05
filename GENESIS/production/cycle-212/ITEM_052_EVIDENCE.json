@@ -1,0 +1,29 @@
+{
+  "item_id": "GEN-PROD-052",
+  "title": "Central idea development record",
+  "artifacts": [
+    "item_052_central_idea.py",
+    "ITEM_052_SPEC.md",
+    "test_item_052.py",
+    "examples/item_052_central_idea.json",
+    "ITEM_052_EVIDENCE.json"
+  ],
+  "contract_test_count": 14,
+  "coverage": [
+    "required semantic fields",
+    "dramatic engine completeness",
+    "team facilitator validation",
+    "research traceability warning",
+    "five review criteria",
+    "human approval and decision reference",
+    "deterministic SHA-256"
+  ],
+  "example_data": "synthetic placeholder only",
+  "automatic_idea_generation": false,
+  "test_execution_status": "PENDING",
+  "limitations": [
+    "No automatic creative ideation",
+    "No objective artistic quality or originality judgement",
+    "Research references are not automatically resolved"
+  ]
+}
