@@ -38,6 +38,14 @@ jobs:
             echo "Pipeline configuration is invalid."
             exit 2
           fi
+          if [ "$status" -eq 3 ]; then
+            echo "Pipeline evidence/configuration integrity violations found."
+            exit 3
+          fi
+          if [ "$status" -ne 0 ] && [ "$status" -ne 1 ]; then
+            echo "Unexpected validator exit code: $status"
+            exit "$status"
+          fi
           if ! grep -q "Нарушений: 0" pipeline-validation.log; then
             echo "Pipeline evidence/configuration violations found."
             exit 1
