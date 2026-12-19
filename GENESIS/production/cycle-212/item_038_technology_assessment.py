@@ -38,9 +38,12 @@ def compile_technology_assessment(b: dict) -> dict:
         sid = required(s["source_id"], "source_id")
         if sid in sources: raise ValueError("duplicate source " + sid)
         if s["access_status"] not in {"available","restricted","unavailable","not_checked"}: raise ValueError("invalid source access_status")
+        for field in ("title","source_type","published_at"):
+            required(s[field], "source "+field)
         if s["reviewed_by"] not in team: raise ValueError("source reviewer not in team roster")
         if s["reference"] is not None and (not isinstance(s["reference"], str) or not s["reference"].strip()): raise ValueError("invalid source reference")
-        sources[sid] = {**s, "limitations": array(s["limitations"], "source limitations", True)}
+        limitations = array(s["limitations"], "source limitations")
+        sources[sid] = {**s, "limitations": limitations}
     tech_fields = {"technology_id","name","category","maturity","use_case","capabilities","requirements","integration_effort","cost_band","performance_impact","quality_impact","risks","limitations","evidence_ids","owner_id","recommendation"}
     technologies = {}
     for t in b.get("technologies", []):
@@ -57,8 +60,9 @@ def compile_technology_assessment(b: dict) -> dict:
         evidence = array(t["evidence_ids"], "evidence_ids", True)
         if any(x not in sources or sources[x]["access_status"] != "available" for x in evidence): raise ValueError("technology evidence must reference available sources")
         if t["maturity"] in {"proven","production_ready"} and not evidence: raise ValueError("mature technology requires available evidence")
+        if t["maturity"] == "proven" and len(evidence) < 2: raise ValueError("proven technology requires at least two available evidence sources")
         for key in ("capabilities","requirements","risks","limitations"):
-            t[key] = array(t[key], key, key in {"risks","limitations"})
+            t[key] = array(t[key], key)
         for key in ("name","use_case","recommendation"): t[key] = required(t[key], key)
         technologies[tid] = {**t, "technology_id": tid, "evidence_ids": sorted(evidence)}
     gaps = []
