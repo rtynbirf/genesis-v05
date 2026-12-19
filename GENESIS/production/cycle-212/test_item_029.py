@@ -62,6 +62,16 @@ class ChangeLedgerTests(unittest.TestCase):
     def test_unknown_superseded_event_rejected(self):
         with self.assertRaises(ValueError): MODULE.compile_change_ledger(brief(events=[event("EV-001",1,supersedes_event_id="MISSING")]))
 
+    def test_invalid_impact_area_rejected(self):
+        with self.assertRaises(ValueError):
+            MODULE.compile_change_ledger(brief(events=[event("EV-001",1,impact_areas=["telepathy"])]))
+
+    def test_supersedes_must_target_same_subject(self):
+        first=event("EV-001",1,subject_id="ASSET-A")
+        second=event("EV-002",2,subject_id="ASSET-B",supersedes_event_id="EV-001")
+        with self.assertRaises(ValueError):
+            MODULE.compile_change_ledger(brief(events=[first,second]))
+
     def test_approved_state_requires_attestation(self):
         with self.assertRaises(ValueError): MODULE.compile_change_ledger(brief(events=[event("EV-001",1,state="approved")]))
 
