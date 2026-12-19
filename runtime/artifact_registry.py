@@ -42,7 +42,7 @@ class ArtifactRegistry:
                     raise ValueError(f"invalid artifact registry line {number}: {exc}") from exc
         return rows
 
-    def register(self, artifact_id, path, kind, producing_event_id=None, state="CREATED"):
+    def register(self, artifact_id, path, kind, producing_event_id=None, producing_graph_sha256=None, state="CREATED"):
         if state not in STATES:
             raise ValueError(f"unknown artifact state: {state}")
         target = Path(path)
@@ -57,7 +57,7 @@ class ArtifactRegistry:
             "kind": kind,
             "sha256": sha256_file(target),
             "size_bytes": target.stat().st_size,
-            "producing_event_id": producing_event_id,
+            "producing_event_id": producing_event_id,\n            "producing_graph_sha256": producing_graph_sha256,
             "state": state,
             "recorded_at": datetime.now(timezone.utc).isoformat(),
         }
