@@ -33,7 +33,9 @@ class ArtifactRegistryTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             registry = ArtifactRegistry(Path(directory) / "artifacts.jsonl")
             with self.assertRaises(FileNotFoundError):
-                registry.register("missing", Path(directory) / "absent", "scene")\n\n    def test_multiple_records_are_valid_jsonl(self):
+                registry.register("missing", Path(directory) / "absent", "scene")
+
+    def test_multiple_records_are_valid_jsonl(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             first, second = root / "one.bin", root / "two.bin"
