@@ -4,11 +4,11 @@
   "work_package": "WP01",
   "artifacts": [
     "GENESIS/production/cycle-212/ITEM_035_SPEC.md",
-    "GENESIS/production/cycle-212/item_035_comparative_works.py",
+    "GENESIS/production/cycle-212/item_035_comparative_study.py",
     "GENESIS/production/cycle-212/test_item_035.py",
-    "GENESIS/production/cycle-212/examples/item_035_comparative_works.json"
+    "GENESIS/production/cycle-212/examples/item_035_comparative_study.json"
   ],
-  "entrypoint": "compile_comparative_works",
+  "entrypoint": "compile_comparative_study",
   "test_command": "python GENESIS/production/cycle-212/test_item_035.py",
   "test_cases": 25,
   "execution_status": "PENDING_CI",
