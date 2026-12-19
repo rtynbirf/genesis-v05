@@ -1,6 +1,6 @@
 import importlib.util,sys,unittest
 from pathlib import Path
-S=importlib.util.spec_from_file_location("item035",Path(__file__).with_name("item_035_comparative_works.py"))
+S=importlib.util.spec_from_file_location("item035",Path(__file__).with_name("item_035_comparative_study.py"))
 M=importlib.util.module_from_spec(S);sys.modules[S.name]=M;S.loader.exec_module(M)
 
 def brief(**kw):
@@ -15,7 +15,7 @@ def brief(**kw):
  d.update(kw);return d
 
 class ComparativeWorksTests(unittest.TestCase):
- def test_complete_comparison_is_open_while_insight_proposed(self): self.assertEqual(M.compile_comparative_works(brief())["status"],"OPEN_COMPARISON")
+ def test_complete_comparison_is_open_while_insight_proposed(self): self.assertEqual(M.compile_comparative_study(brief())["status"],"OPEN_COMPARISON")
  def test_review_missing_needs_input(self): self.assertEqual(M.compile_comparative_works(brief(comparison_reviewed=False))["status"],"NEEDS_INPUT")
  def test_no_work_needs_input(self): self.assertEqual(M.compile_comparative_works(brief(works=[]))["status"],"NEEDS_INPUT")
  def test_duplicate_work_rejected(self):
