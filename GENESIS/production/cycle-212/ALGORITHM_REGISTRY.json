@@ -702,6 +702,30 @@
         "GEN-PROD-029"
       ],
       "next_item": 31
+    },
+    "31": {
+      "item_id": "GEN-PROD-031",
+      "source_title": "Исследование темы произведения",
+      "module": "item_031_theme_research.py",
+      "entrypoint": "compile_theme_research",
+      "specification": "ITEM_031_SPEC.md",
+      "tests": "test_item_031.py",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "project_brief.json",
+        "GEN-PROD-001..030 decisions",
+        "research source records"
+      ],
+      "outputs": [
+        "Theme Research Dossier"
+      ],
+      "depends_on": [
+        "GEN-PROD-020",
+        "GEN-PROD-021",
+        "GEN-PROD-029",
+        "GEN-PROD-030"
+      ],
+      "next_item": 32
     }
   },
   "execution_policy": {
