@@ -1,3 +1,5 @@
+> **SUPERSEDED AS MASTER PLAN (2026-12-19):** this directory covers only source items 001–212 (the first 8 stages). The authoritative scope is now all 1,585 source items across 71 stages plus 25 cross-cutting systems. Continue using this 212-item work as the initial subset; do not treat it as the full production cycle. Master plan: [FULL_ROADMAP_1585.md](../full-cycle-1585/FULL_ROADMAP_1585.md). Full catalogue: [SOURCE_ITEMS_001_1585.md](../full-cycle-1585/SOURCE_ITEMS_001_1585.md). Registry: [full_cycle_registry_1585.json](../full-cycle-1585/full_cycle_registry_1585.json).
+
 # GENESIS — Agent Roadmap: production cycle items 001–212
 
 **Repository:** `rtynbirf/genesis-v05`  
