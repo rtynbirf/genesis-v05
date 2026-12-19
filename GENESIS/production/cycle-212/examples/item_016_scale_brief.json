@@ -1,0 +1,16 @@
+{
+  "project_id": "GENESIS-PILOT-001",
+  "scale": {
+    "visual": "global",
+    "narrative": "feature",
+    "visual_scope": "Несколько стран и природных сред.",
+    "narrative_scope": "История одного героя на протяжении нескольких лет.",
+    "rationale": "Масштаб утверждён в режиссёрской концепции.",
+    "constraints": [
+      "Локации и количество уникальных объектов будут уточнены в production breakdown."
+    ]
+  },
+  "decision": {
+    "status": "PENDING"
+  }
+}
