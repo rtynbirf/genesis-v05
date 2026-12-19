@@ -132,6 +132,7 @@ class ProductionQueue:
                 raise ValueError(f"{item.id}: self-dependency")
         self._assert_acyclic()
         self.events = EventLog()
+        self._approval_requests: dict[str, dict[str, Any]] = {}
         self.refresh_ready()
 
     def _assert_acyclic(self) -> None:
@@ -247,9 +248,52 @@ class ProductionQueue:
             raise ValueError("human approval can only be requested for active work")
         if not reason.strip():
             raise ValueError("approval reason is required")
+        if item_id in self._approval_requests:
+            raise ValueError(f"{item_id} already has a pending approval request")
+        prior_status = item.status
+        self._approval_requests[item_id] = {
+            "reason": reason,
+            "requested_from": prior_status.value,
+        }
         item.status = Status.HUMAN_APPROVAL_REQUIRED
         item.reason = reason
-        self.events.append("HUMAN_APPROVAL_REQUESTED", item_id, {"reason": reason})
+        self.events.append("HUMAN_APPROVAL_REQUESTED", item_id, {
+            "reason": reason, "requested_from": prior_status.value,
+        })
+
+    def approve_human_request(self, item_id: str, approver: str, decision_reason: str) -> None:
+        """Resolve approval without bypassing the independent evidence review."""
+        item = self._item(item_id)
+        request = self._approval_requests.get(item_id)
+        if item.status != Status.HUMAN_APPROVAL_REQUIRED or request is None:
+            raise ValueError(f"{item_id} has no pending human approval")
+        if not approver.strip() or not decision_reason.strip():
+            raise ValueError("approver identity and decision reason are required")
+        item.status = Status.REVIEW
+        item.reason = None
+        del self._approval_requests[item_id]
+        self.events.append("HUMAN_APPROVAL_GRANTED", item_id, {
+            "approver": approver,
+            "decision_reason": decision_reason,
+            "requested_from": request["requested_from"],
+        })
+
+    def reject_human_request(self, item_id: str, approver: str, decision_reason: str) -> None:
+        """Return rejected work for revision; never silently mark it complete."""
+        item = self._item(item_id)
+        request = self._approval_requests.get(item_id)
+        if item.status != Status.HUMAN_APPROVAL_REQUIRED or request is None:
+            raise ValueError(f"{item_id} has no pending human approval")
+        if not approver.strip() or not decision_reason.strip():
+            raise ValueError("approver identity and decision reason are required")
+        item.status = Status.NEEDS_REVISION
+        item.reason = decision_reason
+        del self._approval_requests[item_id]
+        self.events.append("HUMAN_APPROVAL_REJECTED", item_id, {
+            "approver": approver,
+            "decision_reason": decision_reason,
+            "requested_from": request["requested_from"],
+        })
 
     def _item(self, item_id: str) -> WorkItem:
         try:
