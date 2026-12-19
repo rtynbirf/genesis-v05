@@ -1,0 +1,29 @@
+{
+  "item_id": "GEN-PROD-044",
+  "title": "Light, optics, illumination and visual perception research",
+  "artifacts": [
+    "item_044_light_optics_perception.py",
+    "ITEM_044_SPEC.md",
+    "test_item_044.py",
+    "examples/item_044_light_optics_perception.json"
+  ],
+  "contract_test_count": 25,
+  "coverage": [
+    "source provenance and rights",
+    "lighting taxonomy and explicit units/coordinates/color spaces",
+    "optical effects and evidence confidence",
+    "perception context and linked lighting setups",
+    "human approval gate",
+    "deterministic SHA-256",
+    "warnings and limitations"
+  ],
+  "evidence_type": "synthetic example and executable contract tests",
+  "external_science_validation": false,
+  "test_execution_status": "PENDING",
+  "limitations": [
+    "No physical measurement or photometric calibration",
+    "No display calibration or colorimetric validation",
+    "No source authentication or legal rights determination",
+    "No external research performed"
+  ]
+}
