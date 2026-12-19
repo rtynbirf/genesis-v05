@@ -80,3 +80,8 @@ Do not assign a final genre recipe to the educational animation project at this 
 
 ## Status
 Specification and validator implementation recorded in GitHub. Test execution, CI, integration and project-specific genre approval remain separate gates.
+
+
+## Cross-cutting GENESIS Emergence Narrative interface
+
+ENA (GENESIS-EMERGENCE-NARRATIVE-001) treats the work as becoming and causal transformation, not a static catalog. This engine retains its own decision ownership and exchanges transformation context through the shared contract: initial conditions → trigger/difference → interaction → state transition → observable consequence → evidence. The twelve ENA verbs are non-linear operators, not a mandatory stage order. This interface does not transfer authority, infer fields, or alter existing approval/gate ownership. See GENESIS/architecture/GENESIS-EMERGENCE-NARRATIVE-001.md.
