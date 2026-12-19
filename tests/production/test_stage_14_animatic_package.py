@@ -27,14 +27,14 @@ class Stage14Tests(unittest.TestCase):
         self.assertEqual(r["source_items"],list(range(346,367))); self.assertEqual(len(r["sha256"]),64)
     def test_scene_duration_must_match_shots(self):
         p=payload(); p["scene_durations"]["SC-01"]=9.0
-        self.assertTrue(any(x["code"]=="SCENE_DURATION_MISMATCH" for x in validate_animatic_inputs(p)))
+        self.assertTrue(any(x.code=="SCENE_DURATION_MISMATCH" for x in validate_animatic_inputs(p)))
     def test_audio_must_reference_existing_shots(self):
         p=payload(); p["temp_sfx"][0]["start_shot_id"]="SH-X"
-        self.assertTrue(any(x["code"]=="UNKNOWN_SHOT_REFERENCE" for x in validate_animatic_inputs(p)))
+        self.assertTrue(any(x.code=="UNKNOWN_SHOT_REFERENCE" for x in validate_animatic_inputs(p)))
     def test_runtime_tolerance_is_enforced(self):
         p=payload(); p["runtime_review"].update({"actual_seconds":12.0,"target_seconds":10.0,"tolerance_seconds":0.1})
-        self.assertTrue(any(x["code"]=="RUNTIME_OUT_OF_TOLERANCE" for x in validate_animatic_inputs(p)))
+        self.assertTrue(any(x.code=="RUNTIME_OUT_OF_TOLERANCE" for x in validate_animatic_inputs(p)))
     def test_approval_requires_final_rebuild(self):
         p=payload(); p["approval"]["approved"]=True; p["rebuild"]={}
-        self.assertTrue(any(x["code"]=="INVALID" and x.field=="rebuild" for x in validate_animatic_inputs(p)))
+        self.assertTrue(any(x.code=="INVALID" and x.field=="rebuild" for x in validate_animatic_inputs(p)))
 if __name__=="__main__": unittest.main()
