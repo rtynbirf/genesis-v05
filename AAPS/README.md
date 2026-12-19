@@ -147,3 +147,8 @@ The eight recovery dossiers remain historical evidence. The following eight cont
 Machine-readable registry: [authored_cycle_contract_registry.v1.0.0.json](registry/authored_cycle_contract_registry.v1.0.0.json). JSON Schema: [aaps-cycle-contract-registry.v1.0.0.schema.json](contracts/aaps-cycle-contract-registry.v1.0.0.schema.json).
 
 Design basis: W3C PROV-DM provenance, SLSA artifact provenance and JSON Schema Draft 2020-12. Dependencies remain non-executable until ratification and adapter conformance. Production is disabled in this baseline.
+
+
+## Operating quality and delivery control
+
+- [AAPS-OPS-001 — Execution Quality, Time & Cost Control](operations/AAPS-OPS-001_execution_quality_time_cost_control_v1.0.md) — proposed assistant/team self-audit, definition of done, evidence rules, bounded timeboxes, stop conditions and three independent progress measures. Draft standard; requires owner ratification.
