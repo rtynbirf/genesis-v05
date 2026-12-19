@@ -4,7 +4,7 @@ from GENESIS.production.stages.stage_13_storyboard_package import build_storyboa
 def art(i): return {"artifact_id":i,"uri":"artifacts/"+i,"description":i,"version":"1"}
 def payload():
     shots={"SH-01":{"scene_id":"SC-01"},"SH-02":{"scene_id":"SC-01"}}
-    p={"visual_sequence":shots}
+    p={"visual_sequence":shots,"visual_events":{s:{"event":"beat "+s} for s in shots}}
     for f in ("character_actions","character_reactions","staging","shot_sizes","angles","movement_directions","camera_positions","shot_transitions","screen_directions","expressive_poses","emotional_beats","visual_pauses","comedy_timing","action_dynamics"):
         p[f]={s:{"beat":f+" "+s} for s in shots}
     p["storyboard_panels"]={s:art(s) for s in shots}
