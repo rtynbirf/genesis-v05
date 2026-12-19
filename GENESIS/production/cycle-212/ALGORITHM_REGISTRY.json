@@ -572,13 +572,23 @@
       "entrypoint": "compile_storage_manifest",
       "specification": "ITEM_026_SPEC.md",
       "tests": "test_item_026.py",
+      "example": "examples/item_026_storage.json",
       "status": "IMPLEMENTED_TESTS_PENDING",
       "inputs": [
-        "project_brief.json",
-        "GEN-PROD-001..025 decisions"
+        "project_id",
+        "storage_reviewed",
+        "team_member_ids (GEN-PROD-020)",
+        "version_ids (GEN-PROD-025)",
+        "storage_locations",
+        "materials",
+        "optional human approval"
       ],
       "outputs": [
-        "Storage Manifest"
+        "Storage Manifest",
+        "storage/material counts",
+        "classification counts",
+        "missing fields and warnings",
+        "storage_manifest_sha256"
       ],
       "depends_on": [
         "GEN-PROD-020",
