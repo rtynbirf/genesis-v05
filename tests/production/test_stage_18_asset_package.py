@@ -27,14 +27,14 @@ class Stage18Tests(unittest.TestCase):
         self.assertEqual(r["source_items"],list(range(425,441))); self.assertEqual(len(r["sha256"]),64)
     def test_all_assets_need_unique_ids(self):
         p=payload(); p["asset_ids"]["PROP-01"]="AST-0001"
-        self.assertTrue(any(x["code"]=="INVALID" and x.field=="asset_ids" for x in validate_asset_inputs(p)))
+        self.assertTrue(any(x.code=="INVALID" and x.field=="asset_ids" for x in validate_asset_inputs(p)))
     def test_dependencies_must_exist(self):
         p=payload(); p["dependencies"]["PROP-01"]=["MISSING"]
-        self.assertTrue(any(x["code"]=="UNKNOWN_DEPENDENCY" for x in validate_asset_inputs(p)))
+        self.assertTrue(any(x.code=="UNKNOWN_DEPENDENCY" for x in validate_asset_inputs(p)))
     def test_metadata_must_cover_inventory(self):
         p=payload(); p["owners"].pop("PROP-01")
-        self.assertTrue(any(x["code"]=="ASSET_COVERAGE_MISMATCH" and x.field=="owners" for x in validate_asset_inputs(p)))
+        self.assertTrue(any(x.code=="ASSET_COVERAGE_MISMATCH" and x.field=="owners" for x in validate_asset_inputs(p)))
     def test_visual_bible_failure_blocks_ready_status(self):
         p=payload(); p["visual_bible_review"]["result"]="fail"
-        self.assertTrue(any(x["code"]=="VISUAL_BIBLE_MISMATCH" for x in validate_asset_inputs(p)))
+        self.assertTrue(any(x.code=="VISUAL_BIBLE_MISMATCH" for x in validate_asset_inputs(p)))
 if __name__=="__main__": unittest.main()
