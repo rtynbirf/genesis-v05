@@ -115,31 +115,297 @@
   },
   "episodes": [
     {
+      "id": "EP001",
+      "title": "Куда пропали углы?",
+      "chapter": "PROLOGUE",
+      "knowledge_operation": "проверка формы и поведения плёнки",
+      "historical_anchor": "существующий выпуск: мыльная плёнка и углы",
+      "life_consequence": "проверка догадки опытом",
+      "status": "выпущен"
+    },
+    {
+      "id": "EP002",
+      "title": "Почему пузырь переливается цветами?",
+      "chapter": "PROLOGUE",
+      "knowledge_operation": "различение оптических эффектов",
+      "historical_anchor": "существующий выпуск: цвета мыльной плёнки",
+      "life_consequence": "оптическая модель",
+      "status": "выпущен"
+    },
+    {
+      "id": "EP003",
+      "title": "Почему небо голубое?",
+      "chapter": "PROLOGUE",
+      "knowledge_operation": "построение причинной модели",
+      "historical_anchor": "существующий выпуск: рассеяние света",
+      "life_consequence": "модель и границы объяснения",
+      "status": "G0-G3 PASS по roadmap; G4-G7 не начаты"
+    },
+    {
       "id": "EP004",
       "title": "Как знак сохраняет знание?",
-      "status": "DRAFT",
+      "chapter": "I-II",
+      "knowledge_operation": "символизация, материальная запись и протописьменность",
+      "historical_anchor": "ранние системы учёта; протоклинописные таблички Урука (ок. 3350–3000 до н. э.)",
+      "life_consequence": "внешняя память, администрирование и передача сведений",
+      "status": "research draft; G0 NOT_STARTED",
       "chapter_ids": [
         "CH-I",
         "CH-II"
       ],
-      "knowledge_operations": [
-        "symbolization",
-        "recording",
-        "accounting",
-        "external_memory"
-      ],
-      "historical_anchor": "Proto-cuneiform tablets at Uruk, c. 3350–3000 BCE",
-      "life_consequences": [
-        "record keeping",
-        "administration",
-        "transmission beyond immediate memory"
-      ],
-      "artifacts": [
-        "EPISODE_004_RESEARCH_DOSSIER.md",
-        "EPISODE_004_SCREENPLAY_v1.md",
-        "EPISODE_004_STORYBOARD_v1.md"
-      ],
       "evidence_status": "G0 NOT_STARTED"
+    },
+    {
+      "id": "EP005",
+      "title": "Как небо стало календарём?",
+      "chapter": "I",
+      "knowledge_operation": "циклическое наблюдение",
+      "historical_anchor": "астрономические наблюдения разных культур",
+      "life_consequence": "координация времени",
+      "status": "план"
+    },
+    {
+      "id": "EP006",
+      "title": "Как передать знание тому, кого здесь нет?",
+      "chapter": "I",
+      "knowledge_operation": "устная передача/обучение",
+      "historical_anchor": "устные традиции и ремесло",
+      "life_consequence": "социальная память",
+      "status": "план"
+    },
+    {
+      "id": "EP007",
+      "title": "Что можно сохранить на глине?",
+      "chapter": "II",
+      "knowledge_operation": "фиксация данных",
+      "historical_anchor": "ранние таблички Месопотамии",
+      "life_consequence": "архивируемость",
+      "status": "план"
+    },
+    {
+      "id": "EP008",
+      "title": "Когда знак становится письмом?",
+      "chapter": "II",
+      "knowledge_operation": "кодирование/письмо",
+      "historical_anchor": "ранние системы письма разных регионов",
+      "life_consequence": "передача абстракций",
+      "status": "план"
+    },
+    {
+      "id": "EP009",
+      "title": "Как измерить то, что нельзя унести?",
+      "chapter": "II",
+      "knowledge_operation": "стандартизация измерения",
+      "historical_anchor": "меры, геометрия, землемерие",
+      "life_consequence": "строительство/торговля",
+      "status": "план"
+    },
+    {
+      "id": "EP010",
+      "title": "Как найти запись среди тысяч?",
+      "chapter": "II",
+      "knowledge_operation": "каталогизация",
+      "historical_anchor": "архивы и библиотеки",
+      "life_consequence": "коллективная память",
+      "status": "план"
+    },
+    {
+      "id": "EP011",
+      "title": "Что происходит, когда знания встречаются?",
+      "chapter": "II",
+      "knowledge_operation": "перевод/обмен",
+      "historical_anchor": "межкультурные сети знания",
+      "life_consequence": "заимствование и развитие",
+      "status": "план"
+    },
+    {
+      "id": "EP012",
+      "title": "Можно ли доказать, что это всегда так?",
+      "chapter": "III",
+      "knowledge_operation": "доказательство",
+      "historical_anchor": "Евклид/геометрия",
+      "life_consequence": "воспроизводимое знание",
+      "status": "план"
+    },
+    {
+      "id": "EP013",
+      "title": "Как построить знание из определений?",
+      "chapter": "III",
+      "knowledge_operation": "аксиоматизация",
+      "historical_anchor": "Евклидовы Начала",
+      "life_consequence": "система выводов",
+      "status": "план"
+    },
+    {
+      "id": "EP014",
+      "title": "Как задача становится алгоритмом?",
+      "chapter": "III",
+      "knowledge_operation": "алгоритмизация",
+      "historical_anchor": "Аль-Хорезми и вычислительные методы",
+      "life_consequence": "воспроизводимая процедура",
+      "status": "план"
+    },
+    {
+      "id": "EP015",
+      "title": "Почему разные культуры считают по-разному?",
+      "chapter": "III",
+      "knowledge_operation": "позиционная запись/ноль",
+      "historical_anchor": "истории числовых систем",
+      "life_consequence": "масштаб вычислений",
+      "status": "план"
+    },
+    {
+      "id": "EP016",
+      "title": "Как спор помогает уточнить знание?",
+      "chapter": "III",
+      "knowledge_operation": "аргумент/критика",
+      "historical_anchor": "традиции комментария и диспута",
+      "life_consequence": "исправление ошибок",
+      "status": "план"
+    },
+    {
+      "id": "EP017",
+      "title": "Как увидеть то, чего глаз не различает?",
+      "chapter": "IV",
+      "knowledge_operation": "инструментальное наблюдение",
+      "historical_anchor": "телескоп/микроскоп",
+      "life_consequence": "новые масштабы наблюдения",
+      "status": "план"
+    },
+    {
+      "id": "EP018",
+      "title": "Модель или наблюдение?",
+      "chapter": "IV",
+      "knowledge_operation": "сопоставление модели и данных",
+      "historical_anchor": "Тихо Браге/Кеплер",
+      "life_consequence": "уточнение картины неба",
+      "status": "план"
+    },
+    {
+      "id": "EP019",
+      "title": "Как движение стало математикой?",
+      "chapter": "IV",
+      "knowledge_operation": "измерение/математизация",
+      "historical_anchor": "Галилей/Ньютон/Лейбниц",
+      "life_consequence": "предсказание движения",
+      "status": "план"
+    },
+    {
+      "id": "EP020",
+      "title": "Как координаты превращают место в число?",
+      "chapter": "IV",
+      "knowledge_operation": "координатизация",
+      "historical_anchor": "Декарт и аналитическая геометрия",
+      "life_consequence": "объединение геометрии и алгебры",
+      "status": "план"
+    },
+    {
+      "id": "EP021",
+      "title": "Как эксперимент становится общим знанием?",
+      "chapter": "IV",
+      "knowledge_operation": "протокол/воспроизводимость",
+      "historical_anchor": "научные сообщества и публикация",
+      "life_consequence": "коллективная проверка",
+      "status": "план"
+    },
+    {
+      "id": "EP022",
+      "title": "Как узнать одну форму в разных превращениях?",
+      "chapter": "V",
+      "knowledge_operation": "морфологическое сравнение",
+      "historical_anchor": "Гёте и метаморфоза растений",
+      "life_consequence": "понимание формы/изменения",
+      "status": "план"
+    },
+    {
+      "id": "EP023",
+      "title": "Как расположить элементы и увидеть закономерность?",
+      "chapter": "V",
+      "knowledge_operation": "классификация/периодичность",
+      "historical_anchor": "Менделеев",
+      "life_consequence": "предсказание свойств",
+      "status": "план"
+    },
+    {
+      "id": "EP024",
+      "title": "Как невидимое поле объясняет действие?",
+      "chapter": "V",
+      "knowledge_operation": "полевая модель",
+      "historical_anchor": "Фарадей/Максвелл",
+      "life_consequence": "электромагнитная теория",
+      "status": "план"
+    },
+    {
+      "id": "EP025",
+      "title": "Что остаётся неизменным, когда всё меняется?",
+      "chapter": "V",
+      "knowledge_operation": "симметрия/инвариант",
+      "historical_anchor": "Эмми Нётер",
+      "life_consequence": "законы сохранения",
+      "status": "план"
+    },
+    {
+      "id": "EP026",
+      "title": "Может ли пространство быть устроено иначе?",
+      "chapter": "V",
+      "knowledge_operation": "абстрагирование геометрии",
+      "historical_anchor": "Риман и неевклидовы геометрии",
+      "life_consequence": "расширение моделей пространства",
+      "status": "план"
+    },
+    {
+      "id": "EP027",
+      "title": "Как порядок живого меняется во времени?",
+      "chapter": "V",
+      "knowledge_operation": "классификация/эволюционная модель",
+      "historical_anchor": "Линней/Дарвин",
+      "life_consequence": "динамика живых систем",
+      "status": "план"
+    },
+    {
+      "id": "EP028",
+      "title": "Как увидеть порядок в огромном множестве?",
+      "chapter": "VI",
+      "knowledge_operation": "статистика/вероятность",
+      "historical_anchor": "Больцман и статистические методы",
+      "life_consequence": "коллективные закономерности",
+      "status": "план"
+    },
+    {
+      "id": "EP029",
+      "title": "Как информация превращается в сигнал?",
+      "chapter": "VI",
+      "knowledge_operation": "кодирование/теория информации",
+      "historical_anchor": "Шеннон и связь",
+      "life_consequence": "передача с шумом",
+      "status": "план"
+    },
+    {
+      "id": "EP030",
+      "title": "Как машина выполняет последовательность мысли?",
+      "chapter": "VI",
+      "knowledge_operation": "вычисление/алгоритм",
+      "historical_anchor": "история вычислительных машин",
+      "life_consequence": "автоматизация",
+      "status": "план"
+    },
+    {
+      "id": "EP031",
+      "title": "Как проверить знание вместе?",
+      "chapter": "VI",
+      "knowledge_operation": "открытая проверка/репликация",
+      "historical_anchor": "современная наука",
+      "life_consequence": "надёжность и исправление",
+      "status": "план"
+    },
+    {
+      "id": "EP032",
+      "title": "Может ли модель ошибаться убедительно?",
+      "chapter": "VI",
+      "knowledge_operation": "оценка неопределённости",
+      "historical_anchor": "моделирование/ИИ",
+      "life_consequence": "ответственность и границы",
+      "status": "план"
     }
   ],
   "nodes": [
@@ -182,5 +448,10 @@
         "turn244423search10"
       ]
     }
-  ]
+  ],
+  "graph_metadata": {
+    "episode_count": 32,
+    "episode_map": "EPISODE_MAP_v1.csv",
+    "principle": "Episodes are narrative units; historical chronology and structural analogy are separate typed relations."
+  }
 }
