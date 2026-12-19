@@ -1,9 +1,4 @@
-"""Content-addressed production artifact registry for GENESIS.
-
-A registry record describes a real file and its lifecycle state. Verification
-re-hashes the bytes currently present at the recorded path; it never upgrades
-an artifact to VERIFIED merely because a record was created.
-"""
+"""Append-only content-addressed registry for real GENESIS production artifacts."""
 from datetime import datetime, timezone
 import hashlib
 import json
@@ -42,44 +37,50 @@ class ArtifactRegistry:
                     raise ValueError(f"invalid artifact registry line {number}: {exc}") from exc
         return rows
 
-    def register(self, artifact_id, path, kind, producing_event_id=None, producing_graph_sha256=None, state="CREATED"):
+    def register(self, artifact_id, path, kind, producing_event_id=None,
+                 producing_graph_sha256=None, producing_event_count=None, state="CREATED"):
         if state not in STATES:
             raise ValueError(f"unknown artifact state: {state}")
         target = Path(path)
         if not target.is_file():
             raise FileNotFoundError(f"artifact bytes do not exist: {target}")
         rows = self.records()
-        if any(r["artifact_id"] == artifact_id for r in rows):
+        if any(row["artifact_id"] == artifact_id for row in rows):
             raise ValueError(f"duplicate artifact_id: {artifact_id}")
+        if producing_event_id and (not producing_graph_sha256 or producing_event_count is None):
+            raise ValueError("causal binding requires graph digest and event count")
         row = {
             "artifact_id": artifact_id,
             "path": str(target.resolve()),
             "kind": kind,
             "sha256": sha256_file(target),
             "size_bytes": target.stat().st_size,
-            "producing_event_id": producing_event_id,\n            "producing_graph_sha256": producing_graph_sha256,
+            "producing_event_id": producing_event_id,
+            "producing_graph_sha256": producing_graph_sha256,
+            "producing_event_count": producing_event_count,
             "state": state,
             "recorded_at": datetime.now(timezone.utc).isoformat(),
         }
         self.ledger.parent.mkdir(parents=True, exist_ok=True)
-        with self.ledger.open("a", encoding="utf-8") as stream:
-            stream.write(json.dumps(row, sort_keys=True) + "\n")
+        with self.ledger.open("a", encoding="utf-8", newline="\\n") as stream:
+            stream.write(json.dumps(row, sort_keys=True) + "\\n")
             stream.flush()
             os.fsync(stream.fileno())
         return row
 
     def verify(self, artifact_id):
-        matches = [r for r in self.records() if r["artifact_id"] == artifact_id]
+        matches = [row for row in self.records() if row["artifact_id"] == artifact_id]
         if not matches:
             raise KeyError(artifact_id)
         record = matches[-1]
         path = Path(record["path"])
         actual = sha256_file(path) if path.is_file() else None
+        valid = actual == record["sha256"]
         return {
             "artifact_id": artifact_id,
-            "valid": actual == record["sha256"],
+            "valid": valid,
             "expected_sha256": record["sha256"],
             "actual_sha256": actual,
             "recorded_state": record["state"],
-            "verification_state": "PASS" if actual == record["sha256"] else "FAIL",
+            "verification_state": "PASS" if valid else "FAIL",
         }
