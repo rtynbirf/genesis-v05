@@ -15,5 +15,5 @@ class Stage27Tests(unittest.TestCase):
   self.assertTrue(any(x.source_number==621 for x in validate_layout(p)))
  def test_failed_staging_blocks_approval(self):
   p=payload(); p["layout_approval"]["approved"]=True; p["staging_review"]["result"]="fail"
-  self.assertTrue(any(x.code=="INVALID" or x.code=="LAYOUT_GATE_FAILED" for x in validate_layout(p)))
+  self.assertTrue(any(x["code"]=="INVALID" or x["code"]=="LAYOUT_GATE_FAILED" for x in validate_layout(p)))
 if __name__=="__main__": unittest.main()
