@@ -409,6 +409,27 @@
         "GEN-PROD-017"
       ],
       "next_item": 19
+    },
+    "19": {
+      "item_id": "GEN-PROD-019",
+      "source_title": "Определение календарного плана",
+      "module": "item_019_calendar_plan.py",
+      "entrypoint": "compile_calendar_plan",
+      "specification": "ITEM_019_SPEC.md",
+      "tests": "test_item_019.py",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "project_brief.json",
+        "GEN-PROD-001..018 decisions"
+      ],
+      "outputs": [
+        "Production Calendar Plan"
+      ],
+      "depends_on": [
+        "GEN-PROD-017",
+        "GEN-PROD-018"
+      ],
+      "next_item": 20
     }
   },
   "execution_policy": {
