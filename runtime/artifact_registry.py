@@ -63,7 +63,7 @@ class ArtifactRegistry:
         }
         self.ledger.parent.mkdir(parents=True, exist_ok=True)
         with self.ledger.open("a", encoding="utf-8") as stream:
-            stream.write(json.dumps(row, sort_keys=True) + "\\n")
+            stream.write(json.dumps(row, sort_keys=True) + "\n")
             stream.flush()
             os.fsync(stream.fileno())
         return row
