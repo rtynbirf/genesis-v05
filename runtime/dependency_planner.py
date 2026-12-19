@@ -105,6 +105,8 @@ class DependencyPlanner:
                 "depends_on": op["depends_on"],
                 "capabilities": op["capabilities"],
                 "resources": op["resources"],
+                "action": op.get("action"),
+                "parameters": op.get("parameters", {}),
                 "execution_state": "PLANNED_NOT_EXECUTED",
             })
         body = {
