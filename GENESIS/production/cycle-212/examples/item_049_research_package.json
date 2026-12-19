@@ -1,0 +1,45 @@
+{
+  "project_id": "DEMO-049",
+  "package_title": "Synthetic research handoff",
+  "version": "0.1",
+  "prepared_on": "2026-01-01",
+  "prepared_by": "RESEARCH",
+  "team_member_ids": [
+    "RESEARCH",
+    "CREATIVE"
+  ],
+  "research_question": "Demonstrate the Research Package schema",
+  "scope": "Fictional placeholder",
+  "limitations": "No real research, sources, or legal review",
+  "sections": {
+    "research_question": "Schema demonstration",
+    "audience_context": "Synthetic audience profile",
+    "findings": "No factual findings; example text only",
+    "reference_library": [
+      "REF-DEMO-1"
+    ],
+    "fact_register": [
+      "CLAIM-DEMO-1"
+    ],
+    "rights_and_licenses": [
+      "RIGHTS-DEMO-1"
+    ],
+    "open_questions": [
+      "Replace all demo entries with reviewed evidence"
+    ],
+    "recommendations": "Do not use as production guidance",
+    "handoff_notes": "Verify every source and rights record before creative use"
+  },
+  "source_reference_ids": [
+    "REF-DEMO-1"
+  ],
+  "fact_claim_ids": [
+    "CLAIM-DEMO-1"
+  ],
+  "rights_record_ids": [
+    "RIGHTS-DEMO-1"
+  ],
+  "signoff": {
+    "requested": false
+  }
+}
