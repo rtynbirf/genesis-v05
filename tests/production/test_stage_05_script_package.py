@@ -46,7 +46,7 @@ class Stage05ScriptTests(unittest.TestCase):
         payload = valid_payload()
         payload["approval"]["approved"] = True
         payload["character_voice_review"]["result"] = "revise"
-        self.assertTrue(any(x["code"] in {"REVIEW_NOT_PASSED", "APPROVAL_WITH_FAILED_REVIEWS"}
+        self.assertTrue(any(x.code in {"REVIEW_NOT_PASSED", "APPROVAL_WITH_FAILED_REVIEWS"}
                             for x in validate_script_inputs(payload)))
 
     def test_unknown_scene_reference_is_rejected(self):
