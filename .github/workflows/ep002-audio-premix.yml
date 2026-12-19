@@ -1,0 +1,28 @@
+name: EP002 audio premix
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'GENESIS/production/apo-chemu/assets/audio/ep002/**'
+      - 'GENESIS/production/apo-chemu/scripts/build_ep002_audio_premix.py'
+      - '.github/workflows/ep002-audio-premix.yml'
+permissions:
+  contents: read
+  actions: write
+jobs:
+  # Render only checked-in source assets; output is an Actions artifact.
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Render EP002 260-second audio premix
+        run: python3 GENESIS/production/apo-chemu/scripts/build_ep002_audio_premix.py
+      - name: Upload audio premix
+        uses: actions/upload-artifact@v4
+        with:
+          name: EP002-audio-premix-v01
+          path: dist/EP002_audio_premix_v01.wav
+          if-no-files-found: error
+          retention-days: 30
