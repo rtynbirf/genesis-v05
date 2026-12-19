@@ -24,6 +24,7 @@
 """
 import argparse
 import json
+import hashlib
 import math
 import os
 import subprocess
@@ -1146,12 +1147,39 @@ def run_qc():
                     font=ImageFont.truetype(FONT_B, 20), fill=(255, 255, 120))
         sheet.save(qc / f"contact_sheet_{sheet_i + 1}.jpg", quality=85)
         print("[qc] контактный лист", sheet_i + 1, sheet.size)
-    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(REL / "ep001_final_mix_v1.wav"),
+    final_wav = REL / "ep001_final_mix_v1.wav"
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(final_wav),
                         "-af", "loudnorm=I=-16:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"],
-                       capture_output=True, text=True)
-    js = r.stderr[r.stderr.rindex("{"):].strip()
-    (qc / "loudness_report.json").write_text(js)
-    print("[qc] loudness:", js.replace("\n", " ")[:200])
+                       capture_output=True, text=True, check=True)
+    raw_json = r.stderr[r.stderr.rindex("{"):].strip()
+    measured = json.loads(raw_json)
+    with wave.open(str(final_wav), "rb") as wf:
+        audio_format = {"sample_rate_hz": wf.getframerate(), "channels": wf.getnchannels(),
+                        "sample_width_bytes": wf.getsampwidth(), "frames": wf.getnframes(),
+                        "duration_seconds": wf.getnframes() / wf.getframerate()}
+    digest = hashlib.sha256(final_wav.read_bytes()).hexdigest()
+    report = {
+        "schema_version": "2.0",
+        "measurement_stage": "actual_final_post_limiter_wav",
+        "measured_file": str(final_wav.relative_to(REPO)),
+        "measured_file_sha256": digest,
+        "audio_format": audio_format,
+        "targets": {"integrated_lufs": -16.0, "true_peak_dbtp_max": -1.5, "lra_lu": 11.0},
+        "final_output_measurement": {
+            "integrated_lufs": float(measured["input_i"]),
+            "true_peak_dbtp": float(measured["input_tp"]),
+            "lra_lu": float(measured["input_lra"]),
+            "threshold_lufs": float(measured["input_thresh"]),
+            "source": "loudnorm input_* measured from the exact final post-limiter WAV"
+        },
+        "loudnorm_recommendation_not_measurement": {
+            "output_i": measured.get("output_i"), "output_tp": measured.get("output_tp"),
+            "output_lra": measured.get("output_lra"), "target_offset": measured.get("target_offset")
+        },
+        "raw_ffmpeg_loudnorm_json": measured
+    }
+    (qc / "loudness_report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\\n")
+    print("[qc] post-limiter loudness:", report["final_output_measurement"], "SHA256:", digest)
     wv = load_wav(REL / "ep001_final_mix_v1.wav")
     win = SR * 2
     silent = []
