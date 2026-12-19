@@ -626,6 +626,30 @@
         "GEN-PROD-026"
       ],
       "next_item": 28
+    },
+    "28": {
+      "item_id": "GEN-PROD-028",
+      "source_title": "Создание системы контроля качества",
+      "module": "item_028_quality_control.py",
+      "entrypoint": "compile_quality_system",
+      "specification": "ITEM_028_SPEC.md",
+      "tests": "test_item_028.py",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "project_brief.json",
+        "GEN-PROD-001..027 decisions"
+      ],
+      "outputs": [
+        "Quality System Manifest"
+      ],
+      "depends_on": [
+        "GEN-PROD-020",
+        "GEN-PROD-021",
+        "GEN-PROD-025",
+        "GEN-PROD-026",
+        "GEN-PROD-027"
+      ],
+      "next_item": 29
     }
   },
   "execution_policy": {
