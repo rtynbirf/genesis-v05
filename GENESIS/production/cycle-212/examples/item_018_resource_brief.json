@@ -1,0 +1,37 @@
+{
+  "project_id": "GENESIS-PILOT-001",
+  "budget": {
+    "status": "known",
+    "amount": "125000.00",
+    "currency": "EUR"
+  },
+  "resources": [
+    {
+      "resource_id": "R-PEOPLE-001",
+      "category": "people",
+      "name": "Animation team",
+      "quantity": 4,
+      "unit": "FTE",
+      "status": "available",
+      "evidence": ["staffing-plan:v1"],
+      "available_period": "2027-Q1"
+    },
+    {
+      "resource_id": "R-HW-001",
+      "category": "hardware",
+      "name": "Render nodes",
+      "quantity": 8,
+      "unit": "nodes",
+      "status": "requested",
+      "evidence": ["procurement-request:PR-014"],
+      "available_period": "pending procurement"
+    }
+  ],
+  "assumptions": [
+    "The stated budget is a ceiling, not a cost estimate.",
+    "Requested render nodes are not treated as available until delivery is confirmed."
+  ],
+  "decision": {
+    "status": "PENDING"
+  }
+}
