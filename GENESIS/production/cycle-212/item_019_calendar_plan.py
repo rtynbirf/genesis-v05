@@ -11,6 +11,7 @@ import sys
 from datetime import date, datetime
 from pathlib import Path
 from typing import Any
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 ITEM_ID = "GEN-PROD-019"
 VERSION = "1.0.0"
@@ -87,8 +88,10 @@ def compile_calendar_plan(brief: dict[str, Any]) -> dict[str, Any]:
     if start > end:
         raise ValueError("calendar.start_date не может быть позже calendar.end_date")
     timezone = _text(calendar.get("timezone"), "calendar.timezone")
-    if not re.fullmatch(r"[A-Za-z_+-]+(?:/[A-Za-z0-9_+.-]+)*", timezone):
-        raise ValueError("calendar.timezone должен быть явно заданным IANA-подобным идентификатором")
+    try:
+        ZoneInfo(timezone)
+    except ZoneInfoNotFoundError as exc:
+        raise ValueError(f"calendar.timezone: неизвестная IANA timezone {timezone}") from exc
     working_calendar = _text(calendar.get("working_calendar"), "calendar.working_calendar")
 
     raw_tasks = brief.get("tasks", [])
@@ -156,8 +159,8 @@ def compile_calendar_plan(brief: dict[str, Any]) -> dict[str, Any]:
             if dependency == task["task_id"]:
                 raise ValueError(f"{task['task_id']}: задача не может зависеть от самой себя")
             predecessor = by_id[dependency]
-            if date.fromisoformat(task["start_date"]) < date.fromisoformat(predecessor["end_date"]):
-                raise ValueError(f"{task['task_id']}: начало раньше окончания зависимости {dependency}")
+            if date.fromisoformat(task["start_date"]) <= date.fromisoformat(predecessor["end_date"]):
+                raise ValueError(f"{task['task_id']}: начало должно быть позже окончания зависимости {dependency}")
     _check_acyclic(tasks)
 
     tasks.sort(key=lambda item: (item["start_date"], item["task_id"]))
