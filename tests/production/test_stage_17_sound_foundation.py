@@ -23,13 +23,13 @@ class Stage17Tests(unittest.TestCase):
         self.assertEqual(r["source_items"],list(range(412,425))); self.assertEqual(len(r["sha256"]),64)
     def test_acoustics_cover_all_scenes(self):
         p=payload(); p["location_acoustics"].pop("SC-02")
-        self.assertTrue(any(x.code=="SCENE_COVERAGE_MISMATCH" for x in validate_sound_inputs(p)))
+        self.assertTrue(any(x["code"]=="SCENE_COVERAGE_MISMATCH" for x in validate_sound_inputs(p)))
     def test_unknown_scene_cue_is_rejected(self):
         p=payload(); p["music_entries"]["MUS-IN"]["scene_id"]="SC-X"
-        self.assertTrue(any(x.code=="UNKNOWN_SCENE_REFERENCE" for x in validate_sound_inputs(p)))
+        self.assertTrue(any(x["code"]=="UNKNOWN_SCENE_REFERENCE" for x in validate_sound_inputs(p)))
     def test_failed_sync_blocks_approval(self):
         p=payload(); p["approval"]["approved"]=True; p["animatic_sync"]["result"]="fail"
-        self.assertTrue(any(x.code=="SYNC_FAILED" for x in validate_sound_inputs(p)))
+        self.assertTrue(any(x["code"]=="SYNC_FAILED" for x in validate_sound_inputs(p)))
     def test_upstream_evidence_required(self):
         r=build_sound_foundation_package(payload(),voice_package_sha256="bad",animatic_package_sha256="b"*64,environment_package_sha256="c"*64)
         self.assertEqual(r["status"],"NEEDS_INPUT")
