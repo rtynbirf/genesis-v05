@@ -19,10 +19,10 @@ class Stage12Tests(unittest.TestCase):
         self.assertEqual(r["source_items"],list(range(291,317))); self.assertEqual(len(r["sha256"]),64)
     def test_camera_fields_cover_all_shots(self):
         p=payload(); p["camera_path"].pop("SH-002")
-        self.assertTrue(any(x.code=="SHOT_COVERAGE_MISMATCH" and x.field=="camera_path" for x in validate_camera_inputs(p)))
+        self.assertTrue(any(x["code"]=="SHOT_COVERAGE_MISMATCH" and x.field=="camera_path" for x in validate_camera_inputs(p)))
     def test_axis_failure_blocks_approval(self):
         p=payload(); p["approval"]["approved"]=True; p["action_axis_review"]["result"]="fail"
-        self.assertTrue(any(x.code=="REVIEW_NOT_PASSED" for x in validate_camera_inputs(p)))
+        self.assertTrue(any(x["code"]=="REVIEW_NOT_PASSED" for x in validate_camera_inputs(p)))
     def test_upstream_evidence_required(self):
         r=build_camera_package(payload(),composition_package_sha256="bad",script_package_sha256="b"*64)
         self.assertEqual(r["status"],"NEEDS_INPUT")
