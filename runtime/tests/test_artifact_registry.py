@@ -1,10 +1,10 @@
 import json
-import os
 import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from artifact_registry import ArtifactRegistry
 
@@ -16,7 +16,7 @@ class ArtifactRegistryTests(unittest.TestCase):
             artifact = root / "scene.bin"
             artifact.write_bytes(b"GENESIS scene v1")
             registry = ArtifactRegistry(root / "artifacts.jsonl")
-            record = registry.register("scene-v1", artifact, "scene", "EVT-1")
+            record = registry.register("scene-v1", artifact, "scene")
             self.assertEqual(record["state"], "CREATED")
             self.assertTrue(registry.verify("scene-v1")["valid"])
 
@@ -38,7 +38,7 @@ class ArtifactRegistryTests(unittest.TestCase):
             with self.assertRaises(FileNotFoundError):
                 registry.register("missing", Path(directory) / "absent", "scene")
 
-    def test_cli_requires_real_producing_event_and_checks_link(self):
+    def test_causal_binding_survives_later_events_but_detects_history_mutation(self):
         runtime = Path(__file__).resolve().parents[1]
         cli = runtime / "genesis_runtime_cli.py"
         with tempfile.TemporaryDirectory() as directory:
@@ -49,29 +49,46 @@ class ArtifactRegistryTests(unittest.TestCase):
             artifact.write_bytes(b"scene bytes")
             common = [sys.executable, str(cli), "--ledger", str(event_ledger),
                       "--artifact-ledger", str(artifact_ledger)]
+
+            def event(event_id, context, parents=()):
+                return {
+                    "event_id": event_id, "process_id": "P-1", "operator": "EMERGE",
+                    "occurred_at": "2026-12-19T00:00:00+00:00",
+                    "subject": "scene", "cause_or_trigger": "test", "context": context,
+                    "outputs": [str(artifact)], "causal_parents": list(parents),
+                    "verification_state": "UNKNOWN"
+                }
+
             missing = subprocess.run(
                 common + ["register-artifact", "--id", "scene", "--path", str(artifact),
                           "--kind", "scene", "--event-id", "EVT-MISSING"],
                 capture_output=True, text=True)
             self.assertNotEqual(missing.returncode, 0)
-            event = {
-                "event_id": "EVT-1", "process_id": "P-1", "operator": "EMERGE",
-                "occurred_at": "2026-12-19T00:00:00+00:00", "subject": "scene",
-                "cause_or_trigger": "test", "context": "integration test",
-                "outputs": [str(artifact)], "verification_state": "UNKNOWN"
-            }
-            appended = subprocess.run(common + ["append"], input=json.dumps(event),
-                                      capture_output=True, text=True)
-            self.assertEqual(appended.returncode, 0, appended.stderr)
+
+            first = subprocess.run(common + ["append"], input=json.dumps(event("EVT-1", "origin")),
+                                   capture_output=True, text=True)
+            self.assertEqual(first.returncode, 0, first.stderr)
             registered = subprocess.run(
                 common + ["register-artifact", "--id", "scene", "--path", str(artifact),
                           "--kind", "scene", "--event-id", "EVT-1"],
                 capture_output=True, text=True)
             self.assertEqual(registered.returncode, 0, registered.stderr)
+
+            later = subprocess.run(common + ["append"], input=json.dumps(event("EVT-2", "later", ["EVT-1"])),
+                                   capture_output=True, text=True)
+            self.assertEqual(later.returncode, 0, later.stderr)
             verified = subprocess.run(common + ["verify-artifact", "--id", "scene"],
                                       capture_output=True, text=True)
             self.assertEqual(verified.returncode, 0, verified.stderr)
-            self.assertTrue(json.loads(verified.stdout)["event_link_valid"])\n            self.assertTrue(json.loads(verified.stdout)["event_graph_sha256_valid"])\n            # Keep the event ID but mutate its context: the pinned graph commitment must fail.\n            changed = dict(event, context="changed after artifact registration")\n            event_ledger.write_text(json.dumps(changed) + "\\n", encoding="utf-8")\n            rejected = subprocess.run(common + ["verify-artifact", "--id", "scene"],\n                                      capture_output=True, text=True)\n            self.assertEqual(rejected.returncode, 2)\n            self.assertFalse(json.loads(rejected.stdout)["event_graph_sha256_valid"])
+            self.assertTrue(json.loads(verified.stdout)["event_graph_sha256_valid"])
+
+            event_ledger.write_text(json.dumps(event("EVT-1", "mutated")) + "\\n"
+                                    + json.dumps(event("EVT-2", "later", ["EVT-1"])) + "\\n",
+                                    encoding="utf-8")
+            rejected = subprocess.run(common + ["verify-artifact", "--id", "scene"],
+                                      capture_output=True, text=True)
+            self.assertEqual(rejected.returncode, 2)
+            self.assertFalse(json.loads(rejected.stdout)["event_graph_sha256_valid"])
 
     def test_multiple_records_are_valid_jsonl(self):
         with tempfile.TemporaryDirectory() as directory:
