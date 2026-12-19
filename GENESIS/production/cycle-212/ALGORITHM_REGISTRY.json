@@ -604,13 +604,21 @@
       "entrypoint": "compile_material_approval_rules",
       "specification": "ITEM_027_SPEC.md",
       "tests": "test_item_027.py",
+      "example": "examples/item_027_approval_rules.json",
       "status": "IMPLEMENTED_TESTS_PENDING",
       "inputs": [
-        "project_brief.json",
-        "GEN-PROD-001..026 decisions"
+        "project_id",
+        "approval_rules_reviewed",
+        "team_member_ids (GEN-PROD-020)",
+        "policies",
+        "optional human approval"
       ],
       "outputs": [
-        "Material Approval Rulebook"
+        "Material Approval Rulebook",
+        "policy and category counts",
+        "reviewer/approver assignment counts",
+        "missing fields and approval status",
+        "approval_rules_sha256"
       ],
       "depends_on": [
         "GEN-PROD-020",
