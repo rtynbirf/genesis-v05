@@ -451,6 +451,26 @@
         "GEN-PROD-019"
       ],
       "next_item": 21
+    },
+    "21": {
+      "item_id": "GEN-PROD-021",
+      "source_title": "Определение ответственных за творческие и технические решения",
+      "module": "item_021_ownership_register.py",
+      "entrypoint": "compile_ownership_register",
+      "specification": "ITEM_021_SPEC.md",
+      "tests": "test_item_021.py",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "project_brief.json",
+        "GEN-PROD-001..020 decisions"
+      ],
+      "outputs": [
+        "Decision Ownership Register (RACI)"
+      ],
+      "depends_on": [
+        "GEN-PROD-020"
+      ],
+      "next_item": 22
     }
   },
   "execution_policy": {
