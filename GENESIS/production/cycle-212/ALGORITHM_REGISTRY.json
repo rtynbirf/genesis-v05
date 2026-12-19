@@ -155,6 +155,26 @@
         "GEN-PROD-006"
       ],
       "next_item": 8
+    },
+    "8": {
+      "item_id": "GEN-PROD-008",
+      "source_title": "Определение поджанра и сочетания жанров",
+      "module": "item_008_subgenre_classifier.py",
+      "entrypoint": "classify",
+      "specification": "ITEM_008_SPEC.md",
+      "tests": "test_item_008.py",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "project_brief.json",
+        "GEN-PROD-001..007 decisions"
+      ],
+      "outputs": [
+        "Subgenre Decision Record"
+      ],
+      "depends_on": [
+        "GEN-PROD-007"
+      ],
+      "next_item": 9
     }
   },
   "execution_policy": {
