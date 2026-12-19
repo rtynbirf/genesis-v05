@@ -78,11 +78,11 @@
     {
       "artifact_id": "ep003.screenplay",
       "path": "GENESIS/production/apo-chemu/EPISODE_003_SCREENPLAY_v1.md",
-      "git_blob_sha": "4395ead919d8009652e252d33f9d6d147e88c034",
+      "git_blob_sha": "9448f834954a2d3be42c33ba7896add1795f5942",
       "candidate_domain": "NAR-022",
       "evidence": "dramaturgical contract and causal scene order",
       "mapping_status": "CANDIDATE_NOT_CANONICAL",
-      "blob_sha": "4395ead919d8009652e252d33f9d6d147e88c034"
+      "blob_sha": "9448f834954a2d3be42c33ba7896add1795f5942"
     },
     {
       "artifact_id": "ep003.storyboard",
