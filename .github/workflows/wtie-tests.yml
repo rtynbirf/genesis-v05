@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - "GENESIS/wtie/**"
+      - "AAPS/source/emergence_narrative_registry_overlay.v0.1.0.json"
       - "GENESIS/production/apo-chemu/*_PROPOSAL.json"
       - ".github/workflows/wtie-tests.yml"
   pull_request:
