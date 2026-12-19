@@ -1,0 +1,30 @@
+{
+  "item_id": "GEN-PROD-046",
+  "title": "License compliance for media and production resources",
+  "artifacts": [
+    "item_046_license_compliance.py",
+    "ITEM_046_SPEC.md",
+    "test_item_046.py",
+    "examples/item_046_license_compliance.json",
+    "ITEM_046_EVIDENCE.json"
+  ],
+  "contract_test_count": 24,
+  "coverage": [
+    "resource/license relationship integrity",
+    "license family and status validation",
+    "permitted use and adaptation gates",
+    "commercial and redistribution gates",
+    "attribution obligations",
+    "conditional-license obligations",
+    "human approval and deterministic hash"
+  ],
+  "example_data": "synthetic placeholder only",
+  "external_license_validation": false,
+  "test_execution_status": "PENDING",
+  "limitations": [
+    "No license text retrieval or authentication",
+    "No legal interpretation or jurisdictional advice",
+    "No independent confirmation of grantor authority",
+    "Complex copyleft, synchronization, embedding and derivative-work cases require specialist review"
+  ]
+}
