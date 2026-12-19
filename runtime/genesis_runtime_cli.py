@@ -36,7 +36,7 @@ def main():
                     raise ValueError("cannot bind artifact: event ledger does not exist")
                 event_graph = EmergenceEventGraph.from_jsonl(ledger)
                 event_graph.get(args.event_id)
-            row = ArtifactRegistry(args.artifact_ledger).register(args.id, args.path, args.kind, args.event_id)
+            row = ArtifactRegistry(args.artifact_ledger).register(\n                args.id, args.path, args.kind, args.event_id,\n                event_graph.digest() if args.event_id else None)
             print(json.dumps({"registered": row}, ensure_ascii=False))
         elif args.command == "verify-artifact":
             registry = ArtifactRegistry(args.artifact_ledger)
@@ -51,7 +51,7 @@ def main():
                     result["event_link_valid"] = any(
                         event.event_id == producing_event_id for event in event_graph.events()
                     )
-                result["valid"] = result["valid"] and result["event_link_valid"]
+                result["valid"] = (result["valid"] and result["event_link_valid"]\n                                   and result.get("event_graph_sha256_valid", False))
                 if not result["valid"]:
                     result["verification_state"] = "FAIL"
             print(json.dumps(result, ensure_ascii=False))
