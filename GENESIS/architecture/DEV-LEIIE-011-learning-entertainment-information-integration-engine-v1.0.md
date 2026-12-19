@@ -86,3 +86,8 @@ Any change to audience, primary purpose, factual content, story or duration trig
 
 ## Project note
 For a child-facing science/learning animation watched with an adult, prioritize a small number of memorable concepts, concrete visual demonstrations, character-led discovery and optional adult conversation. Do not design as if the child must independently read dense on-screen text. Keep wonder and story central; make factual accuracy explicit where fantasy could mislead.
+
+
+## Cross-cutting GENESIS Emergence Narrative interface
+
+ENA (GENESIS-EMERGENCE-NARRATIVE-001) treats the work as becoming and causal transformation, not a static catalog. This engine retains its own decision ownership and supplies/consumes transformation context through the shared contract: initial conditions → trigger/difference → interaction → state transition → observable consequence → evidence. The twelve ENA verbs are non-linear operators, not a mandatory stage order. This interface does not transfer this engine's authority to ENA, silently infer its fields, or alter existing approval/gate ownership. See GENESIS/architecture/GENESIS-EMERGENCE-NARRATIVE-001.md.
