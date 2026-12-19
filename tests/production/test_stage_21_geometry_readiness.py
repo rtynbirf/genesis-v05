@@ -11,7 +11,7 @@ class Stage21Tests(unittest.TestCase):
   self.assertEqual(r["validation_issues"],[]); self.assertEqual(r["status"],"HUMAN_APPROVAL_REQUIRED"); self.assertEqual(r["source_items"],list(range(485,498)))
  def test_uv_overlap_review_failure_blocks(self):
   p=payload(); p["uv_overlap_review"]["result"]="fail"
-  self.assertTrue(any(x["code"]=="REVIEW_FAILED" for x in validate_geometry(p)))
+  self.assertTrue(any(x.code=="REVIEW_FAILED" for x in validate_geometry(p)))
  def test_lod_optional(self):
   p=payload(); p.pop("lod_assets")
   self.assertFalse(any(x.field=="lod_assets" for x in validate_geometry(p)))
