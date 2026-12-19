@@ -10,7 +10,7 @@
   ],
   "entrypoint": "compile_production_regulation",
   "test_command": "python GENESIS/production/cycle-212/test_item_022.py",
-  "test_cases": 17,
+  "test_cases": 18,
   "execution_status": "PENDING_CI",
   "acceptance_status": "IMPLEMENTED_NOT_ACCEPTED",
   "notes": [
