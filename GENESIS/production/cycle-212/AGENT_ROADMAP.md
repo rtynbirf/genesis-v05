@@ -14,18 +14,18 @@ The source catalogue contains **1,585 items overall**. This work package is expl
 
 ## 2. Parallel work allocation
 
-| Work package | Owner role | Source range | Stage | Main deliverable |
-|---|---|---:|---|---|
-| WP01 | Production architect | 001–030 | Project formation and production strategy | Project Charter + production-control contracts |
-| WP02 | Research & rights analyst | 031–050 | Research and source material | Research Package + provenance/rights register |
-| WP03 | Concept designer | 051–069 | Idea and concept | Concept Package + concept decision record |
-| WP04 | Story editor / dramaturg | 070–098 | Story and dramaturgy | Story Outline, Treatment, Story Bible |
-| WP05 | Screenwriter | 099–125 | Script development | Versioned screenplay + scene contracts |
-| WP06 | Production analyst | 126–149 | Script breakdown and production analytics | Shot List, Asset Breakdown, Production Breakdown |
-| WP07 | Director / visual development | 150–170 | Directorial concept and visual language | Visual Direction Bible + style-frame brief |
-| WP08 | Character design lead | 171–212 | Character development | Character Identity Packages + design acceptance evidence |
-| INT | Integration engineer | Cross-cutting | Engine, DAG, registry, CI, adapters | Integrated executable workflow |
-| QA | Independent test engineer | Cross-cutting | Acceptance, regression, evidence | Independent verification report |
+| Work package | Owner role | Source range | Stage | Main deliverable | Task |
+|---|---|---:|---|---|---|
+| WP01 | Production architect | 001–030 | Project formation and production strategy | Project Charter + production-control contracts | [Issue #151](https://github.com/rtynbirf/genesis-v05/issues/151) |
+| WP02 | Research & rights analyst | 031–050 | Research and source material | Research Package + provenance/rights register | [Issue #152](https://github.com/rtynbirf/genesis-v05/issues/152) |
+| WP03 | Concept designer | 051–069 | Idea and concept | Concept Package + concept decision record | [Issue #153](https://github.com/rtynbirf/genesis-v05/issues/153) |
+| WP04 | Story editor / dramaturg | 070–098 | Story and dramaturgy | Story Outline, Treatment, Story Bible | [Issue #154](https://github.com/rtynbirf/genesis-v05/issues/154) |
+| WP05 | Screenwriter | 099–125 | Script development | Versioned screenplay + scene contracts | [Issue #155](https://github.com/rtynbirf/genesis-v05/issues/155) |
+| WP06 | Production analyst | 126–149 | Script breakdown and production analytics | Shot List, Asset Breakdown, Production Breakdown | [Issue #156](https://github.com/rtynbirf/genesis-v05/issues/156) |
+| WP07 | Director / visual development | 150–170 | Directorial concept and visual language | Visual Direction Bible + style-frame brief | [Issue #157](https://github.com/rtynbirf/genesis-v05/issues/157) |
+| WP08 | Character design lead | 171–212 | Character development | Character Identity Packages + design acceptance evidence | [Issue #158](https://github.com/rtynbirf/genesis-v05/issues/158) |
+| INT | Integration engineer | Cross-cutting | Engine, DAG, registry, CI, adapters | Integrated executable workflow | [Issue #159](https://github.com/rtynbirf/genesis-v05/issues/159) |
+| QA | Independent test engineer | Cross-cutting | Acceptance, regression, evidence | Independent verification report | [Issue #160](https://github.com/rtynbirf/genesis-v05/issues/160) |
 
 Exact item titles are in the source catalogue and must be copied verbatim into each item record.
 
@@ -88,3 +88,7 @@ The current engine uses `STAGE_SIZE = 30`, which incorrectly treats every stage 
 Each agent posts only: source IDs completed/total in its WP; commit SHA and PR link; tests run and result; evidence manifest path; unresolved blockers and next action.
 
 Progress is calculated from accepted source IDs with evidence, not from files created.
+
+## 10. Dispatch status and limitation
+
+Ten concrete GitHub work issues have been created (#151–#160). They are intentionally unassigned: this connected GitHub integration can create repository artifacts and issues, but it does not expose a coding-agent execution/assignment endpoint. Therefore this setup makes work claimable and non-overlapping; it does not falsely claim that external agents have already started. Once a coding agent is available in the repository, assign one issue to one agent and let it open its isolated branch/PR under the contract above.
