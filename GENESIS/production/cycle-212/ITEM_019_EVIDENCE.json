@@ -10,7 +10,7 @@
   ],
   "entrypoint": "compile_calendar_plan",
   "test_command": "python GENESIS/production/cycle-212/test_item_019.py",
-  "test_cases": 18,
+  "test_cases": 19,
   "execution_status": "PENDING_CI",
   "acceptance_status": "IMPLEMENTED_NOT_ACCEPTED",
   "notes": [
