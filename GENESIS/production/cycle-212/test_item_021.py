@@ -90,6 +90,29 @@ class OwnershipRegisterTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             MODULE.compile_ownership_register(data)
 
+    def test_duplicate_team_member_ids_rejected(self):
+        data = brief(team_member_ids=["P-001", "P-001", "D-001"])
+        with self.assertRaises(ValueError):
+            MODULE.compile_ownership_register(data)
+
+    def test_duplicate_raci_assignment_within_role_rejected(self):
+        data = brief()
+        data["decisions"][0]["responsible"] = ["P-001", "P-001"]
+        with self.assertRaises(ValueError):
+            MODULE.compile_ownership_register(data)
+
+    def test_empty_accountable_rejected(self):
+        data = brief()
+        data["decisions"][0]["accountable"] = " "
+        with self.assertRaises(ValueError):
+            MODULE.compile_ownership_register(data)
+
+    def test_consulted_and_informed_must_be_lists(self):
+        data = brief()
+        data["decisions"][0]["consulted"] = "T-001"
+        with self.assertRaises(ValueError):
+            MODULE.compile_ownership_register(data)
+
     def test_deterministic_hash(self):
         data = brief()
         self.assertEqual(MODULE.compile_ownership_register(data)["ownership_sha256"],
