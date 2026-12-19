@@ -42,6 +42,14 @@ class ComparativeWorksTests(unittest.TestCase):
  def test_unknown_work_in_assessment_rejected(self):
   d=brief();d["assessments"][0]["work_id"]="missing"
   with self.assertRaises(ValueError):M.compile_comparative_works(d)
+ def test_assessment_evidence_must_be_declared_for_work(self):
+  d=brief();d["sources"].append({"source_id":"SRC-02","title":"Other source","source_type":"analysis","creator":"Analyst","reference":"https://example.org/other","access_status":"available","method":"Desk review","scope":"Other title","limitations":["Limited scope"]})
+  d["assessments"][0]["evidence_ids"]=["SRC-02"]
+  with self.assertRaises(ValueError):M.compile_comparative_works(d)
+ def test_restricted_source_cannot_support_assessment(self):
+  d=brief();d["sources"][0]["access_status"]="restricted"
+  d["assessments"][0]["evidence_ids"]=["SRC-01"]
+  with self.assertRaises(ValueError):M.compile_comparative_works(d)
  def test_unknown_criterion_in_assessment_rejected(self):
   d=brief();d["assessments"][0]["criterion_id"]="missing"
   with self.assertRaises(ValueError):M.compile_comparative_works(d)
