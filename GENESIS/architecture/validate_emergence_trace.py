@@ -90,11 +90,11 @@ def validate() -> list[str]:
     event_ids = [row.get("event_id") for row in event_rows]
     if len(event_ids) != len(set(event_ids)):
         errors.append("event ledger contains duplicate event_id values")
-    expected_events = {
-        (scenario.get("product_id"), operator, anchor)
-        for scenario in scenarios
-        for operator, anchor, _ in scenario.get("operators", [])
-    }
+    expected_scripts = {}
+    for scenario in scenarios:
+        for operator, anchor, _ in scenario.get("operators", []):
+            expected_scripts[(scenario.get("product_id"), operator, anchor)] = scenario.get("script")
+    expected_events = set(expected_scripts)
     actual_events = {
         (row.get("product_id"), row.get("operator"), row.get("scene_anchor"))
         for row in event_rows
@@ -102,12 +102,31 @@ def validate() -> list[str]:
     if actual_events != expected_events or len(event_rows) != len(expected_events):
         errors.append("event ledger must contain exactly one event for each scenario/operator/anchor mapping")
     for row in event_rows:
+        event_id = row.get("event_id", "<missing-event-id>")
+        key = (row.get("product_id"), row.get("operator"), row.get("scene_anchor"))
+        expected_script = expected_scripts.get(key)
+        if not expected_script:
+            errors.append(f"{event_id}: event has no matching scenario trace")
+        elif row.get("screenplay") != expected_script:
+            errors.append(f"{event_id}: screenplay does not match canonical scenario trace")
+        expected_path = f"GENESIS/production/apo-chemu/{expected_script}" if expected_script else None
+        evidence = row.get("evidence")
+        if not isinstance(evidence, list) or not any(
+            item.get("kind") == "SCREENPLAY_ANCHOR"
+            and item.get("path") == expected_path
+            and item.get("anchor") == row.get("scene_anchor")
+            for item in evidence if isinstance(item, dict)
+        ):
+            errors.append(f"{event_id}: evidence must bind the exact screenplay path and anchor")
+        for field in ("trigger", "transformation", "output", "uncertainty"):
+            if not isinstance(row.get(field), str) or not row[field].strip():
+                errors.append(f"{event_id}: missing event field {field}")
         if row.get("event_layer") != "SCENARIO_DESIGN":
-            errors.append(f"{row.get('event_id')}: event_layer must be SCENARIO_DESIGN")
+            errors.append(f"{event_id}: event_layer must be SCENARIO_DESIGN")
         if row.get("runtime_observed") is not False or row.get("production_approval") is not False:
-            errors.append(f"{row.get('event_id')}: scenario design event must not claim runtime observation or approval")
+            errors.append(f"{event_id}: scenario design event must not claim runtime observation or approval")
         if row.get("status") != "SCENARIO_TRACE_ONLY":
-            errors.append(f"{row.get('event_id')}: unexpected event status")
+            errors.append(f"{event_id}: unexpected event status")
     return errors
 
 if __name__ == "__main__":
