@@ -1,0 +1,29 @@
+{
+  "item_id": "GEN-PROD-050",
+  "title": "Research-to-creative handoff",
+  "artifacts": [
+    "item_050_creative_handoff.py",
+    "ITEM_050_SPEC.md",
+    "test_item_050.py",
+    "examples/item_050_creative_handoff.json",
+    "ITEM_050_EVIDENCE.json"
+  ],
+  "contract_test_count": 14,
+  "coverage": [
+    "required handoff metadata",
+    "recipient membership",
+    "research package linkage",
+    "creative brief and structured sections",
+    "checklist completion and warnings",
+    "dual human approval",
+    "deterministic handoff hash"
+  ],
+  "example_data": "synthetic placeholder only",
+  "external_package_resolution": false,
+  "test_execution_status": "PENDING",
+  "limitations": [
+    "No automatic retrieval or verification of GEN-PROD-049 package",
+    "No file delivery or notifications",
+    "Human approvals remain required"
+  ]
+}
