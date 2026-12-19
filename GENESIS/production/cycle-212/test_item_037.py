@@ -23,7 +23,7 @@ class Tests(unittest.TestCase):
   d=brief();d["trends"][0]["prevalence"]="widespread"
   with self.assertRaises(ValueError):M.compile_trend_dossier(d)
  def test_hypothesis_opens_analysis(self):
-  d=brief();d["trends"][0]["evidence_class"]="hypothesis";d["trends"][0]["evidence_ids"]=[]
+  d=brief();d["trends"][0]["evidence_class"]="hypothesis";d["trends"][0]["evidence_ids"]=[];d["trends"][0]["trajectory"]="unclear"
   self.assertEqual(M.compile_trend_dossier(d)["status"],"OPEN_ANALYSIS")
  def test_unavailable_source_cannot_support_trend(self):
   d=brief();d["sources"][0]["access_status"]="unavailable"
@@ -56,4 +56,20 @@ class Tests(unittest.TestCase):
   d=brief();d["decision"]={"status":"APPROVED","approved_by":"producer","approved_at":"2026-12-20"}
   with self.assertRaises(ValueError):M.compile_trend_dossier(d)
  def test_deterministic_hash(self):self.assertEqual(M.compile_trend_dossier(brief())["trend_dossier_sha256"],M.compile_trend_dossier(brief())["trend_dossier_sha256"])
+
+ def test_stable_requires_distinct_periods(self):
+  d=brief();d["sources"][1]["published_at"]="2025"
+  with self.assertRaises(ValueError):M.compile_trend_dossier(d)
+ def test_trajectory_requires_observed_evidence(self):
+  d=brief();d["trends"][0]["evidence_class"]="inferred"
+  with self.assertRaises(ValueError):M.compile_trend_dossier(d)
+ def test_inferred_keeps_analysis_open(self):
+  d=brief();d["trends"][0]["evidence_class"]="inferred"
+  self.assertEqual(M.compile_trend_dossier(d)["status"],"OPEN_ANALYSIS")
+ def test_period_comparison_must_be_explained(self):
+  d=brief();d["trends"][0]["period_comparison"]="same"
+  with self.assertRaises(ValueError):M.compile_trend_dossier(d)
+ def test_source_publication_period_required(self):
+  d=brief();d["sources"][0]["published_at"]=""
+  with self.assertRaises(ValueError):M.compile_trend_dossier(d)
 if __name__=="__main__":unittest.main()
