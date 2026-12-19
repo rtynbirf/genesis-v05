@@ -99,5 +99,27 @@ class TestWTIEProductionProfile(unittest.TestCase):
         self.assertEqual(mapping["unresolved_dimensions"]["approval"], "PROPOSAL_NOT_APPROVED")
 
 
+    def test_engine_branch_contract_matches_concrete_project_evidence(self):
+        production_root = ROOT / "GENESIS" / "production" / "apo-chemu"
+        mapping = json.loads((production_root / "WTIE_PRODUCTION_BRANCH_MAP.json").read_text(encoding="utf-8"))
+        branches = {item["branch"]: item for item in self.result["production_branches"]}
+
+        for branch in ("series_continuity", "learning_design", "deliverable_packaging"):
+            contract = mapping["branches"][branch]
+            self.assertIn(branch, branches)
+            self.assertEqual(
+                branches[branch].get("artifacts", []),
+                contract["engine_required_artifacts"],
+                f"WTIE abstract artifact contract drifted for {branch}",
+            )
+            for relpath in contract["source_artifacts"]:
+                self.assertTrue((production_root / relpath).is_file(), f"missing concrete evidence: {relpath}")
+
+        self.assertEqual(
+            branches["deliverable_packaging"]["deliverables"],
+            mapping["branches"]["deliverable_packaging"]["engine_deliverable_values"],
+        )
+
+
 if __name__ == "__main__":
     unittest.main()
