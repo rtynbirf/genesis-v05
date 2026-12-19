@@ -28,7 +28,8 @@ def _text(value: Any, field: str) -> str:
 def _strings(value: Any, field: str, *, required: bool = False) -> list[str]:
     if not isinstance(value, list) or any(not isinstance(x, str) or not x.strip() for x in value):
         raise ValueError(f"{field} должен быть списком непустых строк")
-    normalized = sorted(set(x.strip() for x in value))
+    # Preserve the source order: responsibilities may be intentionally prioritized.
+    normalized = list(dict.fromkeys(x.strip() for x in value))
     if required and not normalized:
         raise ValueError(f"{field} не может быть пустым")
     return normalized
