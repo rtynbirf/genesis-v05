@@ -126,6 +126,37 @@ class ProductionQueueTests(unittest.TestCase):
         self.assertEqual(queue.requeue_revision("A", "worker", "retry budget exhausted"),
                          Status.BLOCKED_WITH_EVIDENCE)
 
+    def test_checkpoint_round_trip_preserves_work_evidence_approval_and_event_history(self):
+        queue = ProductionQueue([WorkItem("A", 1, "Brief", "WP01")])
+        queue.start("A")
+        queue.submit("A", [proof("approved-source.json")])
+        queue.request_human_approval("A", "producer decision required")
+        checkpoint = queue.checkpoint()
+        restored = ProductionQueue.from_checkpoint(checkpoint)
+        self.assertEqual(restored.items["A"].status, Status.HUMAN_APPROVAL_REQUIRED)
+        self.assertEqual(restored.items["A"].evidence[0].artifact, "approved-source.json")
+        self.assertIn("A", restored._approval_requests)
+        self.assertTrue(restored.events.verify())
+        restored.approve_human_request("A", "producer", "approved after recovery")
+        self.assertEqual(restored.items["A"].status, Status.REVIEW)
+
+    def test_checkpoint_rejects_tampered_event_history(self):
+        queue = ProductionQueue([WorkItem("A", 1, "Brief", "WP01")])
+        queue.start("A")
+        checkpoint = queue.checkpoint()
+        checkpoint["events"][0]["payload"]["attempt"] = 99
+        with self.assertRaisesRegex(ValueError, "hash chain is invalid"):
+            ProductionQueue.from_checkpoint(checkpoint)
+
+    def test_checkpoint_rejects_missing_pending_approval_record(self):
+        queue = ProductionQueue([WorkItem("A", 1, "Brief", "WP01")])
+        queue.start("A")
+        queue.request_human_approval("A", "sign-off")
+        checkpoint = queue.checkpoint()
+        checkpoint["approval_requests"] = {}
+        with self.assertRaisesRegex(ValueError, "missing pending approval"):
+            ProductionQueue.from_checkpoint(checkpoint)
+
     def test_event_log_is_hash_chained(self):
         queue = ProductionQueue([WorkItem("A", 1, "Brief", "WP01")])
         queue.start("A")
