@@ -270,6 +270,26 @@
         "GEN-PROD-001..011"
       ],
       "next_item": 13
+    },
+    "13": {
+      "item_id": "GEN-PROD-013",
+      "source_title": "Определение количества эпизодов и сезонов, если это сериал",
+      "module": "item_013_series_plan.py",
+      "entrypoint": "classify",
+      "specification": "ITEM_013_SPEC.md",
+      "tests": "test_item_013.py",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "project_brief.json",
+        "GEN-PROD-001..012 decisions"
+      ],
+      "outputs": [
+        "Series Plan Brief"
+      ],
+      "depends_on": [
+        "GEN-PROD-001..012"
+      ],
+      "next_item": 14
     }
   },
   "execution_policy": {
