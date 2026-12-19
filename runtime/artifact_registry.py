@@ -62,7 +62,7 @@ class ArtifactRegistry:
             "recorded_at": datetime.now(timezone.utc).isoformat(),
         }
         self.ledger.parent.mkdir(parents=True, exist_ok=True)
-        with self.ledger.open("a", encoding="utf-8", newline="\\n") as stream:
+        with self.ledger.open("a", encoding="utf-8", newline="\n") as stream:
             stream.write(json.dumps(row, sort_keys=True) + "\\n")
             stream.flush()
             os.fsync(stream.fileno())
