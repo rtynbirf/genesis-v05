@@ -14,7 +14,8 @@
     "незаписанные файлы и несуществующие ролики не засчитываются",
     "готовность ядра GENESIS не смешивается с готовностью мультсериала",
     "модельные листы статуса PROPOSED каноном не являются (canon rule CHARACTER_BIBLE.md; РШ-018)",
-    "Внешние sign-off по TZ v1.2 обязательны; null не заменяется внутренним PASS."
+    "Внешние sign-off по TZ v1.2 обязательны; null не заменяется внутренним PASS.",
+    "GENESIS emergence principle v1 is a proposed cross-cutting narrative/process criterion; do not infer gate PASS or human signoff from its existence."
   ],
   "products": {
     "apo-chemu-001": {
@@ -405,5 +406,36 @@
     "released_episodes": 2,
     "calculated_from_statuses": true,
     "meaning": "gate coverage only; not percentage of completed video or release readiness"
+  },
+  "emergence_principle": {
+    "document": "GENESIS_EMERGENCE_PRINCIPLE_v1.md",
+    "version": "1.0",
+    "status": "PROPOSED",
+    "scope": [
+      "episode_brief",
+      "science_card",
+      "screenplay",
+      "storyboard",
+      "animatic",
+      "final_master",
+      "release_evidence"
+    ],
+    "verbs": [
+      "возникать",
+      "различаться",
+      "взаимодействовать",
+      "изменяться",
+      "повторяться",
+      "обнаруживать закономерность",
+      "упорядочивать",
+      "проверять",
+      "обобщать",
+      "передавать",
+      "перестраивать",
+      "порождать новое"
+    ],
+    "migration_status": "NOT_ASSESSED",
+    "does_not_change_gate_status": true,
+    "does_not_imply_human_signoff": true
   }
 }
