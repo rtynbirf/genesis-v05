@@ -90,6 +90,7 @@ def compile_project_structure(brief: dict[str, Any]) -> dict[str, Any]:
 
     entities: list[dict[str, Any]] = []
     seen_local: set[str] = set()
+    seen_local_casefold: set[str] = set()
     seen_pairs: set[tuple[str, str]] = set()
     missing: list[str] = []
     for index, raw in enumerate(raw_entities):
@@ -106,10 +107,11 @@ def compile_project_structure(brief: dict[str, Any]) -> dict[str, Any]:
         if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,63}", local_id):
             raise ValueError(f"{label}.local_id: недопустимый формат")
         pair = (entity_type, local_id)
-        if pair in seen_pairs or local_id in seen_local:
-            raise ValueError(f"Повторный local_id в проекте: {local_id}")
+        if pair in seen_pairs or local_id in seen_local or local_id.casefold() in seen_local_casefold:
+            raise ValueError(f"Повторный local_id в проекте (с учётом регистра): {local_id}")
         seen_pairs.add(pair)
         seen_local.add(local_id)
+        seen_local_casefold.add(local_id.casefold())
         name = _text(raw.get("name"), f"{label}.name")
         evidence = raw.get("evidence")
         if not isinstance(evidence, list) or any(not isinstance(x, str) or not x.strip() for x in evidence):
