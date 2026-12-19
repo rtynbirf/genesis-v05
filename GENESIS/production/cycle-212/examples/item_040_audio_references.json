@@ -64,7 +64,8 @@
       },
       "relevance_note": "Fictional placeholder for rhythmic tension and emotional pacing",
       "reviewer_id": "sound-designer-01",
-      "owner_id": "producer-01"
+      "owner_id": "producer-01",
+      "access_status": "available"
     }
   ],
   "references": [
