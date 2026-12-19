@@ -10,7 +10,7 @@ from typing import Any
 ITEM_ID="GEN-PROD-006"
 VERSION="1.0.0"
 CHANNELS={"cinema","television","youtube","streaming_service","social_network","educational_portal","owned_website","festival","physical_media","other"}
-MODELS={"exclusive","simultaneous","windowed"," on_demand".strip(),"broadcast_schedule","campaign","undecided"}
+MODELS={"exclusive","simultaneous","windowed","on_demand","broadcast_schedule","campaign","undecided"}
 @dataclass
 class DistributionDecision:
     item_id:str
@@ -23,6 +23,7 @@ class DistributionDecision:
     localization_languages:list[str]
     rights_status:str
     rationale:str|None
+    distinction_from_viewing_platform:str
     platform_alignment:dict[str,Any]
     confidence:float
     reasons:list[str]
