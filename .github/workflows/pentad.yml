@@ -1,6 +1,10 @@
 name: pentad
+# dm/ is the single canonical append-only journal on main, not a branch-local ledger.
+# Feature-branch runs must never append sidecars or move PR HEADs after checks.
 on:
   push:
+    branches:
+      - main
     paths-ignore:
       - 'dm/**'
   schedule:
@@ -10,6 +14,7 @@ permissions:
   contents: write
 jobs:
   pentad:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # был v4 — канон М-28
