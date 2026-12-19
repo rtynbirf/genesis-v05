@@ -882,6 +882,39 @@
         "GEN-PROD-035"
       ],
       "next_item": 37
+    },
+    "37": {
+      "item_id": "GEN-PROD-037",
+      "source_title": "Анализ жанровых и визуальных тенденций",
+      "module": "item_037_trend_analysis.py",
+      "entrypoint": "compile_trend_dossier",
+      "specification": "ITEM_037_SPEC.md",
+      "tests": "test_item_037.py",
+      "example": "examples/item_037_trend_analysis.json",
+      "evidence_manifest": "ITEM_037_EVIDENCE.json",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "GEN-PROD-031 Theme Research Dossier",
+        "GEN-PROD-034 Audience Research Dossier",
+        "GEN-PROD-035 Comparative Works Dossier",
+        "GEN-PROD-036 Competitive Project Intelligence Dossier",
+        "team roster",
+        "genre and visual trend sources"
+      ],
+      "outputs": [
+        "Trend Intelligence Dossier",
+        "genre and visual trend register",
+        "source-backed trend classifications",
+        "creative implications and validation questions",
+        "trend_dossier_sha256"
+      ],
+      "depends_on": [
+        "GEN-PROD-031",
+        "GEN-PROD-034",
+        "GEN-PROD-035",
+        "GEN-PROD-036"
+      ],
+      "next_item": 38
     }
   },
   "execution_policy": {
