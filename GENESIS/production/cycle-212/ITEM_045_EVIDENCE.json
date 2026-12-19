@@ -1,0 +1,29 @@
+{
+  "item_id": "GEN-PROD-045",
+  "title": "Copyright ownership and permission clearance",
+  "artifacts": [
+    "item_045_copyright_clearance.py",
+    "ITEM_045_SPEC.md",
+    "test_item_045.py",
+    "examples/item_045_copyright_clearance.json"
+  ],
+  "contract_test_count": 24,
+  "coverage": [
+    "material and rights taxonomy",
+    "rights evidence provenance and reviewer membership",
+    "permitted-use enforcement",
+    "production/publication rights gate",
+    "modification and commercial permission declarations",
+    "human approval gate",
+    "deterministic SHA-256"
+  ],
+  "example_data": "synthetic placeholders only",
+  "external_legal_validation": false,
+  "test_execution_status": "PENDING",
+  "limitations": [
+    "No legal opinion or jurisdictional analysis",
+    "No authentication of contracts or permissions",
+    "No independent determination of authorship or ownership",
+    "No external source verification"
+  ]
+}
