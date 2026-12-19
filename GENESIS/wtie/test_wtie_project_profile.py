@@ -80,5 +80,24 @@ class TestWTIEProductionProfile(unittest.TestCase):
                                 for gate in product["gates"].values()))
 
 
+    def test_wtie_branches_resolve_to_real_production_evidence(self):
+        production_root = ROOT / "GENESIS" / "production" / "apo-chemu"
+        mapping_path = production_root / "WTIE_PRODUCTION_BRANCH_MAP.json"
+        mapping = json.loads(mapping_path.read_text(encoding="utf-8"))
+        generated = {item["branch"] for item in self.result["production_branches"]}
+
+        for branch in ("series_continuity", "learning_design", "deliverable_packaging"):
+            self.assertIn(branch, generated)
+            self.assertEqual(mapping["branches"][branch]["evidence_status"], "EXISTS")
+            self.assertTrue(mapping["branches"][branch]["source_artifacts"])
+            for relpath in mapping["branches"][branch]["source_artifacts"]:
+                artifact = production_root / relpath
+                self.assertTrue(artifact.is_file(), f"{branch}: missing mapped evidence {relpath}")
+
+        # Classification uncertainty and decision authority remain explicit.
+        self.assertEqual(mapping["unresolved_dimensions"]["medium"], "UNKNOWN")
+        self.assertEqual(mapping["unresolved_dimensions"]["approval"], "PROPOSAL_NOT_APPROVED")
+
+
 if __name__ == "__main__":
     unittest.main()
