@@ -60,13 +60,13 @@ class Stage08CharacterTests(unittest.TestCase):
         payload = valid_payload()
         payload["approval"]["approved"] = True
         payload["animation_feasibility_review"]["CHAR-01"]["result"] = "revise"
-        self.assertTrue(any(x["code"] in {"REVIEW_NOT_PASSED", "APPROVAL_WITH_FAILED_REVIEWS"}
+        self.assertTrue(any(x.code in {"REVIEW_NOT_PASSED", "APPROVAL_WITH_FAILED_REVIEWS"}
                             for x in validate_character_inputs(payload)))
 
     def test_unknown_relationship_character_rejected(self):
         payload = valid_payload()
         payload["relationship_map"] = [{"character_a": "CHAR-01", "character_b": "CHAR-404", "relationship": "friend"}]
-        self.assertTrue(any(x["code"] == "UNKNOWN_CHARACTER_REFERENCE" and x.source_number == 206
+        self.assertTrue(any(x.code == "UNKNOWN_CHARACTER_REFERENCE" and x.source_number == 206
                             for x in validate_character_inputs(payload)))
 
     def test_invalid_upstream_hash_blocks_package(self):
