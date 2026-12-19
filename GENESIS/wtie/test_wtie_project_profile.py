@@ -179,5 +179,29 @@ class TestWTIEProductionProfile(unittest.TestCase):
             approve_profile(proposal, "test-authority", "TEST-DECISION-002")
 
 
+    def test_positive_confidence_requires_dimension_specific_evidence(self):
+        with self.assertRaises(WTIEError):
+            work_type_intelligence_engine({
+                "work_form": "SHORT_FILM",
+                "purpose": "ENTERTAINMENT",
+                "narrative": "LINEAR",
+                "confidence": {"work_form": 0.9},
+            })
+
+    def test_forged_ready_status_cannot_bypass_conflicts_or_unknowns(self):
+        forged = {
+            "schema": ENGINE.SCHEMA,
+            "status": "READY_FOR_APPROVAL",
+            "conflicts": [{"code": "FORGED_CONFLICT"}],
+            "critical_unknowns": [],
+        }
+        with self.assertRaises(WTIEError):
+            approve_profile(forged, "test-authority", "TEST-DECISION-003")
+
+    def test_approval_requires_canonical_proposal_schema(self):
+        with self.assertRaises(WTIEError):
+            approve_profile({"status": "READY_FOR_APPROVAL"}, "test-authority", "TEST-DECISION-004")
+
+
 if __name__ == "__main__":
     unittest.main()
