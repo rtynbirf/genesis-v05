@@ -650,6 +650,30 @@
         "GEN-PROD-027"
       ],
       "next_item": 29
+    },
+    "29": {
+      "item_id": "GEN-PROD-029",
+      "source_title": "Создание системы регистрации изменений и производственных решений",
+      "module": "item_029_change_log.py",
+      "entrypoint": "compile_change_ledger",
+      "specification": "ITEM_029_SPEC.md",
+      "tests": "test_item_029.py",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "project_brief.json",
+        "GEN-PROD-001..028 decisions"
+      ],
+      "outputs": [
+        "Change Decision Ledger"
+      ],
+      "depends_on": [
+        "GEN-PROD-020",
+        "GEN-PROD-021",
+        "GEN-PROD-025",
+        "GEN-PROD-027",
+        "GEN-PROD-028"
+      ],
+      "next_item": 30
     }
   },
   "execution_policy": {
