@@ -13,9 +13,10 @@
     "permitted-use and restricted-rights gates",
     "music and non-music source rules",
     "human approval gate",
-    "deterministic SHA-256"
+    "deterministic SHA-256",
+    "reference intended use must match source permitted-use record"
   ],
-  "test_cases": 30,
+  "test_cases": 32,
   "execution_status": "PENDING_CI",
   "acceptance_status": "IMPLEMENTED_NOT_ACCEPTED",
   "limitations": [
