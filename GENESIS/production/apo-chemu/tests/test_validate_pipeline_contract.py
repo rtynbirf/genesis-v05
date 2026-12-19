@@ -5,7 +5,7 @@ import importlib.util
 import pathlib
 import unittest
 
-VALIDATOR = pathlib.Path(__file__).with_name("validate_pipeline.py")
+VALIDATOR = pathlib.Path(__file__).resolve().parents[1] / "validate_pipeline.py"
 SPEC = importlib.util.spec_from_file_location("validate_pipeline", VALIDATOR)
 MODULE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(MODULE)
