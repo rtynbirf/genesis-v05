@@ -98,5 +98,13 @@
     "authority": "UNCHANGED",
     "mapping_to_operators": "NONE"
   },
-  "scenario_trace": "GENESIS/production/apo-chemu/GENESIS_EMERGENCE_TRACE.v1.0.json"
+  "scenario_trace": "GENESIS/production/apo-chemu/GENESIS_EMERGENCE_TRACE.v1.0.json",
+  "event_graph_runtime": "GENESIS/architecture/emergence_event_graph.py",
+  "event_graph_semantics": {
+    "append_only": true,
+    "branching": true,
+    "multi_parent_merge": true,
+    "causal_parents_must_exist": true,
+    "cross_process_transfer_requires": "TRANSMIT"
+  }
 }
