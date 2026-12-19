@@ -1,0 +1,35 @@
+{
+  "project_id": "GENESIS-PILOT-001",
+  "calendar": {
+    "start_date": "2027-01-01",
+    "end_date": "2027-06-30",
+    "timezone": "Europe/Berlin",
+    "working_calendar": "Monday-Friday; public holidays supplied separately"
+  },
+  "tasks": [
+    {
+      "task_id": "T-001",
+      "title": "Pre-production",
+      "start_date": "2027-01-05",
+      "end_date": "2027-01-20",
+      "owner": "producer",
+      "status": "planned",
+      "dependencies": [],
+      "evidence": ["approved-brief:v1"]
+    },
+    {
+      "task_id": "M-001",
+      "title": "Pre-production gate",
+      "start_date": "2027-01-21",
+      "end_date": "2027-01-21",
+      "owner": "director",
+      "status": "planned",
+      "dependencies": ["T-001"],
+      "evidence": ["gate-definition:v1"],
+      "milestone": true
+    }
+  ],
+  "decision": {
+    "status": "PENDING"
+  }
+}
