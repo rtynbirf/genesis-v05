@@ -7,6 +7,7 @@ contract; it is not a distributed multi-writer database.
 from dataclasses import asdict, dataclass
 import json
 import os
+import hashlib
 from pathlib import Path
 
 OPERATORS = {
