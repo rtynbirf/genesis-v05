@@ -782,6 +782,39 @@
         "GEN-PROD-032"
       ],
       "next_item": 34
+    },
+    "34": {
+      "item_id": "GEN-PROD-034",
+      "source_title": "Изучение целевой аудитории и её особенностей восприятия",
+      "module": "item_034_audience_research.py",
+      "entrypoint": "compile_audience_research",
+      "specification": "ITEM_034_SPEC.md",
+      "tests": "test_item_034.py",
+      "example": "examples/item_034_audience_research.json",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "GEN-PROD-003 Audience Decision Record",
+        "GEN-PROD-031 Theme Research Dossier",
+        "GEN-PROD-032 Context Study Dossier",
+        "team roster",
+        "audience segment, perception, evidence and hypothesis records"
+      ],
+      "outputs": [
+        "Audience Research Dossier",
+        "audience segments",
+        "perception profiles",
+        "evidence register",
+        "testable hypotheses",
+        "audience_research_sha256"
+      ],
+      "depends_on": [
+        "GEN-PROD-003",
+        "GEN-PROD-020",
+        "GEN-PROD-021",
+        "GEN-PROD-031",
+        "GEN-PROD-032"
+      ],
+      "next_item": 35
     }
   },
   "execution_policy": {
