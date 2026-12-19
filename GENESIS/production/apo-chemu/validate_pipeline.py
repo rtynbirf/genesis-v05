@@ -16,8 +16,9 @@
 
 Коды выхода:
   0 — все ворота всех изделий PASS (готовность к релизу);
-  1 — производство идёт: есть непройденные ворота или нарушения (рабочее состояние);
-  2 — конфигурация сломана (нет/битый pipeline.json).
+  1 — производство идёт: непройденные ворота без нарушений целостности;
+  2 — конфигурация сломана (нет/битый pipeline.json или пустой products);
+  3 — нарушения целостности/контракта: ошибки evidence, статусов или артефактов.
 """
 import json
 import sys
@@ -120,6 +121,15 @@ def validate_visual_authority(products):
                 'и проверки downstream-ассетов'
             )
     return blockers
+
+def classify_exit_code(has_integrity_errors, release_ready):
+    """Keep normal work-in-progress distinct from broken evidence/contracts."""
+    if has_integrity_errors:
+        return 3
+    if release_ready:
+        return 0
+    return 1
+
 
 
 def main():
@@ -228,12 +238,13 @@ def main():
             print('   -', item)
     else:
         print('Нарушений: 0')
-    if release_ready and not errors:
+    code = classify_exit_code(bool(errors), release_ready)
+    if code == 0:
         print('ГОТОВНОСТЬ К РЕЛИЗУ: ДА (все ворота всех изделий PASS)')
-        code = 0
+    elif code == 1:
+        print('ГОТОВНОСТЬ К РЕЛИЗУ: НЕТ (нормальное незавершённое производство; нарушений целостности нет)')
     else:
-        print('ГОТОВНОСТЬ К РЕЛИЗУ: НЕТ (производство идёт — это честное рабочее состояние)')
-        code = 1
+        print('ЦЕЛОСТНОСТЬ: FAIL (обнаружены нарушения; CI обязан завершиться ошибкой)')
     sys.exit(code)
 
 
