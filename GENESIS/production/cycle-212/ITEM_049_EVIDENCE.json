@@ -1,0 +1,28 @@
+{
+  "item_id": "GEN-PROD-049",
+  "title": "Research Package assembly and handoff",
+  "artifacts": [
+    "item_049_research_package.py",
+    "ITEM_049_SPEC.md",
+    "test_item_049.py",
+    "examples/item_049_research_package.json",
+    "ITEM_049_EVIDENCE.json"
+  ],
+  "contract_test_count": 14,
+  "coverage": [
+    "required package metadata and nine sections",
+    "reference/fact/rights traceability links",
+    "team membership and preparer validation",
+    "empty-link warnings",
+    "draft and human signoff workflow",
+    "deterministic package hash"
+  ],
+  "example_data": "synthetic placeholder only",
+  "external_research_quality_review": false,
+  "test_execution_status": "PENDING",
+  "limitations": [
+    "No assessment of research truth or quality",
+    "No automatic source/license verification",
+    "Human content review required"
+  ]
+}
