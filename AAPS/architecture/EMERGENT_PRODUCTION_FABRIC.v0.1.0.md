@@ -215,9 +215,9 @@ The pilot succeeds only if the selected route produces an accepted result, the e
 
 ## 13. GENESIS becoming law — semantic alignment
 
-GENESIS contributes a becoming-oriented semantic law to the fabric: production and narrative are expressed through observable emergence, differentiation, interaction, change, recurrence, pattern discovery, organization, verification, generalization, transmission, reconfiguration and generation.
+GENESIS contributes a becoming-oriented semantic law to the fabric. Its five foundational dynamics are **ВОЗНИКАТЬ → РАЗЛИЧАТЬСЯ → ВЗАИМОДЕЙСТВОВАТЬ → ИЗМЕНЯТЬСЯ → ПОВТОРЯТЬСЯ**. Seven secondary operations—pattern discovery, organization, verification, generalization, transmission, reconfiguration and generation—make the consequences of those dynamics intelligible, testable and extensible.
 
-These twelve operators are **not** twelve stages, a mandatory route or a replacement for the EPF graph. They describe transformations that a route may invoke, combine, repeat, parallelize or leave explicitly inapplicable. EPF remains responsible for synthesizing and recomposing candidate work graphs; GENESIS makes the intended becoming and its observable consequences explicit.
+The five dynamics are not a mandatory five-stage route, and the twelve total operators are not twelve equal primitives. They are semantic capabilities that a route may invoke, combine, repeat, parallelize or leave explicitly inapplicable. EPF remains responsible for synthesizing and recomposing candidate work graphs; GENESIS makes the intended becoming and its observable consequences explicit.
 
 The production graph must therefore preserve both:
 - **what exists now** (artifact/state references, versions and capabilities), and
