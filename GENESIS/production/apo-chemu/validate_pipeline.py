@@ -196,7 +196,24 @@ def main():
             print(f'   {gate} {GATE_NAMES[gate]}: {status}{suffix}')
             considered = considered and status in {'PASS', 'FAIL', 'BLOCKED'}
 
-    print('\n== ИТОГ ==')
+        # Human/authorized sign-off is separate from an automated PASS.
+        # If any downstream gate has started or completed, every preceding
+        # gate must carry explicit sign-off. Never infer approval from status.
+        for index, gate in enumerate(GATES[:-1]):
+            gate_item = gates.get(gate) or {}
+            downstream_started = any(
+                (gates.get(later) or {}).get('status') in {'PASS', 'FAIL', 'BLOCKED'}
+                for later in GATES[index + 1:]
+            )
+            if downstream_started and not gate_item.get('signoff'):
+                message = (
+                    f'{pid}/{gate}: отсутствует signoff, хотя последующие ворота уже начаты; '
+                    'автоматический PASS не заменяет приёмку'
+                )
+                errors.append(message)
+                print(f'   X {gate} SIGN-OFF: {message}')
+
+    print('\\n== ИТОГ ==')
     if errors:
         print(f'Нарушений: {len(errors)}')
         for item in errors:
