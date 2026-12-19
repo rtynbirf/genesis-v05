@@ -202,6 +202,34 @@
         "GEN-PROD-008"
       ],
       "next_item": 10
+    },
+    "10": {
+      "item_id": "GEN-PROD-010",
+      "source_title": "Определение эмоционального воздействия на зрителя",
+      "module": "item_010_emotional_impact.py",
+      "entrypoint": "classify",
+      "specification": "ITEM_010_SPEC.md",
+      "tests": "test_item_010.py",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "project_brief.json",
+        "GEN-PROD-001..009 decisions"
+      ],
+      "outputs": [
+        "Emotional Impact Brief"
+      ],
+      "depends_on": [
+        "GEN-PROD-001",
+        "GEN-PROD-002",
+        "GEN-PROD-003",
+        "GEN-PROD-004",
+        "GEN-PROD-005",
+        "GEN-PROD-006",
+        "GEN-PROD-007",
+        "GEN-PROD-008",
+        "GEN-PROD-009"
+      ],
+      "next_item": 11
     }
   },
   "execution_policy": {
