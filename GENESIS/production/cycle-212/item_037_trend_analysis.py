@@ -37,6 +37,8 @@ def compile_trend_dossier(b:dict)->dict:
   sid=text(s["source_id"],"source_id")
   if sid in sources: raise ValueError("duplicate source "+sid)
   if s["access_status"] not in {"available","restricted","unavailable","not_checked"}: raise ValueError("invalid source access_status")
+  for field in ("title","source_type","published_at","scope_note"):
+   text(s[field],"source "+field)
   reviewer=text(s["reviewed_by"],"reviewed_by")
   if reviewer not in team: raise ValueError("source reviewer not in team roster")
   ref=s["reference"]
@@ -59,8 +61,14 @@ def compile_trend_dossier(b:dict)->dict:
   if owner not in team: raise ValueError("trend owner not in team roster")
   limits=strings(t["limitations"],"limitations",True)
   if not limits: raise ValueError("trend limitations must be explicit")
-  if prev=="widespread" and len(ids)<3: raise ValueError("widespread trend requires at least three sources")
-  trends[tid]={**t,"trend_id":tid,"evidence_ids":sorted(ids),"limitations":limits}
+  if prev=="widespread" and len(ids)<3: raise ValueError("widespread trend requires at least three sources; representativeness remains unproven")
+  comparison=text(t["period_comparison"],"period_comparison")
+  if traj!="unclear":
+   periods={str(sources[i]["published_at"]).strip() for i in ids}
+   if ev!="observed" or len(ids)<2 or len(periods)<2:
+    raise ValueError("rising/stable/declining requires observed evidence from at least two distinct publication periods")
+   if len(comparison)<20: raise ValueError("period_comparison must explain comparability")
+  trends[tid]={**t,"trend_id":tid,"evidence_ids":sorted(ids),"limitations":limits,"period_comparison":comparison}
  missing=[]
  if not reviewed: missing.append("review_completed")
  if not sources: missing.append("sources")
@@ -72,7 +80,7 @@ def compile_trend_dossier(b:dict)->dict:
  syn={k:strings(synthesis[k],k,True) for k in keys}
  if not syn["unanswered_questions"]: missing.append("synthesis.unanswered_questions")
  questions=syn["unanswered_questions"]
- open_work=bool(questions) or any(t["evidence_class"]=="hypothesis" or t["trajectory"]=="unclear" for t in trends.values())
+ open_work=bool(questions) or any(t["evidence_class"] in {"hypothesis","inferred"} or t["trajectory"]=="unclear" for t in trends.values())
  status="NEEDS_INPUT" if missing else ("OPEN_ANALYSIS" if open_work else "READY_FOR_APPROVAL")
  decision=b.get("decision"); approval=None
  if decision is not None:
