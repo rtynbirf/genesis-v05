@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0.0",
+  "registry": "GENESIS_PRODUCTION_ALGORITHMS",
+  "source_catalog": "ПРОИЗВОДСТВО(3).txt",
+  "algorithms": {
+    "1": {
+      "item_id": "GEN-PROD-001",
+      "source_title": "Определение типа произведения",
+      "module": "item_001_format_classifier.py",
+      "entrypoint": "classify",
+      "specification": "ITEM_001_SPEC.md",
+      "tests": "test_item_001.py",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": ["project_brief.json"],
+      "outputs": ["Work Type Decision Record"],
+      "next_item": 2
+    }
+  },
+  "execution_policy": {
+    "unknown_item_handler": "BLOCK",
+    "human_approval_required": true,
+    "never_mark_done_without_evidence": true
+  }
+}
