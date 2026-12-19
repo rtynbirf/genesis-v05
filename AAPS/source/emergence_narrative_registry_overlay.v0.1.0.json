@@ -1,0 +1,914 @@
+{
+  "schema": "genesis.emergence-narrative-registry-overlay",
+  "version": "0.1.0",
+  "status": "PROPOSED_CROSS_CUTTING_SEMANTIC_OVERLAY",
+  "source_registry": "AAPS/source/production_position_registry.v0.1.0.jsonl",
+  "source_count": 1585,
+  "source_ids": {
+    "first": "SRC-POS-0001",
+    "last": "SRC-POS-1585"
+  },
+  "preservation_policy": "Exact source wording and numbering are immutable. This additive overlay does not mark any position assessed, approved, mandatory or implemented.",
+  "red_thread": [
+    "ВОЗНИКАТЬ",
+    "РАЗЛИЧАТЬСЯ",
+    "ВЗАИМОДЕЙСТВОВАТЬ",
+    "ИЗМЕНЯТЬСЯ",
+    "ПОВТОРЯТЬСЯ",
+    "ОБНАРУЖИВАТЬ_ЗАКОНОМЕРНОСТЬ",
+    "УПОРЯДОЧИВАТЬ",
+    "ПРОВЕРЯТЬ",
+    "ОБОБЩАТЬ",
+    "ПЕРЕДАВАТЬ",
+    "ПЕРЕСТРАИВАТЬ",
+    "ПОРОЖДАТЬ_НОВОЕ"
+  ],
+  "universal_contract": {
+    "narrative_unit": "causal transformation, not static description or catalog entry",
+    "required_links": [
+      "initial_conditions",
+      "trigger_or_difference",
+      "interaction",
+      "state_transition",
+      "observable_consequence",
+      "evidence",
+      "next_state_or_new_generation"
+    ],
+    "allow_parallel_alternatives": true
+  },
+  "stage_crosswalk": [
+    {
+      "source_stage": 1,
+      "first_position": 1,
+      "last_position": 30,
+      "dominant_verbs": [
+        "ВОЗНИКАТЬ",
+        "РАЗЛИЧАТЬСЯ",
+        "УПОРЯДОЧИВАТЬ"
+      ],
+      "narrative_function": "Зарождение цели и различение вариантов",
+      "assessment_status": "PROPOSED_CROSSWALK_NOT_POSITION_ASSESSMENT"
+    },
+    {
+      "source_stage": 2,
+      "first_position": 2,
+      "last_position": 50,
+      "dominant_verbs": [
+        "ОБНАРУЖИВАТЬ_ЗАКОНОМЕРНОСТЬ",
+        "ПРОВЕРЯТЬ",
+        "ОБОБЩАТЬ"
+      ],
+      "narrative_function": "Исследование превращает наблюдения в проверяемое знание",
+      "assessment_status": "PROPOSED_CROSSWALK_NOT_POSITION_ASSESSMENT"
+    },
+    {
+      "source_stage": 3,
+      "first_position": 3,
+      "last_position": 69,
+      "dominant_verbs": [
+        "ВОЗНИКАТЬ",
+        "РАЗЛИЧАТЬСЯ",
+        "ВЗАИМОДЕЙСТВОВАТЬ",
+        "ПОРОЖДАТЬ_НОВОЕ"
+      ],
+      "narrative_function": "Концепция рождается через столкновение и синтез идей",
+      "assessment_status": "PROPOSED_CROSSWALK_NOT_POSITION_ASSESSMENT"
+    },
+    {
+      "source_stage": 4,
+      "first_position": 4,
+      "last_position": 98,
+      "dominant_verbs": [
+        "ВЗАИМОДЕЙСТВОВАТЬ",
+        "ИЗМЕНЯТЬСЯ",
+        "ПОВТОРЯТЬСЯ",
+        "ОБНАРУЖИВАТЬ_ЗАКОНОМЕРНОСТЬ"
+      ],
+      "narrative_function": "История показывает причинное изменение через события",
+      "assessment_status": "PROPOSED_CROSSWALK_NOT_POSITION_ASSESSMENT"
+    },
+    {
+      "source_stage": 5,
+      "first_position": 5,
+      "last_position": 125,
+      "dominant_verbs": [
+        "УПОРЯДОЧИВАТЬ",
+        "ПРОВЕРЯТЬ",
+        "ПЕРЕСТРАИВАТЬ"
+      ],
+      "narrative_function": "Сценарий организует действия, причинность и варианты",
+      "assessment_status": "PROPOSED_CROSSWALK_NOT_POSITION_ASSESSMENT"
+    },
+    {
+      "source_stage": 6,
+      "first_position": 6,
+      "last_position": 149,
+      "dominant_verbs": [
+        "РАЗЛИЧАТЬСЯ",
+        "УПОРЯДОЧИВАТЬ",
+        "ПРОВЕРЯТЬ"
+      ],
+      "narrative_function": "Декомпозиция раскрывает структуру и проверяемые связи",
+      "assessment_status": "PROPOSED_CROSSWALK_NOT_POSITION_ASSESSMENT"
+    },
+    {
+      "source_stage": 7,
+      "first_position": 7,
+      "last_position": 170,
+      "dominant_verbs": [
+        "ВОЗНИКАТЬ",
+        "РАЗЛИЧАТЬСЯ",
+        "ВЗАИМОДЕЙСТВОВАТЬ"
+      ],
+      "narrative_function": "Режиссёрский язык рождается из взаимодействия замысла и формы",
+      "assessment_status": "PROPOSED_CROSSWALK_NOT_POSITION_ASSESSMENT"
+    },
+    {
+      "source_stage": 8,
+      "first_position": 8,
+      "last_position": 212,
+      "dominant_verbs": [
+        "ВОЗНИКАТЬ",
+        "ИЗМЕНЯТЬСЯ",
+        "ВЗАИМОДЕЙСТВОВАТЬ",
+        "ПОВТОРЯТЬСЯ"
+      ],
+      "narrative_function": "Персонаж существует через действия и трансформации",
+      "assessment_status": "PROPOSED_CROSSWALK_NOT_POSITION_ASSESSMENT"
+    },
+    {
+      "source_stage": 9,
+      "first_position": 9,
+      "last_position": 242,
+      "dominant_verbs": [
+        "ВОЗНИКАТЬ",
+        "ВЗАИМОДЕЙСТВОВАТЬ",
+        "ИЗМЕНЯТЬСЯ"
+      ],
+      "narrative_function": "Среда проявляет свойства через взаимодействие",
+      "assessment_status": "PROPOSED_CROSSWALK_NOT_POSITION_ASSESSMENT"
+    },
+    {
+      "source_stage": 10,
+      "first_position": 10,
+      "last_position": 266,
+      "dominant_verbs": [
+        "РАЗЛИЧАТЬСЯ",
+        "ВЗАИМОДЕЙСТВОВАТЬ",
+        "ПОВТОРЯТЬСЯ"
+      ],
+      "narrative_function": "Стиль различает и связывает визуальные закономерности",
+      "assessment_status": "PROPOSED_CROSSWALK_NOT_POSITION_ASSESSMENT"
+    },
+    {
+      "source_stage": 11,
+      "first_position": 11,
+      "last_position": 290,
+      "dominant_verbs": [
+        "УПОРЯДОЧИВАТЬ",
+        "ВЗАИМОДЕЙСТВОВАТЬ",
+        "ПРОВЕРЯТЬ"
+      ],
+      "narrative_function": "Композиция организует отношения элементов",
+      "assessment_status": "PROPOSED_CROSSWALK_NOT_POSITION_ASSESSMENT"
+    },
+    {
+      "source_stage": 12,
+      "first_position": 12,
+      "last_position": 316,
+      "dominant_verbs": [
+        "ИЗМЕНЯТЬСЯ",
+        "ВЗАИМОДЕЙСТВОВАТЬ",
+        "УПОРЯДОЧИВАТЬ"
+      ],
+      "narrative_function": "Камера раскрывает пространственные и временные изменения",
+      "assessment_status": "PROPOSED_CROSSWALK_NOT_POSITION_ASSESSMENT"
+    },
+    {
+      "source_stage": 13,
+      "first_position": 13,
+      "last_position": 345,
+      "dominant_verbs": [
+        "УПОРЯДОЧИВАТЬ",
+        "ВЗАИМОДЕЙСТВОВАТЬ",
+        "ПРОВЕРЯТЬ"
+      ],
+      "narrative_function": "Раскадровка проверяет последовательность действия",
+      "assessment_status": "PROPOSED_CROSSWALK_NOT_POSITION_ASSESSMENT"
+    },
+    {
+      "source_stage": 14,
+      "first_position": 14,
+      "last_position": 366,
+      "dominant_verbs": [
+        "ПОВТОРЯТЬСЯ",
+        "ИЗМЕНЯТЬСЯ",
+        "ПРОВЕРЯТЬ",
+        "ПЕРЕСТРАИВАТЬ"
+      ],
+      "narrative_function": "Аниматик проверяет ритм и пересобирает последовательность",
+      "assessment_status": "PROPOSED_CROSSWALK_NOT_POSITION_ASSESSMENT"
+    },
+    {
+      "source_stage": 15,
+      "first_position": 15,
+      "last_position": 382,
+      "dominant_verbs": [
+        "ВОЗНИКАТЬ",
+        "РАЗЛИЧАТЬСЯ",
+        "ПРОВЕРЯТЬ"
+      ],
+      "narrative_function": "Previs делает пространство и действие наблюдаемыми",
+      "assessment_status": "PROPOSED_CROSSWALK_NOT_POSITION_ASSESSMENT"
+    },
+    {
+      "source_stage": 16,
+      "first_position": 16,
+      "last_position": 411,
+      "dominant_verbs": [
+        "ВОЗНИКАТЬ",
+        "ВЗАИМОДЕЙСТВОВАТЬ",
+        "ИЗМЕНЯТЬСЯ"
+      ],
+      "narrative_function": "Голос и диалог проявляют намерения и отношения",
+      "assessment_status": "PROPOSED_CROSSWALK_NOT_POSITION_ASSESSMENT"
+    },
+    {
+      "source_stage": 17,
+      "first_position": 17,
+      "last_position": 424,
+      "dominant_verbs": [
+        "УПОРЯДОЧИВАТЬ",
+        "ВЗАИМОДЕЙСТВОВАТЬ",
+        "ПРОВЕРЯТЬ"
+      ],
+      "narrative_function": "Звуковая основа задаёт события и причинные акценты",
+      "assessment_status": "PROPOSED_CROSSWALK_NOT_POSITION_ASSESSMENT"
+    },
+    {
+      "source_stage": 18,
+      "first_position": 18,
+      "last_position": 440,
+      "dominant_verbs": [
+        "ВОЗНИКАТЬ",
+        "РАЗЛИЧАТЬСЯ",
+        "УПОРЯДОЧИВАТЬ"
+      ],
+      "narrative_function": "Ассеты получают идентичность и роль в действии",
+      "assessment_status": "PROPOSED_CROSSWALK_NOT_POSITION_ASSESSMENT"
+    },
+    {
+      "source_stage": 19,
+      "first_position": 19,
+      "last_position": 466,
+      "dominant_verbs": [
+        "ВОЗНИКАТЬ",
+        "ИЗМЕНЯТЬСЯ",
+        "ВЗАИМОДЕЙСТВОВАТЬ"
+      ],
+      "narrative_function": "Геометрия становится носителем действия",
+      "assessment_status": "PROPOSED_CROSSWALK_NOT_POSITION_ASSESSMENT"
+    },
+    {
+      "source_stage": 20,
+      "first_position": 20,
+      "last_position": 484,
+      "dominant_verbs": [
+        "ВОЗНИКАТЬ",
+        "ИЗМЕНЯТЬСЯ",
+        "ВЗАИМОДЕЙСТВОВАТЬ"
+      ],
+      "narrative_function": "2D-формы проявляются через изменение и действие",
+      "assessment_status": "PROPOSED_CROSSWALK_NOT_POSITION_ASSESSMENT"
+    },
+    {
+      "source_stage": 21,
+      "first_position": 21,
+      "last_position": 497,
+      "dominant_verbs": [
+        "УПОРЯДОЧИВАТЬ",
+        "ПРОВЕРЯТЬ"
+      ],
+      "narrative_function": "Топология обеспечивает управляемое изменение формы",
+      "assessment_status": "PROPOSED_CROSSWALK_NOT_POSITION_ASSESSMENT"
+    },
+    {
+      "source_stage": 22,
+      "first_position": 22,
+      "last_position": 521,
+      "dominant_verbs": [
+        "РАЗЛИЧАТЬСЯ",
+        "ВЗАИМОДЕЙСТВОВАТЬ",
+        "ИЗМЕНЯТЬСЯ"
+      ],
+      "narrative_function": "Материалы проявляют свойства в свете и контакте",
+      "assessment_status": "PROPOSED_CROSSWALK_NOT_POSITION_ASSESSMENT"
+    },
+    {
+      "source_stage": 23,
+      "first_position": 23,
+      "last_position": 555,
+      "dominant_verbs": [
+        "ВЗАИМОДЕЙСТВОВАТЬ",
+        "ИЗМЕНЯТЬСЯ",
+        "ПРОВЕРЯТЬ"
+      ],
+      "narrative_function": "Риг связывает намерение с возможным действием",
+      "assessment_status": "PROPOSED_CROSSWALK_NOT_POSITION_ASSESSMENT"
+    },
+    {
+      "source_stage": 24,
+      "first_position": 24,
+      "last_position": 574,
+      "dominant_verbs": [
+        "ВОЗНИКАТЬ",
+        "ВЗАИМОДЕЙСТВОВАТЬ",
+        "ИЗМЕНЯТЬСЯ"
+      ],
+      "narrative_function": "Декорация существует как среда взаимодействия",
+      "assessment_status": "PROPOSED_CROSSWALK_NOT_POSITION_ASSESSMENT"
+    },
+    {
+      "source_stage": 25,
+      "first_position": 25,
+      "last_position": 588,
+      "dominant_verbs": [
+        "ПРОВЕРЯТЬ",
+        "УПОРЯДОЧИВАТЬ"
+      ],
+      "narrative_function": "Подготовка проверяет способность персонажа действовать",
+      "assessment_status": "PROPOSED_CROSSWALK_NOT_POSITION_ASSESSMENT"
+    },
+    {
+      "source_stage": 26,
+      "first_position": 26,
+      "last_position": 607,
+      "dominant_verbs": [
+        "УПОРЯДОЧИВАТЬ",
+        "ВЗАИМОДЕЙСТВОВАТЬ",
+        "ПРОВЕРЯТЬ"
+      ],
+      "narrative_function": "Сцена объединяет сущности и отношения",
+      "assessment_status": "PROPOSED_CROSSWALK_NOT_POSITION_ASSESSMENT"
+    },
+    {
+      "source_stage": 27,
+      "first_position": 27,
+      "last_position": 628,
+      "dominant_verbs": [
+        "УПОРЯДОЧИВАТЬ",
+        "ВЗАИМОДЕЙСТВОВАТЬ",
+        "ПРОВЕРЯТЬ"
+      ],
+      "narrative_function": "Layout задаёт читаемую геометрию действия",
+      "assessment_status": "PROPOSED_CROSSWALK_NOT_POSITION_ASSESSMENT"
+    },
+    {
+      "source_stage": 28,
+      "first_position": 28,
+      "last_position": 645,
+      "dominant_verbs": [
+        "ВОЗНИКАТЬ",
+        "ВЗАИМОДЕЙСТВОВАТЬ",
+        "ИЗМЕНЯТЬСЯ"
+      ],
+      "narrative_function": "Acting раскрывает намерение через действие",
+      "assessment_status": "PROPOSED_CROSSWALK_NOT_POSITION_ASSESSMENT"
+    },
+    {
+      "source_stage": 29,
+      "first_position": 29,
+      "last_position": 668,
+      "dominant_verbs": [
+        "ВОЗНИКАТЬ",
+        "РАЗЛИЧАТЬСЯ",
+        "ИЗМЕНЯТЬСЯ"
+      ],
+      "narrative_function": "Блокинг выявляет смысловые опорные состояния",
+      "assessment_status": "PROPOSED_CROSSWALK_NOT_POSITION_ASSESSMENT"
+    },
+    {
+      "source_stage": 30,
+      "first_position": 30,
+      "last_position": 705,
+      "dominant_verbs": [
+        "ИЗМЕНЯТЬСЯ",
+        "ВЗАИМОДЕЙСТВОВАТЬ",
+        "ПОВТОРЯТЬСЯ"
+      ],
+      "narrative_function": "Анимация превращает намерение в непрерывное действие",
+      "assessment_status": "PROPOSED_CROSSWALK_NOT_POSITION_ASSESSMENT"
+    },
+    {
+      "source_stage": 31,
+      "first_position": 31,
+      "last_position": 726,
+      "dominant_verbs": [
+        "ВЗАИМОДЕЙСТВОВАТЬ",
+        "ИЗМЕНЯТЬСЯ",
+        "ПРОВЕРЯТЬ"
+      ],
+      "narrative_function": "Лицо и речь согласуют намерение с видимым",
+      "assessment_status": "PROPOSED_CROSSWALK_NOT_POSITION_ASSESSMENT"
+    },
+    {
+      "source_stage": 32,
+      "first_position": 32,
+      "last_position": 744,
+      "dominant_verbs": [
+        "ВЗАИМОДЕЙСТВОВАТЬ",
+        "ИЗМЕНЯТЬСЯ",
+        "ОБНАРУЖИВАТЬ_ЗАКОНОМЕРНОСТЬ"
+      ],
+      "narrative_function": "Контакт и реакция создают взаимную причинность",
+      "assessment_status": "PROPOSED_CROSSWALK_NOT_POSITION_ASSESSMENT"
+    },
+    {
+      "source_stage": 33,
+      "first_position": 33,
+      "last_position": 762,
+      "dominant_verbs": [
+        "ВОЗНИКАТЬ",
+        "ИЗМЕНЯТЬСЯ",
+        "ВЗАИМОДЕЙСТВОВАТЬ"
+      ],
+      "narrative_function": "Специализированное движение порождает новые события",
+      "assessment_status": "PROPOSED_CROSSWALK_NOT_POSITION_ASSESSMENT"
+    },
+    {
+      "source_stage": 34,
+      "first_position": 34,
+      "last_position": 778,
+      "dominant_verbs": [
+        "ПОВТОРЯТЬСЯ",
+        "ВЗАИМОДЕЙСТВОВАТЬ",
+        "ИЗМЕНЯТЬСЯ"
+      ],
+      "narrative_function": "Вторичное движение выявляет физические связи",
+      "assessment_status": "PROPOSED_CROSSWALK_NOT_POSITION_ASSESSMENT"
+    },
+    {
+      "source_stage": 35,
+      "first_position": 35,
+      "last_position": 804,
+      "dominant_verbs": [
+        "ПРОВЕРЯТЬ",
+        "ИЗМЕНЯТЬСЯ",
+        "ПЕРЕСТРАИВАТЬ"
+      ],
+      "narrative_function": "Полировка уточняет причинность и читаемость",
+      "assessment_status": "PROPOSED_CROSSWALK_NOT_POSITION_ASSESSMENT"
+    },
+    {
+      "source_stage": 36,
+      "first_position": 36,
+      "last_position": 832,
+      "dominant_verbs": [
+        "ВОЗНИКАТЬ",
+        "ВЗАИМОДЕЙСТВОВАТЬ",
+        "ИЗМЕНЯТЬСЯ"
+      ],
+      "narrative_function": "Симуляция порождает наблюдаемые процессы",
+      "assessment_status": "PROPOSED_CROSSWALK_NOT_POSITION_ASSESSMENT"
+    },
+    {
+      "source_stage": 37,
+      "first_position": 37,
+      "last_position": 858,
+      "dominant_verbs": [
+        "РАЗЛИЧАТЬСЯ",
+        "ВЗАИМОДЕЙСТВОВАТЬ",
+        "ИЗМЕНЯТЬСЯ"
+      ],
+      "narrative_function": "Свет раскрывает форму и изменение состояния",
+      "assessment_status": "PROPOSED_CROSSWALK_NOT_POSITION_ASSESSMENT"
+    },
+    {
+      "source_stage": 38,
+      "first_position": 38,
+      "last_position": 884,
+      "dominant_verbs": [
+        "УПОРЯДОЧИВАТЬ",
+        "ПРОВЕРЯТЬ"
+      ],
+      "narrative_function": "Подготовка рендера проверяет воспроизводимость",
+      "assessment_status": "PROPOSED_CROSSWALK_NOT_POSITION_ASSESSMENT"
+    },
+    {
+      "source_stage": 39,
+      "first_position": 39,
+      "last_position": 902,
+      "dominant_verbs": [
+        "ВОЗНИКАТЬ",
+        "ПРОВЕРЯТЬ"
+      ],
+      "narrative_function": "Рендер материализует сцену в кадры",
+      "assessment_status": "PROPOSED_CROSSWALK_NOT_POSITION_ASSESSMENT"
+    },
+    {
+      "source_stage": 40,
+      "first_position": 40,
+      "last_position": 925,
+      "dominant_verbs": [
+        "ВЗАИМОДЕЙСТВОВАТЬ",
+        "УПОРЯДОЧИВАТЬ",
+        "ИЗМЕНЯТЬСЯ"
+      ],
+      "narrative_function": "Compositing объединяет слои и отношения",
+      "assessment_status": "PROPOSED_CROSSWALK_NOT_POSITION_ASSESSMENT"
+    },
+    {
+      "source_stage": 41,
+      "first_position": 41,
+      "last_position": 943,
+      "dominant_verbs": [
+        "ИЗМЕНЯТЬСЯ",
+        "ПРОВЕРЯТЬ",
+        "ПЕРЕСТРАИВАТЬ"
+      ],
+      "narrative_function": "Постобработка уточняет восприятие",
+      "assessment_status": "PROPOSED_CROSSWALK_NOT_POSITION_ASSESSMENT"
+    },
+    {
+      "source_stage": 42,
+      "first_position": 42,
+      "last_position": 960,
+      "dominant_verbs": [
+        "ПОВТОРЯТЬСЯ",
+        "УПОРЯДОЧИВАТЬ",
+        "ИЗМЕНЯТЬСЯ"
+      ],
+      "narrative_function": "Монтаж строит смысл из повторов и изменений",
+      "assessment_status": "PROPOSED_CROSSWALK_NOT_POSITION_ASSESSMENT"
+    },
+    {
+      "source_stage": 43,
+      "first_position": 43,
+      "last_position": 984,
+      "dominant_verbs": [
+        "ВЗАИМОДЕЙСТВОВАТЬ",
+        "ИЗМЕНЯТЬСЯ",
+        "ПРОВЕРЯТЬ"
+      ],
+      "narrative_function": "Звук связывает события и пространство",
+      "assessment_status": "PROPOSED_CROSSWALK_NOT_POSITION_ASSESSMENT"
+    },
+    {
+      "source_stage": 44,
+      "first_position": 44,
+      "last_position": 1005,
+      "dominant_verbs": [
+        "ПОВТОРЯТЬСЯ",
+        "ВЗАИМОДЕЙСТВОВАТЬ",
+        "ИЗМЕНЯТЬСЯ"
+      ],
+      "narrative_function": "Музыка организует мотивы и динамику",
+      "assessment_status": "PROPOSED_CROSSWALK_NOT_POSITION_ASSESSMENT"
+    },
+    {
+      "source_stage": 45,
+      "first_position": 45,
+      "last_position": 1020,
+      "dominant_verbs": [
+        "ВЗАИМОДЕЙСТВОВАТЬ",
+        "ИЗМЕНЯТЬСЯ",
+        "ПРОВЕРЯТЬ"
+      ],
+      "narrative_function": "Диалог становится действием и реакцией",
+      "assessment_status": "PROPOSED_CROSSWALK_NOT_POSITION_ASSESSMENT"
+    },
+    {
+      "source_stage": 46,
+      "first_position": 46,
+      "last_position": 1048,
+      "dominant_verbs": [
+        "УПОРЯДОЧИВАТЬ",
+        "ВЗАИМОДЕЙСТВОВАТЬ",
+        "ПРОВЕРЯТЬ"
+      ],
+      "narrative_function": "Сведение согласует звуковые слои",
+      "assessment_status": "PROPOSED_CROSSWALK_NOT_POSITION_ASSESSMENT"
+    },
+    {
+      "source_stage": 47,
+      "first_position": 47,
+      "last_position": 1067,
+      "dominant_verbs": [
+        "ПЕРЕДАВАТЬ",
+        "УПОРЯДОЧИВАТЬ",
+        "ПРОВЕРЯТЬ"
+      ],
+      "narrative_function": "Графика передаёт информацию в контексте сцены",
+      "assessment_status": "PROPOSED_CROSSWALK_NOT_POSITION_ASSESSMENT"
+    },
+    {
+      "source_stage": 48,
+      "first_position": 48,
+      "last_position": 1085,
+      "dominant_verbs": [
+        "УПОРЯДОЧИВАТЬ",
+        "ВЗАИМОДЕЙСТВОВАТЬ",
+        "ПРОВЕРЯТЬ"
+      ],
+      "narrative_function": "Сборка проверяет целостность аудиовизуального события",
+      "assessment_status": "PROPOSED_CROSSWALK_NOT_POSITION_ASSESSMENT"
+    },
+    {
+      "source_stage": 49,
+      "first_position": 49,
+      "last_position": 1112,
+      "dominant_verbs": [
+        "РАЗЛИЧАТЬСЯ",
+        "ПРОВЕРЯТЬ",
+        "ПЕРЕСТРАИВАТЬ"
+      ],
+      "narrative_function": "Художественный контроль выявляет смысловые дефекты",
+      "assessment_status": "PROPOSED_CROSSWALK_NOT_POSITION_ASSESSMENT"
+    },
+    {
+      "source_stage": 50,
+      "first_position": 50,
+      "last_position": 1136,
+      "dominant_verbs": [
+        "РАЗЛИЧАТЬСЯ",
+        "ПРОВЕРЯТЬ",
+        "ПЕРЕСТРАИВАТЬ"
+      ],
+      "narrative_function": "Контроль изображения выявляет несоответствия",
+      "assessment_status": "PROPOSED_CROSSWALK_NOT_POSITION_ASSESSMENT"
+    },
+    {
+      "source_stage": 51,
+      "first_position": 51,
+      "last_position": 1156,
+      "dominant_verbs": [
+        "РАЗЛИЧАТЬСЯ",
+        "ПРОВЕРЯТЬ",
+        "ПЕРЕСТРАИВАТЬ"
+      ],
+      "narrative_function": "Контроль звука выявляет несоответствия",
+      "assessment_status": "PROPOSED_CROSSWALK_NOT_POSITION_ASSESSMENT"
+    },
+    {
+      "source_stage": 52,
+      "first_position": 52,
+      "last_position": 1182,
+      "dominant_verbs": [
+        "ПОВТОРЯТЬСЯ",
+        "ПРОВЕРЯТЬ",
+        "ОБОБЩАТЬ"
+      ],
+      "narrative_function": "Автотесты повторяют проверки и обобщают результаты",
+      "assessment_status": "PROPOSED_CROSSWALK_NOT_POSITION_ASSESSMENT"
+    },
+    {
+      "source_stage": 53,
+      "first_position": 53,
+      "last_position": 1203,
+      "dominant_verbs": [
+        "ПОВТОРЯТЬСЯ",
+        "ОБНАРУЖИВАТЬ_ЗАКОНОМЕРНОСТЬ",
+        "ПРОВЕРЯТЬ"
+      ],
+      "narrative_function": "Контроль непрерывности выявляет нарушения закономерностей",
+      "assessment_status": "PROPOSED_CROSSWALK_NOT_POSITION_ASSESSMENT"
+    },
+    {
+      "source_stage": 54,
+      "first_position": 54,
+      "last_position": 1218,
+      "dominant_verbs": [
+        "РАЗЛИЧАТЬСЯ",
+        "ПРОВЕРЯТЬ",
+        "ПЕРЕДАВАТЬ"
+      ],
+      "narrative_function": "Проверка сопоставляет опыт и контекст аудитории",
+      "assessment_status": "PROPOSED_CROSSWALK_NOT_POSITION_ASSESSMENT"
+    },
+    {
+      "source_stage": 55,
+      "first_position": 55,
+      "last_position": 1236,
+      "dominant_verbs": [
+        "ИЗМЕНЯТЬСЯ",
+        "ПЕРЕСТРАИВАТЬ",
+        "ПРОВЕРЯТЬ"
+      ],
+      "narrative_function": "Исправление меняет артефакт и запускает повторную проверку",
+      "assessment_status": "PROPOSED_CROSSWALK_NOT_POSITION_ASSESSMENT"
+    },
+    {
+      "source_stage": 56,
+      "first_position": 56,
+      "last_position": 1254,
+      "dominant_verbs": [
+        "ОБОБЩАТЬ",
+        "ПРОВЕРЯТЬ",
+        "ПЕРЕДАВАТЬ"
+      ],
+      "narrative_function": "Приёмка фиксирует целостный результат",
+      "assessment_status": "PROPOSED_CROSSWALK_NOT_POSITION_ASSESSMENT"
+    },
+    {
+      "source_stage": 57,
+      "first_position": 57,
+      "last_position": 1276,
+      "dominant_verbs": [
+        "УПОРЯДОЧИВАТЬ",
+        "ПРОВЕРЯТЬ",
+        "ПЕРЕДАВАТЬ"
+      ],
+      "narrative_function": "Кодирование формирует воспроизводимый мастер",
+      "assessment_status": "PROPOSED_CROSSWALK_NOT_POSITION_ASSESSMENT"
+    },
+    {
+      "source_stage": 58,
+      "first_position": 58,
+      "last_position": 1290,
+      "dominant_verbs": [
+        "РАЗЛИЧАТЬСЯ",
+        "ИЗМЕНЯТЬСЯ",
+        "ПЕРЕДАВАТЬ"
+      ],
+      "narrative_function": "Локализация адаптирует смысл к контексту",
+      "assessment_status": "PROPOSED_CROSSWALK_NOT_POSITION_ASSESSMENT"
+    },
+    {
+      "source_stage": 59,
+      "first_position": 59,
+      "last_position": 1308,
+      "dominant_verbs": [
+        "ВОЗНИКАТЬ",
+        "ПЕРЕДАВАТЬ",
+        "РАЗЛИЧАТЬСЯ"
+      ],
+      "narrative_function": "Промоматериалы создают разные входы в произведение",
+      "assessment_status": "PROPOSED_CROSSWALK_NOT_POSITION_ASSESSMENT"
+    },
+    {
+      "source_stage": 60,
+      "first_position": 60,
+      "last_position": 1330,
+      "dominant_verbs": [
+        "УПОРЯДОЧИВАТЬ",
+        "ПРОВЕРЯТЬ",
+        "ПЕРЕДАВАТЬ"
+      ],
+      "narrative_function": "Подготовка публикации проверяет комплектность передачи",
+      "assessment_status": "PROPOSED_CROSSWALK_NOT_POSITION_ASSESSMENT"
+    },
+    {
+      "source_stage": 61,
+      "first_position": 61,
+      "last_position": 1346,
+      "dominant_verbs": [
+        "ПЕРЕДАВАТЬ",
+        "ВЗАИМОДЕЙСТВОВАТЬ",
+        "ПРОВЕРЯТЬ"
+      ],
+      "narrative_function": "Публикация передаёт произведение аудитории",
+      "assessment_status": "PROPOSED_CROSSWALK_NOT_POSITION_ASSESSMENT"
+    },
+    {
+      "source_stage": 62,
+      "first_position": 62,
+      "last_position": 1362,
+      "dominant_verbs": [
+        "ОБНАРУЖИВАТЬ_ЗАКОНОМЕРНОСТЬ",
+        "ПРОВЕРЯТЬ",
+        "ИЗМЕНЯТЬСЯ"
+      ],
+      "narrative_function": "Мониторинг обнаруживает последствия и новые сигналы",
+      "assessment_status": "PROPOSED_CROSSWALK_NOT_POSITION_ASSESSMENT"
+    },
+    {
+      "source_stage": 63,
+      "first_position": 63,
+      "last_position": 1387,
+      "dominant_verbs": [
+        "ПОВТОРЯТЬСЯ",
+        "УПОРЯДОЧИВАТЬ",
+        "ПЕРЕДАВАТЬ"
+      ],
+      "narrative_function": "Архив сохраняет воспроизводимую историю возникновения",
+      "assessment_status": "PROPOSED_CROSSWALK_NOT_POSITION_ASSESSMENT"
+    },
+    {
+      "source_stage": 64,
+      "first_position": 64,
+      "last_position": 1411,
+      "dominant_verbs": [
+        "ОБНАРУЖИВАТЬ_ЗАКОНОМЕРНОСТЬ",
+        "ОБОБЩАТЬ",
+        "ПЕРЕСТРАИВАТЬ"
+      ],
+      "narrative_function": "Ретроспектива превращает опыт в улучшение системы",
+      "assessment_status": "PROPOSED_CROSSWALK_NOT_POSITION_ASSESSMENT"
+    },
+    {
+      "source_stage": 65,
+      "first_position": 65,
+      "last_position": 1440,
+      "dominant_verbs": [
+        "ВОЗНИКАТЬ",
+        "ИЗМЕНЯТЬСЯ",
+        "ВЗАИМОДЕЙСТВОВАТЬ"
+      ],
+      "narrative_function": "2D-производство формирует движение преобразованиями",
+      "assessment_status": "PROPOSED_CROSSWALK_NOT_POSITION_ASSESSMENT"
+    },
+    {
+      "source_stage": 66,
+      "first_position": 66,
+      "last_position": 1462,
+      "dominant_verbs": [
+        "ВОЗНИКАТЬ",
+        "ИЗМЕНЯТЬСЯ",
+        "ВЗАИМОДЕЙСТВОВАТЬ"
+      ],
+      "narrative_function": "Stop-motion материализует движение из состояний",
+      "assessment_status": "PROPOSED_CROSSWALK_NOT_POSITION_ASSESSMENT"
+    },
+    {
+      "source_stage": 67,
+      "first_position": 67,
+      "last_position": 1480,
+      "dominant_verbs": [
+        "ВЗАИМОДЕЙСТВОВАТЬ",
+        "РАЗЛИЧАТЬСЯ",
+        "ПОРОЖДАТЬ_НОВОЕ"
+      ],
+      "narrative_function": "Гибридная технология соединяет разные способы создания образа",
+      "assessment_status": "PROPOSED_CROSSWALK_NOT_POSITION_ASSESSMENT"
+    },
+    {
+      "source_stage": 68,
+      "first_position": 68,
+      "last_position": 1499,
+      "dominant_verbs": [
+        "ВОЗНИКАТЬ",
+        "ВЗАИМОДЕЙСТВОВАТЬ",
+        "ИЗМЕНЯТЬСЯ"
+      ],
+      "narrative_function": "VFX порождает и связывает визуальные события",
+      "assessment_status": "PROPOSED_CROSSWALK_NOT_POSITION_ASSESSMENT"
+    },
+    {
+      "source_stage": 69,
+      "first_position": 69,
+      "last_position": 1520,
+      "dominant_verbs": [
+        "ПРОВЕРЯТЬ",
+        "УПОРЯДОЧИВАТЬ",
+        "ПЕРЕСТРАИВАТЬ"
+      ],
+      "narrative_function": "Техническое сопровождение обеспечивает непрерывность и восстановление",
+      "assessment_status": "PROPOSED_CROSSWALK_NOT_POSITION_ASSESSMENT"
+    },
+    {
+      "source_stage": 70,
+      "first_position": 70,
+      "last_position": 1546,
+      "dominant_verbs": [
+        "ВЗАИМОДЕЙСТВОВАТЬ",
+        "УПОРЯДОЧИВАТЬ",
+        "ПЕРЕСТРАИВАТЬ"
+      ],
+      "narrative_function": "Управление координирует взаимодействия, а не навязывает линейную цепь",
+      "assessment_status": "PROPOSED_CROSSWALK_NOT_POSITION_ASSESSMENT"
+    },
+    {
+      "source_stage": 71,
+      "first_position": 71,
+      "last_position": 1560,
+      "dominant_verbs": [
+        "РАЗЛИЧАТЬСЯ",
+        "ПРОВЕРЯТЬ",
+        "ПЕРЕДАВАТЬ"
+      ],
+      "narrative_function": "IP проверяет права передачи и использования",
+      "assessment_status": "PROPOSED_CROSSWALK_NOT_POSITION_ASSESSMENT"
+    }
+  ],
+  "cross_cutting": {
+    "first_position": 1561,
+    "last_position": 1585,
+    "dominant_verbs": [
+      "ВОЗНИКАТЬ",
+      "РАЗЛИЧАТЬСЯ",
+      "ВЗАИМОДЕЙСТВОВАТЬ",
+      "ИЗМЕНЯТЬСЯ",
+      "ПОВТОРЯТЬСЯ",
+      "ОБНАРУЖИВАТЬ_ЗАКОНОМЕРНОСТЬ",
+      "УПОРЯДОЧИВАТЬ",
+      "ПРОВЕРЯТЬ",
+      "ОБОБЩАТЬ",
+      "ПЕРЕДАВАТЬ",
+      "ПЕРЕСТРАИВАТЬ",
+      "ПОРОЖДАТЬ_НОВОЕ"
+    ],
+    "narrative_function": "Cross-cutting processes participate in emergence and may trigger, constrain, validate, preserve, transmit or restructure any domain.",
+    "assessment_status": "PROPOSED_CROSSWALK_NOT_POSITION_ASSESSMENT"
+  },
+  "coverage_rule": "All 1,585 source positions resolve by source-number range to a proposed stage or cross-cutting lens. Coverage is not individual semantic assessment."
+}

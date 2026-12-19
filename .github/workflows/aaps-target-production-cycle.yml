@@ -1,0 +1,68 @@
+name: AAPS target production cycle blueprint validation
+
+on:
+  pull_request:
+    paths:
+      - "AAPS/architecture/validate_review_candidate_register.py"
+      - "AAPS/architecture/validate_review_assessment_ledger.py"
+      - "AAPS/architecture/test_review_assessment_ledger.py"
+      - "AAPS/research/review_assessment_ledger.v0.1.0.jsonl"
+      - "AAPS/architecture/test_review_candidate_register.py"
+      - "AAPS/research/review_candidate_register.v0.1.0.jsonl"
+      - "AAPS/research/review_candidate_register.v0.1.0.manifest.json"
+      - "AAPS/architecture/target_production_cycle.v0.1.0.*"
+      - "AAPS/architecture/target_production_cycle.schema.v0.1.0.json"
+      - "AAPS/architecture/validate_target_production_cycle.py"
+      - "AAPS/architecture/test_validate_target_production_cycle.py"
+      - "AAPS/architecture/validate_source_position_registry.py"
+      - "AAPS/architecture/test_source_position_registry.py"
+      - "AAPS/source/production_position_registry.v0.1.0.jsonl"
+      - "AAPS/source/production_position_registry.v0.1.0.manifest.json"
+      - "AAPS/source/production_position_assessment_ledger.v0.1.0.jsonl"
+      - "AAPS/architecture/source_position_assessment.schema.v0.1.0.json"
+      - "AAPS/architecture/validate_source_position_assessment_ledger.py"
+      - "AAPS/architecture/test_source_position_assessment_ledger.py"
+      - "AAPS/registry/aaps_cycle_registry_reconstruction.v0.1.0.json"
+      - ".github/workflows/aaps-target-production-cycle.yml"
+  push:
+    paths:
+      - "AAPS/architecture/validate_review_candidate_register.py"
+      - "AAPS/architecture/test_review_candidate_register.py"
+      - "AAPS/research/review_candidate_register.v0.1.0.jsonl"
+      - "AAPS/research/review_candidate_register.v0.1.0.manifest.json"
+      - "AAPS/architecture/validate_source_position_registry.py"
+      - "AAPS/architecture/test_source_position_registry.py"
+      - "AAPS/source/production_position_registry.v0.1.0.jsonl"
+      - "AAPS/source/production_position_registry.v0.1.0.manifest.json"
+      - "AAPS/architecture/EMERGENT_PRODUCTION_FABRIC.v0.1.0.md"
+      - "AAPS/architecture/target_production_cycle.v0.1.0.*"
+      - "AAPS/architecture/validate_target_production_cycle.py"
+      - "AAPS/architecture/test_validate_target_production_cycle.py"
+      - "AAPS/registry/aaps_cycle_registry_reconstruction.v0.1.0.json"
+      - ".github/workflows/aaps-target-production-cycle.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-target-blueprint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.11"
+      - name: Validate source preservation and non-executable authority
+        run: python AAPS/architecture/validate_target_production_cycle.py
+      - name: Validate all 1,585 source positions against immutable source
+        run: python AAPS/architecture/validate_source_position_registry.py
+      - name: Validate semantic assessment of source positions
+        run: python AAPS/architecture/validate_source_position_assessment_ledger.py
+      - name: Validate enumerated critique and recommendation occurrences
+        run: python AAPS/architecture/validate_review_candidate_register.py
+      - name: Validate semantic assessment ledger and source references
+        run: python AAPS/architecture/validate_review_assessment_ledger.py
+      - name: Run blueprint, source and review regression tests
+        working-directory: AAPS/architecture
+        run: python -m unittest test_validate_target_production_cycle test_source_position_registry test_review_candidate_register test_review_assessment_ledger test_source_position_assessment_ledger -v

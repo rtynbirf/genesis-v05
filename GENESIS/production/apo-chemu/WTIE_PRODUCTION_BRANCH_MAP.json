@@ -1,0 +1,66 @@
+{
+  "schema": "GENESIS-WTIE-PRODUCTION-BRANCH-MAP-1.0",
+  "project_id": "apo-chemu",
+  "engine": "../../../work_type_intelligence_engine.py",
+  "policy": "Maps WTIE capability branches to existing production evidence. This is a traceability map, not approval of the project profile and not a claim that every optional artifact is complete.",
+  "branches": {
+    "series_continuity": {
+      "trigger": "work_form=SERIES",
+      "evidence_status": "EXISTS",
+      "source_artifacts": [
+        "PRODUCTION_PIPELINE.json",
+        "episodes/apo-chemu-001.json",
+        "episodes/apo-chemu-002.json",
+        "episodes/apo-chemu-003.json",
+        "CHARACTER_BIBLE.md"
+      ],
+      "interpretation": "Series and episode structure plus shared character canon are evidenced by the live project.",
+      "engine_required_artifacts": [
+        "SERIES_BIBLE",
+        "EPISODE_OUTLINES",
+        "CHARACTER_ARCS"
+      ]
+    },
+    "learning_design": {
+      "trigger": "purpose contains EDUCATION or EDUTAINMENT",
+      "evidence_status": "EXISTS",
+      "source_artifacts": [
+        "EPISODE_001_SCIENCE_CARD_v2.md",
+        "EPISODE_003_SCIENCE_CARD.md",
+        "EPISODE_001_SCREENPLAY_v2.md",
+        "PILOT_001_SCIENCE_SAFETY_REVIEW.md"
+      ],
+      "interpretation": "Learning intent is supported by science cards, screenplay explanation and science/safety review; this map does not claim measured learning outcomes.",
+      "engine_required_artifacts": [
+        "LEARNING_OBJECTIVES",
+        "LEARNING_REVIEW"
+      ]
+    },
+    "deliverable_packaging": {
+      "trigger": "deliverables are declared",
+      "evidence_status": "EXISTS",
+      "source_artifacts": [
+        "PILOT_001_RELEASE_MANIFEST.json",
+        "assets/release/ep001/SHA256SUMS_release.txt",
+        "assets/release/ep001/ep001_master_16x9_v1.mp4",
+        "assets/release/ep001/ep001_shorts_9x16_full_v1.mp4",
+        "assets/release/ep001/ep001_captions_ru_v1.srt",
+        "assets/release/ep001/ep001_thumb_1280x720_v1.jpg"
+      ],
+      "interpretation": "Release evidence demonstrates master, vertical derivative, captions and thumbnail. It does not imply publication action was performed by this map.",
+      "engine_required_artifacts": [],
+      "engine_deliverable_values": [
+        "MAIN_RELEASE",
+        "VERTICAL_CUT",
+        "ACCESSIBILITY_VERSION"
+      ]
+    }
+  },
+  "unresolved_dimensions": {
+    "medium": "UNKNOWN",
+    "runtime_seconds": "UNKNOWN",
+    "season_count": "UNKNOWN",
+    "approval": "PROPOSAL_NOT_APPROVED"
+  },
+  "contract_policy": "engine_required_artifacts are WTIE abstract capability contracts; source_artifacts are the concrete existing project evidence. The test asserts both layers independently."
+}

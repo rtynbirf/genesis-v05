@@ -1,0 +1,42 @@
+name: WTIE project profile validation
+
+on:
+  push:
+    paths:
+      - "GENESIS/wtie/genesis_wtie.py"
+      - "GENESIS/wtie/test_genesis_wtie.py"
+      - "GENESIS/wtie/test_project_proposals.py"
+      - "GENESIS/production/apo-chemu/WORK_TYPE_PROFILE.json"
+      - "GENESIS/production/apo-chemu/PURPOSE_CHARTER_PROPOSAL.json"
+      - "GENESIS/production/apo-chemu/AUDIENCE_PROFILE_PROPOSAL.json"
+      - ".github/workflows/wtie-project-profile-validation.yml"
+  pull_request:
+    paths:
+      - "GENESIS/wtie/genesis_wtie.py"
+      - "GENESIS/wtie/test_genesis_wtie.py"
+      - "GENESIS/wtie/test_project_proposals.py"
+      - "GENESIS/production/apo-chemu/WORK_TYPE_PROFILE.json"
+      - "GENESIS/production/apo-chemu/PURPOSE_CHARTER_PROPOSAL.json"
+      - "GENESIS/production/apo-chemu/AUDIENCE_PROFILE_PROPOSAL.json"
+      - ".github/workflows/wtie-project-profile-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-profile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile WTIE and pipeline validator
+        run: |
+          python -m py_compile work_type_intelligence_engine.py
+          python -m py_compile GENESIS/wtie/genesis_wtie.py
+          python -m py_compile GENESIS/production/apo-chemu/validate_pipeline.py
+      - name: Run WTIE and project proposal tests
+        working-directory: GENESIS/wtie
+        run: python -m unittest -v test_genesis_wtie.py test_project_proposals.py

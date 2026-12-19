@@ -1,0 +1,91 @@
+{
+  "schema": "GENESIS-WTIE-PROJECT-PROFILE-1.0",
+  "engine_id": "DEV-WTIE-001",
+  "source_position": "Part I → Stage 1 → Position 1",
+  "project_id": "apo-chemu",
+  "decision_state": "PROPOSAL_NOT_APPROVED",
+  "brief": {
+    "work_form": "SERIES",
+    "purpose": [
+      "EDUCATION"
+    ],
+    "narrative": "EPISODIC",
+    "medium": "UNKNOWN",
+    "distribution": [
+      "WEB"
+    ],
+    "deliverables": [
+      "MAIN_RELEASE",
+      "VERTICAL_CUT",
+      "ACCESSIBILITY_VERSION"
+    ]
+  },
+  "evidence": {
+    "work_form": [
+      {
+        "source": "GENESIS/production/apo-chemu/PRODUCTION_PIPELINE.json",
+        "claim": "The production pipeline tracks multiple named episodes under one series product."
+      }
+    ],
+    "purpose": [
+      {
+        "source": "GENESIS/production/apo-chemu/EPISODE_001_SCIENCE_CARD_v2.md",
+        "claim": "The episode is built around sourced science claims and an explicit learning explanation."
+      },
+      {
+        "source": "GENESIS/production/apo-chemu/episodes/apo-chemu-001.json",
+        "claim": "The episode contains a scientific core question, claims, sources and boundaries."
+      }
+    ],
+    "narrative": [
+      {
+        "source": "GENESIS/production/apo-chemu/PRODUCTION_PIPELINE.json",
+        "claim": "Separate episode products are tracked as apo-chemu-001, apo-chemu-002 and apo-chemu-003."
+      }
+    ],
+    "medium": [],
+    "distribution": [
+      {
+        "source": "GENESIS/production/apo-chemu/PRODUCTION_PIPELINE.json",
+        "claim": "The G7 note records YouTube as the publication platform."
+      }
+    ],
+    "deliverables": [
+      {
+        "source": "GENESIS/production/apo-chemu/PRODUCTION_PIPELINE.json",
+        "claim": "The G7 release evidence lists the master, vertical derivatives, subtitles and release manifest."
+      }
+    ]
+  },
+  "confidence": {
+    "work_form": 0.98,
+    "purpose": 0.96,
+    "narrative": 0.95,
+    "medium": 0,
+    "distribution": 0.9,
+    "deliverables": 0.95
+  },
+  "expected_classification": {
+    "work_form": [
+      "SERIES"
+    ],
+    "purpose": [
+      "EDUCATION"
+    ],
+    "narrative": [
+      "EPISODIC"
+    ],
+    "medium": [
+      "UNKNOWN"
+    ],
+    "distribution": [
+      "WEB"
+    ],
+    "deliverables": [
+      "MAIN_RELEASE",
+      "VERTICAL_CUT",
+      "ACCESSIBILITY_VERSION"
+    ]
+  },
+  "note": "Season count and production medium are not established by the cited evidence and remain UNKNOWN/not added to the hierarchy."
+}
