@@ -31,10 +31,29 @@ def main():
     ledger = Path(args.ledger)
     try:
         if args.command == "register-artifact":
+            if args.event_id:
+                if not ledger.is_file():
+                    raise ValueError("cannot bind artifact: event ledger does not exist")
+                event_graph = EmergenceEventGraph.from_jsonl(ledger)
+                event_graph.get(args.event_id)
             row = ArtifactRegistry(args.artifact_ledger).register(args.id, args.path, args.kind, args.event_id)
             print(json.dumps({"registered": row}, ensure_ascii=False))
         elif args.command == "verify-artifact":
-            result = ArtifactRegistry(args.artifact_ledger).verify(args.id)
+            registry = ArtifactRegistry(args.artifact_ledger)
+            result = registry.verify(args.id)
+            records = [row for row in registry.records() if row["artifact_id"] == args.id]
+            producing_event_id = records[-1].get("producing_event_id")
+            if producing_event_id:
+                if not ledger.is_file():
+                    result["event_link_valid"] = False
+                else:
+                    event_graph = EmergenceEventGraph.from_jsonl(ledger)
+                    result["event_link_valid"] = any(
+                        event.event_id == producing_event_id for event in event_graph.events()
+                    )
+                result["valid"] = result["valid"] and result["event_link_valid"]
+                if not result["valid"]:
+                    result["verification_state"] = "FAIL"
             print(json.dumps(result, ensure_ascii=False))
             return 0 if result["valid"] else 2
         elif args.command == "list-artifacts":
