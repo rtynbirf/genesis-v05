@@ -675,6 +675,32 @@
         "GEN-PROD-028"
       ],
       "next_item": 30
+    },
+    "30": {
+      "item_id": "GEN-PROD-030",
+      "source_title": "Формирование критериев завершения проекта и приёмки результата",
+      "module": "item_030_acceptance_criteria.py",
+      "entrypoint": "compile_acceptance_manifest",
+      "specification": "ITEM_030_SPEC.md",
+      "tests": "test_item_030.py",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "project_brief.json",
+        "GEN-PROD-001..029 decisions"
+      ],
+      "outputs": [
+        "Completion & Acceptance Manifest"
+      ],
+      "depends_on": [
+        "GEN-PROD-020",
+        "GEN-PROD-021",
+        "GEN-PROD-025",
+        "GEN-PROD-026",
+        "GEN-PROD-027",
+        "GEN-PROD-028",
+        "GEN-PROD-029"
+      ],
+      "next_item": 31
     }
   },
   "execution_policy": {
