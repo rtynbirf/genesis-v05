@@ -1,0 +1,114 @@
+{
+  "project_id": "GENESIS-COMPARISON-PILOT",
+  "comparison_reviewed": true,
+  "team_member_ids": [
+    "researcher-01",
+    "producer-01"
+  ],
+  "comparison_scope": {
+    "target_work_description": "A short animated mystery for digital release.",
+    "selection_rationale": "Works selected for comparable format, genre or narrative challenge.",
+    "selection_limitations": [
+      "Illustrative shortlist, not exhaustive."
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "SRC-01",
+      "title": "Official production notes",
+      "source_type": "official",
+      "creator": "Studio",
+      "reference": "https://example.org/notes",
+      "access_status": "available",
+      "method": "Published production notes",
+      "scope": "One selected title",
+      "limitations": [
+        "Promotional source; claims may be selective."
+      ]
+    }
+  ],
+  "works": [
+    {
+      "work_id": "WORK-01",
+      "title": "Illustrative comparable work",
+      "creator": "Example Studio",
+      "year_or_period": "2024",
+      "medium": "animation",
+      "format": "short film",
+      "genre_tags": [
+        "mystery"
+      ],
+      "theme_tags": [
+        "trust"
+      ],
+      "narrative_structure": "Single central mystery with a reveal.",
+      "visual_language": "Restricted palette and graphic silhouettes.",
+      "sound_language": "Sparse score and environmental cues.",
+      "audience": "Audience description as stated by the cited source; not independently measured.",
+      "production_approach": "2D digital animation; supplied production notes.",
+      "outcome_claims": [
+        "The studio describes the title as festival-selected."
+      ],
+      "source_ids": [
+        "SRC-01"
+      ],
+      "selection_reason": "Comparable short-form mystery structure."
+    }
+  ],
+  "criteria": [
+    {
+      "criterion_id": "CRIT-01",
+      "label": "Narrative structure",
+      "description": "How the mystery is organized and revealed.",
+      "weight": 1,
+      "evaluation_question": "How is information withheld and disclosed?"
+    }
+  ],
+  "assessments": [
+    {
+      "assessment_id": "ASSESS-01",
+      "work_id": "WORK-01",
+      "criterion_id": "CRIT-01",
+      "observation": "Production notes describe a single reveal near the end.",
+      "assessment_type": "fact",
+      "confidence": "medium",
+      "evidence_ids": [
+        "SRC-01"
+      ],
+      "limitations": [
+        "Promotional notes do not provide a complete script."
+      ]
+    }
+  ],
+  "insights": [
+    {
+      "insight_id": "INS-01",
+      "statement": "A late reveal may be useful for the target work's mystery structure.",
+      "work_ids": [
+        "WORK-01"
+      ],
+      "criterion_ids": [
+        "CRIT-01"
+      ],
+      "evidence_ids": [
+        "SRC-01"
+      ],
+      "applicability": "Potentially applicable; target script still requires testing.",
+      "proposed_use": "Prototype two reveal timings.",
+      "validation_method": "Compare comprehension and suspense in a moderated story test.",
+      "status": "proposed"
+    }
+  ],
+  "open_questions": [],
+  "synthesis": {
+    "key_findings": [
+      "The selected work uses a single late reveal."
+    ],
+    "limitations": [
+      "One illustrative title; one promotional source."
+    ],
+    "recommended_validation": [
+      "Compare alternative reveal timings in a target-audience test."
+    ]
+  }
+}
