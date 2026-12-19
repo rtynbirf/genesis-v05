@@ -138,6 +138,10 @@ def work_type_intelligence_engine(brief: dict, evidence: dict | None = None) -> 
         explicit = brief.get("confidence", {}).get(dimension) if isinstance(brief.get("confidence", {}), dict) else None
         if explicit is not None and (not isinstance(explicit, (int, float)) or not 0 <= explicit <= 1):
             raise WTIEError(f"confidence.{dimension} must be between 0 and 1")
+        if explicit is not None and explicit > 0 and not records:
+            raise WTIEError(
+                f"confidence.{dimension} cannot be positive without dimension evidence"
+            )
         confidence[dimension] = float(explicit) if explicit is not None else (1.0 if records else 0.0)
 
     conflicts = []
@@ -213,8 +217,14 @@ def approve_profile(proposal: dict, approver: str, decision_id: str) -> dict:
     """Create an approval envelope; input proposal remains unchanged."""
     if not isinstance(approver, str) or not approver.strip() or not decision_id:
         raise WTIEError("approver and decision_id are required")
+    if not isinstance(proposal, dict) or proposal.get("schema") != SCHEMA:
+        raise WTIEError("proposal must be a canonical WTIE proposal")
     if proposal.get("status") != "READY_FOR_APPROVAL":
         raise WTIEError("proposal is not ready for approval")
+    if proposal.get("conflicts") or proposal.get("critical_unknowns"):
+        raise WTIEError("proposal with conflicts or critical unknowns cannot be approved")
+    if not isinstance(decision_id, str) or not decision_id.strip():
+        raise WTIEError("decision_id must be a non-empty string")
     result = deepcopy(proposal)
     result["status"] = "APPROVED"
     result["decision"] = {"decision_id": decision_id, "approver": approver,
