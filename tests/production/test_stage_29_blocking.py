@@ -14,5 +14,5 @@ class Stage29Tests(unittest.TestCase):
   self.assertTrue(any(x.source_number==656 for x in validate_blocking(p)))
  def test_dialogue_sync_failure_blocks_approval(self):
   p=payload(); p["blocking_approval"]["approved"]=True; p["dialogue_sync_review"]["result"]="fail"
-  self.assertTrue(any(x.code=="INVALID" or x.code=="BLOCKING_GATE_FAILED" for x in validate_blocking(p)))
+  self.assertTrue(any(x["code"]=="INVALID" or x["code"]=="BLOCKING_GATE_FAILED" for x in validate_blocking(p)))
 if __name__=="__main__": unittest.main()
