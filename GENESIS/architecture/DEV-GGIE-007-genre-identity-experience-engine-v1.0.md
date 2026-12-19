@@ -74,3 +74,8 @@ No downstream stage may silently change approved genre identity; propose a versi
 
 ## GENESIS project note
 Do not assume the educational animation project must be "educational genre" alone. Its final genre is not yet approved. Candidate combinations must be tested against actual story, conflict, emotional promise and child/family audience. Educational purpose is a project function, not automatically a narrative genre.
+
+
+## Cross-cutting GENESIS Emergence Narrative interface
+
+ENA (GENESIS-EMERGENCE-NARRATIVE-001) treats the work as becoming and causal transformation, not a static catalog. This engine retains its own decision ownership and supplies/consumes transformation context through the shared contract: initial conditions → trigger/difference → interaction → state transition → observable consequence → evidence. The twelve ENA verbs are non-linear operators, not a mandatory stage order. This interface does not transfer this engine's authority to ENA, silently infer its fields, or alter existing approval/gate ownership. See GENESIS/architecture/GENESIS-EMERGENCE-NARRATIVE-001.md.
