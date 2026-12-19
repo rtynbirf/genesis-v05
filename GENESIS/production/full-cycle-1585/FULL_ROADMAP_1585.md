@@ -217,3 +217,26 @@ Story Continuity, Character Identity, Style Identity, Visual Bible, Asset/Versio
 - STANDARD — полный профессиональный цикл фильма/эпизода.
 - FULL — все 1,585 позиций и применимые специализированные ветви.
 - Неприменимость фиксируется с причиной и утверждением, а не удалением пункта.
+
+
+## GitHub execution queue (all packages created)
+
+- [WP01 — #161](https://github.com/rtynbirf/genesis-v05/issues/161)
+- [WP02 — #162](https://github.com/rtynbirf/genesis-v05/issues/162)
+- [WP03 — #163](https://github.com/rtynbirf/genesis-v05/issues/163)
+- [WP04 — #164](https://github.com/rtynbirf/genesis-v05/issues/164)
+- [WP05 — #165](https://github.com/rtynbirf/genesis-v05/issues/165)
+- [WP06 — #166](https://github.com/rtynbirf/genesis-v05/issues/166)
+- [WP07 — #167](https://github.com/rtynbirf/genesis-v05/issues/167)
+- [WP08 — #168](https://github.com/rtynbirf/genesis-v05/issues/168)
+- [WP09 — #169](https://github.com/rtynbirf/genesis-v05/issues/169)
+- [WP10 — #170](https://github.com/rtynbirf/genesis-v05/issues/170)
+- [WP11 — #171](https://github.com/rtynbirf/genesis-v05/issues/171)
+- [WP12 — #172](https://github.com/rtynbirf/genesis-v05/issues/172)
+- [WP13 — #173](https://github.com/rtynbirf/genesis-v05/issues/173)
+- [WP14 — #174](https://github.com/rtynbirf/genesis-v05/issues/174)
+- [WP15 — #175](https://github.com/rtynbirf/genesis-v05/issues/175)
+- [WP16 — #176](https://github.com/rtynbirf/genesis-v05/issues/176)
+- [WP17 — #177](https://github.com/rtynbirf/genesis-v05/issues/177)
+- [INT — #178](https://github.com/rtynbirf/genesis-v05/issues/178)
+- [QA — #179](https://github.com/rtynbirf/genesis-v05/issues/179)
