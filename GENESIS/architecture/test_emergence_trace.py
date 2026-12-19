@@ -1,7 +1,7 @@
 import unittest
 import tempfile
 from pathlib import Path
-from validate_emergence_trace import EXPECTED, validate
+from validate_emergence_trace import EXPECTED, FOUNDATIONAL, SECONDARY, validate
 from emergence_event_graph import EmergenceEventGraph, GenesisEvent
 
 def make_event(event_id, operator="EMERGE", parents=(), process="p1"):
@@ -20,6 +20,14 @@ class EmergenceTraceTests(unittest.TestCase):
         self.assertEqual(len(EXPECTED), 12)
         self.assertIn("GENERATE", EXPECTED)
         self.assertIn("RECONFIGURE", EXPECTED)
+
+    def test_five_foundational_dynamics_and_seven_secondary_operations(self):
+        self.assertEqual(FOUNDATIONAL, {"EMERGE", "DIFFERENTIATE", "INTERACT", "CHANGE", "RECUR"})
+        self.assertEqual(SECONDARY, {"DISCOVER_PATTERN", "ORGANIZE", "VERIFY", "GENERALIZE", "TRANSMIT", "RECONFIGURE", "GENERATE"})
+        self.assertEqual(len(FOUNDATIONAL), 5)
+        self.assertEqual(len(SECONDARY), 7)
+        self.assertFalse(FOUNDATIONAL & SECONDARY)
+        self.assertEqual(FOUNDATIONAL | SECONDARY, EXPECTED)
 
     def test_event_ledger_has_exactly_36_scenario_events(self):
         root = Path(__file__).resolve().parents[2]
