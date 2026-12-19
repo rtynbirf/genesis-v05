@@ -1,0 +1,249 @@
+"""GENESIS production kernel: deterministic DAG scheduling and evidence-gated state.
+
+This is the first executable INT slice. It deliberately does not mark source
+items complete: only a worker result with validated evidence can advance them.
+The kernel uses only the Python standard library.
+"""
+from __future__ import annotations
+
+from dataclasses import asdict, dataclass, field
+from enum import Enum
+import hashlib
+import json
+from typing import Any, Iterable, Mapping
+
+
+class Status(str, Enum):
+    NOT_STARTED = "NOT_STARTED"
+    READY = "READY"
+    IN_PROGRESS = "IN_PROGRESS"
+    REVIEW = "REVIEW"
+    ACCEPTED = "ACCEPTED"
+    NEEDS_REVISION = "NEEDS_REVISION"
+    BLOCKED_WITH_EVIDENCE = "BLOCKED_WITH_EVIDENCE"
+    HUMAN_APPROVAL_REQUIRED = "HUMAN_APPROVAL_REQUIRED"
+    NOT_APPLICABLE_WITH_REASON = "NOT_APPLICABLE_WITH_REASON"
+
+
+TERMINAL = {Status.ACCEPTED, Status.NOT_APPLICABLE_WITH_REASON}
+
+
+@dataclass(frozen=True)
+class Evidence:
+    """Evidence must point to a real artifact and a content digest."""
+    artifact: str
+    sha256: str
+    test_result: str
+    commit: str
+
+    def validate(self) -> None:
+        if not self.artifact.strip():
+            raise ValueError("evidence artifact is required")
+        if len(self.sha256) != 64 or any(c not in "0123456789abcdef" for c in self.sha256):
+            raise ValueError("evidence sha256 must be 64 lowercase hex characters")
+        if self.test_result not in {"passed", "failed", "not_run"}:
+            raise ValueError("test_result must be passed, failed, or not_run")
+        if not self.commit.strip():
+            raise ValueError("evidence commit is required")
+
+
+@dataclass
+class WorkItem:
+    id: str
+    source_number: int
+    title: str
+    owner: str
+    dependencies: tuple[str, ...] = ()
+    status: Status = Status.NOT_STARTED
+    attempts: int = 0
+    retry_limit: int = 2
+    evidence: list[Evidence] = field(default_factory=list)
+    reason: str | None = None
+
+    def __post_init__(self) -> None:
+        if not self.id or self.source_number < 1 or not self.title.strip():
+            raise ValueError("work item requires id, positive source_number and title")
+        if self.retry_limit < 0:
+            raise ValueError("retry_limit cannot be negative")
+
+
+class EventLog:
+    """Append-only hash-chained events; exportable as canonical JSONL."""
+    def __init__(self) -> None:
+        self._events: list[dict[str, Any]] = []
+
+    def append(self, event_type: str, item_id: str, payload: Mapping[str, Any]) -> dict[str, Any]:
+        previous = self._events[-1]["hash"] if self._events else "0" * 64
+        body = {
+            "sequence": len(self._events) + 1,
+            "type": event_type,
+            "item_id": item_id,
+            "payload": dict(payload),
+            "previous_hash": previous,
+        }
+        digest = hashlib.sha256(_canonical(body).encode("utf-8")).hexdigest()
+        event = {**body, "hash": digest}
+        self._events.append(event)
+        return event
+
+    def verify(self) -> bool:
+        previous = "0" * 64
+        for expected_sequence, event in enumerate(self._events, 1):
+            body = {k: event[k] for k in ("sequence", "type", "item_id", "payload", "previous_hash")}
+            if body["sequence"] != expected_sequence or body["previous_hash"] != previous:
+                return False
+            digest = hashlib.sha256(_canonical(body).encode("utf-8")).hexdigest()
+            if event["hash"] != digest:
+                return False
+            previous = digest
+        return True
+
+    def export_jsonl(self) -> str:
+        return "".join(_canonical(event) + "\n" for event in self._events)
+
+    @property
+    def events(self) -> tuple[dict[str, Any], ...]:
+        return tuple(self._events)
+
+
+def _canonical(value: Any) -> str:
+    return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+
+
+class ProductionQueue:
+    """Single source of truth for item state and dependency-aware readiness."""
+    def __init__(self, items: Iterable[WorkItem]) -> None:
+        rows = list(items)
+        self.items = {item.id: item for item in rows}
+        if len(self.items) != len(rows):
+            raise ValueError("duplicate work item id")
+        numbers = [item.source_number for item in rows]
+        if len(set(numbers)) != len(numbers):
+            raise ValueError("duplicate source_number")
+        for item in rows:
+            missing = set(item.dependencies) - self.items.keys()
+            if missing:
+                raise ValueError(f"{item.id}: unknown dependencies: {sorted(missing)}")
+            if item.id in item.dependencies:
+                raise ValueError(f"{item.id}: self-dependency")
+        self._assert_acyclic()
+        self.events = EventLog()
+        self.refresh_ready()
+
+    def _assert_acyclic(self) -> None:
+        visiting: set[str] = set()
+        visited: set[str] = set()
+
+        def visit(item_id: str) -> None:
+            if item_id in visiting:
+                raise ValueError(f"dependency cycle at {item_id}")
+            if item_id in visited:
+                return
+            visiting.add(item_id)
+            for dep in self.items[item_id].dependencies:
+                visit(dep)
+            visiting.remove(item_id)
+            visited.add(item_id)
+
+        for item_id in self.items:
+            visit(item_id)
+
+    def refresh_ready(self) -> list[str]:
+        ready = []
+        for item in self.items.values():
+            if item.status == Status.NOT_STARTED and all(
+                self.items[dep].status == Status.ACCEPTED for dep in item.dependencies
+            ):
+                item.status = Status.READY
+                ready.append(item.id)
+                self.events.append("ITEM_READY", item.id, {"dependencies": list(item.dependencies)})
+        return ready
+
+    def start(self, item_id: str) -> None:
+        item = self._item(item_id)
+        if item.status != Status.READY:
+            raise ValueError(f"{item_id} is not READY")
+        item.status = Status.IN_PROGRESS
+        item.attempts += 1
+        self.events.append("ITEM_STARTED", item_id, {"attempt": item.attempts})
+
+    def submit(self, item_id: str, evidence: Iterable[Evidence]) -> None:
+        item = self._item(item_id)
+        if item.status != Status.IN_PROGRESS:
+            raise ValueError(f"{item_id} is not IN_PROGRESS")
+        supplied = list(evidence)
+        if not supplied:
+            raise ValueError("at least one evidence record is required")
+        for record in supplied:
+            record.validate()
+        item.evidence = supplied
+        if any(record.test_result != "passed" for record in supplied):
+            item.status = Status.NEEDS_REVISION
+            item.reason = "evidence contains failed or unrun tests"
+        else:
+            item.status = Status.REVIEW
+        self.events.append("EVIDENCE_SUBMITTED", item_id, {
+            "status": item.status.value,
+            "evidence": [asdict(record) for record in supplied],
+        })
+
+    def accept(self, item_id: str, reviewer: str) -> list[str]:
+        item = self._item(item_id)
+        if item.status != Status.REVIEW:
+            raise ValueError(f"{item_id} is not in REVIEW")
+        if not reviewer.strip():
+            raise ValueError("independent reviewer identity is required")
+        if not item.evidence or any(e.test_result != "passed" for e in item.evidence):
+            raise ValueError("cannot accept without passing evidence")
+        item.status = Status.ACCEPTED
+        item.reason = None
+        self.events.append("ITEM_ACCEPTED", item_id, {"reviewer": reviewer})
+        return self.refresh_ready()
+
+    def fail(self, item_id: str, reason: str) -> Status:
+        item = self._item(item_id)
+        if item.status != Status.IN_PROGRESS:
+            raise ValueError(f"{item_id} is not IN_PROGRESS")
+        if not reason.strip():
+            raise ValueError("failure reason is required")
+        item.reason = reason
+        item.status = Status.READY if item.attempts <= item.retry_limit else Status.BLOCKED_WITH_EVIDENCE
+        self.events.append("ITEM_FAILED", item_id, {
+            "reason": reason, "attempt": item.attempts, "next_status": item.status.value,
+        })
+        return item.status
+
+    def request_human_approval(self, item_id: str, reason: str) -> None:
+        item = self._item(item_id)
+        if item.status not in {Status.IN_PROGRESS, Status.REVIEW}:
+            raise ValueError("human approval can only be requested for active work")
+        if not reason.strip():
+            raise ValueError("approval reason is required")
+        item.status = Status.HUMAN_APPROVAL_REQUIRED
+        item.reason = reason
+        self.events.append("HUMAN_APPROVAL_REQUESTED", item_id, {"reason": reason})
+
+    def _item(self, item_id: str) -> WorkItem:
+        try:
+            return self.items[item_id]
+        except KeyError as exc:
+            raise KeyError(f"unknown work item: {item_id}") from exc
+
+    def snapshot(self) -> dict[str, Any]:
+        counts: dict[str, int] = {}
+        for item in self.items.values():
+            counts[item.status.value] = counts.get(item.status.value, 0) + 1
+        return {
+            "total": len(self.items),
+            "counts": counts,
+            "items": [
+                {
+                    "id": item.id, "source_number": item.source_number,
+                    "title": item.title, "owner": item.owner,
+                    "dependencies": list(item.dependencies), "status": item.status.value,
+                    "attempts": item.attempts, "reason": item.reason,
+                }
+                for item in sorted(self.items.values(), key=lambda row: row.source_number)
+            ],
+            "event_log_valid": self.events.verify(),
+        }
