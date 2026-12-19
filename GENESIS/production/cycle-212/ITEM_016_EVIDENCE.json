@@ -1,0 +1,20 @@
+{
+  "item_id": "GEN-PROD-016",
+  "source_item": 16,
+  "work_package": "WP01",
+  "artifacts": [
+    "GENESIS/production/cycle-212/ITEM_016_SPEC.md",
+    "GENESIS/production/cycle-212/item_016_scale_profile.py",
+    "GENESIS/production/cycle-212/test_item_016.py",
+    "GENESIS/production/cycle-212/examples/item_016_scale_brief.json"
+  ],
+  "test_command": "python -m unittest GENESIS/production/cycle-212/test_item_016.py",
+  "test_cases": 9,
+  "execution_status": "PENDING_CI",
+  "acceptance_status": "IMPLEMENTED_NOT_ACCEPTED",
+  "notes": [
+    "A committed test suite and this manifest are not proof of a passing test run.",
+    "Human scale selection and approval remain explicit gates.",
+    "The visual and narrative scales are independent dimensions."
+  ]
+}
