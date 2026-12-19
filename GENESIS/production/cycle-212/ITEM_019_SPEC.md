@@ -33,3 +33,7 @@ Calendar Plan: item_id, algorithm_version, project_id, calendar, tasks (норм
 - Неподтверждённая задача не получает READY_FOR_APPROVAL.
 - Неполная аттестация не создаёт LOCKED.
 - Хеш воспроизводим; вычисления не зависят от локального часового пояса машины.
+
+
+## Implementation refinement
+The implementation resolves the timezone with the IANA timezone database; a syntactically plausible but unknown zone is rejected. A dependent task must start strictly after its predecessor's end date (date intervals are treated as inclusive).
