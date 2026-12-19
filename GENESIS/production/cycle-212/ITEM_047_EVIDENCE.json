@@ -1,0 +1,29 @@
+{
+  "item_id": "GEN-PROD-047",
+  "title": "Source-attributed reference library",
+  "artifacts": [
+    "item_047_reference_library.py",
+    "ITEM_047_SPEC.md",
+    "test_item_047.py",
+    "examples/item_047_reference_library.json",
+    "ITEM_047_EVIDENCE.json"
+  ],
+  "contract_test_count": 17,
+  "coverage": [
+    "reference taxonomy and provenance",
+    "source URL and access date",
+    "verification status and warning states",
+    "collection-reference integrity",
+    "team ownership and recorder membership",
+    "rights-record linkage",
+    "human approval and deterministic hash"
+  ],
+  "example_data": "synthetic placeholder only",
+  "external_source_validation": false,
+  "test_execution_status": "PENDING",
+  "limitations": [
+    "No source authentication or factual verification",
+    "No downloading or archival of source material",
+    "No copyright/license grant inferred from catalog entry"
+  ]
+}
