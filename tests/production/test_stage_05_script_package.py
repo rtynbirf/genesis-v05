@@ -52,17 +52,17 @@ class Stage05ScriptTests(unittest.TestCase):
     def test_unknown_scene_reference_is_rejected(self):
         payload = valid_payload()
         payload["dialogue"][0]["scene_id"] = "SC-404"
-        self.assertTrue(any(x["code"] == "UNKNOWN_SCENE_REFERENCE" for x in validate_script_inputs(payload)))
+        self.assertTrue(any(x.code == "UNKNOWN_SCENE_REFERENCE" for x in validate_script_inputs(payload)))
 
     def test_scene_duration_total_must_match(self):
         payload = valid_payload()
         payload["scene_timing_review"]["total_duration_seconds"] = 20
-        self.assertTrue(any(x["code"] == "TOTAL_DURATION_MISMATCH" for x in validate_script_inputs(payload)))
+        self.assertTrue(any(x.code == "TOTAL_DURATION_MISMATCH" for x in validate_script_inputs(payload)))
 
     def test_duplicate_scene_ids_are_rejected(self):
         payload = valid_payload()
         payload["scenes"].append(dict(payload["scenes"][0]))
-        self.assertTrue(any(x["code"] == "DUPLICATE_SCENE_ID" for x in validate_script_inputs(payload)))
+        self.assertTrue(any(x.code == "DUPLICATE_SCENE_ID" for x in validate_script_inputs(payload)))
 
     def test_invalid_upstream_hash_blocks_package(self):
         result = build_script_package(valid_payload(), story_package_sha256="not-a-hash")
