@@ -24,11 +24,11 @@
     {
       "artifact_id": "ep002.screenplay",
       "path": "GENESIS/production/apo-chemu/EPISODE_002_SCREENPLAY.md",
-      "git_blob_sha": "d7998451d4c14601c135fad4facf99f64b389a0e",
+      "git_blob_sha": "4cd7dc6f73c3363619d52fcb86654c9d709680f9",
       "candidate_domain": "NAR-022",
       "evidence": "causal scene order, editorial lock and continuity",
       "mapping_status": "CANDIDATE_NOT_CANONICAL",
-      "blob_sha": "d7998451d4c14601c135fad4facf99f64b389a0e"
+      "blob_sha": "4cd7dc6f73c3363619d52fcb86654c9d709680f9"
     },
     {
       "artifact_id": "ep002.storyboard",
