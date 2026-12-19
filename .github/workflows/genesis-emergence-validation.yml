@@ -6,6 +6,8 @@ on:
       - "GENESIS/architecture/GENESIS_EMERGENCE_*"
       - "GENESIS/architecture/emergence_event_graph.py"
       - "GENESIS/architecture/validate_emergence_trace.py"
+      - "GENESIS/architecture/emergence_event_graph.py"
+      - "GENESIS/architecture/GENESIS_EVENT_SCHEMA.v1.0.json"
       - "GENESIS/architecture/test_emergence_trace.py"
       - "GENESIS/production/apo-chemu/GENESIS_EMERGENCE_TRACE.v1.0.json"
       - "GENESIS/production/apo-chemu/GENESIS_EVENT_LEDGER.v1.0.jsonl"
