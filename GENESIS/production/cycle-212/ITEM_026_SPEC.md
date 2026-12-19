@@ -11,7 +11,7 @@
 - `project_id`;
 - `storage_reviewed`: boolean;
 - `team_member_ids`: участники из GEN-PROD-020;
-- `version_ids`: известные версии из GEN-PROD-025;
+- `version_ids`: непустой каталог известных version_id из GEN-PROD-025; каждый material должен ссылаться на запись этого каталога;
 - `storage_locations`: `storage_id`, `provider`, `uri`, `kind`, `owner_id`, `access_scope`, `encryption_at_rest`, `backup_state`, `evidence`;
 - `materials`: `material_id`, `name`, `category`, `storage_id`, `locator`, `version_id`, `content_sha256`, `classification`, `retention_policy`, `evidence`;
 - `decision`: человеческая аттестация.
