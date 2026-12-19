@@ -12,7 +12,7 @@ class Stage47Tests(unittest.TestCase):
   self.assertEqual(result["source_items"],list(range(1049,1068)))
  def test_missing_source_item(self):
   payload=sample(); payload.pop(FIELDS[0][1])
-  self.assertTrue(any(x["code"]=="MISSING" for x in validate(payload)))
+  self.assertTrue(any(x.code=="MISSING" for x in validate(payload)))
  def test_invalid_upstream_hash(self):
   result=build_package(sample(),upstream_sha256="bad")
   self.assertTrue(any(x["code"] == "INVALID_UPSTREAM_HASH" for x in result["validation_issues"]))
