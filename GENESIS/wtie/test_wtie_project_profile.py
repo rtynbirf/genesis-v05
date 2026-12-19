@@ -203,5 +203,42 @@ class TestWTIEProductionProfile(unittest.TestCase):
             approve_profile({"status": "READY_FOR_APPROVAL"}, "test-authority", "TEST-DECISION-004")
 
 
+    def test_set_inputs_are_normalized_deterministically(self):
+        first = work_type_intelligence_engine({
+            "work_form": "SHORT_FILM",
+            "purpose": {"ENTERTAINMENT", "EDUCATION"},
+            "narrative": "LINEAR",
+        })
+        second = work_type_intelligence_engine({
+            "work_form": "SHORT_FILM",
+            "purpose": {"EDUCATION", "ENTERTAINMENT"},
+            "narrative": "LINEAR",
+        })
+        self.assertEqual(first["classification"], second["classification"])
+        self.assertEqual(first["classification"]["purpose"], ["EDUCATION", "ENTERTAINMENT"])
+
+    def test_boolean_confidence_is_rejected(self):
+        with self.assertRaises(WTIEError):
+            work_type_intelligence_engine({
+                "work_form": "SHORT_FILM",
+                "purpose": "ENTERTAINMENT",
+                "narrative": "LINEAR",
+                "confidence": {"work_form": True},
+            })
+
+    def test_forged_approval_with_incomplete_classification_is_rejected(self):
+        forged = {
+            "schema": ENGINE.SCHEMA,
+            "status": "READY_FOR_APPROVAL",
+            "conflicts": [],
+            "critical_unknowns": [],
+            "classification": {"work_form": ["SHORT_FILM"]},
+            "evidence": {},
+            "confidence": {},
+        }
+        with self.assertRaises(WTIEError):
+            approve_profile(forged, "test-authority", "TEST-DECISION-005")
+
+
 if __name__ == "__main__":
     unittest.main()
