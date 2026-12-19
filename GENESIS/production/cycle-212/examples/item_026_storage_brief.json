@@ -1,0 +1,59 @@
+{
+  "project_id": "GENESIS-PILOT-001",
+  "storage_reviewed": true,
+  "team_member_ids": ["producer-01", "asset-01"],
+  "version_ids": ["VER-MIRA-001", "VER-MIRA-002"],
+  "storage_locations": [
+    {
+      "storage_id": "STORE-SOURCE-001",
+      "provider": "S3-compatible object storage",
+      "uri": "s3://genesis-production/source",
+      "kind": "object_storage",
+      "owner_id": "producer-01",
+      "access_scope": "project",
+      "encryption_at_rest": true,
+      "backup_state": "verified",
+      "evidence": ["storage-policy:v1", "backup-restore-check:2027-01-05"]
+    },
+    {
+      "storage_id": "STORE-VCS-001",
+      "provider": "Git repository",
+      "uri": "https://github.com/example/genesis-assets",
+      "kind": "version_control",
+      "owner_id": "asset-01",
+      "access_scope": "team",
+      "encryption_at_rest": null,
+      "backup_state": "configured",
+      "evidence": ["repository-policy:v1"]
+    }
+  ],
+  "materials": [
+    {
+      "material_id": "MAT-MIRA-SOURCE",
+      "name": "Mira source model",
+      "category": "source",
+      "storage_id": "STORE-SOURCE-001",
+      "locator": "characters/mira/source.blend",
+      "version_id": "VER-MIRA-001",
+      "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "classification": "confidential",
+      "retention_policy": "Retain through project archive period",
+      "evidence": ["asset-register:v1"]
+    },
+    {
+      "material_id": "MAT-MIRA-APPROVED",
+      "name": "Mira approved model",
+      "category": "approved",
+      "storage_id": "STORE-VCS-001",
+      "locator": "characters/mira/approved/model.blend",
+      "version_id": "VER-MIRA-002",
+      "content_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "classification": "internal",
+      "retention_policy": "Retain as production master",
+      "evidence": ["asset-approval:v2"]
+    }
+  ],
+  "decision": {
+    "status": "PENDING"
+  }
+}
