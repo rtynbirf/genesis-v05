@@ -7,7 +7,7 @@
     "test_item_045.py",
     "examples/item_045_copyright_clearance.json"
   ],
-  "contract_test_count": 24,
+  "contract_test_count": 25,
   "coverage": [
     "material and rights taxonomy",
     "rights evidence provenance and reviewer membership",
