@@ -1081,6 +1081,39 @@
         "GEN-PROD-041"
       ],
       "next_item": 43
+    },
+    "43": {
+      "item_id": "GEN-PROD-043",
+      "source_title": "Изучение физических явлений, материалов и природных процессов",
+      "module": "item_043_physics_materials.py",
+      "entrypoint": "compile_physics_research",
+      "specification": "ITEM_043_SPEC.md",
+      "tests": "test_item_043.py",
+      "example": "examples/item_043_physics_materials.json",
+      "evidence_manifest": "ITEM_043_EVIDENCE.json",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "GEN-PROD-041 Motion and Behaviour Research Dossier",
+        "GEN-PROD-042 Anatomy and Biomechanics Research Dossier",
+        "GEN-PROD-039 Visual Reference Library",
+        "team roster",
+        "material, physical phenomena and natural-process source records"
+      ],
+      "outputs": [
+        "Physical Phenomena and Materials Dossier",
+        "source-linked material profiles",
+        "natural-process and physics phenomenon records",
+        "conditions, forces, temporal/spatial scale and visual cues",
+        "evidence/confidence classification",
+        "physics_research_sha256"
+      ],
+      "depends_on": [
+        "GEN-PROD-020",
+        "GEN-PROD-039",
+        "GEN-PROD-041",
+        "GEN-PROD-042"
+      ],
+      "next_item": 44
     }
   },
   "execution_policy": {
