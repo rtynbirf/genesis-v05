@@ -99,8 +99,6 @@ def compile_constraints_register(brief: dict[str, Any]) -> dict[str, Any]:
 
     if not reviewed:
         missing.append("constraints_reviewed=true")
-    if not raw_constraints and reviewed:
-        warnings.append("Рассмотрение завершено: производственные ограничения не выявлены.")
     if any(item["kind"] == "hard" and item["severity"] == "critical" for item in normalized):
         warnings.append("Есть критические жёсткие ограничения: подтвердите реализуемость до фиксации плана.")
 
