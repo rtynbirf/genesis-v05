@@ -430,6 +430,27 @@
         "GEN-PROD-018"
       ],
       "next_item": 20
+    },
+    "20": {
+      "item_id": "GEN-PROD-020",
+      "source_title": "Определение состава производственной команды или автоматизированных производственных агентов",
+      "module": "item_020_team_roster.py",
+      "entrypoint": "compile_team_roster",
+      "specification": "ITEM_020_SPEC.md",
+      "tests": "test_item_020.py",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "project_brief.json",
+        "GEN-PROD-001..019 decisions"
+      ],
+      "outputs": [
+        "Production Team Roster"
+      ],
+      "depends_on": [
+        "GEN-PROD-018",
+        "GEN-PROD-019"
+      ],
+      "next_item": 21
     }
   },
   "execution_policy": {
