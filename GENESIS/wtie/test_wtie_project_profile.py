@@ -1,6 +1,5 @@
 import json
 import importlib.util
-import json
 import unittest
 from pathlib import Path
 
@@ -40,6 +39,16 @@ class TestWTIEProductionProfile(unittest.TestCase):
     def test_live_profile_remains_proposal_not_approval(self):
         self.assertEqual(self.payload["decision_state"], "PROPOSAL_NOT_APPROVED")
         self.assertNotEqual(self.result["status"], "APPROVED")
+
+    def test_all_declared_evidence_sources_exist(self):
+        for dimension, records in self.payload["evidence"].items():
+            for record in records:
+                source = ROOT / record["source"]
+                self.assertTrue(source.is_file(), f"missing evidence source for {dimension}: {record['source']}")
+
+    def test_profile_keeps_unproven_medium_unknown(self):
+        self.assertEqual(self.payload["brief"]["medium"], "UNKNOWN")
+        self.assertEqual(self.payload["confidence"]["medium"], 0)
 
     def test_impact_analysis_preserves_both_snapshots(self):
         before = json.loads(json.dumps(self.result))
