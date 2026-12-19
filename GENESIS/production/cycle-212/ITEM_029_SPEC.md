@@ -7,7 +7,7 @@
 
 ## Вход
 - project_id, change_log_reviewed, team_member_ids;
-- events: event_id, sequence, event_type, subject_type, subject_id, summary, rationale, actor_id, occurred_at, impact_areas, state, causal_parent_ids, supersedes_event_id, evidence; для state=approved — approved_by и approved_at;
+- events: event_id, sequence, event_type, subject_type, subject_id, summary, rationale, actor_id, occurred_at, impact_areas (scope/schedule/budget/resources/quality/risk/technical/creative/legal/delivery/security/operations/other), state, causal_parent_ids, supersedes_event_id, evidence; для state=approved — approved_by и approved_at;
 - decision: человеческая аттестация журнала.
 
 Event types: change_request, decision, approval, rejection, implementation, review, rollback, exception. States: proposed, approved, rejected, implemented, rolled_back, recorded.
