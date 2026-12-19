@@ -1,0 +1,24 @@
+{
+  "item_id": "GEN-PROD-043",
+  "source_item": "43. Изучение физических явлений, материалов и природных процессов.",
+  "artifacts": [
+    "item_043_physics_materials.py",
+    "ITEM_043_SPEC.md",
+    "test_item_043.py",
+    "examples/item_043_physics_materials.json"
+  ],
+  "validation": [
+    "source provenance and rights/use restrictions",
+    "material and phenomenon taxonomy",
+    "profile-to-source integrity",
+    "evidence/confidence consistency",
+    "human approval gate",
+    "deterministic SHA-256"
+  ],
+  "limitations": [
+    "example is synthetic",
+    "no physical measurement validation",
+    "no safety certification"
+  ],
+  "status": "IMPLEMENTED_TESTS_PENDING"
+}
