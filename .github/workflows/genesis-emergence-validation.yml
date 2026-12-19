@@ -8,6 +8,7 @@ on:
       - "GENESIS/architecture/test_emergence_trace.py"
       - "GENESIS/production/apo-chemu/GENESIS_EMERGENCE_TRACE.v1.0.json"
       - "GENESIS/production/apo-chemu/GENESIS_EVENT_LEDGER.v1.0.jsonl"
+      - "GENESIS/production/apo-chemu/GENESIS_EVENT_LEDGER.v1.1.jsonl"
       - "GENESIS/architecture/GENESIS_EVENT_SCHEMA.v1.0.json"
       - "GENESIS/production/apo-chemu/EPISODE_001_SCREENPLAY_v2.md"
       - "GENESIS/production/apo-chemu/EPISODE_002_SCREENPLAY.md"
