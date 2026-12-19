@@ -1,0 +1,47 @@
+{
+  "project_id": "DEMO-053",
+  "work_title": "Synthetic concept example",
+  "central_idea_id": "CI-DEMO-052",
+  "research_package_id": "RP-DEMO-049",
+  "creative_brief_id": "CB-DEMO-050",
+  "facilitator_id": "CREATIVE",
+  "prepared_on": "2026-01-01",
+  "team_member_ids": [
+    "CREATIVE",
+    "PRODUCER"
+  ],
+  "concept_statement": "Synthetic placeholder: a village uses coordinated lights to guide travellers through magical fog.",
+  "audience_promise": "A sense of wonder and belonging.",
+  "creative_mechanism": "Patterns of light reveal safe paths.",
+  "world_or_context": "Fictional coastal village.",
+  "protagonist_or_subject": "Young apprentice keeper.",
+  "emotional_engine": "Fear becomes trust.",
+  "distinctive_difference": "The whole community acts as a living lighthouse.",
+  "concept_components": {
+    "story_world_rule": "Fog distorts distance",
+    "character_or_subject_hook": "Apprentice fears darkness",
+    "conflict_seed": "Beacon goes dark",
+    "visual_signature": "Moving light constellations",
+    "viewer_experience": "Audience decodes light patterns"
+  },
+  "influences_and_references": [
+    {
+      "description": "Folklore motif; synthetic example",
+      "relationship": "inspiration"
+    }
+  ],
+  "research_links": [
+    "CLAIM-DEMO-1"
+  ],
+  "creative_boundaries": [
+    "Synthetic only; clear rights before production"
+  ],
+  "validation_checks": {
+    "clarity": "pass",
+    "coherence_with_central_idea": "pass",
+    "audience_fit": "not_assessed",
+    "distinctiveness_hypothesis": "not_assessed",
+    "production_plausibility": "not_assessed"
+  },
+  "decision": {}
+}
