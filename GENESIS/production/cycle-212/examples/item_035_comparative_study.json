@@ -1,0 +1,114 @@
+{
+  "project_id": "GENESIS-ILLUSTRATIVE",
+  "research_reviewed": true,
+  "team_member_ids": [
+    "researcher-01",
+    "reviewer-01"
+  ],
+  "selection_criteria": {
+    "scope": "Illustrative comparison of two fictional short animated works",
+    "inclusion_rules": [
+      "Comparable short-form format",
+      "Narrative animation"
+    ],
+    "exclusion_rules": [
+      "Unrelated live-action formats"
+    ],
+    "reviewed_by": "reviewer-01"
+  },
+  "works": [
+    {
+      "work_id": "WORK-001",
+      "title": "The Paper Kite",
+      "creator": "Example Studio A",
+      "release_year": 2021,
+      "work_type": "animated short",
+      "genre": "fantasy",
+      "format": "short film",
+      "audience": "family audience",
+      "premise": "A child follows a kite through a changing city",
+      "source_urls": [
+        "https://example.org/paper-kite"
+      ],
+      "researched_by": "researcher-01",
+      "researched_at": "2026-12-20",
+      "selection_rationale": "Illustrates concise visual storytelling",
+      "limitations": [
+        "Fictional placeholder, not a real work"
+      ]
+    },
+    {
+      "work_id": "WORK-002",
+      "title": "The Clockmaker's Garden",
+      "creator": "Example Studio B",
+      "release_year": 2022,
+      "work_type": "animated short",
+      "genre": "fantasy",
+      "format": "short film",
+      "audience": "family audience",
+      "premise": "A clockmaker restores a neglected garden",
+      "source_urls": [
+        "https://example.org/clockmaker-garden"
+      ],
+      "researched_by": "researcher-01",
+      "researched_at": "2026-12-20",
+      "selection_rationale": "Illustrates environment-led storytelling",
+      "limitations": [
+        "Fictional placeholder, not a real work"
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "comparison_id": "CMP-001",
+      "work_id": "WORK-001",
+      "dimension": "visual_language",
+      "finding": "Uses a high-contrast palette to guide attention",
+      "evidence_note": "Placeholder observation to be replaced after viewing",
+      "status": "observed",
+      "confidence": "medium",
+      "strengths": [
+        "Clear focal hierarchy"
+      ],
+      "limitations": [
+        "No audience test supplied"
+      ],
+      "production_implication": "Test a restricted palette for focal clarity",
+      "reviewed_by": "reviewer-01"
+    },
+    {
+      "comparison_id": "CMP-002",
+      "work_id": "WORK-002",
+      "dimension": "sound_language",
+      "finding": "Environmental sound may reinforce transitions",
+      "evidence_note": "Placeholder observation to be replaced after viewing",
+      "status": "inferred",
+      "confidence": "low",
+      "strengths": [
+        "Potentially cohesive sound world"
+      ],
+      "limitations": [
+        "Audio source not independently reviewed"
+      ],
+      "production_implication": "Prototype sound-led transitions",
+      "reviewed_by": "reviewer-01"
+    }
+  ],
+  "synthesis": {
+    "recurring_patterns": [
+      "Both examples use a clear central object"
+    ],
+    "differentiation_opportunities": [
+      "Differentiate through sound and environment"
+    ],
+    "risks_and_caveats": [
+      "The example works and observations are fictional placeholders"
+    ],
+    "applicable_lessons": [
+      "Keep a traceable rationale for every comparison"
+    ],
+    "non_transferable_features": [
+      "Do not assume the same production resources are available"
+    ]
+  }
+}
