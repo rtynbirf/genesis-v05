@@ -1,0 +1,30 @@
+{
+  "item_id": "GEN-PROD-048",
+  "title": "Fact, assumption, hypothesis and dispute register",
+  "artifacts": [
+    "item_048_fact_assumption_register.py",
+    "ITEM_048_SPEC.md",
+    "test_item_048.py",
+    "examples/item_048_fact_assumption_register.json",
+    "ITEM_048_EVIDENCE.json"
+  ],
+  "contract_test_count": 18,
+  "coverage": [
+    "claim taxonomy and status validation",
+    "evidence provenance and reference integrity",
+    "fact requires supporting evidence",
+    "assumption/hypothesis validation plans",
+    "dispute summaries",
+    "team ownership",
+    "warnings for unverified/contradicted claims",
+    "human approval and deterministic hash"
+  ],
+  "example_data": "synthetic placeholders only",
+  "external_fact_check": false,
+  "test_execution_status": "PENDING",
+  "limitations": [
+    "No independent fact-checking",
+    "No source authentication",
+    "Status labels remain human editorial decisions"
+  ]
+}
