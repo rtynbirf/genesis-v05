@@ -10,6 +10,29 @@ def proof(name="artifact.json", result="passed"):
 
 
 class ProductionQueueTests(unittest.TestCase):
+    def test_worker_claims_only_its_assigned_ready_work_in_source_order(self):
+        queue = ProductionQueue([
+            WorkItem("B", 2, "Second task", "WP01"),
+            WorkItem("C", 3, "Other team task", "WP02"),
+            WorkItem("A", 1, "First task", "WP01"),
+        ])
+        claimed = queue.claim_next("WP01")
+        self.assertEqual(claimed.id, "A")
+        self.assertEqual(claimed.status, Status.IN_PROGRESS)
+        self.assertEqual(queue.items["B"].status, Status.READY)
+        self.assertEqual(queue.items["C"].status, Status.READY)
+        self.assertEqual(queue.claim_next("WP02").id, "C")
+        self.assertEqual(queue.claim_next("WP01").id, "B")
+
+    def test_worker_with_no_ready_assignment_gets_no_work(self):
+        queue = ProductionQueue([
+            WorkItem("A", 1, "Task", "WP01", dependencies=("B",)),
+            WorkItem("B", 2, "Blocked prerequisite", "WP02", schedule_enabled=False),
+        ])
+        self.assertIsNone(queue.claim_next("WP01"))
+        with self.assertRaisesRegex(ValueError, "worker_id is required"):
+            queue.claim_next(" ")
+
     def test_dependency_unlocks_only_after_acceptance(self):
         queue = ProductionQueue([
             WorkItem("A", 1, "Project brief", "WP01"),
