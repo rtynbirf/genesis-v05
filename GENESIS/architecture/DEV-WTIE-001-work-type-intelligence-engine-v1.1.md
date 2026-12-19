@@ -1,11 +1,11 @@
 # GENESIS — Work Type Intelligence Engine (WTIE) v1.1
 - Source: AAPS production position registry, SRC-POS-0001
 - Exact source wording: "Определение типа произведения: полнометражный мультфильм, короткометражка, сериал, эпизод, образовательное видео, рекламный ролик или иной формат."
-- Stable ID: DEV-WTIE-001
+- Stable ID: DEV-WTIE-001-INTAKE
 - PID model: PID0 knowledge field -> PID1 emergent mechanism
-- Status: IMPLEMENTED; integration and CI pending
+- Status: INTAKE SCHEMA VALIDATOR IMPLEMENTED; CI VERIFIED; canonical production classification remains WTIE v1.0
 
-## Purpose
+## Authority boundary\nThis v1.1 component is an intake-schema validator and orthogonal-facet preservation layer. It is not a second production classifier and does not replace the canonical root module `work_type_intelligence_engine.py` (WTIE v1.0), its approval/impact APIs, or the live `А ПОЧЕМУ?` production validator. The canonical v1.0 module remains the authoritative classifier until a separately tested migration proves behavioral equivalence.\n\n## Purpose
 Determine and represent the work's production form without forcing a single exclusive label. The source examples mix different dimensions: duration/scale (feature, short), serialization (series, episode), purpose/content orientation (educational), market/function (advertising), and an open catch-all (other). WTIE therefore decomposes a brief into orthogonal facets and preserves valid combinations.
 
 ## PID0 knowledge synthesis
