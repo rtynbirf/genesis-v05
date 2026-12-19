@@ -15,5 +15,5 @@ class Stage43Tests(unittest.TestCase):
   self.assertTrue(any(x.code=="MISSING" for x in validate(payload)))
  def test_bad_upstream_hash_rejected(self):
   result=build_package(sample(),upstream_sha256="bad")
-  self.assertTrue(any(x.code=="INVALID_UPSTREAM_HASH" for x in result["validation_issues"]))
+  self.assertTrue(any(x["code"] == "INVALID_UPSTREAM_HASH" for x in result["validation_issues"]))
 if __name__=="__main__": unittest.main()
