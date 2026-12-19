@@ -75,6 +75,7 @@ class EventLog:
     """Append-only hash-chained events; exportable as canonical JSONL."""
     def __init__(self) -> None:
         self._events: list[dict[str, Any]] = []
+        self.on_append = None
 
     def append(self, event_type: str, item_id: str, payload: Mapping[str, Any]) -> dict[str, Any]:
         previous = self._events[-1]["hash"] if self._events else "0" * 64
@@ -88,6 +89,8 @@ class EventLog:
         digest = hashlib.sha256(_canonical(body).encode("utf-8")).hexdigest()
         event = {**body, "hash": digest}
         self._events.append(event)
+        if self.on_append is not None:
+            self.on_append()
         return event
 
     def verify(self) -> bool:
@@ -124,7 +127,7 @@ def _canonical(value: Any) -> str:
 
 class ProductionQueue:
     """Single source of truth for item state and dependency-aware readiness."""
-    def __init__(self, items: Iterable[WorkItem]) -> None:
+    def __init__(self, items: Iterable[WorkItem], checkpoint_path: str | None = None) -> None:
         rows = list(items)
         self.items = {item.id: item for item in rows}
         if len(self.items) != len(rows):
@@ -141,7 +144,11 @@ class ProductionQueue:
         self._assert_acyclic()
         self.events = EventLog()
         self._approval_requests: dict[str, dict[str, Any]] = {}
+        self.checkpoint_path = checkpoint_path
         self.refresh_ready()
+        if self.checkpoint_path is not None:
+            self.events.on_append = self._persist_checkpoint
+            self._persist_checkpoint()
 
     def _assert_acyclic(self) -> None:
         visiting: set[str] = set()
@@ -327,6 +334,20 @@ class ProductionQueue:
             return self.items[item_id]
         except KeyError as exc:
             raise KeyError(f"unknown work item: {item_id}") from exc
+
+    def _persist_checkpoint(self) -> None:
+        if self.checkpoint_path is None:
+            return
+        from GENESIS.production.engine.checkpoint_store import CheckpointStore
+        CheckpointStore(self.checkpoint_path).save(self.checkpoint())
+
+    @classmethod
+    def from_checkpoint_file(cls, path: str) -> "ProductionQueue":
+        from GENESIS.production.engine.checkpoint_store import CheckpointStore
+        queue = cls.from_checkpoint(CheckpointStore(path).load())
+        queue.checkpoint_path = path
+        queue.events.on_append = queue._persist_checkpoint
+        return queue
 
     def checkpoint(self) -> dict[str, Any]:
         """Return a lossless, JSON-serializable recovery point."""
