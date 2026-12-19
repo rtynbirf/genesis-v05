@@ -60,6 +60,26 @@
         "GEN-PROD-002"
       ],
       "next_item": 4
+    },
+    "4": {
+      "item_id": "GEN-PROD-004",
+      "source_title": "Определение возрастной группы зрителей",
+      "module": "item_004_age_classifier.py",
+      "entrypoint": "classify",
+      "specification": "ITEM_004_SPEC.md",
+      "tests": "test_item_004.py",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "project_brief.json",
+        "GEN-PROD-003 decision"
+      ],
+      "outputs": [
+        "Age Suitability Decision Record"
+      ],
+      "depends_on": [
+        "GEN-PROD-003"
+      ],
+      "next_item": 5
     }
   },
   "execution_policy": {
