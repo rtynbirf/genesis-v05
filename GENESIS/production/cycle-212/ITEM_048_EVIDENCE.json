@@ -1,0 +1,19 @@
+{
+  "item_id": "GEN-PROD-048",
+  "source_title": "Фиксация подтверждённых фактов и спорных предположений.",
+  "artifacts": [
+    "item_048_claim_ledger.py",
+    "ITEM_048_SPEC.md",
+    "test_item_048.py",
+    "examples/item_048_claim_ledger.json"
+  ],
+  "test_cases": 21,
+  "execution_status": "PENDING_CI",
+  "acceptance_status": "IMPLEMENTED_NOT_ACCEPTED",
+  "limitations": [
+    "Reference membership validated against supplied IDs only",
+    "No independent fact-checking or source retrieval",
+    "Status and confidence require human review"
+  ],
+  "next_item": 49
+}
