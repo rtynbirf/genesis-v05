@@ -230,6 +230,26 @@
         "GEN-PROD-009"
       ],
       "next_item": 11
+    },
+    "11": {
+      "item_id": "GEN-PROD-011",
+      "source_title": "Определение образовательной, развлекательной или информационной составляющей",
+      "module": "item_011_content_mix.py",
+      "entrypoint": "classify",
+      "specification": "ITEM_011_SPEC.md",
+      "tests": "test_item_011.py",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "project_brief.json",
+        "GEN-PROD-001..010 decisions"
+      ],
+      "outputs": [
+        "Content Mix Brief"
+      ],
+      "depends_on": [
+        "GEN-PROD-001..010"
+      ],
+      "next_item": 12
     }
   },
   "execution_policy": {
