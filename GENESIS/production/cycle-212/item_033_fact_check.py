@@ -22,7 +22,7 @@ def strings(v:Any,k:str)->list[str]:
 
 def timestamp(v:Any,k:str)->str:
     s=text(v,k)
-    if not re.fullmatch(r"\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:Z|[+-]\\d{2}:\\d{2})",s): raise ValueError(f"{k}: timezone-aware ISO-8601 required")
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:\d{2})",s): raise ValueError(f"{k}: timezone-aware ISO-8601 required")
     try: d=datetime.fromisoformat(s.replace("Z","+00:00"))
     except ValueError as e: raise ValueError(f"{k}: invalid timestamp") from e
     if d.utcoffset() is None: raise ValueError(f"{k}: timezone required")
@@ -114,7 +114,7 @@ def main(argv=None)->int:
     p=argparse.ArgumentParser(); p.add_argument("input",type=Path); p.add_argument("--output",type=Path); a=p.parse_args(argv)
     try: result=compile_fact_check(json.loads(a.input.read_text(encoding="utf-8")))
     except (OSError,ValueError,json.JSONDecodeError) as e: print(f"ERROR: {e}",file=sys.stderr); return 2
-    data=json.dumps(result,ensure_ascii=False,indent=2)+"\\n"
+    data=json.dumps(result,ensure_ascii=False,indent=2)+"\n"
     if a.output: a.output.parent.mkdir(parents=True,exist_ok=True); a.output.write_text(data,encoding="utf-8")
     else: sys.stdout.write(data)
     return 0
