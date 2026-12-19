@@ -1,0 +1,60 @@
+#!/usr/bin/env python3
+"""Validate the GENESIS emergence ontology and its bounded scenario traces."""
+from __future__ import annotations
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+ONTOLOGY = ROOT / "GENESIS/architecture/GENESIS_EMERGENCE_CONTRACT.v1.0.json"
+TRACE = ROOT / "GENESIS/production/apo-chemu/GENESIS_EMERGENCE_TRACE.v1.0.json"
+EXPECTED = {
+    "EMERGE", "DIFFERENTIATE", "INTERACT", "CHANGE", "RECUR",
+    "DISCOVER_PATTERN", "ORGANIZE", "VERIFY", "GENERALIZE",
+    "TRANSMIT", "RECONFIGURE", "GENERATE",
+}
+
+def load(path: Path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+def validate() -> list[str]:
+    errors: list[str] = []
+    ontology, trace = load(ONTOLOGY), load(TRACE)
+    ops = ontology.get("operators", [])
+    ids = [x.get("id") for x in ops]
+    if set(ids) != EXPECTED or len(ids) != len(EXPECTED):
+        errors.append("ontology must contain exactly the 12 unique generative operators")
+    rules = ontology.get("rules", {})
+    if rules.get("operator_order_is_binding") is not False:
+        errors.append("operator order must remain non-binding")
+    if rules.get("all_operators_required_per_scenario") is not False:
+        errors.append("all operators must not be forced into every scenario")
+    if trace.get("sequence_policy") != "CAUSAL_GRAPH_NOT_FIXED_ORDER":
+        errors.append("scenario trace must declare a causal graph, not a fixed sequence")
+    scenarios = trace.get("scenarios", [])
+    if {s.get("product_id") for s in scenarios} != {"apo-chemu-001", "apo-chemu-002", "apo-chemu-003"}:
+        errors.append("scenario trace must cover EP001, EP002 and EP003 exactly")
+    for scenario in scenarios:
+        script = ROOT / "GENESIS/production/apo-chemu" / scenario.get("script", "")
+        if not script.is_file():
+            errors.append(f"{scenario.get('product_id')}: screenplay missing: {script.name}")
+            continue
+        text = script.read_text(encoding="utf-8")
+        records = scenario.get("operators", [])
+        record_ids = [r[0] for r in records if isinstance(r, list) and len(r) == 3]
+        if set(record_ids) != EXPECTED or len(record_ids) != len(EXPECTED):
+            errors.append(f"{scenario.get('product_id')}: trace must map all 12 operators exactly once")
+        for op, anchor, explanation in records:
+            if not isinstance(anchor, str) or not anchor or anchor not in text:
+                errors.append(f"{scenario.get('product_id')}: screenplay anchor missing for {op}: {anchor}")
+            if not isinstance(explanation, str) or not explanation.strip():
+                errors.append(f"{scenario.get('product_id')}: explanation missing for {op}")
+    return errors
+
+if __name__ == "__main__":
+    problems = validate()
+    if problems:
+        print("GENESIS emergence validation: FAIL")
+        for problem in problems:
+            print(" -", problem)
+        raise SystemExit(1)
+    print("GENESIS emergence validation: PASS (12 operators; 3 scenario traces; screenplay anchors)")
