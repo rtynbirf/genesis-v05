@@ -26,13 +26,13 @@ class Stage09Tests(unittest.TestCase):
         self.assertEqual(r["source_items"],list(range(213,243))); self.assertEqual(len(r["sha256"]),64)
     def test_duplicate_location_ids(self):
         p=payload(); p["locations"].append(dict(p["locations"][0]))
-        self.assertTrue(any(x["code"]=="DUPLICATE_LOCATION_ID" for x in validate_environment_inputs(p)))
+        self.assertTrue(any(x.code=="DUPLICATE_LOCATION_ID" for x in validate_environment_inputs(p)))
     def test_all_locations_need_continuity_review(self):
         p=payload(); p["spatial_continuity_review"]={}
-        self.assertTrue(any(x["code"]=="REVIEW_COVERAGE_MISMATCH" for x in validate_environment_inputs(p)))
+        self.assertTrue(any(x.code=="REVIEW_COVERAGE_MISMATCH" for x in validate_environment_inputs(p)))
     def test_failed_review_blocks_approval(self):
         p=payload(); p["approval"]["approved"]=True; p["staging_suitability_review"]["LOC-01"]["result"]="revise"
-        self.assertTrue(any(x["code"]=="REVIEW_NOT_PASSED" for x in validate_environment_inputs(p)))
+        self.assertTrue(any(x.code=="REVIEW_NOT_PASSED" for x in validate_environment_inputs(p)))
     def test_upstream_hash_required(self):
         r=build_environment_package(payload(),character_package_sha256="bad")
         self.assertEqual(r["status"],"NEEDS_INPUT")
