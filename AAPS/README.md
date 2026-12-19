@@ -143,3 +143,8 @@ AAPS не является частью конкретного мультсер�
 ## Candidate production-cycle studies (not registered in MCR)
 
 - [F31 — Lip Sync & Dialogue Engine candidate v0.1.0](research/F31_lip_sync_dialogue_cycle_candidate.v0.1.0.md) — proposed integration boundary reusing FE-014, AU-015, ACT-020, CA-019, I74 and I75. This is a research candidate only: it is not a canonical MCR entry, grants no execution authority and does not imply F29/F30 are registered or implemented.
+
+
+## GENESIS Emergence Narrative
+
+[ENA architecture](../GENESIS/architecture/GENESIS-EMERGENCE-NARRATIVE-001.md) · [semantic overlay for all 1,585 source positions](source/emergence_narrative_registry_overlay.v0.1.0.json) · [validator](../GENESIS/wtie/emergence_narrative_engine.py) · [tests](../GENESIS/wtie/test_emergence_narrative_engine.py). GENESIS is defined as emergence and becoming, not a catalog. Twelve verbs are non-linear semantic operators, not mandatory stages. The source registry remains immutable and UNASSESSED; the overlay supplies proposed stage-level interpretation only.
