@@ -1,4 +1,6 @@
 import unittest
+import tempfile
+from pathlib import Path
 from validate_emergence_trace import EXPECTED, validate
 from emergence_event_graph import EmergenceEventGraph, GenesisEvent
 
@@ -52,6 +54,17 @@ class EmergenceTraceTests(unittest.TestCase):
             graph.append(make_event("receiver", "INTERACT", ["source"], process="p2"))
         graph.append(make_event("transfer", "TRANSMIT", ["source"], process="p2"))
         self.assertEqual(graph.get("transfer").operator, "TRANSMIT")
+
+
+    def test_event_graph_persists_and_recovers_jsonl(self):
+        with tempfile.TemporaryDirectory() as directory:
+            ledger = Path(directory) / "events.jsonl"
+            graph = EmergenceEventGraph()
+            graph.append_to_ledger(make_event("root"), ledger)
+            graph.append_to_ledger(make_event("branch", "DIFFERENTIATE", ["root"]), ledger)
+            recovered = EmergenceEventGraph.from_jsonl(ledger)
+            self.assertEqual([e.event_id for e in recovered.events("p1")], ["root", "branch"])
+            self.assertEqual(recovered.get("branch").causal_parents, ("root",))
 
     def test_event_history_is_jsonl_and_append_only(self):
         graph = EmergenceEventGraph()
