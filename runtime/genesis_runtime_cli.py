@@ -9,7 +9,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "GENESIS" / "architecture"))
 
 from emergence_event_graph import EmergenceEventGraph, GenesisEvent
-from artifact_registry import ArtifactRegistry
+from artifact_registry import ArtifactRegistry\nfrom dependency_engine import DependencyEngine
 
 
 def graph_prefix_digest(graph, event_count):
@@ -38,11 +38,11 @@ def main():
     register.add_argument("--event-id")
     inspect = sub.add_parser("verify-artifact")
     inspect.add_argument("--id", required=True)
-    sub.add_parser("list-artifacts")
+    sub.add_parser("list-artifacts")\n    plan = sub.add_parser("plan")\n    plan.add_argument("--input", default="-")
     args = parser.parse_args()
     ledger = Path(args.ledger)
     try:
-        if args.command == "register-artifact":
+        if args.command == "plan":\n            raw = sys.stdin.read() if args.input == "-" else Path(args.input).read_text(encoding="utf-8")\n            result = DependencyEngine(json.loads(raw)).compile()\n            print(json.dumps(result, ensure_ascii=False, indent=2))\n        elif args.command == "register-artifact":
             graph_sha = None
             event_count = None
             if args.event_id:
