@@ -4,11 +4,13 @@
 import importlib.util
 import tempfile
 import unittest
+import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 SPEC = importlib.util.spec_from_file_location("cycle_engine", HERE / "engine.py")
 ENGINE = importlib.util.module_from_spec(SPEC)
+sys.modules[SPEC.name] = ENGINE
 SPEC.loader.exec_module(ENGINE)
 
 
