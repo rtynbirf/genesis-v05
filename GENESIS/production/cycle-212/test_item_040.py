@@ -5,7 +5,7 @@ M=importlib.util.module_from_spec(S);sys.modules[S.name]=M;S.loader.exec_module(
 def tech():
  return {"duration":"02:34","sample_rate":"48 kHz","channels":"Stereo","tempo_bpm":92,"mood":["Tense","Reflective"],"instrumentation":["Prepared piano","Low strings"],"sonic_tags":["Warm","Textural"]}
 def source(**kw):
- d={"source_id":"S1","title":"Illustrative score cue","creator":"Composer Example","work_title":"Cue Study","source_url":"https://example.org/audio-reference","source_type":"publisher_catalogue","kind":"music","date_created":"2025","accessed_at":"2026-12-20","composition_rights":"licensed","recording_rights":"licensed","composition_license":"Composition sync license record on file","recording_license":"Master use license record on file","composition_attribution":"Composer Example","recording_attribution":"Label Example","permitted_uses":["internal_research","temp_track","edit_reference"],"territory":"Worldwide","expiry_date":"2027-12-31","restrictions":["Final score use requires separate approval"],"technical_profile":tech(),"relevance_note":"Reference for restrained rhythmic tension","reviewer_id":"researcher","owner_id":"producer"}
+ d={"source_id":"S1","title":"Illustrative score cue","creator":"Composer Example","work_title":"Cue Study","source_url":"https://example.org/audio-reference","source_type":"publisher_catalogue","kind":"music","date_created":"2025","access_status":"available","accessed_at":"2026-12-20","composition_rights":"licensed","recording_rights":"licensed","composition_license":"Composition sync license record on file","recording_license":"Master use license record on file","composition_attribution":"Composer Example","recording_attribution":"Label Example","permitted_uses":["internal_research","temp_track","edit_reference"],"territory":"Worldwide","expiry_date":"2027-12-31","restrictions":["Final score use requires separate approval"],"technical_profile":tech(),"relevance_note":"Reference for restrained rhythmic tension","reviewer_id":"researcher","owner_id":"producer"}
  d.update(kw);return d
 def reference(**kw):
  d={"reference_id":"A1","source_id":"S1","purpose":"Explore restrained rhythmic tension","intended_use":"edit_reference","emotional_function":"Build anticipation without overpowering dialogue","learn_from":["Sparse rhythmic motif","Gradual dynamic build"],"avoid_copying":["Exact melody","Distinctive orchestration"],"adaptation_notes":"Create an original motif with different melodic contour and instrumentation.","use_status":"approved_use"}
@@ -101,5 +101,14 @@ class Tests(unittest.TestCase):
   with self.assertRaises(ValueError):M.compile_audio_references(d)
  def test_invalid_reference_intended_use(self):
   d=brief();d["references"][0]["intended_use"]="unrestricted"
+  with self.assertRaises(ValueError):M.compile_audio_references(d)
+
+ def test_unavailable_source_blocks_dossier(self):
+  d=brief();d["sources"][0].update(access_status="unavailable",permitted_uses=["internal_research"])
+  d["references"][0].update(intended_use="internal_research",use_status="research_only")
+  self.assertEqual(M.compile_audio_references(d)["status"],"NEEDS_INPUT")
+ def test_unavailable_source_cannot_be_approved_for_use(self):
+  d=brief();d["sources"][0].update(access_status="restricted",permitted_uses=["internal_research"])
+  d["references"][0].update(intended_use="internal_research",use_status="approved_use")
   with self.assertRaises(ValueError):M.compile_audio_references(d)
 if __name__=="__main__":unittest.main()
