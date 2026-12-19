@@ -1,0 +1,36 @@
+{
+  "project_id": "EXAMPLE-GENESIS-RESEARCH-BASE",
+  "review_completed": true,
+  "team_member_ids": [
+    "researcher",
+    "lead"
+  ],
+  "research_packages": [
+    {
+      "package_id": "PKG-SYNTHETIC-041",
+      "item_id": "GEN-PROD-041",
+      "title": "Illustrative motion and behaviour dossier",
+      "artifact_path": "GENESIS/production/cycle-212/examples/item_041_motion_research.json",
+      "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "dossier_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "status": "LOCKED",
+      "created_at": "2026-12-20",
+      "reviewed_by": "lead",
+      "source_ids": [
+        "SRC-SYNTHETIC-041"
+      ],
+      "evidence_types": [
+        "hypothesis"
+      ],
+      "rights_status": "cleared",
+      "permitted_use": "internal_reference",
+      "limitations": [
+        "Synthetic metadata and digest placeholders; not an actual upstream artifact hash.",
+        "Replace with verified package output before project use."
+      ]
+    }
+  ],
+  "open_questions": [
+    "Replace the synthetic package and placeholder digests with verified upstream dossier artifacts."
+  ]
+}
