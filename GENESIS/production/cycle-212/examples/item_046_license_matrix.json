@@ -1,0 +1,44 @@
+{
+  "project_id": "EXAMPLE-GENESIS-LICENSE-MATRIX",
+  "team_member_ids": [
+    "legal"
+  ],
+  "required_uses": [
+    "adaptation",
+    "commercial_distribution"
+  ],
+  "assets": [
+    {
+      "asset_id": "SYNTHETIC-IMAGE-001",
+      "asset_type": "image",
+      "title": "Synthetic reference image",
+      "license_id": "PENDING",
+      "license_version": "unknown",
+      "license_uri": "https://example.org/license-placeholder",
+      "evidence_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "permitted_uses": [
+        "internal_review"
+      ],
+      "prohibited_uses": [
+        "adaptation",
+        "commercial_distribution"
+      ],
+      "attribution_required": true,
+      "attribution_text": "",
+      "modification_allowed": false,
+      "commercial_use_allowed": false,
+      "territory_scope": "unknown",
+      "territories": [],
+      "valid_from": null,
+      "valid_until": null,
+      "reviewed_by": "legal",
+      "reviewed_at": "2026-12-20",
+      "source_rights_record": "ASSET-SYNTHETIC-001",
+      "notes": "No real permission asserted."
+    }
+  ],
+  "review_completed": true,
+  "open_questions": [
+    "Synthetic fixture; replace with actual licensed assets and evidence before production."
+  ]
+}
