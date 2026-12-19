@@ -54,7 +54,7 @@ def _semver(value: Any, field: str) -> tuple[int, int, int]:
 def _strings(value: Any, field: str, *, required: bool = False) -> list[str]:
     if not isinstance(value, list) or any(not isinstance(x, str) or not x.strip() for x in value):
         raise ValueError(f"{field} должен быть списком непустых строк")
-    result = list(dict.fromkeys(x.strip() for x in value))
+    result = sorted(set(x.strip() for x in value))
     if required and not result:
         raise ValueError(f"{field} не может быть пустым")
     return result
