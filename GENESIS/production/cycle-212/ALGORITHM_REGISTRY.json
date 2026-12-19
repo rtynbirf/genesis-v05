@@ -674,7 +674,8 @@
         "GEN-PROD-027",
         "GEN-PROD-028"
       ],
-      "next_item": 30
+      "next_item": 30,
+      "example": "examples/item_029_change_log.json"
     },
     "30": {
       "item_id": "GEN-PROD-030",
