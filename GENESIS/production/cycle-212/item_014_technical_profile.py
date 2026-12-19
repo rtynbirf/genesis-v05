@@ -214,6 +214,10 @@ def compile_profile(brief: dict[str, Any]) -> dict[str, Any]:
         if not all(isinstance(decision.get(k), str) and decision[k].strip()
                    for k in ("approved_by", "approved_at")):
             warnings.append("Аттестация отклонена: нужны approved_by и approved_at.")
+            profile["status"] = "NEEDS_REVIEW" if not missing else "NEEDS_INPUT"
+            profile["profile_sha256"] = _canonical_hash({
+                k: v for k, v in profile.items() if k != "profile_sha256"
+            })
         elif status == "READY_FOR_APPROVAL":
             profile["status"] = "LOCKED"
             profile["approval"] = {
