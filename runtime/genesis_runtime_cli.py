@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Container entry point for the GENESIS causal event graph runtime."""
+"""Executable entry point for the GENESIS causal production runtime."""
 import argparse
 from datetime import datetime, timezone
 import json
@@ -10,48 +10,67 @@ from emergence_event_graph import EmergenceEventGraph, GenesisEvent
 from artifact_registry import ArtifactRegistry
 
 
+def graph_prefix_digest(graph, event_count):
+    events = graph.events()
+    if event_count < 1 or event_count > len(events):
+        raise ValueError("causal snapshot event count is outside current history")
+    prefix = EmergenceEventGraph()
+    for event in events[:event_count]:
+        prefix.append(event)
+    return prefix.digest()
+
+
 def main():
-    parser = argparse.ArgumentParser(description="GENESIS causal event graph runtime")
+    parser = argparse.ArgumentParser(description="GENESIS causal production runtime")
     parser.add_argument("--ledger", default="/var/lib/genesis/events.jsonl")
     parser.add_argument("--artifact-ledger", default="/var/lib/genesis/artifacts.jsonl")
     sub = parser.add_subparsers(dest="command", required=True)
-    sub.add_parser("verify", help="validate ledger and print SHA-256 snapshot")
-    sub.add_parser("snapshot", help="print deterministic snapshot manifest")
-    append = sub.add_parser("append", help="append one event from a JSON file or stdin")
-    append.add_argument("--input", default="-", help="JSON event file; default stdin")
-    register = sub.add_parser("register-artifact", help="register existing production artifact bytes")
+    sub.add_parser("verify")
+    sub.add_parser("snapshot")
+    append = sub.add_parser("append")
+    append.add_argument("--input", default="-")
+    register = sub.add_parser("register-artifact")
     register.add_argument("--id", required=True)
     register.add_argument("--path", required=True)
     register.add_argument("--kind", required=True)
     register.add_argument("--event-id")
-    inspect = sub.add_parser("verify-artifact", help="re-hash registered artifact bytes")
+    inspect = sub.add_parser("verify-artifact")
     inspect.add_argument("--id", required=True)
-    sub.add_parser("list-artifacts", help="list recorded artifact metadata")
+    sub.add_parser("list-artifacts")
     args = parser.parse_args()
     ledger = Path(args.ledger)
     try:
         if args.command == "register-artifact":
+            graph_sha = None
+            event_count = None
             if args.event_id:
                 if not ledger.is_file():
                     raise ValueError("cannot bind artifact: event ledger does not exist")
-                event_graph = EmergenceEventGraph.from_jsonl(ledger)
-                event_graph.get(args.event_id)
-            row = ArtifactRegistry(args.artifact_ledger).register(\n                args.id, args.path, args.kind, args.event_id,\n                event_graph.digest() if args.event_id else None)
+                graph = EmergenceEventGraph.from_jsonl(ledger)
+                graph.get(args.event_id)
+                event_count = len(graph.events())
+                graph_sha = graph.digest()
+            row = ArtifactRegistry(args.artifact_ledger).register(
+                args.id, args.path, args.kind, args.event_id, graph_sha, event_count)
             print(json.dumps({"registered": row}, ensure_ascii=False))
         elif args.command == "verify-artifact":
             registry = ArtifactRegistry(args.artifact_ledger)
             result = registry.verify(args.id)
-            records = [row for row in registry.records() if row["artifact_id"] == args.id]
-            producing_event_id = records[-1].get("producing_event_id")
-            if producing_event_id:
-                if not ledger.is_file():
+            record = [row for row in registry.records() if row["artifact_id"] == args.id][-1]
+            event_id = record.get("producing_event_id")
+            if event_id:
+                graph = EmergenceEventGraph.from_jsonl(ledger) if ledger.is_file() else EmergenceEventGraph()
+                try:
+                    graph.get(event_id)
+                    result["event_link_valid"] = True
+                    result["event_graph_sha256_valid"] = (
+                        graph_prefix_digest(graph, record["producing_event_count"])
+                        == record["producing_graph_sha256"])
+                except (KeyError, ValueError):
                     result["event_link_valid"] = False
-                else:
-                    event_graph = EmergenceEventGraph.from_jsonl(ledger)
-                    result["event_link_valid"] = any(
-                        event.event_id == producing_event_id for event in event_graph.events()
-                    )
-                result["valid"] = (result["valid"] and result["event_link_valid"]\n                                   and result.get("event_graph_sha256_valid", False))
+                    result["event_graph_sha256_valid"] = False
+                result["valid"] = (result["valid"] and result["event_link_valid"]
+                                   and result["event_graph_sha256_valid"])
                 if not result["valid"]:
                     result["verification_state"] = "FAIL"
             print(json.dumps(result, ensure_ascii=False))
@@ -75,7 +94,7 @@ def main():
             graph = EmergenceEventGraph.from_jsonl(ledger)
             print(json.dumps(graph.snapshot_manifest(), ensure_ascii=False))
     except Exception as exc:
-        print(json.dumps({"valid": False, "error": str(exc)}), file=sys.stderr)
+        print(json.dumps({"valid": False, "error": str(exc)}, ensure_ascii=False), file=sys.stderr)
         return 2
     return 0
 
