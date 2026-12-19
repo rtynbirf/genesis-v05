@@ -322,6 +322,50 @@
         "GEN-PROD-013"
       ],
       "next_item": 15
+    },
+    "15": {
+      "item_id": "GEN-PROD-015",
+      "source_title": "Определение производственного метода: 2D, 3D, stop-motion, hybrid, motion graphics или смешанная технология",
+      "module": "item_015_production_method.py",
+      "entrypoint": "compile_method_profile",
+      "specification": "ITEM_015_SPEC.md",
+      "tests": "test_item_015.py",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "project_brief.json",
+        "GEN-PROD-001..014 decisions"
+      ],
+      "outputs": [
+        "Production Method Profile"
+      ],
+      "depends_on": [
+        "GEN-PROD-001",
+        "GEN-PROD-014"
+      ],
+      "next_item": 16
+    },
+    "16": {
+      "item_id": "GEN-PROD-016",
+      "source_title": "Определение визуального и повествовательного масштаба",
+      "module": "item_016_scale_profile.py",
+      "entrypoint": "compile_scale_profile",
+      "specification": "ITEM_016_SPEC.md",
+      "tests": "test_item_016.py",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "project_brief.json",
+        "GEN-PROD-001..015 decisions"
+      ],
+      "outputs": [
+        "Scale Brief"
+      ],
+      "depends_on": [
+        "GEN-PROD-001",
+        "GEN-PROD-009",
+        "GEN-PROD-012",
+        "GEN-PROD-015"
+      ],
+      "next_item": 17
     }
   },
   "execution_policy": {
@@ -329,4 +373,4 @@
     "human_approval_required": true,
     "never_mark_done_without_evidence": true
   }
-}\n
+}
