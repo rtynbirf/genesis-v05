@@ -37,7 +37,7 @@ class WTIEError(ValueError):
 
 
 def _values(value: Any, dimension: str) -> list[str]:
-    values = value if isinstance(value, (list, tuple, set)) else [value]
+    values = sorted(value) if isinstance(value, set) else (value if isinstance(value, (list, tuple)) else [value])
     if not values and dimension in MULTI_VALUE:
         return ["UNKNOWN"] if dimension != "deliverables" else []
     normalized = []
@@ -136,7 +136,7 @@ def work_type_intelligence_engine(brief: dict, evidence: dict | None = None) -> 
     confidence = {}
     for dimension, records in evidence_map.items():
         explicit = brief.get("confidence", {}).get(dimension) if isinstance(brief.get("confidence", {}), dict) else None
-        if explicit is not None and (not isinstance(explicit, (int, float)) or not 0 <= explicit <= 1):
+        if explicit is not None and (isinstance(explicit, bool) or not isinstance(explicit, (int, float)) or not 0 <= explicit <= 1):
             raise WTIEError(f"confidence.{dimension} must be between 0 and 1")
         if explicit is not None and explicit > 0 and not records:
             raise WTIEError(
@@ -223,6 +223,27 @@ def approve_profile(proposal: dict, approver: str, decision_id: str) -> dict:
         raise WTIEError("proposal is not ready for approval")
     if proposal.get("conflicts") or proposal.get("critical_unknowns"):
         raise WTIEError("proposal with conflicts or critical unknowns cannot be approved")
+    classification = proposal.get("classification")
+    evidence = proposal.get("evidence")
+    confidence = proposal.get("confidence")
+    if not isinstance(classification, dict) or set(classification) != set(DIMENSIONS):
+        raise WTIEError("proposal classification must contain every canonical dimension")
+    if not isinstance(evidence, dict) or not isinstance(confidence, dict):
+        raise WTIEError("proposal evidence and confidence must be objects")
+    recomputed_unknowns = sorted(
+        dimension for dimension in CRITICAL
+        if "UNKNOWN" in _values(classification[dimension], dimension)
+    )
+    if recomputed_unknowns:
+        raise WTIEError("proposal classification contains unresolved critical unknowns")
+    for dimension in DIMENSIONS:
+        _values(classification[dimension], dimension)
+        records = _evidence_for(evidence, dimension)
+        score = confidence.get(dimension)
+        if isinstance(score, bool) or not isinstance(score, (int, float)) or not 0 <= score <= 1:
+            raise WTIEError(f"proposal confidence.{dimension} is invalid")
+        if score > 0 and not records:
+            raise WTIEError(f"proposal confidence.{dimension} has no supporting evidence")
     if not isinstance(decision_id, str) or not decision_id.strip():
         raise WTIEError("decision_id must be a non-empty string")
     result = deepcopy(proposal)
