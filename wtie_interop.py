@@ -127,6 +127,7 @@ def verify_round_trip(graph: dict) -> bool:
     if not isinstance(nodes, list):
         return False
     seen = set()
+    expected_unmapped = set()
     for node in nodes:
         try:
             source = node["source"]
@@ -141,6 +142,27 @@ def verify_round_trip(graph: dict) -> bool:
                     or node["canonical_id"] != f"{source['system']}:{source['id']}"
                     or node["source_record_sha256"] != _source_digest(record)):
                 return False
+            if node.get("mapping_status") == "UNMAPPED":
+                if node.get("canonical_type") != "UNMAPPED":
+                    return False
+                expected_unmapped.add(source["term"])
+            elif node.get("mapping_status") != "MAPPED":
+                return False
         except (KeyError, TypeError, InteropError):
+            return False
+    if graph.get("unmapped_terms") != sorted(expected_unmapped):
+        return False
+    known_ids = {f"{system}:{source_id}" for system, source_id in seen}
+    edges = graph.get("edges")
+    if not isinstance(edges, list):
+        return False
+    for edge in edges:
+        if not isinstance(edge, dict):
+            return False
+        if edge.get("from") not in known_ids or edge.get("to") not in known_ids:
+            return False
+        provenance = edge.get("provenance")
+        if not isinstance(provenance, dict) or edge["from"] != (
+                f"{provenance.get('source_system')}:{provenance.get('source_record_id')}"):
             return False
     return True
