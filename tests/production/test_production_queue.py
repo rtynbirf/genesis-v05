@@ -23,6 +23,28 @@ class ProductionQueueTests(unittest.TestCase):
         self.assertEqual(unlocked, ["B"])
         self.assertEqual(queue.items["B"].status, Status.READY)
 
+    def test_imported_items_activate_only_after_explicit_dag_configuration(self):
+        queue = ProductionQueue([
+            WorkItem("A", 1, "Project brief", "WP01", schedule_enabled=False),
+            WorkItem("B", 2, "Research", "WP01", schedule_enabled=False),
+        ])
+        self.assertEqual(queue.items["A"].status, Status.NOT_STARTED)
+        self.assertEqual(queue.configure_dependencies("A", []), ["A"])
+        self.assertEqual(queue.items["A"].status, Status.READY)
+        self.assertEqual(queue.configure_dependencies("B", ["A"]), [])
+        self.assertEqual(queue.items["B"].status, Status.NOT_STARTED)
+
+    def test_dependency_configuration_rolls_back_cycles(self):
+        queue = ProductionQueue([
+            WorkItem("A", 1, "A", "WP01", schedule_enabled=False),
+            WorkItem("B", 2, "B", "WP01", schedule_enabled=False),
+        ])
+        queue.configure_dependencies("A", ["B"])
+        with self.assertRaisesRegex(ValueError, "cycle"):
+            queue.configure_dependencies("B", ["A"])
+        self.assertEqual(queue.items["B"].dependencies, ())
+        self.assertFalse(queue.items["B"].schedule_enabled)
+
     def test_failed_or_unrun_tests_cannot_be_accepted(self):
         queue = ProductionQueue([WorkItem("A", 1, "Brief", "WP01")])
         queue.start("A")
