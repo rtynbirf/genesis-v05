@@ -1,0 +1,51 @@
+import json
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+from work_type_intelligence_engine import work_type_intelligence_engine, impact_analysis
+
+PROFILE = ROOT / "GENESIS" / "production" / "apo-chemu" / "WORK_TYPE_PROFILE.json"
+
+
+class TestWTIEProductionProfile(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.payload = json.loads(PROFILE.read_text(encoding="utf-8"))
+        cls.result = work_type_intelligence_engine(
+            cls.payload["brief"], cls.payload["evidence"]
+        )
+
+    def test_real_project_profile_matches_expected_classification(self):
+        self.assertEqual(self.result["classification"], self.payload["expected_classification"])
+
+    def test_apo_chemu_routes_to_series_and_learning_branches(self):
+        branches = {item["branch"] for item in self.result["production_branches"]}
+        self.assertIn("series_continuity", branches)
+        self.assertIn("learning_design", branches)
+        self.assertIn("deliverable_packaging", branches)
+
+    def test_unknown_medium_is_not_guessed(self):
+        self.assertEqual(self.result["classification"]["medium"], ["UNKNOWN"])
+        self.assertIn("technical_delivery_unresolved",
+                      {item["branch"] for item in self.result["production_branches"]})
+
+    def test_live_profile_remains_proposal_not_approval(self):
+        self.assertEqual(self.payload["decision_state"], "PROPOSAL_NOT_APPROVED")
+        self.assertNotEqual(self.result["status"], "APPROVED")
+
+    def test_impact_analysis_preserves_both_snapshots(self):
+        before = json.loads(json.dumps(self.result))
+        proposed = json.loads(json.dumps(self.result))
+        proposed["classification"]["distribution"] = ["STREAMING"]
+        impact = impact_analysis(before, proposed)
+        self.assertEqual(impact["changed_dimensions"], ["distribution"])
+        self.assertTrue(impact["approval_required"])
+        self.assertFalse(impact["history_mutated"])
+        self.assertEqual(before["classification"]["distribution"], ["WEB"])
+
+
+if __name__ == "__main__":
+    unittest.main()
