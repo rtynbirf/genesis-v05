@@ -81,13 +81,29 @@ def compile_audience_research(brief: dict[str, Any]) -> dict[str, Any]:
         segids = _strings(e["segment_ids"],"segment_ids")
         if any(s not in segments for s in segids): raise ValueError(f"{eid}: unknown segment reference")
         collected = e["collected_at"]
-        if collected is not None and (not isinstance(collected,str) or not collected.strip()): raise ValueError(f"{eid}: collected_at must be string or null")
-        evidence[eid] = {"evidence_id":eid,"evidence_type":typ,"description":_text(e["description"],"description"),"source_reference":e["source_reference"],"collected_by":collector,"collected_at":collected,"segment_ids":segids,"limitations":_strings(e["limitations"],"limitations")}
-        if typ == "hypothesis" and evidence[eid]["source_reference"] is not None: raise ValueError(f"{eid}: hypothesis evidence cannot claim a source reference")
+        if collected is not None:
+            if not isinstance(collected,str) or not collected.strip(): raise ValueError(f"{eid}: collected_at must be ISO date/datetime or null")
+            try:
+                from datetime import date, datetime
+                if len(collected) == 10: date.fromisoformat(collected)
+                else:
+                    parsed = datetime.fromisoformat(collected.replace("Z","+00:00"))
+                    if parsed.utcoffset() is None: raise ValueError("timezone missing")
+            except ValueError as exc: raise ValueError(f"{eid}: collected_at must be valid ISO date or timezone-aware datetime") from exc
+        source_ref = e["source_reference"]
+        if typ == "hypothesis":
+            if source_ref is not None: raise ValueError(f"{eid}: hypothesis evidence cannot claim a source reference")
+        else:
+            source_ref = _text(source_ref, f"{eid}.source_reference")
+        evidence_limits = _strings(e["limitations"],"limitations")
+        if not evidence_limits: missing.append(f"{eid}.limitations")
+        evidence[eid] = {"evidence_id":eid,"evidence_type":typ,"description":_text(e["description"],"description"),"source_reference":source_ref,"collected_by":collector,"collected_at":collected,"segment_ids":segids,"limitations":evidence_limits}
     for pid, p in profiles.items():
         for eid in p["evidence_ids"]:
             if eid not in evidence: raise ValueError(f"{pid}: unknown evidence {eid}")
             if p["segment_id"] not in evidence[eid]["segment_ids"]: raise ValueError(f"{pid}: evidence {eid} does not cover its segment")
+        if not any(evidence[eid]["evidence_type"] != "hypothesis" for eid in p["evidence_ids"]):
+            raise ValueError(f"{pid}: perception profile requires at least one non-hypothesis evidence record")
     hypotheses = {}
     for i, h in enumerate(raw_hypotheses):
         fields = {"hypothesis_id","statement","segment_ids","test_method","success_signal","status","owner_id"}
@@ -118,6 +134,10 @@ def compile_audience_research(brief: dict[str, Any]) -> dict[str, Any]:
     if decision is not None:
         if not isinstance(decision,dict) or set(decision)!={"status","approved_by","approved_at"}: raise ValueError("decision has invalid structure")
         if decision["status"] != "APPROVED" or decision["approved_by"] not in team or not isinstance(decision["approved_at"],str) or not decision["approved_at"].strip(): raise ValueError("decision requires APPROVED, roster member and timestamp")
+        try:
+            from datetime import date
+            date.fromisoformat(decision["approved_at"][:10])
+        except ValueError as exc: raise ValueError("decision.approved_at must start with a valid ISO date") from exc
         if status != "READY_FOR_APPROVAL": raise ValueError("cannot approve incomplete or open research")
         status = "LOCKED"
     payload = {"item_id":ITEM_ID,"project_id":project,"research_methodology":{"methods":methods,"sample_description":sample,"sampling_limitations":limitations,"collection_period":period},"segments":[segments[k] for k in sorted(segments)],"perception_profiles":[profiles[k] for k in sorted(profiles)],"evidence":[evidence[k] for k in sorted(evidence)],"hypotheses":[hypotheses[k] for k in sorted(hypotheses)],"synthesis":summary,"missing_inputs":sorted(set(missing)),"warnings":warnings,"status":status,"decision":decision}
