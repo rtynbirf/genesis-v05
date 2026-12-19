@@ -7,7 +7,8 @@ ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 WORKDIR /opt/genesis
 COPY GENESIS/architecture/emergence_event_graph.py /opt/genesis/emergence_event_graph.py
 COPY runtime/genesis_runtime_cli.py /opt/genesis/genesis_runtime_cli.py
-COPY runtime/artifact_registry.py /opt/genesis/artifact_registry.py\nCOPY runtime/dependency_planner.py /opt/genesis/dependency_planner.py
+COPY runtime/artifact_registry.py /opt/genesis/artifact_registry.py
+COPY runtime/dependency_planner.py /opt/genesis/dependency_planner.py
 RUN useradd --create-home --uid 10001 genesis && mkdir -p /var/lib/genesis && chown -R genesis:genesis /var/lib/genesis /opt/genesis
 USER genesis
 VOLUME ["/var/lib/genesis"]
