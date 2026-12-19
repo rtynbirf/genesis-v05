@@ -59,6 +59,10 @@ class WorkItem:
     retry_limit: int = 2
     evidence: list[Evidence] = field(default_factory=list)
     reason: str | None = None
+    schedule_enabled: bool = True
+    stage_number: int | None = None
+    stage_title: str | None = None
+    work_package: str | None = None
 
     def __post_init__(self) -> None:
         if not self.id or self.source_number < 1 or not self.title.strip():
@@ -151,7 +155,7 @@ class ProductionQueue:
     def refresh_ready(self) -> list[str]:
         ready = []
         for item in self.items.values():
-            if item.status == Status.NOT_STARTED and all(
+            if item.schedule_enabled and item.status == Status.NOT_STARTED and all(
                 self.items[dep].status == Status.ACCEPTED for dep in item.dependencies
             ):
                 item.status = Status.READY
@@ -241,7 +245,7 @@ class ProductionQueue:
                     "id": item.id, "source_number": item.source_number,
                     "title": item.title, "owner": item.owner,
                     "dependencies": list(item.dependencies), "status": item.status.value,
-                    "attempts": item.attempts, "reason": item.reason,
+                    "attempts": item.attempts, "reason": item.reason,\n                    "stage_number": item.stage_number, "stage_title": item.stage_title,\n                    "work_package": item.work_package,
                 }
                 for item in sorted(self.items.values(), key=lambda row: row.source_number)
             ],
