@@ -828,22 +828,26 @@
       "inputs": [
         "GEN-PROD-031 Theme Research Dossier",
         "GEN-PROD-032 Context Study Dossier",
+        "GEN-PROD-033 Fact Check Register",
         "GEN-PROD-034 Audience Research Dossier",
         "team roster",
-        "selection criteria and source-backed work/comparison records"
+        "comparison scope, works, criteria, sources and assessments"
       ],
       "outputs": [
         "Comparative Works Dossier",
-        "analogous works register",
-        "dimension-based comparisons",
-        "synthesis and production implications",
-        "comparative_study_sha256"
+        "selected works",
+        "comparison criteria",
+        "source-linked assessments",
+        "comparative insights",
+        "comparison_sha256"
       ],
       "depends_on": [
         "GEN-PROD-020",
         "GEN-PROD-021",
+        "GEN-PROD-029",
         "GEN-PROD-031",
         "GEN-PROD-032",
+        "GEN-PROD-033",
         "GEN-PROD-034"
       ],
       "next_item": 36
