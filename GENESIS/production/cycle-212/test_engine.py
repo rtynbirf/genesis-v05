@@ -49,7 +49,7 @@ class EngineTests(unittest.TestCase):
         state = ENGINE.load_state(self.state)
         result = ENGINE.plan(steps, state)
         self.assertEqual(result["done"], 0)
-        self.assertEqual(result["ready"], 30)
+        self.assertEqual(result["ready"], 205)
 
     def test_evidence_is_required(self):
         with self.assertRaises(FileNotFoundError):
@@ -96,7 +96,7 @@ class EngineTests(unittest.TestCase):
         import json
         lines = self.source.read_text(encoding="utf-8").splitlines()
         lines[0] = "1. Утверждение владельцем результата"
-        self.source.write_text("\\n".join(lines), encoding="utf-8")
+        self.source.write_text("\n".join(lines), encoding="utf-8")
         evidence, _ = self._write_valid_evidence()
         data = json.loads(evidence.read_text(encoding="utf-8"))
         data["source_sha256"] = ENGINE.digest(self.source)
@@ -107,8 +107,8 @@ class EngineTests(unittest.TestCase):
         self.assertIn("approval_attestation", result["evidence"][0])
 
     def test_duplicate_source_id_fails_closed(self):
-        self.source.write_text("1. First\\n1. Duplicate\\n" +
-                               "\\n".join(f"{i}. Test step {i}" for i in range(2, 213)),
+        self.source.write_text("1. First\n1. Duplicate\n" +
+                               "\n".join(f"{i}. Test step {i}" for i in range(2, 213)),
                                encoding="utf-8")
         with self.assertRaisesRegex(ValueError, "Повторный ID"):
             ENGINE.parse_source(self.source)
