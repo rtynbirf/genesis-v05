@@ -1,0 +1,45 @@
+{
+  "project_id": "DEMO-047",
+  "note": "Synthetic reference metadata only; example.invalid is not a real source.",
+  "team_member_ids": [
+    "RESEARCH",
+    "PROD"
+  ],
+  "references": [
+    {
+      "id": "REF1",
+      "kind": "visual",
+      "title": "Sample visual reference",
+      "creator_or_origin": "Example creator",
+      "source_url": "https://example.invalid/reference",
+      "accessed_on": "2026-01-01",
+      "purpose": "style_reference",
+      "status": "verified",
+      "recorded_by": "RESEARCH",
+      "limitations": "Fictional placeholder, not a factual reference",
+      "tags": [
+        "composition",
+        "palette"
+      ],
+      "rights_record_ids": [
+        "RIGHTS-1"
+      ],
+      "verification_note": "Synthetic demonstration record; no external verification performed."
+    }
+  ],
+  "collections": [
+    {
+      "id": "COL1",
+      "title": "Visual development",
+      "description": "Synthetic reference collection",
+      "owner_id": "PROD",
+      "reference_ids": [
+        "REF1"
+      ],
+      "created_on": "2026-01-01"
+    }
+  ],
+  "decision": {
+    "requested": false
+  }
+}
