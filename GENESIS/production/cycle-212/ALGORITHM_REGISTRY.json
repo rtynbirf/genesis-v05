@@ -851,6 +851,37 @@
         "GEN-PROD-034"
       ],
       "next_item": 36
+    },
+    "36": {
+      "item_id": "GEN-PROD-036",
+      "source_title": "Анализ конкурирующих и успешных проектов",
+      "module": "item_036_competitive_projects.py",
+      "entrypoint": "compile_competitive_projects",
+      "specification": "ITEM_036_SPEC.md",
+      "tests": "test_item_036.py",
+      "example": "examples/item_036_competitive_projects.json",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "GEN-PROD-034 Audience Research Dossier",
+        "GEN-PROD-035 Comparative Works Dossier",
+        "team roster",
+        "target market profile, projects, dimensions, sources and observations"
+      ],
+      "outputs": [
+        "Competitive Project Intelligence Dossier",
+        "project landscape",
+        "source-linked observations",
+        "strategic findings",
+        "dossier_sha256"
+      ],
+      "depends_on": [
+        "GEN-PROD-020",
+        "GEN-PROD-029",
+        "GEN-PROD-033",
+        "GEN-PROD-034",
+        "GEN-PROD-035"
+      ],
+      "next_item": 37
     }
   },
   "execution_policy": {
