@@ -8,6 +8,18 @@
 
 GENESIS must make becoming observable. Its primary semantic units are actions and transformations, not static descriptions, inventories or provenance records.
 
+### Five foundational dynamics
+
+The irreducible process backbone is expressed by five verbs:
+
+1. **ВОЗНИКАТЬ** — something new comes into being.
+2. **РАЗЛИЧАТЬСЯ** — distinctions and alternatives emerge.
+3. **ВЗАИМОДЕЙСТВОВАТЬ** — entities and conditions affect one another.
+4. **ИЗМЕНЯТЬСЯ** — states, forms or relations transform.
+5. **ПОВТОРЯТЬСЯ** — a process recurs, allowing continuity and variation to become observable.
+
+These five are the foundational dynamics. They are not a mandatory five-step sequence: they can overlap, branch, recur and feed one another. The remaining seven operators below are **secondary operations** that help discover, structure, test, generalize, transmit, reconfigure and extend what the foundational dynamics produce. They must not be presented as twelve equal primitive verbs.
+
 A description of an existing thing may be useful evidence, but it is not the dramatic or architectural center. The center is the transition: what arose, what made it distinct, what it encountered, what changed, what repeated, what pattern became visible, how that pattern was tested, what could be generalized, what was transmitted, what had to be rebuilt, and what new possibility emerged.
 
 This law applies at three connected scales:
@@ -15,24 +27,24 @@ This law applies at three connected scales:
 - **Scenario:** viewers witness a phenomenon or idea emerge through actions, changes and tests rather than receive a static explanation.
 - **Production registry:** records describe events, transitions, dependencies, evidence and consequences, not merely a list of existing objects or completed stages.
 
-## 2. Twelve generative operators
+## 2. Five foundational dynamics and seven secondary operations
 
-These operators are semantic capabilities, not mandatory chronological phases. A scenario or production graph may use them in parallel, revisit them, omit an inapplicable operator with an explicit reason, or discover a new operator. Their displayed order is a reading aid, not a workflow constraint.
+The twelve entries form a two-level ontology. The first five are foundational dynamics; the remaining seven are secondary operations. All twelve may be represented in the causal event graph, but their ontological roles are not interchangeable. None is a mandatory chronological phase. A scenario or production graph may use them in parallel, revisit them, omit an inapplicable operator with an explicit reason, or discover a new operator. Their displayed order is a reading aid, not a workflow constraint.
 
-| Operator | Meaning | Observable question |
+| Class | Operator | Meaning | Observable question |
 |---|---|---|
-| EMERGE — Возникать | A new entity, question, signal, need or possibility appears | What was not present before, and what event made it appear? |
-| DIFFERENTIATE — Различаться | Differences, boundaries, identities or alternatives become perceptible | What is different from what, and by which observable property? |
-| INTERACT — Взаимодействовать | Entities influence one another or a context | What acts on what, and what changes through contact? |
-| CHANGE — Изменяться | State, form, relation, behavior or meaning transforms | What changed, how, and under which conditions? |
-| RECUR — Повторяться | An event or relation recurs across time or conditions | What repeats, and what remains invariant or varies? |
-| DISCOVER_PATTERN — Обнаруживать закономерность | Repeated observations reveal a candidate regularity | Which pattern is supported, and what counterexample could disprove it? |
-| ORGANIZE — Упорядочивать | Relations, elements or observations acquire a useful structure | What structure explains or enables the observed behavior? |
-| VERIFY — Проверять | A claim, model or transformation is tested against evidence | What test could fail, and what did it actually show? |
-| GENERALIZE — Обобщать | A bounded insight is transferred to a wider class of cases | Where does the rule apply, and where does it stop applying? |
-| TRANSMIT — Передавать | A result, method, signal or capability is communicated or handed off | What is transferred, to whom/what, and how is successful reception established? |
-| RECONFIGURE — Перестраивать | A system or route is revised in response to evidence or changed conditions | What is changed, what is preserved, and which dependants must be reconsidered? |
-| GENERATE — Порождать новое | A new question, capability, artifact, route or system arises from the preceding activity | What new possibility now exists that did not exist at the start? |
+| CORE | EMERGE — Возникать | A new entity, question, signal, need or possibility appears | What was not present before, and what event made it appear? |
+| CORE | DIFFERENTIATE — Различаться | Differences, boundaries, identities or alternatives become perceptible | What is different from what, and by which observable property? |
+| CORE | INTERACT — Взаимодействовать | Entities influence one another or a context | What acts on what, and what changes through contact? |
+| CORE | CHANGE — Изменяться | State, form, relation, behavior or meaning transforms | What changed, how, and under which conditions? |
+| CORE | RECUR — Повторяться | An event or relation recurs across time or conditions | What repeats, and what remains invariant or varies? |
+| SECONDARY | DISCOVER_PATTERN — Обнаруживать закономерность | Repeated observations reveal a candidate regularity | Which pattern is supported, and what counterexample could disprove it? |
+| SECONDARY | ORGANIZE — Упорядочивать | Relations, elements or observations acquire a useful structure | What structure explains or enables the observed behavior? |
+| SECONDARY | VERIFY — Проверять | A claim, model or transformation is tested against evidence | What test could fail, and what did it actually show? |
+| SECONDARY | GENERALIZE — Обобщать | A bounded insight is transferred to a wider class of cases | Where does the rule apply, and where does it stop applying? |
+| SECONDARY | TRANSMIT — Передавать | A result, method, signal or capability is communicated or handed off | What is transferred, to whom/what, and how is successful reception established? |
+| SECONDARY | RECONFIGURE — Перестраивать | A system or route is revised in response to evidence or changed conditions | What is changed, what is preserved, and which dependants must be reconsidered? |
+| SECONDARY | GENERATE — Порождать новое | A new question, capability, artifact, route or system arises from the preceding activity | What new possibility now exists that did not exist at the start? |
 
 ## 3. No fixed sequence
 
