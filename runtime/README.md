@@ -12,6 +12,15 @@ docker run --rm ghcr.io/rtynbirf/genesis-runtime:latest --help
 docker run --rm -v "$PWD/genesis-data:/var/lib/genesis" ghcr.io/rtynbirf/genesis-runtime:latest verify
 ```
 
+Register a real production artifact (the file must already exist inside the container):
+
+```sh
+docker run --rm -v "$PWD:/work" -v "$PWD/genesis-data:/var/lib/genesis" ghcr.io/rtynbirf/genesis-runtime:latest register-artifact --id scene-v001 --path /work/scene.blend --kind animation-scene --event-id EVT-001
+docker run --rm -v "$PWD:/work" -v "$PWD/genesis-data:/var/lib/genesis" ghcr.io/rtynbirf/genesis-runtime:latest verify-artifact --id scene-v001
+```
+
+Artifact verification re-hashes the actual bytes and fails if they changed. Registration does not mean approval or production acceptance.
+
 Append an event from stdin:
 
 ```sh
