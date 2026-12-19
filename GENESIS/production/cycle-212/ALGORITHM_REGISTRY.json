@@ -596,6 +596,28 @@
         "GEN-PROD-025"
       ],
       "next_item": 27
+    },
+    "27": {
+      "item_id": "GEN-PROD-027",
+      "source_title": "Создание правил утверждения материалов",
+      "module": "item_027_approval_rules.py",
+      "entrypoint": "compile_material_approval_rules",
+      "specification": "ITEM_027_SPEC.md",
+      "tests": "test_item_027.py",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "project_brief.json",
+        "GEN-PROD-001..026 decisions"
+      ],
+      "outputs": [
+        "Material Approval Rulebook"
+      ],
+      "depends_on": [
+        "GEN-PROD-020",
+        "GEN-PROD-021",
+        "GEN-PROD-026"
+      ],
+      "next_item": 28
     }
   },
   "execution_policy": {
