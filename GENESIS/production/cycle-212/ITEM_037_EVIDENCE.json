@@ -30,9 +30,13 @@
   ],
   "classification_rules": {
     "high_confidence": "observed plus at least two available sources",
-    "widespread": "at least three available sources",
+    "widespread": "at least three available sources; this does not establish sample representativeness",
     "observed": "requires at least one available source",
-    "trajectory": "requires a documented comparable period; a single snapshot is insufficient"
+    "trajectory": "rising/stable/declining requires observed evidence from at least two available sources with distinct published_at periods and a documented comparability rationale of at least 20 characters; inferred/hypothesis cannot support trajectory",
+    "inferred_status": "inferred and hypothesis classifications keep the dossier OPEN_ANALYSIS"
   },
-  "example_status": "Fictional placeholder only; not a factual market trend"
+  "example_status": "Fictional placeholder only; not a factual market trend",
+  "test_cases": 23,
+  "execution_status": "PENDING_CI",
+  "acceptance_status": "IMPLEMENTED_NOT_ACCEPTED"
 }
