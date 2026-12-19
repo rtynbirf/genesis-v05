@@ -16,8 +16,9 @@
 
 Коды выхода:
   0 — все ворота всех изделий PASS (готовность к релизу);
-  1 — производство идёт: есть непройденные ворота или нарушения (рабочее состояние);
-  2 — конфигурация сломана (нет/битый pipeline.json).
+  1 — производство идёт: непройденные ворота без нарушений целостности;
+  2 — конфигурация сломана (нет/битый pipeline.json или пустой products);
+  3 — нарушения целостности/контракта: ошибки evidence, статусов или артефактов.
 """
 import json
 import sys
@@ -102,6 +103,35 @@ def check_file(rel):
     return None
 
 
+def validate_visual_authority(products):
+    """Return release blockers while preserving historical gate records."""
+    authority = ROOT / 'VISUAL_CANON_AUTHORITY.md'
+    if not authority.is_file():
+        return ['visual authority: VISUAL_CANON_AUTHORITY.md отсутствует; единый канон не подтверждён']
+    text = authority.read_text(encoding='utf-8')
+    if 'Status: OWNER_DECISION_REQUIRED' not in text:
+        return []
+    blockers = []
+    for pid, product in products.items():
+        gates = product.get('gates') or {}
+        g3 = gates.get('G3') or {}
+        if g3.get('status') == 'PASS':
+            blockers.append(
+                f'{pid}/G3: визуальный канон неоднозначен; релиз заблокирован до авторизованного решения '
+                'и проверки downstream-ассетов'
+            )
+    return blockers
+
+def classify_exit_code(has_integrity_errors, release_ready):
+    """Keep normal work-in-progress distinct from broken evidence/contracts."""
+    if has_integrity_errors:
+        return 3
+    if release_ready:
+        return 0
+    return 1
+
+
+
 def main():
     print('== ВАЛИДАТОР КОНВЕЙЕРА «А ПОЧЕМУ?» (ТЗ v1.1) ==')
     if not CFG.exists():
@@ -117,6 +147,7 @@ def main():
         print('КРИТИЧНО: в pipeline.json нет изделий (products)')
         sys.exit(2)
     print('Конфигурация: PRODUCTION_PIPELINE.json | версия:', cfg.get('version'))
+    visual_blockers = validate_visual_authority(products)
 
     total_files = len(REQUIRED_GLOBAL) + sum(len(v) for v in REQUIRED_PRODUCTS.values())
     missing = []
@@ -154,7 +185,11 @@ def main():
         else:
             print(f'   OK {rel}: все разделы на месте')
 
-    release_ready = True
+    release_ready = not bool(visual_blockers)
+    if visual_blockers:
+        print('\n-- БЛОКЕРЫ ВИЗУАЛЬНОГО КАНОНА (релиз запрещён) --')
+        for blocker in visual_blockers:
+            print('   BLOCKED', blocker)
     print('\n-- Ворота изделий --')
     for pid in sorted(products):
         prod = products[pid]
@@ -203,12 +238,13 @@ def main():
             print('   -', item)
     else:
         print('Нарушений: 0')
-    if release_ready and not errors:
+    code = classify_exit_code(bool(errors), release_ready)
+    if code == 0:
         print('ГОТОВНОСТЬ К РЕЛИЗУ: ДА (все ворота всех изделий PASS)')
-        code = 0
+    elif code == 1:
+        print('ГОТОВНОСТЬ К РЕЛИЗУ: НЕТ (нормальное незавершённое производство; нарушений целостности нет)')
     else:
-        print('ГОТОВНОСТЬ К РЕЛИЗУ: НЕТ (производство идёт — это честное рабочее состояние)')
-        code = 1
+        print('ЦЕЛОСТНОСТЬ: FAIL (обнаружены нарушения; CI обязан завершиться ошибкой)')
     sys.exit(code)
 
 
