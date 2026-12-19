@@ -102,7 +102,7 @@ def main() -> int:
     args = parser.parse_args()
     try:
         result = json.dumps(asdict(classify(json.loads(args.brief.read_text(encoding="utf-8")))),
-                            ensure_ascii=False, indent=2) + "\\n"
+                            ensure_ascii=False, indent=2) + "\n"
         if args.output:
             args.output.parent.mkdir(parents=True, exist_ok=True)
             args.output.write_text(result, encoding="utf-8")
