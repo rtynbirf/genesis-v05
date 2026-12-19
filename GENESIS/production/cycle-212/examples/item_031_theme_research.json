@@ -1,0 +1,84 @@
+{
+  "project_id": "GENESIS-PILOT-001",
+  "topic": "How communities preserve collective memory",
+  "research_brief_reviewed": true,
+  "team_member_ids": [
+    "researcher-01",
+    "producer-01"
+  ],
+  "research_questions": [
+    {
+      "question_id": "Q-001",
+      "question": "Which mechanisms preserve collective memory?",
+      "priority": "high",
+      "status": "answered",
+      "owner_id": "researcher-01"
+    }
+  ],
+  "scope": {
+    "included": [
+      "oral history",
+      "public archives"
+    ],
+    "excluded": [
+      "private diaries"
+    ],
+    "time_period": "1900-present",
+    "geography": "Comparative",
+    "languages": [
+      "en",
+      "de"
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "SRC-001",
+      "title": "Community Memory Study",
+      "creator": "Research Group",
+      "publisher": "Open Research Press",
+      "publication_date": "2024",
+      "source_type": "paper",
+      "url": "https://example.org/study",
+      "accessed_at": "2026-12-20T00:00:00Z",
+      "access_status": "available",
+      "reliability_assessment": "Peer-reviewed; methodology to be appraised",
+      "notes": "Illustrative example; replace with a verified source."
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "F-001",
+      "question_id": "Q-001",
+      "statement": "The study identifies oral testimony and shared archives as complementary mechanisms.",
+      "source_ids": [
+        "SRC-001"
+      ],
+      "finding_type": "interpretation",
+      "confidence": "medium",
+      "limitations": [
+        "Single study; external validity not established"
+      ]
+    }
+  ],
+  "synthesis": {
+    "themes": [
+      {
+        "theme_id": "T-001",
+        "label": "Distributed memory practices",
+        "finding_ids": [
+          "F-001"
+        ]
+      }
+    ],
+    "contradictions": [],
+    "knowledge_gaps": [
+      "Cross-cultural comparison is missing"
+    ],
+    "next_questions": [
+      "How do practices differ across generations?"
+    ]
+  },
+  "decision": {
+    "status": "PENDING"
+  }
+}
