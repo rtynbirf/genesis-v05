@@ -649,7 +649,8 @@
         "GEN-PROD-026",
         "GEN-PROD-027"
       ],
-      "next_item": 29
+      "next_item": 29,
+      "example": "examples/item_028_quality_control.json"
     },
     "29": {
       "item_id": "GEN-PROD-029",
