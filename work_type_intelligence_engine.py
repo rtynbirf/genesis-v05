@@ -37,7 +37,7 @@ class WTIEError(ValueError):
 
 
 def _values(value: Any, dimension: str) -> list[str]:
-    values = sorted(value) if isinstance(value, set) else (value if isinstance(value, (list, tuple)) else [value])
+    values = sorted(value, key=lambda item: (type(item).__name__, repr(item))) if isinstance(value, set) else (value if isinstance(value, (list, tuple)) else [value])
     if not values and dimension in MULTI_VALUE:
         return ["UNKNOWN"] if dimension != "deliverables" else []
     normalized = []
