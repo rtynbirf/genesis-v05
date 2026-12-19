@@ -18,6 +18,6 @@ jobs:
         with:
           python-version: "3.12"
       - name: Syntax check
-        run: python -m py_compile GENESIS/production/cycle-212/engine.py GENESIS/production/cycle-212/test_engine.py GENESIS/production/cycle-212/item_001_format_classifier.py GENESIS/production/cycle-212/test_item_001.py GENESIS/production/cycle-212/item_002_purpose_classifier.py GENESIS/production/cycle-212/test_item_002.py
+        run: python -m py_compile GENESIS/production/cycle-212/engine.py GENESIS/production/cycle-212/test_engine.py GENESIS/production/cycle-212/item_001_format_classifier.py GENESIS/production/cycle-212/test_item_001.py GENESIS/production/cycle-212/item_002_purpose_classifier.py GENESIS/production/cycle-212/test_item_002.py GENESIS/production/cycle-212/item_003_audience_classifier.py GENESIS/production/cycle-212/test_item_003.py
       - name: Contract tests
         run: python -m unittest discover -s GENESIS/production/cycle-212 -p 'test_*.py' -v
