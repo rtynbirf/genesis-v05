@@ -69,11 +69,23 @@ def work_type_intelligence_engine(brief: dict[str, Any]) -> dict[str, Any]:
         }
 
     conflicts = result["conflicts"]
-    errors = [
-        conflict.get("message", conflict.get("code", "classification conflict"))
-        for conflict in conflicts
+    errors = []
+    for conflict in conflicts:
+        message = conflict.get("message", conflict.get("code", "classification conflict"))
+        if conflict.get("code") == "EPISODE_WITHOUT_PARENT_WORK":
+            message = "EPISODE requires a parent SERIES, ANTHOLOGY or SPECIAL."
+        errors.append(message)
+
+    # Preserve the historical GENESIS adapter vocabulary while the canonical
+    # runtime retains its richer branch objects and stable branch identities.
+    branch_aliases = {
+        "learning_design": "LEARNING_OBJECTIVES_AND_EDUCATIONAL_QA",
+        "deliverable_packaging": "DERIVATIVE_DELIVERABLE_QA",
+    }
+    branches = [
+        branch_aliases.get(item["branch"], item["branch"])
+        for item in result["production_branches"]
     ]
-    branches = [item["branch"] for item in result["production_branches"]]
     return {
         "engine_id": result["engine_id"],
         "engine_version": "1.0.0",
