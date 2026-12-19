@@ -50,4 +50,25 @@ class Tests(unittest.TestCase):
   d=brief(); d["technologies"][0]["maturity"]="experimental"; d["decision"]={"status":"APPROVED","approved_by":"producer","approved_at":"2026-12-20"}
   with self.assertRaises(ValueError): M.compile_technology_assessment(d)
  def test_deterministic_hash(self): self.assertEqual(M.compile_technology_assessment(brief())["technology_assessment_sha256"],M.compile_technology_assessment(brief())["technology_assessment_sha256"])
+
+ def test_proven_requires_two_sources(self):
+  d=brief(); d["technologies"][0]["maturity"]="proven"
+  with self.assertRaises(ValueError): M.compile_technology_assessment(d)
+ def test_proven_with_two_sources(self):
+  d=brief(); d["technologies"][0]["maturity"]="proven"
+  d["sources"].append({"source_id":"S2","title":"Independent production pilot","source_type":"independent_test","reference":"https://example.org/pilot","published_at":"2026-03","access_status":"available","limitations":["One validated sequence"],"reviewed_by":"td"})
+  d["technologies"][0]["evidence_ids"]=["S1","S2"]
+  self.assertEqual(M.compile_technology_assessment(d)["status"],"READY_FOR_APPROVAL")
+ def test_source_metadata_required(self):
+  d=brief(); d["sources"][0]["published_at"]=""
+  with self.assertRaises(ValueError): M.compile_technology_assessment(d)
+ def test_source_limitations_required(self):
+  d=brief(); d["sources"][0]["limitations"]=[]
+  with self.assertRaises(ValueError): M.compile_technology_assessment(d)
+ def test_technology_risks_required(self):
+  d=brief(); d["technologies"][0]["risks"]=[]
+  with self.assertRaises(ValueError): M.compile_technology_assessment(d)
+ def test_technology_limitations_required(self):
+  d=brief(); d["technologies"][0]["limitations"]=[]
+  with self.assertRaises(ValueError): M.compile_technology_assessment(d)
 if __name__=="__main__": unittest.main()
