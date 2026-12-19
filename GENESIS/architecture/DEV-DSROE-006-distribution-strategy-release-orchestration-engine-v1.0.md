@@ -55,3 +55,8 @@ GENESIS is child-oriented educational/entertainment animation. No channel has be
 
 ## Status
 Specification recorded. Actual platform policy review, legal clearance, test deliveries, CI and live publication remain pending. No claim of platform acceptance or legal clearance.
+
+
+## Cross-cutting GENESIS Emergence Narrative interface
+
+ENA (GENESIS-EMERGENCE-NARRATIVE-001) treats the work as becoming and causal transformation, not a static catalog. This engine retains its own decision ownership and supplies/consumes transformation context through the shared contract: initial conditions → trigger/difference → interaction → state transition → observable consequence → evidence. The twelve ENA verbs are non-linear operators, not a mandatory stage order. This interface does not transfer this engine's authority to ENA, silently infer its fields, or alter existing approval/gate ownership. See GENESIS/architecture/GENESIS-EMERGENCE-NARRATIVE-001.md.
