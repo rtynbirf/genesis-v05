@@ -1,0 +1,44 @@
+name: apo-chemu-production-watch-v1-1
+on:
+  pull_request:
+    paths:
+      - "GENESIS/production/apo-chemu/PRODUCTION_PIPELINE.json"
+      - "GENESIS/production/apo-chemu/production_watch.py"
+      - "GENESIS/production/apo-chemu/test_production_watch.py"
+      - ".github/workflows/apo-chemu-production-watch.yml"
+  push:
+    branches:
+      - "fix/production-watcher-integrity-contract"
+    paths:
+      - "GENESIS/production/apo-chemu/production_watch.py"
+      - "GENESIS/production/apo-chemu/test_production_watch.py"
+      - ".github/workflows/apo-chemu-production-watch.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: apo-chemu-production-watch
+  cancel-in-progress: false
+jobs:
+  watcher-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - name: Run watcher contract tests
+        working-directory: GENESIS/production/apo-chemu
+        run: python3 -m unittest -v test_production_watch.py
+      - name: Build read-only production report
+        run: |
+          python3 GENESIS/production/apo-chemu/production_watch.py \
+            --output "$RUNNER_TEMP/production_watch_report.json"
+      - name: Upload production report
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: apo-chemu-production-watch-${{ github.run_number }}
+          path: ${{ runner.temp }}/production_watch_report.json
+          if-no-files-found: error
+          retention-days: 30
