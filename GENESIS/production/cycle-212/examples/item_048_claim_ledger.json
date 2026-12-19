@@ -1,0 +1,34 @@
+{
+  "project_id": "GENESIS-CLAIM-LEDGER-EXAMPLE",
+  "team_member_ids": [
+    "producer",
+    "reviewer"
+  ],
+  "reference_ids": [
+    "REF-EXAMPLE-001"
+  ],
+  "claims": [
+    {
+      "claim_id": "CLAIM-EXAMPLE-001",
+      "statement": "A proposed workflow will reduce rendering time.",
+      "status": "HYPOTHESIS",
+      "supporting_reference_ids": [],
+      "contradicting_reference_ids": [],
+      "reasoning": "Estimate based on an unvalidated production proposal.",
+      "confidence": 0.4,
+      "owner": "producer",
+      "reviewer": "reviewer",
+      "reviewed_at": "2026-12-20",
+      "next_review_at": "2027-01-20",
+      "scope": "Proposed project workflow",
+      "limitations": [
+        "No benchmark has been run."
+      ],
+      "decision_note": "Do not present as a confirmed fact."
+    }
+  ],
+  "review_completed": true,
+  "open_questions": [
+    "Collect benchmark evidence and update claim status."
+  ]
+}
