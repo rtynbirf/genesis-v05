@@ -8,7 +8,7 @@
     "GENESIS/production/cycle-212/test_item_016.py",
     "GENESIS/production/cycle-212/examples/item_016_scale_brief.json"
   ],
-  "test_command": "python -m unittest GENESIS/production/cycle-212/test_item_016.py",
+  "test_command": "python GENESIS/production/cycle-212/test_item_016.py",
   "test_cases": 9,
   "execution_status": "PENDING_CI",
   "acceptance_status": "IMPLEMENTED_NOT_ACCEPTED",
