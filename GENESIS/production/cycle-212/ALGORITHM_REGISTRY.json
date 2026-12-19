@@ -130,6 +130,31 @@
         "GEN-PROD-005"
       ],
       "next_item": 7
+    },
+    "7": {
+      "item_id": "GEN-PROD-007",
+      "source_title": "Определение жанра",
+      "module": "item_007_genre_classifier.py",
+      "entrypoint": "classify",
+      "specification": "ITEM_007_SPEC.md",
+      "tests": "test_item_007.py",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "project_brief.json",
+        "GEN-PROD-001..006 decisions"
+      ],
+      "outputs": [
+        "Genre Decision Record"
+      ],
+      "depends_on": [
+        "GEN-PROD-001",
+        "GEN-PROD-002",
+        "GEN-PROD-003",
+        "GEN-PROD-004",
+        "GEN-PROD-005",
+        "GEN-PROD-006"
+      ],
+      "next_item": 8
     }
   },
   "execution_policy": {
