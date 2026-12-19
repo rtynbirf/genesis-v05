@@ -1,114 +1,114 @@
 {
-  "project_id": "GENESIS-ILLUSTRATIVE",
-  "research_reviewed": true,
+  "project_id": "GENESIS-COMPARISON-PILOT",
+  "comparison_reviewed": true,
   "team_member_ids": [
     "researcher-01",
-    "reviewer-01"
+    "producer-01"
   ],
-  "selection_criteria": {
-    "scope": "Illustrative comparison of two fictional short animated works",
-    "inclusion_rules": [
-      "Comparable short-form format",
-      "Narrative animation"
-    ],
-    "exclusion_rules": [
-      "Unrelated live-action formats"
-    ],
-    "reviewed_by": "reviewer-01"
+  "comparison_scope": {
+    "target_work_description": "A short animated mystery for digital release.",
+    "selection_rationale": "Works selected for comparable format, genre or narrative challenge.",
+    "selection_limitations": [
+      "Illustrative shortlist, not exhaustive."
+    ]
   },
+  "sources": [
+    {
+      "source_id": "SRC-01",
+      "title": "Official production notes",
+      "source_type": "official",
+      "creator": "Studio",
+      "reference": "https://example.org/notes",
+      "access_status": "available",
+      "method": "Published production notes",
+      "scope": "One selected title",
+      "limitations": [
+        "Promotional source; claims may be selective."
+      ]
+    }
+  ],
   "works": [
     {
-      "work_id": "WORK-001",
-      "title": "The Paper Kite",
-      "creator": "Example Studio A",
-      "release_year": 2021,
-      "work_type": "animated short",
-      "genre": "fantasy",
+      "work_id": "WORK-01",
+      "title": "Illustrative comparable work",
+      "creator": "Example Studio",
+      "year_or_period": "2024",
+      "medium": "animation",
       "format": "short film",
-      "audience": "family audience",
-      "premise": "A child follows a kite through a changing city",
-      "source_urls": [
-        "https://example.org/paper-kite"
+      "genre_tags": [
+        "mystery"
       ],
-      "researched_by": "researcher-01",
-      "researched_at": "2026-12-20",
-      "selection_rationale": "Illustrates concise visual storytelling",
-      "limitations": [
-        "Fictional placeholder, not a real work"
-      ]
-    },
-    {
-      "work_id": "WORK-002",
-      "title": "The Clockmaker's Garden",
-      "creator": "Example Studio B",
-      "release_year": 2022,
-      "work_type": "animated short",
-      "genre": "fantasy",
-      "format": "short film",
-      "audience": "family audience",
-      "premise": "A clockmaker restores a neglected garden",
-      "source_urls": [
-        "https://example.org/clockmaker-garden"
+      "theme_tags": [
+        "trust"
       ],
-      "researched_by": "researcher-01",
-      "researched_at": "2026-12-20",
-      "selection_rationale": "Illustrates environment-led storytelling",
-      "limitations": [
-        "Fictional placeholder, not a real work"
-      ]
+      "narrative_structure": "Single central mystery with a reveal.",
+      "visual_language": "Restricted palette and graphic silhouettes.",
+      "sound_language": "Sparse score and environmental cues.",
+      "audience": "Audience description as stated by the cited source; not independently measured.",
+      "production_approach": "2D digital animation; supplied production notes.",
+      "outcome_claims": [
+        "The studio describes the title as festival-selected."
+      ],
+      "source_ids": [
+        "SRC-01"
+      ],
+      "selection_reason": "Comparable short-form mystery structure."
     }
   ],
-  "comparisons": [
+  "criteria": [
     {
-      "comparison_id": "CMP-001",
-      "work_id": "WORK-001",
-      "dimension": "visual_language",
-      "finding": "Uses a high-contrast palette to guide attention",
-      "evidence_note": "Placeholder observation to be replaced after viewing",
-      "status": "observed",
+      "criterion_id": "CRIT-01",
+      "label": "Narrative structure",
+      "description": "How the mystery is organized and revealed.",
+      "weight": 1,
+      "evaluation_question": "How is information withheld and disclosed?"
+    }
+  ],
+  "assessments": [
+    {
+      "assessment_id": "ASSESS-01",
+      "work_id": "WORK-01",
+      "criterion_id": "CRIT-01",
+      "observation": "Production notes describe a single reveal near the end.",
+      "assessment_type": "fact",
       "confidence": "medium",
-      "strengths": [
-        "Clear focal hierarchy"
+      "evidence_ids": [
+        "SRC-01"
       ],
       "limitations": [
-        "No audience test supplied"
-      ],
-      "production_implication": "Test a restricted palette for focal clarity",
-      "reviewed_by": "reviewer-01"
-    },
-    {
-      "comparison_id": "CMP-002",
-      "work_id": "WORK-002",
-      "dimension": "sound_language",
-      "finding": "Environmental sound may reinforce transitions",
-      "evidence_note": "Placeholder observation to be replaced after viewing",
-      "status": "inferred",
-      "confidence": "low",
-      "strengths": [
-        "Potentially cohesive sound world"
-      ],
-      "limitations": [
-        "Audio source not independently reviewed"
-      ],
-      "production_implication": "Prototype sound-led transitions",
-      "reviewed_by": "reviewer-01"
+        "Promotional notes do not provide a complete script."
+      ]
     }
   ],
+  "insights": [
+    {
+      "insight_id": "INS-01",
+      "statement": "A late reveal may be useful for the target work's mystery structure.",
+      "work_ids": [
+        "WORK-01"
+      ],
+      "criterion_ids": [
+        "CRIT-01"
+      ],
+      "evidence_ids": [
+        "SRC-01"
+      ],
+      "applicability": "Potentially applicable; target script still requires testing.",
+      "proposed_use": "Prototype two reveal timings.",
+      "validation_method": "Compare comprehension and suspense in a moderated story test.",
+      "status": "proposed"
+    }
+  ],
+  "open_questions": [],
   "synthesis": {
-    "recurring_patterns": [
-      "Both examples use a clear central object"
+    "key_findings": [
+      "The selected work uses a single late reveal."
     ],
-    "differentiation_opportunities": [
-      "Differentiate through sound and environment"
+    "limitations": [
+      "One illustrative title; one promotional source."
     ],
-    "risks_and_caveats": [
-      "The example works and observations are fictional placeholders"
-    ],
-    "applicable_lessons": [
-      "Keep a traceable rationale for every comparison"
-    ],
-    "non_transferable_features": [
-      "Do not assume the same production resources are available"
+    "recommended_validation": [
+      "Compare alternative reveal timings in a target-audience test."
     ]
   }
 }
