@@ -55,3 +55,27 @@ Evidence sources and claims are recorded per dimension in the project profile. T
 - Verify all WTIE consumers use the canonical v1.0 API and no duplicate classifier has become authoritative.
 - Complete integration evidence against the actual production graph.
 - Obtain the required project decision approval before changing the profile's decision state.
+
+
+## CI verification update — 2026-12-19
+
+The three previously running workflows have now completed. Latest-attempt job results were fetched directly from GitHub Actions:
+
+| Workflow | Run | Job | Conclusion |
+|---|---:|---|---|
+| PENTAD | 50458911256 | pentad | success |
+| GENESIS integration | 50458911262 | genesis | success |
+| WTIE intake and real-project evidence | 50458911267 | test | success |
+
+This verifies the current integration branch's workflow jobs, not production release readiness or human acceptance.
+
+## Remaining acceptance criteria for this position
+
+1. Preserve the root `work_type_intelligence_engine.py` as canonical WTIE v1.0; the `GENESIS/wtie/work_type_intelligence_engine.py` v1.1.1 remains an intake validator, not a second classification authority.
+2. Keep the six classification facets independent: work form, purpose, narrative, medium, distribution and deliverables.
+3. Preserve unsupported/unknown facts as UNKNOWN; do not infer medium, runtime, season count or approval.
+4. Keep evidence references resolvable and traceable to repository artifacts.
+5. Demonstrate downstream routing from the WTIE proposal to the actual production graph without silently changing gate states or sign-offs.
+6. Keep the project profile at `PROPOSAL_NOT_APPROVED` until a valid decision record exists.
+
+The first three CI workflows above are green. Criterion 5 is not yet demonstrated by the present tests, and the registry remains `UNASSESSED`.
