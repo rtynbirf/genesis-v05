@@ -117,3 +117,8 @@ AAPS не является частью конкретного мультсер�
 ## Правило обновления
 
 Каждый новый исследовательский этап фиксируется отдельным документом с датой, вопросом, источниками, уровнем доказательности, ограничениями, последствиями для AAPS и статусом предложений. После записи проверяется содержимое файла в GitHub. Нельзя заявлять о коммите или валидации без подтверждения GitHub.
+
+
+## GENESIS Emergence & Becoming Principle
+
+[GENESIS_EMERGENCE_PRINCIPLE_v1.md](../GENESIS/production/apo-chemu/GENESIS_EMERGENCE_PRINCIPLE_v1.md) defines a cross-cutting narrative/process contract: emergence, differentiation, interaction, transformation, repetition, pattern discovery, ordering, testing, generalization, transfer, restructuring and generation of new possibilities. It is currently a **PROPOSED** project amendment; it does not change GENESIS gate statuses or AAPS cycle authority. A read-only artifact audit and pilot are required before migration.
