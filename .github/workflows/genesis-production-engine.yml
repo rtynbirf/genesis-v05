@@ -4,12 +4,14 @@ on:
   pull_request:
     paths:
       - "GENESIS/production/engine/**"
+      - "GENESIS/production/stages/**"
       - "tests/production/**"
       - ".github/workflows/genesis-production-engine.yml"
   push:
     branches:
       - "feat/production-cycle-212-engine"
       - "agent/int-production-kernel"
+      - "agent/int-production-kernel-v2"
     paths:
       - "GENESIS/production/engine/**"
       - "tests/production/**"
