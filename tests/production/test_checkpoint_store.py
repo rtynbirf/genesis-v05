@@ -39,6 +39,20 @@ class CheckpointStoreTests(unittest.TestCase):
             with self.assertRaises(FileNotFoundError):
                 store.load()
 
+    def test_queue_persists_every_transition_and_resumes_automatically(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "production.json"
+            queue = ProductionQueue([WorkItem("A", 1, "Brief", "WP01")],
+                                    checkpoint_path=str(path))
+            queue.start("A")
+            restored = ProductionQueue.from_checkpoint_file(str(path))
+            self.assertEqual(restored.items["A"].status, Status.IN_PROGRESS)
+            restored.fail("A", "worker interruption")
+            resumed_again = ProductionQueue.from_checkpoint_file(str(path))
+            self.assertEqual(resumed_again.items["A"].status, Status.READY)
+            self.assertEqual(resumed_again.items["A"].attempts, 1)
+            self.assertTrue(resumed_again.events.verify())
+
     def test_unknown_envelope_version_is_rejected(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "production.json"
