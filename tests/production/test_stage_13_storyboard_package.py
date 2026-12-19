@@ -26,7 +26,7 @@ class Stage13Tests(unittest.TestCase):
         self.assertEqual(r["source_items"],list(range(317,346))); self.assertEqual(len(r["sha256"]),64)
     def test_every_shot_requires_panel_and_duration(self):
         p=payload(); p["estimated_durations"].pop("SH-02")
-        self.assertTrue(any(x["code"]=="SHOT_COVERAGE_MISMATCH" and x.field=="estimated_durations" for x in validate_storyboard_inputs(p)))
+        self.assertTrue(any(x["code"]=="SHOT_COVERAGE_MISMATCH" and x["field"]=="estimated_durations" for x in validate_storyboard_inputs(p)))
     def test_markers_must_reference_existing_shots(self):
         p=payload(); p["sound_markers"][0]["shot_id"]="MISSING"
         self.assertTrue(any(x["code"]=="UNKNOWN_SHOT_REFERENCE" for x in validate_storyboard_inputs(p)))
