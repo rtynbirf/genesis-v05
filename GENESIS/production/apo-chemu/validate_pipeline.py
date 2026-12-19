@@ -102,6 +102,22 @@ def check_file(rel):
     return None
 
 
+def validate_visual_authority(errors, products):
+    """Fail closed while two incompatible visual canon lines remain active."""
+    authority = ROOT / 'VISUAL_CANON_AUTHORITY.md'
+    if not authority.is_file():
+        errors.append('visual authority: VISUAL_CANON_AUTHORITY.md отсутствует; нельзя подтвердить единый канон')
+        return
+    text = authority.read_text(encoding='utf-8')
+    if 'Status: OWNER_DECISION_REQUIRED' in text:
+        for pid, product in products.items():
+            gates = product.get('gates') or {}
+            g3 = gates.get('G3') or {}
+            if g3.get('status') == 'PASS':
+                errors.append(f'{pid}/G3: визуальный канон неоднозначен; PASS не принимается до авторизованного решения и проверки downstream-ассетов')
+    return
+
+
 def main():
     print('== ВАЛИДАТОР КОНВЕЙЕРА «А ПОЧЕМУ?» (ТЗ v1.1) ==')
     if not CFG.exists():
