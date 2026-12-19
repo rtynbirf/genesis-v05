@@ -1,0 +1,31 @@
+{
+  "item_id": "GEN-PROD-053",
+  "title": "Unique creative concept record",
+  "artifacts": [
+    "item_053_unique_creative_concept.py",
+    "ITEM_053_SPEC.md",
+    "test_item_053.py",
+    "examples/item_053_unique_creative_concept.json",
+    "ITEM_053_EVIDENCE.json"
+  ],
+  "contract_test_count": 14,
+  "coverage": [
+    "central idea and research linkage",
+    "concept statement and audience promise",
+    "creative mechanism and emotional engine",
+    "world/character/conflict/visual signature",
+    "reference relationship classification",
+    "five human review criteria",
+    "human approval with decision reference",
+    "deterministic SHA-256"
+  ],
+  "example_data": "synthetic placeholder only",
+  "automatic_concept_generation": false,
+  "automated_similarity_search": false,
+  "test_execution_status": "PENDING",
+  "limitations": [
+    "No automatic concept generation",
+    "Distinctiveness is a human-reviewed hypothesis, not a plagiarism check",
+    "Research and reference links are not automatically resolved"
+  ]
+}
