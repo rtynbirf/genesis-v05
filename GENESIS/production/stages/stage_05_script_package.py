@@ -129,6 +129,20 @@ def validate_script_inputs(payload: Mapping[str, Any]) -> list[ScriptIssue]:
     if len(scene_ids) != len(set(scene_ids)):
         issues.append(ScriptIssue(102, "scenes", "DUPLICATE_SCENE_ID", "Scene IDs must be unique"))
     known = set(scene_ids)
+    acts = payload.get("acts", [])
+    act_ids = [x.get("act_id") for x in acts if isinstance(x, Mapping)]
+    if isinstance(acts, list) and (len(act_ids) != len(set(act_ids)) or any(not _text(x) for x in act_ids)):
+        issues.append(ScriptIssue(100, "acts", "DUPLICATE_OR_MISSING_ACT_ID", "Act IDs must be present and unique"))
+    sequences = payload.get("sequences", [])
+    sequence_ids = [x.get("sequence_id") for x in sequences if isinstance(x, Mapping)]
+    if isinstance(sequences, list) and (len(sequence_ids) != len(set(sequence_ids)) or any(not _text(x) for x in sequence_ids)):
+        issues.append(ScriptIssue(101, "sequences", "DUPLICATE_OR_MISSING_SEQUENCE_ID", "Sequence IDs must be present and unique"))
+    for sequence in sequences if isinstance(sequences, list) else []:
+        if isinstance(sequence, Mapping) and sequence.get("act_id") not in set(act_ids):
+            issues.append(ScriptIssue(101, "sequences", "UNKNOWN_ACT_REFERENCE", "Every sequence must reference a declared act"))
+    for scene in scenes if isinstance(scenes, list) else []:
+        if isinstance(scene, Mapping) and scene.get("sequence_id") not in set(sequence_ids):
+            issues.append(ScriptIssue(102, "scenes", "UNKNOWN_SEQUENCE_REFERENCE", "Every scene must reference a declared sequence"))
     for field, number, key in (("scene_drafts", 103, "scene_id"), ("dialogue", 109, "scene_id"),
                                ("sound_events", 114, "scene_id"), ("music_events", 115, "scene_id")):
         values = payload.get(field, [])
