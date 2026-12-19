@@ -20,7 +20,8 @@ class TestWorkTypeIntelligenceEngine(unittest.TestCase):
 
     def test_orthogonal_facets_can_coexist(self):
         result = validate_work_form(self.base())
-        self.assertEqual(result["status"], "READY_FOR_REVIEW")\n        self.assertEqual(result["engine_id"], "DEV-WTIE-001-INTAKE")
+        self.assertEqual(result["status"], "READY_FOR_REVIEW")
+        self.assertEqual(result["engine_id"], "DEV-WTIE-001-INTAKE")
         self.assertEqual(result["facets"]["intent_modes"], ["EDUCATION", "ENTERTAINMENT"])
         self.assertEqual(result["facets"]["content_modes"], ["ANIMATION"])
 
@@ -56,6 +57,11 @@ class TestWorkTypeIntelligenceEngine(unittest.TestCase):
         data = self.base()
         data["runtime"] = 0
         self.assertTrue(any("positive number" in e for e in validate_work_form(data)["errors"]))
+
+    def test_boolean_runtime_is_rejected(self):
+        data = self.base()
+        data["runtime"] = True
+        self.assertTrue(any("not boolean" in e for e in validate_work_form(data)["errors"]))
 
     def test_preserves_alternatives(self):
         result = validate_work_form(self.base())
