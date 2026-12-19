@@ -225,7 +225,7 @@ try:
     cue_rows = {}
     allowed_statuses = {"TODO", "BLOCKED_BY_SCIENCE_REVIEW"}
     for line_number, line in enumerate(cue.splitlines(), start=1):
-        if not re.match(r"^\\| E3-S[0-9]+-[0-9]+ \\|", line):
+        if not re.match(r"^\| E3-S[0-9]+-[0-9]+ \|", line):
             continue
         # Parse the three fixed columns from the left; dialogue is free text and
         # may contain literal pipes. The final status is the right-most cell.
