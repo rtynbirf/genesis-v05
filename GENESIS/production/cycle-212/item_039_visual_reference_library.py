@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse, hashlib, json, sys
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 ITEM_ID="GEN-PROD-039"
 KINDS={"photograph","film_frame","illustration","painting","design","architecture","costume","character","environment","color_script","diagram","other"}
 RIGHTS={"cleared","public_domain","licensed","permission_pending","restricted","unknown"}
@@ -19,7 +20,7 @@ def arr(v:Any,k:str,empty=False)->list[str]:
     return z
 def compile_visual_reference_library(b:dict)->dict:
     if not isinstance(b,dict): raise ValueError("brief must be an object")
-    allowed={"project_id","team_member_ids","review_completed","references"}
+    allowed={"project_id","team_member_ids","review_completed","references","decision"}
     if set(b)-allowed: raise ValueError("unknown brief fields")
     project=req(b.get("project_id"),"project_id")
     team=set(arr(b.get("team_member_ids"),"team_member_ids"))
@@ -34,10 +35,18 @@ def compile_visual_reference_library(b:dict)->dict:
         if r["rights_status"] not in RIGHTS: raise ValueError("invalid rights_status")
         if r["reviewer_id"] not in team or r["owner_id"] not in team: raise ValueError("reviewer and owner must belong to team")
         url=r["source_url"]
-        if not isinstance(url,str) or not url.startswith(("https://","http://")): raise ValueError("source_url must be http(s)")
+        if not isinstance(url,str) or urlsplit(url).scheme not in {"https","http"} or not urlsplit(url).hostname: raise ValueError("source_url must be an absolute http(s) URL")
+        for key in ("source_type","date_created","accessed_at","territory","expiry_date"):
+            req(r[key],key)
         uses=arr(r["permitted_uses"],"permitted_uses",True)
         if set(uses)-USES: raise ValueError("invalid permitted use")
-        if r["rights_status"] in {"cleared","licensed","public_domain"} and not req(r["license"],"license"): raise ValueError("rights basis/license required")
+        if r["rights_status"] in {"cleared","licensed","public_domain"}:
+            req(r["license"],"license")
+            if not uses: raise ValueError("documented rights require at least one permitted use")
+        elif r["rights_status"] in {"unknown","permission_pending"} and any(x!="internal_research" for x in uses):
+            raise ValueError("unresolved rights permit internal_research only")
+        elif r["rights_status"]=="restricted" and uses:
+            raise ValueError("restricted reference cannot have permitted uses")
         if r["rights_status"] in {"licensed","public_domain"} and not req(r["attribution"],"attribution"): raise ValueError("attribution/provenance required")
         refs[rid]={**r,"title":req(r["title"],"title"),"creator":req(r["creator"],"creator"),"permitted_uses":uses,"restrictions":arr(r["restrictions"],"restrictions",True),"visual_tags":arr(r["visual_tags"],"visual_tags"),"relevance_note":req(r["relevance_note"],"relevance_note")}
     gaps=[]
@@ -45,7 +54,18 @@ def compile_visual_reference_library(b:dict)->dict:
     if not refs: gaps.append("references")
     if any(r["rights_status"] in {"unknown","permission_pending"} for r in refs.values()): gaps.append("rights_clearance")
     if any(r["rights_status"]=="restricted" for r in refs.values()): gaps.append("restricted_material")
-    out={"item_id":ITEM_ID,"project_id":project,"references":[refs[k] for k in sorted(refs)],"counts":{"total":len(refs),"by_kind":{k:sum(r["kind"]==k for r in refs.values()) for k in sorted(KINDS)},"by_rights_status":{k:sum(r["rights_status"]==k for r in refs.values()) for k in sorted(RIGHTS)}},"gaps":sorted(set(gaps)),"usage_policy":{"cleared_for_production":[r["reference_id"] for r in refs.values() if r["rights_status"] in {"cleared","licensed","public_domain"} and "production_asset" in r["permitted_uses"]],"internal_research_only":[r["reference_id"] for r in refs.values() if "internal_research" in r["permitted_uses"] and not (r["rights_status"] in {"cleared","licensed","public_domain"} and "production_asset" in r["permitted_uses"])],"not_cleared":[r["reference_id"] for r in refs.values() if r["rights_status"] not in {"cleared","licensed","public_domain"}]},"warnings":["A URL and a rights label are not proof of permission; retain the actual license/permission record.","A reference is not automatically authorized for copying, adaptation, training, publication or distribution.","Check attribution, territory, term, sublicensing, releases and platform-specific restrictions before use.","Store links and metadata here; do not copy third-party media into the repository without authorization."],"status":"NEEDS_INPUT" if gaps else "READY_FOR_CREATIVE_RESEARCH"}
+    status="NEEDS_INPUT" if gaps else "READY_FOR_CREATIVE_RESEARCH"
+    decision=b.get("decision")
+    approval=None
+    if decision is not None:
+        if not isinstance(decision,dict) or set(decision)!={"status","approved_by","approved_at"} or decision["status"]!="APPROVED" or decision["approved_by"] not in team:
+            raise ValueError("invalid human approval")
+        from datetime import date
+        try: date.fromisoformat(decision["approved_at"][:10])
+        except (ValueError,TypeError): raise ValueError("approved_at must contain ISO date")
+        if status!="READY_FOR_CREATIVE_RESEARCH": raise ValueError("cannot approve incomplete or rights-blocked reference library")
+        status,approval="LOCKED",decision
+    out={"item_id":ITEM_ID,"project_id":project,"references":[refs[k] for k in sorted(refs)],"counts":{"total":len(refs),"by_kind":{k:sum(r["kind"]==k for r in refs.values()) for k in sorted(KINDS)},"by_rights_status":{k:sum(r["rights_status"]==k for r in refs.values()) for k in sorted(RIGHTS)}},"gaps":sorted(set(gaps)),"usage_policy":{"cleared_for_production":[r["reference_id"] for r in refs.values() if r["rights_status"] in {"cleared","licensed","public_domain"} and "production_asset" in r["permitted_uses"]],"internal_research_only":[r["reference_id"] for r in refs.values() if "internal_research" in r["permitted_uses"] and not (r["rights_status"] in {"cleared","licensed","public_domain"} and "production_asset" in r["permitted_uses"])],"not_cleared":[r["reference_id"] for r in refs.values() if r["rights_status"] not in {"cleared","licensed","public_domain"}]},"warnings":["A URL and a rights label are not proof of permission; retain the actual license/permission record.","A reference is not automatically authorized for copying, adaptation, training, publication or distribution.","Check attribution, territory, term, sublicensing, releases and platform-specific restrictions before use.","Store links and metadata here; do not copy third-party media into the repository without authorization."],"status":status,"approval":approval}
     out["visual_reference_library_sha256"]=hashlib.sha256(json.dumps(out,ensure_ascii=False,sort_keys=True,separators=(",",":")).encode()).hexdigest()
     return out
 def main(argv=None):
