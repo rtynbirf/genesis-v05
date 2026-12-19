@@ -101,6 +101,26 @@ class ProductionRegulationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             MODULE.compile_production_regulation(data)
 
+    def test_procedure_step_and_escalation_order_is_preserved(self):
+        data = brief()
+        data["procedures"][0]["steps"] = ["Validate", "Approve", "Validate"]
+        data["escalation"]["route"] = ["team-lead", "producer", "executive"]
+        result = MODULE.compile_production_regulation(data)
+        self.assertEqual(result["procedures"][0]["steps"], ["Validate", "Approve"])
+        self.assertEqual(result["escalation"]["route"], ["team-lead", "producer", "executive"])
+
+    def test_unknown_procedure_field_rejected(self):
+        data = brief()
+        data["procedures"][0]["hidden_sla"] = "24h"
+        with self.assertRaises(ValueError):
+            MODULE.compile_production_regulation(data)
+
+    def test_mandatory_must_be_boolean(self):
+        data = brief()
+        data["rules"][0]["mandatory"] = "yes"
+        with self.assertRaises(ValueError):
+            MODULE.compile_production_regulation(data)
+
     def test_deterministic_hash_and_order(self):
         data = brief()
         first = MODULE.compile_production_regulation(data)
