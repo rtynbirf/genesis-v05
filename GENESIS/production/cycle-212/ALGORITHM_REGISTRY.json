@@ -819,35 +819,31 @@
     "35": {
       "item_id": "GEN-PROD-035",
       "source_title": "Изучение аналогичных произведений",
-      "module": "item_035_comparative_works.py",
-      "entrypoint": "compile_comparative_works",
+      "module": "item_035_comparative_study.py",
+      "entrypoint": "compile_comparative_study",
       "specification": "ITEM_035_SPEC.md",
       "tests": "test_item_035.py",
-      "example": "examples/item_035_comparative_works.json",
+      "example": "examples/item_035_comparative_study.json",
       "status": "IMPLEMENTED_TESTS_PENDING",
       "inputs": [
         "GEN-PROD-031 Theme Research Dossier",
         "GEN-PROD-032 Context Study Dossier",
-        "GEN-PROD-033 Fact Check Register",
         "GEN-PROD-034 Audience Research Dossier",
         "team roster",
-        "comparison scope, works, criteria, sources and assessments"
+        "selection criteria and source-backed work/comparison records"
       ],
       "outputs": [
         "Comparative Works Dossier",
-        "selected works",
-        "comparison criteria",
-        "source-linked assessments",
-        "comparative insights",
-        "comparison_sha256"
+        "analogous works register",
+        "dimension-based comparisons",
+        "synthesis and production implications",
+        "comparative_study_sha256"
       ],
       "depends_on": [
         "GEN-PROD-020",
         "GEN-PROD-021",
-        "GEN-PROD-029",
         "GEN-PROD-031",
         "GEN-PROD-032",
-        "GEN-PROD-033",
         "GEN-PROD-034"
       ],
       "next_item": 36
