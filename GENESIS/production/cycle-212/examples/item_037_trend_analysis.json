@@ -1,0 +1,105 @@
+{
+  "project_id": "GENESIS-TRENDS-ILLUSTRATIVE",
+  "review_completed": true,
+  "team_member_ids": [
+    "researcher-01",
+    "producer-01"
+  ],
+  "scope": {
+    "genre_focus": "short-form animation",
+    "geography": "EU",
+    "platforms": [
+      "festival",
+      "online"
+    ],
+    "time_window": "2024-2026",
+    "sampling_method": "Illustrative purposive review; replace with documented sample"
+  },
+  "sources": [
+    {
+      "source_id": "SRC-001",
+      "title": "Illustrative animation industry overview",
+      "source_type": "report",
+      "reference": "https://example.org/animation-overview",
+      "published_at": "2025",
+      "access_status": "available",
+      "scope_note": "Placeholder source entry for schema demonstration",
+      "limitations": [
+        "Fictional placeholder; not a real report"
+      ],
+      "reviewed_by": "researcher-01"
+    },
+    {
+      "source_id": "SRC-002",
+      "title": "Illustrative festival programme",
+      "source_type": "catalogue",
+      "reference": "https://example.org/festival-programme",
+      "published_at": "2026",
+      "access_status": "available",
+      "scope_note": "Placeholder source entry for schema demonstration",
+      "limitations": [
+        "Fictional placeholder; not a real catalogue"
+      ],
+      "reviewed_by": "researcher-01"
+    }
+  ],
+  "trends": [
+    {
+      "trend_id": "TR-001",
+      "category": "visual",
+      "label": "Graphic stylisation",
+      "description": "A graphic visual treatment appears in the fictional sample set",
+      "evidence_class": "observed",
+      "evidence_ids": [
+        "SRC-001",
+        "SRC-002"
+      ],
+      "confidence": "medium",
+      "prevalence": "recurring",
+      "trajectory": "unclear",
+      "period_comparison": "No comparable historical sample supplied",
+      "limitations": [
+        "Fictional evidence records; no market inference"
+      ],
+      "creative_implication": "Prototype an original graphic language and test audience comprehension",
+      "owner_id": "producer-01"
+    },
+    {
+      "trend_id": "TR-002",
+      "category": "genre",
+      "label": "Hybrid genre construction",
+      "description": "Genre combinations are proposed as an area to investigate",
+      "evidence_class": "hypothesis",
+      "evidence_ids": [],
+      "confidence": "unknown",
+      "prevalence": "unknown",
+      "trajectory": "unclear",
+      "period_comparison": "Not yet studied",
+      "limitations": [
+        "Hypothesis only"
+      ],
+      "creative_implication": "Test whether the hybrid supports the project's core promise",
+      "owner_id": "producer-01"
+    }
+  ],
+  "synthesis": {
+    "recurring_genre_patterns": [
+      "To be populated from reviewed works"
+    ],
+    "visual_language_patterns": [
+      "To be populated from source-backed visual analysis"
+    ],
+    "emerging_opportunities": [
+      "Explore a distinctive visual grammar"
+    ],
+    "fatigue_or_overuse_risks": [
+      "Avoid copying surface-level stylistic motifs"
+    ],
+    "creative_recommendations": [
+      "Run small visual concept tests"
+    ],
+    "unanswered_questions": [
+      "Which patterns are relevant to each audience segment?"
+    ]
+  }
+}
