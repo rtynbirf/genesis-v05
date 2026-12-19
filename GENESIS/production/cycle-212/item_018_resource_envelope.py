@@ -96,8 +96,9 @@ def compile_resource_envelope(brief: dict[str, Any]) -> dict[str, Any]:
         if status not in RESOURCE_STATUSES:
             raise ValueError(f"resources[{index}].status: недопустимое значение")
         quantity = item.get("quantity")
-        if isinstance(quantity, bool) or not isinstance(quantity, (int, float)) or quantity <= 0:
-            raise ValueError(f"resources[{index}].quantity должен быть положительным числом")
+        if (isinstance(quantity, bool) or not isinstance(quantity, (int, float))
+                or not __import__("math").isfinite(quantity) or quantity <= 0):
+            raise ValueError(f"resources[{index}].quantity должен быть конечным положительным числом")
         evidence = item.get("evidence", [])
         if not isinstance(evidence, list) or any(not isinstance(x, str) or not x.strip() for x in evidence):
             raise ValueError(f"resources[{index}].evidence должен быть списком строк")
