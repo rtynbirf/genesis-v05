@@ -33,7 +33,18 @@ class ArtifactRegistryTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             registry = ArtifactRegistry(Path(directory) / "artifacts.jsonl")
             with self.assertRaises(FileNotFoundError):
-                registry.register("missing", Path(directory) / "absent", "scene")
+                registry.register("missing", Path(directory) / "absent", "scene")\n\n    def test_multiple_records_are_valid_jsonl(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            first, second = root / "one.bin", root / "two.bin"
+            first.write_bytes(b"one")
+            second.write_bytes(b"two")
+            registry = ArtifactRegistry(root / "artifacts.jsonl")
+            registry.register("one", first, "scene")
+            registry.register("two", second, "render")
+            rows = registry.records()
+            self.assertEqual([row["artifact_id"] for row in rows], ["one", "two"])
+            self.assertEqual(len((root / "artifacts.jsonl").read_text().splitlines()), 2)
 
 
 if __name__ == "__main__":
