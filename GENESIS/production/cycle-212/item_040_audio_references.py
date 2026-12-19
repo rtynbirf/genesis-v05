@@ -97,7 +97,7 @@ def compile_audio_references(b: dict) -> dict:
             if comp == "restricted" or rec == "restricted":
                 if uses:
                     raise ValueError("restricted reference cannot have permitted uses")
-         restrictions = strings(s["restrictions"], "restrictions", True)
+        restrictions = strings(s["restrictions"], "restrictions", True)
         tech = s["technical_profile"]
         tech_fields = {"duration", "sample_rate", "channels", "tempo_bpm", "mood", "instrumentation", "sonic_tags"}
         if not isinstance(tech, dict) or set(tech) != tech_fields:
