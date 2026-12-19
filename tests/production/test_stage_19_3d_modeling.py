@@ -15,8 +15,8 @@ class Stage19Tests(unittest.TestCase):
         self.assertEqual(r["validation_issues"],[]); self.assertEqual(r["status"],"HUMAN_APPROVAL_REQUIRED"); self.assertEqual(r["source_items"],list(range(441,467)))
     def test_missing_component_coverage_detected(self):
         p=payload(); p["hair"]={}
-        self.assertTrue(any(x.code=="INVALID" and x.field=="hair" for x in validate_3d_modeling(p)))
+        self.assertTrue(any(x["code"]=="INVALID" and x.field=="hair" for x in validate_3d_modeling(p)))
     def test_failed_deformation_review_blocks_approval(self):
         p=payload(); p["approval"]["approved"]=True; p["deformation_tests"]["result"]="fail"
-        self.assertTrue(any(x.code=="REVIEW_FAILED" for x in validate_3d_modeling(p)))
+        self.assertTrue(any(x["code"]=="REVIEW_FAILED" for x in validate_3d_modeling(p)))
 if __name__=="__main__": unittest.main()
