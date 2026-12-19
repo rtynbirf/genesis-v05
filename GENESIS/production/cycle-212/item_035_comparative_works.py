@@ -71,6 +71,7 @@ def compile_comparative_works(brief: dict[str,Any]) -> dict[str,Any]:
         if medium not in MEDIA: raise ValueError(f"{wid}: invalid medium")
         sids=_strings(w["source_ids"],"work.source_ids")
         if any(s not in sources or sources[s]["access_status"]=="unavailable" for s in sids): raise ValueError(f"{wid}: unknown or unavailable source")
+        if any(sources[s]["access_status"] not in {"available","restricted"} for s in sids): raise ValueError(f"{wid}: source is not usable")
         works[wid]={"work_id":wid,"title":_text(w["title"],"title"),"creator":_text(w["creator"],"creator"),
           "year_or_period":_text(w["year_or_period"],"year_or_period"),"medium":medium,"format":_text(w["format"],"format"),
           "genre_tags":_strings(w["genre_tags"],"genre_tags",True),"theme_tags":_strings(w["theme_tags"],"theme_tags",True),
@@ -101,7 +102,8 @@ def compile_comparative_works(brief: dict[str,Any]) -> dict[str,Any]:
         typ=_text(a["assessment_type"],"assessment_type"); conf=_text(a["confidence"],"confidence")
         if wid not in works or cid not in criteria or typ not in ASSESSMENT_TYPES or conf not in CONFIDENCE: raise ValueError(f"{aid}: invalid work/criterion/type/confidence")
         eids=_strings(a["evidence_ids"],"assessment.evidence_ids",True)
-        if any(e not in sources or sources[e]["access_status"]=="unavailable" for e in eids): raise ValueError(f"{aid}: evidence_ids must reference available declared source IDs")
+        if any(e not in sources or sources[e]["access_status"]!="available" for e in eids): raise ValueError(f"{aid}: evidence_ids must reference available declared source IDs")
+        if any(e not in works[wid]["source_ids"] for e in eids): raise ValueError(f"{aid}: assessment evidence must be declared for its work")
         limits=_strings(a["limitations"],"assessment.limitations",True)
         if not limits: missing.append(f"{aid}.limitations")
         if typ=="unknown" and eids: raise ValueError(f"{aid}: unknown assessment cannot cite evidence as if it supported a finding")
