@@ -17,5 +17,5 @@ class Stage24Tests(unittest.TestCase):
   self.assertTrue(any(x.source_number==570 for x in validate_environment(p)))
  def test_character_compatibility_failure_blocks_approval(self):
   p=payload(); p["approval"]["approved"]=True; p["character_compatibility_review"]["result"]="fail"
-  self.assertTrue(any(x.code=="INVALID" or x.code=="REVIEW_GATE_FAILED" for x in validate_environment(p)))
+  self.assertTrue(any(x["code"]=="INVALID" or x["code"]=="REVIEW_GATE_FAILED" for x in validate_environment(p)))
 if __name__=="__main__": unittest.main()
