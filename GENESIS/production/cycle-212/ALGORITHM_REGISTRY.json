@@ -471,6 +471,28 @@
         "GEN-PROD-020"
       ],
       "next_item": 22
+    },
+    "22": {
+      "item_id": "GEN-PROD-022",
+      "source_title": "Создание производственного регламента",
+      "module": "item_022_production_regulation.py",
+      "entrypoint": "compile_production_regulation",
+      "specification": "ITEM_022_SPEC.md",
+      "tests": "test_item_022.py",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "project_brief.json",
+        "GEN-PROD-001..021 decisions"
+      ],
+      "outputs": [
+        "Production Regulation"
+      ],
+      "depends_on": [
+        "GEN-PROD-019",
+        "GEN-PROD-020",
+        "GEN-PROD-021"
+      ],
+      "next_item": 23
     }
   },
   "execution_policy": {
