@@ -128,6 +128,19 @@ class CalendarPlanTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             MODULE.compile_calendar_plan(data)
 
+
+    def test_unknown_iana_timezone_rejected(self):
+        data = brief()
+        data["calendar"]["timezone"] = "Europe/Atlantis"
+        with self.assertRaises(ValueError):
+            MODULE.compile_calendar_plan(data)
+
+    def test_duplicate_dependencies_rejected(self):
+        data = brief()
+        data["tasks"][1]["dependencies"] = ["T-001", "T-001"]
+        with self.assertRaises(ValueError):
+            MODULE.compile_calendar_plan(data)
+
     def test_deterministic_hash_and_sorting(self):
         data = brief()
         first = MODULE.compile_calendar_plan(data)
