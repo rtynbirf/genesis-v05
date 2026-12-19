@@ -9,7 +9,7 @@ class Stage69Tests(unittest.TestCase):
   self.assertEqual(r["source_items"],list(range(1500,1521)))
  def test_missing_input_blocks(self):
   p=sample(); p.pop(FIELDS[0][1])
-  self.assertTrue(any(x.code=="MISSING" for x in validate(p)))
+  self.assertTrue(any(x["code"]=="MISSING" for x in validate(p)))
  def test_bad_lineage_hash_blocks(self):
   r=build_package(sample(),upstream_sha256="bad")
   self.assertTrue(any(x["code"] == "INVALID_UPSTREAM_HASH" for x in r["validation_issues"]))
