@@ -106,6 +106,30 @@
         "GEN-PROD-004"
       ],
       "next_item": 6
+    },
+    "6": {
+      "item_id": "GEN-PROD-006",
+      "source_title": "Определение формата распространения: кинотеатр, телевидение, YouTube, стриминговая платформа, социальные сети",
+      "module": "item_006_distribution_classifier.py",
+      "entrypoint": "classify",
+      "specification": "ITEM_006_SPEC.md",
+      "tests": "test_item_006.py",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "project_brief.json",
+        "GEN-PROD-001..005 decisions"
+      ],
+      "outputs": [
+        "Distribution Decision Record"
+      ],
+      "depends_on": [
+        "GEN-PROD-001",
+        "GEN-PROD-002",
+        "GEN-PROD-003",
+        "GEN-PROD-004",
+        "GEN-PROD-005"
+      ],
+      "next_item": 7
     }
   },
   "execution_policy": {
