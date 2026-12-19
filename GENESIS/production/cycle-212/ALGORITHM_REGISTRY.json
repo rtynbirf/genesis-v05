@@ -1146,6 +1146,37 @@
         "GEN-PROD-043"
       ],
       "next_item": 45
+    },
+    "45": {
+      "item_id": "GEN-PROD-045",
+      "source_title": "Проверка авторских прав на используемые материалы.",
+      "module": "item_045_rights_register.py",
+      "entrypoint": "compile_rights_register",
+      "specification": "ITEM_045_SPEC.md",
+      "tests": "test_item_045.py",
+      "example": "examples/item_045_rights_register.json",
+      "evidence_manifest": "ITEM_045_EVIDENCE.json",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "production asset inventory",
+        "creator and rights-holder declarations",
+        "license and permission evidence",
+        "team roster",
+        "territory and term restrictions"
+      ],
+      "outputs": [
+        "asset-level rights register",
+        "permitted/prohibited use matrix",
+        "rights evidence references",
+        "unresolved rights gaps",
+        "rights_register_sha256"
+      ],
+      "depends_on": [
+        "GEN-PROD-021",
+        "GEN-PROD-026",
+        "GEN-PROD-044"
+      ],
+      "next_item": 46
     }
   },
   "execution_policy": {
