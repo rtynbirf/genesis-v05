@@ -127,3 +127,31 @@ class EmergenceEventGraph:
             json.dumps(asdict(e), ensure_ascii=False, sort_keys=True) + "\n"
             for e in self.events(process_id)
         )
+
+    def digest(self):
+        """Return the SHA-256 commitment to the canonical in-memory JSONL history."""
+        payload = self.to_jsonl().encode("utf-8")
+        return hashlib.sha256(payload).hexdigest()
+
+    def snapshot_manifest(self):
+        """Describe the current snapshot without claiming external attestation."""
+        return {
+            "schema": "genesis.event-graph.snapshot.v1",
+            "event_count": len(self._events),
+            "sha256": self.digest(),
+            "verification_state": "COMPUTED_NOT_EXTERNALLY_ATTESTED",
+        }
+
+    @classmethod
+    def verify_jsonl(cls, path, expected_digest):
+        """Validate JSONL structure and compare its exact bytes to a supplied commitment."""
+        path = Path(path)
+        raw = path.read_bytes()
+        graph = cls.from_jsonl(path)
+        actual_digest = hashlib.sha256(raw).hexdigest()
+        return {
+            "valid": actual_digest == expected_digest,
+            "event_count": len(graph._events),
+            "sha256": actual_digest,
+            "verification_state": "COMPUTED_NOT_EXTERNALLY_ATTESTED",
+        }
