@@ -63,7 +63,7 @@
 ## Источники для научной редакции
 - Keller, Helen. *The Story of My Life*, Chapter IV (описание эпизода с водой); электронная копия главы: https://en.wikisource.org/wiki/The_Story_of_My_Life_(Keller)/Chapter_IV
 - American Foundation for the Blind, *Helen Keller Biography*: https://www.afb.org/about-afb/history/helen-keller/biography-and-chronology/biography — вторичный биографический источник, подтверждает контекст эпизода.
-- Źywiczyński, Przemysław & Zlatev, Jordan. “The Role of Gesture in Debates on the Origins of Language” (2024), Cambridge University Press: https://doi.org/10.1017/9781009128797.014 — обзор конкурирующих подходов к роли жеста.
+- Źywiczyński, Przemysław & Zlatev, Jordan. “The Role of Gesture in Debates on the Origins of Language” (2024), Cambridge University Press: https://www.cambridge.org/core/books/cambridge-handbook-of-gesture-studies/role-of-gesture-in-debates-on-the-origins-of-language/2DE419770C3589ACEA1F8F8520F2CE06 — обзор конкурирующих подходов к роли жеста.
 - “The evolution of early symbolic behavior in Homo sapiens” (2020), PNAS: https://pmc.ncbi.nlm.nih.gov/articles/PMC7060673/ — экспериментальное исследование древних гравировок; авторы не трактуют их автоматически как обозначающие знаки.
 - Barham, Lawrence & Everett, Daniel. “Semiotics and the Origin of Language in the Lower Palaeolithic” (2021): https://doi.org/10.1007/s10816-020-09480-9 — пример спорной интерпретации ранних археологических свидетельств; не выдавать позицию авторов за установленный консенсус.
 - Mayer, Richard E. et al. “Multimedia Design for Learning: An Overview of Reviews With Meta-Meta-Analysis” (2021): https://doi.org/10.3102/00346543211052329 — обзор систематических обзоров по мультимедийному обучению.
