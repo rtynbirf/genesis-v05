@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://genesis.invalid/schemas/genesis-event-ledger.v1.0.json",
+  "title": "GENESIS Scenario Design Event",
+  "type": "object",
+  "required": [
+    "event_id",
+    "event_layer",
+    "product_id",
+    "canonical_id",
+    "operator",
+    "screenplay",
+    "scene_anchor",
+    "trigger",
+    "transformation",
+    "output",
+    "evidence",
+    "runtime_observed",
+    "production_approval",
+    "status",
+    "uncertainty"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "event_layer": {
+      "const": "SCENARIO_DESIGN"
+    },
+    "product_id": {
+      "type": "string"
+    },
+    "canonical_id": {
+      "type": "string"
+    },
+    "operator": {
+      "enum": [
+        "EMERGE",
+        "DIFFERENTIATE",
+        "INTERACT",
+        "CHANGE",
+        "RECUR",
+        "DISCOVER_PATTERN",
+        "ORGANIZE",
+        "VERIFY",
+        "GENERALIZE",
+        "TRANSMIT",
+        "RECONFIGURE",
+        "GENERATE"
+      ]
+    },
+    "screenplay": {
+      "type": "string"
+    },
+    "scene_anchor": {
+      "type": "string",
+      "minLength": 1
+    },
+    "trigger": {
+      "type": "string",
+      "minLength": 1
+    },
+    "transformation": {
+      "type": "string",
+      "minLength": 1
+    },
+    "output": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "kind",
+          "path",
+          "anchor"
+        ],
+        "properties": {
+          "kind": {
+            "const": "SCREENPLAY_ANCHOR"
+          },
+          "path": {
+            "type": "string"
+          },
+          "anchor": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "runtime_observed": {
+      "const": false
+    },
+    "production_approval": {
+      "const": false
+    },
+    "status": {
+      "const": "SCENARIO_TRACE_ONLY"
+    },
+    "uncertainty": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "additionalProperties": false
+}

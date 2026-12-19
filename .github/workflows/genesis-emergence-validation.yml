@@ -1,0 +1,48 @@
+name: GENESIS emergence ontology and scenario trace
+
+on:
+  pull_request:
+    paths:
+      - "GENESIS/architecture/GENESIS_EMERGENCE_*"
+      - "GENESIS/architecture/emergence_event_graph.py"
+      - "GENESIS/architecture/validate_emergence_trace.py"
+      - "GENESIS/architecture/emergence_event_graph.py"
+      - "GENESIS/architecture/GENESIS_EVENT_SCHEMA.v1.0.json"
+      - "GENESIS/architecture/test_emergence_trace.py"
+      - "GENESIS/production/apo-chemu/GENESIS_EMERGENCE_TRACE.v1.0.json"
+      - "GENESIS/production/apo-chemu/GENESIS_EVENT_LEDGER.v1.0.jsonl"
+      - "GENESIS/production/apo-chemu/GENESIS_EVENT_LEDGER.v1.1.jsonl"
+      - "GENESIS/architecture/GENESIS_EVENT_SCHEMA.v1.0.json"
+      - "GENESIS/production/apo-chemu/EPISODE_001_SCREENPLAY_v2.md"
+      - "GENESIS/production/apo-chemu/EPISODE_002_SCREENPLAY.md"
+      - "GENESIS/production/apo-chemu/EPISODE_003_SCREENPLAY.md"
+      - "GENESIS/production/apo-chemu/PRODUCTION_PIPELINE.json"
+  push:
+    paths:
+      - "GENESIS/architecture/GENESIS_EMERGENCE_*"
+      - "GENESIS/architecture/validate_emergence_trace.py"
+      - "GENESIS/architecture/test_emergence_trace.py"
+      - "GENESIS/production/apo-chemu/GENESIS_EMERGENCE_TRACE.v1.0.json"
+      - "GENESIS/production/apo-chemu/GENESIS_EVENT_LEDGER.v1.1.jsonl"
+      - "GENESIS/production/apo-chemu/EPISODE_001_SCREENPLAY_v2.md"
+      - "GENESIS/production/apo-chemu/EPISODE_003_SCREENPLAY_v1.md"
+      - "GENESIS/production/apo-chemu/EPISODE_002_SCREENPLAY.md"
+      - "GENESIS/production/apo-chemu/EPISODE_003_SCREENPLAY.md"
+      - "GENESIS/production/apo-chemu/PRODUCTION_PIPELINE.json"
+
+permissions:
+  contents: read
+
+jobs:
+  emergence-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate ontology and screenplay anchors
+        run: python GENESIS/architecture/validate_emergence_trace.py
+      - name: Run emergence regression tests
+        working-directory: GENESIS/architecture
+        run: python -m unittest -v test_emergence_trace.py

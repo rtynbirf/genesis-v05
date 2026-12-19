@@ -211,3 +211,16 @@ The pilot succeeds only if the selected route produces an accepted result, the e
 6. Run two competing routes through the same real animated-scene pilot.
 7. Compare measured results; retain, adapt or reject components by evidence.
 8. Only then authorize bounded runtime integration through owner decisions and append-only ADRs.
+
+
+## 13. GENESIS becoming law — semantic alignment
+
+GENESIS contributes a becoming-oriented semantic law to the fabric. Its five foundational dynamics are **ВОЗНИКАТЬ → РАЗЛИЧАТЬСЯ → ВЗАИМОДЕЙСТВОВАТЬ → ИЗМЕНЯТЬСЯ → ПОВТОРЯТЬСЯ**. Seven secondary operations—pattern discovery, organization, verification, generalization, transmission, reconfiguration and generation—make the consequences of those dynamics intelligible, testable and extensible.
+
+The five dynamics are not a mandatory five-stage route, and the twelve total operators are not twelve equal primitives. They are semantic capabilities that a route may invoke, combine, repeat, parallelize or leave explicitly inapplicable. EPF remains responsible for synthesizing and recomposing candidate work graphs; GENESIS makes the intended becoming and its observable consequences explicit.
+
+The production graph must therefore preserve both:
+- **what exists now** (artifact/state references, versions and capabilities), and
+- **what happened and became different** (events, causes, transitions, evidence and generated follow-up work).
+
+The event history is append-only. A file's existence is not evidence that a transformation occurred; a started node is not a completed result. Existing approval and release authority remains unchanged.

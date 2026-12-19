@@ -111,3 +111,10 @@
 
 Пересчёт выполняется по статусам PRODUCTION_PIPELINE.json, не по тексту отчёта. BLOCKED/NOT_STARTED не входят в числитель. Любой переход ворот — отдельный коммит артефакта и проверка валидатора.
 
+
+
+## 9. GENESIS emergence law — not another linear stage
+
+The roadmap remains a project progress view: it reports concrete milestones, artifacts and acceptance evidence. It is not the ontology of GENESIS and must not be interpreted as a universal sequence for how ideas, scenarios or production routes come into being.
+
+The scenario layer now follows the GENESIS emergence law: **Возникать → Различаться → Взаимодействовать → Изменяться → Повторяться → Обнаруживать закономерность → Упорядочивать → Проверять → Обобщать → Передавать → Перестраивать → Порождать новое.** These are generative operators, not mandatory chronological phases. See `GENESIS/architecture/GENESIS_EMERGENCE_ONTOLOGY.v1.0.md` and the EP001–EP003 trace. Existing roadmap statuses and G0–G7 sign-offs are unchanged.

@@ -25,6 +25,11 @@ jobs:
           python-version: '3.12'
       - name: Validate production artifacts and roadmap metrics
         run: python3 GENESIS/production/apo-chemu/PRODUCTION_VALIDATOR.py
+      - name: Validate GENESIS emergence ontology and screenplay trace
+        run: python3 GENESIS/architecture/validate_emergence_trace.py
+      - name: Test GENESIS emergence contract
+        working-directory: GENESIS/architecture
+        run: python3 -m unittest -v test_emergence_trace.py
       - name: Validate gate evidence without requiring release completion
         shell: bash
         run: |

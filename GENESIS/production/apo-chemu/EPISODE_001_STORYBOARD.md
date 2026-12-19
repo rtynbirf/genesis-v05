@@ -126,3 +126,21 @@ Episode ID: apo-chemu-001 (GEN-APO-001) · Версия: 1.0 · Дата: 2026-1
 - [x] **Научные границы соблюдены в визуале** — claim-001…004 покрываются планами; must-not-say не нарушены: нет «абсолютного закона», нет «идеально круглого», планеты разделены с пузырём графической границей.
 
 Открытые позиции для следующих ворот: утверждение модельных листов (PROPOSED, ЗАМ-003) → G3 полный sign-off; сборка аниматика — вход G5 (см. PILOT_001_ANIMATIC_TIMING.md).
+
+
+## GENESIS emergence-process crosswalk (v1.0 · PROPOSED)
+
+This is a scene-level visual review aid aligned with the canonical five foundational dynamics and seven secondary operations in `GENESIS/architecture/GENESIS_EMERGENCE_ONTOLOGY.v1.0.md`. It is not a second ontology, not a mandatory chronological pipeline, and not G3 re-acceptance. Adapted from the earlier proposal in [PR #134](https://github.com/rtynbirf/genesis-v05/pull/134).
+
+| Scene | Visual evidence of becoming | Acceptance focus |
+|---|---|---|
+| 1 | Bubble approaches, bursts; establishes phenomenon and question. | The change must be visible in action, not only dialogue. |
+| 2 | Contrast between expected corners and observed round bubble. | Difference readable at TV scale. |
+| 3 | Film takes the shape imposed by the frame. | Boundary/interacting condition is clear. |
+| 4 | After release, the free bubble becomes nearly spherical. | Preserve continuity from frame-bound film to free bubble. |
+| 5 | Model connects surface area and given volume to near-spherical form. | Model label and idealization remain explicit. |
+| 6 | Planet analogy is separated; similar appearance, different cause. | Prevent false generalization. |
+| 7 | Viewer is invited to compare two conditions with an adult. | Safe transfer; do not imply independent experiment. |
+| 8 | Visual/story hook opens the next process. | New question follows from this episode. |
+
+**GAP to resolve at animatic review:** ensure the frame/free-bubble comparison is held long enough for a child to notice what changes and what stays the same; confirm whether repetition is actually shown rather than only invited in dialogue. This remains a proposed review item, not an asserted defect or G3 re-acceptance.
