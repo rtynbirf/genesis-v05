@@ -1,0 +1,51 @@
+{
+  "project_id": "DEMO-050",
+  "handoff_id": "HO-050",
+  "version": "0.1",
+  "prepared_on": "2026-01-01",
+  "prepared_by": "RESEARCH",
+  "team_member_ids": [
+    "RESEARCH",
+    "CREATIVE"
+  ],
+  "recipients": [
+    {
+      "role": "creative_lead",
+      "member_id": "CREATIVE"
+    }
+  ],
+  "research_package_id": "RP-DEMO-049",
+  "creative_brief": "Synthetic demonstration only; replace with approved creative brief.",
+  "key_findings": [
+    "Synthetic finding; not evidence"
+  ],
+  "creative_opportunities": [
+    "Example opportunity"
+  ],
+  "constraints": [
+    "Clear all rights before asset use"
+  ],
+  "open_questions": [
+    "Replace placeholder with real research questions"
+  ],
+  "deliverables": [
+    "Creative brief",
+    "Moodboard"
+  ],
+  "handoff_checklist": [
+    {
+      "id": "C1",
+      "description": "Attach approved research package",
+      "completed": true
+    },
+    {
+      "id": "C2",
+      "description": "Communicate rights constraints",
+      "completed": true
+    }
+  ],
+  "approvals": {
+    "creative_lead_approved": false,
+    "research_lead_approved": false
+  }
+}
