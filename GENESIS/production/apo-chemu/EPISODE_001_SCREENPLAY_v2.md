@@ -122,3 +122,21 @@ Episode ID: apo-chemu-001 (GEN-APO-001) · Версия: 2.0 · Дата: 2026-1
 - [ ] Субтитры готовятся из финальной записи (G6).
 
 **Это сценарий на редактуре: это не записанная голосовая дорожка, не готовый аниматик и не законченный эпизод.**
+
+
+## GENESIS emergence-process review (v1.0 · PROPOSED)
+
+This crosswalk applies the GENESIS process principle without silently changing the editorial lock or G2/G3 status.
+
+| Scene | Process function | State / interaction / visible change | Review |
+|---|---|---|---|
+| 1 — ЛОП! | Возникать | A free bubble appears in the garden, approaches Tim, then bursts; the phenomenon creates the question. | MATCH |
+| 2 — ВОПРОС | Различаться / задавать вопрос | Tim distinguishes the surprising round form from his expectation of corners. | MATCH |
+| 3 — РАМКА | Взаимодействовать / проверять | Film is constrained by the frame; geometry of boundary shapes the visible film. | MATCH |
+| 4 — ОТПУСКАНИЕ | Изменяться | Release removes the frame constraint; the free bubble becomes nearly spherical and moves away. | MATCH |
+| 5 — ОТКРЫТИЕ | Обнаруживать закономерность / упорядочивать / обобщать | Surface-area model explains why a small free bubble tends toward a sphere at a given volume. | MATCH; retain stated idealization |
+| 6 — НЕ ТА ЖЕ ПРИЧИНА | Различать / перестраивать модель | Planet-like roundness is contrasted with a different mechanism: gravity. | MATCH |
+| 7 — ПОПРОБУЙ СО ВЗРОСЛЫМ | Передавать / повторять наблюдение | Viewer compares bubble on frame and after release with adult supervision. | MATCH; transfer is observational, not a DIY instruction |
+| 8 — СЛЕДУЮЩИЙ ВОПРОС | Порождать новое | Episode opens a next question and links to the following episode. | MATCH |
+
+**Open audit items:** a controlled repeat/comparison is present conceptually, but a distinct repeated trial and its evidence are not specified; mark GAP until storyboard/animatic confirms whether the comparison is sufficiently legible. The process map has not yet been machine-migrated. No new PASS or sign-off is claimed.
