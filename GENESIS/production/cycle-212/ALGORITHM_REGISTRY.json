@@ -38,6 +38,28 @@
         "GEN-PROD-001"
       ],
       "next_item": 3
+    },
+    "3": {
+      "item_id": "GEN-PROD-003",
+      "source_title": "Определение целевой аудитории",
+      "module": "item_003_audience_classifier.py",
+      "entrypoint": "classify",
+      "specification": "ITEM_003_SPEC.md",
+      "tests": "test_item_003.py",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "project_brief.json",
+        "GEN-PROD-001 decision",
+        "GEN-PROD-002 decision"
+      ],
+      "outputs": [
+        "Audience Decision Record"
+      ],
+      "depends_on": [
+        "GEN-PROD-001",
+        "GEN-PROD-002"
+      ],
+      "next_item": 4
     }
   },
   "execution_policy": {
