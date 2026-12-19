@@ -5,6 +5,9 @@ on:
     paths:
       - "GENESIS/wtie/work_type_intelligence_engine.py"
       - "GENESIS/wtie/test_work_type_intelligence_engine.py"
+      - "GENESIS/wtie/test_wtie_project_profile.py"
+      - "work_type_intelligence_engine.py"
+      - "GENESIS/production/apo-chemu/WORK_TYPE_PROFILE.json"
       - ".github/workflows/wtie-intake-tests.yml"
   pull_request:
     paths:
@@ -26,4 +29,4 @@ jobs:
           python-version: "3.12"
       - name: Run WTIE intake validator tests
         working-directory: GENESIS/wtie
-        run: python -m unittest -v test_work_type_intelligence_engine.py
+        run: python -m unittest -v test_work_type_intelligence_engine.py test_wtie_project_profile.py
