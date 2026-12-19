@@ -55,8 +55,13 @@ def validate() -> list[str]:
         record_ids = [r[0] for r in records if isinstance(r, list) and len(r) == 3]
         if set(record_ids) != EXPECTED or len(record_ids) != len(EXPECTED):
             errors.append(f"{scenario.get('product_id')}: trace must map all 12 operators exactly once")
-        for op, anchor, explanation in records:
-            if not isinstance(anchor, str) or not anchor or anchor not in text:
+        for record in records:
+            if not isinstance(record, list) or len(record) != 3:
+                errors.append(f"{scenario.get('product_id')}: malformed operator record: {record!r}")
+                continue
+            op, anchor, explanation = record
+            anchors = [item.strip() for item in anchor.split(";")] if isinstance(anchor, str) else []
+            if not anchors or any(not item or item not in text for item in anchors):
                 errors.append(f"{scenario.get('product_id')}: screenplay anchor missing for {op}: {anchor}")
             if not isinstance(explanation, str) or not explanation.strip():
                 errors.append(f"{scenario.get('product_id')}: explanation missing for {op}")
