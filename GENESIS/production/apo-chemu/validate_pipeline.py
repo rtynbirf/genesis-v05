@@ -211,7 +211,7 @@ def main():
                 errors.append(message)
                 print(f'   X {gate} SIGN-OFF: {message}')
 
-    print('\\n== ИТОГ ==')
+    print('\n== ИТОГ ==')
     if errors:
         print(f'Нарушений: {len(errors)}')
         for item in errors:
