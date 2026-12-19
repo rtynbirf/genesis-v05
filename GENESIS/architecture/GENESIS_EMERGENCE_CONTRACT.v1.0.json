@@ -106,5 +106,6 @@
     "multi_parent_merge": true,
     "causal_parents_must_exist": true,
     "cross_process_transfer_requires": "TRANSMIT"
-  }
+  },
+  "event_ledger": "GENESIS/production/apo-chemu/GENESIS_EVENT_LEDGER.v1.0.jsonl"
 }
