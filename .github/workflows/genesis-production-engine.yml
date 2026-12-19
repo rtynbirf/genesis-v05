@@ -14,6 +14,7 @@ on:
       - "agent/int-production-kernel-v2"
     paths:
       - "GENESIS/production/engine/**"
+      - "GENESIS/production/stages/**"
       - "tests/production/**"
       - ".github/workflows/genesis-production-engine.yml"
 
