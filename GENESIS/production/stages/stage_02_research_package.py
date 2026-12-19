@@ -205,4 +205,3 @@ def build_research_package(
     }
     body["sha256"] = hashlib.sha256(_canonical(body).encode("utf-8")).hexdigest()
     return body
-"
