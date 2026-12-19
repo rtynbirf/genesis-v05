@@ -107,7 +107,7 @@
     "causal_parents_must_exist": true,
     "cross_process_transfer_requires": "TRANSMIT"
   },
-  "event_ledger": "GENESIS/production/apo-chemu/GENESIS_EVENT_LEDGER.v1.0.jsonl",
+  "event_ledger": "GENESIS/production/apo-chemu/GENESIS_EVENT_LEDGER.v1.1.jsonl",
   "event_schema": "GENESIS/architecture/GENESIS_EVENT_SCHEMA.v1.0.json",
   "event_layers": {
     "scenario_design": "interpretation only; runtime_observed=false; production_approval=false",
