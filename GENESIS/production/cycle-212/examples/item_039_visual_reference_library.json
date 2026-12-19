@@ -1,0 +1,40 @@
+{
+  "project_id": "EXAMPLE-GENESIS",
+  "team_member_ids": [
+    "artist",
+    "producer"
+  ],
+  "review_completed": true,
+  "references": [
+    {
+      "reference_id": "SAMPLE-R1",
+      "title": "Studio-owned silhouette study",
+      "creator": "GENESIS art team",
+      "source_url": "https://example.invalid/reference",
+      "source_type": "internal",
+      "kind": "illustration",
+      "date_created": "2026-01",
+      "accessed_at": "2026-12-20",
+      "rights_status": "cleared",
+      "license": "Illustrative internal ownership record",
+      "attribution": "GENESIS art team",
+      "permitted_uses": [
+        "internal_research",
+        "storyboard",
+        "concept_art",
+        "production_asset"
+      ],
+      "territory": "Worldwide",
+      "expiry_date": "N/A",
+      "restrictions": [],
+      "visual_tags": [
+        "silhouette",
+        "shape language",
+        "contrast"
+      ],
+      "relevance_note": "Fictional placeholder for a character design reference",
+      "reviewer_id": "artist",
+      "owner_id": "producer"
+    }
+  ]
+}
