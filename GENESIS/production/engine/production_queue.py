@@ -203,6 +203,27 @@ class ProductionQueue:
         })
         return self.refresh_ready()
 
+    def claim_next(self, worker_id: str) -> WorkItem | None:
+        """Claim the earliest ready item explicitly assigned to this worker.
+
+        Assignment is never inferred from task title or neighboring work.
+        Returns None when this worker has no currently eligible work.
+        """
+        if not worker_id or not worker_id.strip():
+            raise ValueError("worker_id is required")
+        candidates = sorted(
+            (item for item in self.items.values()
+             if item.status == Status.READY and item.owner == worker_id),
+            key=lambda item: (item.source_number, item.id),
+        )
+        if not candidates:
+            self.events.append("WORKER_QUEUE_EMPTY", worker_id, {})
+            return None
+        item = candidates[0]
+        self.start(item.id)
+        self.events.append("ITEM_CLAIMED", item.id, {"worker_id": worker_id})
+        return item
+
     def start(self, item_id: str) -> None:
         item = self._item(item_id)
         if item.status != Status.READY:
