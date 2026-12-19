@@ -107,7 +107,7 @@ def compile_audio_references(b: dict) -> dict:
             raise ValueError("tempo_bpm must be positive numeric or null")
         sources[sid] = {**s, "permitted_uses": uses, "restrictions": restrictions, "technical_profile": tech}
     refs = {}
-    ref_fields = {"reference_id", "source_id", "purpose", "emotional_function", "learn_from", "avoid_copying", "adaptation_notes", "use_status"}
+    ref_fields = {"reference_id", "source_id", "purpose", "intended_use", "emotional_function", "learn_from", "avoid_copying", "adaptation_notes", "use_status"}
     for r in b.get("references", []):
         if not isinstance(r, dict) or set(r) != ref_fields:
             raise ValueError("audio reference fields invalid")
@@ -120,17 +120,22 @@ def compile_audio_references(b: dict) -> dict:
         if r["use_status"] not in STATUSES:
             raise ValueError("invalid use_status")
         purpose = required(r["purpose"], "purpose")
+        intended_use = required(r["intended_use"], "intended_use")
+        if intended_use not in USES:
+            raise ValueError("invalid intended_use")
         learn = strings(r["learn_from"], "learn_from")
         avoid = strings(r["avoid_copying"], "avoid_copying")
         if set(learn) & set(avoid):
             raise ValueError("learn_from and avoid_copying must be distinct")
         rights = sources[sid]
+        if intended_use not in rights["permitted_uses"]:
+            raise ValueError("reference intended_use is not permitted by its source rights record")
         clear = (rights["composition_rights"] in CLEARED or rights["composition_rights"] == "not_applicable") and rights["recording_rights"] in CLEARED
         if r["use_status"] in {"production_candidate", "approved_use"} and not clear:
             raise ValueError("production use requires cleared composition and recording rights")
         if r["use_status"] != "rejected" and (rights["composition_rights"] == "restricted" or rights["recording_rights"] == "restricted"):
             raise ValueError("restricted source must be rejected")
-        refs[rid] = {**r, "reference_id": rid, "source_id": sid, "purpose": purpose, "learn_from": learn, "avoid_copying": avoid,
+        refs[rid] = {**r, "reference_id": rid, "source_id": sid, "purpose": purpose, "intended_use": intended_use, "learn_from": learn, "avoid_copying": avoid,
                      "emotional_function": required(r["emotional_function"], "emotional_function"),
                      "adaptation_notes": required(r["adaptation_notes"], "adaptation_notes")}
     questions = strings(b.get("open_questions", []), "open_questions", True)
