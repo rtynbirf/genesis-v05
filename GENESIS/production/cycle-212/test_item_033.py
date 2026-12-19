@@ -47,5 +47,23 @@ class FactCheckTests(unittest.TestCase):
  def test_incomplete_cannot_lock(self):
   d=brief(assessments=[]);d["decision"]={"status":"APPROVED","approved_by":"qa-01","approved_at":"2026-12-20T13:00:00Z"}
   self.assertEqual(M.compile_fact_check(d)["status"],"NEEDS_INPUT")
+
+ def test_assessment_source_must_be_declared_for_claim(self):
+  d=brief();d["sources"].append({"source_id":"S-002","title":"Other source","creator":"Other","source_type":"paper","url":"https://example.org/other","accessed_at":"2026-12-20T12:00:00Z","access_status":"available","notes":"Example"})
+  d["assessments"][0]["source_ids"]=["S-002"]
+  with self.assertRaises(ValueError):M.compile_fact_check(d)
+ def test_assessment_duplicate_id_rejected(self):
+  d=brief();d["assessments"].append(dict(d["assessments"][0]))
+  with self.assertRaises(ValueError):M.compile_fact_check(d)
+ def test_claim_source_list_duplicate_rejected(self):
+  d=brief();d["claims"][0]["source_ids"]=["S-001","S-001"]
+  with self.assertRaises(ValueError):M.compile_fact_check(d)
+ def test_missing_claim_sources_is_needs_input(self):
+  d=brief();d["claims"][0]["source_ids"]=[]
+  self.assertEqual(M.compile_fact_check(d)["status"],"NEEDS_INPUT")
+ def test_restricted_source_is_not_silently_promoted_to_verified(self):
+  d=brief();d["sources"][0]["access_status"]="restricted"
+  d["assessments"][0]["status"]="PARTIALLY_VERIFIED"
+  self.assertEqual(M.compile_fact_check(d)["claims"][0]["status"],"PARTIALLY_VERIFIED")
  def test_hash_deterministic(self): self.assertEqual(M.compile_fact_check(brief())["manifest_sha256"],M.compile_fact_check(brief())["manifest_sha256"])
 if __name__=="__main__":unittest.main()
