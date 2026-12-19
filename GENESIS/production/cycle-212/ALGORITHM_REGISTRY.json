@@ -11,9 +11,33 @@
       "specification": "ITEM_001_SPEC.md",
       "tests": "test_item_001.py",
       "status": "IMPLEMENTED_TESTS_PENDING",
-      "inputs": ["project_brief.json"],
-      "outputs": ["Work Type Decision Record"],
+      "inputs": [
+        "project_brief.json"
+      ],
+      "outputs": [
+        "Work Type Decision Record"
+      ],
       "next_item": 2
+    },
+    "2": {
+      "item_id": "GEN-PROD-002",
+      "source_title": "Определение основной цели произведения",
+      "module": "item_002_purpose_classifier.py",
+      "entrypoint": "classify",
+      "specification": "ITEM_002_SPEC.md",
+      "tests": "test_item_002.py",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "project_brief.json",
+        "GEN-PROD-001 decision"
+      ],
+      "outputs": [
+        "Purpose Decision Record"
+      ],
+      "depends_on": [
+        "GEN-PROD-001"
+      ],
+      "next_item": 3
     }
   },
   "execution_policy": {
