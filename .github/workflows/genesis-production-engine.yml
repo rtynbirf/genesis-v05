@@ -1,0 +1,33 @@
+name: GENESIS production engine
+
+on:
+  pull_request:
+    paths:
+      - "GENESIS/production/engine/**"
+      - "GENESIS/production/stages/**"
+      - "tests/production/**"
+      - ".github/workflows/genesis-production-engine.yml"
+  push:
+    branches:
+      - "feat/production-cycle-212-engine"
+      - "agent/int-production-kernel"
+      - "agent/int-production-kernel-v2"
+    paths:
+      - "GENESIS/production/engine/**"
+      - "GENESIS/production/stages/**"
+      - "tests/production/**"
+      - ".github/workflows/genesis-production-engine.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  production-engine-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run production engine tests
+        run: python -m unittest discover -s tests/production -p "test_*.py" -v
