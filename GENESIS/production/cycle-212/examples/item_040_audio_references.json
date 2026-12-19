@@ -1,0 +1,89 @@
+{
+  "project_id": "EXAMPLE-GENESIS-AUDIO",
+  "review_completed": true,
+  "team_member_ids": [
+    "sound-designer-01",
+    "producer-01"
+  ],
+  "context": {
+    "format": "Animated short",
+    "sound_direction": "Organic, intimate and textural",
+    "intended_uses": [
+      "Temp edit",
+      "Original score development"
+    ],
+    "delivery_formats": [
+      "Stereo master",
+      "Festival DCP"
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "SRC-001",
+      "title": "Illustrative score cue",
+      "creator": "Composer Example",
+      "work_title": "Cue Study",
+      "source_url": "https://example.invalid/audio-reference",
+      "source_type": "publisher_catalogue",
+      "kind": "music",
+      "date_created": "2025",
+      "accessed_at": "2026-12-20",
+      "composition_rights": "licensed",
+      "recording_rights": "licensed",
+      "composition_license": "Fictional composition synchronization license record",
+      "recording_license": "Fictional master-use license record",
+      "composition_attribution": "Composer Example",
+      "recording_attribution": "Label Example",
+      "permitted_uses": [
+        "internal_research",
+        "temp_track",
+        "edit_reference"
+      ],
+      "territory": "Worldwide",
+      "expiry_date": "2027-12-31",
+      "restrictions": [
+        "Final-score use requires separate approval"
+      ],
+      "technical_profile": {
+        "duration": "02:34",
+        "sample_rate": "48 kHz",
+        "channels": "Stereo",
+        "tempo_bpm": 92,
+        "mood": [
+          "Tense",
+          "Reflective"
+        ],
+        "instrumentation": [
+          "Prepared piano",
+          "Low strings"
+        ],
+        "sonic_tags": [
+          "Warm",
+          "Textural"
+        ]
+      },
+      "relevance_note": "Fictional placeholder for rhythmic tension and emotional pacing",
+      "reviewer_id": "sound-designer-01",
+      "owner_id": "producer-01"
+    }
+  ],
+  "references": [
+    {
+      "reference_id": "AUD-001",
+      "source_id": "SRC-001",
+      "purpose": "Explore restrained rhythmic tension",
+      "emotional_function": "Build anticipation without overpowering dialogue",
+      "learn_from": [
+        "Sparse rhythmic motif",
+        "Gradual dynamic build"
+      ],
+      "avoid_copying": [
+        "Exact melody",
+        "Distinctive orchestration"
+      ],
+      "adaptation_notes": "Create an original motif with a different melodic contour and instrumentation.",
+      "use_status": "approved_use"
+    }
+  ],
+  "open_questions": []
+}
