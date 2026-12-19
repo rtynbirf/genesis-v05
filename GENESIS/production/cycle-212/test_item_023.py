@@ -69,6 +69,23 @@ class ProjectStructureTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             MODULE.compile_project_structure(data)
 
+    def test_case_insensitive_local_id_collision_rejected(self):
+        data = brief()
+        data["entities"].append({"entity_type": "asset", "local_id": "char-001",
+                                 "name": "Case collision", "evidence": ["asset-register:v1"]})
+        with self.assertRaises(ValueError):
+            MODULE.compile_project_structure(data)
+
+    def test_malformed_local_id_rejected(self):
+        data = brief()
+        data["entities"][0]["local_id"] = "../escape"
+        with self.assertRaises(ValueError):
+            MODULE.compile_project_structure(data)
+
+    def test_repeated_path_separator_rejected(self):
+        with self.assertRaises(ValueError):
+            MODULE.compile_project_structure(brief(root_path="production//workspace"))
+
     def test_invalid_entity_type_rejected(self):
         data = brief()
         data["entities"][0]["entity_type"] = "unknown"
