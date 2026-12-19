@@ -1,0 +1,23 @@
+{
+  "item_id": "GEN-PROD-033",
+  "source_item": 33,
+  "work_package": "WP01",
+  "artifacts": [
+    "GENESIS/production/cycle-212/ITEM_033_SPEC.md",
+    "GENESIS/production/cycle-212/item_033_fact_check.py",
+    "GENESIS/production/cycle-212/test_item_033.py",
+    "GENESIS/production/cycle-212/examples/item_033_fact_check.json"
+  ],
+  "entrypoint": "compile_fact_check",
+  "test_command": "python GENESIS/production/cycle-212/test_item_033.py",
+  "test_cases": 19,
+  "execution_status": "PENDING_CI",
+  "acceptance_status": "IMPLEMENTED_NOT_ACCEPTED",
+  "notes": [
+    "Human assessments remain explicit; the compiler does not assert objective truth.",
+    "Conflicting assessments remain DISPUTED rather than being silently collapsed.",
+    "Assessment source IDs must be declared on the claim.",
+    "Example source is illustrative and not verified evidence.",
+    "No test PASS is claimed by this manifest."
+  ]
+}

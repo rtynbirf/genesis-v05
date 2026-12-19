@@ -1,0 +1,63 @@
+{
+  "project_id": "GENESIS-PILOT-001",
+  "topic": "How communities preserve collective memory",
+  "research_brief_reviewed": true,
+  "team_member_ids": ["researcher-01", "producer-01"],
+  "research_questions": [
+    {
+      "question_id": "Q-001",
+      "question": "Which mechanisms preserve collective memory across generations?",
+      "priority": "high",
+      "status": "answered",
+      "owner_id": "researcher-01"
+    }
+  ],
+  "scope": {
+    "included": ["oral history", "public archives", "community rituals"],
+    "excluded": ["private diaries"],
+    "time_period": "1900-present",
+    "geography": "Comparative; regions selected during research",
+    "languages": ["en", "de"]
+  },
+  "sources": [
+    {
+      "source_id": "SRC-001",
+      "title": "Community Memory Study",
+      "creator": "Research Group",
+      "publisher": "Open Research Press",
+      "publication_date": "2024",
+      "source_type": "paper",
+      "url": "https://example.org/study",
+      "accessed_at": "2026-12-20T12:00:00Z",
+      "access_status": "available",
+      "reliability_assessment": "Peer-reviewed; methodology still requires appraisal",
+      "notes": "Illustrative metadata; not a claim that this source exists."
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "F-001",
+      "question_id": "Q-001",
+      "statement": "The example study describes oral testimony and shared archives as complementary memory practices.",
+      "source_ids": ["SRC-001"],
+      "finding_type": "interpretation",
+      "confidence": "medium",
+      "limitations": ["Single illustrative source; no independent corroboration."]
+    }
+  ],
+  "synthesis": {
+    "themes": [
+      {
+        "theme_id": "T-001",
+        "label": "Distributed memory practices",
+        "finding_ids": ["F-001"]
+      }
+    ],
+    "contradictions": [],
+    "knowledge_gaps": ["Cross-cultural and longitudinal comparison is missing."],
+    "next_questions": ["How do practices differ across generations?"]
+  },
+  "decision": {
+    "status": "PENDING"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "item_id": "GEN-PROD-025",
+  "source_item": 25,
+  "work_package": "WP01",
+  "artifacts": [
+    "GENESIS/production/cycle-212/ITEM_025_SPEC.md",
+    "GENESIS/production/cycle-212/item_025_versioning.py",
+    "GENESIS/production/cycle-212/test_item_025.py",
+    "GENESIS/production/cycle-212/examples/item_025_version_brief.json"
+  ],
+  "entrypoint": "compile_version_register",
+  "test_command": "python GENESIS/production/cycle-212/test_item_025.py",
+  "test_cases": 18,
+  "execution_status": "PENDING_CI",
+  "acceptance_status": "IMPLEMENTED_NOT_ACCEPTED",
+  "notes": [
+    "Version histories allow branches while enforcing one root and acyclic parent references.",
+    "Major, minor and patch increments are validated explicitly.",
+    "Declared SHA-256 values are not verified against external file bytes by this compiler.",
+    "No test PASS is claimed by this manifest."
+  ]
+}

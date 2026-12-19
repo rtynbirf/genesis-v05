@@ -1,0 +1,63 @@
+{
+  "project_id": "GENESIS-PILOT-001",
+  "fact_check_reviewed": true,
+  "team_member_ids": [
+    "researcher-01",
+    "qa-01"
+  ],
+  "claims": [
+    {
+      "claim_id": "C-001",
+      "statement": "A sample historical claim requiring corroboration",
+      "context": "Context research",
+      "importance": "high",
+      "source_ids": [
+        "S-001"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "S-001",
+      "title": "Illustrative research source",
+      "creator": "Research group",
+      "source_type": "paper",
+      "url": "https://example.org/source",
+      "accessed_at": "2026-12-20T12:00:00Z",
+      "access_status": "available",
+      "notes": "Placeholder; replace with a verified source."
+    }
+  ],
+  "assessments": [
+    {
+      "assessment_id": "A-001",
+      "claim_id": "C-001",
+      "reviewer_id": "qa-01",
+      "reviewed_at": "2026-12-20T12:30:00Z",
+      "status": "PARTIALLY_VERIFIED",
+      "source_ids": [
+        "S-001"
+      ],
+      "methodology": "moderate",
+      "independence": "weak",
+      "directness": "moderate",
+      "currency": "moderate",
+      "limitations": [
+        "Only one source supplied"
+      ],
+      "rationale": "Illustrative assessment; not a factual conclusion."
+    }
+  ],
+  "synthesis": {
+    "conflicts": [],
+    "gaps": [
+      "Independent corroboration required"
+    ],
+    "recommendations": [
+      "Locate a primary source and an independent secondary source"
+    ]
+  },
+  "decision": {
+    "status": "PENDING"
+  }
+}

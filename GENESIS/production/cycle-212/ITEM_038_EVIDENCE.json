@@ -1,0 +1,32 @@
+{
+  "item_id": "GEN-PROD-038",
+  "source_item": 38,
+  "source_title": "Анализ современных технологий производства",
+  "evidence_type": "implementation_manifest",
+  "artifacts": [
+    "item_038_technology_assessment.py",
+    "ITEM_038_SPEC.md",
+    "test_item_038.py",
+    "examples/item_038_technology_assessment.json"
+  ],
+  "validation": [
+    "schema and enum validation",
+    "source provenance and availability checks",
+    "team ownership checks",
+    "maturity and uncertainty gating",
+    "human approval gate",
+    "deterministic SHA-256",
+    "required source metadata and non-empty limitations",
+    "non-empty technology risks and limitations",
+    "proven maturity requires at least two available evidence sources"
+  ],
+  "status": "IMPLEMENTED_TESTS_PENDING",
+  "limitations": [
+    "No external technology research or benchmarking is performed by this compiler",
+    "Example data is fictional and illustrative"
+  ],
+  "next_item": 39,
+  "test_cases": 24,
+  "execution_status": "PENDING_CI",
+  "acceptance_status": "IMPLEMENTED_NOT_ACCEPTED"
+}

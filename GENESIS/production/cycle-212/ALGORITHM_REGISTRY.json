@@ -290,6 +290,733 @@
         "GEN-PROD-001..012"
       ],
       "next_item": 14
+    },
+    "14": {
+      "item_id": "GEN-PROD-014",
+      "source_title": "Определение технических характеристик будущего продукта",
+      "module": "item_014_technical_profile.py",
+      "entrypoint": "compile_profile",
+      "specification": "ITEM_014_SPEC.md",
+      "tests": "test_item_014.py",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "project_brief.json",
+        "GEN-PROD-001..013 decisions"
+      ],
+      "outputs": [
+        "Technical Profile"
+      ],
+      "depends_on": [
+        "GEN-PROD-001",
+        "GEN-PROD-002",
+        "GEN-PROD-003",
+        "GEN-PROD-004",
+        "GEN-PROD-005",
+        "GEN-PROD-006",
+        "GEN-PROD-007",
+        "GEN-PROD-008",
+        "GEN-PROD-009",
+        "GEN-PROD-010",
+        "GEN-PROD-011",
+        "GEN-PROD-012",
+        "GEN-PROD-013"
+      ],
+      "next_item": 15
+    },
+    "15": {
+      "item_id": "GEN-PROD-015",
+      "source_title": "Определение производственного метода: 2D, 3D, stop-motion, hybrid, motion graphics или смешанная технология",
+      "module": "item_015_production_method.py",
+      "entrypoint": "compile_method_profile",
+      "specification": "ITEM_015_SPEC.md",
+      "tests": "test_item_015.py",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "project_brief.json",
+        "GEN-PROD-001..014 decisions"
+      ],
+      "outputs": [
+        "Production Method Profile"
+      ],
+      "depends_on": [
+        "GEN-PROD-001",
+        "GEN-PROD-014"
+      ],
+      "next_item": 16
+    },
+    "16": {
+      "item_id": "GEN-PROD-016",
+      "source_title": "Определение визуального и повествовательного масштаба",
+      "module": "item_016_scale_profile.py",
+      "entrypoint": "compile_scale_profile",
+      "specification": "ITEM_016_SPEC.md",
+      "tests": "test_item_016.py",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "project_brief.json",
+        "GEN-PROD-001..015 decisions"
+      ],
+      "outputs": [
+        "Scale Brief"
+      ],
+      "depends_on": [
+        "GEN-PROD-001",
+        "GEN-PROD-009",
+        "GEN-PROD-012",
+        "GEN-PROD-015"
+      ],
+      "next_item": 17
+    },
+    "17": {
+      "item_id": "GEN-PROD-017",
+      "source_title": "Определение производственных ограничений",
+      "module": "item_017_constraints_register.py",
+      "entrypoint": "compile_constraints_register",
+      "specification": "ITEM_017_SPEC.md",
+      "tests": "test_item_017.py",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "project_brief.json",
+        "GEN-PROD-001..016 decisions"
+      ],
+      "outputs": [
+        "Production Constraints Register"
+      ],
+      "depends_on": [
+        "GEN-PROD-014",
+        "GEN-PROD-015",
+        "GEN-PROD-016"
+      ],
+      "next_item": 18
+    },
+    "18": {
+      "item_id": "GEN-PROD-018",
+      "source_title": "Определение бюджета или доступных ресурсов",
+      "module": "item_018_resource_envelope.py",
+      "entrypoint": "compile_resource_envelope",
+      "specification": "ITEM_018_SPEC.md",
+      "tests": "test_item_018.py",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "project_brief.json",
+        "GEN-PROD-001..017 decisions"
+      ],
+      "outputs": [
+        "Resource Envelope"
+      ],
+      "depends_on": [
+        "GEN-PROD-014",
+        "GEN-PROD-017"
+      ],
+      "next_item": 19
+    },
+    "19": {
+      "item_id": "GEN-PROD-019",
+      "source_title": "Определение календарного плана",
+      "module": "item_019_calendar_plan.py",
+      "entrypoint": "compile_calendar_plan",
+      "specification": "ITEM_019_SPEC.md",
+      "tests": "test_item_019.py",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "project_brief.json",
+        "GEN-PROD-001..018 decisions"
+      ],
+      "outputs": [
+        "Production Calendar Plan"
+      ],
+      "depends_on": [
+        "GEN-PROD-017",
+        "GEN-PROD-018"
+      ],
+      "next_item": 20
+    },
+    "20": {
+      "item_id": "GEN-PROD-020",
+      "source_title": "Определение состава производственной команды или автоматизированных производственных агентов",
+      "module": "item_020_team_roster.py",
+      "entrypoint": "compile_team_roster",
+      "specification": "ITEM_020_SPEC.md",
+      "tests": "test_item_020.py",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "project_brief.json",
+        "GEN-PROD-001..019 decisions"
+      ],
+      "outputs": [
+        "Production Team Roster"
+      ],
+      "depends_on": [
+        "GEN-PROD-018",
+        "GEN-PROD-019"
+      ],
+      "next_item": 21
+    },
+    "21": {
+      "item_id": "GEN-PROD-021",
+      "source_title": "Определение ответственных за творческие и технические решения",
+      "module": "item_021_ownership_register.py",
+      "entrypoint": "compile_ownership_register",
+      "specification": "ITEM_021_SPEC.md",
+      "tests": "test_item_021.py",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "project_brief.json",
+        "GEN-PROD-001..020 decisions"
+      ],
+      "outputs": [
+        "Decision Ownership Register (RACI)"
+      ],
+      "depends_on": [
+        "GEN-PROD-020"
+      ],
+      "next_item": 22
+    },
+    "22": {
+      "item_id": "GEN-PROD-022",
+      "source_title": "Создание производственного регламента",
+      "module": "item_022_production_regulation.py",
+      "entrypoint": "compile_production_regulation",
+      "specification": "ITEM_022_SPEC.md",
+      "tests": "test_item_022.py",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "project_brief.json",
+        "GEN-PROD-001..021 decisions"
+      ],
+      "outputs": [
+        "Production Regulation"
+      ],
+      "depends_on": [
+        "GEN-PROD-019",
+        "GEN-PROD-020",
+        "GEN-PROD-021"
+      ],
+      "next_item": 23
+    },
+    "23": {
+      "item_id": "GEN-PROD-023",
+      "source_title": "Создание структуры проекта и системы идентификаторов",
+      "module": "item_023_project_structure.py",
+      "entrypoint": "compile_project_structure",
+      "specification": "ITEM_023_SPEC.md",
+      "tests": "test_item_023.py",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "project_brief.json",
+        "GEN-PROD-001..022 decisions"
+      ],
+      "outputs": [
+        "Project Structure Manifest"
+      ],
+      "depends_on": [
+        "GEN-PROD-020",
+        "GEN-PROD-021",
+        "GEN-PROD-022"
+      ],
+      "next_item": 24
+    },
+    "24": {
+      "item_id": "GEN-PROD-024",
+      "source_title": "Создание системы управления задачами",
+      "module": "item_024_task_management.py",
+      "entrypoint": "compile_task_system",
+      "specification": "ITEM_024_SPEC.md",
+      "tests": "test_item_024.py",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "project_brief.json",
+        "GEN-PROD-001..023 decisions"
+      ],
+      "outputs": [
+        "Task Management Manifest"
+      ],
+      "depends_on": [
+        "GEN-PROD-020",
+        "GEN-PROD-021",
+        "GEN-PROD-022",
+        "GEN-PROD-023"
+      ],
+      "next_item": 25
+    },
+    "25": {
+      "item_id": "GEN-PROD-025",
+      "source_title": "Создание системы версионирования",
+      "module": "item_025_versioning.py",
+      "entrypoint": "compile_version_register",
+      "specification": "ITEM_025_SPEC.md",
+      "tests": "test_item_025.py",
+      "example": "examples/item_025_versioning.json",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "project_id",
+        "versioning_reviewed",
+        "artifacts",
+        "optional human approval"
+      ],
+      "outputs": [
+        "Version Register Manifest",
+        "version history graph",
+        "content identity declarations"
+      ],
+      "depends_on": [
+        "GEN-PROD-023",
+        "GEN-PROD-024"
+      ],
+      "next_item": 26
+    },
+    "26": {
+      "item_id": "GEN-PROD-026",
+      "source_title": "Создание системы хранения исходников и производственных материалов",
+      "module": "item_026_storage.py",
+      "entrypoint": "compile_storage_manifest",
+      "specification": "ITEM_026_SPEC.md",
+      "tests": "test_item_026.py",
+      "example": "examples/item_026_storage.json",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "project_id",
+        "storage_reviewed",
+        "team_member_ids (GEN-PROD-020)",
+        "version_ids (GEN-PROD-025)",
+        "storage_locations",
+        "materials",
+        "optional human approval"
+      ],
+      "outputs": [
+        "Storage Manifest",
+        "storage/material counts",
+        "classification counts",
+        "missing fields and warnings",
+        "storage_manifest_sha256"
+      ],
+      "depends_on": [
+        "GEN-PROD-020",
+        "GEN-PROD-023",
+        "GEN-PROD-025"
+      ],
+      "next_item": 27
+    },
+    "27": {
+      "item_id": "GEN-PROD-027",
+      "source_title": "Создание правил утверждения материалов",
+      "module": "item_027_approval_rules.py",
+      "entrypoint": "compile_material_approval_rules",
+      "specification": "ITEM_027_SPEC.md",
+      "tests": "test_item_027.py",
+      "example": "examples/item_027_approval_rules.json",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "project_id",
+        "approval_rules_reviewed",
+        "team_member_ids (GEN-PROD-020)",
+        "policies",
+        "optional human approval"
+      ],
+      "outputs": [
+        "Material Approval Rulebook",
+        "policy and category counts",
+        "reviewer/approver assignment counts",
+        "missing fields and approval status",
+        "approval_rules_sha256"
+      ],
+      "depends_on": [
+        "GEN-PROD-020",
+        "GEN-PROD-021",
+        "GEN-PROD-026"
+      ],
+      "next_item": 28
+    },
+    "28": {
+      "item_id": "GEN-PROD-028",
+      "source_title": "Создание системы контроля качества",
+      "module": "item_028_quality_control.py",
+      "entrypoint": "compile_quality_system",
+      "specification": "ITEM_028_SPEC.md",
+      "tests": "test_item_028.py",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "project_brief.json",
+        "GEN-PROD-001..027 decisions"
+      ],
+      "outputs": [
+        "Quality System Manifest"
+      ],
+      "depends_on": [
+        "GEN-PROD-020",
+        "GEN-PROD-021",
+        "GEN-PROD-025",
+        "GEN-PROD-026",
+        "GEN-PROD-027"
+      ],
+      "next_item": 29,
+      "example": "examples/item_028_quality_control.json"
+    },
+    "29": {
+      "item_id": "GEN-PROD-029",
+      "source_title": "Создание системы регистрации изменений и производственных решений",
+      "module": "item_029_change_log.py",
+      "entrypoint": "compile_change_ledger",
+      "specification": "ITEM_029_SPEC.md",
+      "tests": "test_item_029.py",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "project_brief.json",
+        "GEN-PROD-001..028 decisions"
+      ],
+      "outputs": [
+        "Change Decision Ledger"
+      ],
+      "depends_on": [
+        "GEN-PROD-020",
+        "GEN-PROD-021",
+        "GEN-PROD-025",
+        "GEN-PROD-027",
+        "GEN-PROD-028"
+      ],
+      "next_item": 30,
+      "example": "examples/item_029_change_log.json"
+    },
+    "30": {
+      "item_id": "GEN-PROD-030",
+      "source_title": "Формирование критериев завершения проекта и приёмки результата",
+      "module": "item_030_acceptance_criteria.py",
+      "entrypoint": "compile_acceptance_manifest",
+      "specification": "ITEM_030_SPEC.md",
+      "tests": "test_item_030.py",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "project_brief.json",
+        "GEN-PROD-001..029 decisions"
+      ],
+      "outputs": [
+        "Completion & Acceptance Manifest"
+      ],
+      "depends_on": [
+        "GEN-PROD-020",
+        "GEN-PROD-021",
+        "GEN-PROD-025",
+        "GEN-PROD-026",
+        "GEN-PROD-027",
+        "GEN-PROD-028",
+        "GEN-PROD-029"
+      ],
+      "next_item": 31
+    },
+    "31": {
+      "item_id": "GEN-PROD-031",
+      "source_title": "Исследование темы произведения",
+      "module": "item_031_theme_research.py",
+      "entrypoint": "compile_theme_research",
+      "specification": "ITEM_031_SPEC.md",
+      "tests": "test_item_031.py",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "project_brief.json",
+        "GEN-PROD-001..030 decisions",
+        "research source records"
+      ],
+      "outputs": [
+        "Theme Research Dossier"
+      ],
+      "depends_on": [
+        "GEN-PROD-020",
+        "GEN-PROD-021",
+        "GEN-PROD-029",
+        "GEN-PROD-030"
+      ],
+      "next_item": 32,
+      "example": "examples/item_031_theme_research.json"
+    },
+    "32": {
+      "item_id": "GEN-PROD-032",
+      "source_title": "Изучение исторического, научного, культурного или художественного контекста",
+      "module": "item_032_context_study.py",
+      "entrypoint": "compile_context_study",
+      "specification": "ITEM_032_SPEC.md",
+      "tests": "test_item_032.py",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "GEN-PROD-031 Theme Research Dossier",
+        "GEN-PROD-020 team roster",
+        "context source records"
+      ],
+      "outputs": [
+        "Context Study Dossier"
+      ],
+      "depends_on": [
+        "GEN-PROD-020",
+        "GEN-PROD-021",
+        "GEN-PROD-029",
+        "GEN-PROD-031"
+      ],
+      "next_item": 33,
+      "example": "examples/item_032_context_study.json"
+    },
+    "33": {
+      "item_id": "GEN-PROD-033",
+      "source_title": "Проверка достоверности исходных фактов",
+      "module": "item_033_fact_check.py",
+      "entrypoint": "compile_fact_check",
+      "specification": "ITEM_033_SPEC.md",
+      "tests": "test_item_033.py",
+      "example": "examples/item_033_fact_check.json",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "GEN-PROD-031 Theme Research Dossier",
+        "GEN-PROD-032 Context Study Dossier",
+        "team roster",
+        "claim/source/assessment records"
+      ],
+      "outputs": [
+        "Fact Check Register",
+        "claim statuses",
+        "evidence assessments",
+        "conflicts and gaps",
+        "manifest_sha256"
+      ],
+      "depends_on": [
+        "GEN-PROD-020",
+        "GEN-PROD-021",
+        "GEN-PROD-031",
+        "GEN-PROD-032"
+      ],
+      "next_item": 34
+    },
+    "34": {
+      "item_id": "GEN-PROD-034",
+      "source_title": "Изучение целевой аудитории и её особенностей восприятия",
+      "module": "item_034_audience_research.py",
+      "entrypoint": "compile_audience_research",
+      "specification": "ITEM_034_SPEC.md",
+      "tests": "test_item_034.py",
+      "example": "examples/item_034_audience_research.json",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "GEN-PROD-003 Audience Decision Record",
+        "GEN-PROD-031 Theme Research Dossier",
+        "GEN-PROD-032 Context Study Dossier",
+        "team roster",
+        "audience segment, perception, evidence and hypothesis records"
+      ],
+      "outputs": [
+        "Audience Research Dossier",
+        "audience segments",
+        "perception profiles",
+        "evidence register",
+        "testable hypotheses",
+        "audience_research_sha256"
+      ],
+      "depends_on": [
+        "GEN-PROD-003",
+        "GEN-PROD-020",
+        "GEN-PROD-021",
+        "GEN-PROD-031",
+        "GEN-PROD-032"
+      ],
+      "next_item": 35
+    },
+    "35": {
+      "item_id": "GEN-PROD-035",
+      "source_title": "Изучение аналогичных произведений",
+      "module": "item_035_comparative_study.py",
+      "entrypoint": "compile_comparative_study",
+      "specification": "ITEM_035_SPEC.md",
+      "tests": "test_item_035.py",
+      "example": "examples/item_035_comparative_study.json",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "GEN-PROD-031 Theme Research Dossier",
+        "GEN-PROD-032 Context Study Dossier",
+        "GEN-PROD-033 Fact Check Register",
+        "GEN-PROD-034 Audience Research Dossier",
+        "team roster",
+        "comparison scope, works, criteria, sources and assessments"
+      ],
+      "outputs": [
+        "Comparative Works Dossier",
+        "selected works",
+        "comparison criteria",
+        "source-linked assessments",
+        "comparative insights",
+        "comparison_sha256"
+      ],
+      "depends_on": [
+        "GEN-PROD-020",
+        "GEN-PROD-021",
+        "GEN-PROD-029",
+        "GEN-PROD-031",
+        "GEN-PROD-032",
+        "GEN-PROD-033",
+        "GEN-PROD-034"
+      ],
+      "next_item": 36
+    },
+    "36": {
+      "item_id": "GEN-PROD-036",
+      "source_title": "Анализ конкурирующих и успешных проектов",
+      "module": "item_036_competitive_projects.py",
+      "entrypoint": "compile_competitive_projects",
+      "specification": "ITEM_036_SPEC.md",
+      "tests": "test_item_036.py",
+      "example": "examples/item_036_competitive_projects.json",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "GEN-PROD-034 Audience Research Dossier",
+        "GEN-PROD-035 Comparative Works Dossier",
+        "team roster",
+        "target market profile, projects, dimensions, sources and observations"
+      ],
+      "outputs": [
+        "Competitive Project Intelligence Dossier",
+        "project landscape",
+        "source-linked observations",
+        "strategic findings",
+        "dossier_sha256"
+      ],
+      "depends_on": [
+        "GEN-PROD-020",
+        "GEN-PROD-029",
+        "GEN-PROD-033",
+        "GEN-PROD-034",
+        "GEN-PROD-035"
+      ],
+      "next_item": 37
+    },
+    "37": {
+      "item_id": "GEN-PROD-037",
+      "source_title": "Анализ жанровых и визуальных тенденций",
+      "module": "item_037_trend_analysis.py",
+      "entrypoint": "compile_trend_dossier",
+      "specification": "ITEM_037_SPEC.md",
+      "tests": "test_item_037.py",
+      "example": "examples/item_037_trend_analysis.json",
+      "evidence_manifest": "ITEM_037_EVIDENCE.json",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "GEN-PROD-031 Theme Research Dossier",
+        "GEN-PROD-034 Audience Research Dossier",
+        "GEN-PROD-035 Comparative Works Dossier",
+        "GEN-PROD-036 Competitive Project Intelligence Dossier",
+        "team roster",
+        "genre and visual trend sources"
+      ],
+      "outputs": [
+        "Trend Intelligence Dossier",
+        "genre and visual trend register",
+        "source-backed trend classifications",
+        "creative implications and validation questions",
+        "trend_dossier_sha256"
+      ],
+      "depends_on": [
+        "GEN-PROD-031",
+        "GEN-PROD-034",
+        "GEN-PROD-035",
+        "GEN-PROD-036"
+      ],
+      "next_item": 38
+    },
+    "38": {
+      "item_id": "GEN-PROD-038",
+      "source_title": "Анализ современных технологий производства",
+      "module": "item_038_technology_assessment.py",
+      "entrypoint": "compile_technology_assessment",
+      "specification": "ITEM_038_SPEC.md",
+      "tests": "test_item_038.py",
+      "example": "examples/item_038_technology_assessment.json",
+      "evidence_manifest": "ITEM_038_EVIDENCE.json",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "GEN-PROD-014 Technical Profile",
+        "GEN-PROD-015 Production Method",
+        "GEN-PROD-018 Resource Envelope",
+        "GEN-PROD-031 Theme Research Dossier",
+        "team roster",
+        "production context, technology candidates and evidence"
+      ],
+      "outputs": [
+        "Technology Assessment Dossier",
+        "technology maturity and capability register",
+        "integration, cost, performance and quality assessment",
+        "risks, limitations and recommendations",
+        "technology_assessment_sha256"
+      ],
+      "depends_on": [
+        "GEN-PROD-014",
+        "GEN-PROD-015",
+        "GEN-PROD-018",
+        "GEN-PROD-020",
+        "GEN-PROD-031"
+      ],
+      "next_item": 39
+    },
+    "39": {
+      "item_id": "GEN-PROD-039",
+      "source_title": "Сбор визуальных референсов",
+      "module": "item_039_visual_reference_library.py",
+      "entrypoint": "compile_visual_reference_library",
+      "specification": "ITEM_039_SPEC.md",
+      "tests": "test_item_039.py",
+      "example": "examples/item_039_visual_reference_library.json",
+      "evidence_manifest": "ITEM_039_EVIDENCE.json",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "GEN-PROD-031 Theme Research Dossier",
+        "GEN-PROD-032 Context Study Dossier",
+        "GEN-PROD-033 Fact Check Register",
+        "GEN-PROD-037 Trend Intelligence Dossier",
+        "GEN-PROD-038 Technology Assessment Dossier",
+        "team roster",
+        "visual reference source records and rights evidence"
+      ],
+      "outputs": [
+        "Visual Reference Library",
+        "categorized reference metadata",
+        "source and creator provenance",
+        "rights and permitted-use register",
+        "visual_reference_library_sha256"
+      ],
+      "depends_on": [
+        "GEN-PROD-031",
+        "GEN-PROD-032",
+        "GEN-PROD-033",
+        "GEN-PROD-037",
+        "GEN-PROD-038"
+      ],
+      "next_item": 40
+    },
+    "40": {
+      "item_id": "GEN-PROD-040",
+      "source_title": "Сбор звуковых и музыкальных референсов",
+      "module": "item_040_audio_references.py",
+      "entrypoint": "compile_audio_references",
+      "specification": "ITEM_040_SPEC.md",
+      "tests": "test_item_040.py",
+      "example": "examples/item_040_audio_references.json",
+      "evidence_manifest": "ITEM_040_EVIDENCE.json",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "GEN-PROD-037 Trend Intelligence Dossier",
+        "GEN-PROD-038 Technology Assessment Dossier",
+        "GEN-PROD-039 Visual Reference Library",
+        "team roster",
+        "sound and music source records, technical profiles and rights evidence"
+      ],
+      "outputs": [
+        "Sound and Music Reference Dossier",
+        "source-linked audio reference catalogue",
+        "technical and emotional descriptors",
+        "separate composition and recording rights register",
+        "permitted-use register",
+        "audio_reference_sha256"
+      ],
+      "depends_on": [
+        "GEN-PROD-020",
+        "GEN-PROD-037",
+        "GEN-PROD-038",
+        "GEN-PROD-039"
+      ],
+      "next_item": 41
     }
   },
   "execution_policy": {

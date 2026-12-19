@@ -1,0 +1,52 @@
+{
+  "project_id": "GENESIS-PILOT-001",
+  "regulation_reviewed": true,
+  "scope": {
+    "included": ["Asset lifecycle", "Review and approval workflow"],
+    "excluded": ["Payroll", "External legal advice"],
+    "assumptions": ["Project owners provide valid evidence references"]
+  },
+  "rules": [
+    {
+      "rule_id": "RULE-APPROVAL-001",
+      "area": "approval",
+      "statement": "A designated accountable person must approve each release candidate before publication.",
+      "owner": "producer",
+      "applies_to": ["release candidates", "publication package"],
+      "evidence": ["approval-policy:v1"],
+      "mandatory": true
+    },
+    {
+      "rule_id": "RULE-ASSET-001",
+      "area": "assets",
+      "statement": "Every production asset must have a stable identifier and a recorded state.",
+      "owner": "asset-coordinator",
+      "applies_to": ["models", "textures", "audio", "renders"],
+      "evidence": ["asset-lifecycle:v1"],
+      "mandatory": true
+    }
+  ],
+  "procedures": [
+    {
+      "procedure_id": "PROC-ESCALATE-001",
+      "trigger": "A task becomes blocked or misses its agreed dependency",
+      "steps": [
+        "Record the blocking condition and evidence",
+        "Notify the task owner",
+        "Escalate through the agreed route",
+        "Record the decision and next action"
+      ],
+      "owner": "producer",
+      "output": "Escalation record with owner and next action",
+      "evidence": ["escalation-workflow:v1"]
+    }
+  ],
+  "escalation": {
+    "route": ["task-owner", "producer", "project-sponsor"],
+    "response_target": "Defined by project owner; no SLA is inferred",
+    "evidence": ["escalation-route:v1"]
+  },
+  "decision": {
+    "status": "PENDING"
+  }
+}

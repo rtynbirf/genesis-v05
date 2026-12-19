@@ -1,0 +1,22 @@
+{
+  "item_id": "GEN-PROD-029",
+  "source_item": 29,
+  "work_package": "WP01",
+  "artifacts": [
+    "GENESIS/production/cycle-212/ITEM_029_SPEC.md",
+    "GENESIS/production/cycle-212/item_029_change_log.py",
+    "GENESIS/production/cycle-212/test_item_029.py",
+    "GENESIS/production/cycle-212/examples/item_029_change_ledger_brief.json"
+  ],
+  "entrypoint": "compile_change_ledger",
+  "test_command": "python GENESIS/production/cycle-212/test_item_029.py",
+  "test_cases": 22,
+  "execution_status": "PENDING_CI",
+  "acceptance_status": "IMPLEMENTED_NOT_ACCEPTED",
+  "notes": [
+    "Events have unique contiguous sequence numbers and causal references to earlier events.",
+    "Each event is chained to the previous event hash.",
+    "Hash-chain integrity does not authenticate actors or verify evidence.",
+    "No test PASS is claimed by this manifest."
+  ]
+}

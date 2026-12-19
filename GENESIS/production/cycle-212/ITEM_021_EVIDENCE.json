@@ -1,0 +1,23 @@
+{
+  "item_id": "GEN-PROD-021",
+  "source_item": 21,
+  "work_package": "WP01",
+  "artifacts": [
+    "GENESIS/production/cycle-212/ITEM_021_SPEC.md",
+    "GENESIS/production/cycle-212/item_021_ownership_register.py",
+    "GENESIS/production/cycle-212/test_item_021.py",
+    "GENESIS/production/cycle-212/examples/item_021_ownership_brief.json"
+  ],
+  "entrypoint": "compile_ownership_register",
+  "test_command": "python GENESIS/production/cycle-212/test_item_021.py",
+  "test_cases": 17,
+  "execution_status": "PENDING_CI",
+  "acceptance_status": "IMPLEMENTED_NOT_ACCEPTED",
+  "notes": [
+    "Every decision has exactly one accountable and at least one responsible.",
+    "All RACI participants must exist in the supplied team roster.",
+    "A person cannot occupy multiple RACI roles for one decision.",
+    "No authority is inferred from job titles or agent labels.",
+    "No test PASS is claimed by this manifest."
+  ]
+}

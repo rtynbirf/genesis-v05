@@ -1,0 +1,72 @@
+{
+  "project_id": "GENESIS-PILOT-001",
+  "quality_system_reviewed": true,
+  "team_member_ids": [
+    "qa-01",
+    "artist-01",
+    "producer-01"
+  ],
+  "criteria": [
+    {
+      "criterion_id": "QC-001",
+      "domain": "visual",
+      "description": "No visible model defects",
+      "verification_method": "Visual inspection against approved model sheet",
+      "acceptance_condition": "No blocker or major visual defects",
+      "severity": "major",
+      "owner_id": "qa-01",
+      "mandatory": true,
+      "evidence_required": true,
+      "evidence": [
+        "visual-standard:v1"
+      ]
+    },
+    {
+      "criterion_id": "QC-002",
+      "domain": "technical",
+      "description": "Asset opens in target pipeline",
+      "verification_method": "Import and open in supported DCC pipeline",
+      "acceptance_condition": "No import, load or validation errors",
+      "severity": "blocker",
+      "owner_id": "artist-01",
+      "mandatory": true,
+      "evidence_required": true,
+      "evidence": [
+        "pipeline-compatibility:v1"
+      ]
+    },
+    {
+      "criterion_id": "QC-003",
+      "domain": "delivery",
+      "description": "Required delivery metadata is present",
+      "verification_method": "Manifest validation",
+      "acceptance_condition": "All required metadata fields are populated",
+      "severity": "minor",
+      "owner_id": "producer-01",
+      "mandatory": false,
+      "evidence_required": true,
+      "evidence": [
+        "delivery-schema:v1"
+      ]
+    }
+  ],
+  "gates": [
+    {
+      "gate_id": "GATE-ASSET",
+      "name": "Asset quality gate",
+      "applies_to": "production assets before approval",
+      "criterion_ids": [
+        "QC-001",
+        "QC-002",
+        "QC-003"
+      ],
+      "owner_id": "producer-01",
+      "min_passed": 3,
+      "failure_action": "BLOCK",
+      "evidence": [
+        "quality-plan:v1"
+      ]
+    }
+  ],
+  "assessments": []
+}

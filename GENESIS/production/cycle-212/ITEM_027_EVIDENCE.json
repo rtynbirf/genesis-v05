@@ -1,0 +1,22 @@
+{
+  "item_id": "GEN-PROD-027",
+  "source_item": 27,
+  "work_package": "WP01",
+  "artifacts": [
+    "GENESIS/production/cycle-212/ITEM_027_SPEC.md",
+    "GENESIS/production/cycle-212/item_027_approval_rules.py",
+    "GENESIS/production/cycle-212/test_item_027.py",
+    "GENESIS/production/cycle-212/examples/item_027_approval_brief.json"
+  ],
+  "entrypoint": "compile_material_approval_rules",
+  "test_command": "python GENESIS/production/cycle-212/test_item_027.py",
+  "test_cases": 20,
+  "execution_status": "PENDING_CI",
+  "acceptance_status": "IMPLEMENTED_NOT_ACCEPTED",
+  "notes": [
+    "Reviewers, approvers, quorum and separation-of-duties are explicit.",
+    "All assigned participants must resolve to GEN-PROD-020 team member IDs.",
+    "The compiler defines policy only; it does not approve any material.",
+    "No test PASS is claimed by this manifest."
+  ]
+}

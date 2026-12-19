@@ -1,0 +1,22 @@
+{
+  "item_id": "GEN-PROD-030",
+  "source_item": 30,
+  "work_package": "WP01",
+  "artifacts": [
+    "GENESIS/production/cycle-212/ITEM_030_SPEC.md",
+    "GENESIS/production/cycle-212/item_030_acceptance_criteria.py",
+    "GENESIS/production/cycle-212/test_item_030.py",
+    "GENESIS/production/cycle-212/examples/item_030_acceptance_brief.json"
+  ],
+  "entrypoint": "compile_acceptance_manifest",
+  "test_command": "python GENESIS/production/cycle-212/test_item_030.py",
+  "test_cases": 22,
+  "execution_status": "PENDING_CI",
+  "acceptance_status": "IMPLEMENTED_NOT_ACCEPTED",
+  "notes": [
+    "Framework readiness is separate from project completion and final acceptance.",
+    "Mandatory criteria must PASS or be explicitly WAIVED with evidence and attestation.",
+    "Final ACCEPTED requires a ready completion state and a separate acceptance record.",
+    "No test PASS is claimed by this manifest."
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "project_id": "GENESIS-PILOT-001",
+  "change_log_reviewed": true,
+  "team_member_ids": [
+    "producer-01",
+    "director-01"
+  ],
+  "events": [
+    {
+      "event_id": "EV-001",
+      "sequence": 1,
+      "event_type": "change_request",
+      "subject_type": "asset",
+      "subject_id": "CHAR-MIRA",
+      "summary": "Request to adjust character model proportions",
+      "rationale": "Align model with approved character sheet",
+      "actor_id": "producer-01",
+      "occurred_at": "2026-12-20T09:00:00Z",
+      "impact_areas": [
+        "creative",
+        "quality"
+      ],
+      "state": "proposed",
+      "causal_parent_ids": [],
+      "supersedes_event_id": null,
+      "evidence": [
+        "change-request:CR-001"
+      ]
+    },
+    {
+      "event_id": "EV-002",
+      "sequence": 2,
+      "event_type": "decision",
+      "subject_type": "asset",
+      "subject_id": "CHAR-MIRA",
+      "summary": "Approve revised model proportions",
+      "rationale": "Director confirmed the revision preserves character identity",
+      "actor_id": "director-01",
+      "occurred_at": "2026-12-20T10:00:00Z",
+      "impact_areas": [
+        "creative",
+        "quality"
+      ],
+      "state": "approved",
+      "causal_parent_ids": [
+        "EV-001"
+      ],
+      "supersedes_event_id": null,
+      "evidence": [
+        "review-note:RN-014"
+      ],
+      "approved_by": "director-01",
+      "approved_at": "2026-12-20T10:05:00Z"
+    }
+  ],
+  "decision": {
+    "status": "PENDING"
+  }
+}

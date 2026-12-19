@@ -1,0 +1,112 @@
+{
+  "project_id": "GENESIS-COMPETITIVE-PILOT",
+  "review_completed": true,
+  "team_member_ids": [
+    "producer-01"
+  ],
+  "target_profile": {
+    "product_scope": "Short-form animation studio",
+    "target_segments": [
+      "digital audiences"
+    ],
+    "geography": "EU",
+    "time_window": "2024-2026",
+    "strategic_questions": [
+      "Which production models are transferable?"
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "SRC-01",
+      "title": "Illustrative official studio report",
+      "source_type": "official",
+      "reference": "https://example.org/report",
+      "access_status": "available",
+      "method": "Published report",
+      "scope": "One illustrative studio",
+      "limitations": [
+        "Fictional placeholder; not a real market source."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "project_id": "P-01",
+      "name": "Illustrative Studio",
+      "relationship": "reference_project",
+      "market": "Animation",
+      "positioning": "Premium short-form storytelling",
+      "offerings": "Animated shorts",
+      "audience": "Not independently measured",
+      "distribution_channels": "Festival and online",
+      "business_model": "Not independently verified",
+      "team_model": "Small distributed team",
+      "production_model": "Pipeline-based production",
+      "technology_stack": "2D digital tools",
+      "partnerships": "Not stated",
+      "lifecycle": "Active during reported period",
+      "source_ids": [
+        "SRC-01"
+      ],
+      "inclusion_rationale": "Illustrative production-scale comparator."
+    }
+  ],
+  "dimensions": [
+    {
+      "dimension_id": "D-01",
+      "label": "Production model",
+      "evaluation_question": "How is work organized?",
+      "weight": 1
+    }
+  ],
+  "observations": [
+    {
+      "observation_id": "O-01",
+      "project_id": "P-01",
+      "dimension_id": "D-01",
+      "statement": "Illustrative source describes a distributed team.",
+      "kind": "claim",
+      "metric_name": null,
+      "metric_value": null,
+      "metric_unit": null,
+      "period": null,
+      "evidence_ids": [
+        "SRC-01"
+      ],
+      "limitations": [
+        "Fictional example; not a factual market finding."
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "F-01",
+      "statement": "A distributed team could inform an operating-model hypothesis.",
+      "project_ids": [
+        "P-01"
+      ],
+      "dimension_ids": [
+        "D-01"
+      ],
+      "evidence_ids": [
+        "SRC-01"
+      ],
+      "strategic_relevance": "Potentially relevant.",
+      "applicability": "Requires capacity and communication testing.",
+      "validation_method": "Run a bounded pilot.",
+      "status": "proposed"
+    }
+  ],
+  "open_questions": [],
+  "synthesis": {
+    "key_findings": [
+      "Illustrative distributed-team observation."
+    ],
+    "limitations": [
+      "Fictional single-source example."
+    ],
+    "recommended_validation": [
+      "Test a small remote production pilot."
+    ]
+  }
+}

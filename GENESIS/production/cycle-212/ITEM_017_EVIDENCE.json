@@ -1,0 +1,20 @@
+{
+  "item_id": "GEN-PROD-017",
+  "source_item": 17,
+  "work_package": "WP01",
+  "artifacts": [
+    "GENESIS/production/cycle-212/ITEM_017_SPEC.md",
+    "GENESIS/production/cycle-212/item_017_constraints_register.py",
+    "GENESIS/production/cycle-212/test_item_017.py",
+    "GENESIS/production/cycle-212/examples/item_017_constraints_brief.json"
+  ],
+  "test_command": "python GENESIS/production/cycle-212/test_item_017.py",
+  "test_cases": 9,
+  "execution_status": "PENDING_CI",
+  "acceptance_status": "IMPLEMENTED_NOT_ACCEPTED",
+  "notes": [
+    "Empty constraints are valid only after explicit constraints_reviewed=true.",
+    "Critical hard constraints require explicit human feasibility review.",
+    "This manifest is not proof of test execution."
+  ]
+}

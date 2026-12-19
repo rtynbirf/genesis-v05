@@ -1,0 +1,64 @@
+{
+  "project_id": "GENESIS-PILOT-001",
+  "acceptance_reviewed": true,
+  "team_member_ids": ["producer-01", "qa-01", "director-01"],
+  "deliverables": [
+    {
+      "deliverable_id": "DELIVERY-MASTER-001",
+      "name": "Final master package",
+      "required": true,
+      "owner_id": "producer-01",
+      "evidence": ["delivery-manifest:v1", "master-file-index:v1"]
+    }
+  ],
+  "criteria": [
+    {
+      "criterion_id": "ACC-TECH-001",
+      "deliverable_id": "DELIVERY-MASTER-001",
+      "statement": "Master file matches the approved technical profile",
+      "verification_method": "Automated media probe and manual playback check",
+      "mandatory": true,
+      "evidence_required": true,
+      "evidence": ["technical-acceptance-spec:v1"]
+    },
+    {
+      "criterion_id": "ACC-CONTENT-001",
+      "deliverable_id": "DELIVERY-MASTER-001",
+      "statement": "All approved scenes and credits are present",
+      "verification_method": "Editorial checklist against approved cut",
+      "mandatory": true,
+      "evidence_required": true,
+      "evidence": ["content-acceptance-spec:v1"]
+    }
+  ],
+  "evaluations": [
+    {
+      "evaluation_id": "EVAL-TECH-001",
+      "criterion_id": "ACC-TECH-001",
+      "result": "PASS",
+      "reviewer_id": "qa-01",
+      "assessed_at": "2027-02-20T12:00:00Z",
+      "evidence": ["media-probe-report:v1", "playback-check:v1"],
+      "notes": ""
+    },
+    {
+      "evaluation_id": "EVAL-CONTENT-001",
+      "criterion_id": "ACC-CONTENT-001",
+      "result": "PASS",
+      "reviewer_id": "qa-01",
+      "assessed_at": "2027-02-20T13:00:00Z",
+      "evidence": ["editorial-checklist:v1"],
+      "notes": ""
+    }
+  ],
+  "final_acceptance": {
+    "status": "ACCEPTED",
+    "accepted_by": "director-01",
+    "accepted_at": "2027-02-21T10:00:00Z",
+    "evidence": ["signed-acceptance-record:v1"],
+    "notes": "All mandatory acceptance criteria were verified."
+  },
+  "decision": {
+    "status": "PENDING"
+  }
+}
