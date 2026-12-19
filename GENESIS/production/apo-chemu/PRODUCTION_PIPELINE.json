@@ -383,6 +383,6 @@
     ],
     "gates_authority": "G0-G7_UNCHANGED",
     "trace_status": "SCENARIO_INTERPRETATION_NOT_NEW_APPROVAL",
-    "event_ledger": "GENESIS_EVENT_LEDGER.v1.0.jsonl"
+    "event_ledger": "GENESIS_EVENT_LEDGER.v1.1.jsonl"
   }
 }
