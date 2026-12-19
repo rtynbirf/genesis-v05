@@ -24,6 +24,7 @@
 """
 import argparse
 import json
+import hashlib
 import math
 import os
 import subprocess
@@ -1150,8 +1151,33 @@ def run_qc():
                         "-af", "loudnorm=I=-16:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"],
                        capture_output=True, text=True)
     js = r.stderr[r.stderr.rindex("{"):].strip()
-    (qc / "loudness_report.json").write_text(js)
-    print("[qc] loudness:", js.replace("\n", " ")[:200])
+    measured = json.loads(js)
+    final_wav = REL / "ep001_final_mix_v1.wav"
+    digest = hashlib.sha256(final_wav.read_bytes()).hexdigest()
+    report = {
+        "schema": "ep001-final-audio-loudness-report-v2",
+        "measurement_source": "post-limiter final WAV; ffmpeg loudnorm analysis input_* fields",
+        "measured_file": str(final_wav.relative_to(REPO)),
+        "measured_file_sha256": digest,
+        "sample_rate_hz": SR,
+        "channels": 1,
+        "measured_integrated_lufs": float(measured["input_i"]),
+        "measured_true_peak_dbtp": float(measured["input_tp"]),
+        "measured_lra_lu": float(measured["input_lra"]),
+        "measured_threshold_lufs": float(measured["input_thresh"]),
+        "loudnorm_predicted_output": {
+            "integrated_lufs": float(measured["output_i"]),
+            "true_peak_dbtp": float(measured["output_tp"]),
+            "lra_lu": float(measured["output_lra"]),
+            "threshold_lufs": float(measured["output_thresh"]),
+            "target_offset_db": float(measured["target_offset"]),
+        },
+        "normalization_type": measured.get("normalization_type"),
+        "raw_ffmpeg_report": measured,
+    }
+    (qc / "loudness_report.json").write_text(
+        json.dumps(report, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    print("[qc] post-limiter loudness:", json.dumps(report, ensure_ascii=False)[:240])
     wv = load_wav(REL / "ep001_final_mix_v1.wav")
     win = SR * 2
     silent = []
