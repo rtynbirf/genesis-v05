@@ -1,0 +1,84 @@
+import unittest
+
+from GENESIS.production.engine.production_queue import (
+    Evidence, ProductionQueue, Status, WorkItem,
+)
+
+
+def proof(name="artifact.json", result="passed"):
+    return Evidence(name, "a" * 64, result, "deadbeef")
+
+
+class ProductionQueueTests(unittest.TestCase):
+    def test_dependency_unlocks_only_after_acceptance(self):
+        queue = ProductionQueue([
+            WorkItem("A", 1, "Project brief", "WP01"),
+            WorkItem("B", 2, "Research", "WP01", dependencies=("A",)),
+        ])
+        self.assertEqual(queue.items["A"].status, Status.READY)
+        self.assertEqual(queue.items["B"].status, Status.NOT_STARTED)
+        queue.start("A")
+        queue.submit("A", [proof()])
+        unlocked = queue.accept("A", reviewer="qa-agent")
+        self.assertEqual(unlocked, ["B"])
+        self.assertEqual(queue.items["B"].status, Status.READY)
+
+    def test_imported_items_activate_only_after_explicit_dag_configuration(self):
+        queue = ProductionQueue([
+            WorkItem("A", 1, "Project brief", "WP01", schedule_enabled=False),
+            WorkItem("B", 2, "Research", "WP01", schedule_enabled=False),
+        ])
+        self.assertEqual(queue.items["A"].status, Status.NOT_STARTED)
+        self.assertEqual(queue.configure_dependencies("A", []), ["A"])
+        self.assertEqual(queue.items["A"].status, Status.READY)
+        self.assertEqual(queue.configure_dependencies("B", ["A"]), [])
+        self.assertEqual(queue.items["B"].status, Status.NOT_STARTED)
+
+    def test_dependency_configuration_rolls_back_cycles(self):
+        queue = ProductionQueue([
+            WorkItem("A", 1, "A", "WP01", schedule_enabled=False),
+            WorkItem("B", 2, "B", "WP01", schedule_enabled=False),
+        ])
+        queue.configure_dependencies("A", ["B"])
+        with self.assertRaisesRegex(ValueError, "cycle"):
+            queue.configure_dependencies("B", ["A"])
+        self.assertEqual(queue.items["B"].dependencies, ())
+        self.assertFalse(queue.items["B"].schedule_enabled)
+
+    def test_failed_or_unrun_tests_cannot_be_accepted(self):
+        queue = ProductionQueue([WorkItem("A", 1, "Brief", "WP01")])
+        queue.start("A")
+        queue.submit("A", [proof(result="not_run")])
+        self.assertEqual(queue.items["A"].status, Status.NEEDS_REVISION)
+        with self.assertRaises(ValueError):
+            queue.accept("A", reviewer="qa-agent")
+
+    def test_retry_budget_blocks_after_limit(self):
+        queue = ProductionQueue([WorkItem("A", 1, "Brief", "WP01", retry_limit=1)])
+        queue.start("A")
+        self.assertEqual(queue.fail("A", "first failure"), Status.READY)
+        queue.start("A")
+        self.assertEqual(queue.fail("A", "second failure"), Status.BLOCKED_WITH_EVIDENCE)
+
+    def test_cycle_is_rejected(self):
+        with self.assertRaisesRegex(ValueError, "cycle"):
+            ProductionQueue([
+                WorkItem("A", 1, "A", "WP01", dependencies=("B",)),
+                WorkItem("B", 2, "B", "WP01", dependencies=("A",)),
+            ])
+
+    def test_evidence_digest_is_validated(self):
+        queue = ProductionQueue([WorkItem("A", 1, "Brief", "WP01")])
+        queue.start("A")
+        with self.assertRaisesRegex(ValueError, "sha256"):
+            queue.submit("A", [Evidence("x", "bad", "passed", "sha")])
+
+    def test_event_log_is_hash_chained(self):
+        queue = ProductionQueue([WorkItem("A", 1, "Brief", "WP01")])
+        queue.start("A")
+        self.assertTrue(queue.events.verify())
+        self.assertIn('"type":"ITEM_STARTED"', queue.events.export_jsonl())
+
+
+if __name__ == "__main__":
+    unittest.main()
