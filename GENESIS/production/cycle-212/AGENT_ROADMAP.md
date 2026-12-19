@@ -14,8 +14,8 @@ The source catalogue contains **1,585 items overall**. This work package is expl
 
 ## 2. Parallel work allocation
 
-| Work package | Owner role | Source range | Stage | Main deliverable | Task |
-|---|---|---:|---|---|---|
+| Work package | Owner role | Source range | Stage | Main deliverable | GitHub task | Task |
+|---|---|---:|---|---|---|---|
 | WP01 | Production architect | 001–030 | Project formation and production strategy | Project Charter + production-control contracts | [Issue #151](https://github.com/rtynbirf/genesis-v05/issues/151) |
 | WP02 | Research & rights analyst | 031–050 | Research and source material | Research Package + provenance/rights register | [Issue #152](https://github.com/rtynbirf/genesis-v05/issues/152) |
 | WP03 | Concept designer | 051–069 | Idea and concept | Concept Package + concept decision record | [Issue #153](https://github.com/rtynbirf/genesis-v05/issues/153) |
