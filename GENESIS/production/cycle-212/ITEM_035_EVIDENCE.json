@@ -10,13 +10,14 @@
   ],
   "entrypoint": "compile_comparative_works",
   "test_command": "python GENESIS/production/cycle-212/test_item_035.py",
-  "test_cases": 23,
+  "test_cases": 25,
   "execution_status": "PENDING_CI",
   "acceptance_status": "IMPLEMENTED_NOT_ACCEPTED",
   "notes": [
     "Comparative set is scoped and not exhaustive.",
     "Evidence references are source IDs; source authenticity is not independently checked.",
     "Criterion weights do not produce an objective similarity or success score.",
-    "Insights require validation before being treated as production decisions."
+    "Insights require validation before being treated as production decisions.",
+    "Assessment evidence must be declared in the corresponding work record; restricted sources cannot be used as assessment evidence."
   ]
 }
