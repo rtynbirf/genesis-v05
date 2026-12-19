@@ -98,10 +98,10 @@ def parse_source(path: Path) -> list[Step]:
         stage = (n - 1) // STAGE_SIZE + 1
         title = found[n]
         op = operation_for(title)
-        deps = [n - 1] if n > 1 else []
-        # Every stage starts only after the previous stage's last item is accepted.
-        if (n - 1) % STAGE_SIZE == 0 and n > 1:
-            deps = [n - 1, max(1, n - STAGE_SIZE)]
+        # Tasks inside one stage may run in parallel. Only the first task of a
+        # stage is gated by the previous stage's final acceptance; finer
+        # dependencies are supplied by the reviewed dependency overlay.
+        deps = [n - 1] if n > 1 and (n - 1) % STAGE_SIZE == 0 else []
         human = op == "HUMAN_GATE"
         slug = f"step-{n:03d}"
         steps.append(Step(
