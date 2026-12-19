@@ -96,3 +96,8 @@ Provisional candidate only: create engaging educational animation that helps a c
 ## 9. Status
 
 Designed and implemented as an initial deterministic validation module. CI result must be checked separately. No claim of production deployment.
+
+
+## Cross-cutting GENESIS Emergence Narrative interface
+
+ENA (GENESIS-EMERGENCE-NARRATIVE-001) treats the work as becoming and causal transformation, not a static catalog. This engine retains its own decision ownership and exchanges transformation context through the shared contract: initial conditions → trigger/difference → interaction → state transition → observable consequence → evidence. The twelve ENA verbs are non-linear operators, not a mandatory stage order. This interface does not transfer authority, infer fields, or alter existing approval/gate ownership. See GENESIS/architecture/GENESIS-EMERGENCE-NARRATIVE-001.md.
