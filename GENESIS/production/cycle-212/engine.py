@@ -22,7 +22,7 @@ from typing import Any
 
 SCHEMA_VERSION = "1.0.0"
 ENGINE_VERSION = "0.1.0"
-STAGE_SIZE = 30
+STAGE_RANGES = ((1, 30), (31, 50), (51, 69), (70, 98), (99, 125), (126, 149), (150, 170), (171, 212))
 
 
 @dataclass
@@ -52,6 +52,14 @@ STAGES = {
     7: "Режиссёрская концепция и визуальный язык",
     8: "Разработка персонажей",
 }
+
+
+def stage_for(source_number: int) -> int:
+    """Return the source-defined stage; never assume equal-sized stages."""
+    for stage_number, (first, last) in enumerate(STAGE_RANGES, start=1):
+        if first <= source_number <= last:
+            return stage_number
+    raise ValueError(f"Пункт {source_number} не входит в диапазоны этапов")
 
 
 def operation_for(title: str) -> str:
@@ -97,13 +105,13 @@ def parse_source(path: Path) -> list[Step]:
         raise ValueError(f"В исходном файле отсутствуют пункты: {missing}")
     steps = []
     for n in range(1, 213):
-        stage = (n - 1) // STAGE_SIZE + 1
+        stage = stage_for(n)
         title = found[n]
         op = operation_for(title)
-        # Tasks inside one stage may run in parallel. Only the first task of a
-        # stage is gated by the previous stage's final acceptance; finer
-        # dependencies are supplied by the reviewed dependency overlay.
-        deps = [n - 1] if n > 1 and (n - 1) % STAGE_SIZE == 0 else []
+        # Tasks inside one source stage may run in parallel. The first item
+        # in each later stage waits for the previous stage's final item.
+        stage_start = next(first for first, last in STAGE_RANGES if first <= n <= last)
+        deps = [stage_start - 1] if n == stage_start and stage_start > 1 else []
         human = op == "HUMAN_GATE"
         slug = f"step-{n:03d}"
         steps.append(Step(
