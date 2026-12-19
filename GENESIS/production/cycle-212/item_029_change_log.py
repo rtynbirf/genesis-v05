@@ -11,6 +11,7 @@ ITEM_ID="GEN-PROD-029"
 VERSION="1.0.0"
 EVENT_TYPES={"change_request","decision","approval","rejection","implementation","review","rollback","exception"}
 STATES={"proposed","approved","rejected","implemented","rolled_back","recorded"}
+IMPACT_AREAS={"scope","schedule","budget","resources","quality","risk","technical","creative","legal","delivery","security","operations","other"}
 EVENT_FIELDS={"event_id","sequence","event_type","subject_type","subject_id","summary","rationale",
  "actor_id","occurred_at","impact_areas","state","causal_parent_ids","supersedes_event_id",
  "evidence","approved_by","approved_at"}
@@ -80,6 +81,8 @@ def compile_change_ledger(brief:dict[str,Any])->dict[str,Any]:
         if supersedes is not None: supersedes=_text(supersedes,f"{label}.supersedes_event_id")
         areas=_ids(e.get("impact_areas"),f"{label}.impact_areas")
         if not areas: raise ValueError(f"{eid}.impact_areas не может быть пустым")
+        unknown_areas=sorted(set(areas)-IMPACT_AREAS)
+        if unknown_areas: raise ValueError(f"{eid}: неизвестные impact_areas {unknown_areas}")
         evidence=_ids(e.get("evidence"),f"{label}.evidence")
         if not evidence: missing.append(f"{eid}.evidence")
         approved_by=e.get("approved_by"); approved_at=e.get("approved_at")
@@ -106,6 +109,10 @@ def compile_change_ledger(brief:dict[str,Any])->dict[str,Any]:
         for parent_id in event["causal_parent_ids"]+([event["supersedes_event_id"]] if event["supersedes_event_id"] else []):
             if parent_id not in events: raise ValueError(f"{event['event_id']}: неизвестная ссылка {parent_id}")
             if events[parent_id]["sequence"]>=seq: raise ValueError(f"{event['event_id']}: ссылка должна вести к более раннему событию")
+        if event["supersedes_event_id"]:
+            prior=events[event["supersedes_event_id"]]
+            if (prior["subject_type"],prior["subject_id"])!=(event["subject_type"],event["subject_id"]):
+                raise ValueError(f"{event['event_id']}: supersedes должен ссылаться на то же subject")
         payload=dict(event)
         payload["previous_event_hash"]=hash_by_id.get(by_sequence[seq-1]["event_id"]) if seq>1 else None
         event_hash=_hash(payload)
