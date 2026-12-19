@@ -14,5 +14,5 @@ class Stage20Tests(unittest.TestCase):
         self.assertTrue(any(x.source_number==468 for x in validate_2d_assets(p)))
     def test_compliance_failure_blocks_approval(self):
         p=payload(); p["approval"]["approved"]=True; p["model_sheet_compliance"]["result"]="fail"
-        self.assertTrue(any(x.code=="COMPLIANCE_FAILED" for x in validate_2d_assets(p)))
+        self.assertTrue(any(x["code"]=="COMPLIANCE_FAILED" for x in validate_2d_assets(p)))
 if __name__=="__main__": unittest.main()
