@@ -37,12 +37,24 @@ class EngineTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             ENGINE.parse_source(self.source)
 
-    def test_parallelism_inside_stage_and_stage_gate(self):
+    def test_source_defined_stage_ranges(self):
         steps = ENGINE.parse_source(self.source)
+        boundaries = {1: (1, 30), 2: (31, 50), 3: (51, 69),
+                      4: (70, 98), 5: (99, 125), 6: (126, 149),
+                      7: (150, 170), 8: (171, 212)}
+        for stage, (first, last) in boundaries.items():
+            self.assertEqual(steps[first - 1].stage, stage)
+            self.assertEqual(steps[last - 1].stage, stage)
         self.assertEqual(steps[0].dependencies, [])
         self.assertEqual(steps[1].dependencies, [])
-        self.assertEqual(steps[30].dependencies, [30])
-        self.assertEqual(steps[31].dependencies, [])
+        self.assertEqual(steps[29].dependencies, [])
+        for start, previous_end in ((31, 30), (51, 50), (70, 69),
+                                    (99, 98), (126, 125), (150, 149),
+                                    (171, 170)):
+            self.assertEqual(steps[start - 1].dependencies, [previous_end])
+            self.assertEqual(steps[start].dependencies, [])
+        self.assertEqual(steps[210].dependencies, [])
+        self.assertEqual(steps[211].dependencies, [])
 
     def test_plan_never_marks_work_done(self):
         steps = ENGINE.parse_source(self.source)
