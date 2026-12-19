@@ -83,7 +83,15 @@ def run_stage(stage_number: int, payload: Mapping[str, Any], **upstream: str) ->
     if stage_number not in STAGE_MODULES:
         raise ValueError(f"Unknown sequential production stage: {stage_number}")
     module = import_module(f"GENESIS.production.stages.{STAGE_MODULES[stage_number]}")
-    return module.build_package(payload, **upstream)
+    if hasattr(module, "build_package"):
+        return module.build_package(payload, **upstream)
+    if stage_number == 1 and hasattr(module, "build_project_charter"):
+        return module.build_project_charter(payload, approvals=payload.get("_approvals"))
+    builders = [getattr(module, name) for name in dir(module)
+                if name.startswith("build_") and callable(getattr(module, name))]
+    if len(builders) != 1:
+        raise TypeError(f"Stage {stage_number} must expose build_package or one unambiguous build_* function")
+    return builders[0](payload)
 
 def run_cross_cutting_systems(payload: Mapping[str, Any], **upstream: str) -> dict[str, Any]:
     """Validate the lifecycle-wide WP17 systems; these are not a sequential stage."""
