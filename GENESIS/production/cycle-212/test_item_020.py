@@ -95,6 +95,32 @@ class TeamRosterTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             MODULE.compile_team_roster(data)
 
+    def test_responsibility_and_skill_order_is_preserved(self):
+        data = brief()
+        data["members"][0]["responsibilities"] = ["Approve", "Schedule", "Approve"]
+        data["members"][0]["skills"] = ["Story", "Budget", "Story"]
+        result = MODULE.compile_team_roster(data)
+        producer = next(x for x in result["members"] if x["member_id"] == "P-001")
+        self.assertEqual(producer["responsibilities"], ["Approve", "Schedule"])
+        self.assertEqual(producer["skills"], ["Story", "Budget"])
+
+    def test_malformed_responsibilities_rejected(self):
+        data = brief()
+        data["members"][0]["responsibilities"] = "not-a-list"
+        with self.assertRaises(ValueError):
+            MODULE.compile_team_roster(data)
+
+    def test_unknown_member_field_rejected(self):
+        data = brief()
+        data["members"][0]["unverified_capacity"] = 100
+        with self.assertRaises(ValueError):
+            MODULE.compile_team_roster(data)
+
+    def test_team_reviewed_must_be_boolean(self):
+        data = brief(team_reviewed="true")
+        with self.assertRaises(ValueError):
+            MODULE.compile_team_roster(data)
+
     def test_deterministic_hash_and_sort(self):
         data = brief()
         first = MODULE.compile_team_roster(data)
