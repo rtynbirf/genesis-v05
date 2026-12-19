@@ -13,6 +13,8 @@ from emergence_event_graph import EmergenceEventGraph, GenesisEvent
 from artifact_registry import ArtifactRegistry
 from dependency_planner import DependencyPlanner
 from process_state_machine import ProcessStateMachine
+from orchestrator import Orchestrator
+from execution_handlers import handlers_for_plan
 
 
 def graph_prefix_digest(graph, event_count):
@@ -45,6 +47,11 @@ def main():
     sub.add_parser("list-artifacts")
     plan = sub.add_parser("plan")
     plan.add_argument("--input", default="-")
+    execute = sub.add_parser("execute")
+    execute.add_argument("--input", required=True, help="JSON executable plan")
+    execute.add_argument("--workspace", required=True)
+    execute.add_argument("--report", required=True)
+    execute.add_argument("--max-workers", type=int, default=4)
     transition = sub.add_parser("transition")
     transition.add_argument("--process-id", required=True)
     transition.add_argument("--to-state", required=True)
@@ -59,7 +66,18 @@ def main():
     args = parser.parse_args()
     ledger = Path(args.ledger)
     try:
-        if args.command == "plan":
+        if args.command == "execute":
+            plan_data = json.loads(Path(args.input).read_text(encoding="utf-8"))
+            handlers = handlers_for_plan(plan_data, args.workspace)
+            report = Orchestrator(handlers, max_workers=args.max_workers).execute(plan_data)
+            report_path = Path(args.report)
+            report_path.parent.mkdir(parents=True, exist_ok=True)
+            report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+            print(json.dumps({"report": str(report_path), "execution_state": report["execution_state"],
+                              "completed_operation_ids": report["completed_operation_ids"],
+                              "acceptance_claim": "NONE"}, ensure_ascii=False))
+            return 0 if report["execution_state"] == "COMPLETED" else 2
+        elif args.command == "plan":
             raw = sys.stdin.read() if args.input == "-" else Path(args.input).read_text(encoding="utf-8")
             data = json.loads(raw)
             result = DependencyPlanner(data["operations"]).plan(
