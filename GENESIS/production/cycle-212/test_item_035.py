@@ -16,72 +16,72 @@ def brief(**kw):
 
 class ComparativeWorksTests(unittest.TestCase):
  def test_complete_comparison_is_open_while_insight_proposed(self): self.assertEqual(M.compile_comparative_study(brief())["status"],"OPEN_COMPARISON")
- def test_review_missing_needs_input(self): self.assertEqual(M.compile_comparative_works(brief(comparison_reviewed=False))["status"],"NEEDS_INPUT")
- def test_no_work_needs_input(self): self.assertEqual(M.compile_comparative_works(brief(works=[]))["status"],"NEEDS_INPUT")
+ def test_review_missing_needs_input(self): self.assertEqual(M.compile_comparative_study(brief(comparison_reviewed=False))["status"],"NEEDS_INPUT")
+ def test_no_work_needs_input(self): self.assertEqual(M.compile_comparative_study(brief(works=[]))["status"],"NEEDS_INPUT")
  def test_duplicate_work_rejected(self):
   d=brief();d["works"].append(dict(d["works"][0]))
-  with self.assertRaises(ValueError):M.compile_comparative_works(d)
+  with self.assertRaises(ValueError):M.compile_comparative_study(d)
  def test_invalid_medium_rejected(self):
   d=brief();d["works"][0]["medium"]="telepathy"
-  with self.assertRaises(ValueError):M.compile_comparative_works(d)
+  with self.assertRaises(ValueError):M.compile_comparative_study(d)
  def test_work_requires_declared_available_source(self):
   d=brief();d["works"][0]["source_ids"]=["missing"]
-  with self.assertRaises(ValueError):M.compile_comparative_works(d)
+  with self.assertRaises(ValueError):M.compile_comparative_study(d)
  def test_unavailable_source_cannot_back_work(self):
   d=brief();d["sources"][0]["access_status"]="unavailable"
-  with self.assertRaises(ValueError):M.compile_comparative_works(d)
+  with self.assertRaises(ValueError):M.compile_comparative_study(d)
  def test_duplicate_criterion_rejected(self):
   d=brief();d["criteria"].append(dict(d["criteria"][0]))
-  with self.assertRaises(ValueError):M.compile_comparative_works(d)
+  with self.assertRaises(ValueError):M.compile_comparative_study(d)
  def test_negative_weight_rejected(self):
   d=brief();d["criteria"][0]["weight"]=-1
-  with self.assertRaises(ValueError):M.compile_comparative_works(d)
+  with self.assertRaises(ValueError):M.compile_comparative_study(d)
  def test_infinite_weight_rejected(self):
   d=brief();d["criteria"][0]["weight"]=float("inf")
-  with self.assertRaises(ValueError):M.compile_comparative_works(d)
+  with self.assertRaises(ValueError):M.compile_comparative_study(d)
  def test_unknown_work_in_assessment_rejected(self):
   d=brief();d["assessments"][0]["work_id"]="missing"
-  with self.assertRaises(ValueError):M.compile_comparative_works(d)
+  with self.assertRaises(ValueError):M.compile_comparative_study(d)
  def test_assessment_evidence_must_be_declared_for_work(self):
   d=brief();d["sources"].append({"source_id":"SRC-02","title":"Other source","source_type":"analysis","creator":"Analyst","reference":"https://example.org/other","access_status":"available","method":"Desk review","scope":"Other title","limitations":["Limited scope"]})
   d["assessments"][0]["evidence_ids"]=["SRC-02"]
-  with self.assertRaises(ValueError):M.compile_comparative_works(d)
+  with self.assertRaises(ValueError):M.compile_comparative_study(d)
  def test_restricted_source_cannot_support_assessment(self):
   d=brief();d["sources"][0]["access_status"]="restricted"
   d["assessments"][0]["evidence_ids"]=["SRC-01"]
-  with self.assertRaises(ValueError):M.compile_comparative_works(d)
+  with self.assertRaises(ValueError):M.compile_comparative_study(d)
  def test_unknown_criterion_in_assessment_rejected(self):
   d=brief();d["assessments"][0]["criterion_id"]="missing"
-  with self.assertRaises(ValueError):M.compile_comparative_works(d)
+  with self.assertRaises(ValueError):M.compile_comparative_study(d)
  def test_fact_requires_evidence(self):
   d=brief();d["assessments"][0]["evidence_ids"]=[]
-  with self.assertRaises(ValueError):M.compile_comparative_works(d)
+  with self.assertRaises(ValueError):M.compile_comparative_study(d)
  def test_unknown_assessment_cannot_claim_evidence(self):
   d=brief();d["assessments"][0]["assessment_type"]="unknown"
-  with self.assertRaises(ValueError):M.compile_comparative_works(d)
+  with self.assertRaises(ValueError):M.compile_comparative_study(d)
  def test_insight_evidence_must_match_selected_assessment(self):
   d=brief();d["insights"][0]["evidence_ids"]=["missing"]
-  with self.assertRaises(ValueError):M.compile_comparative_works(d)
+  with self.assertRaises(ValueError):M.compile_comparative_study(d)
  def test_validated_insight_requires_evidence(self):
   d=brief();d["insights"][0]["status"]="validated";d["insights"][0]["evidence_ids"]=[]
-  with self.assertRaises(ValueError):M.compile_comparative_works(d)
+  with self.assertRaises(ValueError):M.compile_comparative_study(d)
  def test_unknown_insight_work_rejected(self):
   d=brief();d["insights"][0]["work_ids"]=["missing"]
-  with self.assertRaises(ValueError):M.compile_comparative_works(d)
+  with self.assertRaises(ValueError):M.compile_comparative_study(d)
  def test_open_question_blocks_readiness(self):
   d=brief();d["insights"][0]["status"]="validated";d["open_questions"]=["Compare a second title."]
-  self.assertEqual(M.compile_comparative_works(d)["status"],"OPEN_COMPARISON")
+  self.assertEqual(M.compile_comparative_study(d)["status"],"OPEN_COMPARISON")
  def test_ready_after_validated_insight(self):
   d=brief();d["insights"][0]["status"]="validated"
-  self.assertEqual(M.compile_comparative_works(d)["status"],"READY_FOR_APPROVAL")
+  self.assertEqual(M.compile_comparative_study(d)["status"],"READY_FOR_APPROVAL")
  def test_human_approval_locks_ready_comparison(self):
   d=brief();d["insights"][0]["status"]="validated";d["decision"]={"status":"APPROVED","approved_by":"producer-01","approved_at":"2026-12-20"}
-  self.assertEqual(M.compile_comparative_works(d)["status"],"LOCKED")
+  self.assertEqual(M.compile_comparative_study(d)["status"],"LOCKED")
  def test_cannot_approve_open_comparison(self):
   d=brief();d["decision"]={"status":"APPROVED","approved_by":"producer-01","approved_at":"2026-12-20"}
-  with self.assertRaises(ValueError):M.compile_comparative_works(d)
- def test_deterministic_digest(self): self.assertEqual(M.compile_comparative_works(brief())["comparison_sha256"],M.compile_comparative_works(brief())["comparison_sha256"])
+  with self.assertRaises(ValueError):M.compile_comparative_study(d)
+ def test_deterministic_digest(self): self.assertEqual(M.compile_comparative_study(brief())["comparison_sha256"],M.compile_comparative_study(brief())["comparison_sha256"])
  def test_duplicate_team_member_rejected(self):
   d=brief();d["team_member_ids"].append("researcher-01")
-  with self.assertRaises(ValueError):M.compile_comparative_works(d)
+  with self.assertRaises(ValueError):M.compile_comparative_study(d)
 if __name__=="__main__":unittest.main()
