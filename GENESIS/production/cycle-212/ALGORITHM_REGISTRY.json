@@ -1050,6 +1050,37 @@
         "GEN-PROD-039"
       ],
       "next_item": 42
+    },
+    "42": {
+      "item_id": "GEN-PROD-042",
+      "source_title": "Изучение анатомии и биомеханики, если необходимо",
+      "module": "item_042_anatomy_biomechanics.py",
+      "entrypoint": "compile_anatomy_research",
+      "specification": "ITEM_042_SPEC.md",
+      "tests": "test_item_042.py",
+      "example": "examples/item_042_anatomy_biomechanics.json",
+      "evidence_manifest": "ITEM_042_EVIDENCE.json",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "GEN-PROD-041 Motion and Behaviour Research Dossier",
+        "GEN-PROD-039 Visual Reference Library",
+        "team roster",
+        "anatomical, structural, biomechanical and scientific source records"
+      ],
+      "outputs": [
+        "Anatomy and Biomechanics Research Dossier",
+        "source-linked anatomical profiles",
+        "joint/kinematic and range-of-motion records",
+        "biomechanical constraints and variation factors",
+        "evidence/confidence classification",
+        "anatomy_research_sha256"
+      ],
+      "depends_on": [
+        "GEN-PROD-020",
+        "GEN-PROD-039",
+        "GEN-PROD-041"
+      ],
+      "next_item": 43
     }
   },
   "execution_policy": {
