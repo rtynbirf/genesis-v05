@@ -17,5 +17,5 @@ class Stage23Tests(unittest.TestCase):
   self.assertTrue(any(x.source_number==548 for x in validate_rig(p)))
  def test_extreme_pose_failure_blocks_approval(self):
   p=payload(); p["approval"]["approved"]=True; p["extreme_pose_tests"]["result"]="fail"
-  self.assertTrue(any(x.code=="INVALID" or x.code=="TEST_GATE_FAILED" for x in validate_rig(p)))
+  self.assertTrue(any(x["code"]=="INVALID" or x["code"]=="TEST_GATE_FAILED" for x in validate_rig(p)))
 if __name__=="__main__": unittest.main()
