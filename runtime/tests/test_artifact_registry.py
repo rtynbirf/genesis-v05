@@ -71,7 +71,7 @@ class ArtifactRegistryTests(unittest.TestCase):
             verified = subprocess.run(common + ["verify-artifact", "--id", "scene"],
                                       capture_output=True, text=True)
             self.assertEqual(verified.returncode, 0, verified.stderr)
-            self.assertTrue(json.loads(verified.stdout)["event_link_valid"])
+            self.assertTrue(json.loads(verified.stdout)["event_link_valid"])\n            self.assertTrue(json.loads(verified.stdout)["event_graph_sha256_valid"])\n            # Keep the event ID but mutate its context: the pinned graph commitment must fail.\n            changed = dict(event, context="changed after artifact registration")\n            event_ledger.write_text(json.dumps(changed) + "\\n", encoding="utf-8")\n            rejected = subprocess.run(common + ["verify-artifact", "--id", "scene"],\n                                      capture_output=True, text=True)\n            self.assertEqual(rejected.returncode, 2)\n            self.assertFalse(json.loads(rejected.stdout)["event_graph_sha256_valid"])
 
     def test_multiple_records_are_valid_jsonl(self):
         with tempfile.TemporaryDirectory() as directory:
