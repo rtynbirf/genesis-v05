@@ -4,8 +4,9 @@
 
 This is an executable orchestration layer, not a status-report generator.
 It never marks work complete merely because a task was planned. A step becomes
-DONE only after its declared outputs exist and pass validation. Human approval
-steps require an explicit signed approval record.
+DONE only after evidence binds the exact source, validated outputs and hashes.
+Human approval is recorded as an explicit attestation; this engine does not
+cryptographically authenticate the approver.
 """
 from __future__ import annotations
 
@@ -22,7 +23,6 @@ from typing import Any
 SCHEMA_VERSION = "1.0.0"
 ENGINE_VERSION = "0.1.0"
 STAGE_SIZE = 30
-APPROVAL_WORDS = ("утверждение", "утверждение", "приёмка", "согласование")
 
 
 @dataclass
@@ -89,6 +89,8 @@ def parse_source(path: Path) -> list[Step]:
         if m:
             n, title = int(m.group(1)), m.group(2).strip()
             if 1 <= n <= 212:
+                if n in found:
+                    raise ValueError(f"Повторный ID пункта {n}")
                 found[n] = title
     missing = sorted(set(range(1, 213)) - set(found))
     if missing:
@@ -194,20 +196,67 @@ def record_evidence(step_id: int, evidence_path: Path, state_path: Path,
     for dep in step.dependencies:
         if state["steps"].get(str(dep), {}).get("status") != "DONE":
             raise ValueError(f"Нельзя закрыть {step_id}: зависимость {dep} не DONE")
-    if not evidence_path.exists():
+    if not evidence_path.is_file():
         raise FileNotFoundError(evidence_path)
+
+    evidence = json.loads(evidence_path.read_text(encoding="utf-8"))
+    if not isinstance(evidence, dict):
+        raise ValueError("Evidence должен быть JSON-объектом")
+    source_sha = digest(source_path)
+    if evidence.get("source_sha256") != source_sha:
+        raise ValueError("Evidence относится к другой версии исходного списка")
+    validation = evidence.get("validation")
+    if not isinstance(validation, dict) or validation.get("status") != "PASS":
+        raise ValueError("Для DONE требуется validation.status=PASS")
+    outputs = evidence.get("outputs")
+    if not isinstance(outputs, list) or not outputs:
+        raise ValueError("Для DONE требуется непустой список проверяемых outputs")
+
+    # Output paths are relative to the evidence file and may not escape its directory.
+    evidence_root = evidence_path.resolve().parent
+    verified_outputs = []
+    for item in outputs:
+        if not isinstance(item, dict):
+            raise ValueError("Каждый output должен быть JSON-объектом")
+        raw_path, expected_sha = item.get("path"), item.get("sha256")
+        if not isinstance(raw_path, str) or not raw_path or not isinstance(expected_sha, str):
+            raise ValueError("Каждый output требует path и sha256")
+        candidate = Path(raw_path)
+        if candidate.is_absolute():
+            raise ValueError("Абсолютные пути outputs запрещены")
+        output_path = (evidence_root / candidate).resolve()
+        try:
+            output_path.relative_to(evidence_root)
+        except ValueError:
+            raise ValueError(f"Output выходит за каталог evidence: {raw_path}")
+        if not output_path.is_file():
+            raise FileNotFoundError(output_path)
+        actual_sha = digest(output_path)
+        if actual_sha != expected_sha:
+            raise ValueError(f"SHA-256 output не совпадает: {raw_path}")
+        verified_outputs.append({"path": raw_path, "sha256": actual_sha})
+
     proof = {"path": str(evidence_path), "sha256": digest(evidence_path),
-             "recorded_at": utcnow()}
-    # A human gate needs an explicit JSON approval object.
+             "source_sha256": source_sha, "outputs": verified_outputs,
+             "validation": validation, "recorded_at": utcnow()}
+    # This is an auditable human attestation, not a cryptographic signature.
     if step.requires_human:
-        approval = json.loads(evidence_path.read_text(encoding="utf-8"))
-        if approval.get("decision") != "APPROVED" or not approval.get("approved_by"):
-            raise ValueError("Для HUMAN_GATE требуется decision=APPROVED и approved_by")
-        proof["approval"] = approval
+        approval = evidence.get("approval")
+        if not isinstance(approval, dict):
+            raise ValueError("Для HUMAN_GATE требуется approval attestation")
+        required = ("approved_by", "approved_at", "scope")
+        if approval.get("decision") != "APPROVED" or any(
+                not isinstance(approval.get(key), str) or not approval[key].strip()
+                for key in required):
+            raise ValueError("Для HUMAN_GATE нужны decision=APPROVED, approved_by, approved_at и scope")
+        proof["approval_attestation"] = approval
     state["steps"][str(step_id)] = {"status": "DONE", "evidence": [proof],
                                       "updated_at": utcnow()}
     state["events"].append({"event": "STEP_ACCEPTED", "step_id": step_id,
-                            "evidence_sha256": proof["sha256"], "at": utcnow()})
+                            "evidence_sha256": proof["sha256"],
+                            "source_sha256": source_sha,
+                            "output_sha256": [x["sha256"] for x in verified_outputs],
+                            "at": utcnow()})
     save_state(state_path, state)
     return state["steps"][str(step_id)]
 
