@@ -915,6 +915,40 @@
         "GEN-PROD-036"
       ],
       "next_item": 38
+    },
+    "38": {
+      "item_id": "GEN-PROD-038",
+      "source_title": "Анализ современных технологий производства",
+      "module": "item_038_technology_assessment.py",
+      "entrypoint": "compile_technology_assessment",
+      "specification": "ITEM_038_SPEC.md",
+      "tests": "test_item_038.py",
+      "example": "examples/item_038_technology_assessment.json",
+      "evidence_manifest": "ITEM_038_EVIDENCE.json",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "GEN-PROD-014 Technical Profile",
+        "GEN-PROD-015 Production Method",
+        "GEN-PROD-018 Resource Envelope",
+        "GEN-PROD-031 Theme Research Dossier",
+        "team roster",
+        "production context, technology candidates and evidence"
+      ],
+      "outputs": [
+        "Technology Assessment Dossier",
+        "technology maturity and capability register",
+        "integration, cost, performance and quality assessment",
+        "risks, limitations and recommendations",
+        "technology_assessment_sha256"
+      ],
+      "depends_on": [
+        "GEN-PROD-014",
+        "GEN-PROD-015",
+        "GEN-PROD-018",
+        "GEN-PROD-020",
+        "GEN-PROD-031"
+      ],
+      "next_item": 39
     }
   },
   "execution_policy": {
