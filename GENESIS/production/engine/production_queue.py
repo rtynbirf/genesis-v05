@@ -163,6 +163,30 @@ class ProductionQueue:
                 self.events.append("ITEM_READY", item.id, {"dependencies": list(item.dependencies)})
         return ready
 
+    def configure_dependencies(self, item_id: str, dependencies: Iterable[str]) -> list[str]:
+        """Install an explicit DAG contract and enable scheduling for one item."""
+        item = self._item(item_id)
+        proposed = tuple(dict.fromkeys(dependencies))
+        missing = set(proposed) - self.items.keys()
+        if missing:
+            raise ValueError(f"{item_id}: unknown dependencies: {sorted(missing)}")
+        if item_id in proposed:
+            raise ValueError(f"{item_id}: self-dependency")
+        previous_dependencies = item.dependencies
+        previous_enabled = item.schedule_enabled
+        item.dependencies = proposed
+        item.schedule_enabled = True
+        try:
+            self._assert_acyclic()
+        except ValueError:
+            item.dependencies = previous_dependencies
+            item.schedule_enabled = previous_enabled
+            raise
+        self.events.append("DEPENDENCIES_CONFIGURED", item_id, {
+            "dependencies": list(proposed),
+        })
+        return self.refresh_ready()
+
     def start(self, item_id: str) -> None:
         item = self._item(item_id)
         if item.status != Status.READY:
