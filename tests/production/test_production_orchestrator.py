@@ -9,6 +9,11 @@ class ProductionOrchestratorTests(unittest.TestCase):
   self.assertEqual(result["artifact_type"],"GENESIS_PROJECT_CHARTER")
   self.assertEqual(result["status"],"NEEDS_INPUT")
   self.assertEqual(len(result["validation_issues"]),30)
+ def test_stage_specific_upstream_evidence_is_mandatory(self):
+  with self.assertRaisesRegex(ValueError,"charter_sha256"):
+   run_stage(2,{})
+  result=run_stage(2,{},charter_sha256="a"*64)
+  self.assertEqual(result["status"],"NEEDS_INPUT")
  def test_pipeline_reports_missing_stages(self):
   result=run_pipeline({})
   self.assertEqual(result["missing_stages"],list(range(1,72)))
