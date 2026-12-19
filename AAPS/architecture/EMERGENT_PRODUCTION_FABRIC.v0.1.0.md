@@ -211,3 +211,10 @@ The pilot succeeds only if the selected route produces an accepted result, the e
 6. Run two competing routes through the same real animated-scene pilot.
 7. Compare measured results; retain, adapt or reject components by evidence.
 8. Only then authorize bounded runtime integration through owner decisions and append-only ADRs.
+
+
+## 13. GENESIS Emergence Narrative
+
+The GENESIS Emergence Narrative Architecture (ENA) is a semantic capability available to any task-graph node, not a new AAPS cycle or mandatory phase. It treats GENESIS as a process of birth, emergence and becoming. Its twelve action operators—emerge, differentiate, interact, change, recur, discover patterns, order, test, generalize, transmit, restructure and generate anew—are non-linear and may run in parallel. Narrative work is represented as causal transformation with evidence, not as a static catalog.
+
+The additive registry lens is AAPS/source/emergence_narrative_registry_overlay.v0.1.0.json. It resolves all 1,585 source positions through stage/cross-cutting ranges while preserving original wording and UNASSESSED state. ENA validator and tests live under GENESIS/wtie/. This is a semantic overlay, not adoption of source positions or a new execution authority.
