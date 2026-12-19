@@ -1,0 +1,50 @@
+{
+  "project_id": "DEMO-RIGHTS-045",
+  "note": "Synthetic placeholder records only; no legal conclusion or real rights clearance.",
+  "team_member_ids": [
+    "PROD-1",
+    "LEGAL-1"
+  ],
+  "materials": [
+    {
+      "id": "MAT-1",
+      "asset_type": "image",
+      "title": "Project-owned concept image",
+      "creator": "Artist A",
+      "source_url": "https://example.invalid/material",
+      "rights_holder": "Project owner",
+      "rights_status": "confirmed_owned",
+      "intended_use": "production",
+      "permitted_uses": [
+        "production",
+        "internal_reference"
+      ],
+      "reviewer_id": "LEGAL-1",
+      "limitations": "Fictional example; not legal evidence.",
+      "evidence_ids": [
+        "EV-1"
+      ],
+      "modification_allowed": true,
+      "commercial_use_allowed": true,
+      "territories": [
+        "worldwide"
+      ],
+      "expiry_date": "2099-12-31"
+    }
+  ],
+  "rights_evidence": [
+    {
+      "id": "EV-1",
+      "material_id": "MAT-1",
+      "evidence_type": "assignment",
+      "reference": "DOC-DEMO-1",
+      "issuer_or_source": "Project owner",
+      "checked_by": "LEGAL-1",
+      "checked_on": "2026-01-01",
+      "limitations": "Synthetic evidence placeholder; no actual document supplied."
+    }
+  ],
+  "decision": {
+    "requested": false
+  }
+}
