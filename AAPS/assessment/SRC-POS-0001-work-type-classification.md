@@ -75,7 +75,7 @@ This verifies the current integration branch's workflow jobs, not production rel
 2. Keep the six classification facets independent: work form, purpose, narrative, medium, distribution and deliverables.
 3. Preserve unsupported/unknown facts as UNKNOWN; do not infer medium, runtime, season count or approval.
 4. Keep evidence references resolvable and traceable to repository artifacts.
-5. Demonstrate downstream routing from the WTIE proposal to the actual production graph without silently changing gate states or sign-offs.
+5. Production-validator integration already exists: it imports canonical WTIE v1.0, recomputes the project profile and checks the expected classification and proposal state. The remaining gap is explicit regression coverage that WTIE production branches correspond to the live production graph without mutating gate statuses or sign-offs. A new test for this boundary has been committed; its CI result is pending.
 6. Keep the project profile at `PROPOSAL_NOT_APPROVED` until a valid decision record exists.
 
-The first three CI workflows above are green. Criterion 5 is not yet demonstrated by the present tests, and the registry remains `UNASSESSED`.
+The three preceding CI workflows are green. The additional production-graph routing regression is committed and awaits its own CI result. The registry remains `UNASSESSED`.
