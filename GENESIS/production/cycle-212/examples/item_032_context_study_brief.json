@@ -1,0 +1,76 @@
+{
+  "project_id": "GENESIS-PILOT-001",
+  "topic": "The cultural context of public libraries",
+  "context_brief_reviewed": true,
+  "team_member_ids": ["researcher-01", "producer-01"],
+  "context_questions": [
+    {
+      "question_id": "CQ-001",
+      "question": "Which historical and cultural developments shaped public libraries?",
+      "owner_id": "researcher-01",
+      "status": "answered"
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "SRC-001",
+      "title": "Illustrative Library History",
+      "source_type": "book",
+      "access_status": "available",
+      "url": "https://example.org/library",
+      "accessed_at": "2026-12-20T12:00:00Z",
+      "notes": "Illustrative metadata only; existence and contents are not verified."
+    }
+  ],
+  "context_nodes": [
+    {
+      "node_id": "N-001",
+      "label": "Public library movement",
+      "node_type": "movement",
+      "description": "A broad movement supporting public access to collections.",
+      "time_start": "c. 19th century",
+      "time_end": null,
+      "geography": "Europe and North America",
+      "source_ids": ["SRC-001"],
+      "certainty": "probable",
+      "limitations": ["Regional development varied."]
+    },
+    {
+      "node_id": "N-002",
+      "label": "Public education",
+      "node_type": "cultural_practice",
+      "description": "Expansion of public education and literacy.",
+      "time_start": "1800",
+      "time_end": "1900",
+      "geography": "Multiple regions",
+      "source_ids": ["SRC-001"],
+      "certainty": "established",
+      "limitations": ["Period boundaries are simplified."]
+    }
+  ],
+  "context_edges": [
+    {
+      "edge_id": "E-001",
+      "from_node_id": "N-002",
+      "relation": "influenced",
+      "to_node_id": "N-001",
+      "source_ids": ["SRC-001"],
+      "temporal_qualification": "19th century; influence is attributed by the cited source",
+      "certainty": "probable"
+    }
+  ],
+  "synthesis": {
+    "context_themes": [
+      {
+        "theme_id": "T-001",
+        "label": "Education and access",
+        "node_ids": ["N-001", "N-002"],
+        "edge_ids": ["E-001"]
+      }
+    ],
+    "unresolved_issues": ["Regional chronology requires additional sources."],
+    "relevance_to_work": ["Provides historical grounding for a story about public knowledge."],
+    "further_questions": ["How did local institutions differ?"]
+  },
+  "decision": {"status": "PENDING"}
+}
