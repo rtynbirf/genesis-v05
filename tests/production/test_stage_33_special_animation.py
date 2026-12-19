@@ -11,5 +11,5 @@ class Stage33Tests(unittest.TestCase):
  def test_missing_water_animation(self):
   p=payload(); p.pop("water_animation"); self.assertTrue(any(x.source_number==752 for x in validate(p)))
  def test_failed_interaction_blocks_approval(self):
-  p=payload(); p["special_animation_approval"]["approved"]=True; p["character_special_element_interaction_review"]["result"]="fail"; self.assertTrue(any(x.code=="INVALID" or x.code=="INTERACTION_GATE_FAILED" for x in validate(p)))
+  p=payload(); p["special_animation_approval"]["approved"]=True; p["character_special_element_interaction_review"]["result"]="fail"; self.assertTrue(any(x["code"]=="INVALID" or x["code"]=="INTERACTION_GATE_FAILED" for x in validate(p)))
 if __name__=="__main__": unittest.main()
