@@ -82,7 +82,7 @@ def compile_quality_system(brief:dict[str,Any])->dict[str,Any]:
         mandatory=c.get("mandatory"); evidence_required=c.get("evidence_required")
         if not isinstance(mandatory,bool) or not isinstance(evidence_required,bool):
             raise ValueError(f"{cid}: mandatory и evidence_required должны быть boolean")
-        evidence=_ids(c.get("evidence",f),f"{label}.evidence") if False else _ids(c.get("evidence",[]),f"{label}.evidence")
+        evidence=_ids(c.get("evidence",[]),f"{label}.evidence")
         if not evidence: missing.append(f"{cid}.evidence")
         criteria[cid]={"criterion_id":cid,"domain":domain,"description":_text(c.get("description"),f"{label}.description"),
             "verification_method":_text(c.get("verification_method"),f"{label}.verification_method"),
