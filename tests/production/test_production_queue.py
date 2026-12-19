@@ -73,6 +73,39 @@ class ProductionQueueTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "sha256"):
             queue.submit("A", [Evidence("x", "bad", "passed", "sha")])
 
+
+    def test_human_approval_grant_returns_to_review_not_acceptance(self):
+        queue = ProductionQueue([WorkItem("A", 1, "Brief", "WP01")])
+        queue.start("A")
+        queue.submit("A", [proof()])
+        queue.request_human_approval("A", "release exception requires sign-off")
+        self.assertEqual(queue.items["A"].status, Status.HUMAN_APPROVAL_REQUIRED)
+        queue.approve_human_request("A", "producer", "scope confirmed")
+        self.assertEqual(queue.items["A"].status, Status.REVIEW)
+        self.assertNotEqual(queue.items["A"].status, Status.ACCEPTED)
+        self.assertTrue(queue.events.verify())
+        self.assertEqual(queue.events.events[-1]["type"], "HUMAN_APPROVAL_GRANTED")
+
+    def test_human_approval_rejection_returns_to_revision(self):
+        queue = ProductionQueue([WorkItem("A", 1, "Brief", "WP01")])
+        queue.start("A")
+        queue.request_human_approval("A", "visual exception")
+        queue.reject_human_request("A", "producer", "identity mismatch")
+        self.assertEqual(queue.items["A"].status, Status.NEEDS_REVISION)
+        self.assertEqual(queue.items["A"].reason, "identity mismatch")
+        self.assertEqual(queue.events.events[-1]["type"], "HUMAN_APPROVAL_REJECTED")
+
+    def test_human_approval_requires_identity_and_reason_and_single_pending_request(self):
+        queue = ProductionQueue([WorkItem("A", 1, "Brief", "WP01")])
+        queue.start("A")
+        queue.request_human_approval("A", "release sign-off")
+        with self.assertRaisesRegex(ValueError, "already has a pending"):
+            queue.request_human_approval("A", "duplicate")
+        with self.assertRaisesRegex(ValueError, "identity and decision reason"):
+            queue.approve_human_request("A", "", "ok")
+        with self.assertRaisesRegex(ValueError, "no pending human approval"):
+            queue.reject_human_request("unknown", "producer", "no")
+
     def test_event_log_is_hash_chained(self):
         queue = ProductionQueue([WorkItem("A", 1, "Brief", "WP01")])
         queue.start("A")
