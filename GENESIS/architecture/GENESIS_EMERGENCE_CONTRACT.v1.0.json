@@ -6,6 +6,13 @@
   "ontology": "GENESIS_EMERGENCE_ONTOLOGY.v1.0.md",
   "principle": "GENESIS_IS_BECOMING_NOT_CATALOGUE",
   "sequence_policy": "CAUSAL_GRAPH_NOT_FIXED_ORDER",
+  "foundational_dynamics": ["EMERGE", "DIFFERENTIATE", "INTERACT", "CHANGE", "RECUR"],
+  "secondary_operations": ["DISCOVER_PATTERN", "ORGANIZE", "VERIFY", "GENERALIZE", "TRANSMIT", "RECONFIGURE", "GENERATE"],
+  "operator_hierarchy": {
+    "foundational_count": 5,
+    "secondary_count": 7,
+    "semantics": "Five foundational dynamics define the process backbone; seven secondary operations structure and extend it. They are not twelve equal primitive verbs."
+  },
   "operators": [
     {
       "id": "EMERGE",
