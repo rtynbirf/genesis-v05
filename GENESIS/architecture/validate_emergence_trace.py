@@ -9,7 +9,6 @@ ONTOLOGY = ROOT / "GENESIS/architecture/GENESIS_EMERGENCE_CONTRACT.v1.0.json"
 TRACE = ROOT / "GENESIS/production/apo-chemu/GENESIS_EMERGENCE_TRACE.v1.0.json"
 PIPELINE = ROOT / "GENESIS/production/apo-chemu/PRODUCTION_PIPELINE.json"
 EVENT_SCHEMA = ROOT / "GENESIS/architecture/GENESIS_EVENT_SCHEMA.v1.0.json"
-EVENT_LEDGER = ROOT / "GENESIS/production/apo-chemu/GENESIS_EVENT_LEDGER.v1.0.jsonl"
 EVENT_LEDGER = ROOT / "GENESIS/production/apo-chemu/GENESIS_EVENT_LEDGER.v1.1.jsonl"
 EXPECTED = {
     "EMERGE", "DIFFERENTIATE", "INTERACT", "CHANGE", "RECUR",
@@ -55,7 +54,7 @@ def validate() -> list[str]:
         errors.append("production registry must preserve non-linear causal semantics")
     if registry_contract.get("gates_authority") != "G0-G7_UNCHANGED":
         errors.append("production registry must preserve G0-G7 authority")
-    if registry_contract.get("event_ledger") != "GENESIS_EVENT_LEDGER.v1.0.jsonl":
+    if registry_contract.get("event_ledger") != "GENESIS_EVENT_LEDGER.v1.1.jsonl":
         errors.append("production registry must point to the GENESIS event ledger")
     scenarios = trace.get("scenarios", [])
     if {s.get("product_id") for s in scenarios} != {"apo-chemu-001", "apo-chemu-002", "apo-chemu-003"}:
