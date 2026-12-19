@@ -15,5 +15,5 @@ class Stage26Tests(unittest.TestCase):
   self.assertTrue(any(x.field=="frame_range" for x in validate_shot_assembly(p)))
  def test_scene_review_failure_blocks_approval(self):
   p=payload(); p["approval"]["approved"]=True; p["scene_integrity_review"]["result"]="fail"
-  self.assertTrue(any(x.code=="INVALID" or x.code=="SCENE_GATE_FAILED" for x in validate_shot_assembly(p)))
+  self.assertTrue(any(x["code"]=="INVALID" or x["code"]=="SCENE_GATE_FAILED" for x in validate_shot_assembly(p)))
 if __name__=="__main__": unittest.main()
