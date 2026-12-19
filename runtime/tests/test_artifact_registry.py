@@ -1,3 +1,6 @@
+import json
+import os
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -34,6 +37,41 @@ class ArtifactRegistryTests(unittest.TestCase):
             registry = ArtifactRegistry(Path(directory) / "artifacts.jsonl")
             with self.assertRaises(FileNotFoundError):
                 registry.register("missing", Path(directory) / "absent", "scene")
+
+    def test_cli_requires_real_producing_event_and_checks_link(self):
+        runtime = Path(__file__).resolve().parents[1]
+        cli = runtime / "genesis_runtime_cli.py"
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            event_ledger = root / "events.jsonl"
+            artifact_ledger = root / "artifacts.jsonl"
+            artifact = root / "scene.bin"
+            artifact.write_bytes(b"scene bytes")
+            common = [sys.executable, str(cli), "--ledger", str(event_ledger),
+                      "--artifact-ledger", str(artifact_ledger)]
+            missing = subprocess.run(
+                common + ["register-artifact", "--id", "scene", "--path", str(artifact),
+                          "--kind", "scene", "--event-id", "EVT-MISSING"],
+                capture_output=True, text=True)
+            self.assertNotEqual(missing.returncode, 0)
+            event = {
+                "event_id": "EVT-1", "process_id": "P-1", "operator": "EMERGE",
+                "occurred_at": "2026-12-19T00:00:00+00:00", "subject": "scene",
+                "cause_or_trigger": "test", "context": "integration test",
+                "outputs": [str(artifact)], "verification_state": "UNKNOWN"
+            }
+            appended = subprocess.run(common + ["append"], input=json.dumps(event),
+                                      capture_output=True, text=True)
+            self.assertEqual(appended.returncode, 0, appended.stderr)
+            registered = subprocess.run(
+                common + ["register-artifact", "--id", "scene", "--path", str(artifact),
+                          "--kind", "scene", "--event-id", "EVT-1"],
+                capture_output=True, text=True)
+            self.assertEqual(registered.returncode, 0, registered.stderr)
+            verified = subprocess.run(common + ["verify-artifact", "--id", "scene"],
+                                      capture_output=True, text=True)
+            self.assertEqual(verified.returncode, 0, verified.stderr)
+            self.assertTrue(json.loads(verified.stdout)["event_link_valid"])
 
     def test_multiple_records_are_valid_jsonl(self):
         with tempfile.TemporaryDirectory() as directory:
