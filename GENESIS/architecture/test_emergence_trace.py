@@ -83,6 +83,30 @@ class EmergenceTraceTests(unittest.TestCase):
             self.assertEqual([e.event_id for e in recovered.events("p1")], ["root", "branch"])
             self.assertEqual(recovered.get("branch").causal_parents, ("root",))
 
+
+    def test_event_graph_snapshot_has_deterministic_sha256(self):
+        graph = EmergenceEventGraph()
+        graph.append(make_event("root"))
+        first = graph.snapshot_manifest()
+        second = graph.snapshot_manifest()
+        self.assertEqual(first["sha256"], second["sha256"])
+        self.assertEqual(first["event_count"], 1)
+        self.assertEqual(first["verification_state"], "COMPUTED_NOT_EXTERNALLY_ATTESTED")
+
+    def test_event_graph_verifies_external_history_commitment(self):
+        with tempfile.TemporaryDirectory() as directory:
+            ledger = Path(directory) / "events.jsonl"
+            graph = EmergenceEventGraph()
+            graph.append_to_ledger(make_event("root"), ledger)
+            commitment = graph.digest()
+            report = EmergenceEventGraph.verify_jsonl(ledger, commitment)
+            self.assertTrue(report["valid"])
+            self.assertEqual(report["event_count"], 1)
+            with ledger.open("a", encoding="utf-8") as stream:
+                stream.write("{}\\n")
+            with self.assertRaises(ValueError):
+                EmergenceEventGraph.verify_jsonl(ledger, commitment)
+
     def test_event_history_is_jsonl_and_append_only(self):
         graph = EmergenceEventGraph()
         graph.append(make_event("e1", "VERIFY"))
