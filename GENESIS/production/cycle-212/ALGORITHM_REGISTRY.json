@@ -388,6 +388,27 @@
         "GEN-PROD-016"
       ],
       "next_item": 18
+    },
+    "18": {
+      "item_id": "GEN-PROD-018",
+      "source_title": "Определение бюджета или доступных ресурсов",
+      "module": "item_018_resource_envelope.py",
+      "entrypoint": "compile_resource_envelope",
+      "specification": "ITEM_018_SPEC.md",
+      "tests": "test_item_018.py",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "project_brief.json",
+        "GEN-PROD-001..017 decisions"
+      ],
+      "outputs": [
+        "Resource Envelope"
+      ],
+      "depends_on": [
+        "GEN-PROD-014",
+        "GEN-PROD-017"
+      ],
+      "next_item": 19
     }
   },
   "execution_policy": {
