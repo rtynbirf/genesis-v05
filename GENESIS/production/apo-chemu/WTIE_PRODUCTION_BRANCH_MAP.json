@@ -1,7 +1,7 @@
 {
   "schema": "GENESIS-WTIE-PRODUCTION-BRANCH-MAP-1.0",
   "project_id": "apo-chemu",
-  "engine": "../../../../work_type_intelligence_engine.py",
+  "engine": "../../../work_type_intelligence_engine.py",
   "policy": "Maps WTIE capability branches to existing production evidence. This is a traceability map, not approval of the project profile and not a claim that every optional artifact is complete.",
   "branches": {
     "series_continuity": {
