@@ -1,11 +1,16 @@
 import json
-import sys
+import importlib.util
+import json
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT))
-from work_type_intelligence_engine import work_type_intelligence_engine, impact_analysis
+ENGINE_PATH = ROOT / "work_type_intelligence_engine.py"
+SPEC = importlib.util.spec_from_file_location("genesis_root_wtie", ENGINE_PATH)
+ENGINE = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(ENGINE)
+work_type_intelligence_engine = ENGINE.work_type_intelligence_engine
+impact_analysis = ENGINE.impact_analysis
 
 PROFILE = ROOT / "GENESIS" / "production" / "apo-chemu" / "WORK_TYPE_PROFILE.json"
 
