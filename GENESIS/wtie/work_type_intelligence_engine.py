@@ -75,8 +75,8 @@ def validate_work_form(profile: dict) -> dict:
         errors.append("approved profile requires decision_rationale")
 
     return {
-        "engine_id": "DEV-WTIE-001",
-        "engine_version": "1.1.0",
+        "engine_id": "DEV-WTIE-001-INTAKE",
+        "engine_version": "1.1.1",
         "profile_id": str(profile.get("profile_id", "WORK-FORM-PROFILE")),
         "facets": facets,
         "runtime": runtime,
