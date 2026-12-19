@@ -68,7 +68,7 @@
         "approval and QC contracts"
       ],
       "scope": "Audit items 001–013 already present; do not overwrite without tests. Implement/audit items 014–030 and define shared project-level schemas.",
-      "issue": null,
+      "issue": 151,
       "branch": "agent/wp01-project-strategy",
       "owned_paths": [
         "GENESIS/production/cycle-212/work_packages/WP01/"
@@ -102,7 +102,7 @@
         "rights/licensing clearance records"
       ],
       "scope": "Research claims with traceable sources; separate verified facts, hypotheses and creative assumptions. Rights are CLEAR/PENDING/BLOCKED, never inferred.",
-      "issue": null,
+      "issue": 152,
       "branch": "agent/wp02-research-rights",
       "owned_paths": [
         "GENESIS/production/cycle-212/work_packages/WP02/"
@@ -136,7 +136,7 @@
         "concept approval record"
       ],
       "scope": "Generate and compare concept candidates against audience, originality, dramatic/visual potential and feasibility; human owns final selection.",
-      "issue": null,
+      "issue": 153,
       "branch": "agent/wp03-concept",
       "owned_paths": [
         "GENESIS/production/cycle-212/work_packages/WP03/"
@@ -171,7 +171,7 @@
         "continuity and character-arc checks"
       ],
       "scope": "Model causal story structure, stakes, turns, emotional arcs, character motivations and age appropriateness. Story approval is a human gate.",
-      "issue": null,
+      "issue": 154,
       "branch": "agent/wp04-story",
       "owned_paths": [
         "GENESIS/production/cycle-212/work_packages/WP04/"
@@ -205,7 +205,7 @@
         "script approval record"
       ],
       "scope": "Produce versioned scenes with IDs, dialogue, action, sound/music cues and scene timing; validate continuity, speakability and character voice.",
-      "issue": null,
+      "issue": 155,
       "branch": "agent/wp05-script",
       "owned_paths": [
         "GENESIS/production/cycle-212/work_packages/WP05/"
@@ -240,7 +240,7 @@
         "initial production queue"
       ],
       "scope": "Decompose approved screenplay into scenes/shots/assets/dependencies; distinguish reusable/new assets; estimates expose assumptions.",
-      "issue": null,
+      "issue": 156,
       "branch": "agent/wp06-breakdown",
       "owned_paths": [
         "GENESIS/production/cycle-212/work_packages/WP06/"
@@ -275,7 +275,7 @@
         "visual-direction approval record"
       ],
       "scope": "Define coherent visual grammar; separate artistic intent from technical standards; human approval required.",
-      "issue": null,
+      "issue": 157,
       "branch": "agent/wp07-visual-direction",
       "owned_paths": [
         "GENESIS/production/cycle-212/work_packages/WP07/"
@@ -311,7 +311,7 @@
         "Character Identity Package"
       ],
       "scope": "Create identity-safe character specifications and measurable checks for silhouette, proportions, expression, recognizability and animation readiness; human approves design.",
-      "issue": null,
+      "issue": 158,
       "branch": "agent/wp08-characters",
       "owned_paths": [
         "GENESIS/production/cycle-212/work_packages/WP08/"
@@ -342,7 +342,8 @@
       "agent worker adapter interface",
       "integrated registry",
       "CI and evidence validation"
-    ]
+    ],
+    "issue": 159
   },
   "qa_owner": {
     "id": "QA",
@@ -357,7 +358,8 @@
       "DAG cycle test",
       "full unittest report",
       "evidence completeness report"
-    ]
+    ],
+    "issue": 160
   },
   "execution_policy": {
     "human_approval_required": true,
