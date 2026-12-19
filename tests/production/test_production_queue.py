@@ -103,7 +103,7 @@ class ProductionQueueTests(unittest.TestCase):
             queue.request_human_approval("A", "duplicate")
         with self.assertRaisesRegex(ValueError, "identity and decision reason"):
             queue.approve_human_request("A", "", "ok")
-        with self.assertRaisesRegex(ValueError, "no pending human approval"):
+        with self.assertRaisesRegex(KeyError, "unknown work item"):
             queue.reject_human_request("unknown", "producer", "no")
 
     def test_rejected_work_can_be_revised_and_resubmitted_with_fresh_evidence(self):
