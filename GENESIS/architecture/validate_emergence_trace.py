@@ -10,11 +10,9 @@ TRACE = ROOT / "GENESIS/production/apo-chemu/GENESIS_EMERGENCE_TRACE.v1.0.json"
 PIPELINE = ROOT / "GENESIS/production/apo-chemu/PRODUCTION_PIPELINE.json"
 EVENT_SCHEMA = ROOT / "GENESIS/architecture/GENESIS_EVENT_SCHEMA.v1.0.json"
 EVENT_LEDGER = ROOT / "GENESIS/production/apo-chemu/GENESIS_EVENT_LEDGER.v1.1.jsonl"
-EXPECTED = {
-    "EMERGE", "DIFFERENTIATE", "INTERACT", "CHANGE", "RECUR",
-    "DISCOVER_PATTERN", "ORGANIZE", "VERIFY", "GENERALIZE",
-    "TRANSMIT", "RECONFIGURE", "GENERATE",
-}
+FOUNDATIONAL = {"EMERGE", "DIFFERENTIATE", "INTERACT", "CHANGE", "RECUR"}
+SECONDARY = {"DISCOVER_PATTERN", "ORGANIZE", "VERIFY", "GENERALIZE", "TRANSMIT", "RECONFIGURE", "GENERATE"}
+EXPECTED = FOUNDATIONAL | SECONDARY
 
 def load(path: Path):
     return json.loads(path.read_text(encoding="utf-8"))
@@ -32,6 +30,15 @@ def validate() -> list[str]:
         errors.append("event graph must support parallel branches and merges")
     if graph_semantics.get("cross_process_transfer_requires") != "TRANSMIT":
         errors.append("cross-process transfer must require TRANSMIT")
+    if set(ontology.get("foundational_dynamics", [])) != FOUNDATIONAL:
+        errors.append("contract must declare the exact five foundational dynamics")
+    if set(ontology.get("secondary_operations", [])) != SECONDARY:
+        errors.append("contract must declare the exact seven secondary operations")
+    if FOUNDATIONAL & SECONDARY or FOUNDATIONAL | SECONDARY != EXPECTED:
+        errors.append("foundational and secondary operator classes must be disjoint and complete")
+    hierarchy = ontology.get("operator_hierarchy", {})
+    if hierarchy.get("foundational_count") != 5 or hierarchy.get("secondary_count") != 7:
+        errors.append("contract must preserve the 5+7 operator hierarchy")
     ops = ontology.get("operators", [])
     ids = [x.get("id") for x in ops]
     if set(ids) != EXPECTED or len(ids) != len(EXPECTED):
