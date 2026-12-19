@@ -1,10 +1,13 @@
 """Append-only causal event graph for the GENESIS emergence ontology.
 
-The runtime records becoming as events, not as a static catalogue. It permits
-parallel branches and multi-parent merges; process state may evolve non-linearly.
+This reference runtime supports parallel branches, multi-parent merges and
+explicit cross-process transmission. JSONL persistence uses a single-writer
+contract; it is not a distributed multi-writer database.
 """
 from dataclasses import asdict, dataclass
 import json
+import os
+from pathlib import Path
 
 OPERATORS = {
     "EMERGE", "DIFFERENTIATE", "INTERACT", "CHANGE", "RECUR",
@@ -33,12 +36,12 @@ class GenesisEvent:
 
 
 class EmergenceEventGraph:
-    """Append-only event graph with branch, merge and explicit transmission."""
+    """Append-only event graph; parallel leaves and causal joins are preserved."""
 
     def __init__(self):
         self._events = {}
 
-    def append(self, event):
+    def _validate(self, event):
         if not isinstance(event, GenesisEvent):
             raise TypeError("event must be GenesisEvent")
         required = (event.event_id, event.process_id, event.occurred_at,
@@ -60,8 +63,47 @@ class EmergenceEventGraph:
                    if self._events[parent].process_id != event.process_id]
         if foreign and event.operator != "TRANSMIT":
             raise ValueError("cross-process causality requires TRANSMIT")
+
+    def append(self, event):
+        self._validate(event)
         self._events[event.event_id] = event
         return event
+
+    def append_to_ledger(self, event, path):
+        """Durably append one event, then update memory. Requires one writer."""
+        path = Path(path)
+        disk_graph = self.from_jsonl(path) if path.exists() else EmergenceEventGraph()
+        if self._events and self._events != disk_graph._events:
+            raise ValueError("in-memory graph differs from ledger; reload before append")
+        disk_graph._validate(event)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        record = json.dumps(asdict(event), ensure_ascii=False, sort_keys=True) + "\n"
+        with path.open("a", encoding="utf-8", newline="\n") as stream:
+            stream.write(record)
+            stream.flush()
+            os.fsync(stream.fileno())
+        disk_graph._events[event.event_id] = event
+        self._events = disk_graph._events.copy()
+        return event
+
+    @classmethod
+    def from_jsonl(cls, path):
+        graph = cls()
+        path = Path(path)
+        if not path.exists():
+            return graph
+        with path.open("r", encoding="utf-8") as stream:
+            for line_number, line in enumerate(stream, 1):
+                if not line.strip():
+                    continue
+                try:
+                    record = json.loads(line)
+                    for key in ("inputs", "outputs", "evidence", "causal_parents"):
+                        record[key] = tuple(record.get(key, ()))
+                    graph.append(GenesisEvent(**record))
+                except Exception as exc:
+                    raise ValueError(f"invalid event ledger line {line_number}: {exc}") from exc
+        return graph
 
     def get(self, event_id):
         return self._events[event_id]
