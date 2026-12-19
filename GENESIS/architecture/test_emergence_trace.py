@@ -21,6 +21,12 @@ class EmergenceTraceTests(unittest.TestCase):
         self.assertIn("GENERATE", EXPECTED)
         self.assertIn("RECONFIGURE", EXPECTED)
 
+    def test_event_ledger_has_exactly_36_scenario_events(self):
+        root = Path(__file__).resolve().parents[2]
+        ledger = root / "GENESIS/production/apo-chemu/GENESIS_EVENT_LEDGER.v1.1.jsonl"
+        rows = [line for line in ledger.read_text(encoding="utf-8").splitlines() if line.strip()]
+        self.assertEqual(len(rows), 36)
+
     def test_event_graph_preserves_parallel_branches(self):
         graph = EmergenceEventGraph()
         graph.append(make_event("root"))
@@ -47,6 +53,17 @@ class EmergenceTraceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "duplicate event_id"):
             graph.append(make_event("e1", "RECUR"))
 
+    def test_event_graph_rejects_duplicate_causal_parent(self):
+        graph = EmergenceEventGraph()
+        graph.append(make_event("root"))
+        with self.assertRaisesRegex(ValueError, "duplicate causal parent"):
+            graph.append(make_event("child", "RECONFIGURE", ["root", "root"]))
+
+    def test_event_graph_rejects_unknown_operator(self):
+        graph = EmergenceEventGraph()
+        with self.assertRaisesRegex(ValueError, "unknown operator"):
+            graph.append(make_event("bad", "CATALOGUE"))
+
     def test_cross_process_transfer_requires_transmit(self):
         graph = EmergenceEventGraph()
         graph.append(make_event("source", process="p1"))
@@ -70,6 +87,16 @@ class EmergenceTraceTests(unittest.TestCase):
         graph = EmergenceEventGraph()
         graph.append(make_event("e1", "VERIFY"))
         self.assertIn('"operator": "VERIFY"', graph.to_jsonl("p1"))
+
+    def test_event_graph_rejects_stale_single_writer_snapshot(self):
+        with tempfile.TemporaryDirectory() as directory:
+            ledger = Path(directory) / "events.jsonl"
+            writer_a = EmergenceEventGraph()
+            writer_b = EmergenceEventGraph()
+            writer_a.append_to_ledger(make_event("root"), ledger)
+            writer_b.append_to_ledger(make_event("other"), ledger)
+            with self.assertRaisesRegex(ValueError, "differs from ledger"):
+                writer_a.append_to_ledger(make_event("child", "CHANGE", ["root"]), ledger)
 
 if __name__ == "__main__":
     unittest.main()
