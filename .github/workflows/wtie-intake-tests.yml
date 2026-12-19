@@ -13,6 +13,9 @@ on:
     paths:
       - "GENESIS/wtie/work_type_intelligence_engine.py"
       - "GENESIS/wtie/test_work_type_intelligence_engine.py"
+      - "GENESIS/wtie/test_wtie_project_profile.py"
+      - "work_type_intelligence_engine.py"
+      - "GENESIS/production/apo-chemu/WORK_TYPE_PROFILE.json"
       - ".github/workflows/wtie-intake-tests.yml"
   workflow_dispatch:
 
