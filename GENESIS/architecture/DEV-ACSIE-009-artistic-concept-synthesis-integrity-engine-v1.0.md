@@ -87,3 +87,8 @@ Any change to genre or audience promise must route to the owning upstream item. 
 
 ## GENESIS project note
 Do not impose a final visual style on the educational animation project based solely on earlier reference images. Treat them as optional reference evidence only. Develop and compare concept directions from the approved story, learning purpose, intended audience experience and production constraints. Preserve the option to create an original visual language.
+
+
+## Cross-cutting GENESIS Emergence Narrative interface
+
+ENA (GENESIS-EMERGENCE-NARRATIVE-001) treats the work as becoming and causal transformation, not a static catalog. This engine retains its own decision ownership and supplies/consumes transformation context through the shared contract: initial conditions → trigger/difference → interaction → state transition → observable consequence → evidence. The twelve ENA verbs are non-linear operators, not a mandatory stage order. This interface does not transfer this engine's authority to ENA, silently infer its fields, or alter existing approval/gate ownership. See GENESIS/architecture/GENESIS-EMERGENCE-NARRATIVE-001.md.
