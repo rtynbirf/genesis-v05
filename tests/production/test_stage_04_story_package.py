@@ -56,20 +56,20 @@ class Stage04StoryTests(unittest.TestCase):
         payload = valid_payload()
         payload["turning_points"] = ["NOT-AN-EVENT"]
         issues = validate_story_inputs(payload)
-        self.assertTrue(any(x.code == "UNKNOWN_EVENT_REFERENCE" for x in issues))
+        self.assertTrue(any(x["code"] == "UNKNOWN_EVENT_REFERENCE" for x in issues))
 
     def test_failed_age_review_blocks_approval(self):
         payload = valid_payload()
         payload["age_suitability_review"]["result"] = "revise"
         payload["approval"]["approved"] = True
         issues = validate_story_inputs(payload)
-        self.assertTrue(any(x.code in {"REVIEW_NOT_PASSED", "APPROVAL_WITH_FAILED_REVIEWS"} for x in issues))
+        self.assertTrue(any(x["code"] in {"REVIEW_NOT_PASSED", "APPROVAL_WITH_FAILED_REVIEWS"} for x in issues))
 
     def test_duplicate_event_sequence_is_rejected(self):
         payload = valid_payload()
         payload["key_events"][1]["sequence"] = 1
         issues = validate_story_inputs(payload)
-        self.assertTrue(any(x.code == "DUPLICATE_SEQUENCE" for x in issues))
+        self.assertTrue(any(x["code"] == "DUPLICATE_SEQUENCE" for x in issues))
 
 if __name__ == "__main__":
     unittest.main()
