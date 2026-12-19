@@ -1114,6 +1114,38 @@
         "GEN-PROD-042"
       ],
       "next_item": 44
+    },
+    "44": {
+      "item_id": "GEN-PROD-044",
+      "source_title": "Формирование исследовательской базы",
+      "module": "item_044_research_base.py",
+      "entrypoint": "compile_research_base",
+      "specification": "ITEM_044_SPEC.md",
+      "tests": "test_item_044.py",
+      "example": "examples/item_044_research_base.json",
+      "evidence_manifest": "ITEM_044_EVIDENCE.json",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "GEN-PROD-031–043 research dossiers",
+        "verified artifact and dossier SHA-256 digests",
+        "team roster",
+        "rights and permitted-use decisions"
+      ],
+      "outputs": [
+        "Unified Research Base catalogue",
+        "source and evidence type index",
+        "upstream package provenance",
+        "rights/use gaps",
+        "research_base_sha256"
+      ],
+      "depends_on": [
+        "GEN-PROD-020",
+        "GEN-PROD-031",
+        "GEN-PROD-041",
+        "GEN-PROD-042",
+        "GEN-PROD-043"
+      ],
+      "next_item": 45
     }
   },
   "execution_policy": {
