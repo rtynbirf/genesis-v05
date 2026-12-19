@@ -1,0 +1,38 @@
+{
+  "item_id": "GEN-PROD-037",
+  "source_item": "37. Анализ жанровых и визуальных тенденций.",
+  "evidence_policy": "All factual trend claims must cite available source records; hypotheses are not empirical findings.",
+  "required_source_fields": [
+    "source_id",
+    "title",
+    "source_type",
+    "reference",
+    "published_at",
+    "access_status",
+    "scope_note",
+    "limitations",
+    "reviewed_by"
+  ],
+  "required_trend_fields": [
+    "trend_id",
+    "category",
+    "label",
+    "description",
+    "evidence_class",
+    "evidence_ids",
+    "confidence",
+    "prevalence",
+    "trajectory",
+    "period_comparison",
+    "limitations",
+    "creative_implication",
+    "owner_id"
+  ],
+  "classification_rules": {
+    "high_confidence": "observed plus at least two available sources",
+    "widespread": "at least three available sources",
+    "observed": "requires at least one available source",
+    "trajectory": "requires a documented comparable period; a single snapshot is insufficient"
+  },
+  "example_status": "Fictional placeholder only; not a factual market trend"
+}
