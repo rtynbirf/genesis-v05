@@ -143,7 +143,6 @@ def compile_acceptance_manifest(brief:dict[str,Any])->dict[str,Any]:
     elif any(by_criterion.get(c["criterion_id"],{}).get("result")=="FAIL" for c in mandatory): completion="FAILED"
     elif missing_evaluations or any(by_criterion.get(c["criterion_id"],{}).get("result") not in {"PASS","WAIVED"} for c in mandatory): completion="INCOMPLETE"
     else: completion="READY_FOR_ACCEPTANCE"
-    if missing_evaluations: missing.extend(f"{cid}.evaluation" for cid in missing_evaluations)
     if not reviewed: missing.append("acceptance_reviewed")
 
     final=brief.get("final_acceptance")
@@ -158,7 +157,7 @@ def compile_acceptance_manifest(brief:dict[str,Any])->dict[str,Any]:
         notes=final.get("notes","")
         if not isinstance(notes,str): raise ValueError("final_acceptance.notes должен быть строкой")
         if state=="ACCEPTED":
-            if completion!="READY_FOR_ACCEPTANCE": raise ValueError("Финальная приёмка невозможна: обязательные критерии не пройдены")
+            if completion!="READY_FOR_ACCEPTANCE" or missing: raise ValueError("Финальная приёмка невозможна: framework неполон или обязательные критерии не пройдены")
             if not final_evidence: raise ValueError("ACCEPTED требует evidence")
             accepted_by=_text(final.get("accepted_by"),"final_acceptance.accepted_by")
             if accepted_by not in team: raise ValueError("accepted_by отсутствует в team roster")
