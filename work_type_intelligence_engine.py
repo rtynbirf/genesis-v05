@@ -244,6 +244,21 @@ def approve_profile(proposal: dict, approver: str, decision_id: str) -> dict:
             raise WTIEError(f"proposal confidence.{dimension} is invalid")
         if score > 0 and not records:
             raise WTIEError(f"proposal confidence.{dimension} has no supporting evidence")
+    # Recompute the complete proposal from its declared inputs. A caller cannot
+    # forge READY_FOR_APPROVAL by supplying empty conflicts/unknowns or stale
+    # derived fields while keeping a superficially valid schema.
+    canonical_brief = dict(classification)
+    canonical_brief["confidence"] = confidence
+    if proposal.get("hierarchy"):
+        canonical_brief["production_units"] = proposal["hierarchy"]
+    canonical = work_type_intelligence_engine(canonical_brief, evidence)
+    for field in ("classification", "confidence", "evidence", "hierarchy",
+                  "production_branches", "required_artifacts", "conflicts",
+                  "critical_unknowns", "status"):
+        if proposal.get(field) != canonical.get(field):
+            raise WTIEError(f"proposal derived field {field!r} does not match canonical recomputation")
+    if canonical["status"] != "READY_FOR_APPROVAL":
+        raise WTIEError("canonical recomputation is not ready for approval")
     if not isinstance(decision_id, str) or not decision_id.strip():
         raise WTIEError("decision_id must be a non-empty string")
     result = deepcopy(proposal)
