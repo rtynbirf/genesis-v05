@@ -79,3 +79,8 @@ Changes in audience, genre, concept or story must update the emotional record an
 
 ## Project note
 For child-facing educational animation, prioritize curiosity, reassurance, empathy, delight, agency and meaningful discovery. Do not prescribe a fixed emotional formula or assume that a child must feel a particular emotion. Adult read-aloud context and the actual age range must be represented in the audience profile before final intensity decisions.
+
+
+## Cross-cutting GENESIS Emergence Narrative interface
+
+ENA (GENESIS-EMERGENCE-NARRATIVE-001) treats the work as becoming and causal transformation, not a static catalog. This engine retains its own decision ownership and supplies/consumes transformation context through the shared contract: initial conditions → trigger/difference → interaction → state transition → observable consequence → evidence. The twelve ENA verbs are non-linear operators, not a mandatory stage order. This interface does not transfer this engine's authority to ENA, silently infer its fields, or alter existing approval/gate ownership. See GENESIS/architecture/GENESIS-EMERGENCE-NARRATIVE-001.md.
