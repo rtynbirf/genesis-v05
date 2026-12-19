@@ -20,10 +20,10 @@ class Stage15Tests(unittest.TestCase):
         self.assertEqual(r["source_items"],list(range(367,383))); self.assertEqual(len(r["sha256"]),64)
     def test_previs_elements_cover_all_shots(self):
         p=payload(); p["temp_props"].pop("SH-02")
-        self.assertTrue(any(x["code"]=="SHOT_COVERAGE_MISMATCH" and x.field=="temp_props" for x in validate_previs_inputs(p)))
+        self.assertTrue(any(x.code=="SHOT_COVERAGE_MISMATCH" and x.field=="temp_props" for x in validate_previs_inputs(p)))
     def test_failed_camera_motion_review_blocks_approval(self):
         p=payload(); p["approval"]["approved"]=True; p["camera_motion_review"]["result"]="revise"
-        self.assertTrue(any(x["code"]=="REVIEW_NOT_PASSED" for x in validate_previs_inputs(p)))
+        self.assertTrue(any(x.code=="REVIEW_NOT_PASSED" for x in validate_previs_inputs(p)))
     def test_upstream_hashes_required(self):
         r=build_previs_package(payload(),animatic_package_sha256="bad",camera_package_sha256="b"*64,character_package_sha256="c"*64,environment_package_sha256="d"*64)
         self.assertEqual(r["status"],"NEEDS_INPUT")
