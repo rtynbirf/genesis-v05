@@ -949,6 +949,41 @@
         "GEN-PROD-031"
       ],
       "next_item": 39
+    },
+    "39": {
+      "item_id": "GEN-PROD-039",
+      "source_title": "Сбор визуальных референсов",
+      "module": "item_039_visual_reference_library.py",
+      "entrypoint": "compile_visual_reference_library",
+      "specification": "ITEM_039_SPEC.md",
+      "tests": "test_item_039.py",
+      "example": "examples/item_039_visual_reference_library.json",
+      "evidence_manifest": "ITEM_039_EVIDENCE.json",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "GEN-PROD-031 Theme Research Dossier",
+        "GEN-PROD-032 Context Study Dossier",
+        "GEN-PROD-033 Fact Check Register",
+        "GEN-PROD-037 Trend Intelligence Dossier",
+        "GEN-PROD-038 Technology Assessment Dossier",
+        "team roster",
+        "visual reference source records and rights evidence"
+      ],
+      "outputs": [
+        "Visual Reference Library",
+        "categorized reference metadata",
+        "source and creator provenance",
+        "rights and permitted-use register",
+        "visual_reference_library_sha256"
+      ],
+      "depends_on": [
+        "GEN-PROD-031",
+        "GEN-PROD-032",
+        "GEN-PROD-033",
+        "GEN-PROD-037",
+        "GEN-PROD-038"
+      ],
+      "next_item": 40
     }
   },
   "execution_policy": {
