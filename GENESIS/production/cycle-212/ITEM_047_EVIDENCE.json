@@ -7,7 +7,7 @@
     "test_item_047.py",
     "examples/item_047_reference_library.json"
   ],
-  "test_cases": 21,
+  "test_cases": 22,
   "execution_status": "PENDING_CI",
   "acceptance_status": "IMPLEMENTED_NOT_ACCEPTED",
   "limitations": [
