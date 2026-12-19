@@ -12,7 +12,7 @@ class Stage25Tests(unittest.TestCase):
   self.assertEqual(r["validation_issues"],[]); self.assertEqual(r["source_items"],list(range(575,589))); self.assertEqual(r["status"],"HUMAN_APPROVAL_REQUIRED")
  def test_identity_failure_blocks_approval(self):
   p=payload(); p["approval"]["approved"]=True; p["character_identity"]["result"]="fail"
-  self.assertTrue(any(x.code=="INVALID" or x.code=="READINESS_GATE_FAILED" for x in validate_animation_readiness(p)))
+  self.assertTrue(any(x["code"]=="INVALID" or x["code"]=="READINESS_GATE_FAILED" for x in validate_animation_readiness(p)))
  def test_missing_animation_ready_asset(self):
   p=payload(); p.pop("animation_ready_asset")
   self.assertTrue(any(x.source_number==587 for x in validate_animation_readiness(p)))
