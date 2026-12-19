@@ -58,3 +58,15 @@ python3 validate_pipeline.py
 
 ## Связь с эпизодными паспортами
 episodes/apo-chemu-00x.json остаются машинными паспортами эпизодов (утверждения, deliverables, safety-флаги); pipeline.json — машинный статус ворот всего конвейера. Оба файла проверяются валидатором на согласованность путей и существование.
+
+
+## GENESIS — emergence-first scenario and production model
+
+The production pipeline now references `GENESIS/architecture/GENESIS_EMERGENCE_ONTOLOGY.v1.0.md` and the machine-readable scenario trace `GENESIS_EMERGENCE_TRACE.v1.0.json`. These describe how each scenario's question, observation, interaction, transformation, test and next question emerge.
+
+The twelve operators are **not** twelve production stages. They may overlap, recur or branch. The existing G0–G7 gates continue to determine evidence-based readiness and human sign-off; this semantic layer does not change gate status or approval authority. Run the separate validator:
+
+```bash
+python3 GENESIS/architecture/validate_emergence_trace.py
+python3 -m unittest -v GENESIS/architecture/test_emergence_trace.py
+```
