@@ -3,8 +3,15 @@ name: Publish GENESIS Runtime to GHCR
 on:
   workflow_dispatch:
   push:
+    branches:
+      - "feat/genesis-ghcr-runtime-v1"
     tags:
       - "genesis-runtime-v*"
+    paths:
+      - "Dockerfile.genesis-runtime"
+      - "runtime/**"
+      - "GENESIS/architecture/emergence_event_graph.py"
+      - ".github/workflows/publish-genesis-runtime.yml"
 
 permissions:
   contents: read
