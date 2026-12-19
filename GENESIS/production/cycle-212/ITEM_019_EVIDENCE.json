@@ -1,0 +1,22 @@
+{
+  "item_id": "GEN-PROD-019",
+  "source_item": 19,
+  "work_package": "WP01",
+  "artifacts": [
+    "GENESIS/production/cycle-212/ITEM_019_SPEC.md",
+    "GENESIS/production/cycle-212/item_019_calendar_plan.py",
+    "GENESIS/production/cycle-212/test_item_019.py",
+    "GENESIS/production/cycle-212/examples/item_019_calendar_brief.json"
+  ],
+  "entrypoint": "compile_calendar_plan",
+  "test_command": "python GENESIS/production/cycle-212/test_item_019.py",
+  "test_cases": 18,
+  "execution_status": "PENDING_CI",
+  "acceptance_status": "IMPLEMENTED_NOT_ACCEPTED",
+  "notes": [
+    "Timezone identifiers are resolved against the IANA timezone database.",
+    "Dependency order uses inclusive task date intervals; a successor starts strictly after predecessor end.",
+    "The compiler does not infer working days, holidays, capacity or resource conflicts.",
+    "This manifest does not claim that tests have passed."
+  ]
+}
