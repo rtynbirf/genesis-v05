@@ -82,8 +82,8 @@ class ArtifactRegistryTests(unittest.TestCase):
             self.assertEqual(verified.returncode, 0, verified.stderr)
             self.assertTrue(json.loads(verified.stdout)["event_graph_sha256_valid"])
 
-            event_ledger.write_text(json.dumps(event("EVT-1", "mutated")) + "\\n"
-                                    + json.dumps(event("EVT-2", "later", ["EVT-1"])) + "\\n",
+            event_ledger.write_text(json.dumps(event("EVT-1", "mutated")) + "\n"
+                                    + json.dumps(event("EVT-2", "later", ["EVT-1"])) + "\n",
                                     encoding="utf-8")
             rejected = subprocess.run(common + ["verify-artifact", "--id", "scene"],
                                       capture_output=True, text=True)
