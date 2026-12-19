@@ -201,5 +201,6 @@
     "VERIFIED",
     "ACCEPTED",
     "PRODUCTION_ENABLED"
-  ]
+  ],
+  "runtime_path": "GENESIS/runtime/emergence_engine.py"
 }
