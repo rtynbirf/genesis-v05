@@ -20,6 +20,16 @@ def load(path: Path):
 def validate() -> list[str]:
     errors: list[str] = []
     ontology, trace = load(ONTOLOGY), load(TRACE)
+    runtime_path = ontology.get("event_graph_runtime")
+    if not runtime_path or not (ROOT / runtime_path).is_file():
+        errors.append("ontology must reference an existing event graph runtime")
+    graph_semantics = ontology.get("event_graph_semantics", {})
+    if graph_semantics.get("append_only") is not True:
+        errors.append("event graph must be append-only")
+    if graph_semantics.get("branching") is not True or graph_semantics.get("multi_parent_merge") is not True:
+        errors.append("event graph must support parallel branches and merges")
+    if graph_semantics.get("cross_process_transfer_requires") != "TRANSMIT":
+        errors.append("cross-process transfer must require TRANSMIT")
     ops = ontology.get("operators", [])
     ids = [x.get("id") for x in ops]
     if set(ids) != EXPECTED or len(ids) != len(EXPECTED):
