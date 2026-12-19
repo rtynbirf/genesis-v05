@@ -8,6 +8,8 @@ ROOT = Path(__file__).resolve().parents[2]
 ONTOLOGY = ROOT / "GENESIS/architecture/GENESIS_EMERGENCE_CONTRACT.v1.0.json"
 TRACE = ROOT / "GENESIS/production/apo-chemu/GENESIS_EMERGENCE_TRACE.v1.0.json"
 PIPELINE = ROOT / "GENESIS/production/apo-chemu/PRODUCTION_PIPELINE.json"
+EVENT_SCHEMA = ROOT / "GENESIS/architecture/GENESIS_EVENT_SCHEMA.v1.0.json"
+EVENT_LEDGER = ROOT / "GENESIS/production/apo-chemu/GENESIS_EVENT_LEDGER.v1.0.jsonl"
 EVENT_LEDGER = ROOT / "GENESIS/production/apo-chemu/GENESIS_EVENT_LEDGER.v1.1.jsonl"
 EXPECTED = {
     "EMERGE", "DIFFERENTIATE", "INTERACT", "CHANGE", "RECUR",
@@ -42,6 +44,9 @@ def validate() -> list[str]:
         errors.append("all operators must not be forced into every scenario")
     if trace.get("sequence_policy") != "CAUSAL_GRAPH_NOT_FIXED_ORDER":
         errors.append("scenario trace must declare a causal graph, not a fixed sequence")
+    for required_path in (EVENT_SCHEMA, EVENT_LEDGER):
+        if not required_path.is_file():
+            errors.append(f"required event artifact missing: {required_path.name}")
     pipeline = load(PIPELINE)
     registry_contract = pipeline.get("genesis_emergence", {})
     if registry_contract.get("scenario_trace") != "GENESIS_EMERGENCE_TRACE.v1.0.json":
