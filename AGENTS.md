@@ -13,6 +13,8 @@
 
 **Функция тела (роль-матрица):** Operator Genesis, lattice and fixed-point experiments
 Карта ответственности: [матрица 91 репозитория](https://github.com/rtynbirf/polimat-hub/blob/main/REPOSITORY-ROLE-MATRIX-2026-12-05.md) · [index/projects.json](https://github.com/rtynbirf/index/blob/main/projects.json).
+
+**Прямой мандат текущей производственной волны:** INIT-GEN-001 — AAPS × GENESIS Emergent Production Fabric ([реестр, PR rtynbirf#24](https://github.com/rtynbirf/rtynbirf/pull/24)). Этот указатель не отменяет мембрану репозитория, append-only, fail-closed и человеческие границы утверждения.
 <!-- ПЕРЕД-НАЧАЛОМ-РАБОТЫ:END -->
 
 Правила для любого агента, работающего в этом теле. Нарушение = откат правки.

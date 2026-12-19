@@ -14,6 +14,7 @@ from typing import Any
 
 from read_only_adapter import normalize_pipeline
 from verify_manifest_evidence import audit
+from wtie_proposal_adapter import build_wtie_proposal_observation
 
 
 def build_snapshot(manifest_path: Path, repository_root: Path, *, source_ref: str) -> dict[str, Any]:
@@ -27,6 +28,7 @@ def build_snapshot(manifest_path: Path, repository_root: Path, *, source_ref: st
     manifest = json.loads(raw)
     observation = normalize_pipeline(manifest, source_ref=source_ref)
     evidence = audit(manifest_path, root)
+    decision_proposals = build_wtie_proposal_observation(root, source_ref=source_ref)
 
     if evidence["source"]["manifest_sha256"] != source_sha:
         raise ValueError("observation/evidence source manifest fingerprint mismatch")
@@ -45,7 +47,7 @@ def build_snapshot(manifest_path: Path, repository_root: Path, *, source_ref: st
 
     return {
         "schema": "aaps.genesis-integration-snapshot",
-        "schema_version": "0.1.0",
+        "schema_version": "0.2.0",
         "mode": "read_only",
         "source": {
             "repository": "rtynbirf/genesis-v05",
@@ -55,6 +57,7 @@ def build_snapshot(manifest_path: Path, repository_root: Path, *, source_ref: st
         },
         "observation": observation,
         "evidence_audit": evidence,
+        "decision_proposals": decision_proposals,
         "derived_summary": {
             "products": len(observation["products"]),
             "gate_records": sum(len(p["gates"]) for p in observation["products"]),
@@ -62,6 +65,7 @@ def build_snapshot(manifest_path: Path, repository_root: Path, *, source_ref: st
             "evidence_references": evidence["summary"]["references_checked"],
             "unique_evidence_files": evidence["summary"]["unique_files_present"],
             "missing_or_empty_evidence": evidence["summary"]["missing_or_empty"],
+            "decision_proposals_status": decision_proposals["overall_validation_status"],
         },
         "authority": {
             "genesis_remains_gate_and_project_state_owner": True,
@@ -69,6 +73,8 @@ def build_snapshot(manifest_path: Path, repository_root: Path, *, source_ref: st
             "source_gate_verdicts_unchanged": True,
             "human_signoff_not_inferred": True,
             "no_execution_or_source_mutation": True,
+            "decision_proposals_are_observations_only": True,
+            "aaps_does_not_approve_genesis_decisions": True,
         },
     }
 

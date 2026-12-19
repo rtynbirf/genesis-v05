@@ -1,0 +1,26 @@
+{
+  "schema": "aaps.review-candidate-register",
+  "schema_version": "0.1.0",
+  "register_id": "AAPS-REVIEW-CANDIDATE-REGISTER-001",
+  "status": "LINE_LEVEL_CAPTURE_NOT_SEMANTICALLY_ASSESSED",
+  "source": {
+    "path": "AAPS/research/AAPS-SOURCE-REVIEW-001_production_list_critique_alternatives_decision_input.md",
+    "source_appendix_start_line": 64,
+    "source_appendix_end_line": 785
+  },
+  "counts": {
+    "total_enumerated_units": 215,
+    "numbered": 72,
+    "bulleted": 143,
+    "unique_candidate_ids": 215
+  },
+  "rules": [
+    "Each enumerated line remains a separate occurrence, including repetitions and conflicting variants.",
+    "This is a line-level index, not a claim that every compound recommendation has been semantically atomized.",
+    "No recommendation is accepted or rejected by capture.",
+    "The complete source dossier remains authoritative for surrounding context and non-enumerated prose.",
+    "Assessment requires comparison with original production source, existing GENESIS/AAPS/COMMONS mechanisms, actual constraints and bounded evidence.",
+    "Every later disposition must retain candidate_id, source line, rationale, owner, evidence and reopening condition."
+  ],
+  "next_step": "Split compound entries into atomic decision candidates, link repeated formulations without deleting them, then assess each candidate independently."
+}

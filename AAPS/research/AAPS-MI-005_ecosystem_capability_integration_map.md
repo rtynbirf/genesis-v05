@@ -215,3 +215,93 @@ Primary repository evidence read in this wave:
 The account listing contained 91 repositories. This wave inspected trees for 22 selected repositories and read selected files for a smaller subset. It did not clone or execute all repositories, rerun their test suites, establish all licenses, verify live services or prove all listed candidates production-ready. The reported GENESIS validator result and upstream test counts are repository-recorded evidence, not fresh test runs here.
 
 **Bottom line:** The ecosystem already has a production pilot, a generic graph engine, shared organism infrastructure, agent/execution systems, repository delivery, capability/consent patterns, media research datasets and governance mechanisms. AAPS should connect these existing owners through versioned, auditable adapters. The next concrete deliverable is a read-only GENESIS adapter plus a pinned COMMONS taskgraph adapter—not another engine.
+
+
+## 12. Deep source verification supplement — multi-agent, runtime and media boundaries (2026-12-18)
+
+This addendum extends the existing MI-005 map; it does not create a second ecosystem map. It records source-level observations from ten central repositories. The 91-repository inventory and 22-repository targeted tree reconnaissance above remain the broader bounded baseline; this supplement is not a full audit of all 91 repositories.
+
+### 12.1 POLYMATH OS — AgentMesh is real code, but policy and network boundaries are conditional
+
+Inspected `runtime/src/agent_mesh.py`, `agent_card.py`, `decree_log.py`, `agent_mesh_server.py` and `runtime/tests/test_agent_mesh.py`.
+
+Observed:
+- AgentMesh routes to registered AgentCards and checks capability/scope/decree when a DecreeLog is attached.
+- The tests explicitly prove that constructing AgentMesh with `decree_log=None` forwards requests without decree enforcement. Therefore AAPS must require a non-null DecreeLog for any production or privileged route.
+- The scope override is decree-gated; it is not an arbitrary bypass when configured correctly.
+- AgentMeshServer defaults to localhost, but currently emits `Access-Control-Allow-Origin: *`; no request authentication check was observed in the inspected handler. Keep it loopback-only. Do not expose it through a proxy/tunnel or network interface until authentication, origin allowlisting and transport security are implemented and tested.
+- The broader Polymath OS agent-execution architecture documents are marked PROPOSED; the existence of AgentMesh code does not prove that the full proposed runtime is deployed.
+
+**AAPS disposition:** use AgentMesh only through a narrow adapter with mandatory DecreeLog, explicit AgentCards, least-privilege capability sets, loopback-only transport and auditable policy decisions. Missing policy authority means fail closed.
+
+### 12.2 POLYMATH MULTIAGENT — fan-out primitive, not a complete multi-agent runtime
+
+Inspected `polymath/orchestrator.py`, `polymath/agent.py` and orchestrator tests.
+
+Observed:
+- The orchestrator uses async fan-out, rejects duplicate skill registration and deduplicates findings.
+- The inspected implementation does not demonstrate isolated provider/model contexts, per-agent budgets, timeout/retry/cancellation policy, durable provenance, independent evidence review or a human-approval boundary.
+
+**AAPS disposition:** reuse as a possible parallel-execution primitive only after adding task-scoped identity, budget, cancellation, artifact isolation, provenance and independent validation. Do not describe role labels or a single-model session as independent agents.
+
+### 12.3 POLYMAT HIVE — workflow crew, not a creative execution engine
+
+Inspected `triage-agent.yml`, `doctor-agent.yml`, `digest-agent.yml`, `agents/CREW.md` and `scripts/audit_agent_message.py`.
+
+Observed:
+- The existing crew is implemented as GitHub Actions workflows for triage, repository diagnosis, digest/summary and message auditing.
+- Its useful boundary is scheduled review, read-only inspection, issue triage and evidence checks; it is not a general-purpose character-animation or arbitrary code-production runtime.
+
+**AAPS disposition:** use for governance and monitoring jobs; keep production execution in separately authorized capability adapters.
+
+### 12.4 COMMONS and Task Graph Propagator — one generic graph owner, not two schedulers
+
+Inspected Commons ADR-0018, SPEC-0011 and taskgraph source, plus the standalone Task Graph Propagator README and property tests.
+
+Observed:
+- Commons owns the accepted expanded TaskGraph body: DAG validation, semiring sweep, scheduling/critical path, reliability, pathsum and related graph mathematics.
+- The standalone Task Graph Propagator is a related kernel/research implementation; Commons explicitly describes its package as the expanded body. They are not independent generic schedulers.
+- Commons ADR-0018 records that live PLAN/MCP use is a separate integration step; library presence is not proof of live production use.
+- The current AAPS adapter is pinned and exercised against the real Commons package in [AAPS integration run 50387323863](https://github.com/rtynbirf/genesis-v05/actions/runs/50387323863). It remains a read-only planning bridge, not an execution or approval engine.
+
+**AAPS disposition:** keep Commons as the generic graph-math owner. Use the standalone propagator as a reference/benchmark, not a second production scheduler. AAPS owns only the animation-domain objective, route candidates, constraints and artifact semantics.
+
+### 12.5 POLYMATH GEN — media backends exist; full character-scene runtime is not proven
+
+Inspected `polymath_gen/core/orchestrator.py`, planner/critic, backend registry, `zai_video.py` and FFmpeg backend.
+
+Observed:
+- Image and video backends are selected through a registry.
+- Z.AI video generation requires an external CLI/provider and downloads a URL returned by that provider; the inspected code does not establish a provider-host allowlist or content-integrity check for that download.
+- FFmpeg assembles prepared keyframes; that is not equivalent to rigged character animation, continuous acting, collision/interaction or deterministic scene replay.
+- No inspected source in this repository proves a complete character-rig/interactive-scene engine.
+
+**AAPS disposition:** treat media generation as a replaceable capability adapter. Validate backend availability, provider provenance, URL scheme/host, response size, media type, checksum and output QA. Keep scene state, character identity, animation timing and interaction contracts in AAPS/GENESIS-owned artifacts until a verified scene engine is selected.
+
+### 12.6 GLOBAL PRACTICE ATLAS — discovery input, not an authority
+
+Inspected the atlas mechanism and QA code. The current atlas reports 1,154 passports (1,145 live and 9 absorbed) in its own inventory. These counts establish dataset size, not the truth, recency or applicability of every practice.
+
+**AAPS disposition:** use atlas entries to discover candidate methods and semantic relations; each candidate still needs source provenance, date, limitations, context fit and a local test. Atlas membership is not approval.
+
+### 12.7 SINGULYAR — product surface and human-interface boundary
+
+Inspected the deployed-source index. The page uses local resources, a restrictive `connect-src 'self'` CSP, local accessibility preferences and a dedicated child entry «А ПОЧЕМУ?» ·777. This is a user-facing product surface; it is not the AAPS planner or proof that all child-facing runtime paths are production-ready.
+
+**AAPS disposition:** preserve the offline-first and consent-aware interface boundary. Connect production state through explicit, minimal, versioned APIs; do not couple the production engine to presentation internals.
+
+### 12.8 POLIMAT-HUB — Pentad is not currently a trusted evidence source
+
+The current account Pentad ledger has a confirmed historical branch-merge integrity failure at physical entry 40. Root cause and fail-closed PR are documented in [polimat-hub PR #152](https://github.com/rtynbirf/polimat-hub/pull/152). Until a branch-aware repair is reviewed and authorized, AAPS must not use the current Pentad chain as a trusted evidence authority. GENESIS WTIE evidence remains a separate evidence path and is not silently replaced by Pentad.
+
+### 12.9 Cross-system consequence
+
+The account already has useful components, but their maturity differs. AAPS must distinguish:
+- SOURCE_OBSERVED from CI_VERIFIED and LIVE_VERIFIED;
+- async fan-out from independently governed agents;
+- image/video generation from interactive character-scene production;
+- a graph library from an authorized executor;
+- research records from approved production mechanisms;
+- an evidence snapshot from human signoff.
+
+No new generic scheduler, generic agent runtime, generic QA engine or generic human-communication engine is authorized by this supplement. The next AAPS work is to strengthen the existing capability descriptor and adapter contracts with proof level, availability, execution boundary, security posture and authority requirements, then benchmark route alternatives against a real production scene.

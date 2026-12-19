@@ -1,0 +1,87 @@
+{
+  "schema": "genesis-purpose-charter-proposal",
+  "schema_version": "0.1.0",
+  "project_id": "apo-chemu",
+  "engine_id": "DEV-PPIE-002",
+  "decision_state": "PROPOSAL_NOT_APPROVED",
+  "approval_note": "Validator readiness is not human approval. This proposal must not be used as an approved downstream brief.",
+  "purpose_domain": "EDUCATION",
+  "learning_objectives_handoff": true,
+  "source_basis": [
+    {
+      "path": "GENESIS/architecture/DEV-PPIE-002-primary-purpose-intelligence-engine-v1.0.md",
+      "section": "8. Current project application",
+      "claim": "Provisional candidate purpose wording."
+    },
+    {
+      "path": "GENESIS/production/apo-chemu/WORK_TYPE_PROFILE.json",
+      "claim": "Project work-type profile identifies EDUCATION but remains PROPOSAL_NOT_APPROVED."
+    },
+    {
+      "path": "GENESIS/production/apo-chemu/EPISODE_001_SCREENPLAY_v2.md",
+      "claim": "Episode design uses a story-led question, visual explanation and explicit limits of scientific claims."
+    }
+  ],
+  "objectives": [
+    {
+      "objective_id": "APO-OBJ-PRIMARY",
+      "statement": "Create engaging educational animation that helps a child become curious about a topic and retain/understand a small number of meaningful ideas through story and visual experience, rather than relying on dense text or passive information delivery.",
+      "original_wording": "create engaging educational animation that helps a child become curious about a topic and retain/understand a small number of meaningful ideas through story and visual experience, rather than relying on dense text or passive information delivery",
+      "priority": "PRIMARY",
+      "level": "AUDIENCE_EXPERIENCE",
+      "intended_change": "The child viewer becomes curious about the topic and can make sense of a small number of meaningful ideas through the story and visual experience.",
+      "success_criteria": "PROPOSED qualitative criterion, not yet tested: after viewing, a child can describe the episode's central idea in their own words and formulate or recognize a relevant follow-up question, using an age-appropriate conversation or observation protocol.",
+      "evidence_type": "QUALITATIVE",
+      "measurement_method": "PROPOSED: age-appropriate post-view observation and short conversation; protocol and safeguards require human review before any child research.",
+      "metrics": [],
+      "baseline": null,
+      "target": null,
+      "time_window": null,
+      "attribution": "CONTRIBUTORY",
+      "claims_causation": false,
+      "assumptions": [
+        "A story-led visual experience may support curiosity and understanding; this remains a hypothesis until tested with the intended audience."
+      ],
+      "risks": [
+        "Entertainment or recall proxies could be mistaken for understanding.",
+        "A numeric target could distort a qualitative artistic objective.",
+        "No empirical audience evidence is attached to this proposal."
+      ],
+      "owner": null,
+      "approver": null,
+      "status": "PROPOSED",
+      "conflicts_with": [],
+      "linked_message": null
+    },
+    {
+      "objective_id": "APO-GUARDRAIL-SCIENTIFIC-BOUNDARIES",
+      "statement": "Preserve scientific accuracy, source traceability and explicit boundaries of applicability in every educational explanation.",
+      "original_wording": "Не преувеличивать: реальные пузыри искажают потоки воздуха, контакт и другие силы; плёнка на рамке подчиняется рамке — это не свободный пузырь.",
+      "priority": "GUARDRAIL",
+      "level": "WORK_OUTPUT",
+      "intended_change": "Production materials distinguish the simplified explanatory model from real-world conditions and do not generalize beyond cited evidence.",
+      "success_criteria": "Each scientific claim has a source and an applicability boundary; required scientific-editor sign-off is recorded before recording/release.",
+      "evidence_type": "QUALITATIVE",
+      "measurement_method": "Document review against the episode science card and signed editorial review.",
+      "metrics": [],
+      "baseline": null,
+      "target": null,
+      "time_window": null,
+      "attribution": "DIRECT",
+      "claims_causation": false,
+      "assumptions": [
+        "Documentary review can detect unsupported or overgeneralized claims but does not replace empirical learning evaluation."
+      ],
+      "risks": [
+        "A correct source can still be simplified beyond its valid boundary.",
+        "A checklist PASS does not replace human scientific sign-off."
+      ],
+      "owner": null,
+      "approver": null,
+      "status": "PROPOSED",
+      "conflicts_with": [],
+      "linked_message": null
+    }
+  ],
+  "output_note": "This file is a proposal derived from existing project documents. It is not a signed charter, empirical outcome report, or production authorization."
+}
