@@ -35,9 +35,15 @@ class Tests(unittest.TestCase):
  def test_unresolved_rights_cannot_allow_temp_track(self):
   d=brief();d["sources"][0].update(recording_rights="unknown",recording_license="")
   with self.assertRaises(ValueError):M.compile_audio_references(d)
- def test_restricted_rights_cannot_have_uses(self):
+ def test_restricted_rights_blocks_dossier(self):
   d=brief();d["sources"][0].update(recording_rights="restricted",recording_license="",permitted_uses=[])
+  self.assertEqual(M.compile_audio_references(d)["status"],"NEEDS_INPUT")
+ def test_restricted_rights_cannot_allow_internal_use(self):
+  d=brief();d["sources"][0].update(recording_rights="restricted",recording_license="",permitted_uses=["internal_research"])
   with self.assertRaises(ValueError):M.compile_audio_references(d)
+ def test_non_music_composition_rights_not_applicable(self):
+  d=brief();d["sources"][0].update(kind="sound_effect",composition_rights="not_applicable",composition_license="",composition_attribution="Not a musical composition")
+  self.assertEqual(M.compile_audio_references(d)["status"],"READY_FOR_APPROVAL")
  def test_composition_license_required_separately(self):
   d=brief();d["sources"][0]["composition_license"]=""
   with self.assertRaises(ValueError):M.compile_audio_references(d)
