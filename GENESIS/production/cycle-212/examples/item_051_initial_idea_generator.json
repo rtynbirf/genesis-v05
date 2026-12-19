@@ -1,0 +1,66 @@
+{
+  "project_id": "DEMO-051",
+  "research_package_id": "RP-DEMO-050",
+  "creative_brief": "Synthetic concept ideation example only",
+  "target_audience": "Placeholder audience",
+  "prepared_on": "2026-01-01",
+  "facilitator_id": "CREATIVE",
+  "team_member_ids": [
+    "CREATIVE",
+    "PRODUCER"
+  ],
+  "constraints": [
+    "Use only rights-cleared materials"
+  ],
+  "ideas": [
+    {
+      "id": "IDEA-A",
+      "title": "Idea IDEA-A",
+      "logline": "A concise premise",
+      "core_premise": "A distinct story premise",
+      "audience_appeal": "Emotional connection",
+      "visual_direction": "Graphic visual language",
+      "feasibility_notes": "Prototype required",
+      "risks": [
+        "Schedule"
+      ],
+      "research_links": [
+        "F-1"
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "IDEA-B",
+      "title": "Idea IDEA-B",
+      "logline": "A concise premise",
+      "core_premise": "A distinct story premise",
+      "audience_appeal": "Emotional connection",
+      "visual_direction": "Graphic visual language",
+      "feasibility_notes": "Prototype required",
+      "risks": [
+        "Schedule"
+      ],
+      "research_links": [
+        "F-1"
+      ],
+      "status": "candidate"
+    },
+    {
+      "id": "IDEA-C",
+      "title": "Idea IDEA-C",
+      "logline": "A concise premise",
+      "core_premise": "A distinct story premise",
+      "audience_appeal": "Emotional connection",
+      "visual_direction": "Graphic visual language",
+      "feasibility_notes": "Prototype required",
+      "risks": [
+        "Schedule"
+      ],
+      "research_links": [
+        "F-1"
+      ],
+      "status": "shortlisted"
+    }
+  ],
+  "selection": {}
+}
