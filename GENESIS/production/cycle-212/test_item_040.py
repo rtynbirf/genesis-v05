@@ -8,7 +8,7 @@ def source(**kw):
  d={"source_id":"S1","title":"Illustrative score cue","creator":"Composer Example","work_title":"Cue Study","source_url":"https://example.org/audio-reference","source_type":"publisher_catalogue","kind":"music","date_created":"2025","accessed_at":"2026-12-20","composition_rights":"licensed","recording_rights":"licensed","composition_license":"Composition sync license record on file","recording_license":"Master use license record on file","composition_attribution":"Composer Example","recording_attribution":"Label Example","permitted_uses":["internal_research","temp_track","edit_reference"],"territory":"Worldwide","expiry_date":"2027-12-31","restrictions":["Final score use requires separate approval"],"technical_profile":tech(),"relevance_note":"Reference for restrained rhythmic tension","reviewer_id":"researcher","owner_id":"producer"}
  d.update(kw);return d
 def reference(**kw):
- d={"reference_id":"A1","source_id":"S1","purpose":"Explore restrained rhythmic tension","emotional_function":"Build anticipation without overpowering dialogue","learn_from":["Sparse rhythmic motif","Gradual dynamic build"],"avoid_copying":["Exact melody","Distinctive orchestration"],"adaptation_notes":"Create an original motif with different melodic contour and instrumentation.","use_status":"approved_use"}
+ d={"reference_id":"A1","source_id":"S1","purpose":"Explore restrained rhythmic tension","intended_use":"edit_reference","emotional_function":"Build anticipation without overpowering dialogue","learn_from":["Sparse rhythmic motif","Gradual dynamic build"],"avoid_copying":["Exact melody","Distinctive orchestration"],"adaptation_notes":"Create an original motif with different melodic contour and instrumentation.","use_status":"approved_use"}
  d.update(kw);return d
 def brief(**kw):
  d={"project_id":"GENESIS-AUDIO-001","review_completed":True,"team_member_ids":["researcher","producer"],"context":{"format":"Animated short","sound_direction":"Organic, intimate and textural","intended_uses":["Temp edit","Original score development"],"delivery_formats":["Stereo master","Festival DCP"]},"sources":[source()],"references":[reference()],"open_questions":[]}
@@ -95,4 +95,11 @@ class Tests(unittest.TestCase):
   with self.assertRaises(ValueError):M.compile_audio_references(brief(extra=True))
  def test_deterministic_hash(self):
   self.assertEqual(M.compile_audio_references(brief())["audio_reference_sha256"],M.compile_audio_references(brief())["audio_reference_sha256"])
+
+ def test_reference_intended_use_must_be_permitted(self):
+  d=brief();d["references"][0]["intended_use"]="distribution"
+  with self.assertRaises(ValueError):M.compile_audio_references(d)
+ def test_invalid_reference_intended_use(self):
+  d=brief();d["references"][0]["intended_use"]="unrestricted"
+  with self.assertRaises(ValueError):M.compile_audio_references(d)
 if __name__=="__main__":unittest.main()
