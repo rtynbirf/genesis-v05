@@ -240,5 +240,18 @@ class TestWTIEProductionProfile(unittest.TestCase):
             approve_profile(forged, "test-authority", "TEST-DECISION-005")
 
 
+    def test_approval_recomputes_derived_fields_instead_of_trusting_status(self):
+        forged = work_type_intelligence_engine({
+            "work_form": ["SHORT_FILM", "SERIES"],
+            "purpose": "ENTERTAINMENT",
+            "narrative": "EPISODIC",
+        })
+        forged["status"] = "READY_FOR_APPROVAL"
+        forged["conflicts"] = []
+        forged["critical_unknowns"] = []
+        with self.assertRaises(WTIEError):
+            approve_profile(forged, "test-authority", "TEST-DECISION-006")
+
+
 if __name__ == "__main__":
     unittest.main()
