@@ -1,0 +1,22 @@
+{
+  "item_id": "GEN-PROD-022",
+  "source_item": 22,
+  "work_package": "WP01",
+  "artifacts": [
+    "GENESIS/production/cycle-212/ITEM_022_SPEC.md",
+    "GENESIS/production/cycle-212/item_022_production_regulation.py",
+    "GENESIS/production/cycle-212/test_item_022.py",
+    "GENESIS/production/cycle-212/examples/item_022_regulation_brief.json"
+  ],
+  "entrypoint": "compile_production_regulation",
+  "test_command": "python GENESIS/production/cycle-212/test_item_022.py",
+  "test_cases": 17,
+  "execution_status": "PENDING_CI",
+  "acceptance_status": "IMPLEMENTED_NOT_ACCEPTED",
+  "notes": [
+    "Procedure step order and escalation route order are preserved.",
+    "The compiler does not invent legal obligations, SLAs, response times or authority.",
+    "Rules and procedures require explicit owners and evidence.",
+    "No test PASS is claimed by this manifest."
+  ]
+}
