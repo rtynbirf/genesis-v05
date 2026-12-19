@@ -346,6 +346,53 @@
           "note": "релиз-фиксация не начиналась"
         }
       }
+    },
+    "apo-chemu-004": {
+      "title": "Как знак сохраняет знание?",
+      "tz_code": "GEN-APO-004",
+      "status": "DRAFT",
+      "gates": {
+        "G0": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "note": "Research dossier exists; fact-check and subject-matter review still required."
+        },
+        "G1": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "note": "No acceptance evidence yet."
+        },
+        "G2": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "note": "No acceptance evidence yet."
+        },
+        "G3": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "note": "No acceptance evidence yet."
+        },
+        "G4": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "note": "No acceptance evidence yet."
+        },
+        "G5": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "note": "No acceptance evidence yet."
+        },
+        "G6": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "note": "No acceptance evidence yet."
+        },
+        "G7": {
+          "status": "NOT_STARTED",
+          "evidence": [],
+          "note": "No acceptance evidence yet."
+        }
+      }
     }
   },
   "progress_snapshot": {
