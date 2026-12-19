@@ -7,6 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 ONTOLOGY = ROOT / "GENESIS/architecture/GENESIS_EMERGENCE_CONTRACT.v1.0.json"
 TRACE = ROOT / "GENESIS/production/apo-chemu/GENESIS_EMERGENCE_TRACE.v1.0.json"
+PIPELINE = ROOT / "GENESIS/production/apo-chemu/PRODUCTION_PIPELINE.json"
 EXPECTED = {
     "EMERGE", "DIFFERENTIATE", "INTERACT", "CHANGE", "RECUR",
     "DISCOVER_PATTERN", "ORGANIZE", "VERIFY", "GENERALIZE",
@@ -30,10 +31,21 @@ def validate() -> list[str]:
         errors.append("all operators must not be forced into every scenario")
     if trace.get("sequence_policy") != "CAUSAL_GRAPH_NOT_FIXED_ORDER":
         errors.append("scenario trace must declare a causal graph, not a fixed sequence")
+    pipeline = load(PIPELINE)
+    registry_contract = pipeline.get("genesis_emergence", {})
+    if registry_contract.get("scenario_trace") != "GENESIS_EMERGENCE_TRACE.v1.0.json":
+        errors.append("production registry must point to the emergence scenario trace")
+    if registry_contract.get("semantics") != "CAUSAL_GRAPH_NOT_FIXED_ORDER":
+        errors.append("production registry must preserve non-linear causal semantics")
+    if registry_contract.get("gates_authority") != "G0-G7_UNCHANGED":
+        errors.append("production registry must preserve G0-G7 authority")
     scenarios = trace.get("scenarios", [])
     if {s.get("product_id") for s in scenarios} != {"apo-chemu-001", "apo-chemu-002", "apo-chemu-003"}:
         errors.append("scenario trace must cover EP001, EP002 and EP003 exactly")
     for scenario in scenarios:
+        product = (pipeline.get("products") or {}).get(scenario.get("product_id"))
+        if not product or product.get("emergence_trace") != "GENESIS_EMERGENCE_TRACE.v1.0.json":
+            errors.append(f"{scenario.get('product_id')}: production registry trace pointer missing")
         script = ROOT / "GENESIS/production/apo-chemu" / scenario.get("script", "")
         if not script.is_file():
             errors.append(f"{scenario.get('product_id')}: screenplay missing: {script.name}")
