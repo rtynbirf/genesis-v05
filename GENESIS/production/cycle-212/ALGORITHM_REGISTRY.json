@@ -493,6 +493,29 @@
         "GEN-PROD-021"
       ],
       "next_item": 23
+    },
+    "23": {
+      "item_id": "GEN-PROD-023",
+      "source_title": "Создание структуры проекта и системы идентификаторов",
+      "module": "item_023_project_structure.py",
+      "entrypoint": "compile_project_structure",
+      "specification": "ITEM_023_SPEC.md",
+      "tests": "test_item_023.py",
+      "example": "examples/item_023_project_brief.json",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "project_brief.json",
+        "GEN-PROD-001..022 decisions"
+      ],
+      "outputs": [
+        "Project Structure Manifest"
+      ],
+      "depends_on": [
+        "GEN-PROD-020",
+        "GEN-PROD-021",
+        "GEN-PROD-022"
+      ],
+      "next_item": 24
     }
   },
   "execution_policy": {
