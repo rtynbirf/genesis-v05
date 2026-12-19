@@ -984,6 +984,39 @@
         "GEN-PROD-038"
       ],
       "next_item": 40
+    },
+    "40": {
+      "item_id": "GEN-PROD-040",
+      "source_title": "Сбор звуковых и музыкальных референсов",
+      "module": "item_040_audio_references.py",
+      "entrypoint": "compile_audio_references",
+      "specification": "ITEM_040_SPEC.md",
+      "tests": "test_item_040.py",
+      "example": "examples/item_040_audio_references.json",
+      "evidence_manifest": "ITEM_040_EVIDENCE.json",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "GEN-PROD-037 Trend Intelligence Dossier",
+        "GEN-PROD-038 Technology Assessment Dossier",
+        "GEN-PROD-039 Visual Reference Library",
+        "team roster",
+        "sound and music source records, technical profiles and rights evidence"
+      ],
+      "outputs": [
+        "Sound and Music Reference Dossier",
+        "source-linked audio reference catalogue",
+        "technical and emotional descriptors",
+        "separate composition and recording rights register",
+        "permitted-use register",
+        "audio_reference_sha256"
+      ],
+      "depends_on": [
+        "GEN-PROD-020",
+        "GEN-PROD-037",
+        "GEN-PROD-038",
+        "GEN-PROD-039"
+      ],
+      "next_item": 41
     }
   },
   "execution_policy": {
