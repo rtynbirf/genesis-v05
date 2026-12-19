@@ -132,6 +132,7 @@ class StorageManifestTests(unittest.TestCase):
 
     def test_missing_version_catalog_blocks(self):
         data = brief(version_ids=[])
+        data["materials"][0]["version_id"] = None
         result = MODULE.compile_storage_manifest(data)
         self.assertEqual(result["status"], "NEEDS_INPUT")
         self.assertIn("version_ids", result["missing_fields"])
