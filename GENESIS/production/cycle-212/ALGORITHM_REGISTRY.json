@@ -175,6 +175,33 @@
         "GEN-PROD-007"
       ],
       "next_item": 9
+    },
+    "9": {
+      "item_id": "GEN-PROD-009",
+      "source_title": "Определение художественной концепции",
+      "module": "item_009_artistic_concept.py",
+      "entrypoint": "classify",
+      "specification": "ITEM_009_SPEC.md",
+      "tests": "test_item_009.py",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "project_brief.json",
+        "GEN-PROD-001..008 decisions"
+      ],
+      "outputs": [
+        "Artistic Concept Brief"
+      ],
+      "depends_on": [
+        "GEN-PROD-001",
+        "GEN-PROD-002",
+        "GEN-PROD-003",
+        "GEN-PROD-004",
+        "GEN-PROD-005",
+        "GEN-PROD-006",
+        "GEN-PROD-007",
+        "GEN-PROD-008"
+      ],
+      "next_item": 10
     }
   },
   "execution_policy": {
