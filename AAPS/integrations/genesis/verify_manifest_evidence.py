@@ -18,11 +18,15 @@ def audit(manifest_path: Path, repository_root: Path) -> dict[str, Any]:
         raise ValueError("manifest must be inside repository root")
     raw_manifest = manifest_path.read_bytes()
     data = json.loads(raw_manifest)
+    if not isinstance(data, dict):
+        raise ValueError("manifest root must be an object")
     if data.get("schema") != "genesis-production-pipeline":
         raise ValueError("unsupported GENESIS pipeline schema")
     products = data.get("products")
     if not isinstance(products, dict) or not products:
         raise ValueError("manifest products must be a non-empty object")
+    if any(not isinstance(key, str) or not key.strip() for key in products):
+        raise ValueError("manifest product IDs must be non-empty strings")
 
     checked: list[dict[str, Any]] = []
     missing: list[str] = []
