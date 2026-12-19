@@ -1,0 +1,42 @@
+{
+  "project_id": "GENESIS-PILOT-001",
+  "versioning_reviewed": true,
+  "artifacts": [
+    {
+      "artifact_id": "CHAR-MIRA-MODEL",
+      "artifact_type": "character-model",
+      "name": "Mira character model",
+      "versions": [
+        {
+          "version_id": "VER-MIRA-001",
+          "version": "1.0.0",
+          "parent_version_id": null,
+          "change_type": "initial",
+          "summary": "Initial approved model package",
+          "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "created_by": "artist-01",
+          "created_at": "2027-01-05T12:00:00+01:00",
+          "status": "approved",
+          "evidence": ["model-review:v1"],
+          "approved_by": "art-director-01",
+          "approved_at": "2027-01-06T15:00:00+01:00"
+        },
+        {
+          "version_id": "VER-MIRA-002",
+          "version": "1.0.1",
+          "parent_version_id": "VER-MIRA-001",
+          "change_type": "patch",
+          "summary": "Corrected texture seams",
+          "content_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "created_by": "artist-01",
+          "created_at": "2027-01-08T12:00:00+01:00",
+          "status": "review",
+          "evidence": ["texture-change:v2"]
+        }
+      ]
+    }
+  ],
+  "decision": {
+    "status": "PENDING"
+  }
+}
