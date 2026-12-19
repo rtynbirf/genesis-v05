@@ -12,5 +12,5 @@ class Stage65Tests(unittest.TestCase):
   self.assertTrue(any(x.code=="MISSING" for x in validate(p)))
  def test_bad_lineage_hash_blocks(self):
   r=build_package(sample(),upstream_sha256="bad")
-  self.assertTrue(any(x.code=="INVALID_UPSTREAM_HASH" for x in r["validation_issues"]))
+  self.assertTrue(any(x["code"] == "INVALID_UPSTREAM_HASH" for x in r["validation_issues"]))
 if __name__=="__main__": unittest.main()
