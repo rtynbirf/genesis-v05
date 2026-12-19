@@ -47,9 +47,11 @@ class ThemeResearchTests(unittest.TestCase):
     def test_invalid_confidence_rejected(self):
         d=brief(); d["findings"][0]["confidence"]="absolute"
         with self.assertRaises(ValueError): MODULE.compile_theme_research(d)
-    def test_open_question_blocks(self):
+    def test_open_question_is_explicit_open_research(self):
         d=brief(); d["research_questions"][0]["status"]="in_progress"
-        self.assertEqual(MODULE.compile_theme_research(d)["status"],"NEEDS_INPUT")
+        r=MODULE.compile_theme_research(d)
+        self.assertEqual(r["status"],"OPEN_RESEARCH")
+        self.assertEqual(r["open_question_ids"],["Q-001"])
     def test_theme_unknown_finding_rejected(self):
         d=brief(); d["synthesis"]["themes"][0]["finding_ids"]=["UNKNOWN"]
         with self.assertRaises(ValueError): MODULE.compile_theme_research(d)
