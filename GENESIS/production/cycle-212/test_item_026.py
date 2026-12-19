@@ -130,6 +130,17 @@ class StorageManifestTests(unittest.TestCase):
         data["materials"][0]["version_id"] = None
         self.assertEqual(MODULE.compile_storage_manifest(data)["status"], "NEEDS_INPUT")
 
+    def test_missing_version_catalog_blocks(self):
+        data = brief(version_ids=[])
+        result = MODULE.compile_storage_manifest(data)
+        self.assertEqual(result["status"], "NEEDS_INPUT")
+        self.assertIn("version_ids", result["missing_fields"])
+
+    def test_version_reference_must_resolve_even_when_catalog_empty(self):
+        data = brief(version_ids=[])
+        with self.assertRaises(ValueError):
+            MODULE.compile_storage_manifest(data)
+
     def test_backup_state_warns_without_false_pass(self):
         data = brief()
         data["storage_locations"][0]["backup_state"] = "configured"
