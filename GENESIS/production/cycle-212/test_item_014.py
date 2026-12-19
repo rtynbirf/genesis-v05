@@ -63,7 +63,7 @@ class TechnicalProfileTests(unittest.TestCase):
     def test_approval_requires_identity_and_timestamp(self):
         data = brief(decision={"status": "APPROVED", "approved_by": "producer"})
         result = MODULE.compile_profile(data)
-        self.assertNotEqual(result["status"], "LOCKED")
+        self.assertEqual(result["status"], "NEEDS_REVIEW")
 
     def test_explicit_approval_locks_profile(self):
         data = brief(decision={
