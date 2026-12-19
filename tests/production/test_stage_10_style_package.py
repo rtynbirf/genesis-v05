@@ -31,10 +31,10 @@ class Stage10Tests(unittest.TestCase):
         self.assertEqual(r["source_items"],list(range(243,267))); self.assertEqual(len(r["sha256"]),64)
     def test_missing_palette_usage_is_invalid(self):
         p=payload(); p["primary_palette"][0].pop("usage")
-        self.assertTrue(any(x["code"]=="INVALID" and x.source_number==250 for x in validate_style_inputs(p)))
+        self.assertTrue(any(x.code=="INVALID" and x.source_number==250 for x in validate_style_inputs(p)))
     def test_style_approval_requires_passing_reviews(self):
         p=payload(); p["approval"]["approved"]=True; p["cross_domain_style_review"]["result"]="revise"
-        self.assertTrue(any(x["code"]=="REVIEW_NOT_PASSED" for x in validate_style_inputs(p)))
+        self.assertTrue(any(x.code=="REVIEW_NOT_PASSED" for x in validate_style_inputs(p)))
     def test_upstream_hashes_required(self):
         r=build_style_package(payload(),environment_package_sha256="bad",character_package_sha256="c"*64)
         self.assertEqual(r["status"],"NEEDS_INPUT")
