@@ -39,22 +39,24 @@ The container runs as non-root UID 10001. Persistent state belongs in the mounte
 
 ## Goal-specific dependency planning
 
-The planner accepts a goal-specific DAG. It does not impose a universal sequence.
-Independent operations are grouped into deterministic parallel waves; unresolved
-dependencies and cycles are rejected.
+The planner derives only the dependency closure needed for requested targets.
+It detects cycles and missing dependencies, checks required capabilities and
+resources, and returns deterministic parallel waves. Planning never claims
+that execution has occurred.
 
 Example `plan.json`:
 
 ```json
 {
-  "plan_id": "scene-001",
-  "goal": "produce a verified animated scene",
-  "processes": [
-    {"process_id": "storyboard", "requires": []},
-    {"process_id": "assets", "requires": []},
-    {"process_id": "layout", "requires": ["storyboard", "assets"]},
-    {"process_id": "animation", "requires": ["layout"]},
-    {"process_id": "review", "requires": ["animation"]}
+  "targets": ["delivery"],
+  "available_capabilities": ["analysis", "design", "writing"],
+  "available_resources": ["render-farm"],
+  "operations": [
+    {"id": "brief", "depends_on": [], "capabilities": ["analysis"]},
+    {"id": "design", "depends_on": ["brief"], "capabilities": ["design"]},
+    {"id": "story", "depends_on": ["brief"], "capabilities": ["writing"]},
+    {"id": "scene", "depends_on": ["design", "story"], "resources": ["render-farm"]},
+    {"id": "delivery", "depends_on": ["scene"]}
   ]
 }
 ```
@@ -65,5 +67,6 @@ Run:
 cat plan.json | docker run --rm -i ghcr.io/rtynbirf/genesis-runtime:latest plan
 ```
 
-The output contains topologically ordered execution waves. This is planning
-output only: the CLI does not yet dispatch workers or claim that processes ran.
+The result includes the target dependency closure, parallel waves, missing
+capabilities/resources, a deterministic plan digest and explicit
+`PLANNED_NOT_EXECUTED` states.
