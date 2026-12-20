@@ -1399,6 +1399,33 @@
         "GEN-PROD-052"
       ],
       "next_item": 54
+    },
+    "54": {
+      "item_id": "GEN-PROD-054",
+      "source_title": "Определение главной темы.",
+      "module": "item_054_main_theme.py",
+      "entrypoint": "compile_main_theme",
+      "specification": "ITEM_054_SPEC.md",
+      "tests": "test_item_054.py",
+      "example": "examples/item_054_main_theme.json",
+      "evidence_manifest": "ITEM_054_EVIDENCE.json",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "GEN-PROD-053 creative concept",
+        "author-defined theme structure",
+        "author and independent reviewer"
+      ],
+      "outputs": [
+        "Main Theme Package",
+        "value structure",
+        "character transformation",
+        "recurring motifs",
+        "main_theme_sha256"
+      ],
+      "depends_on": [
+        "GEN-PROD-053"
+      ],
+      "next_item": 55
     }
   },
   "execution_policy": {
