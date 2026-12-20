@@ -1,0 +1,18 @@
+{
+  "item_id": "GEN-PROD-055",
+  "source_title": "Определение основной мысли.",
+  "artifacts": [
+    "item_055_main_thought.py",
+    "ITEM_055_SPEC.md",
+    "test_item_055.py",
+    "examples/item_055_main_thought.json"
+  ],
+  "test_cases": 20,
+  "execution_status": "PENDING_CI",
+  "acceptance_status": "IMPLEMENTED_NOT_ACCEPTED",
+  "limitations": [
+    "Structures author-defined thought; does not determine objective truth",
+    "Human review and approval required"
+  ],
+  "next_item": 56
+}
