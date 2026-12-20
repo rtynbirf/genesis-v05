@@ -1,0 +1,48 @@
+{
+  "project_id": "DEMO-059",
+  "work_title": "Synthetic short synopsis",
+  "genre": "Animated family adventure",
+  "intended_audience": "Family audience",
+  "concept_id": "CONCEPT-DEMO-053",
+  "logline_id": "LOGLINE-DEMO-058",
+  "conflict_id": "CONFLICT-DEMO-056",
+  "differentiator_id": "DIFF-DEMO-057",
+  "facilitator_id": "WRITER",
+  "team_member_ids": [
+    "WRITER",
+    "PRODUCER"
+  ],
+  "prepared_on": "2026-01-01",
+  "protagonist": "Mira, a young lighthouse apprentice",
+  "initial_situation": "A coastal village depends on an ageing beacon.",
+  "inciting_incident": "The beacon fails as fog approaches.",
+  "protagonist_goal": "Unite villagers to restore safe passage.",
+  "central_conflict": "Distrust prevents cooperation as danger grows.",
+  "major_turning_points": [
+    "Mira discovers household lights can form a signal.",
+    "Her first attempt fails because neighbours refuse to cooperate.",
+    "She asks a former rival to coordinate the final pattern."
+  ],
+  "climax": "The villagers complete the light network and guide boats home.",
+  "resolution": "The village restores its beacon and maintains the shared signal.",
+  "synopsis": "Mira is an apprentice in a coastal village whose ageing beacon guides boats. When it fails as fog approaches, the villagers argue over responsibility. Mira discovers their household lamps can form a visible signal, but her first attempt fails because neighbours refuse to cooperate. She asks a former rival to help coordinate the pattern. As the fog thickens, boats offshore lose their bearings. Mira trusts the rival with the final signal, and the neighbours complete the network together. The boats reach harbour safely. The village restores its beacon and keeps the shared signal system, while Mira earns the community's trust.",
+  "word_limit": 500,
+  "source_artifact_ids": [
+    "CONCEPT-DEMO-053",
+    "LOGLINE-DEMO-058",
+    "CONFLICT-DEMO-056",
+    "DIFF-DEMO-057"
+  ],
+  "validation_checks": {
+    "logline_alignment": "pass",
+    "causal_progression": "pass",
+    "protagonist_agency": "pass",
+    "conflict_escalation": "pass",
+    "character_arc": "pass",
+    "climax_resolves_central_conflict": "not_assessed",
+    "resolution_follows_climax": "not_assessed",
+    "genre_and_audience_fit": "not_assessed",
+    "clarity_and_concision": "not_assessed"
+  },
+  "decision": {}
+}
