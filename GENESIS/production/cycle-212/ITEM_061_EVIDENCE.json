@@ -1,0 +1,41 @@
+{
+  "item_id": "GEN-PROD-061",
+  "source_title": "Сравнение концепций по оригинальности, выразительности, реализуемости и потенциалу.",
+  "source_file": "GENESIS/production/full-cycle-1585/SOURCE_ITEMS_001_1585.md",
+  "source_line": 61,
+  "depends_on": [
+    "GEN-PROD-060"
+  ],
+  "artifacts": [
+    "item_061_concept_evaluation.py",
+    "ITEM_061_SPEC.md",
+    "test_item_061.py",
+    "examples/item_061_concept_evaluation_input.json",
+    "examples/item_061_concept_evaluation_output.json"
+  ],
+  "test_cases": 44,
+  "execution_status": "LOCAL_44_PASS_CI_PENDING",
+  "acceptance_status": "IMPLEMENTED_NOT_ACCEPTED",
+  "claims_not_made": [
+    "No global originality claim",
+    "No legal clearance",
+    "No market or audience forecast",
+    "No automatic concept selection or approval",
+    "Synthetic example scores are illustrative and are not an evaluation of a real approved project."
+  ],
+  "next_item": 62,
+  "source_catalog_blob_sha": "7a01d1cf41a67047d23b9be54eaf667e297ba357",
+  "upstream_variants_sha256": "40f0c615ab97e1114926c98663b80444a4ae64c78f24c89b24cb50758980d50d",
+  "example_output_sha256": "922c69a605fc43dfa896eb364679bf088302a395892ad0a2cf229c5ad3f5d530",
+  "local_validation": {
+    "passed": 44,
+    "failed": 0,
+    "errors": 0,
+    "scope": "43 contract cases plus non-object fail-closed regression against the current compiler snapshot"
+  },
+  "artifact_blob_shas": {
+    "input_example": "6eb2ca1a3401550907ae31ac26fb57cf8a0cadb9",
+    "output_example": "36ae75314053b9c00bc89fa1e3e93f610071d3ba"
+  },
+  "ci_status": "PENDING"
+}
