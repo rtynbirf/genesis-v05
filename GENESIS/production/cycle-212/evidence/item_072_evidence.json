@@ -7,7 +7,7 @@
   "spec": "ITEM_072_SPEC.md",
   "tests": "test_item_072_dramatic_conflict.py",
   "fixture": "examples/item_072_dramatic_conflict.json",
-  "test_count": 19,
+  "test_count": 20,
   "test_execution": "PENDING_AUTHORIZED_CI",
   "upstream_item": 71,
   "upstream_pr": 221,
