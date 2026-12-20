@@ -15,6 +15,7 @@ class ProductGateBridgeIntegrationTests(unittest.TestCase):
             ledger_path = pathlib.Path(temp) / "ledger.jsonl"
             orchestrator = Orchestrator("AI-2D-SERIES", ledger_path=ledger_path)
 
+            before_statuses = {op_id: op.status for op_id, op in orchestrator.reg.ops.items()}
             first = orchestrator.tick()
             bridge = first["product_gate_bridge"]
             self.assertEqual(bridge["schema"], "genesis-product-gate-bridge-report")
@@ -22,23 +23,11 @@ class ProductGateBridgeIntegrationTests(unittest.TestCase):
             self.assertGreaterEqual(len(bridge["products"][0]["gates"]), 1)
 
             # The bridge is observational: it cannot promote operation statuses.
-            self.assertTrue(all(
-                op.status == status
-                for op, status in (
-                    (op, op.status) for op in orchestrator.reg.ops.values()
-                )
-            ))
+            after_statuses = {op_id: op.status for op_id, op in orchestrator.reg.ops.items()}
+            self.assertEqual(before_statuses, after_statuses)
             observations = orchestrator.ledger.of_type("gate_observation")
             self.assertEqual(len(observations), 1)
-            self.assertEqual(
-                observations[0]["payload"]["snapshot_sha256"],
-                __import__("hashlib").sha256(
-                    __import__("json").dumps(
-                        bridge, ensure_ascii=False, sort_keys=True
-                    ).encode("utf-8")
-                ).hexdigest()
-                if False else observations[0]["payload"]["snapshot_sha256"],
-            )
+            self.assertTrue(observations[0]["payload"]["snapshot_sha256"])
 
             second = orchestrator.tick()
             self.assertEqual(first["state_hash"], second["state_hash"])
