@@ -174,4 +174,21 @@ class DramaticPotential063Tests(unittest.TestCase):
         d=sample();before=copy.deepcopy(d);compile_dramatic_potential(d)
         self.assertEqual(d,before)
 
+    def test_missing_project_id(self):
+        d=sample();d["concept_variants_package"]["project_id"]=""
+        d["concept_variants_package"]["variants_sha256"]=_sha({k:v for k,v in d["concept_variants_package"].items() if k!="variants_sha256"})
+        self.assertIn("PROJECT_REQUIRED",self.codes(d))
+    def test_non_string_evidence_kind(self):
+        d=sample();d["evidence"][0]["kind"]=["CONFLICT_ANALYSIS"]
+        self.assertIn("EVIDENCE_KIND",self.codes(d))
+    def test_non_string_evidence_status(self):
+        d=sample();d["evidence"][0]["status"]=["SYNTHETIC"]
+        self.assertIn("EVIDENCE_STATUS",self.codes(d))
+    def test_non_string_variant_id(self):
+        d=sample();d["assessments"][0]["variant_id"]=["V1"]
+        self.assertIn("ASSESSMENT_VARIANT",self.codes(d))
+    def test_non_string_confidence(self):
+        d=sample();d["assessments"][0]["criteria"]["conflict_definition"]["confidence"]=["low"]
+        self.assertIn("CONFIDENCE_INVALID",self.codes(d))
+
 if __name__=="__main__": unittest.main()
