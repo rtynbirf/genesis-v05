@@ -1,0 +1,395 @@
+{
+  "item_id": "GEN-PROD-061",
+  "source_title": "Сравнение концепций по оригинальности, выразительности, реализуемости и потенциалу.",
+  "upstream_item_id": "GEN-PROD-060",
+  "upstream_variants_sha256": "1bda93d1a7d82cad32b53eef09e5e32821a827ce9f98dce2057e53a67de08c6f",
+  "evaluation_brief": {
+    "target_audience": "Family audience; final band unknown.",
+    "format": "Animated special.",
+    "production_constraints": "No approved budget or schedule.",
+    "resource_envelope": "Crew and tools unknown.",
+    "evaluation_horizon": "Concept-stage only.",
+    "weights": {
+      "originality": 25,
+      "expressiveness": 25,
+      "feasibility": 25,
+      "potential": 25
+    }
+  },
+  "rubric": {
+    "scale": "0–5, evaluator-assigned; not a probability or objective truth",
+    "anchors": {
+      "0": "No usable support, or material contradiction.",
+      "1": "Weak support; major gaps or severe tradeoffs.",
+      "2": "Limited support; important unresolved weaknesses.",
+      "3": "Adequate within the declared scope; material caveats remain.",
+      "4": "Strong support within the declared scope; manageable caveats remain.",
+      "5": "Exceptional relative to the declared comparison set; not a claim of universal superiority."
+    },
+    "criteria": [
+      "originality",
+      "expressiveness",
+      "feasibility",
+      "potential"
+    ],
+    "weights_percent": {
+      "originality": 25,
+      "expressiveness": 25,
+      "feasibility": 25,
+      "potential": 25
+    }
+  },
+  "comparison_rows": [
+    {
+      "variant_id": "V1",
+      "criteria": {
+        "originality": {
+          "score_0_to_5": 3,
+          "weight_percent": 25,
+          "weighted_points": 15,
+          "rationale": "Provisional originality assessment for V1.",
+          "evidence_refs": [
+            "CMP-V1"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Evidence is synthetic and incomplete."
+          ]
+        },
+        "expressiveness": {
+          "score_0_to_5": 3,
+          "weight_percent": 25,
+          "weighted_points": 15,
+          "rationale": "Provisional expressiveness assessment for V1.",
+          "evidence_refs": [
+            "CRE-V1"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Evidence is synthetic and incomplete."
+          ]
+        },
+        "feasibility": {
+          "score_0_to_5": 3,
+          "weight_percent": 25,
+          "weighted_points": 15,
+          "rationale": "Provisional feasibility assessment for V1.",
+          "evidence_refs": [
+            "PROD-V1"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Evidence is synthetic and incomplete."
+          ]
+        },
+        "potential": {
+          "score_0_to_5": 3,
+          "weight_percent": 25,
+          "weighted_points": 15,
+          "rationale": "Provisional potential assessment for V1.",
+          "evidence_refs": [
+            "AUD-V1"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Evidence is synthetic and incomplete."
+          ]
+        }
+      },
+      "weighted_score_0_to_100": 60,
+      "strengths": [
+        "Strength V1"
+      ],
+      "weaknesses": [
+        "Weakness V1"
+      ],
+      "risks": [
+        "Risk V1"
+      ],
+      "unresolved_questions": [
+        "Question V1"
+      ],
+      "tradeoffs": [
+        "Tradeoff V1"
+      ]
+    },
+    {
+      "variant_id": "V2",
+      "criteria": {
+        "originality": {
+          "score_0_to_5": 3,
+          "weight_percent": 25,
+          "weighted_points": 15,
+          "rationale": "Provisional originality assessment for V2.",
+          "evidence_refs": [
+            "CMP-V2"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Evidence is synthetic and incomplete."
+          ]
+        },
+        "expressiveness": {
+          "score_0_to_5": 3,
+          "weight_percent": 25,
+          "weighted_points": 15,
+          "rationale": "Provisional expressiveness assessment for V2.",
+          "evidence_refs": [
+            "CRE-V2"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Evidence is synthetic and incomplete."
+          ]
+        },
+        "feasibility": {
+          "score_0_to_5": 3,
+          "weight_percent": 25,
+          "weighted_points": 15,
+          "rationale": "Provisional feasibility assessment for V2.",
+          "evidence_refs": [
+            "PROD-V2"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Evidence is synthetic and incomplete."
+          ]
+        },
+        "potential": {
+          "score_0_to_5": 3,
+          "weight_percent": 25,
+          "weighted_points": 15,
+          "rationale": "Provisional potential assessment for V2.",
+          "evidence_refs": [
+            "AUD-V2"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Evidence is synthetic and incomplete."
+          ]
+        }
+      },
+      "weighted_score_0_to_100": 60,
+      "strengths": [
+        "Strength V2"
+      ],
+      "weaknesses": [
+        "Weakness V2"
+      ],
+      "risks": [
+        "Risk V2"
+      ],
+      "unresolved_questions": [
+        "Question V2"
+      ],
+      "tradeoffs": [
+        "Tradeoff V2"
+      ]
+    },
+    {
+      "variant_id": "V3",
+      "criteria": {
+        "originality": {
+          "score_0_to_5": 3,
+          "weight_percent": 25,
+          "weighted_points": 15,
+          "rationale": "Provisional originality assessment for V3.",
+          "evidence_refs": [
+            "CMP-V3"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Evidence is synthetic and incomplete."
+          ]
+        },
+        "expressiveness": {
+          "score_0_to_5": 3,
+          "weight_percent": 25,
+          "weighted_points": 15,
+          "rationale": "Provisional expressiveness assessment for V3.",
+          "evidence_refs": [
+            "CRE-V3"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Evidence is synthetic and incomplete."
+          ]
+        },
+        "feasibility": {
+          "score_0_to_5": 3,
+          "weight_percent": 25,
+          "weighted_points": 15,
+          "rationale": "Provisional feasibility assessment for V3.",
+          "evidence_refs": [
+            "PROD-V3"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Evidence is synthetic and incomplete."
+          ]
+        },
+        "potential": {
+          "score_0_to_5": 3,
+          "weight_percent": 25,
+          "weighted_points": 15,
+          "rationale": "Provisional potential assessment for V3.",
+          "evidence_refs": [
+            "AUD-V3"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Evidence is synthetic and incomplete."
+          ]
+        }
+      },
+      "weighted_score_0_to_100": 60,
+      "strengths": [
+        "Strength V3"
+      ],
+      "weaknesses": [
+        "Weakness V3"
+      ],
+      "risks": [
+        "Risk V3"
+      ],
+      "unresolved_questions": [
+        "Question V3"
+      ],
+      "tradeoffs": [
+        "Tradeoff V3"
+      ]
+    }
+  ],
+  "evidence_register": [
+    {
+      "evidence_id": "AUD-V1",
+      "kind": "AUDIENCE_CONTEXT",
+      "source": "fixture://aud/v1",
+      "status": "SYNTHETIC",
+      "limitations": [
+        "Synthetic fixture only; not real-world verification."
+      ]
+    },
+    {
+      "evidence_id": "AUD-V2",
+      "kind": "AUDIENCE_CONTEXT",
+      "source": "fixture://aud/v2",
+      "status": "SYNTHETIC",
+      "limitations": [
+        "Synthetic fixture only; not real-world verification."
+      ]
+    },
+    {
+      "evidence_id": "AUD-V3",
+      "kind": "AUDIENCE_CONTEXT",
+      "source": "fixture://aud/v3",
+      "status": "SYNTHETIC",
+      "limitations": [
+        "Synthetic fixture only; not real-world verification."
+      ]
+    },
+    {
+      "evidence_id": "CMP-V1",
+      "kind": "COMPARATOR",
+      "source": "fixture://cmp/v1",
+      "status": "SYNTHETIC",
+      "limitations": [
+        "Synthetic fixture only; not real-world verification."
+      ]
+    },
+    {
+      "evidence_id": "CMP-V2",
+      "kind": "COMPARATOR",
+      "source": "fixture://cmp/v2",
+      "status": "SYNTHETIC",
+      "limitations": [
+        "Synthetic fixture only; not real-world verification."
+      ]
+    },
+    {
+      "evidence_id": "CMP-V3",
+      "kind": "COMPARATOR",
+      "source": "fixture://cmp/v3",
+      "status": "SYNTHETIC",
+      "limitations": [
+        "Synthetic fixture only; not real-world verification."
+      ]
+    },
+    {
+      "evidence_id": "CRE-V1",
+      "kind": "CREATIVE_MATERIAL",
+      "source": "fixture://cre/v1",
+      "status": "SYNTHETIC",
+      "limitations": [
+        "Synthetic fixture only; not real-world verification."
+      ]
+    },
+    {
+      "evidence_id": "CRE-V2",
+      "kind": "CREATIVE_MATERIAL",
+      "source": "fixture://cre/v2",
+      "status": "SYNTHETIC",
+      "limitations": [
+        "Synthetic fixture only; not real-world verification."
+      ]
+    },
+    {
+      "evidence_id": "CRE-V3",
+      "kind": "CREATIVE_MATERIAL",
+      "source": "fixture://cre/v3",
+      "status": "SYNTHETIC",
+      "limitations": [
+        "Synthetic fixture only; not real-world verification."
+      ]
+    },
+    {
+      "evidence_id": "PROD-V1",
+      "kind": "PRODUCTION_CONTEXT",
+      "source": "fixture://prod/v1",
+      "status": "SYNTHETIC",
+      "limitations": [
+        "Synthetic fixture only; not real-world verification."
+      ]
+    },
+    {
+      "evidence_id": "PROD-V2",
+      "kind": "PRODUCTION_CONTEXT",
+      "source": "fixture://prod/v2",
+      "status": "SYNTHETIC",
+      "limitations": [
+        "Synthetic fixture only; not real-world verification."
+      ]
+    },
+    {
+      "evidence_id": "PROD-V3",
+      "kind": "PRODUCTION_CONTEXT",
+      "source": "fixture://prod/v3",
+      "status": "SYNTHETIC",
+      "limitations": [
+        "Synthetic fixture only; not real-world verification."
+      ]
+    }
+  ],
+  "evaluator": "Writer A",
+  "independent_reviewer": "Editor B",
+  "decision_support_only": true,
+  "selection_status": "NOT_SELECTED",
+  "approval_status": "NOT_APPROVED",
+  "review_status": "DRAFT_FOR_INDEPENDENT_REVIEW",
+  "guardrails": [
+    "Scores summarize evaluator judgments against this brief and comparator set; they do not prove originality, audience success, artistic quality, or production feasibility.",
+    "Originality is scoped to the supplied comparators; absence of a match in a limited sample is not proof of global uniqueness.",
+    "Expressiveness and potential are provisional concept-stage judgments, not audience-test results.",
+    "Feasibility is conditional on the supplied production context; missing budget, schedule, rights, or technical facts remain UNKNOWN.",
+    "No ranking, winner, approval, or canonical concept is selected automatically.",
+    "Evidence status is recorded as supplied; this compiler does not independently verify external sources."
+  ],
+  "human_decision_questions": [
+    "Which differences are meaningful dramatic differences rather than surface changes?",
+    "What comparator set and search scope would be sufficient for the originality decision?",
+    "Which expressive promises are demonstrated by the concept, and which remain untested?",
+    "Which feasibility assumptions require production, rights, technical, or budget owners?",
+    "What evidence would change the current evaluation?"
+  ],
+  "evaluation_sha256": "5663c17cbbe4c65d96333f6db02b345bd1e0c74a89780477727eb1b10039750e"
+}
