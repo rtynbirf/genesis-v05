@@ -1,0 +1,30 @@
+{
+  "item_id": "GEN-PROD-065",
+  "title": "Expressive animation scene feasibility",
+  "artifacts": [
+    "item_065_animation_scenes.py",
+    "ITEM_065_SPEC.md",
+    "test_item_065.py",
+    "examples/item_065_animation_scenes.json",
+    "ITEM_065_EVIDENCE.json"
+  ],
+  "contract_test_count": 20,
+  "coverage": [
+    "scene intent and animated action contract",
+    "character performance and staging",
+    "timing and transitions",
+    "animation method and estimate references",
+    "seven expressive scene criteria",
+    "technical constraints and risks",
+    "animatic review gate",
+    "producer approval gate",
+    "deterministic SHA-256"
+  ],
+  "example_data": "synthetic scene description and evidence IDs; no rendered animation",
+  "test_execution_status": "PENDING",
+  "limitations": [
+    "No animation rendering or motion analysis",
+    "Production estimates must be supplied by team",
+    "Human review and animatic test required"
+  ]
+}
