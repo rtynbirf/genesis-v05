@@ -220,6 +220,22 @@
       "author": "ORCHESTRATOR",
       "gate": "AP/G04",
       "what": "G04: текстура «бумажная крапинка 8–12%», контур ×0.8, чёрный контур запрещён; шрифт формулы — округлый geometric sans, кириллица обязательна"
+    },
+    {
+      "id": "JR-0021",
+      "date": "2026-12-20",
+      "type": "DECISION",
+      "author": "ORCHESTRATOR",
+      "gate": "AP/G07-Э01",
+      "what": "G07-Э01: раскадровка 15 планов закрыта машинно (20/20); камера/композиция/звук/style-lock по каждой панели; 28 клипов 3–15 с поставлены в очередь Н3–Н4"
+    },
+    {
+      "id": "JR-0022",
+      "date": "2026-12-20",
+      "type": "DECISION",
+      "author": "ORCHESTRATOR",
+      "gate": "AP/G07-Э01",
+      "what": "Числа человекочитаемых производственных документов генерируются из машинных артефактов (детерминированный экспорт wp02/gen_storyboard_md.py); ручное редактирование таймингов в MD запрещено"
     }
   ],
   "gates": [
@@ -333,7 +349,16 @@
       "signers": [
         "Арт-директор",
         "QA-агент"
-      ]
+      ],
+      "status": "CLOSED · APPROVED (экземпляр Э01)",
+      "convened": "2026-12-20",
+      "verdict": "APPROVED (машинная часть 20/20)",
+      "score": "20 PASS / 0 CONDITIONAL / 0 REJECTED",
+      "instance": "AP/G07-Э01",
+      "artifact": "AP/E01-STORYBOARD#V1.0.0",
+      "report": "gates/G07_Gate_Report_E01.md",
+      "producers": "смена прораба WP02",
+      "validator": "wp02/validate_storyboard.py → wp02/out/E01_storyboard_qa.json"
     },
     {
       "gate": "G08",
@@ -761,6 +786,19 @@
       "file": "design/G04_Design_Bible_APochemu.md (+ design/style-lock/01–10)",
       "date": "2026-12-20",
       "produced_by": "смена прораба PROD"
+    },
+    {
+      "id": "AP/E01-STORYBOARD#V1.0.0",
+      "name": "Раскадровка Э01: 15 панелей, 330 с, камера/композиция/звук/style-lock, 28 клипов 3–15 с (QA 20/20)",
+      "status": "APPROVED (машинная часть)",
+      "gate": "AP/G07-Э01",
+      "file": "wp02/out/E01_storyboard.json + wp02/STORYBOARD_E01.md",
+      "date": "2026-12-20",
+      "produced_by": "смена прораба WP02",
+      "validator": "wp02/validate_storyboard.py",
+      "human_boundary": [
+        "table read панели ЦА T1 — после аниматика, до G08-Э01"
+      ]
     }
   ],
   "budget": {
