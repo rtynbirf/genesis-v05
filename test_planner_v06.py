@@ -4,7 +4,7 @@
 import unittest
 
 from operator_space_v06 import GoalSpec
-from planner_v06 import DAGPlanner, ProcessCatalog, ProcessSpec
+from planner_v06 import DAGPlanner, IntentSpec, ProcessCatalog, ProcessSpec
 
 
 CAPS = {"research", "writing", "visual", "audio", "animation", "render", "release"}
@@ -103,6 +103,43 @@ class TestDAGPlanner(unittest.TestCase):
         removed = self.catalog.remove("render", "retire renderer")
         self.assertTrue(removed["accepted"])
         self.assertGreaterEqual(len(self.catalog.history), 8)
+
+
+    def test_structured_intent_compiles_into_goal_directed_dag(self):
+        intent = {
+            "intent_id": "intent-cartoon-001",
+            "objective": "Produce a verified animated short",
+            "required_outputs": ["master_video"],
+            "constraints": {"max_cost": 10, "max_parallel": 3},
+            "required_approvals": ["creative_signoff"],
+            "acceptance_criteria": {"video": "playable", "audio": "synced"},
+            "preferences": {"visual_style": "2D"},
+        }
+        plan = self.planner.plan_intent(intent, CAPS)
+        self.assertEqual(plan["status"], "READY")
+        self.assertEqual(plan["intent_id"], "intent-cartoon-001")
+        self.assertEqual(plan["objective"], "Produce a verified animated short")
+        self.assertEqual(plan["required_approvals"], ["creative_signoff"])
+        self.assertEqual(plan["acceptance_criteria"]["video"], "playable")
+
+    def test_intent_rejects_unhandled_hard_constraints(self):
+        with self.assertRaisesRegex(ValueError, "unsupported constraints"):
+            IntentSpec.from_mapping({
+                "intent_id": "unsafe",
+                "objective": "Do something",
+                "required_outputs": ["master_video"],
+                "constraints": {"skip_verification": True},
+            })
+
+    def test_intent_reports_capability_gap_without_inventing_worker(self):
+        plan = self.planner.plan_intent({
+            "intent_id": "intent-no-renderer",
+            "objective": "Produce a master video",
+            "required_outputs": ["master_video"],
+        }, CAPS - {"render"})
+        self.assertEqual(plan["status"], "BLOCKED")
+        self.assertEqual(plan["intent_id"], "intent-no-renderer")
+        self.assertTrue(plan["capability_gaps"])
 
 
 if __name__ == "__main__":
