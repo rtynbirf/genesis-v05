@@ -8,6 +8,9 @@ import os
 from pathlib import Path
 
 INPUTS = [
+    ".github/workflows/genesis-production-engine.yml",
+    "GENESIS/engine/INTEGRATION_PROVENANCE.md",
+    "GENESIS/engine/README.md",
     "GENESIS/engine/data/algorithms_1585.json",
     "GENESIS/engine/genesis_engine/__init__.py",
     "GENESIS/engine/genesis_engine/core.py",
@@ -77,6 +80,10 @@ def build_manifest(repo_root: Path, metadata: dict) -> dict:
             "run_id": metadata.get("run_id") or "UNAVAILABLE",
             "actor": metadata.get("actor") or "UNAVAILABLE",
             "workflow": metadata.get("workflow") or "UNAVAILABLE",
+            "branch": metadata.get("branch") or "UNAVAILABLE",
+            "event": metadata.get("event") or "UNAVAILABLE",
+            "run_attempt": metadata.get("run_attempt") or "UNAVAILABLE",
+            "pr_number": metadata.get("pr_number") or "UNAVAILABLE",
             "test_result": metadata.get("test_result", "UNVERIFIED"),
             "test_command": [
                 "python -m pytest tests/ -q",
@@ -97,6 +104,10 @@ def main() -> int:
         "run_id": os.environ.get("GITHUB_RUN_ID"),
         "actor": os.environ.get("GITHUB_ACTOR"),
         "workflow": os.environ.get("GITHUB_WORKFLOW"),
+        "branch": os.environ.get("GITHUB_HEAD_REF") or os.environ.get("GITHUB_REF"),
+        "event": os.environ.get("GITHUB_EVENT_NAME"),
+        "run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
+        "pr_number": os.environ.get("GITHUB_PR_NUMBER"),
         "test_result": os.environ.get("GENESIS_TEST_RESULT", "UNVERIFIED"),
     })
     output = engine_root / "out" / "evidence_manifest.json"
