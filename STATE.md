@@ -63,9 +63,13 @@ recovery-каскад, журнал событий + replay, DORA/андо/по�
 - `python3 -m pytest tests/ -q` → **102 passed** (58 + 44) — v3.0.0 прогон.
 - `python3 -m genesis_engine.cli dod` → 10/10 PASS, отчёт `out/dod_report.json`,
   демо-журнал `out/dod/ledger.jsonl` (производственный журнал не тронут).
-- `python3 -m genesis_engine.cli verify` → топопорядок 1585, тик идемпотентен.
+- `python3 -m genesis_engine.cli verify` → топопорядок 1585, тик идемпотентен
+  (хэш `7a5ac54e83fe412a`, совпадает на чистом клоне того же SHA).
 - `python3 GENESIS/production/apo-chemu/validate_pipeline.py` → 0 нарушений.
-- Commit: см. git log; push на `agent/wp02-full-production` — без force.
+- Commit: **`869c30c973053f6892e5b7e491144c67d2d594a5`** (после rebase на тик
+  pentad-бота `6868ada`), push `agent/wp02-full-production` подтверждён ls-remote;
+  QA чистого клона SHA `869c30c`: 102 passed + verify + dod 10/10 (QA #179).
+  Отчёты: Issues #26 (коммент 7884863278), #178 (7884863413), #179 (7884863550).
 
 ## 6. Решения и обоснования
 
