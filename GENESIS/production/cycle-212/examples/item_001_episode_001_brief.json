@@ -1,0 +1,15 @@
+{
+  "project_id": "apo-chemu",
+  "entity_scope": "EPISODE",
+  "production_medium": "UNDECIDED",
+  "distribution": [
+    "YOUTUBE"
+  ],
+  "primary_purpose": "EDUCATION",
+  "duration_minutes": 4.3333333333,
+  "is_episode": true,
+  "episodic": true,
+  "series_id": "apo-chemu",
+  "episode_id": "apo-chemu-001",
+  "decision": null
+}

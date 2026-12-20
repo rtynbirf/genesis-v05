@@ -1,0 +1,33 @@
+{
+  "item_id": "GEN-PROD-001",
+  "algorithm_version": "1.1.0",
+  "status": "READY_FOR_APPROVAL",
+  "entity_scope": "SERIES",
+  "work_type": "ANIMATED_SERIES",
+  "work_type_label": "Мультсериал",
+  "production_medium": "UNDECIDED",
+  "distribution": [
+    "YOUTUBE"
+  ],
+  "episodic": true,
+  "is_episode": false,
+  "episode_count": null,
+  "season_count": null,
+  "episode_count_policy": "OPEN_ENDED",
+  "episode_id": null,
+  "series_id": "apo-chemu",
+  "duration_minutes": null,
+  "confidence": 0.92,
+  "reasons": [
+    "Series scope takes precedence over educational purpose; the parent work is episodic."
+  ],
+  "warnings": [],
+  "required_followups": [],
+  "open_profile_fields": [
+    "production_medium",
+    "duration_minutes"
+  ],
+  "requires_human_approval": true,
+  "decision": null,
+  "project_id": "apo-chemu"
+}
