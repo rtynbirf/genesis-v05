@@ -28,6 +28,77 @@ class ProcessSpec:
     resources: tuple[str, ...] = ()
 
 
+@dataclass(frozen=True)
+class IntentSpec:
+    """Machine-readable desired result; constraints shape planning, not a fixed pipeline."""
+    intent_id: str
+    objective: str
+    required_outputs: tuple[str, ...]
+    max_cost: float = inf
+    max_parallel: int = 4
+    initial_artifacts: tuple[str, ...] = ()
+    excluded_processes: tuple[str, ...] = ()
+    required_approvals: tuple[str, ...] = ()
+    acceptance_criteria: dict | None = None
+    preferences: dict | None = None
+
+    def validate(self) -> None:
+        if not self.intent_id.strip() or not self.objective.strip():
+            raise ValueError("intent_id and objective are required")
+        if not self.required_outputs or any(not item.strip() for item in self.required_outputs):
+            raise ValueError("intent requires at least one named output")
+        if len(set(self.required_outputs)) != len(self.required_outputs):
+            raise ValueError("required_outputs must be unique")
+        if self.max_cost < 0 or self.max_parallel < 1:
+            raise ValueError("invalid intent budget or parallelism")
+        for group in (self.initial_artifacts, self.excluded_processes, self.required_approvals):
+            if any(not isinstance(item, str) or not item.strip() for item in group):
+                raise ValueError("intent list fields must contain non-empty strings")
+
+    @classmethod
+    def from_mapping(cls, raw: dict) -> "IntentSpec":
+        if not isinstance(raw, dict):
+            raise ValueError("intent must be an object")
+        allowed = {
+            "intent_id", "objective", "required_outputs", "constraints",
+            "required_approvals", "acceptance_criteria", "preferences",
+        }
+        unknown = set(raw) - allowed
+        if unknown:
+            raise ValueError("unknown intent fields: " + ", ".join(sorted(unknown)))
+        constraints = raw.get("constraints", {})
+        if not isinstance(constraints, dict):
+            raise ValueError("constraints must be an object")
+        allowed_constraints = {"max_cost", "max_parallel", "initial_artifacts", "excluded_processes"}
+        unknown_constraints = set(constraints) - allowed_constraints
+        if unknown_constraints:
+            raise ValueError("unsupported constraints: " + ", ".join(sorted(unknown_constraints)))
+        outputs = raw.get("required_outputs", [])
+        if not isinstance(outputs, list):
+            raise ValueError("required_outputs must be a list")
+        approvals = raw.get("required_approvals", [])
+        if not isinstance(approvals, list):
+            raise ValueError("required_approvals must be a list")
+        acceptance = raw.get("acceptance_criteria", {})
+        preferences = raw.get("preferences", {})
+        if not isinstance(acceptance, dict) or not isinstance(preferences, dict):
+            raise ValueError("acceptance_criteria and preferences must be objects")
+        intent = cls(
+            intent_id=str(raw.get("intent_id", "")),
+            objective=str(raw.get("objective", "")),
+            required_outputs=tuple(outputs),
+            max_cost=float(constraints.get("max_cost", inf)),
+            max_parallel=int(constraints.get("max_parallel", 4)),
+            initial_artifacts=tuple(constraints.get("initial_artifacts", ())),
+            excluded_processes=tuple(constraints.get("excluded_processes", ())),
+            required_approvals=tuple(approvals),
+            acceptance_criteria=acceptance,
+            preferences=preferences,
+        )
+        intent.validate()
+        return intent
+
+
 class ProcessCatalog:
     """Versioned, replaceable process knowledge; no process definition is sacred."""
 
@@ -200,6 +271,29 @@ class DAGPlanner:
             "capability_gaps": [],
             "planner": "deterministic greedy by cost+risk; not a global optimum proof",
         }
+
+
+    def plan_intent(self, intent: IntentSpec | dict,
+                    available_capabilities: Iterable[str]) -> dict:
+        """Compile a result intent into the existing process ontology and execution DAG."""
+        if isinstance(intent, dict):
+            intent = IntentSpec.from_mapping(intent)
+        intent.validate()
+        goal = GoalSpec(intent.intent_id, intent.required_outputs)
+        plan = self.plan(
+            goal,
+            available_capabilities,
+            initial_artifacts=intent.initial_artifacts,
+            max_cost=intent.max_cost,
+            max_parallel=intent.max_parallel,
+            excluded_processes=intent.excluded_processes,
+        )
+        plan["intent_id"] = intent.intent_id
+        plan["objective"] = intent.objective
+        plan["required_approvals"] = list(intent.required_approvals)
+        plan["acceptance_criteria"] = dict(intent.acceptance_criteria or {})
+        plan["preferences"] = dict(intent.preferences or {})
+        return plan
 
     def replan(self, goal: GoalSpec, available_capabilities: Iterable[str],
                failed_processes: Iterable[str], **kwargs) -> dict:
