@@ -2,9 +2,9 @@
 
 Не документация, а исполнимая система: семь компонентов цикла
 (INTENT → DECOMPOSITION → ORCHESTRATION → VERIFICATION → ADAPTATION →
-ACCEPTED RESULT → LEARNING LOOP) и десять механизмов выполняются кодом.
+ACCEPTED RESULT → LEARNING LOOP) и одиннадцать механизмов выполняются кодом.
 
-v2.0.0 синтезирует лучшие мировые практики — так, как ни одна из систем-источников
+v2.1.0 синтезирует лучшие мировые практики — так, как ни одна из систем-источников
 в отдельности не делает (производственный цикл с человеческими воротами):
 
 | Мировая практика (источник) | В GENESIS | Где код |
@@ -67,8 +67,8 @@ python3 -m pytest tests/ -q             # приёмка QA (58 тестов: 29
 | 7. State Machine | `core.StateMachine` | легальные переходы; человек-ворота не подписываются машиной; переходы = события |
 | 8. Gate Engine | `gates.GateEngine` | PASS только по доказательствам; флаг PASS_VIA_SKIPPED_GATE |
 | 9. Recovery Engine | `gates.recovery_plan` | откат + каскад NEEDS_RECHECK на потомков |
-| 11. Product Gate Bridge | `product_gate_bridge.py` | G0–G7 ↔ source operation ranges, review/sign-off, alignment |
 | 10. Knowledge Engine | `orchestrator.knowledge_summary` + `kaizen.py` | реестр решений (РШ) + кайдзен по фактам журнала |
+| 11. Product Gate Bridge | `product_gate_bridge.py` | G0–G7 ↔ source operation ranges, review/sign-off, alignment |
 
 ## Инварианты (проверяются 58 тестами)
 
@@ -90,7 +90,7 @@ python3 -m pytest tests/ -q             # приёмка QA (58 тестов: 29
 Тик детерминирован: сортированные ключи, без стенного времени; хэш состояния
 входит в манифест артефактов. Метрики считаются на логических часах журнала.
 
-## Границы версии 2.0.0
+## Границы версии 2.1.0
 
 - Статусы дорожной карты читаются из реестра + журнал; их продвижение — через
   `StateMachine` при реальном исполнении (не массовое «PASS всем»).
