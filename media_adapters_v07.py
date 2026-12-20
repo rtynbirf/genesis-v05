@@ -213,3 +213,21 @@ def video_worker(store: BinaryArtifactStore, command: list[str]) -> CommandMedia
     """Video/renderer adapter; command must produce the requested output file."""
     return CommandMediaWorker(command, store, output_name="video",
                               artifact_type="video", producer="video-provider")
+
+
+def register_media_workers(registry, store: BinaryArtifactStore, *,
+                           tts_command: list[str] | None = None,
+                           video_command: list[str] | None = None) -> dict[str, str]:
+    """Bind available providers to GENESIS WorkerRegistry; absent providers stay absent."""
+    registered = {}
+    registry.register("media.image.generate", image_worker(store), version="z-ai-cli-v1")
+    registered["media.image.generate"] = "z-ai-cli-v1"
+    if tts_command:
+        registry.register("media.audio.synthesize", tts_worker(store, tts_command),
+                          version="configured-tts-command-v1")
+        registered["media.audio.synthesize"] = "configured-tts-command-v1"
+    if video_command:
+        registry.register("media.video.render", video_worker(store, video_command),
+                          version="configured-video-command-v1")
+        registered["media.video.render"] = "configured-video-command-v1"
+    return registered
