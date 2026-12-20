@@ -1,0 +1,206 @@
+{
+  "item_id": "GEN-PROD-064",
+  "project_id": "TEST-PROJECT",
+  "work_title": "Concept 1",
+  "concept_id": "V1",
+  "concept_variants_sha256": "40f0c615ab97e1114926c98663b80444a4ae64c78f24c89b24cb50758980d50d",
+  "visual_direction_id": "VD-1",
+  "format": "Animated feature",
+  "visual_direction": {
+    "style_description": "Stylized 2D with layered depth.",
+    "visual_world": "A river town under rising water.",
+    "palette_direction": "Cool river palette with warm focal accents.",
+    "composition_principles": "Clear silhouettes and readable staging.",
+    "reference_summary": "Synthetic references only."
+  },
+  "design_targets": [
+    {
+      "target_id": "CHAR-1",
+      "target_type": "character",
+      "visual_description": "Distinct silhouette and costume.",
+      "design_evidence_ref": "E-DESIGN"
+    }
+  ],
+  "visual_scenes": [
+    {
+      "scene_id": "SC-1",
+      "dramatic_purpose": "Reveal the scale of the flood.",
+      "visual_action": "Water rises around the town.",
+      "audience_read": "Immediate danger is clear.",
+      "visual_evidence_ref": "E-SCENE"
+    }
+  ],
+  "ratings": {
+    "visual_identity": {
+      "score": 3,
+      "rationale": "Provisional visual assessment; no real concept art has been reviewed.",
+      "evidence_refs": [
+        "E-REF",
+        "E-DESIGN"
+      ],
+      "confidence": "low",
+      "limitations": [
+        "Synthetic evidence only; art-direction and production review required."
+      ]
+    },
+    "style_coherence": {
+      "score": 3,
+      "rationale": "Provisional visual assessment; no real concept art has been reviewed.",
+      "evidence_refs": [
+        "E-REF",
+        "E-STYLE"
+      ],
+      "confidence": "low",
+      "limitations": [
+        "Synthetic evidence only; art-direction and production review required."
+      ]
+    },
+    "visual_storytelling": {
+      "score": 3,
+      "rationale": "Provisional visual assessment; no real concept art has been reviewed.",
+      "evidence_refs": [
+        "E-SCENE"
+      ],
+      "confidence": "low",
+      "limitations": [
+        "Synthetic evidence only; art-direction and production review required."
+      ]
+    },
+    "character_environment_design": {
+      "score": 3,
+      "rationale": "Provisional visual assessment; no real concept art has been reviewed.",
+      "evidence_refs": [
+        "E-DESIGN"
+      ],
+      "confidence": "low",
+      "limitations": [
+        "Synthetic evidence only; art-direction and production review required."
+      ]
+    },
+    "color_and_composition": {
+      "score": 3,
+      "rationale": "Provisional visual assessment; no real concept art has been reviewed.",
+      "evidence_refs": [
+        "E-REF",
+        "E-STYLE"
+      ],
+      "confidence": "low",
+      "limitations": [
+        "Synthetic evidence only; art-direction and production review required."
+      ]
+    },
+    "recognizability": {
+      "score": 3,
+      "rationale": "Provisional visual assessment; no real concept art has been reviewed.",
+      "evidence_refs": [
+        "E-REF",
+        "E-DESIGN"
+      ],
+      "confidence": "low",
+      "limitations": [
+        "Synthetic evidence only; art-direction and production review required."
+      ]
+    },
+    "animation_realizability": {
+      "score": 3,
+      "rationale": "Provisional visual assessment; no real concept art has been reviewed.",
+      "evidence_refs": [
+        "E-PROD"
+      ],
+      "confidence": "low",
+      "limitations": [
+        "Synthetic evidence only; art-direction and production review required."
+      ]
+    }
+  },
+  "average_score": 3,
+  "production_constraints": [
+    "Budget unknown.",
+    "Schedule not approved."
+  ],
+  "evidence_register": [
+    {
+      "evidence_id": "E-REF",
+      "kind": "VISUAL_REFERENCE",
+      "source": "fixture://visual-reference",
+      "description": "Synthetic visual reference.",
+      "status": "SYNTHETIC",
+      "limitations": [
+        "No licensed or actual reference artwork."
+      ]
+    },
+    {
+      "evidence_id": "E-DESIGN",
+      "kind": "DESIGN_TARGET",
+      "source": "fixture://design-target",
+      "description": "Synthetic character design target.",
+      "status": "SYNTHETIC",
+      "limitations": [
+        "No concept art has been produced."
+      ]
+    },
+    {
+      "evidence_id": "E-SCENE",
+      "kind": "VISUAL_SCENE",
+      "source": "fixture://visual-scene",
+      "description": "Synthetic visual storytelling scene.",
+      "status": "SYNTHETIC",
+      "limitations": [
+        "No storyboard or animatic exists."
+      ]
+    },
+    {
+      "evidence_id": "E-STYLE",
+      "kind": "STYLE_REVIEW",
+      "source": "fixture://style-review",
+      "description": "Synthetic style review.",
+      "status": "SYNTHETIC",
+      "limitations": [
+        "No art director review exists."
+      ]
+    },
+    {
+      "evidence_id": "E-PROD",
+      "kind": "PRODUCTION_ESTIMATE",
+      "source": "fixture://production-estimate",
+      "description": "Synthetic animation production estimate.",
+      "status": "SYNTHETIC",
+      "limitations": [
+        "No approved budget or production quote."
+      ]
+    }
+  ],
+  "validation_checks": {
+    "visual_references_reviewed": "not_assessed",
+    "style_direction_defined": "not_assessed",
+    "design_language_reviewed": "not_assessed",
+    "production_constraints_assessed": "not_assessed",
+    "visual_risks_reviewed": "not_assessed"
+  },
+  "facilitator_id": "ART",
+  "independent_reviewer_id": "QA",
+  "decision": {
+    "approved": false,
+    "approved_by": "",
+    "approved_at": "",
+    "decision_ref": ""
+  },
+  "status": "IN_DEVELOPMENT",
+  "errors": [],
+  "warnings": [
+    "visual_references_reviewed has not been assessed.",
+    "style_direction_defined has not been assessed.",
+    "design_language_reviewed has not been assessed.",
+    "production_constraints_assessed has not been assessed.",
+    "visual_risks_reviewed has not been assessed."
+  ],
+  "selection_status": "NOT_SELECTED",
+  "approval_status": "NOT_APPROVED",
+  "guardrails": [
+    "Visual scores are evaluator-supplied signals, not proof of originality or audience response.",
+    "The compiler does not inspect images, generate concept art, or certify animation feasibility.",
+    "APPROVED requires a separate independent human decision; no score or readiness check auto-approves.",
+    "Evidence status is recorded as supplied and is not independently verified."
+  ],
+  "visual_potential_sha256": "8846d7e4a9bb78e3758fb9d66cb5f361014db93d9876cbc1fcf50fa0937c7b85"
+}
