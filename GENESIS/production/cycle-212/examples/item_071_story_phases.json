@@ -1,0 +1,65 @@
+{
+  "story_id": "SYNTH-GEN-PROD-071",
+  "phase_contract": [
+    "beginning",
+    "development",
+    "climax",
+    "ending"
+  ],
+  "evidence": [
+    {
+      "id": "EV-01",
+      "kind": "synthetic-outline"
+    },
+    {
+      "id": "EV-02",
+      "kind": "synthetic-character-note"
+    },
+    {
+      "id": "EV-03",
+      "kind": "synthetic-scene-map"
+    },
+    {
+      "id": "EV-04",
+      "kind": "synthetic-resolution-note"
+    }
+  ],
+  "beats": [
+    {
+      "id": "BEAT-01",
+      "phase": "beginning",
+      "summary": "Героиня получает сигнал о нарушении привычного порядка.",
+      "purpose": "Задать исходное состояние, героя и драматический вопрос.",
+      "evidence_refs": [
+        "EV-01"
+      ]
+    },
+    {
+      "id": "BEAT-02",
+      "phase": "development",
+      "summary": "Попытки решить проблему создают новые препятствия и повышают цену выбора.",
+      "purpose": "Нарастить конфликт и показать изменение стратегии героя.",
+      "evidence_refs": [
+        "EV-02"
+      ]
+    },
+    {
+      "id": "BEAT-03",
+      "phase": "climax",
+      "summary": "Героиня принимает необратимое решение, определяющее исход конфликта.",
+      "purpose": "Свести главный конфликт к решающему действию.",
+      "evidence_refs": [
+        "EV-03"
+      ]
+    },
+    {
+      "id": "BEAT-04",
+      "phase": "ending",
+      "summary": "Последствия решения показывают новое равновесие и закрывают драматический вопрос.",
+      "purpose": "Зафиксировать результат и эмоциональное завершение.",
+      "evidence_refs": [
+        "EV-04"
+      ]
+    }
+  ]
+}
