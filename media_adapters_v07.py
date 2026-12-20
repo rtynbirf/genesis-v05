@@ -120,27 +120,31 @@ class CommandMediaWorker:
     def __call__(self, inputs: dict) -> dict:
         if not isinstance(inputs, dict):
             raise TypeError("media worker input must be an object")
-        output = Path(tempfile.mkdtemp(prefix="genesis-media-")) / str(inputs.get("filename", "output.bin"))
-        values = {
-            "input": str(inputs.get("input_path", "")),
-            "output": str(output),
-            "text": str(inputs.get("text", "")),
-            "prompt": str(inputs.get("prompt", "")),
-            "voice": str(inputs.get("voice", "")),
-            "size": str(inputs.get("size", "1344x768")),
-        }
-        command = [token.format_map(values) for token in self.command]
-        if not any("{output}" in token for token in self.command):
-            raise ValueError("provider command must declare an {output} destination")
-        completed = subprocess.run(command, capture_output=True, text=True,
-                                   timeout=self.timeout_seconds, check=False)
-        if completed.returncode != 0:
-            raise RuntimeError(f"provider failed ({completed.returncode}): {completed.stderr[-2000:]}")
-        descriptor = self.store.put_file(
-            output, artifact_type=self.artifact_type, producer=self.producer,
-            inputs={k: str(v) for k, v in inputs.get("input_artifacts", {}).items()},
-        )
-        return {self.output_name: descriptor}
+        filename = Path(str(inputs.get("filename", "output.bin"))).name
+        if not filename:
+            raise ValueError("filename must be a non-empty basename")
+        with tempfile.TemporaryDirectory(prefix="genesis-media-") as workdir:
+            output = Path(workdir) / filename
+            values = {
+                "input": str(inputs.get("input_path", "")),
+                "output": str(output),
+                "text": str(inputs.get("text", "")),
+                "prompt": str(inputs.get("prompt", "")),
+                "voice": str(inputs.get("voice", "")),
+                "size": str(inputs.get("size", "1344x768")),
+            }
+            command = [token.format_map(values) for token in self.command]
+            if not any("{output}" in token for token in self.command):
+                raise ValueError("provider command must declare an {output} destination")
+            completed = subprocess.run(command, capture_output=True, text=True,
+                                       timeout=self.timeout_seconds, check=False)
+            if completed.returncode != 0:
+                raise RuntimeError(f"provider failed ({completed.returncode}): {completed.stderr[-2000:]}")
+            descriptor = self.store.put_file(
+                output, artifact_type=self.artifact_type, producer=self.producer,
+                inputs={k: str(v) for k, v in inputs.get("input_artifacts", {}).items()},
+            )
+            return {self.output_name: descriptor}
 
 
 def verify_media(path: str | Path, *, ffprobe: str = "ffprobe",
