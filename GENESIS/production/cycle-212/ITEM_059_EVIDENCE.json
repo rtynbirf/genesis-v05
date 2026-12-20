@@ -1,0 +1,19 @@
+{
+  "item_id": "GEN-PROD-059",
+  "source_title": "Создание краткого синопсиса.",
+  "artifacts": [
+    "item_059_synopsis.py",
+    "ITEM_059_SPEC.md",
+    "test_item_059.py",
+    "examples/item_059_synopsis.json"
+  ],
+  "test_cases": 20,
+  "execution_status": "PENDING_CI",
+  "acceptance_status": "IMPLEMENTED_NOT_ACCEPTED",
+  "limitations": [
+    "Compiles author-written synopsis; does not generate story prose",
+    "Causal links are author-declared and require human review",
+    "Complete ending required; editorial and author approval remain separate"
+  ],
+  "next_item": 60
+}
