@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from media_adapters_v07 import BinaryArtifactStore, CommandMediaWorker
+from media_adapters_v07 import BinaryArtifactStore, CommandMediaWorker, register_media_workers
 
 
 class BinaryArtifactStoreTests(unittest.TestCase):
@@ -48,6 +48,20 @@ class BinaryArtifactStoreTests(unittest.TestCase):
             )
             with self.assertRaises(ValueError):
                 worker({})
+
+    def test_registers_only_configured_capabilities(self):
+        class Registry:
+            def __init__(self):
+                self.items = {}
+            def register(self, capability, worker, version="1"):
+                self.items[capability] = (worker, version)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            registry = Registry()
+            registered = register_media_workers(registry, BinaryArtifactStore(Path(tmp) / "store"))
+            self.assertEqual(set(registered), {"media.image.generate"})
+            self.assertEqual(set(registry.items), {"media.image.generate"})
+            self.assertEqual(registry.items["media.image.generate"][1], "z-ai-cli-v1")
 
     def test_detects_tampering(self):
         with tempfile.TemporaryDirectory() as tmp:
