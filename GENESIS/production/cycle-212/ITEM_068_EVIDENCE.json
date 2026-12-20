@@ -1,0 +1,28 @@
+{
+  "item_id": "GEN-PROD-068",
+  "source": "SOURCE_ITEMS_001_1585.md item 68",
+  "artifacts": [
+    "item_068_concept_package.py",
+    "ITEM_068_SPEC.md",
+    "test_item_068.py",
+    "examples/item_068_concept_package.json",
+    "ITEM_068_EVIDENCE.json"
+  ],
+  "contract_test_count": 20,
+  "coverage": [
+    "ten required concept sections",
+    "section ownership and evidence refs",
+    "source traceability",
+    "required approval roles",
+    "review gates and version metadata",
+    "release readiness status",
+    "deterministic package SHA-256"
+  ],
+  "example_data": "synthetic placeholders, not approved creative content",
+  "test_execution_status": "PENDING",
+  "limitations": [
+    "No content authoring or source verification",
+    "Human approvals required",
+    "Rights status must be reviewed by qualified personnel"
+  ]
+}
