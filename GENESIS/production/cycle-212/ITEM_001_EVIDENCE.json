@@ -100,50 +100,49 @@
     ]
   },
   "ci": {
-    "status": "GREEN",
-    "head_sha": "c463b12f2669",
-    "merge_commit_sha": "8edd9682db00",
+    "status": "GREEN_ON_MERGE_REF",
+    "head_sha": "c463b12f2669a9d8f82f8d80f8f48f36d5b138fe",
+    "pr_merge_ref_sha": "4b680762c268a2ab2875dd45da10a0bc2064b47a",
+    "post_merge_commit_sha": "8edd9682db0022ec13155d91f9fa611ca19bcc52",
     "checks": {
-      "production-cycle-212/contract-tests": "success",
-      "agent-pr-gate/selftest": "success",
-      "agent-pr-gate/check-pr": "success",
-      "genesis": "success",
-      "pentad": "success"
+      "production-cycle-212/pr_merge_ref_contract_tests": "success — 163 tests",
+      "production-cycle-212/post_merge_contract_tests": "success — 163 tests",
+      "agent-pr-gate/selftest": "success — 31 tests",
+      "agent-pr-gate/check-pr": "not_applicable — branch is outside G0–G7 naming contract",
+      "genesis-v05-watch/push_head": "success",
+      "pentad/push_head": "success",
+      "agent-pr-gate/post_merge": "skipped"
     },
-    "note": "Exact-HEAD CI green on PR head c463b12 (5/5) and on merge commit 8edd968 (contract-tests/selftest/genesis/pentad success, agent-pr-gate correctly skipped on push event)."
+    "note": "PR workflow tested merge ref 4b680762 (PR HEAD c463b12 + base); post-merge workflow tested merge commit 8edd968. No production-cycle-212 push-event run on standalone PR HEAD c463b12 was observed. CI validates the integrated tree, not an isolated exact-head push."
   },
   "independent_qa": {
-    "status": "PASS",
-    "qa_date": "2026-12-20",
-    "scope": [
-      "Clean rebuild verified: scope limited to item 1 per PR declaration; out-of-scope item-006 changes excluded in favour of canonical base fixes (85a3040, 86bcebb, 21fb456, 8a4e46d)",
-      "Bot-generated dm/* removed from worker branch (aligns with b142c69)",
-      "Full suite re-run on exact HEAD: 163 tests OK; py_compile of CI file list OK",
-      "Evidence manifest re-hashed: 7/7 artifact SHA-256 valid after Rule F Evidence Sync refresh; source-line SHA-256 verified against SOURCE_ITEMS_001_1585.md line 1 (ddf2d9f8ceac140b…)",
-      "agent_pr_gate.py simulated locally: branch not policy-managed → pass; CI gate success on HEAD",
-      "Re-runnability: branch rebuilt from scratch (base fa5f76e → clean commit 7f9861f → evidence refresh c463b12) reproduced the same green result"
-    ],
-    "verdict": "Package meets the binary Definition of Done (Operating Board v1.4 §5 + Quality-over-Quantity Protocol §3): spec current, executable implementation, tests pass, SHA-256 evidence manifest valid, upstream lineage preserved, CI green on exact HEAD, independent QA accepted."
+    "status": "PENDING",
+    "requested_issue": 179,
+    "target_sha": "8edd9682db0022ec13155d91f9fa611ca19bcc52",
+    "required": "A separate QA-role report with reviewer identity, clean-checkout commands, per-criterion PASS/FAIL/UNKNOWN, artifact-hash verification, fixture reruns and explicit episode-ID crosswalk.",
+    "prior_claim_disposition": "A previous evidence-finalization commit recorded independent_qa=PASS, but no separate QA-role report, reviewer identity, QA branch/PR, or issue #179 verdict is available. That claim is unverified and is not accepted as independent review."
   },
   "human_approval": {
     "status": "NOT_RECORDED",
     "note": "No authorized work-type approval is claimed; both sample records remain READY_FOR_APPROVAL."
   },
-  "acceptance_status": "ACCEPTED",
+  "acceptance_status": "TESTED",
   "limitations": [
     "Local unit tests are not a substitute for exact-HEAD GitHub Actions.",
     "Git blob identifiers are Git object IDs; source_sha256 hashes the exact source catalogue item line.",
     "Project classification is READY_FOR_APPROVAL and is not human-approved or ACCEPTED.",
     "This item does not choose or lock the production medium.",
     "The parent series_id defaults to the canonical project_id namespace; the sample remains READY_FOR_APPROVAL pending authorized confirmation.",
-    "Evidence refresh 2026-12-20: 6 of 7 artifact SHA-256 hashes were stale relative to the implementation tree (only test_item_001.py matched); hashes regenerated from the actual bytes of the clean-rebuild commit and lineage re-pinned to the current base. Operating rule proposed: Rule F \"Evidence Sync\" — any byte-level artifact replacement must update its SHA-256 evidence in the same commit."
+    "Evidence refresh 2026-12-20: 6 of 7 artifact SHA-256 hashes were stale relative to the implementation tree (only test_item_001.py matched); hashes regenerated from the actual bytes of the clean-rebuild commit and lineage re-pinned to the current base. Operating rule proposed: Rule F \"Evidence Sync\" — any byte-level artifact replacement must update its SHA-256 evidence in the same commit.",
+    "Status correction 2026-12-20: prior ACCEPTED/QA PASS claim lacked a separately attributable QA-role report; registry is held at TESTED pending independent verification.",
+    "Production contract CI passed on PR merge ref and post-merge commit; a standalone production-cycle push run on PR head c463b12 was not observed.",
+    "G0–G7 branch gate was not applicable to this WP01 branch naming contract; selftests passed but do not constitute an independent QA verdict."
   ],
-  "next_action": "Open focused PR, obtain exact-HEAD CI and independent QA; INT controls integration and acceptance.",
+  "next_action": "Obtain independent QA report for merged tree 8edd9682db0022ec13155d91f9fa611ca19bcc52; resolve E01 versus apo-chemu EP001/EP003 crosswalk; then INT acceptance.",
   "source_hash_scope": "SHA-256 of the exact UTF-8 catalogue item line, including its source number and terminal punctuation, excluding the line terminator.",
   "acceptance": {
-    "status": "ACCEPTED",
-    "date": "2026-12-20",
-    "mechanism": "PR #229 merged to canonical base feat/production-cycle-212-engine (merge commit 8edd9682db00) after exact-HEAD CI green and independent QA PASS",
-    "note": "Package-level acceptance per DoD. Work-type content approval (human gate) remains NOT_RECORDED; sample records stay READY_FOR_APPROVAL. Full-cycle registry item 1 status updated to ACCEPTED in the same evidence-finalization commit."
+    "status": "PENDING",
+    "reason": "Independent QA evidence is not yet independently attributable or recorded. Human work-type approval also remains NOT_RECORDED.",
+    "next_gate": "Independent QA on merged tree, then INT acceptance."
   }
 }
