@@ -126,7 +126,8 @@ class ProductGateBridge:
                     "declared_status": "MISSING",
                     "evidence_status": "UNKNOWN",
                     "evidence_ok": False,
-                    "signoff_present": False,\n                    "signoff_status": "MISSING",
+                    "signoff_present": False,
+                    "signoff_status": "MISSING",
                     "review": {"status": "UNKNOWN", "file": None},
                     "acceptance_status": "MISSING_GATE",
                     "source_ranges": mapping["source_ranges"],
@@ -144,8 +145,11 @@ class ProductGateBridge:
                 previous_accepted = False
                 continue
             evidence_row = evidence_by_gate.get(gate_id, {})
-            evidence_items = evidence_row.get("evidence", [])\n            evidence_ok = bool(evidence_items) and all(item.get("ok") for item in evidence_items)
-            signoff_value = declared.get("signoff")\n            signoff_text = signoff_value.strip() if isinstance(signoff_value, str) else ""\n            signoff_present = bool(signoff_text) and signoff_text.lower() not in {"pending", "tbd", "none", "null", "n/a", "unknown"}
+            evidence_items = evidence_row.get("evidence", [])
+            evidence_ok = bool(evidence_items) and all(item.get("ok") for item in evidence_items)
+            signoff_value = declared.get("signoff")
+            signoff_text = signoff_value.strip() if isinstance(signoff_value, str) else ""
+            signoff_present = bool(signoff_text) and signoff_text.lower() not in {"pending", "tbd", "none", "null", "n/a", "unknown"}
             review = self._latest_review(product_id, gate_id)
 
             if declared.get("status") != "PASS":
@@ -168,7 +172,8 @@ class ProductGateBridge:
                 "declared_status": declared.get("status"),
                 "evidence_status": evidence_row.get("proved", "UNKNOWN"),
                 "evidence_ok": evidence_ok,
-                "signoff_present": signoff_present,\n                "signoff_status": "RECORDED" if signoff_present else "MISSING_OR_PLACEHOLDER",
+                "signoff_present": signoff_present,
+                "signoff_status": "RECORDED" if signoff_present else "MISSING_OR_PLACEHOLDER",
                 "review": review,
                 "acceptance_status": acceptance,
                 "source_ranges": mapping["source_ranges"],
