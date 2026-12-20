@@ -19,6 +19,30 @@ class VerifiedSourcePackageTests(unittest.TestCase):
         self.source = self.root / "source"
         self.logs = self.root / "logs"
         self.out = self.root / "out"
+        self.out.mkdir()
+        self.trace_path = self.out / "two-process-e2e-trace.json"
+        self.trace = {
+            "schema": "genesis.semantic-core-device-two-process-e2e",
+            "schema_version": "0.1.0",
+            "verdict": "PASS",
+            "source_commit": "a" * 40,
+            "transport": "HTTP/1.1 loopback; TLS/authentication not claimed",
+            "key_exchange": "temporary files shared only between test child processes; not production PKI",
+            "processes": {"sender_pid": 111, "receiver_pid": 222, "distinct": True},
+            "message_id": "message-001",
+            "sender": {"status": "delivered", "e2ee": True, "wire_sha256": "b" * 64,
+                       "wire_plaintext_absent": True, "journal_ok": True, "consent_audit_ok": True},
+            "first_receipt": {"accepted": True, "duplicate": False},
+            "duplicate_receipt": {"accepted": True, "duplicate": True},
+            "receiver": {"message_id": "message-001", "inbox_count": 1,
+                         "perceived_confirmed": True, "understood_confirmed": False,
+                         "journal_ok": True, "consent_audit_ok": True},
+            "checks": {"separate_processes": True, "understood_not_auto_promoted": True},
+            "authority": {"source_mutated": False, "production_enabled": False,
+                          "human_signoff": "NOT_GRANTED", "independent_validation": "NOT_RUN",
+                          "release_authorized": False},
+        }
+        self.trace_path.write_text(json.dumps(self.trace), encoding="utf-8")
         for name in SOURCE_FILES:
             path = self.source / name
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -32,7 +56,7 @@ class VerifiedSourcePackageTests(unittest.TestCase):
 
     def build(self):
         return build_artifact(
-            self.source, self.logs, self.out,
+            self.source, self.logs, self.out, self.trace_path,
             source_commit="a" * 40,
             workflow_run_id="123456",
             python_version="3.12.0",
@@ -50,8 +74,11 @@ class VerifiedSourcePackageTests(unittest.TestCase):
     def test_deterministic_archive_for_same_source(self):
         first = self.build()["artifact"]["sha256"]
         second_out = self.root / "out-second"
+        second_out.mkdir()
+        second_trace = second_out / "two-process-e2e-trace.json"
+        second_trace.write_text(json.dumps(self.trace), encoding="utf-8")
         second = build_artifact(
-            self.source, self.logs, second_out,
+            self.source, self.logs, second_out, second_trace,
             source_commit="a" * 40, workflow_run_id="999999",
             python_version="3.12.0", cryptography_version="45.0.7",
         )["artifact"]["sha256"]
