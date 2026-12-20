@@ -10,6 +10,7 @@ from dataclasses import asdict, dataclass, field
 from enum import Enum
 import hashlib
 import json
+import threading
 from typing import Any, Iterable, Mapping
 
 
@@ -143,6 +144,7 @@ class ProductionQueue:
                 raise ValueError(f"{item.id}: self-dependency")
         self._assert_acyclic()
         self.events = EventLog()
+        self._claim_lock = threading.RLock()
         self._approval_requests: dict[str, dict[str, Any]] = {}
         self.checkpoint_path = checkpoint_path
         self.refresh_ready()
@@ -211,26 +213,28 @@ class ProductionQueue:
         """
         if not worker_id or not worker_id.strip():
             raise ValueError("worker_id is required")
-        candidates = sorted(
-            (item for item in self.items.values()
-             if item.status == Status.READY and item.owner == worker_id),
-            key=lambda item: (item.source_number, item.id),
-        )
-        if not candidates:
-            self.events.append("WORKER_QUEUE_EMPTY", worker_id, {})
-            return None
-        item = candidates[0]
-        self.start(item.id)
-        self.events.append("ITEM_CLAIMED", item.id, {"worker_id": worker_id})
-        return item
+        with self._claim_lock:
+            candidates = sorted(
+                (item for item in self.items.values()
+                 if item.status == Status.READY and item.owner == worker_id),
+                key=lambda item: (item.source_number, item.id),
+            )
+            if not candidates:
+                self.events.append("WORKER_QUEUE_EMPTY", worker_id, {})
+                return None
+            item = candidates[0]
+            self.start(item.id)
+            self.events.append("ITEM_CLAIMED", item.id, {"worker_id": worker_id})
+            return item
 
     def start(self, item_id: str) -> None:
-        item = self._item(item_id)
-        if item.status != Status.READY:
-            raise ValueError(f"{item_id} is not READY")
-        item.status = Status.IN_PROGRESS
-        item.attempts += 1
-        self.events.append("ITEM_STARTED", item_id, {"attempt": item.attempts})
+        with self._claim_lock:
+            item = self._item(item_id)
+            if item.status != Status.READY:
+                raise ValueError(f"{item_id} is not READY")
+            item.status = Status.IN_PROGRESS
+            item.attempts += 1
+            self.events.append("ITEM_STARTED", item_id, {"attempt": item.attempts})
 
     def submit(self, item_id: str, evidence: Iterable[Evidence]) -> None:
         item = self._item(item_id)
