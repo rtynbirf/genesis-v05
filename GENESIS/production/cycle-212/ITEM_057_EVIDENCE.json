@@ -7,7 +7,7 @@
     "test_item_057.py",
     "examples/item_057_differentiation.json"
   ],
-  "test_cases": 20,
+  "test_cases": 21,
   "execution_status": "PENDING_CI",
   "acceptance_status": "IMPLEMENTED_NOT_ACCEPTED",
   "limitations": [
