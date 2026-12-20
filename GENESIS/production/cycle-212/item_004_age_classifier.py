@@ -47,7 +47,7 @@ def classify(brief:dict[str,Any])->AgeDecision:
     allowed={"NOT_ASSESSED","NONE","LOW","MODERATE","HIGH","NOT_APPLICABLE"}
     for key in dimensions:
         value=review.get(key,"NOT_ASSESSED")
-        if value not in allowed: raise ValueError(f"Недопустимое значение {key}: {value}")
+        if not isinstance(value, str) or value not in allowed: raise ValueError(f"Недопустимое значение {key}: {value}")
         clean[key]=value
     follow=[]; warnings=[]; reasons=[]
     if lo is None or hi is None: follow.append("Указать нижнюю и верхнюю границы возрастной группы.")
