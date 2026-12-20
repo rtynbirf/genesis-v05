@@ -77,7 +77,7 @@ Historical baseline run from MI-011 (2026-12-18): [50265428925](https://github.c
 
 ## 6. Remaining engineering gates
 
-- Recover canonical C12–C17 / I74–I75 input/output schemas and producer/consumer artifact ownership from original sources; current registry remains a provenance-labelled reconstruction, and reconstructed edges remain non-executable until verified.
+- Reconcile the canonical authored AAPS v1.0 design baseline in [PR #71](https://github.com/rtynbirf/genesis-v05/pull/71) against the historical reconstruction; separately continue searching for the original historical MCR and original specifications. Authored baseline is not a recovered original.
 - Audit POLYMATH OS executor permissions, retry/idempotency and rollback boundaries before selecting any execution adapter.
 - Audit rights, license and runtime compatibility for every proposed code-level reuse.
 - Keep narrative/world runtime gaps UNVERIFIED until source-tree and test evidence support a conclusion.
@@ -87,12 +87,13 @@ Historical baseline run from MI-011 (2026-12-18): [50265428925](https://github.c
 - [x] Record authoritative owners and no-duplicate boundaries for inspected capabilities.
 - [x] Add machine-readable reuse map with source paths and evidence states.
 - [x] Link successful GENESIS and COMMONS runtime integration evidence.
-- [ ] Verify canonical AAPS cycle contracts.
+- [x] Locate and inspect the canonical authored AAPS v1.0 baseline in PR #71; verify the recorded owner delegation, canonical registry flags and production-disabled boundary. Its validator passed on tested HEAD `845bf570a5f33beb379f4db35d92a2e0e0272ed6`; current PR #71 remains Draft/unmerged and has no independent reviews.
+- [ ] Recover the original historical Master Cycle Registry and reconcile original specifications/fields against the authored baseline.
 - [x] Run end-to-end read-only GENESIS snapshot → COMMONS planning dry-run (CI run 50626951651; exact HEAD `02d5035dd0afb9ff6bf3a067684f36b81c7e080f`; artifact `17366656111`).
 - [ ] Complete license/runtime review for code-level donors.
 - [ ] Obtain explicit human approval before any write-capable production integration.
 
-**Conclusion:** reuse first, adapt second, build only proven gaps. The read-only GENESIS → COMMONS planning bridge is now implemented and clean-checkout verified. It is a dependency-order proposal only, not a scheduler or executor. Next safe work is canonical AAPS cycle contract recovery and ownership verification; any write-capable production integration remains blocked pending the required explicit human approval.
+**Conclusion:** reuse first, adapt second, build only proven gaps. The read-only GENESIS → COMMONS planning bridge is now implemented and clean-checkout verified. It is a dependency-order proposal only, not a scheduler or executor. Next safe work is historical-original MCR discovery and field-level reconciliation against the already-authored canonical design baseline; any write-capable production integration remains blocked pending implementation conformance and project-level approval.
 
 ## 8. Verified end-to-end read-only production plan — 2026-12-20
 
@@ -112,4 +113,4 @@ Observed from the actual source tree:
 
 Published run artifact: ID `17366656111`, 14,315 bytes, SHA-256 `8ba2c7110ea58968bcda9899667c8a235c59fb7883f3dfb03d99ed4ffa31a3f1`, 30-day retention.
 
-This closes only the read-only planning bridge acceptance item. Canonical AAPS cycle contract recovery, license/runtime review of other donors and approval for any write-capable integration remain OPEN.
+This closes only the read-only planning bridge acceptance item. Historical-original MCR recovery/reconciliation, license/runtime review of other donors and approval for any write-capable integration remain OPEN. The authored baseline is visible in PR #71 (current branch HEAD `e130a476663cfb6e8957375ec9ab3ab298911553`), but that PR remains Draft/unmerged; its AAPS contract validator and seven-test suite were observed passing on tested HEAD `845bf570a5f33beb379f4db35d92a2e0e0272ed6`.
