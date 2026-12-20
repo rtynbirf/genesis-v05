@@ -53,7 +53,7 @@ def compile_four_phase_arc(data: dict[str,Any]) -> dict[str,Any]:
         if not isinstance(sec,int) or isinstance(sec,bool) or sec<=0: errors.append(f"beats[{i}].duration_seconds must be positive")
         else:
             total+=sec
-            if p in durations: durations[p]+=sec
+            if isinstance(p,str) and p in durations: durations[p]+=sec
         tension=b.get("tension_score")
         if not isinstance(tension,int) or isinstance(tension,bool) or not 1<=tension<=10: errors.append(f"beats[{i}].tension_score must be integer 1..10")
         else:
