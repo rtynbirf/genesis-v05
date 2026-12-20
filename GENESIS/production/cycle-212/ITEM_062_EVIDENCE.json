@@ -1,0 +1,29 @@
+{
+  "item_id": "GEN-PROD-062",
+  "title": "Target audience fit assessment",
+  "artifacts": [
+    "item_062_audience_fit.py",
+    "ITEM_062_SPEC.md",
+    "test_item_062.py",
+    "examples/item_062_audience_fit.json",
+    "ITEM_062_EVIDENCE.json"
+  ],
+  "contract_test_count": 19,
+  "coverage": [
+    "target audience profile required fields",
+    "primary and secondary segments",
+    "six audience-fit criteria",
+    "1-5 human ratings",
+    "per-criterion evidence references",
+    "risk and recommendation capture",
+    "human review and approval gate",
+    "deterministic SHA-256"
+  ],
+  "example_data": "synthetic audience profile and evidence IDs; not actual audience research",
+  "test_execution_status": "PENDING",
+  "limitations": [
+    "No surveys or user research performed",
+    "No prediction of audience size or revenue",
+    "Human and research validation required"
+  ]
+}
