@@ -2,19 +2,25 @@
   "source_id": 70,
   "source_title": "Формирование общей структуры истории.",
   "source_catalogue_path": "GENESIS/production/full-cycle-1585/SOURCE_ITEMS_001_1585.md",
-  "source_blob_sha": "TO_BE_BOUND_TO_EXACT_BASE_COMMIT",
+  "source_blob_sha": "7a01d1cf41a67047d23b9be54eaf667e297ba357",
   "algorithm": "item_070_story_structure.py",
   "spec": "ITEM_070_SPEC.md",
   "tests": "test_item_070_story_structure.py",
   "fixture": "examples/item_070_story_structure.json",
   "test_count": 20,
-  "test_execution": "PENDING_CI",
+  "test_execution": "PENDING_AUTHORIZED_CI",
   "agent_role": "WP01",
-  "run_id": "CHATGPT_GITHUB_CONNECTOR_SESSION",
+  "run_id": null,
   "status": "IMPLEMENTED_NOT_ACCEPTED",
   "limitations": [
     "Fixture is synthetic, not project story content",
     "Human creative approval required",
     "Independent QA required before ACCEPTED"
-  ]
+  ],
+  "artifact_blob_shas": {
+    "algorithm": "cf667557e3d56594e4a29e6a4f9465ff7e48aee4",
+    "spec": "58364faad58f8aaf2028858b5cd638f5589ab9d4",
+    "tests": "6bbd0d68cec6dd465591dd2ae6e628bbb524b076",
+    "fixture": "bf34b730d561a93876524cb49318535eabc3835c"
+  }
 }
