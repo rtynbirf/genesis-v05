@@ -114,6 +114,11 @@ class ProductGateBridgeTests(unittest.TestCase):
         self.assertEqual(by_gate["G0"]["acceptance_status"], "HUMAN_APPROVAL_REQUIRED")
         self.assertEqual(by_gate["G1"]["acceptance_status"], "BLOCKED_UPSTREAM")
 
+    def test_placeholder_signoff_is_not_accepted(self):
+        self.pipeline["products"]["apo-chemu-001"]["gates"]["G0"]["signoff"] = "TBD"
+        report = self.bridge().inspect_product("apo-chemu-001")
+        self.assertEqual(report["gates"][0]["acceptance_status"], "HUMAN_APPROVAL_REQUIRED")
+        self.assertEqual(report["gates"][0]["signoff_status"], "MISSING_OR_PLACEHOLDER")
     def test_missing_evidence_fails_closed_even_when_declared_pass(self):
         report = self.bridge(evidence_ok=False).inspect_product("apo-chemu-001")
         self.assertEqual(report["gates"][0]["acceptance_status"], "EVIDENCE_MISSING")
