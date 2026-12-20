@@ -27,12 +27,12 @@ def _read_json(path: Path) -> dict[str, Any]:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def _wait_for(path: Path, process: subprocess.Popen, timeout_s: float, description: str) -> None:
+def _wait_for(path: Path, process: subprocess.Popen | None, timeout_s: float, description: str) -> None:
     deadline = time.monotonic() + timeout_s
     while time.monotonic() < deadline:
         if path.is_file():
             return
-        if process.poll() is not None:
+        if process is not None and process.poll() is not None:
             raise RuntimeError(f"{description}: child exited early with code {process.returncode}")
         time.sleep(0.02)
     raise TimeoutError(f"timed out waiting for {description}")
@@ -152,7 +152,7 @@ def _sender(source_root: Path, work: Path, timeout_s: float) -> int:
         }
 
     ready_path = work / "receiver-ready.json"
-    _wait_for(ready_path, subprocess.Popen(["true"]), timeout_s, "receiver ready")
+    _wait_for(ready_path, None, timeout_s, "receiver ready")
     ready = _read_json(ready_path)
     device = HumanCommunicatorDevice("vasya")
     device.add_person("vasya")
@@ -328,8 +328,8 @@ def run_parent(source_root: Path, output_path: Path, source_commit: str, timeout
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source-root", type=Path, required=True)
-    parser.add_argument("--source-commit", required=True)
-    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--source-commit")
+    parser.add_argument("--output", type=Path)
     parser.add_argument("--timeout", type=float, default=20.0)
     parser.add_argument("--peer", choices=("receiver", "sender"))
     parser.add_argument("--workdir", type=Path)
@@ -344,6 +344,8 @@ def main() -> int:
         except Exception as exc:
             print(f"{args.peer} peer error: {type(exc).__name__}: {exc}", file=sys.stderr)
             return 2
+    if not args.source_commit or args.output is None:
+        parser.error("--source-commit and --output are required in parent mode")
     try:
         trace = run_parent(args.source_root, args.output, args.source_commit, args.timeout)
     except Exception as exc:
