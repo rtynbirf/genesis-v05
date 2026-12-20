@@ -41,17 +41,31 @@ class ProductionOrchestrator:
             if not isinstance(raw_evidence, list) or not raw_evidence:
                 raise ValueError("worker must return non-empty evidence")
             evidence = [row if isinstance(row, Evidence) else Evidence(**row) for row in raw_evidence]
+            for record in evidence:
+                record.validate()
+            artifact_id = result.get("artifact_id")
+            content = result.get("content")
+            commit = result.get("commit")
+            parents = result.get("parents")
+            media_type = result.get("media_type", "application/octet-stream")
+            if not isinstance(artifact_id, str) or not artifact_id.strip() or not isinstance(content, bytes):
+                raise ValueError("worker result requires artifact_id and bytes content")
+            if not isinstance(commit, str) or not commit.strip():
+                raise ValueError("worker result requires a non-empty commit")
+            if not isinstance(media_type, str) or not media_type.strip():
+                raise ValueError("worker result requires a non-empty media_type")
+            if parents is not None and (not isinstance(parents, list) or any(not isinstance(parent, str) for parent in parents)):
+                raise ValueError("parents must be a list of artifact sha256 references")
+            if any(record.commit != commit for record in evidence if record.test_result == "passed"):
+                raise ValueError("publication commit must match passing evidence")
+            if any(not self.registry.has_version(parent) for parent in (parents or [])):
+                raise ValueError("worker result references an unknown parent artifact version")
             self.queue.submit(item.id, evidence)
             self.state_store.save(self.queue, self.registry)
             if self.queue.items[item.id].status.value != "REVIEW":
                 return {"status": self.queue.items[item.id].status.value, "item_id": item.id}
             self.queue.accept(item.id, reviewer)
             self.state_store.save(self.queue, self.registry)
-            artifact_id = result.get("artifact_id")
-            content = result.get("content")
-            commit = result.get("commit")
-            if not isinstance(artifact_id, str) or not isinstance(content, bytes) or not isinstance(commit, str):
-                raise ValueError("accepted worker result requires artifact_id, bytes content and commit")
             artifact = publish_accepted_result(self.queue, self.registry, item.id, artifact_id, content,
                 commit=commit, parents=result.get("parents"), media_type=result.get("media_type", "application/octet-stream"))
             self.state_store.save(self.queue, self.registry)
