@@ -77,7 +77,7 @@ class ArtifactRegistry:
         return True
 
     def export_jsonl(self) -> str:
-        return "".join(_canonical(event) + "\\n" for event in self._events)
+        return "".join(_canonical(event) + "\n" for event in self._events)
 
     def _append(self, event_type: str, payload: Mapping[str, Any]) -> None:
         previous = self._events[-1]["hash"] if self._events else "0" * 64
