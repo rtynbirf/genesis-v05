@@ -192,5 +192,18 @@ class ConceptEvaluationTests(unittest.TestCase):
     def test_non_object_input_rejected(self):
         with self.assertRaises(ValueError): compile_concept_evaluation(None)
 
+    def test_non_string_evidence_kind(self):
+        d=sample();d["evidence"][0]["kind"]=["COMPARATOR"]
+        self.assertIn("EVIDENCE_KIND",self.codes(d))
+    def test_non_string_evidence_status(self):
+        d=sample();d["evidence"][0]["status"]=["SYNTHETIC"]
+        self.assertIn("EVIDENCE_STATUS",self.codes(d))
+    def test_non_string_rating_confidence(self):
+        d=sample();d["assessments"][0]["criteria"]["originality"]["confidence"]=["low"]
+        self.assertIn("CONFIDENCE_INVALID",self.codes(d))
+    def test_non_string_assessment_variant_id(self):
+        d=sample();d["assessments"][0]["variant_id"]=["V1"]
+        self.assertIn("ASSESSMENT_VARIANT",self.codes(d))
+
 if __name__ == "__main__":
     unittest.main()
