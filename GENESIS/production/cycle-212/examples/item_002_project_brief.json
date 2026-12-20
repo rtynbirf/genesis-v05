@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0.0",
+  "example_kind": "synthetic_contract_fixture_not_project_decision",
+  "project_id": "example-purpose-001",
+  "primary_purpose": "EDUCATION",
+  "secondary_purposes": [
+    "ENTERTAINMENT"
+  ],
+  "purpose_statement": "Explain one observable subject clearly and accurately.",
+  "intended_audience_change": "The viewer can describe the central concept in their own words.",
+  "success_criteria": [
+    "A viewer can correctly explain the central concept after viewing.",
+    "The explanation contains no unsupported factual claim."
+  ],
+  "decision": null
+}
