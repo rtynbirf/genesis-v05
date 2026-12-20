@@ -1478,6 +1478,33 @@
         "GEN-PROD-055"
       ],
       "next_item": 57
+    },
+    "57": {
+      "item_id": "GEN-PROD-057",
+      "source_title": "Определение уникального отличия произведения.",
+      "module": "item_057_differentiation.py",
+      "entrypoint": "compile_differentiation",
+      "specification": "ITEM_057_SPEC.md",
+      "tests": "test_item_057.py",
+      "example": "examples/item_057_differentiation.json",
+      "evidence_manifest": "ITEM_057_EVIDENCE.json",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "GEN-PROD-056 conflict package",
+        "author-defined distinctive profile",
+        "bounded reference projects and comparison evidence",
+        "author and independent reviewer"
+      ],
+      "outputs": [
+        "Distinctive Profile",
+        "Comparison Matrix",
+        "Evidence Register",
+        "differentiation_sha256"
+      ],
+      "depends_on": [
+        "GEN-PROD-056"
+      ],
+      "next_item": 58
     }
   },
   "execution_policy": {
