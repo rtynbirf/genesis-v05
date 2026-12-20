@@ -4,8 +4,8 @@
 
 Workers are registered by capability. A task is accepted only when its worker
 returns every declared output; outputs become immutable content-addressed
-artifacts. Task fingerprints provide in-process idempotent reuse. This runtime
-is currently in-memory and expects JSON-serializable worker outputs.
+artifacts. Task fingerprints provide in-process idempotent reuse. The registry and event journal can be persisted across process restarts; worker
+callables remain explicitly registered and outputs must be JSON-serializable.
 stdlib only.
 """
 from __future__ import annotations
