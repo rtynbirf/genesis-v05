@@ -53,6 +53,8 @@ class WorkTypeTests(unittest.TestCase):
         result = MODULE.classify(series_brief())
         self.assertEqual(result.work_type, "ANIMATED_SERIES")
         self.assertEqual(result.entity_scope, "SERIES")
+        self.assertEqual(result.project_id, "apo-chemu")
+        self.assertEqual(result.series_id, "apo-chemu")
         self.assertTrue(result.episodic)
         self.assertFalse(result.is_episode)
 
@@ -66,6 +68,10 @@ class WorkTypeTests(unittest.TestCase):
         result = MODULE.classify(series_brief())
         self.assertEqual(result.status, "READY_FOR_APPROVAL")
         self.assertIn("production_medium", result.open_profile_fields)
+
+    def test_project_id_is_preserved_in_episode_record(self):
+        result = MODULE.classify(episode_brief())
+        self.assertEqual(result.project_id, "apo-chemu")
 
     def test_episode_is_separate_child_unit(self):
         result = MODULE.classify(episode_brief())
