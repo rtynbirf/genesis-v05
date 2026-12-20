@@ -34,6 +34,25 @@ class ProductionQueueTests(unittest.TestCase):
         self.assertEqual(queue.items["A"].status, Status.IN_PROGRESS)
         self.assertTrue(queue.events.verify())
 
+    def test_worker_heartbeat_extends_lease_and_rejects_wrong_worker(self):
+        queue = ProductionQueue([WorkItem("A", 1, "Task", "WP01")])
+        queue.claim_next("WP01", lease_seconds=10, now=100)
+        self.assertEqual(queue.items["A"].lease_expires_at, 110)
+        self.assertEqual(queue.heartbeat("A", "WP01", lease_seconds=20, now=105), 125)
+        with self.assertRaisesRegex(ValueError, "not leased"):
+            queue.heartbeat("A", "WP02", now=106)
+        self.assertEqual(queue.recover_expired_leases(now=124), [])
+        self.assertEqual(queue.recover_expired_leases(now=125), ["A"])
+        self.assertEqual(queue.items["A"].status, Status.READY)
+        self.assertIsNone(queue.items["A"].claimed_by)
+        self.assertIsNone(queue.items["A"].lease_expires_at)
+
+    def test_expired_worker_lease_exhausts_retry_budget_safely(self):
+        queue = ProductionQueue([WorkItem("A", 1, "Task", "WP01", retry_limit=0)])
+        queue.claim_next("WP01", lease_seconds=5, now=10)
+        self.assertEqual(queue.recover_expired_leases(now=15), ["A"])
+        self.assertEqual(queue.items["A"].status, Status.BLOCKED_WITH_EVIDENCE)
+
     def test_worker_with_no_ready_assignment_gets_no_work(self):
         queue = ProductionQueue([
             WorkItem("A", 1, "Task", "WP01", dependencies=("B",)),
