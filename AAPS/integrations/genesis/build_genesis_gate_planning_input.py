@@ -25,6 +25,7 @@ def build_input(
     gate_contract_path: Path,
     *,
     product_id: str,
+    gate_contract_ref: str | None = None,
 ) -> dict[str, Any]:
     snapshot_path = snapshot_path.resolve()
     manifest_path = manifest_path.resolve()
@@ -75,7 +76,7 @@ def build_input(
             "snapshot_sha256": _sha256(snapshot_raw),
             "manifest_sha256": manifest_sha,
             "manifest_path": snapshot["source"]["manifest_path"],
-            "gate_contract_path": gate_contract_path.name,
+            "gate_contract_path": gate_contract_ref or gate_contract_path.name,
             "gate_contract_sha256": _sha256(contract_raw),
             "genesis_source_ref": snapshot["source"]["ref"],
         },
@@ -103,12 +104,13 @@ def main() -> int:
     parser.add_argument("manifest", type=Path)
     parser.add_argument("gate_contract", type=Path)
     parser.add_argument("--product-id", required=True)
+    parser.add_argument("--gate-contract-ref")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     try:
         result = build_input(
             args.snapshot, args.manifest, args.gate_contract,
-            product_id=args.product_id,
+            product_id=args.product_id, gate_contract_ref=args.gate_contract_ref,
         )
     except (OSError, UnicodeDecodeError, json.JSONDecodeError, ValueError) as exc:
         parser.exit(2, f"planning input error: {exc}\n")
