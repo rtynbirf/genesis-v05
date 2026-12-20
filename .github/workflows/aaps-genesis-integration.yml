@@ -14,6 +14,8 @@ on:
   pull_request:
     paths:
       - "AAPS/integrations/genesis/**"
+      - "AAPS/research/**"
+      - "AAPS/README.md"
       - "GENESIS/production/apo-chemu/PRODUCTION_PIPELINE.json"
       - "GENESIS/production/apo-chemu/**"
       - ".github/workflows/aaps-genesis-integration.yml"
