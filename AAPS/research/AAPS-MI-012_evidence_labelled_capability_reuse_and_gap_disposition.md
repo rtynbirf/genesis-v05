@@ -73,12 +73,11 @@ The GENESIS → AAPS read-only path now:
 - builds one joined snapshot with a shared source-manifest fingerprint;
 - publishes the snapshot as a run-scoped CI artifact only after checks pass.
 
-Latest verified run: [50265428925](https://github.com/rtynbirf/genesis-v05/actions/runs/50265428925). Artifact ID `17211538755`; digest `sha256:a1f25c99f9d41cef790c5866ed727445b1bab51e4954e2e7294d7cc07c8ac0b3`; 30-day retention. Details in MI-011.
+Historical baseline run from MI-011 (2026-12-18): [50265428925](https://github.com/rtynbirf/genesis-v05/actions/runs/50265428925). Artifact ID `17211538755`; digest `sha256:a1f25c99f9d41cef790c5866ed727445b1bab51e4954e2e7294d7cc07c8ac0b3`; 30-day retention. Details in MI-011.
 
 ## 6. Remaining engineering gates
 
-- Recover canonical C12–C17 / I74–I75 input/output schemas and artifact ownership from original sources; current registry remains a provenance-labelled reconstruction.
-- Recover canonical AAPS cycle contracts and verify producer/consumer I/O ownership before mapping cycle dependencies; reconstructed edges remain non-executable.
+- Recover canonical C12–C17 / I74–I75 input/output schemas and producer/consumer artifact ownership from original sources; current registry remains a provenance-labelled reconstruction, and reconstructed edges remain non-executable until verified.
 - Audit POLYMATH OS executor permissions, retry/idempotency and rollback boundaries before selecting any execution adapter.
 - Audit rights, license and runtime compatibility for every proposed code-level reuse.
 - Keep narrative/world runtime gaps UNVERIFIED until source-tree and test evidence support a conclusion.
