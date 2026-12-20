@@ -1,0 +1,35 @@
+{
+  "artifact": "AP/E01-EPISODE#V1.0.0",
+  "gate": "AP/Н5-Э01",
+  "date": "2026-12-20",
+  "duration_s": 330.16,
+  "size_mb": 40.65,
+  "I_LUFS": -14.5,
+  "TP_dBTP": -1.0,
+  "LRA": 7.9,
+  "gain_db": 4.1,
+  "checks": [
+    {
+      "name": "Длительность 330 ± 1 с",
+      "ok": true,
+      "fact": "330.16 с"
+    },
+    {
+      "name": "Интегральная громкость −14 ± 0.5 LUFS",
+      "ok": true,
+      "fact": "-14.5 LUFS"
+    },
+    {
+      "name": "Истинный пик ≤ −1.0 dBTP",
+      "ok": true,
+      "fact": "-1.0 dBTP"
+    },
+    {
+      "name": "LRA ≤ 11",
+      "ok": true,
+      "fact": "7.9 LU"
+    }
+  ],
+  "verdict": "PASS",
+  "note": "volume-гейн до I=-14 + alimiter limit=0.79 level=disabled (пики −2.0 dBFS) + AAC"
+}

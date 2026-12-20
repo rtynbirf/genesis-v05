@@ -1,0 +1,135 @@
+[
+  {
+    "plan": 2,
+    "role": "voprosik",
+    "file": "02_voprosik_1.wav",
+    "line": "Небо было голубое! А стало красное! Почему??",
+    "status": "ok"
+  },
+  {
+    "plan": 3,
+    "role": "poya",
+    "file": "03_poya_1.wav",
+    "line": "Смотри, Вопросик! Кусочки неба!",
+    "status": "ok"
+  },
+  {
+    "plan": 4,
+    "role": "poya",
+    "file": "04_poya_1.wav",
+    "line": "Вопросик, ты же боишься луж!",
+    "status": "ok"
+  },
+  {
+    "plan": 4,
+    "role": "voprosik",
+    "file": "04_voprosik_2.wav",
+    "line": "ВОТ! Это почему??",
+    "status": "ok"
+  },
+  {
+    "plan": 5,
+    "role": "poya",
+    "file": "05_poya_1.wav",
+    "line": "Шары лопаются. А небо остаётся голубым. Почему?",
+    "status": "ok"
+  },
+  {
+    "plan": 6,
+    "role": "voprosik",
+    "file": "06_voprosik_1.wav",
+    "line": "ВОТ! Небо — огромный стакан лимонада!",
+    "status": "ok"
+  },
+  {
+    "plan": 7,
+    "role": "poya",
+    "file": "07_poya_1.wav",
+    "line": "Может быть! Проверим. У нас есть стакан.",
+    "status": "ok"
+  },
+  {
+    "plan": 8,
+    "role": "voprosik",
+    "file": "08_voprosik_1.wav",
+    "line": "Лимонад не работает!",
+    "status": "ok"
+  },
+  {
+    "plan": 9,
+    "role": "poya",
+    "file": "09_poya_1.wav",
+    "line": "Я знаю, что делать! Капля молока — и вода как воздух!",
+    "status": "ok"
+  },
+  {
+    "plan": 10,
+    "role": "voprosik",
+    "file": "10_voprosik_1.wav",
+    "line": "ВОТ! Закат в стакане!",
+    "status": "ok"
+  },
+  {
+    "plan": 10,
+    "role": "poya",
+    "file": "10_poya_2.wav",
+    "line": "Смотри! Свет поменял цвет в воде!",
+    "status": "ok"
+  },
+  {
+    "plan": 11,
+    "role": "vo",
+    "file": "11_vo_1.wav",
+    "line": "Полка Знаний: луч — это радуга волн, и воздух рассеивает синие волны сильнее всех.",
+    "status": "ok"
+  },
+  {
+    "plan": 12,
+    "role": "vo",
+    "file": "12_vo_1.wav",
+    "line": "Синие волны рассеиваются — небо синее!",
+    "status": "ok"
+  },
+  {
+    "plan": 13,
+    "role": "poya",
+    "file": "13_poya_1.wav",
+    "line": "На закате свет идёт через много воздуха — остаются красные!",
+    "status": "ok"
+  },
+  {
+    "plan": 13,
+    "role": "child",
+    "file": "13_child_2.wav",
+    "line": "Синие волны рассеиваются — небо синее!",
+    "status": "ok"
+  },
+  {
+    "plan": 14,
+    "role": "voprosik",
+    "file": "14_voprosik_1.wav",
+    "line": "Вол-вол-волны улетают в стороны!",
+    "status": "ok"
+  },
+  {
+    "plan": 14,
+    "role": "poya",
+    "file": "14_poya_2.wav",
+    "line": "А ты сможешь повторить? Попробуй!",
+    "status": "ok"
+  },
+  {
+    "plan": 15,
+    "role": "voprosik",
+    "file": "15_voprosik_1.wav",
+    "line": "Капли? Дождь? Это почему??",
+    "status": "ok"
+  },
+  {
+    "plan": 15,
+    "role": "vo",
+    "file": "15_vo_2.wav",
+    "line": "А почему идёт дождь? Увидимся!",
+    "status": "ok"
+  }
+]
