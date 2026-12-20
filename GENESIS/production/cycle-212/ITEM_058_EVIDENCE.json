@@ -1,0 +1,29 @@
+{
+  "item_id": "GEN-PROD-058",
+  "title": "Logline record and validation",
+  "artifacts": [
+    "item_058_logline.py",
+    "ITEM_058_SPEC.md",
+    "test_item_058.py",
+    "examples/item_058_logline.json",
+    "ITEM_058_EVIDENCE.json"
+  ],
+  "contract_test_count": 17,
+  "coverage": [
+    "required logline and story premise fields",
+    "traceability to concept, central idea, theme, conflict and differentiator",
+    "word limit validation",
+    "alternate logline structure",
+    "seven human review criteria",
+    "human approval with decision reference",
+    "deterministic SHA-256"
+  ],
+  "example_data": "synthetic placeholder only",
+  "automatic_logline_generation": false,
+  "test_execution_status": "PENDING",
+  "limitations": [
+    "No automatic creative writing",
+    "No market response prediction",
+    "No legal or similarity clearance"
+  ]
+}
