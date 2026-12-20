@@ -149,6 +149,12 @@ class ProductGateBridgeTests(unittest.TestCase):
         by_gate = {row["gate"]: row for row in report["gates"]}
         self.assertEqual(by_gate["G2"]["acceptance_status"], "MISSING_GATE")
         self.assertEqual(by_gate["G3"]["acceptance_status"], "BLOCKED_UPSTREAM")
+    def test_source_ranges_match_canonical_stage_boundaries(self):
+        report = self.bridge().inspect_product("apo-chemu-001")
+        by_gate = {row["gate"]: row for row in report["gates"]}
+        self.assertEqual(by_gate["G0"]["source_ranges"], [[31, 69]])
+        self.assertEqual(by_gate["G5"]["source_ranges"], [[317, 366]])
+        self.assertEqual(by_gate["G6"]["source_ranges"], [[926, 960], [1049, 1276]])
     def test_mapping_does_not_invent_catalog_gate_equivalents(self):
         report = self.bridge().inspect_product("apo-chemu-001")
         by_gate = {row["gate"]: row for row in report["gates"]}
