@@ -76,7 +76,7 @@ class ProductGateBridge:
         allowed = set(rules.get("reviewers", {}).get(gate_id, []))
         reviewer = record.get("reviewer_role")
         checklist = record.get("checklist")
-        checks_ok = isinstance(checklist, list) and all(
+        checks_ok = isinstance(checklist, list) and bool(checklist) and all(
             isinstance(row, dict) and str(row.get("result", "")).lower() in {"pass", "passed"}
             for row in checklist
         )
@@ -115,7 +115,7 @@ class ProductGateBridge:
             if declared is None:
                 continue
             evidence_row = evidence_by_gate.get(gate_id, {})
-            evidence_ok = bool(evidence_row) and all(item.get("ok") for item in evidence_row.get("evidence", []))
+            evidence_items = evidence_row.get("evidence", [])\n            evidence_ok = bool(evidence_items) and all(item.get("ok") for item in evidence_items)
             signoff_present = bool(str(declared.get("signoff") or "").strip())
             review = self._latest_review(product_id, gate_id)
             mapping = PRODUCT_GATE_MAPPING[gate_id]
