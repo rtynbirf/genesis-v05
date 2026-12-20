@@ -20,6 +20,8 @@ class Tests(unittest.TestCase):
         d=sample();d["beats"].insert(2,{**d["beats"][0],"beat_id":"B5","order":5});self.assertTrue(compile_four_phase_arc(d)["errors"])
     def test_duplicate_ids(self):
         d=sample();d["beats"][1]["beat_id"]="B1";self.assertTrue(compile_four_phase_arc(d)["errors"])
+    def test_unhashable_phase_is_rejected(self):
+        d=sample();d["beats"][0]["phase"]=[];self.assertTrue(compile_four_phase_arc(d)["errors"])
     def test_order_strict(self):
         d=sample();d["beats"][1]["order"]=1;self.assertTrue(compile_four_phase_arc(d)["errors"])
     def test_overrun(self):
