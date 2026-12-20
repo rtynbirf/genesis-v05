@@ -10,7 +10,7 @@ stdlib only.
 from __future__ import annotations
 
 from dataclasses import dataclass, asdict
-from math import inf
+from math import inf, isnan
 from typing import Iterable
 
 from engine_v0_2 import digest
@@ -45,14 +45,21 @@ class IntentSpec:
     def validate(self) -> None:
         if not self.intent_id.strip() or not self.objective.strip():
             raise ValueError("intent_id and objective are required")
-        if not self.required_outputs or any(not item.strip() for item in self.required_outputs):
+        if not self.required_outputs or any(
+            not isinstance(item, str) or not item.strip()
+            for item in self.required_outputs
+        ):
             raise ValueError("intent requires at least one named output")
         if len(set(self.required_outputs)) != len(self.required_outputs):
             raise ValueError("required_outputs must be unique")
-        if self.max_cost < 0 or self.max_parallel < 1:
-            raise ValueError("invalid intent budget or parallelism")
+        if isnan(self.max_cost) or self.max_cost < 0:
+            raise ValueError("intent max_cost must be non-negative")
+        if not isinstance(self.max_parallel, int) or isinstance(self.max_parallel, bool) or self.max_parallel < 1:
+            raise ValueError("intent max_parallel must be a positive integer")
         for group in (self.initial_artifacts, self.excluded_processes, self.required_approvals):
-            if any(not isinstance(item, str) or not item.strip() for item in group):
+            if not isinstance(group, (tuple, list)) or any(
+                not isinstance(item, str) or not item.strip() for item in group
+            ):
                 raise ValueError("intent list fields must contain non-empty strings")
 
     @classmethod
@@ -66,6 +73,8 @@ class IntentSpec:
         unknown = set(raw) - allowed
         if unknown:
             raise ValueError("unknown intent fields: " + ", ".join(sorted(unknown)))
+        if not isinstance(raw.get("intent_id"), str) or not isinstance(raw.get("objective"), str):
+            raise ValueError("intent_id and objective must be strings")
         constraints = raw.get("constraints", {})
         if not isinstance(constraints, dict):
             raise ValueError("constraints must be an object")
@@ -74,11 +83,21 @@ class IntentSpec:
         if unknown_constraints:
             raise ValueError("unsupported constraints: " + ", ".join(sorted(unknown_constraints)))
         outputs = raw.get("required_outputs", [])
-        if not isinstance(outputs, list):
-            raise ValueError("required_outputs must be a list")
+        if not isinstance(outputs, list) or any(not isinstance(x, str) for x in outputs):
+            raise ValueError("required_outputs must be a list of strings")
         approvals = raw.get("required_approvals", [])
-        if not isinstance(approvals, list):
-            raise ValueError("required_approvals must be a list")
+        if not isinstance(approvals, list) or any(not isinstance(x, str) for x in approvals):
+            raise ValueError("required_approvals must be a list of strings")
+        for field in ("initial_artifacts", "excluded_processes"):
+            value = constraints.get(field, [])
+            if not isinstance(value, list) or any(not isinstance(x, str) for x in value):
+                raise ValueError(f"{field} must be a list of strings")
+        max_parallel = constraints.get("max_parallel", 4)
+        if not isinstance(max_parallel, int) or isinstance(max_parallel, bool):
+            raise ValueError("max_parallel must be an integer")
+        max_cost = constraints.get("max_cost", inf)
+        if not isinstance(max_cost, (int, float)) or isinstance(max_cost, bool):
+            raise ValueError("max_cost must be numeric")
         acceptance = raw.get("acceptance_criteria", {})
         preferences = raw.get("preferences", {})
         if not isinstance(acceptance, dict) or not isinstance(preferences, dict):
@@ -87,8 +106,8 @@ class IntentSpec:
             intent_id=str(raw.get("intent_id", "")),
             objective=str(raw.get("objective", "")),
             required_outputs=tuple(outputs),
-            max_cost=float(constraints.get("max_cost", inf)),
-            max_parallel=int(constraints.get("max_parallel", 4)),
+            max_cost=float(max_cost),
+            max_parallel=max_parallel,
             initial_artifacts=tuple(constraints.get("initial_artifacts", ())),
             excluded_processes=tuple(constraints.get("excluded_processes", ())),
             required_approvals=tuple(approvals),
