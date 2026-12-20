@@ -7,7 +7,9 @@ and independent verification.
 from __future__ import annotations
 
 import argparse
+import contextlib
 import hashlib
+import io
 import json
 import sys
 from dataclasses import asdict
@@ -44,15 +46,15 @@ def _operation_registry() -> tuple[Operation, ...]:
         ),
         Operation(
             "10-two-process-runtime", "1.0.0",
-            {"source_root": "text", "source_commit": "text", "output_root": "text", "timeout": "number"},
-            {"process_trace": "object", "process_trace_file": "text"},
+            {"source_root": "text", "source_commit": "text", "output_root": "text", "logs_root": "text", "timeout": "number"},
+            {"process_trace": "object", "process_trace_file": "text", "process_log_file": "text"},
             ("two_process.runtime",),
         ),
         Operation(
             "20-package-source", "1.0.0",
             {
                 "source_root": "text", "logs_root": "text", "output_root": "text",
-                "process_trace": "object", "process_trace_file": "text",
+                "process_trace": "object", "process_trace_file": "text", "process_log_file": "text",
                 "source_commit": "text", "genesis_commit": "text",
                 "workflow_run_id": "text", "python_version": "text",
                 "cryptography_version": "text",
@@ -65,7 +67,7 @@ def _operation_registry() -> tuple[Operation, ...]:
             {
                 "source_root": "text", "logs_root": "text", "output_root": "text",
                 "process_trace": "object", "evidence_manifest": "object",
-                "source_archive": "text", "evidence_file": "text",
+                "source_archive": "text", "evidence_file": "text", "process_log_file": "text",
             },
             {"verification_report": "object"},
             ("evidence.verify",),
@@ -179,6 +181,9 @@ def _manifest_implementation(inputs: Mapping[str, Any]) -> Mapping[str, Any]:
     logs_root = Path(inputs["logs_root"])
     output_root = Path(inputs["output_root"])
     trace_path = Path(inputs["process_trace_file"])
+    process_log_path = Path(inputs["process_log_file"])
+    if not process_log_path.is_file() or process_log_path.stat().st_size == 0:
+        raise RuntimeError("two-process log missing before package operation")
     trace_on_disk = json.loads(trace_path.read_text(encoding="utf-8"))
     if trace_on_disk != inputs["process_trace"]:
         raise RuntimeError("process trace object differs from persisted trace")
@@ -202,8 +207,11 @@ def _verify_implementation(inputs: Mapping[str, Any]) -> Mapping[str, Any]:
     logs_root = Path(inputs["logs_root"])
     output_root = Path(inputs["output_root"])
     trace_path = output_root / "two-process-e2e-trace.json"
+    process_log_path = Path(inputs["process_log_file"])
     evidence_path = Path(inputs["evidence_file"])
     archive_path = Path(inputs["source_archive"])
+    if not process_log_path.is_file() or process_log_path.stat().st_size == 0:
+        raise RuntimeError("two-process log missing during independent verification")
     verify_artifact(source_root, logs_root, output_root)
     manifest = json.loads(evidence_path.read_text(encoding="utf-8"))
     trace = json.loads(trace_path.read_text(encoding="utf-8"))
@@ -221,6 +229,7 @@ def _verify_implementation(inputs: Mapping[str, Any]) -> Mapping[str, Any]:
             "evidence_manifest_sha256": hashlib.sha256(evidence_path.read_bytes()).hexdigest(),
             "message_id": trace["message_id"],
             "two_process_verdict": trace["verdict"],
+            "process_log_sha256": hashlib.sha256(process_log_path.read_bytes()).hexdigest(),
         }
     }
 
@@ -346,11 +355,23 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
 def _run_two_process(inputs: Mapping[str, Any]) -> Mapping[str, Any]:
     output_root = Path(inputs["output_root"])
     trace_path = output_root / "two-process-e2e-trace.json"
-    trace = run_parent(
-        Path(inputs["source_root"]), trace_path, inputs["source_commit"],
-        float(inputs["timeout"]),
-    )
-    return {"process_trace": trace, "process_trace_file": str(trace_path)}
+    log_path = Path(inputs["logs_root"]) / "two-process-e2e.log"
+    captured = io.StringIO()
+    with contextlib.redirect_stdout(captured), contextlib.redirect_stderr(captured):
+        trace = run_parent(
+            Path(inputs["source_root"]), trace_path, inputs["source_commit"],
+            float(inputs["timeout"]),
+        )
+    log_text = captured.getvalue()
+    if not log_text.strip():
+        raise RuntimeError("two-process runtime produced an empty log")
+    log_path.write_text(log_text, encoding="utf-8")
+    print(log_text, end="")
+    return {
+        "process_trace": trace,
+        "process_trace_file": str(trace_path),
+        "process_log_file": str(log_path),
+    }
 
 
 def main() -> int:
