@@ -14,7 +14,7 @@
     "examples/item_061_concept_evaluation_output.json"
   ],
   "test_cases": 44,
-  "execution_status": "CI_PENDING",
+  "execution_status": "LOCAL_44_PASS_CI_PENDING",
   "acceptance_status": "IMPLEMENTED_NOT_ACCEPTED",
   "claims_not_made": [
     "No global originality claim",
@@ -28,10 +28,10 @@
   "upstream_variants_sha256": "40f0c615ab97e1114926c98663b80444a4ae64c78f24c89b24cb50758980d50d",
   "example_output_sha256": "922c69a605fc43dfa896eb364679bf088302a395892ad0a2cf229c5ad3f5d530",
   "local_validation": {
-    "passed": 43,
+    "passed": 44,
     "failed": 0,
     "errors": 0,
-    "scope": "previous compiler/test snapshot before non-object input regression case"
+    "scope": "43 contract cases plus non-object fail-closed regression against the current compiler snapshot"
   },
   "artifact_blob_shas": {
     "input_example": "6eb2ca1a3401550907ae31ac26fb57cf8a0cadb9",
