@@ -58,6 +58,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 APO = Path(__file__).resolve().parent.parent          # GENESIS/production/apo-chemu
+from production_guard import ensure_production_active
 FONT_BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 FONT_BOOK = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 
@@ -564,6 +565,10 @@ def main() -> None:
     ap.add_argument("--mode", default="master", choices=["animatic", "master"])
     ap.add_argument("--force", action="store_true")
     a = ap.parse_args()
+    try:
+        ensure_production_active(APO / "PRODUCTION_PIPELINE.json")
+    except RuntimeError as exc:
+        ap.exit(3, f"[engine] BLOCKED: {exc}\\n")
     cfg = json.loads(a.config.read_text(encoding="utf-8"))
     if a.stage in ("art", "all"):
         stage_art(cfg, a.force)
