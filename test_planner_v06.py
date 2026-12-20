@@ -142,5 +142,21 @@ class TestDAGPlanner(unittest.TestCase):
         self.assertTrue(plan["capability_gaps"])
 
 
+    def test_intent_rejects_malformed_types_without_coercion(self):
+        with self.assertRaisesRegex(ValueError, "list of strings"):
+            IntentSpec.from_mapping({
+                "intent_id": "bad-output",
+                "objective": "Produce something",
+                "required_outputs": [123],
+            })
+        with self.assertRaisesRegex(ValueError, "max_parallel must be an integer"):
+            IntentSpec.from_mapping({
+                "intent_id": "bad-budget",
+                "objective": "Produce something",
+                "required_outputs": ["master_video"],
+                "constraints": {"max_parallel": 1.5},
+            })
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
