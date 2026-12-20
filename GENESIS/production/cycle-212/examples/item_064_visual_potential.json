@@ -1,0 +1,100 @@
+{
+  "project_id": "DEMO-064",
+  "work_title": "Synthetic visual potential example",
+  "concept_id": "CONCEPT-DEMO-060",
+  "visual_direction_id": "VD-DEMO-01",
+  "format": "2D animation",
+  "facilitator_id": "PRODUCER",
+  "team_member_ids": [
+    "PRODUCER",
+    "ART_DIRECTOR"
+  ],
+  "prepared_on": "2026-01-01",
+  "visual_direction": {
+    "style_description": "Graphic shapes and expressive silhouettes",
+    "visual_world": "Layered floating city",
+    "palette_direction": "Warm/cool contrast",
+    "composition_principles": "Clear focal hierarchy",
+    "reference_summary": "Synthetic reference board summary"
+  },
+  "design_targets": [
+    {
+      "target_id": "CHAR-01",
+      "target_type": "character",
+      "visual_description": "Distinct silhouette",
+      "design_evidence_ref": "SYNTH-DESIGN-01"
+    }
+  ],
+  "visual_scenes": [
+    {
+      "scene_id": "SC-01",
+      "dramatic_purpose": "Reveal isolation",
+      "visual_action": "Character framed against vast architecture",
+      "audience_read": "Scale communicates loneliness",
+      "visual_evidence_ref": "SYNTH-SCENE-01"
+    }
+  ],
+  "production_constraints": [
+    "Synthetic constraint: small art team",
+    "Synthetic constraint: limited frame-by-frame budget"
+  ],
+  "ratings": {
+    "visual_identity": {
+      "score": 3,
+      "rationale": "Synthetic placeholder; replace with art-direction assessment",
+      "evidence_refs": [
+        "SYNTH-visual_identity"
+      ]
+    },
+    "style_coherence": {
+      "score": 3,
+      "rationale": "Synthetic placeholder; replace with art-direction assessment",
+      "evidence_refs": [
+        "SYNTH-style_coherence"
+      ]
+    },
+    "visual_storytelling": {
+      "score": 3,
+      "rationale": "Synthetic placeholder; replace with art-direction assessment",
+      "evidence_refs": [
+        "SYNTH-visual_storytelling"
+      ]
+    },
+    "character_environment_design": {
+      "score": 3,
+      "rationale": "Synthetic placeholder; replace with art-direction assessment",
+      "evidence_refs": [
+        "SYNTH-character_environment_design"
+      ]
+    },
+    "color_and_composition": {
+      "score": 3,
+      "rationale": "Synthetic placeholder; replace with art-direction assessment",
+      "evidence_refs": [
+        "SYNTH-color_and_composition"
+      ]
+    },
+    "recognizability": {
+      "score": 3,
+      "rationale": "Synthetic placeholder; replace with art-direction assessment",
+      "evidence_refs": [
+        "SYNTH-recognizability"
+      ]
+    },
+    "animation_realizability": {
+      "score": 3,
+      "rationale": "Synthetic placeholder; replace with art-direction assessment",
+      "evidence_refs": [
+        "SYNTH-animation_realizability"
+      ]
+    }
+  },
+  "validation_checks": {
+    "visual_references_reviewed": "not_assessed",
+    "style_direction_defined": "not_assessed",
+    "design_language_reviewed": "not_assessed",
+    "production_constraints_assessed": "not_assessed",
+    "visual_risks_reviewed": "not_assessed"
+  },
+  "decision": {}
+}
