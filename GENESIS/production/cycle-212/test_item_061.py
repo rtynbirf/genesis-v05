@@ -189,5 +189,8 @@ class ConceptEvaluationTests(unittest.TestCase):
         d=sample(); before=copy.deepcopy(d); compile_concept_evaluation(d)
         self.assertEqual(d,before)
 
+    def test_non_object_input_rejected(self):
+        with self.assertRaises(ValueError): compile_concept_evaluation(None)
+
 if __name__ == "__main__":
     unittest.main()
