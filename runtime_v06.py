@@ -57,20 +57,32 @@ class ArtifactRegistry:
     def publish(self, name: str, value, producer: str,
                 task_id: str | None = None,
                 parent_artifacts: dict[str, str] | None = None) -> str:
-        frozen_value = json.loads(canonical(value))
-        value_sha = digest(frozen_value)
-        artifact_id = digest({"name": name, "content_sha256": value_sha})
-        record = {
-            "artifact_id": artifact_id, "name": name,
-            "content_sha256": value_sha, "value": frozen_value,
-            "producer": producer, "task_id": task_id,
-            "parent_artifacts": dict(parent_artifacts or {}),
-            "created_at": time(),
-        }
+        return self.publish_many(
+            {name: value}, producer, task_id, parent_artifacts
+        )[name]
+
+    def publish_many(self, outputs: dict[str, object], producer: str,
+                     task_id: str | None = None,
+                     parent_artifacts: dict[str, str] | None = None) -> dict[str, str]:
+        # Serialize every output before mutating the registry: a bad sibling
+        # output must not leave a partially published task result.
+        staged = {}
+        parents = dict(parent_artifacts or {})
+        for name, value in outputs.items():
+            frozen_value = json.loads(canonical(value))
+            value_sha = digest(frozen_value)
+            artifact_id = digest({"name": name, "content_sha256": value_sha})
+            staged[name] = (artifact_id, {
+                "artifact_id": artifact_id, "name": name,
+                "content_sha256": value_sha, "value": frozen_value,
+                "producer": producer, "task_id": task_id,
+                "parent_artifacts": parents, "created_at": time(),
+            })
         with self._lock:
-            self.artifacts.setdefault(artifact_id, record)
-            self.latest[name] = artifact_id
-        return artifact_id
+            for name, (artifact_id, record) in staged.items():
+                self.artifacts.setdefault(artifact_id, record)
+                self.latest[name] = artifact_id
+        return {name: item[0] for name, item in staged.items()}
 
     def seed(self, values: dict[str, object]) -> None:
         for name, value in values.items():
@@ -165,6 +177,7 @@ class ExecutionEngine:
                     continue
                 if (tuple(nodes[pid].get("requires", ())) != process.requires
                         or tuple(nodes[pid].get("produces", ())) != process.produces
+                        or tuple(nodes[pid].get("resources", ())) != process.resources
                         or nodes[pid].get("capability") != process.capability):
                     tasks[pid].update({"status": "BLOCKED", "reason": "stale plan: process contract changed"})
                     continue
@@ -226,13 +239,10 @@ class ExecutionEngine:
                     raise ValueError(
                         f"output contract mismatch: expected={sorted(expected)}, actual={sorted(actual)}"
                     )
-                output_ids = {
-                    name: self.artifacts.publish(
-                        name, result[name], producer=process.process_id,
-                        task_id=task_id, parent_artifacts=input_ids,
-                    )
-                    for name in process.produces
-                }
+                output_ids = self.artifacts.publish_many(
+                    result, producer=process.process_id,
+                    task_id=task_id, parent_artifacts=input_ids,
+                )
                 self.artifacts.cache_put(fingerprint, output_ids)
                 return {
                     "status": "ACCEPTED", "attempts": attempt, "outputs": output_ids,
