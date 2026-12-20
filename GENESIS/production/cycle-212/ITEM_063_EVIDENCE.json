@@ -1,0 +1,31 @@
+{
+  "item_id": "GEN-PROD-063",
+  "source_title": "Проверка драматургического потенциала.",
+  "source_file": "GENESIS/production/full-cycle-1585/SOURCE_ITEMS_001_1585.md",
+  "source_line": 63,
+  "depends_on": [
+    "GEN-PROD-060"
+  ],
+  "parallel_with": [
+    "GEN-PROD-061",
+    "GEN-PROD-062"
+  ],
+  "artifacts": [
+    "item_063_dramatic_potential.py",
+    "ITEM_063_SPEC.md",
+    "test_item_063.py",
+    "examples/item_063_dramatic_potential_input.json",
+    "examples/item_063_dramatic_potential_output.json",
+    "ITEM_063_EVIDENCE.json"
+  ],
+  "test_cases": 40,
+  "execution_status": "PENDING_LOCAL_AND_CI",
+  "acceptance_status": "IMPLEMENTED_NOT_ACCEPTED",
+  "claims_not_made": [
+    "No automatic concept selection",
+    "No proof of dramatic quality or causality",
+    "No audience success prediction",
+    "Synthetic fixture evidence is not real research"
+  ],
+  "next_item": 64
+}
