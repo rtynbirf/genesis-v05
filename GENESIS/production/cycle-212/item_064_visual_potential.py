@@ -54,6 +54,7 @@ def validate_visual_potential(data):
     if variant and data.get("work_title")!=variant.get("working_title"): add("TITLE_LINK","$.work_title","Work title must match linked concept.")
     team=data.get("team_member_ids")
     if not isinstance(team,list) or not team or not all(_text(x) for x in team): add("TEAM_REQUIRED","$.team_member_ids","Non-empty team list required.");team=[]
+    if len(team)!=len(set(team)): add("TEAM_DUPLICATE","$.team_member_ids","Team member IDs must be unique.")
     if data.get("facilitator_id") not in team: add("FACILITATOR_TEAM","$.facilitator_id","Facilitator must belong to team.")
     if data.get("reviewer_id") not in team or data.get("reviewer_id")==data.get("facilitator_id"): add("REVIEWER_INDEPENDENCE","$.reviewer_id","Independent reviewer must be a different team member.")
     direction=data.get("visual_direction")
@@ -80,8 +81,9 @@ def validate_visual_potential(data):
     for i,t in enumerate(targets):
         p="$.design_targets["+str(i)+"]"
         if not isinstance(t,dict) or set(t)!=TARGET_FIELDS: add("TARGET_FIELDS",p,"Design target must match schema.");continue
-        if not _text(t.get("target_id")): add("TARGET_ID",p+".target_id","Target ID required.")
-        else: tids.append(t["target_id"])
+        for k in ("target_id","target_type","visual_description","design_evidence_ref"):
+            if not _text(t.get(k)): add("TARGET_REQUIRED",p+"."+k,k+" is required.")
+        if _text(t.get("target_id")): tids.append(t["target_id"])
         ev=emap.get(t.get("design_evidence_ref"))
         if not ev or ev.get("kind")!="DESIGN_TARGET": add("TARGET_EVIDENCE",p+".design_evidence_ref","Reference must resolve to DESIGN_TARGET evidence.")
     if len(tids)!=len(set(tids)): add("TARGET_DUPLICATE","$.design_targets","Target IDs must be unique.")
@@ -91,8 +93,9 @@ def validate_visual_potential(data):
     for i,s in enumerate(scenes):
         p="$.visual_scenes["+str(i)+"]"
         if not isinstance(s,dict) or set(s)!=SCENE_FIELDS: add("SCENE_FIELDS",p,"Visual scene must match schema.");continue
-        if not _text(s.get("scene_id")): add("SCENE_ID",p+".scene_id","Scene ID required.")
-        else: sids.append(s["scene_id"])
+        for k in ("scene_id","dramatic_purpose","visual_action","audience_read","visual_evidence_ref"):
+            if not _text(s.get(k)): add("SCENE_REQUIRED",p+"."+k,k+" is required.")
+        if _text(s.get("scene_id")): sids.append(s["scene_id"])
         ev=emap.get(s.get("visual_evidence_ref"))
         if not ev or ev.get("kind")!="VISUAL_SCENE": add("SCENE_EVIDENCE",p+".visual_evidence_ref","Reference must resolve to VISUAL_SCENE evidence.")
     if len(sids)!=len(set(sids)): add("SCENE_DUPLICATE","$.visual_scenes","Scene IDs must be unique.")
@@ -127,6 +130,7 @@ def validate_visual_potential(data):
     decision=data.get("decision")
     if not isinstance(decision,dict) or set(decision)!=DECISION_FIELDS: add("DECISION_FIELDS","$.decision","Decision must contain approved, approved_by, approved_at and decision_ref.");decision={}
     ready=not errors and len(scores)==len(CRITERIA) and all(checks.get(k)=="pass" for k in CHECKS)
+    if not isinstance(decision.get("approved"),bool): add("DECISION_BOOLEAN","$.decision.approved","approved must be boolean.")
     approved=decision.get("approved") is True
     if approved and (not ready or decision.get("approved_by") not in team or decision.get("approved_by") in {data.get("facilitator_id"),data.get("reviewer_id")} or not _text(decision.get("approved_at")) or not _text(decision.get("decision_ref"))):
         add("APPROVAL_GATE","$.decision","Approval requires all checks, an independent team approver, timestamp and decision reference.");approved=False
