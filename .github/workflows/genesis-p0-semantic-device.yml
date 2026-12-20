@@ -26,7 +26,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: rtynbirf/singulyar
-          ref: 1f256f5545b9bd1115a008814cc1369c3964b4da
+          ref: 12fa70d83300d99b8d5a2268bb869aa2aefafb27
           path: work/singulyar
           persist-credentials: false
 
@@ -36,7 +36,7 @@ jobs:
 
       - name: Verify immutable Singulyar source revision
         env:
-          EXPECTED_SOURCE_SHA: 1f256f5545b9bd1115a008814cc1369c3964b4da
+          EXPECTED_SOURCE_SHA: 12fa70d83300d99b8d5a2268bb869aa2aefafb27
         run: |
           actual="$(git -C work/singulyar rev-parse HEAD)"
           test "$actual" = "$EXPECTED_SOURCE_SHA"
@@ -74,7 +74,7 @@ jobs:
 
       - name: Build and independently verify GENESIS evidence artifact
         env:
-          SOURCE_SHA: 1f256f5545b9bd1115a008814cc1369c3964b4da
+          SOURCE_SHA: 12fa70d83300d99b8d5a2268bb869aa2aefafb27
           RUN_ID: ${{ github.run_id }}
           LOGS_DIR: ${{ runner.temp }}/semantic-core-device-tests
           OUTPUT_DIR: ${{ runner.temp }}/semantic-core-device-artifact
