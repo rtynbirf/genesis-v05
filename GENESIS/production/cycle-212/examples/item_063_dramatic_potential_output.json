@@ -1,0 +1,437 @@
+{
+  "item_id": "GEN-PROD-063",
+  "source_title": "Проверка драматургического потенциала.",
+  "upstream_item_id": "GEN-PROD-060",
+  "project_id": "TEST-PROJECT",
+  "concept_variants_sha256": "40f0c615ab97e1114926c98663b80444a4ae64c78f24c89b24cb50758980d50d",
+  "evaluation_brief": {
+    "format": "Animated feature",
+    "target_audience": "Family audience",
+    "story_scope": "Feature-length central story",
+    "constraints": "No approved runtime, budget or production design",
+    "evaluation_horizon": "Concept-stage dramaturgical assessment only"
+  },
+  "assessment_rows": [
+    {
+      "variant_id": "V1",
+      "dramatic_engine": "Conflict engine for V1: goal, opposition and escalating choices.",
+      "dimensions": {
+        "conflict_definition": {
+          "score_0_to_5": 3,
+          "rationale": "Provisional conflict_definition assessment for V1.",
+          "evidence_refs": [
+            "CONFLICT-V1",
+            "CON-V1"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Synthetic evidence; human dramaturgical review required."
+          ]
+        },
+        "protagonist_agency": {
+          "score_0_to_5": 3,
+          "rationale": "Provisional protagonist_agency assessment for V1.",
+          "evidence_refs": [
+            "CHAR-V1",
+            "CON-V1"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Synthetic evidence; human dramaturgical review required."
+          ]
+        },
+        "stakes_and_consequences": {
+          "score_0_to_5": 3,
+          "rationale": "Provisional stakes_and_consequences assessment for V1.",
+          "evidence_refs": [
+            "CONFLICT-V1",
+            "STORY-V1"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Synthetic evidence; human dramaturgical review required."
+          ]
+        },
+        "escalation_capacity": {
+          "score_0_to_5": 3,
+          "rationale": "Provisional escalation_capacity assessment for V1.",
+          "evidence_refs": [
+            "STORY-V1",
+            "CONFLICT-V1"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Synthetic evidence; human dramaturgical review required."
+          ]
+        },
+        "character_change": {
+          "score_0_to_5": 3,
+          "rationale": "Provisional character_change assessment for V1.",
+          "evidence_refs": [
+            "CHAR-V1",
+            "THEME-V1"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Synthetic evidence; human dramaturgical review required."
+          ]
+        },
+        "resolution_potential": {
+          "score_0_to_5": 3,
+          "rationale": "Provisional resolution_potential assessment for V1.",
+          "evidence_refs": [
+            "STORY-V1",
+            "THEME-V1"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Synthetic evidence; human dramaturgical review required."
+          ]
+        }
+      },
+      "dramatic_potential_index_0_100": 60,
+      "failure_modes": [
+        "Potential dramatic failure for V1."
+      ],
+      "revision_levers": [
+        "Strengthen the opposition and consequences for V1."
+      ],
+      "open_questions": [
+        "What irreversible choice changes V1's story?"
+      ]
+    },
+    {
+      "variant_id": "V2",
+      "dramatic_engine": "Conflict engine for V2: goal, opposition and escalating choices.",
+      "dimensions": {
+        "conflict_definition": {
+          "score_0_to_5": 3,
+          "rationale": "Provisional conflict_definition assessment for V2.",
+          "evidence_refs": [
+            "CONFLICT-V2",
+            "CON-V2"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Synthetic evidence; human dramaturgical review required."
+          ]
+        },
+        "protagonist_agency": {
+          "score_0_to_5": 3,
+          "rationale": "Provisional protagonist_agency assessment for V2.",
+          "evidence_refs": [
+            "CHAR-V2",
+            "CON-V2"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Synthetic evidence; human dramaturgical review required."
+          ]
+        },
+        "stakes_and_consequences": {
+          "score_0_to_5": 3,
+          "rationale": "Provisional stakes_and_consequences assessment for V2.",
+          "evidence_refs": [
+            "CONFLICT-V2",
+            "STORY-V2"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Synthetic evidence; human dramaturgical review required."
+          ]
+        },
+        "escalation_capacity": {
+          "score_0_to_5": 3,
+          "rationale": "Provisional escalation_capacity assessment for V2.",
+          "evidence_refs": [
+            "STORY-V2",
+            "CONFLICT-V2"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Synthetic evidence; human dramaturgical review required."
+          ]
+        },
+        "character_change": {
+          "score_0_to_5": 3,
+          "rationale": "Provisional character_change assessment for V2.",
+          "evidence_refs": [
+            "CHAR-V2",
+            "THEME-V2"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Synthetic evidence; human dramaturgical review required."
+          ]
+        },
+        "resolution_potential": {
+          "score_0_to_5": 3,
+          "rationale": "Provisional resolution_potential assessment for V2.",
+          "evidence_refs": [
+            "STORY-V2",
+            "THEME-V2"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Synthetic evidence; human dramaturgical review required."
+          ]
+        }
+      },
+      "dramatic_potential_index_0_100": 60,
+      "failure_modes": [
+        "Potential dramatic failure for V2."
+      ],
+      "revision_levers": [
+        "Strengthen the opposition and consequences for V2."
+      ],
+      "open_questions": [
+        "What irreversible choice changes V2's story?"
+      ]
+    },
+    {
+      "variant_id": "V3",
+      "dramatic_engine": "Conflict engine for V3: goal, opposition and escalating choices.",
+      "dimensions": {
+        "conflict_definition": {
+          "score_0_to_5": 3,
+          "rationale": "Provisional conflict_definition assessment for V3.",
+          "evidence_refs": [
+            "CONFLICT-V3",
+            "CON-V3"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Synthetic evidence; human dramaturgical review required."
+          ]
+        },
+        "protagonist_agency": {
+          "score_0_to_5": 3,
+          "rationale": "Provisional protagonist_agency assessment for V3.",
+          "evidence_refs": [
+            "CHAR-V3",
+            "CON-V3"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Synthetic evidence; human dramaturgical review required."
+          ]
+        },
+        "stakes_and_consequences": {
+          "score_0_to_5": 3,
+          "rationale": "Provisional stakes_and_consequences assessment for V3.",
+          "evidence_refs": [
+            "CONFLICT-V3",
+            "STORY-V3"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Synthetic evidence; human dramaturgical review required."
+          ]
+        },
+        "escalation_capacity": {
+          "score_0_to_5": 3,
+          "rationale": "Provisional escalation_capacity assessment for V3.",
+          "evidence_refs": [
+            "STORY-V3",
+            "CONFLICT-V3"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Synthetic evidence; human dramaturgical review required."
+          ]
+        },
+        "character_change": {
+          "score_0_to_5": 3,
+          "rationale": "Provisional character_change assessment for V3.",
+          "evidence_refs": [
+            "CHAR-V3",
+            "THEME-V3"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Synthetic evidence; human dramaturgical review required."
+          ]
+        },
+        "resolution_potential": {
+          "score_0_to_5": 3,
+          "rationale": "Provisional resolution_potential assessment for V3.",
+          "evidence_refs": [
+            "STORY-V3",
+            "THEME-V3"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Synthetic evidence; human dramaturgical review required."
+          ]
+        }
+      },
+      "dramatic_potential_index_0_100": 60,
+      "failure_modes": [
+        "Potential dramatic failure for V3."
+      ],
+      "revision_levers": [
+        "Strengthen the opposition and consequences for V3."
+      ],
+      "open_questions": [
+        "What irreversible choice changes V3's story?"
+      ]
+    }
+  ],
+  "evidence_register": [
+    {
+      "evidence_id": "CHAR-V1",
+      "kind": "CHARACTER_ANALYSIS",
+      "source": "fixture://char/v1",
+      "status": "SYNTHETIC",
+      "limitations": [
+        "Synthetic fixture; no real dramaturgical research or script test."
+      ]
+    },
+    {
+      "evidence_id": "CHAR-V2",
+      "kind": "CHARACTER_ANALYSIS",
+      "source": "fixture://char/v2",
+      "status": "SYNTHETIC",
+      "limitations": [
+        "Synthetic fixture; no real dramaturgical research or script test."
+      ]
+    },
+    {
+      "evidence_id": "CHAR-V3",
+      "kind": "CHARACTER_ANALYSIS",
+      "source": "fixture://char/v3",
+      "status": "SYNTHETIC",
+      "limitations": [
+        "Synthetic fixture; no real dramaturgical research or script test."
+      ]
+    },
+    {
+      "evidence_id": "CON-V1",
+      "kind": "CONCEPT_MATERIAL",
+      "source": "fixture://con/v1",
+      "status": "SYNTHETIC",
+      "limitations": [
+        "Synthetic fixture; no real dramaturgical research or script test."
+      ]
+    },
+    {
+      "evidence_id": "CON-V2",
+      "kind": "CONCEPT_MATERIAL",
+      "source": "fixture://con/v2",
+      "status": "SYNTHETIC",
+      "limitations": [
+        "Synthetic fixture; no real dramaturgical research or script test."
+      ]
+    },
+    {
+      "evidence_id": "CON-V3",
+      "kind": "CONCEPT_MATERIAL",
+      "source": "fixture://con/v3",
+      "status": "SYNTHETIC",
+      "limitations": [
+        "Synthetic fixture; no real dramaturgical research or script test."
+      ]
+    },
+    {
+      "evidence_id": "CONFLICT-V1",
+      "kind": "CONFLICT_ANALYSIS",
+      "source": "fixture://conflict/v1",
+      "status": "SYNTHETIC",
+      "limitations": [
+        "Synthetic fixture; no real dramaturgical research or script test."
+      ]
+    },
+    {
+      "evidence_id": "CONFLICT-V2",
+      "kind": "CONFLICT_ANALYSIS",
+      "source": "fixture://conflict/v2",
+      "status": "SYNTHETIC",
+      "limitations": [
+        "Synthetic fixture; no real dramaturgical research or script test."
+      ]
+    },
+    {
+      "evidence_id": "CONFLICT-V3",
+      "kind": "CONFLICT_ANALYSIS",
+      "source": "fixture://conflict/v3",
+      "status": "SYNTHETIC",
+      "limitations": [
+        "Synthetic fixture; no real dramaturgical research or script test."
+      ]
+    },
+    {
+      "evidence_id": "STORY-V1",
+      "kind": "STORY_STRUCTURE",
+      "source": "fixture://story/v1",
+      "status": "SYNTHETIC",
+      "limitations": [
+        "Synthetic fixture; no real dramaturgical research or script test."
+      ]
+    },
+    {
+      "evidence_id": "STORY-V2",
+      "kind": "STORY_STRUCTURE",
+      "source": "fixture://story/v2",
+      "status": "SYNTHETIC",
+      "limitations": [
+        "Synthetic fixture; no real dramaturgical research or script test."
+      ]
+    },
+    {
+      "evidence_id": "STORY-V3",
+      "kind": "STORY_STRUCTURE",
+      "source": "fixture://story/v3",
+      "status": "SYNTHETIC",
+      "limitations": [
+        "Synthetic fixture; no real dramaturgical research or script test."
+      ]
+    },
+    {
+      "evidence_id": "THEME-V1",
+      "kind": "THEME_ANALYSIS",
+      "source": "fixture://theme/v1",
+      "status": "SYNTHETIC",
+      "limitations": [
+        "Synthetic fixture; no real dramaturgical research or script test."
+      ]
+    },
+    {
+      "evidence_id": "THEME-V2",
+      "kind": "THEME_ANALYSIS",
+      "source": "fixture://theme/v2",
+      "status": "SYNTHETIC",
+      "limitations": [
+        "Synthetic fixture; no real dramaturgical research or script test."
+      ]
+    },
+    {
+      "evidence_id": "THEME-V3",
+      "kind": "THEME_ANALYSIS",
+      "source": "fixture://theme/v3",
+      "status": "SYNTHETIC",
+      "limitations": [
+        "Synthetic fixture; no real dramaturgical research or script test."
+      ]
+    }
+  ],
+  "evaluator": "Writer A",
+  "independent_reviewer": "Editor B",
+  "review_status": "DRAFT_FOR_DRAMATURG_REVIEW",
+  "selection_status": "NOT_SELECTED",
+  "approval_status": "NOT_APPROVED",
+  "decision_support_only": true,
+  "guardrails": [
+    "Index summarizes evaluator-supplied judgments; it is not proof of dramatic quality or audience response.",
+    "The compiler does not generate story beats, prove causality, or certify the ending.",
+    "A high index cannot replace human dramaturgical review; a low index is a revision signal, not automatic rejection.",
+    "No ranking, winner, selection or approval is produced."
+  ],
+  "human_review_questions": [
+    "Can the protagonist's actions materially change the situation?",
+    "Does opposition actively resist the protagonist rather than merely delay them?",
+    "Do stakes and consequences escalate through choices?",
+    "Can the dramatic engine sustain the intended format and duration?",
+    "Does the ending resolve the central dramatic question without erasing the conflict's cost?"
+  ],
+  "dramatic_potential_sha256": "5355631f7e40e925764f0d5fd3530cb303069b569f4923be83cef1da10d32cd0"
+}
