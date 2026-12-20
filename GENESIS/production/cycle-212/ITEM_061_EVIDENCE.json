@@ -13,8 +13,8 @@
     "examples/item_061_concept_evaluation_input.json",
     "examples/item_061_concept_evaluation_output.json"
   ],
-  "test_cases": 44,
-  "execution_status": "LOCAL_44_PASS_CI_PENDING",
+  "test_cases": 48,
+  "execution_status": "CI_PENDING",
   "acceptance_status": "IMPLEMENTED_NOT_ACCEPTED",
   "claims_not_made": [
     "No global originality claim",
@@ -31,11 +31,14 @@
     "passed": 44,
     "failed": 0,
     "errors": 0,
-    "scope": "43 contract cases plus non-object fail-closed regression against the current compiler snapshot"
+    "scope": "previous artifact snapshot before four malformed-type regression tests"
   },
   "artifact_blob_shas": {
-    "input_example": "6eb2ca1a3401550907ae31ac26fb57cf8a0cadb9",
-    "output_example": "36ae75314053b9c00bc89fa1e3e93f610071d3ba"
+    "module": "497263160df98d524528cfeaecabbdcc2be00af7",
+    "spec": "8df50577599636ee3460227f6ecfe214c3d4ce28",
+    "tests": "4df42d400638ad51c997ca4d85598512670ecb03",
+    "input": "6eb2ca1a3401550907ae31ac26fb57cf8a0cadb9",
+    "output": "36ae75314053b9c00bc89fa1e3e93f610071d3ba"
   },
   "ci_status": "PENDING"
 }
