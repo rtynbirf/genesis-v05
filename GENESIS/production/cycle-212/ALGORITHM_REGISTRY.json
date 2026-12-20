@@ -1426,6 +1426,32 @@
         "GEN-PROD-053"
       ],
       "next_item": 55
+    },
+    "55": {
+      "item_id": "GEN-PROD-055",
+      "source_title": "Определение основной мысли.",
+      "module": "item_055_main_thought.py",
+      "entrypoint": "compile_main_thought",
+      "specification": "ITEM_055_SPEC.md",
+      "tests": "test_item_055.py",
+      "example": "examples/item_055_main_thought.json",
+      "evidence_manifest": "ITEM_055_EVIDENCE.json",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "GEN-PROD-054 main theme package",
+        "author-defined principal thought and dramatic argument",
+        "author and independent reviewer"
+      ],
+      "outputs": [
+        "Principal Thought Package",
+        "dramatic reasoning",
+        "counterexample or limit",
+        "principal_thought_sha256"
+      ],
+      "depends_on": [
+        "GEN-PROD-054"
+      ],
+      "next_item": 56
     }
   },
   "execution_policy": {
