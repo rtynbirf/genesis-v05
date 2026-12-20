@@ -93,6 +93,7 @@ class ProductGateBridgeTests(unittest.TestCase):
             "gate": "G4",
             "reviewer_role": "science_editor",
             "verdict": "accepted",
+            "date": "2026-12-20",
             "checklist": checklist if checklist is not None else [{"item": "mix checked", "result": "pass"}],
             "findings": [],
         }
