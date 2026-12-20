@@ -33,6 +33,16 @@ class ArtifactRegistryTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "are required"):
             ArtifactRegistry().publish("x", b"x", source_item="", producer="WP01", commit="abc")
 
+    def test_checkpoint_round_trip_preserves_interleaved_publication_order(self):
+        registry = ArtifactRegistry()
+        a1 = registry.publish("z-board", b"z1", source_item="C14", producer="WP02", commit="a")
+        b1 = registry.publish("a-audio", b"a1", source_item="C15", producer="WP03", commit="b")
+        a2 = registry.publish("z-board", b"z2", source_item="C14", producer="WP02", commit="c", parents=[a1["sha256"]])
+        restored = ArtifactRegistry.from_checkpoint(registry.checkpoint())
+        self.assertEqual(restored.history("z-board"), registry.history("z-board"))
+        self.assertEqual(restored.history("a-audio"), registry.history("a-audio"))
+        self.assertEqual([event["payload"]["artifact_id"] for event in restored.events], ["z-board", "a-audio", "z-board"])
+        self.assertTrue(restored.verify())
     def test_checkpoint_round_trip_preserves_versions_and_event_chain(self):
         registry = ArtifactRegistry()
         first = registry.publish("board", b"v1", source_item="C14", producer="WP02", commit="abc")
