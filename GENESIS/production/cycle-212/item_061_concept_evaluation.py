@@ -130,9 +130,9 @@ def validate_concept_evaluation(data):
             add("EVIDENCE_ID_DUPLICATE", path + ".evidence_id", "Evidence IDs must be unique.")
             continue
         evidence_map[eid] = item
-        if item.get("kind") not in EVIDENCE_KINDS:
+        if not isinstance(item.get("kind"), str) or item.get("kind") not in EVIDENCE_KINDS:
             add("EVIDENCE_KIND", path + ".kind", "Unknown evidence kind.")
-        if item.get("status") not in EVIDENCE_STATUSES:
+        if not isinstance(item.get("status"), str) or item.get("status") not in EVIDENCE_STATUSES:
             add("EVIDENCE_STATUS", path + ".status", "Unknown evidence status.")
         for field in ("source", "description"):
             if not _text(item.get(field)):
@@ -153,7 +153,8 @@ def validate_concept_evaluation(data):
         vid = item.get("variant_id")
         if not _text(vid) or vid not in variant_ids:
             add("ASSESSMENT_VARIANT", path + ".variant_id", "Assessment must reference an input variant.")
-        assessment_ids.append(vid)
+        if _text(vid):
+            assessment_ids.append(vid)
         criteria = item.get("criteria")
         if not isinstance(criteria, dict) or set(criteria) != set(CRITERIA):
             add("CRITERIA_FIELDS", path + ".criteria", f"Exactly these criteria are required: {list(CRITERIA)}.")
@@ -169,7 +170,7 @@ def validate_concept_evaluation(data):
                 add("SCORE_RANGE", rpath + ".score", "Score must be an integer from 0 to 5.")
             if not _text(rating.get("rationale")):
                 add("RATIONALE_REQUIRED", rpath + ".rationale", "A reasoned explanation is required.")
-            if rating.get("confidence") not in CONFIDENCE:
+            if not isinstance(rating.get("confidence"), str) or rating.get("confidence") not in CONFIDENCE:
                 add("CONFIDENCE_INVALID", rpath + ".confidence", "Confidence must be low, medium, or high.")
             refs = rating.get("evidence_refs")
             if not isinstance(refs, list) or not refs:
