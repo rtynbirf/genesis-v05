@@ -52,3 +52,14 @@ class WorkerDispatchTests(unittest.TestCase):
   result=self.orchestrator.run_once("WP02",worker,reviewer="QA")
   self.assertEqual(result["status"],Status.NEEDS_REVISION.value)
   self.assertEqual(self.registry.history("bad"),[])
+
+ def test_missing_artifact_contract_does_not_accept_item(self):
+  def worker(item): return {"evidence":[Evidence("test","a"*64,"passed","commit-1")],"artifact_id":"board"}
+  with self.assertRaisesRegex(ValueError,"bytes content"): self.orchestrator.run_once("WP02",worker,reviewer="QA")
+  self.assertEqual(self.queue.items["C14"].status,Status.READY)
+  self.assertEqual(self.registry.history("board"),[])
+ def test_publication_commit_must_match_evidence_before_acceptance(self):
+  def worker(item): return {"evidence":[Evidence("test","a"*64,"passed","commit-1")],"artifact_id":"board","content":b"x","commit":"other"}
+  with self.assertRaisesRegex(ValueError,"match passing evidence"): self.orchestrator.run_once("WP02",worker,reviewer="QA")
+  self.assertEqual(self.queue.items["C14"].status,Status.READY)
+  self.assertEqual(self.registry.history("board"),[])
