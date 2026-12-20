@@ -81,9 +81,10 @@ class DurableDagRunnerTests(unittest.TestCase):
         def unsafe(inputs, root):
             return {"../../escape": b"no"}
         runner = DurableDagRunner(self.root / "unsafe", {"unsafe": unsafe})
-        with self.assertRaises(RuntimeErrorContract):
-            runner.run({"schema_version": "aaps.run.v1", "tasks": [
-                {"id": "x", "handler": "unsafe"}]})
+        result = runner.run({"schema_version": "aaps.run.v1", "tasks": [
+            {"id": "x", "handler": "unsafe"}]})
+        self.assertEqual(result["status"], "FAILED")
+        self.assertFalse((self.root / "escape").exists())
 
     def test_rejects_unknown_dependency(self):
         with self.assertRaises(RuntimeErrorContract):
