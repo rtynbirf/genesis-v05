@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from media_adapters_v07 import BinaryArtifactStore, sha256_file
+from media_adapters_v07 import BinaryArtifactStore, CommandMediaWorker
 
 
 class BinaryArtifactStoreTests(unittest.TestCase):
@@ -27,6 +27,27 @@ class BinaryArtifactStoreTests(unittest.TestCase):
                 BinaryArtifactStore(Path(tmp) / "store").put_file(
                     source, artifact_type="test", producer="unit-test"
                 )
+
+    def test_command_worker_publishes_provider_output(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            store = BinaryArtifactStore(Path(tmp) / "store")
+            worker = CommandMediaWorker(
+                ["python3", "-c", "from pathlib import Path; Path(r'{output}').write_bytes(b'generated')"],
+                store, output_name="asset", artifact_type="image", producer="fake-provider",
+            )
+            result = worker({"prompt": "test", "filename": "frame.png"})
+            self.assertIn("asset", result)
+            self.assertTrue(store.verify(result["asset"]))
+            self.assertEqual(result["asset"]["producer"], "fake-provider")
+
+    def test_command_worker_rejects_missing_output_placeholder(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            worker = CommandMediaWorker(
+                ["python3", "-c", "pass"], BinaryArtifactStore(Path(tmp) / "store"),
+                output_name="asset", artifact_type="image", producer="fake-provider",
+            )
+            with self.assertRaises(ValueError):
+                worker({})
 
     def test_detects_tampering(self):
         with tempfile.TemporaryDirectory() as tmp:
