@@ -1,4 +1,5 @@
 import unittest
+from concurrent.futures import ThreadPoolExecutor
 
 from GENESIS.production.engine.production_queue import (
     Evidence, ProductionQueue, Status, WorkItem,
@@ -23,6 +24,15 @@ class ProductionQueueTests(unittest.TestCase):
         self.assertEqual(queue.items["C"].status, Status.READY)
         self.assertEqual(queue.claim_next("WP02").id, "C")
         self.assertEqual(queue.claim_next("WP01").id, "B")
+
+    def test_concurrent_workers_cannot_claim_the_same_item(self):
+        queue = ProductionQueue([WorkItem("A", 1, "Single task", "WP01")])
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            results = list(pool.map(queue.claim_next, ["WP01", "WP01"]))
+        self.assertEqual(sum(result is not None for result in results), 1)
+        self.assertEqual(queue.items["A"].attempts, 1)
+        self.assertEqual(queue.items["A"].status, Status.IN_PROGRESS)
+        self.assertTrue(queue.events.verify())
 
     def test_worker_with_no_ready_assignment_gets_no_work(self):
         queue = ProductionQueue([
