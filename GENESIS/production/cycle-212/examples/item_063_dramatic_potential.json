@@ -1,0 +1,121 @@
+{
+  "project_id": "DEMO-063",
+  "work_title": "Synthetic dramatic potential example",
+  "concept_id": "CONCEPT-DEMO-060",
+  "format": "Feature animation",
+  "intended_length": "90 minutes",
+  "facilitator_id": "PRODUCER",
+  "team_member_ids": [
+    "PRODUCER",
+    "WRITER"
+  ],
+  "prepared_on": "2026-01-01",
+  "story_engine": {
+    "protagonist": "Young cartographer",
+    "dramatic_goal": "Find the lost archive",
+    "opposing_force": "Council concealing the past",
+    "central_conflict": "Truth versus collective safety",
+    "stakes": "The city may lose its home",
+    "resolution_direction": "Truth enables a new civic pact"
+  },
+  "turning_points": [
+    {
+      "event_id": "TP1",
+      "position": "Act 1",
+      "event": "Synthetic event 1",
+      "consequence": "Synthetic consequence 1",
+      "stakes_change": "Stakes rise 1",
+      "causal_link_refs": [
+        "SYNTH-CAUSE-1"
+      ]
+    },
+    {
+      "event_id": "TP2",
+      "position": "Act 2",
+      "event": "Synthetic event 2",
+      "consequence": "Synthetic consequence 2",
+      "stakes_change": "Stakes rise 2",
+      "causal_link_refs": [
+        "SYNTH-CAUSE-2"
+      ]
+    },
+    {
+      "event_id": "TP3",
+      "position": "Act 3",
+      "event": "Synthetic event 3",
+      "consequence": "Synthetic consequence 3",
+      "stakes_change": "Stakes rise 3",
+      "causal_link_refs": [
+        "SYNTH-CAUSE-3"
+      ]
+    }
+  ],
+  "character_arcs": [
+    {
+      "character_id": "HERO",
+      "starting_state": "Avoids responsibility",
+      "pressure": "Must lead",
+      "change": "Accepts responsibility",
+      "arc_evidence_ref": "SYNTH-ARC"
+    }
+  ],
+  "ratings": {
+    "central_conflict_strength": {
+      "score": 3,
+      "rationale": "Synthetic placeholder; replace with editorial assessment",
+      "evidence_refs": [
+        "SYNTH-central_conflict_strength"
+      ]
+    },
+    "plot_development_potential": {
+      "score": 3,
+      "rationale": "Synthetic placeholder; replace with editorial assessment",
+      "evidence_refs": [
+        "SYNTH-plot_development_potential"
+      ]
+    },
+    "character_arc_potential": {
+      "score": 3,
+      "rationale": "Synthetic placeholder; replace with editorial assessment",
+      "evidence_refs": [
+        "SYNTH-character_arc_potential"
+      ]
+    },
+    "turning_point_quality": {
+      "score": 3,
+      "rationale": "Synthetic placeholder; replace with editorial assessment",
+      "evidence_refs": [
+        "SYNTH-turning_point_quality"
+      ]
+    },
+    "stakes_escalation": {
+      "score": 3,
+      "rationale": "Synthetic placeholder; replace with editorial assessment",
+      "evidence_refs": [
+        "SYNTH-stakes_escalation"
+      ]
+    },
+    "climax_potential": {
+      "score": 3,
+      "rationale": "Synthetic placeholder; replace with editorial assessment",
+      "evidence_refs": [
+        "SYNTH-climax_potential"
+      ]
+    },
+    "long_form_sustainability": {
+      "score": 3,
+      "rationale": "Synthetic placeholder; replace with editorial assessment",
+      "evidence_refs": [
+        "SYNTH-long_form_sustainability"
+      ]
+    }
+  },
+  "validation_checks": {
+    "story_premise_confirmed": "not_assessed",
+    "causal_logic_reviewed": "not_assessed",
+    "character_arcs_reviewed": "not_assessed",
+    "stakes_and_escalation_reviewed": "not_assessed",
+    "format_and_length_reviewed": "not_assessed"
+  },
+  "decision": {}
+}
