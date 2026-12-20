@@ -1,0 +1,442 @@
+{
+  "concept_variants_package": {
+    "item_id": "GEN-PROD-060",
+    "project_id": "TEST-PROJECT",
+    "upstream_synopsis_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "source_synopsis_title": "The Last Gate",
+    "variant_brief": {
+      "creative_goal": "Compare three flood-story concepts.",
+      "non_negotiable_elements": "A river crisis and collective choice.",
+      "permitted_change_space": "Hero, genre and dramatic engine.",
+      "target_audience": "Family audience.",
+      "format": "Animated special.",
+      "constraints": "No unsupported claims.",
+      "variant_count_rationale": "Three distinct dramatic engines."
+    },
+    "variant_count": 3,
+    "variants": [
+      {
+        "variant_id": "V1",
+        "working_title": "Concept 1",
+        "core_premise": "A novice engineer unites rival families to open a floodgate.",
+        "central_idea": "Central idea 1",
+        "theme_expression": "Theme 1",
+        "protagonist": "Hero 1",
+        "protagonist_goal": "Goal 1",
+        "opposing_force": "Opposition 1",
+        "central_conflict": "Conflict 1",
+        "world_and_setting": "World 1",
+        "distinctive_mechanism": "Mechanism 1",
+        "emotional_promise": "Emotion 1",
+        "visual_promise": "Visual 1",
+        "logline": "Logline 1",
+        "story_direction": "Direction 1",
+        "ending_direction": "Ending 1",
+        "tradeoffs": "Tradeoffs 1",
+        "departure_from_source": "Departure 1"
+      },
+      {
+        "variant_id": "V2",
+        "working_title": "Concept 2",
+        "core_premise": "A radio host restores a silenced flood warning network.",
+        "central_idea": "Central idea 2",
+        "theme_expression": "Theme 2",
+        "protagonist": "Hero 2",
+        "protagonist_goal": "Goal 2",
+        "opposing_force": "Opposition 2",
+        "central_conflict": "Conflict 2",
+        "world_and_setting": "World 2",
+        "distinctive_mechanism": "Mechanism 2",
+        "emotional_promise": "Emotion 2",
+        "visual_promise": "Visual 2",
+        "logline": "Logline 2",
+        "story_direction": "Direction 2",
+        "ending_direction": "Ending 2",
+        "tradeoffs": "Tradeoffs 2",
+        "departure_from_source": "Departure 2"
+      },
+      {
+        "variant_id": "V3",
+        "working_title": "Concept 3",
+        "core_premise": "Two siblings evacuate a floating market before a river changes course.",
+        "central_idea": "Central idea 3",
+        "theme_expression": "Theme 3",
+        "protagonist": "Hero 3",
+        "protagonist_goal": "Goal 3",
+        "opposing_force": "Opposition 3",
+        "central_conflict": "Conflict 3",
+        "world_and_setting": "World 3",
+        "distinctive_mechanism": "Mechanism 3",
+        "emotional_promise": "Emotion 3",
+        "visual_promise": "Visual 3",
+        "logline": "Logline 3",
+        "story_direction": "Direction 3",
+        "ending_direction": "Ending 3",
+        "tradeoffs": "Tradeoffs 3",
+        "departure_from_source": "Departure 3"
+      }
+    ],
+    "comparison_dimensions": [
+      "central idea",
+      "theme expression",
+      "protagonist and goal",
+      "central conflict",
+      "world and setting",
+      "distinctive mechanism",
+      "emotional promise",
+      "visual promise",
+      "story direction and ending",
+      "tradeoffs and departure from source"
+    ],
+    "author": "WP01",
+    "independent_reviewer": "QA",
+    "selection_status": "NOT_SELECTED",
+    "approval_status": "NOT_APPROVED",
+    "review_gates": [
+      "Confirm every option addresses the same declared creative goal and respects non-negotiable elements.",
+      "Confirm options differ in premise and dramatic engine, not merely renamed characters or locations.",
+      "Trace each option to the upstream synopsis and explain what is retained, changed or discarded.",
+      "Check coherence between idea, conflict, world, visual promise and ending direction.",
+      "Identify production, audience, rights, research and continuity questions without inventing answers.",
+      "Preserve unconventional options; do not collapse the set into a premature winner.",
+      "Selection requires a separate documented decision by an authorized human."
+    ],
+    "guardrails": [
+      "Compiles author-supplied alternatives; does not autonomously invent concepts, measure global originality or choose a winner.",
+      "Textual difference is not proof of substantive originality; comparative analysis belongs to GEN-PROD-061.",
+      "All options remain candidates until reviewed; none is silently promoted to canonical project truth."
+    ],
+    "variants_sha256": "40f0c615ab97e1114926c98663b80444a4ae64c78f24c89b24cb50758980d50d"
+  },
+  "evaluation_brief": {
+    "target_audience": "Family audience; final band unknown.",
+    "format": "Animated special.",
+    "production_constraints": "No approved budget or schedule.",
+    "resource_envelope": "Crew and tools unknown.",
+    "evaluation_horizon": "Concept-stage only.",
+    "weights": {
+      "originality": 25,
+      "expressiveness": 25,
+      "feasibility": 25,
+      "potential": 25
+    }
+  },
+  "evidence": [
+    {
+      "evidence_id": "CMP-V1",
+      "kind": "COMPARATOR",
+      "source": "fixture://cmp/v1",
+      "description": "Synthetic COMPARATOR record for V1.",
+      "status": "SYNTHETIC",
+      "limitations": [
+        "Synthetic fixture only; not real-world verification."
+      ]
+    },
+    {
+      "evidence_id": "CRE-V1",
+      "kind": "CREATIVE_MATERIAL",
+      "source": "fixture://cre/v1",
+      "description": "Synthetic CREATIVE_MATERIAL record for V1.",
+      "status": "SYNTHETIC",
+      "limitations": [
+        "Synthetic fixture only; not real-world verification."
+      ]
+    },
+    {
+      "evidence_id": "PROD-V1",
+      "kind": "PRODUCTION_CONTEXT",
+      "source": "fixture://prod/v1",
+      "description": "Synthetic PRODUCTION_CONTEXT record for V1.",
+      "status": "SYNTHETIC",
+      "limitations": [
+        "Synthetic fixture only; not real-world verification."
+      ]
+    },
+    {
+      "evidence_id": "AUD-V1",
+      "kind": "AUDIENCE_CONTEXT",
+      "source": "fixture://aud/v1",
+      "description": "Synthetic AUDIENCE_CONTEXT record for V1.",
+      "status": "SYNTHETIC",
+      "limitations": [
+        "Synthetic fixture only; not real-world verification."
+      ]
+    },
+    {
+      "evidence_id": "CMP-V2",
+      "kind": "COMPARATOR",
+      "source": "fixture://cmp/v2",
+      "description": "Synthetic COMPARATOR record for V2.",
+      "status": "SYNTHETIC",
+      "limitations": [
+        "Synthetic fixture only; not real-world verification."
+      ]
+    },
+    {
+      "evidence_id": "CRE-V2",
+      "kind": "CREATIVE_MATERIAL",
+      "source": "fixture://cre/v2",
+      "description": "Synthetic CREATIVE_MATERIAL record for V2.",
+      "status": "SYNTHETIC",
+      "limitations": [
+        "Synthetic fixture only; not real-world verification."
+      ]
+    },
+    {
+      "evidence_id": "PROD-V2",
+      "kind": "PRODUCTION_CONTEXT",
+      "source": "fixture://prod/v2",
+      "description": "Synthetic PRODUCTION_CONTEXT record for V2.",
+      "status": "SYNTHETIC",
+      "limitations": [
+        "Synthetic fixture only; not real-world verification."
+      ]
+    },
+    {
+      "evidence_id": "AUD-V2",
+      "kind": "AUDIENCE_CONTEXT",
+      "source": "fixture://aud/v2",
+      "description": "Synthetic AUDIENCE_CONTEXT record for V2.",
+      "status": "SYNTHETIC",
+      "limitations": [
+        "Synthetic fixture only; not real-world verification."
+      ]
+    },
+    {
+      "evidence_id": "CMP-V3",
+      "kind": "COMPARATOR",
+      "source": "fixture://cmp/v3",
+      "description": "Synthetic COMPARATOR record for V3.",
+      "status": "SYNTHETIC",
+      "limitations": [
+        "Synthetic fixture only; not real-world verification."
+      ]
+    },
+    {
+      "evidence_id": "CRE-V3",
+      "kind": "CREATIVE_MATERIAL",
+      "source": "fixture://cre/v3",
+      "description": "Synthetic CREATIVE_MATERIAL record for V3.",
+      "status": "SYNTHETIC",
+      "limitations": [
+        "Synthetic fixture only; not real-world verification."
+      ]
+    },
+    {
+      "evidence_id": "PROD-V3",
+      "kind": "PRODUCTION_CONTEXT",
+      "source": "fixture://prod/v3",
+      "description": "Synthetic PRODUCTION_CONTEXT record for V3.",
+      "status": "SYNTHETIC",
+      "limitations": [
+        "Synthetic fixture only; not real-world verification."
+      ]
+    },
+    {
+      "evidence_id": "AUD-V3",
+      "kind": "AUDIENCE_CONTEXT",
+      "source": "fixture://aud/v3",
+      "description": "Synthetic AUDIENCE_CONTEXT record for V3.",
+      "status": "SYNTHETIC",
+      "limitations": [
+        "Synthetic fixture only; not real-world verification."
+      ]
+    }
+  ],
+  "assessments": [
+    {
+      "variant_id": "V1",
+      "criteria": {
+        "originality": {
+          "score": 3,
+          "rationale": "Provisional originality assessment for V1.",
+          "evidence_refs": [
+            "CMP-V1"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Evidence is synthetic and incomplete."
+          ]
+        },
+        "expressiveness": {
+          "score": 3,
+          "rationale": "Provisional expressiveness assessment for V1.",
+          "evidence_refs": [
+            "CRE-V1"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Evidence is synthetic and incomplete."
+          ]
+        },
+        "feasibility": {
+          "score": 3,
+          "rationale": "Provisional feasibility assessment for V1.",
+          "evidence_refs": [
+            "PROD-V1"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Evidence is synthetic and incomplete."
+          ]
+        },
+        "potential": {
+          "score": 3,
+          "rationale": "Provisional potential assessment for V1.",
+          "evidence_refs": [
+            "AUD-V1"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Evidence is synthetic and incomplete."
+          ]
+        }
+      },
+      "strengths": [
+        "Strength V1"
+      ],
+      "weaknesses": [
+        "Weakness V1"
+      ],
+      "risks": [
+        "Risk V1"
+      ],
+      "unresolved_questions": [
+        "Question V1"
+      ],
+      "tradeoffs": [
+        "Tradeoff V1"
+      ]
+    },
+    {
+      "variant_id": "V2",
+      "criteria": {
+        "originality": {
+          "score": 3,
+          "rationale": "Provisional originality assessment for V2.",
+          "evidence_refs": [
+            "CMP-V2"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Evidence is synthetic and incomplete."
+          ]
+        },
+        "expressiveness": {
+          "score": 3,
+          "rationale": "Provisional expressiveness assessment for V2.",
+          "evidence_refs": [
+            "CRE-V2"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Evidence is synthetic and incomplete."
+          ]
+        },
+        "feasibility": {
+          "score": 3,
+          "rationale": "Provisional feasibility assessment for V2.",
+          "evidence_refs": [
+            "PROD-V2"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Evidence is synthetic and incomplete."
+          ]
+        },
+        "potential": {
+          "score": 3,
+          "rationale": "Provisional potential assessment for V2.",
+          "evidence_refs": [
+            "AUD-V2"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Evidence is synthetic and incomplete."
+          ]
+        }
+      },
+      "strengths": [
+        "Strength V2"
+      ],
+      "weaknesses": [
+        "Weakness V2"
+      ],
+      "risks": [
+        "Risk V2"
+      ],
+      "unresolved_questions": [
+        "Question V2"
+      ],
+      "tradeoffs": [
+        "Tradeoff V2"
+      ]
+    },
+    {
+      "variant_id": "V3",
+      "criteria": {
+        "originality": {
+          "score": 3,
+          "rationale": "Provisional originality assessment for V3.",
+          "evidence_refs": [
+            "CMP-V3"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Evidence is synthetic and incomplete."
+          ]
+        },
+        "expressiveness": {
+          "score": 3,
+          "rationale": "Provisional expressiveness assessment for V3.",
+          "evidence_refs": [
+            "CRE-V3"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Evidence is synthetic and incomplete."
+          ]
+        },
+        "feasibility": {
+          "score": 3,
+          "rationale": "Provisional feasibility assessment for V3.",
+          "evidence_refs": [
+            "PROD-V3"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Evidence is synthetic and incomplete."
+          ]
+        },
+        "potential": {
+          "score": 3,
+          "rationale": "Provisional potential assessment for V3.",
+          "evidence_refs": [
+            "AUD-V3"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Evidence is synthetic and incomplete."
+          ]
+        }
+      },
+      "strengths": [
+        "Strength V3"
+      ],
+      "weaknesses": [
+        "Weakness V3"
+      ],
+      "risks": [
+        "Risk V3"
+      ],
+      "unresolved_questions": [
+        "Question V3"
+      ],
+      "tradeoffs": [
+        "Tradeoff V3"
+      ]
+    }
+  ],
+  "evaluator": "Writer A",
+  "reviewer": "Editor B"
+}
