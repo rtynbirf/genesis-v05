@@ -22,6 +22,7 @@ from .metrics import FlowMetrics
 from .andon import AndonBoard
 from .pokayoke import PokaYoke, Lineage
 from .kaizen import Kaizen
+from .product_gate_bridge import ProductGateBridge
 
 OUT_DIR = ENGINE_ROOT / "out"
 DECISIONS_LOG = REPO_ROOT / "GENESIS" / "production" / "apo-chemu" / "DECISIONS_LOG.md"
@@ -48,6 +49,7 @@ class Orchestrator:
         self.metrics = FlowMetrics(self.reg, self.ledger)
         self.andon = AndonBoard(self.reg, self.metrics)
         self.kaizen = Kaizen(self.reg, self.deps, self.ledger, self.metrics)
+        self.product_gate_bridge = ProductGateBridge(self.reg, self.gates)
         self.journal: list[dict] = []
 
     # ------------------------------------------------------------ базлайн мира
@@ -104,6 +106,26 @@ class Orchestrator:
 
     # ------------------------------------------------------------ тик
     def tick(self) -> dict:
+        bridge_report = self.product_gate_bridge.inspect_all()
+        bridge_bytes = json.dumps(bridge_report, ensure_ascii=False, sort_keys=True).encode("utf-8")
+        bridge_sha256 = sha256_bytes(bridge_bytes)
+        previous_observations = self.ledger.of_type("gate_observation")
+        previous_sha256 = (
+            previous_observations[-1]["payload"].get("snapshot_sha256")
+            if previous_observations else None
+        )
+        if previous_sha256 != bridge_sha256:
+            self.ledger.append(
+                "gate_observation",
+                {"snapshot_sha256": bridge_sha256,
+                 "products": [{"product": p["product"],
+                               "accepted_gate_count": p["accepted_gate_count"],
+                               "aligned_gate_count": p["aligned_gate_count"],
+                               "ready_for_next_gate": p["ready_for_next_gate"]}
+                              for p in bridge_report["products"]]},
+                actor="genesis-int",
+                reason="наблюдение согласованности продуктовых ворот G0-G7 и операций 1585",
+            )
         pipeline_report = self.gates.verify_all()
         queue = self.planner.queue(limit=BRIEF_LIMIT)
         pipe = self.gates._load_pipeline()
@@ -123,10 +145,11 @@ class Orchestrator:
         knowledge = self.knowledge_summary()
         state = {
             "schema": "genesis-engine-state",
-            "engine_version": "1.0.0",
+            "engine_version": "2.1.0",
             "profile": self.profile,
             "rules": self.reg.rules,
             "stats": self.reg.stats(),
+            "product_gate_bridge": bridge_report,
             "pipeline_check": {
                 "version": pipeline_report["pipeline_version"],
                 "products": [
@@ -145,7 +168,7 @@ class Orchestrator:
             "human_gate_briefs": human_briefs,
             "knowledge": knowledge,
             "v2": {
-                "engine_version": "2.0.0",
+                "engine_version": "2.1.0",
                 "ledger_clock": self.ledger.clock,
                 "ledger_path": str(self.ledger.path.relative_to(REPO_ROOT)),
                 "dora": dora,
