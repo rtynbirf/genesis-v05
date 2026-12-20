@@ -42,9 +42,9 @@ def build_plan(snapshot_path: Path, input_path: Path, *, taskgraph_module=None) 
         if not isinstance(item, dict):
             raise ValueError("task_states entries must be objects")
         task_id, status = item.get("task_id"), item.get("source_status")
-        if task_id not in task_ids or task_id in state_by_id:
+        if not isinstance(task_id, str) or task_id not in task_ids or task_id in state_by_id:
             raise ValueError("task_states must map each graph task exactly once")
-        if status not in VALID_STATUSES:
+        if not isinstance(status, str) or status not in VALID_STATUSES:
             raise ValueError(f"{task_id}: unsupported source status {status!r}")
         state_by_id[task_id] = status
     if set(state_by_id) != set(task_ids):
