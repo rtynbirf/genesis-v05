@@ -277,5 +277,34 @@ class TestRuntimeV06(unittest.TestCase):
         self.assertEqual(accepted["status"], "ACCEPTED")
 
 
+    def test_intent_acceptance_criteria_block_invalid_artifact(self):
+        plan = dict(self.plan)
+        plan["acceptance_criteria"] = {
+            "master_video": {"type": "object", "required_keys": ["codec"]}
+        }
+        engine = ExecutionEngine(self.catalog, self.workers)
+        run = engine.execute(plan, max_retries=0)
+        self.assertEqual(run["status"], "FAILED")
+        self.assertIsNone(engine.artifacts.get("master_video"))
+
+    def test_intent_acceptance_criteria_allow_valid_artifact(self):
+        plan = dict(self.plan)
+        plan["acceptance_criteria"] = {
+            "master_video": {"type": "object", "required_keys": ["codec"], "non_empty": True}
+        }
+        workers = WorkerRegistry()
+        for capability in self.workers.capabilities:
+            workers.register(capability, self.workers.get(capability), self.workers.version(capability))
+        workers.register(
+            "render",
+            lambda x: {"master_video": {"codec": "h264", "animatic": x["animatic"]}},
+            version="render-acceptance-1",
+        )
+        run = ExecutionEngine(self.catalog, workers).execute(plan)
+        self.assertEqual(run["status"], "ACCEPTED")
+        self.assertEqual(run["artifacts"]["latest"]["master_video"],
+                         run["tasks"]["render"]["outputs"]["master_video"])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
