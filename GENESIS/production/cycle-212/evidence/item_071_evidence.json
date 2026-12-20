@@ -8,12 +8,19 @@
   "tests": "test_item_071_four_phase_arc.py",
   "fixture": "examples/item_071_four_phase_arc.json",
   "test_count": 20,
-  "test_execution": "PENDING_CI",
+  "test_execution": "PENDING_GITHUB_ACTIONS",
   "agent_role": "WP01",
   "status": "IMPLEMENTED_NOT_ACCEPTED",
   "limitations": [
     "Fixture is synthetic, not project story content",
     "Human creative approval required",
     "Independent QA and CI required before ACCEPTED"
-  ]
+  ],
+  "artifact_blob_shas": {
+    "algorithm": "22de21a7af3966fc300aa5c8cdedae935d444ba9",
+    "spec": "b044ddf59620758fb8621158c063fe2ff13daf22",
+    "tests": "5283a3aa9f7561fa1c79f8215349973a284f1615",
+    "fixture": "d769ad28e06dc57fc3bae04571cecf3f4aae6569"
+  },
+  "run_id": null
 }
