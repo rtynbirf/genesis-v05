@@ -54,6 +54,21 @@ jobs:
             --source-ref "$GITHUB_SHA" \
             --output "$RUNNER_TEMP/aaps-genesis-snapshot.json"
 
+      - name: Generate provenance-bound GENESIS gate plan input
+        run: |
+          python AAPS/integrations/genesis/build_genesis_gate_planning_input.py \
+            "$RUNNER_TEMP/aaps-genesis-snapshot.json" \
+            GENESIS/production/apo-chemu/PRODUCTION_PIPELINE.json \
+            GENESIS/production/apo-chemu/PRODUCTION_GATES_G0_G7.md \
+            --product-id apo-chemu-001 \
+            --output "$RUNNER_TEMP/genesis-gate-plan-input.json"
+      - name: Run read-only planning through pinned COMMONS TaskGraph
+        run: |
+          python AAPS/integrations/genesis/commons_impact_dry_run.py \
+            "$RUNNER_TEMP/aaps-genesis-snapshot.json" \
+            "$RUNNER_TEMP/genesis-gate-plan-input.json" \
+            --output "$RUNNER_TEMP/genesis-gate-plan.json"
+          python -c 'import json,sys; p=json.load(open(sys.argv[1])); assert p["planning"]["topological_order"] == [f"apo-chemu-001/G{i}" for i in range(8)]; assert p["planning"]["task_count"] == 8 and p["planning"]["dependency_count"] == 7; assert p["planning"]["scheduling_enabled"] is False and p["planning"]["critical_path"] is None; assert p["authority"]["no_task_execution"] and p["authority"]["human_approval_not_inferred"]; print("GENESIS→COMMONS read-only plan verified: 8 gates, 7 explicit dependencies, no schedule or execution")' "$RUNNER_TEMP/genesis-gate-plan.json"
       - name: Publish immutable run snapshot
         uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08
         with:
