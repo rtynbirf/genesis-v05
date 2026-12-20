@@ -30,7 +30,7 @@ def compile_dramatic_conflict(data:dict[str,Any])->dict[str,Any]:
         errors.append("protagonist must be an object"); protagonist={}
     for k in ("entity_id","description","want","need"):
         if not isinstance(protagonist.get(k),str) or not protagonist[k].strip(): errors.append(f"protagonist.{k} is required")
-    if data.get("conflict_type") not in CONFLICT_TYPES: errors.append("conflict_type is invalid")
+    if not isinstance(data.get("conflict_type"),str) or data.get("conflict_type") not in CONFLICT_TYPES: errors.append("conflict_type is invalid")
     refs=data.get("evidence_refs")
     if not isinstance(refs,list) or not refs or any(not isinstance(x,str) or not x.strip() for x in refs): errors.append("evidence_refs must be a non-empty list of strings")
     phases=data.get("phase_alignment")
@@ -45,7 +45,7 @@ def compile_dramatic_conflict(data:dict[str,Any])->dict[str,Any]:
                 if not isinstance(v,list) or not v or any(not isinstance(x,str) or not x.strip() for x in v): errors.append(f"phase_alignment.{p}.{k} required")
             elif not isinstance(v,str) or not v.strip(): errors.append(f"phase_alignment.{p}.{k} required")
     mode=data.get("resolution_mode")
-    if mode is not None and mode not in RESOLUTION_MODES: errors.append("resolution_mode is invalid")
+    if mode is not None and (not isinstance(mode,str) or mode not in RESOLUTION_MODES): errors.append("resolution_mode is invalid")
     if not data.get("resolution_condition"): pass
     if isinstance(data.get("goal"),str) and isinstance(data.get("opposing_force"),str) and data.get("goal","").strip().casefold()==data.get("opposing_force","").strip().casefold():
         errors.append("goal and opposing_force must describe distinct forces")
