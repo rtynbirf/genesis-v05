@@ -117,6 +117,40 @@ class TestRuntimeV06(unittest.TestCase):
         final_run = result["attempts"][-1]["run"]
         self.assertEqual(final_run["tasks"]["render-fallback"]["status"], "ACCEPTED")
 
+    def test_multi_output_publish_is_atomic(self):
+        catalog = ProcessCatalog()
+        catalog.upsert(
+            ProcessSpec("bundle", (), ("left", "right"), "bundle"), "test"
+        )
+        workers = WorkerRegistry()
+        workers.register("bundle", lambda _: {"left": {"ok": True}, "right": object()})
+        planner = DAGPlanner(catalog)
+        plan = planner.plan(GoalSpec("bundle", ("left", "right")), workers.capabilities)
+        registry = ArtifactRegistry()
+        run = ExecutionEngine(catalog, workers, registry).execute(plan, max_retries=0)
+        self.assertEqual(run["status"], "FAILED")
+        self.assertEqual(registry.snapshot()["artifact_count"], 0)
+        self.assertEqual(registry.snapshot()["latest"], {})
+
+    def test_worker_version_invalidates_idempotency_cache(self):
+        calls = {"n": 0}
+        def worker(_):
+            calls["n"] += 1
+            return {"master_video": {"version": calls["n"]}}
+
+        catalog = ProcessCatalog()
+        catalog.upsert(ProcessSpec("render", (), ("master_video",), "render"), "test")
+        workers = WorkerRegistry()
+        workers.register("render", worker, version="1")
+        planner = DAGPlanner(catalog)
+        plan = planner.plan(GoalSpec("master", ("master_video",)), workers.capabilities)
+        engine = ExecutionEngine(catalog, workers, ArtifactRegistry())
+        engine.execute(plan)
+        workers.register("render", worker, version="2")
+        second = engine.execute(plan)
+        self.assertEqual(second["tasks"]["render"]["status"], "ACCEPTED")
+        self.assertEqual(calls["n"], 2)
+
     def test_parallel_frontier_executes_concurrently(self):
         barrier = threading.Barrier(2)
         self.catalog.upsert(
