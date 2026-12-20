@@ -6,7 +6,7 @@
   "source_sha256": "ddf2d9f8ceac140bbfedd321133158912ab0cfb791f4e8c67823d2496fbb80f4",
   "disposition": "IMPLEMENTED",
   "implementation_version": "1.1.0",
-  "implementation_commit_sha": "8d241f4bfb69c82b8bfb80c26b7617729a824c90",
+  "implementation_commit_sha": "4c60cb044a8cd85d711dd6a56328611aeff48478",
   "agent": {
     "role": "WP01",
     "run_id": "wp01-local-2026-12-20-item001-run-01",
@@ -15,15 +15,15 @@
   "artifacts": [
     {
       "path": "GENESIS/production/cycle-212/item_001_format_classifier.py",
-      "sha256": "8fb7d40fdc921f6f81bccffdbd175ec5166769a59bae49ab3be552a32b3042a2"
+      "sha256": "72092b08b9c91a2c10d42b12e970ccdfe1043afb065d1042a65eb4582f9c123c"
     },
     {
       "path": "GENESIS/production/cycle-212/ITEM_001_SPEC.md",
-      "sha256": "909a1681e7468af93dd65411b780a4f8080bcec3ba3e874938c1d32f3e632762"
+      "sha256": "e8ac54adc8a666f361a830c3fe07ef8ad1df45e35f0193f1a6967abcbb62393e"
     },
     {
       "path": "GENESIS/production/cycle-212/test_item_001.py",
-      "sha256": "5dfdc866398f939fb71005a0d3fd5fea0150eb13e9d42fbea58496d9d94542db"
+      "sha256": "1e4d0828bb6136889a8a9bdf8ee66265079b5a61e6180bdd2cac81f9bab3339a"
     },
     {
       "path": "GENESIS/production/cycle-212/examples/item_001_project_brief.json",
@@ -86,7 +86,7 @@
   },
   "test_result": {
     "status": "PASS",
-    "passed": 32,
+    "passed": 33,
     "failed": 0,
     "skipped": 0,
     "command": "python3 -m unittest -v /tmp/genprod001/test_item_001.py",
@@ -115,7 +115,9 @@
     "Local unit tests are not a substitute for exact-HEAD GitHub Actions.",
     "Git blob identifiers are Git object IDs; source_sha256 hashes the exact source catalogue item line.",
     "Project classification is READY_FOR_APPROVAL and is not human-approved or ACCEPTED.",
-    "This item does not choose or lock the production medium."
+    "This item does not choose or lock the production medium.",
+    "The parent series_id defaults to the canonical project_id namespace; the sample remains READY_FOR_APPROVAL pending authorized confirmation."
   ],
-  "next_action": "Open focused PR, obtain exact-HEAD CI and independent QA; INT controls integration and acceptance."
+  "next_action": "Open focused PR, obtain exact-HEAD CI and independent QA; INT controls integration and acceptance.",
+  "source_hash_scope": "SHA-256 of the exact UTF-8 catalogue item line, including its source number and terminal punctuation, excluding the line terminator."
 }
