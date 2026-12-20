@@ -77,16 +77,23 @@ class ProductGateBridge:
         reviewer = record.get("reviewer_role")
         checklist = record.get("checklist")
         checks_ok = isinstance(checklist, list) and bool(checklist) and all(
-            isinstance(row, dict) and str(row.get("result", "")).lower() in {"pass", "passed"}
+            isinstance(row, dict)
+            and isinstance(row.get("item"), str) and bool(row["item"].strip())
+            and str(row.get("result", "")).lower() in {"pass", "passed"}
             for row in checklist
         )
+        review_date = record.get("date")
+        date_ok = isinstance(review_date, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", review_date) is not None
+        findings = record.get("findings")
         valid = (
             record.get("product") == product_id
             and record.get("gate") == gate_id
             and reviewer in allowed
+            and reviewer != rules.get("roles", {}).get(gate_id)
             and record.get("verdict") == "accepted"
+            and date_ok
             and checks_ok
-            and not record.get("findings")
+            and isinstance(findings, list) and not findings
         )
         return {"status": "ACCEPTED" if valid else "INVALID", "file": path.name,
                 "reviewer_role": reviewer, "verdict": record.get("verdict")}
