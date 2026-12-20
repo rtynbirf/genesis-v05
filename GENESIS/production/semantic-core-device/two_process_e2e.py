@@ -14,6 +14,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import traceback
 from pathlib import Path
 from typing import Any
 
@@ -347,6 +348,7 @@ def main() -> int:
             return _sender(args.source_root.resolve(), args.workdir.resolve(), args.timeout)
         except Exception as exc:
             print(f"{args.peer} peer error: {type(exc).__name__}: {exc}", file=sys.stderr)
+            traceback.print_exc()
             return 2
     if not args.source_commit or args.output is None:
         parser.error("--source-commit and --output are required in parent mode")
@@ -354,6 +356,7 @@ def main() -> int:
         trace = run_parent(args.source_root, args.output, args.source_commit, args.timeout)
     except Exception as exc:
         print(f"two-process EHC failed: {type(exc).__name__}: {exc}", file=sys.stderr)
+        traceback.print_exc()
         return 2
     print(json.dumps({"trace": str(args.output), "verdict": trace["verdict"],
                       "message_id": trace["message_id"]}, sort_keys=True))
