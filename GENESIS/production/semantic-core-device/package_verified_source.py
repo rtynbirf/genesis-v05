@@ -46,6 +46,8 @@ LIMITATIONS = [
     "The source status matrix records no real human-labelled fidelity datasets and no validated default weights/thresholds.",
     "Key lifecycle, durable consent/journal state and at-rest encryption remain partial as recorded by the source implementation status.",
     "The HTTP transport does not claim TLS or authenticated transport; standards conformance is not claimed.",
+    "The two-process check runs on one CI host; it is not a test across two physical devices or independently administered networks.",
+    "Peer keys are exchanged through temporary test files; this is not production PKI enrollment or human key verification.",
 ]
 
 
@@ -157,6 +159,7 @@ def build_artifact(
     process_trace_path: Path,
     *,
     source_commit: str,
+    genesis_commit: str,
     workflow_run_id: str,
     python_version: str,
     cryptography_version: str,
@@ -167,6 +170,8 @@ def build_artifact(
         raise ValueError("process trace must be two-process-e2e-trace.json inside output root")
     if not re.fullmatch(r"[0-9a-f]{40}", source_commit):
         raise ValueError("source_commit must be a full lowercase Git SHA-1")
+    if not re.fullmatch(r"[0-9a-f]{40}", genesis_commit):
+        raise ValueError("genesis_commit must be a full lowercase Git SHA-1")
     if not workflow_run_id or not python_version or not cryptography_version:
         raise ValueError("run ID and runtime versions are required")
 
@@ -198,6 +203,10 @@ def build_artifact(
         "schema_version": "0.1.0",
         "verdict": "TECHNICAL_PASS",
         "artifact_kind": "source-and-test-evidence-bundle",
+        "producer": {
+            "repository": "rtynbirf/genesis-v05",
+            "commit": genesis_commit,
+        },
         "source": {
             "repository": SOURCE_REPOSITORY,
             "commit": source_commit,
@@ -263,6 +272,9 @@ def verify_artifact(source_root: Path, logs_root: Path, output_root: Path) -> bo
     }:
         raise ValueError("authority boundary was modified")
 
+    producer = manifest.get("producer", {})
+    if producer.get("repository") != "rtynbirf/genesis-v05" or not re.fullmatch(r"[0-9a-f]{40}", producer.get("commit", "")):
+        raise ValueError("GENESIS producer provenance is missing or invalid")
     source = manifest.get("source", {})
     if source.get("repository") != SOURCE_REPOSITORY or source.get("path") != SOURCE_PATH:
         raise ValueError("source locator mismatch")
@@ -351,6 +363,7 @@ def main() -> int:
     parser.add_argument("--output-root", type=Path, required=True)
     parser.add_argument("--process-trace", type=Path, required=True)
     parser.add_argument("--source-commit", required=True)
+    parser.add_argument("--genesis-commit", required=True)
     parser.add_argument("--workflow-run-id", required=True)
     parser.add_argument("--python-version", required=True)
     parser.add_argument("--cryptography-version", required=True)
@@ -359,6 +372,7 @@ def main() -> int:
         manifest = build_artifact(
             args.source_root, args.logs_root, args.output_root, args.process_trace,
             source_commit=args.source_commit,
+            genesis_commit=args.genesis_commit,
             workflow_run_id=args.workflow_run_id,
             python_version=args.python_version,
             cryptography_version=args.cryptography_version,
@@ -368,6 +382,7 @@ def main() -> int:
     print(json.dumps({
         "verdict": manifest["verdict"],
         "source_commit": manifest["source"]["commit"],
+        "genesis_commit": manifest["producer"]["commit"],
         "source_files": manifest["source"]["file_count"],
         "archive_sha256": manifest["artifact"]["sha256"],
         "process_trace_sha256": manifest["execution"]["process_trace"]["sha256"],
