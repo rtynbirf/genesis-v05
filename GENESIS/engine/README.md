@@ -35,7 +35,7 @@ python3 -m genesis_engine.cli product apo-chemu-004   # честная пове�
 python3 -m genesis_engine.cli bridge                 # связка G0-G7 ↔ операции 1585
 python3 -m genesis_engine.cli recover OPS-0001        # план восстановления при отказе
 python3 -m genesis_engine.cli verify    # самопроверка: топопорядок + идемпотентность
-python3 -m pytest tests/ -q             # приёмка QA (71 тест: 29 v1 + 29 v2 + 13 bridge/evidence)
+python3 -m pytest tests/ -q             # приёмка QA (72 теста: 29 v1 + 29 v2 + 14 bridge/evidence)
 ```
 
 ## Данные (только из репозитория — self-contained для QA на чистом клоне)
