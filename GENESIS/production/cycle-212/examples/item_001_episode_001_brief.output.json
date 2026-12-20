@@ -1,0 +1,31 @@
+{
+  "item_id": "GEN-PROD-001",
+  "algorithm_version": "1.1.0",
+  "status": "READY_FOR_APPROVAL",
+  "entity_scope": "EPISODE",
+  "work_type": "SERIES_EPISODE",
+  "work_type_label": "Эпизод сериала",
+  "production_medium": "UNDECIDED",
+  "distribution": [
+    "YOUTUBE"
+  ],
+  "episodic": true,
+  "is_episode": true,
+  "episode_count": null,
+  "season_count": null,
+  "episode_count_policy": null,
+  "episode_id": "apo-chemu-001",
+  "series_id": "apo-chemu",
+  "duration_minutes": 4.3333333333,
+  "confidence": 0.92,
+  "reasons": [
+    "Episode scope identifies a child unit of a parent series."
+  ],
+  "warnings": [],
+  "required_followups": [],
+  "open_profile_fields": [
+    "production_medium"
+  ],
+  "requires_human_approval": true,
+  "decision": null
+}
