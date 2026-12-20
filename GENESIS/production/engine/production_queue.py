@@ -283,9 +283,9 @@ class ProductionQueue:
             self.events.append("ITEM_STARTED", item_id, {"attempt": item.attempts})
 
     def submit(self, item_id: str, evidence: Iterable[Evidence]) -> None:
-        item = self._item(item_id)
-        if item.status != Status.IN_PROGRESS:
         with self._claim_lock:
+            item = self._item(item_id)
+            if item.status != Status.IN_PROGRESS:
                 raise ValueError(f"{item_id} is not IN_PROGRESS")
             supplied = list(evidence)
             if not supplied:
@@ -303,11 +303,10 @@ class ProductionQueue:
                 "evidence": [asdict(record) for record in supplied],
             })
 
-
     def accept(self, item_id: str, reviewer: str) -> list[str]:
-        item = self._item(item_id)
-        if item.status != Status.REVIEW:
         with self._claim_lock:
+            item = self._item(item_id)
+            if item.status != Status.REVIEW:
                 raise ValueError(f"{item_id} is not in REVIEW")
             if not reviewer.strip():
                 raise ValueError("independent reviewer identity is required")
@@ -318,11 +317,10 @@ class ProductionQueue:
             self.events.append("ITEM_ACCEPTED", item_id, {"reviewer": reviewer})
             return self.refresh_ready()
 
-
     def fail(self, item_id: str, reason: str) -> Status:
-        item = self._item(item_id)
-        if item.status != Status.IN_PROGRESS:
         with self._claim_lock:
+            item = self._item(item_id)
+            if item.status != Status.IN_PROGRESS:
                 raise ValueError(f"{item_id} is not IN_PROGRESS")
             if not reason.strip():
                 raise ValueError("failure reason is required")
@@ -332,8 +330,6 @@ class ProductionQueue:
                 "reason": reason, "attempt": item.attempts, "next_status": item.status.value,
             })
             return item.status
-
-
     def request_human_approval(self, item_id: str, reason: str) -> None:
         item = self._item(item_id)
         if item_id in self._approval_requests:
