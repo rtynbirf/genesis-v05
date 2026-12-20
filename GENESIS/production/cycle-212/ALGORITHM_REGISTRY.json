@@ -1292,6 +1292,35 @@
         "GEN-PROD-048"
       ],
       "next_item": 50
+    },
+    "50": {
+      "item_id": "GEN-PROD-050",
+      "source_title": "Передача проверенных материалов в творческую разработку.",
+      "module": "item_050_creative_handoff.py",
+      "entrypoint": "compile_creative_development_input",
+      "specification": "ITEM_050_SPEC.md",
+      "tests": "test_item_050.py",
+      "example": "examples/item_050_creative_handoff.json",
+      "evidence_manifest": "ITEM_050_EVIDENCE.json",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "GEN-PROD-049 Research Package",
+        "GEN-PROD-047 reference library",
+        "creative brief and objectives",
+        "production constraints"
+      ],
+      "outputs": [
+        "Creative Development Input",
+        "separated fact/hypothesis/dispute records",
+        "source provenance",
+        "rights and attribution handoff",
+        "creative_input_sha256"
+      ],
+      "depends_on": [
+        "GEN-PROD-047",
+        "GEN-PROD-049"
+      ],
+      "next_item": 51
     }
   },
   "execution_policy": {
