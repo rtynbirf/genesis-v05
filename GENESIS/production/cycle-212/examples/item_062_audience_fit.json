@@ -1,0 +1,77 @@
+{
+  "project_id": "DEMO-062",
+  "work_title": "Synthetic audience-fit assessment",
+  "concept_id": "CONCEPT-DEMO-060",
+  "audience_profile_id": "AUD-DEMO-01",
+  "primary_segment": "Family co-viewers",
+  "facilitator_id": "PRODUCER",
+  "team_member_ids": [
+    "PRODUCER",
+    "RESEARCHER"
+  ],
+  "prepared_on": "2026-01-01",
+  "audience_profile": {
+    "needs": [
+      "shared experience"
+    ],
+    "interests": [
+      "adventure"
+    ],
+    "age_range": [
+      "8-12"
+    ],
+    "viewing_context": [
+      "family viewing"
+    ],
+    "accessibility_needs": [
+      "captions"
+    ]
+  },
+  "secondary_segments": [],
+  "assessments": [
+    {
+      "segment_id": "PRIMARY",
+      "scores": {
+        "needs_alignment": 3,
+        "interest_and_appeal": 3,
+        "age_suitability": 3,
+        "cultural_accessibility": 3,
+        "representation_and_inclusion": 3,
+        "format_and_channel_fit": 3
+      },
+      "evidence_refs": {
+        "needs_alignment": [
+          "SYNTHETIC-needs_alignment"
+        ],
+        "interest_and_appeal": [
+          "SYNTHETIC-interest_and_appeal"
+        ],
+        "age_suitability": [
+          "SYNTHETIC-age_suitability"
+        ],
+        "cultural_accessibility": [
+          "SYNTHETIC-cultural_accessibility"
+        ],
+        "representation_and_inclusion": [
+          "SYNTHETIC-representation_and_inclusion"
+        ],
+        "format_and_channel_fit": [
+          "SYNTHETIC-format_and_channel_fit"
+        ]
+      },
+      "risks": [
+        "Example risk, validate with real research"
+      ],
+      "recommendations": [
+        "Test with representative audience participants"
+      ]
+    }
+  ],
+  "validation_checks": {
+    "audience_profile_validated": "not_assessed",
+    "evidence_reviewed": "not_assessed",
+    "risks_assessed": "not_assessed",
+    "recommendations_agreed": "not_assessed"
+  },
+  "decision": {}
+}
