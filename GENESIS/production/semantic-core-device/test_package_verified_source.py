@@ -58,6 +58,7 @@ class VerifiedSourcePackageTests(unittest.TestCase):
         return build_artifact(
             self.source, self.logs, self.out, self.trace_path,
             source_commit="a" * 40,
+            genesis_commit="c" * 40,
             workflow_run_id="123456",
             python_version="3.12.0",
             cryptography_version="45.0.7",
@@ -79,7 +80,7 @@ class VerifiedSourcePackageTests(unittest.TestCase):
         second_trace.write_text(json.dumps(self.trace), encoding="utf-8")
         second = build_artifact(
             self.source, self.logs, second_out, second_trace,
-            source_commit="a" * 40, workflow_run_id="999999",
+            source_commit="a" * 40, genesis_commit="c" * 40, workflow_run_id="999999",
             python_version="3.12.0", cryptography_version="45.0.7",
         )["artifact"]["sha256"]
         self.assertEqual(first, second)
