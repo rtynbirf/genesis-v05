@@ -33,6 +33,31 @@ def _json_value(value: Any) -> bool:
         return False
 
 
+def _supported_type(kind: str) -> bool:
+    return kind in {"text", "string", "integer", "number", "boolean",
+                    "object", "array", "null", "json"} or kind.startswith("opaque:")
+
+
+def _matches_type(value: Any, kind: str) -> bool:
+    if kind in {"text", "string"}:
+        return isinstance(value, str)
+    if kind == "integer":
+        return isinstance(value, int) and not isinstance(value, bool)
+    if kind == "number":
+        return isinstance(value, (int, float)) and not isinstance(value, bool) and _json_value(value)
+    if kind == "boolean":
+        return isinstance(value, bool)
+    if kind == "object":
+        return isinstance(value, dict)
+    if kind == "array":
+        return isinstance(value, list)
+    if kind == "null":
+        return value is None
+    if kind == "json" or kind.startswith("opaque:"):
+        return _json_value(value)
+    return False
+
+
 @dataclass(frozen=True)
 class Operation:
     operation_id: str
@@ -49,7 +74,7 @@ class Operation:
         for group_name, group in (("inputs", self.inputs), ("outputs", self.outputs)):
             if not isinstance(group, Mapping):
                 raise MetaEngineError(f"{self.operation_id}: {group_name} must be a mapping")
-            if any(not isinstance(k, str) or not k or not isinstance(v, str) or not v
+            if any(not isinstance(k, str) or not k or not isinstance(v, str) or not _supported_type(v)
                    for k, v in group.items()):
                 raise MetaEngineError(f"{self.operation_id}: invalid {group_name} contract")
         if len(set(self.provides_capabilities)) != len(self.provides_capabilities):
@@ -64,7 +89,8 @@ class Goal:
     def validate(self) -> None:
         if not self.required_outputs and not self.required_capabilities:
             raise MetaEngineError("goal must require an output or a capability")
-        if any(not k or not v for k, v in self.required_outputs.items()):
+        if any(not k or not isinstance(v, str) or not _supported_type(v)
+               for k, v in self.required_outputs.items()):
             raise MetaEngineError("goal contains an invalid output requirement")
         if any(not c for c in self.required_capabilities):
             raise MetaEngineError("goal contains an invalid capability requirement")
@@ -271,15 +297,15 @@ def execute_plan(
                                    (f"implementation missing: {op.operation_id}",))
         inputs = {}
         for name, kind in op.inputs.items():
-            if name not in artifacts or not _json_value(artifacts[name]):
+            if name not in artifacts or not _matches_type(artifacts[name], kind):
                 return ExecutionResult("BLOCKED", artifacts, tuple(evidence),
-                                       (f"input unavailable: {name}",))
+                                       (f"input unavailable or wrong type: {name}",))
             inputs[name] = artifacts[name]
         outputs = implementation(inputs)
         if not isinstance(outputs, Mapping) or set(outputs) != set(op.outputs):
             raise MetaEngineError(f"{op.operation_id}: implementation output keys violate contract")
-        if not all(_json_value(v) for v in outputs.values()):
-            raise MetaEngineError(f"{op.operation_id}: outputs must be finite JSON values")
+        if not all(_matches_type(outputs[name], kind) for name, kind in op.outputs.items()):
+            raise MetaEngineError(f"{op.operation_id}: output values violate declared types")
         for name, value in outputs.items():
             artifacts[name] = value
         evidence.append({
