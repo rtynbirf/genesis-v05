@@ -16,6 +16,8 @@ jobs:
           python-version: "3.12"
       - name: Тесты (31)
         run: python3 test_v05.py
+      - name: GENESIS META-ENGINE regression tests
+        run: python3 -m unittest -v test_genesis_meta_engine.py
       - name: Неподвижная точка x* = T(x*)
         run: python3 lattice.py fixed_point_run.json
       - name: Operator Genesis на реальных находках флота
