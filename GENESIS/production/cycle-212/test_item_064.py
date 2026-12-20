@@ -165,4 +165,26 @@ class VisualPotential064Tests(unittest.TestCase):
         d=sample();before=copy.deepcopy(d);assess_visual_potential(d)
         self.assertEqual(d,before)
 
+    def test_non_object_package_fails_closed(self):
+        d=sample();d["concept_variants_package"]="not-an-object"
+        self.assertIn("UPSTREAM_PACKAGE",self.codes(d))
+    def test_non_string_evidence_kind(self):
+        d=sample();d["evidence_register"][0]["kind"]=["DESIGN_TARGET"]
+        self.assertIn("EVIDENCE_KIND",self.codes(d))
+    def test_non_string_target_reference(self):
+        d=sample();d["design_targets"][0]["design_evidence_ref"]=["E-DESIGN"]
+        self.assertIn("TARGET_EVIDENCE",self.codes(d))
+    def test_non_string_scene_reference(self):
+        d=sample();d["visual_scenes"][0]["visual_evidence_ref"]=["E-SCENE"]
+        self.assertIn("SCENE_EVIDENCE",self.codes(d))
+    def test_non_string_confidence(self):
+        d=sample();d["ratings"]["visual_identity"]["confidence"]=["high"]
+        self.assertIn("CONFIDENCE_INVALID",self.codes(d))
+    def test_non_string_check_value(self):
+        d=sample();d["validation_checks"]["visual_risks_reviewed"]=["pass"]
+        self.assertIn("CHECK_VALUE",self.codes(d))
+    def test_decision_must_be_boolean(self):
+        d=sample();d["decision"]["approved"]="yes"
+        self.assertIn("DECISION_BOOLEAN",self.codes(d))
+
 if __name__=="__main__": unittest.main()
