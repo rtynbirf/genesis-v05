@@ -110,9 +110,11 @@ class Orchestrator:
         bridge_bytes = json.dumps(bridge_report, ensure_ascii=False, sort_keys=True).encode("utf-8")
         bridge_sha256 = sha256_bytes(bridge_bytes)
         previous_observations = self.ledger.of_type("gate_observation")
-        previous_sha256 = (
-            previous_observations[-1]["payload"].get("snapshot_sha256")
-            if previous_observations else None
+        previous_sha256 = next(
+            (event["payload"].get("snapshot_sha256")
+             for event in reversed(previous_observations)
+             if event["payload"].get("snapshot_sha256")),
+            None,
         )
         if previous_sha256 != bridge_sha256:
             self.ledger.append(
