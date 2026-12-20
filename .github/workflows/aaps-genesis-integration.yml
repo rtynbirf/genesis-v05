@@ -4,6 +4,8 @@ on:
   push:
     paths:
       - "AAPS/integrations/genesis/**"
+      - "AAPS/research/**"
+      - "AAPS/README.md"
       - "AAPS/integrations/commons_taskgraph_adapter.py"
       - "AAPS/integrations/commons-requirements.txt"
       - "GENESIS/production/apo-chemu/PRODUCTION_PIPELINE.json"
