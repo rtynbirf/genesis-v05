@@ -261,7 +261,10 @@ def run_parent(source_root: Path, output_path: Path, source_commit: str, timeout
             "plaintext_absent_from_wire": sender_state["wire_plaintext_absent"] is True,
             "first_receipt_accepted_once": first.get("accepted") is True and first.get("duplicate") is False,
             "replay_acknowledged_as_duplicate": duplicate.get("accepted") is True and duplicate.get("duplicate") is True,
+            "receiver_sender_matches": receiver_state["sender"] == "vasya",
             "receiver_inbox_applied_once": receiver_state["inbox_count"] == 1,
+            "receiver_first_receipt_matches": receipts[0].get("message_id") == sender_state["message_id"] if len(receipts) >= 1 else False,
+            "receiver_duplicate_receipt_matches": receipts[1].get("duplicate") is True if len(receipts) >= 2 else False,
             "receiver_perceived": receiver_state["perceived_confirmed"] is True,
             "understood_not_auto_promoted": receiver_state["understood_confirmed"] is False,
             "two_receiver_receipts": len(receipts) == 2,
@@ -297,6 +300,7 @@ def run_parent(source_root: Path, output_path: Path, source_commit: str, timeout
             "first_receipt": first,
             "duplicate_receipt": duplicate,
             "receiver": {
+                "message_id": receiver_state["message_id"],
                 "inbox_count": receiver_state["inbox_count"],
                 "perceived_confirmed": receiver_state["perceived_confirmed"],
                 "understood_confirmed": receiver_state["understood_confirmed"],
