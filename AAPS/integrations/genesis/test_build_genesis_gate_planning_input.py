@@ -42,8 +42,7 @@ class GatePlanningInputTests(unittest.TestCase):
         self.assertTrue(result["authority"]["no_task_execution"])
 
     def test_rejects_snapshot_manifest_mismatch(self):
-        self.snapshot.write_text(self.snapshot.read_text().replace("manifest.json", "other.json"))
-        with self.assertRaisesRegex(ValueError, "exact supplied"):
+        self.manifest.write_text(self.manifest.read_text() + " ")\n        with self.assertRaisesRegex(ValueError, "exact supplied"):
             build_input(self.snapshot, self.manifest, self.contract, product_id="demo")
 
     def test_rejects_missing_gate(self):
