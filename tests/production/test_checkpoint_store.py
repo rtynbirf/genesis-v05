@@ -22,6 +22,18 @@ class CheckpointStoreTests(unittest.TestCase):
             self.assertEqual(restored.items["A"].status, Status.IN_PROGRESS)
             self.assertTrue(restored.events.verify())
 
+    def test_checkpoint_preserves_worker_lease_across_restart(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "production.json"
+            queue = ProductionQueue([WorkItem("A", 1, "Brief", "WP01")],
+                                    checkpoint_path=str(path))
+            queue.claim_next("WP01", lease_seconds=30, now=100)
+            restored = ProductionQueue.from_checkpoint_file(str(path))
+            self.assertEqual(restored.items["A"].claimed_by, "WP01")
+            self.assertEqual(restored.items["A"].lease_expires_at, 130)
+            self.assertEqual(restored.recover_expired_leases(now=129), [])
+            self.assertEqual(restored.recover_expired_leases(now=130), ["A"])
+
     def test_tampered_payload_fails_closed(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "production.json"
