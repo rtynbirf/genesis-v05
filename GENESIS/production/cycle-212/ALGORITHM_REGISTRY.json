@@ -1348,6 +1348,31 @@
         "GEN-PROD-050"
       ],
       "next_item": 52
+    },
+    "52": {
+      "item_id": "GEN-PROD-052",
+      "source_title": "Поиск центральной идеи произведения.",
+      "module": "item_052_central_idea.py",
+      "entrypoint": "compile_central_idea",
+      "specification": "ITEM_052_SPEC.md",
+      "tests": "test_item_052.py",
+      "example": "examples/item_052_central_idea.json",
+      "evidence_manifest": "ITEM_052_EVIDENCE.json",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "GEN-PROD-051 initial idea package",
+        "author"
+      ],
+      "outputs": [
+        "ranked central idea candidates",
+        "score components",
+        "preserved alternatives",
+        "central_idea_sha256"
+      ],
+      "depends_on": [
+        "GEN-PROD-051"
+      ],
+      "next_item": 53
     }
   },
   "execution_policy": {
