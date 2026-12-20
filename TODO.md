@@ -14,9 +14,13 @@
       повторяет упавшие задачи, поддерживает отмену, idempotency cache и recovery-replan.
       Восемь регрессионных тестов — `test_runtime_v06.py`, включая атомарную публикацию
       многофайлового результата и инвалидацию кэша при смене версии worker.
-- [ ] **v0.6 — durable runtime и мультимедийные workers**: persistent artifact registry,
-      долговечные очереди и leases, восстановление после перезапуска процесса,
-      интеграция TTS/T2I/видеорендера, реальные форматы аудио/видео и проверка прав.
+- [x] **v0.6 — durable local artifact registry и resume**: атомарный JSON snapshot,
+      проверка content hash + provenance hash + lineage при загрузке, сохранение
+      fingerprint cache, append-only JSONL execution journal с fsync; подтверждение
+      восстановления новым экземпляром engine без повторного вызова worker.
+- [ ] **v0.7 — distributed execution и media adapters**: межпроцессные/межхостовые
+      leases и очереди, блокировки общего хранилища, binary media storage, реальные
+      TTS/T2I/video workers, независимый media QA и release adapters.
 - [ ] **Bridges-композит**: категория мостов (12 mixed / 1 content-copy, см.
       KNOWN_ISSUES №2) — отдельный композит bridges+dedup либо пересмотр Budget
       после измерения полезности и стоимости.
