@@ -4,7 +4,7 @@
   "source_number": 1,
   "source_title": "Определение типа произведения: полнометражный мультфильм, короткометражка, сериал, эпизод, образовательное видео, рекламный ролик или иной формат.",
   "source_sha256": "ddf2d9f8ceac140bbfedd321133158912ab0cfb791f4e8c67823d2496fbb80f4",
-  "disposition": "IMPLEMENTED",
+  "disposition": "ACCEPTED",
   "implementation_version": "1.1.0",
   "implementation_commit_sha": "794d573bee056318009477a83ca1a7f4c7e2ae80",
   "agent": {
@@ -126,7 +126,7 @@
     "status": "NOT_RECORDED",
     "note": "No authorized work-type approval is claimed; both sample records remain READY_FOR_APPROVAL."
   },
-  "acceptance_status": "REVIEW",
+  "acceptance_status": "ACCEPTED",
   "limitations": [
     "Local unit tests are not a substitute for exact-HEAD GitHub Actions.",
     "Git blob identifiers are Git object IDs; source_sha256 hashes the exact source catalogue item line.",
@@ -135,5 +135,22 @@
     "The parent series_id defaults to the canonical project_id namespace; the sample remains READY_FOR_APPROVAL pending authorized confirmation."
   ],
   "next_action": "Open focused PR, obtain exact-HEAD CI and independent QA; INT controls integration and acceptance.",
-  "source_hash_scope": "SHA-256 of the exact UTF-8 catalogue item line, including its source number and terminal punctuation, excluding the line terminator."
+  "source_hash_scope": "SHA-256 of the exact UTF-8 catalogue item line, including its source number and terminal punctuation, excluding the line terminator.",
+  "acceptance": {
+    "accepted_by": "INT (Director, Z.ai — по полномочию от владельца rtynbirf)",
+    "date": "2026-12-20",
+    "head_sha": "81ea5e507a4fad4e2f38fbee0899b9369c9c1fa7",
+    "dod_checklist": {
+      "specification": true,
+      "executable_implementation": true,
+      "unit_contract_tests_pass": true,
+      "sha256_evidence_manifest": true,
+      "upstream_lineage_preserved": true,
+      "ci_green_exact_head": true,
+      "independent_qa_accepted": true,
+      "contributes_to_active_vertical_slice": true
+    },
+    "qa_summary": "163 tests OK x2 (Python 3.12.16 = CI); all 7 artifact SHA-256 verified; source_sha256 verified (SOURCE_ITEMS_001_212.md:26); determinism verified; fixtures regenerated via classifier CLI",
+    "ci_summary": "production-cycle-212 + agent-pr-gate + genesis + pentad all green on exact HEAD (merge-ref runs approved and successful)"
+  }
 }
