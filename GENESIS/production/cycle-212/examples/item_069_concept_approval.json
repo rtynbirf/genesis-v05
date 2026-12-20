@@ -1,0 +1,53 @@
+{
+  "project_id": "DEMO-069",
+  "concept_id": "SYNTH-CONCEPT-01",
+  "concept_package_ref": "SYNTH-PACKAGE-01",
+  "package_version": "0.1.0",
+  "approval_round_id": "SYNTH-ROUND-01",
+  "prepared_on": "2026-01-01",
+  "chair_id": "PRODUCER",
+  "approver_ids": [
+    "PRODUCER",
+    "CREATIVE",
+    "PRODUCTION",
+    "LEGAL",
+    "FINANCE"
+  ],
+  "reviews": {
+    "creative": {
+      "reviewer_id": "CREATIVE",
+      "status": "not_required",
+      "decision_ref": "SYNTH-REVIEW-creative",
+      "waiver_ref": "SYNTH-WAIVER-creative"
+    },
+    "production": {
+      "reviewer_id": "PRODUCTION",
+      "status": "not_required",
+      "decision_ref": "SYNTH-REVIEW-production",
+      "waiver_ref": "SYNTH-WAIVER-production"
+    },
+    "legal": {
+      "reviewer_id": "LEGAL",
+      "status": "not_required",
+      "decision_ref": "SYNTH-REVIEW-legal",
+      "waiver_ref": "SYNTH-WAIVER-legal"
+    },
+    "finance": {
+      "reviewer_id": "FINANCE",
+      "status": "not_required",
+      "decision_ref": "SYNTH-REVIEW-finance",
+      "waiver_ref": "SYNTH-WAIVER-finance"
+    }
+  },
+  "gates": {
+    "concept_package_complete": "not_assessed",
+    "selection_decision_recorded": "not_assessed",
+    "risks_and_open_questions_resolved_or_accepted": "not_assessed",
+    "rights_status_documented": "not_assessed",
+    "budget_and_schedule_basis_documented": "not_assessed"
+  },
+  "decision": {
+    "outcome": null,
+    "conditions": []
+  }
+}
