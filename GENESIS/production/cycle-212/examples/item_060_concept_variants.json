@@ -1,0 +1,118 @@
+{
+  "project_id": "DEMO-060",
+  "work_title": "Сравнение концепций",
+  "concept_brief_id": "CB-DEMO-059",
+  "central_idea_id": "CI-DEMO-052",
+  "genre": "Приключение",
+  "intended_audience": "Семейная аудитория",
+  "facilitator_id": "PRODUCER",
+  "team_member_ids": [
+    "PRODUCER",
+    "WRITER"
+  ],
+  "prepared_on": "2026-01-01",
+  "variants": [
+    {
+      "variant_id": "V1",
+      "title": "Синтетический вариант 1",
+      "premise": "Юный картограф раскрывает тайну подземного города",
+      "protagonist": "Подросток-картограф",
+      "goal": "Найти безопасный путь",
+      "central_conflict": "Город скрывает прошлое",
+      "world": "Мир 1",
+      "dramatic_engine": "Двигатель истории 1",
+      "visual_identity": "Визуальная система 1",
+      "audience_promise": "Обещание аудитории 1",
+      "production_feasibility": "medium",
+      "dimension_notes": {
+        "premise": "Отличие 1"
+      },
+      "evidence_refs": []
+    },
+    {
+      "variant_id": "V2",
+      "title": "Синтетический вариант 2",
+      "premise": "Орнитолог спасает перелётную стаю перед бурей",
+      "protagonist": "Молодая орнитолог",
+      "goal": "Провести стаю через шторм",
+      "central_conflict": "Шторм меняет маршрут миграции",
+      "world": "Мир 2",
+      "dramatic_engine": "Двигатель истории 2",
+      "visual_identity": "Визуальная система 2",
+      "audience_promise": "Обещание аудитории 2",
+      "production_feasibility": "medium",
+      "dimension_notes": {
+        "premise": "Отличие 2"
+      },
+      "evidence_refs": []
+    },
+    {
+      "variant_id": "V3",
+      "title": "Синтетический вариант 3",
+      "premise": "Сёстры создают плавучий рынок для переселённой деревни",
+      "protagonist": "Две сестры-предпринимательницы",
+      "goal": "Сохранить сообщество у реки",
+      "central_conflict": "Застройщик вытесняет жителей",
+      "world": "Мир 3",
+      "dramatic_engine": "Двигатель истории 3",
+      "visual_identity": "Визуальная система 3",
+      "audience_promise": "Обещание аудитории 3",
+      "production_feasibility": "medium",
+      "dimension_notes": {
+        "premise": "Отличие 3"
+      },
+      "evidence_refs": []
+    }
+  ],
+  "comparison_matrix": {
+    "variant_distinctness": {
+      "V1": "Оценка варианта 1",
+      "V2": "Оценка варианта 2",
+      "V3": "Оценка варианта 3"
+    },
+    "concept_alignment": {
+      "V1": "Оценка варианта 1",
+      "V2": "Оценка варианта 2",
+      "V3": "Оценка варианта 3"
+    },
+    "dramatic_potential": {
+      "V1": "Оценка варианта 1",
+      "V2": "Оценка варианта 2",
+      "V3": "Оценка варианта 3"
+    },
+    "audience_fit": {
+      "V1": "Оценка варианта 1",
+      "V2": "Оценка варианта 2",
+      "V3": "Оценка варианта 3"
+    },
+    "production_feasibility": {
+      "V1": "Оценка варианта 1",
+      "V2": "Оценка варианта 2",
+      "V3": "Оценка варианта 3"
+    },
+    "differentiator_clarity": {
+      "V1": "Оценка варианта 1",
+      "V2": "Оценка варианта 2",
+      "V3": "Оценка варианта 3"
+    },
+    "research_support": {
+      "V1": "Оценка варианта 1",
+      "V2": "Оценка варианта 2",
+      "V3": "Оценка варианта 3"
+    }
+  },
+  "source_artifact_ids": [
+    "CB-DEMO-059"
+  ],
+  "decision": {
+    "validation_checks": {
+      "variant_distinctness": "not_assessed",
+      "concept_alignment": "not_assessed",
+      "dramatic_potential": "not_assessed",
+      "audience_fit": "not_assessed",
+      "production_feasibility": "not_assessed",
+      "differentiator_clarity": "not_assessed",
+      "research_support": "not_assessed"
+    }
+  }
+}
