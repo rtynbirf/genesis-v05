@@ -11,7 +11,9 @@ stdlib only.
 from __future__ import annotations
 
 from concurrent.futures import ThreadPoolExecutor
+from copy import deepcopy
 from dataclasses import asdict
+import json
 from threading import Lock
 from time import time
 from typing import Callable
@@ -24,14 +26,19 @@ from planner_v06 import DAGPlanner, ProcessCatalog, ProcessSpec
 class WorkerRegistry:
     def __init__(self):
         self._workers: dict[str, Callable[[dict], dict]] = {}
+        self._versions: dict[str, str] = {}
 
-    def register(self, capability: str, worker: Callable[[dict], dict]) -> None:
-        if not capability.strip() or not callable(worker):
-            raise ValueError("capability and callable worker are required")
+    def register(self, capability: str, worker: Callable[[dict], dict], version: str = "1") -> None:
+        if not capability.strip() or not callable(worker) or not version.strip():
+            raise ValueError("capability, callable worker and version are required")
         self._workers[capability] = worker
+        self._versions[capability] = version
 
     def get(self, capability: str):
         return self._workers.get(capability)
+
+    def version(self, capability: str) -> str:
+        return self._versions.get(capability, "unregistered")
 
     @property
     def capabilities(self) -> set[str]:
@@ -50,11 +57,12 @@ class ArtifactRegistry:
     def publish(self, name: str, value, producer: str,
                 task_id: str | None = None,
                 parent_artifacts: dict[str, str] | None = None) -> str:
-        value_sha = digest(value)
+        frozen_value = json.loads(canonical(value))
+        value_sha = digest(frozen_value)
         artifact_id = digest({"name": name, "content_sha256": value_sha})
         record = {
             "artifact_id": artifact_id, "name": name,
-            "content_sha256": value_sha, "value": value,
+            "content_sha256": value_sha, "value": frozen_value,
             "producer": producer, "task_id": task_id,
             "parent_artifacts": dict(parent_artifacts or {}),
             "created_at": time(),
@@ -71,7 +79,8 @@ class ArtifactRegistry:
     def get(self, name: str) -> dict | None:
         with self._lock:
             artifact_id = self.latest.get(name)
-            return self.artifacts.get(artifact_id) if artifact_id else None
+            record = self.artifacts.get(artifact_id) if artifact_id else None
+            return deepcopy(record) if record else None
 
     def values_for(self, names: tuple[str, ...]) -> tuple[dict, dict]:
         values, ids = {}, {}
@@ -79,7 +88,7 @@ class ArtifactRegistry:
             record = self.get(name)
             if record is None:
                 raise KeyError(f"required artifact unavailable: {name}")
-            values[name] = record["value"]
+            values[name] = deepcopy(record["value"])
             ids[name] = record["artifact_id"]
         return values, ids
 
@@ -104,7 +113,7 @@ class ArtifactRegistry:
             return {
                 "artifact_count": len(self.artifacts),
                 "latest": dict(self.latest),
-                "artifacts": list(self.artifacts.values()),
+                "artifacts": deepcopy(list(self.artifacts.values())),
             }
 
 
@@ -154,6 +163,11 @@ class ExecutionEngine:
                 if process is None:
                     tasks[pid].update({"status": "BLOCKED", "reason": "process removed from catalog"})
                     continue
+                if (tuple(nodes[pid].get("requires", ())) != process.requires
+                        or tuple(nodes[pid].get("produces", ())) != process.produces
+                        or nodes[pid].get("capability") != process.capability):
+                    tasks[pid].update({"status": "BLOCKED", "reason": "stale plan: process contract changed"})
+                    continue
                 worker = self.workers.get(process.capability)
                 if worker is None:
                     tasks[pid].update({"status": "BLOCKED", "reason": f"worker missing: {process.capability}"})
@@ -189,6 +203,7 @@ class ExecutionEngine:
                   inputs: dict, input_ids: dict, max_retries: int) -> dict:
         fingerprint = digest({
             "process": asdict(process),
+            "worker_version": self.workers.version(process.capability),
             "inputs": input_ids,
         })
         cached = self.artifacts.cache_get(fingerprint)
@@ -248,7 +263,7 @@ class ExecutionEngine:
             available = set(self.workers.capabilities)
             plan = planner.plan(
                 goal, available_capabilities=available,
-                initial_artifacts=set(seed) | set(self.artifacts.latest),
+                initial_artifacts=set(seed) | set(self.artifacts.snapshot()["latest"]),
                 max_cost=max_cost, max_parallel=max_parallel,
                 excluded_processes=excluded,
             )
