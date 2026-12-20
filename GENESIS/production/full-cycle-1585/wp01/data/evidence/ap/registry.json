@@ -355,6 +355,22 @@
         "https://github.com/rtynbirf/genesis-v05/pull/229",
         "https://github.com/rtynbirf/genesis-v05/issues/179"
       ]
+    },
+    {
+      "id": "JR-0033",
+      "date": "2026-12-20",
+      "type": "QA_PASS_ACCEPTANCE",
+      "author": "INT/QA",
+      "gate": "AP/VS1",
+      "what": "Отдельный атрибутируемый QA-role отчёт записан (ITEM_001_QA_REPORT.json, комментарий в Issue #179): 163 теста OK x2 на merged tree, SHA-256 всех артефактов сверены на дереве базы, source lineage подтверждён, детерминизм и re-runnability подтверждены. Применён Rule A: устаревшие output-фикстуры регенерированы штатным CLI, evidence-хэши пересинхронизированы. Crosswalk E01<->apo-chemu зафиксирован (pilot/VS1_CROSSWALK.md): пилот Э01 = реконструкция канонического apo-chemu-003; apo-chemu-001 — отдельный канонический эпизод. Снят hold JR-0032: GEN-PROD-001 TESTED->ACCEPTED, реестр п.1 ACCEPTED.",
+      "evidence": [
+        "GENESIS/production/cycle-212/ITEM_001_QA_REPORT.json",
+        "GENESIS/production/cycle-212/ITEM_001_EVIDENCE.json",
+        "GENESIS/production/full-cycle-1585/pilot/VS1_CROSSWALK.md",
+        "GENESIS/production/full-cycle-1585/full_cycle_registry_1585.json",
+        "https://github.com/rtynbirf/genesis-v05/issues/179",
+        "https://github.com/rtynbirf/genesis-v05/pull/229"
+      ]
     }
   ],
   "gates": [

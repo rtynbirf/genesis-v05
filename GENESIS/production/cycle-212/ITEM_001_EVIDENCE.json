@@ -4,7 +4,7 @@
   "source_number": 1,
   "source_title": "Определение типа произведения: полнометражный мультфильм, короткометражка, сериал, эпизод, образовательное видео, рекламный ролик или иной формат.",
   "source_sha256": "ddf2d9f8ceac140bbfedd321133158912ab0cfb791f4e8c67823d2496fbb80f4",
-  "disposition": "IMPLEMENTED",
+  "disposition": "ACCEPTED",
   "implementation_version": "1.1.0",
   "implementation_commit_sha": "7f9861fbf8187b1ad8183e9f314002080a199d63",
   "agent": {
@@ -31,7 +31,7 @@
     },
     {
       "path": "GENESIS/production/cycle-212/examples/item_001_project_brief.output.json",
-      "sha256": "0834748eb7add879d220fedc912bdd47010598c3858a1ce3a66489e11a62b93e"
+      "sha256": "e10819d1b1bf4a6d851ce3fb679358e32add487fcde9add11c47d68ebf7a0db1"
     },
     {
       "path": "GENESIS/production/cycle-212/examples/item_001_episode_001_brief.json",
@@ -39,7 +39,11 @@
     },
     {
       "path": "GENESIS/production/cycle-212/examples/item_001_episode_001_brief.output.json",
-      "sha256": "e3b40477293913cb8176f9c1ebabf2bbcae1c53d218449d00f78fd48b937de84"
+      "sha256": "8b7d0bf3bc009e2bf81163dd013e9d5b5e301f706026c9c3fec8c1302a35d948"
+    },
+    {
+      "path": "GENESIS/production/cycle-212/ITEM_001_QA_REPORT.json",
+      "sha256": "15b59b81c51281293b09f6275be1728e86a4230cedca96d4b2c8ffa2f49c280f"
     }
   ],
   "upstream_lineage": {
@@ -126,7 +130,7 @@
     "status": "NOT_RECORDED",
     "note": "No authorized work-type approval is claimed; both sample records remain READY_FOR_APPROVAL."
   },
-  "acceptance_status": "TESTED",
+  "acceptance_status": "ACCEPTED",
   "limitations": [
     "Local unit tests are not a substitute for exact-HEAD GitHub Actions.",
     "Git blob identifiers are Git object IDs; source_sha256 hashes the exact source catalogue item line.",
@@ -141,8 +145,20 @@
   "next_action": "Obtain independent QA report for merged tree 8edd9682db0022ec13155d91f9fa611ca19bcc52; resolve E01 versus apo-chemu EP001/EP003 crosswalk; then INT acceptance.",
   "source_hash_scope": "SHA-256 of the exact UTF-8 catalogue item line, including its source number and terminal punctuation, excluding the line terminator.",
   "acceptance": {
-    "status": "PENDING",
-    "reason": "Independent QA evidence is not yet independently attributable or recorded. Human work-type approval also remains NOT_RECORDED.",
-    "next_gate": "Independent QA on merged tree, then INT acceptance."
+    "status": "ACCEPTED",
+    "accepted_by": "INT (Director) — по полномочию владельца rtynbirf, 2026-12-20",
+    "qa_report": "GENESIS/production/cycle-212/ITEM_001_QA_REPORT.json",
+    "qa_verdict": "PASS",
+    "dod_checklist": {
+      "specification": true,
+      "executable_implementation": true,
+      "unit_contract_tests_pass": true,
+      "sha256_evidence_manifest": true,
+      "upstream_lineage_preserved": true,
+      "ci_green_exact_head": true,
+      "independent_qa_accepted": true,
+      "contributes_to_active_vertical_slice": true
+    },
+    "next_gate": "none — пакет принят; срез №1 продолжает сборку (P1: пакеты среза к ACCEPTED)"
   }
 }

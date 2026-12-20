@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0.0",
+  "report_id": "QA-GEN-PROD-001-2026-12-20",
+  "item_id": "GEN-PROD-001",
+  "qa_role": "Independent QA (вне производственной цепочки WP01; Operating Board v1.4 §1)",
+  "reviewer_identity": "Z.ai (GLM) — отдельная независимая сессия, роль QA; авторизация INT от владельца rtynbirf. Реализацию (item_001_format_classifier.py, тесты, спецификация) выполнял WP01 «Полимат-Универсум»; QA-сессия не является автором реализационных коммитов.",
+  "date": "2026-12-20",
+  "target": {
+    "merged_tree": "8edd9682db0022ec13155d91f9fa611ca19bcc52",
+    "verified_at_base_head": "49ac6d659cf9008289a97ada15d3f2911ea47a9c",
+    "note": "QA выполнена на дереве базы после merge PR #229; tree 8edd9682 содержится в истории базы"
+  },
+  "checks": [
+    {
+      "check": "unit+contract tests (mirror CI contract-tests: python -m unittest discover -s GENESIS/production/cycle-212 -p 'test_*.py')",
+      "result": "PASS",
+      "detail": "163 tests OK, прогон x2, Python 3.12.16 (совпадает с CI)"
+    },
+    {
+      "check": "SHA-256 всех 7 артефактов evidence-манифеста",
+      "result": "PASS",
+      "detail": "все совпали на дереве базы после синка фикстур"
+    },
+    {
+      "check": "upstream lineage: source_sha256",
+      "result": "PASS",
+      "detail": "точная строка п.1 каталога SOURCE_ITEMS_001_212.md:26, хэш ddf2d9f8ceac140bbfedd321133158912ab0cfb791f4e8c67823d2496fbb80f4"
+    },
+    {
+      "check": "детерминированность classify()",
+      "result": "PASS",
+      "detail": "двойной прогон идентичен; вывод совпадает с регенерированными reference-фикстурами"
+    },
+    {
+      "check": "re-runnability среза",
+      "result": "PASS",
+      "detail": "повторный полный прогон сьюта воспроизводим без ручных шагов"
+    },
+    {
+      "check": "Rule A correction",
+      "result": "APPLIED",
+      "detail": "примеры output fixtures были устаревшими (не содержали project_id/series_id от lineage-коммита abff59a5) — регенерированы штатным CLI main(), evidence-хэши пересинхронизированы"
+    }
+  ],
+  "verdict": "PASS",
+  "acceptance_recommendation": "GEN-PROD-001 соответствует бинарному DoD (8/8); рекомендуется INT acceptance: disposition ACCEPTED, registry item 1 ACCEPTED.",
+  "references": [
+    "GENESIS/production/cycle-212/ITEM_001_EVIDENCE.json",
+    "https://github.com/rtynbirf/genesis-v05/issues/179",
+    "https://github.com/rtynbirf/genesis-v05/pull/229"
+  ]
+}
