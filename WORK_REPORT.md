@@ -75,3 +75,20 @@ INV_LEDGER.jsonl, .github/dependabot.yml (github-actions only — stdlib-only),
   публикация набора выходов атомарна; смена версии worker инвалидирует fingerprint.
 - Граница: registry/cache пока in-memory; нет durable queue/leases/restart recovery,
   binary media storage и подключённых реальных TTS/T2I/video workers.
+
+
+## Волна 2026-12-20 · durable runtime v0.6
+- `ArtifactRegistry` теперь опционально сохраняет content-addressed artifacts,
+  latest pointers и fingerprint cache в атомарный JSON snapshot.
+- При восстановлении проверяются content hash, identity hash, hash provenance-записи,
+  ссылки на родителей, latest pointers и cache references; повреждённое состояние
+  отклоняется fail-closed.
+- `ExecutionEngine` пишет append-only JSONL события RUN_STARTED, TASK_QUEUED,
+  TASK_ACCEPTED/REUSED/FAILED и RUN_FINISHED; каждая запись flush/fsync.
+- Регрессионные тесты моделируют перезапуск новым экземпляром registry/engine,
+  подтверждают повторное использование принятого артефакта без повторного вызова
+  worker и отклонение подмены содержимого/провенанса.
+- Реализация добавлена поверх v0.6 planner/runtime; `engine_v0_2.py` и состояние
+  производственного pipeline не менялись.
+- CI для интеграционной ветки: ожидает выполнения; статус будет указан только после
+  наблюдения результата на точном HEAD SHA.
