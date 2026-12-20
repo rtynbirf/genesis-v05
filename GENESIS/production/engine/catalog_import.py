@@ -84,6 +84,9 @@ def load_catalog_records(source_text: str, roadmap_text: str,
             current_stage = (int(number), title)
             stage_ranges.append((int(first), int(last), int(number), title))
             continue
+        if line.startswith("#"):
+            # Cross-cutting systems are outside the 71 sequential production stages.
+            current_stage = None
         item = _ITEM.match(line)
         if not item:
             continue
