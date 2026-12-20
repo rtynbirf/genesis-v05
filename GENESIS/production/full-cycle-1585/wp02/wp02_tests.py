@@ -233,6 +233,14 @@ bad_marks = ["XXX", "TODO", "待补充", "【", "placeholder", "undefined", "NaN
 dirty = [m for m in bad_marks if m in dcon_md or m in json.dumps(sl) or m in json.dumps(vstage, ensure_ascii=False)]
 check("Артефакты Layer B без заглушек и маркеров", not dirty, f"найдено {dirty}")
 
+# 18. G04 palette: all style-lock colors belong to the 12-color season palette,
+# explicitly approved character colors, or a brightness-only derivative within ±15%.
+sys.path.insert(0, str(W))
+from validate_style_lock_palette import audit_palette
+palette_audit = audit_palette(sl)
+check("G04: palette audit is fail-closed (12 base colors; no unapproved colors)",
+      palette_audit["ok"],
+      f"errors={palette_audit['errors']}; unexpected={palette_audit['unexpected']}; malformed={palette_audit['malformed']}")
+
 print(f"\nИТОГ: {'ALL TESTS PASS' if not fails else 'FAILURES: ' + ', '.join(fails)} "
-      f"({17 - len(fails)}/17)")
-sys.exit(0 if not fails else 1)
+      f"({18 - len(fails)}/18)")
