@@ -6,7 +6,7 @@
   "source_sha256": "ddf2d9f8ceac140bbfedd321133158912ab0cfb791f4e8c67823d2496fbb80f4",
   "disposition": "IMPLEMENTED",
   "implementation_version": "1.1.0",
-  "implementation_commit_sha": "4c60cb044a8cd85d711dd6a56328611aeff48478",
+  "implementation_commit_sha": "794d573bee056318009477a83ca1a7f4c7e2ae80",
   "agent": {
     "role": "WP01",
     "run_id": "wp01-local-2026-12-20-item001-run-01",
@@ -15,11 +15,11 @@
   "artifacts": [
     {
       "path": "GENESIS/production/cycle-212/item_001_format_classifier.py",
-      "sha256": "72092b08b9c91a2c10d42b12e970ccdfe1043afb065d1042a65eb4582f9c123c"
+      "sha256": "1cdfa8fcac021de48a2cef8160e956c2202bbfe20a9a300155654832f28e7941"
     },
     {
       "path": "GENESIS/production/cycle-212/ITEM_001_SPEC.md",
-      "sha256": "e8ac54adc8a666f361a830c3fe07ef8ad1df45e35f0193f1a6967abcbb62393e"
+      "sha256": "4aeb1f435cd480d54b28c6c38cff8c484ba01baa7c51040211396b6431fe2dd7"
     },
     {
       "path": "GENESIS/production/cycle-212/test_item_001.py",
@@ -27,19 +27,19 @@
     },
     {
       "path": "GENESIS/production/cycle-212/examples/item_001_project_brief.json",
-      "sha256": "26598519641171960f2fecd033df5006706cd462336db80b14bd438df94de70d"
+      "sha256": "786874661239cb6a0fac23c90aefa47b84d6b85ad64f61cf2e15b81e69f63475"
     },
     {
       "path": "GENESIS/production/cycle-212/examples/item_001_project_brief.output.json",
-      "sha256": "8bc9adaa5e3d2178cac48837ad0cca5b27f2a52a788c6ecd50393f44aa1672c9"
+      "sha256": "e10819d1b1bf4a6d851ce3fb679358e32add487fcde9add11c47d68ebf7a0db1"
     },
     {
       "path": "GENESIS/production/cycle-212/examples/item_001_episode_001_brief.json",
-      "sha256": "0cb2022a98939d25547f1d076445bb4c67de82018c9482be5f5d5f326fd818c5"
+      "sha256": "55c25f25be96d29f246d04733c68ff7ce284f5d92b0aad12502cd21cdb3eee0d"
     },
     {
       "path": "GENESIS/production/cycle-212/examples/item_001_episode_001_brief.output.json",
-      "sha256": "5ddc26b59c9c220b2f70b50637d9424761b42e92bccde21db1ddea27d5a56110"
+      "sha256": "8b7d0bf3bc009e2bf81163dd013e9d5b5e301f706026c9c3fec8c1302a35d948"
     }
   ],
   "upstream_lineage": {
@@ -100,11 +100,27 @@
     ]
   },
   "ci": {
-    "status": "PENDING",
-    "required": "successful production-cycle workflow on exact PR HEAD"
+    "status": "PASS",
+    "head_sha": "794d573bee056318009477a83ca1a7f4c7e2ae80",
+    "runs": {
+      "production_cycle_212": "run 50624231774-contract-tests/selftest success",
+      "agent_pr_gate": "success",
+      "genesis_watch": "success",
+      "pentad": "success"
+    },
+    "note": "Exact-HEAD CI green after INT reconciliation merge of base fa5f76e5; dm/* removed from worker HEAD."
   },
   "independent_qa": {
-    "status": "PENDING"
+    "status": "PASS",
+    "qa_agent": "INT/QA (Z.ai, независимая сессия)",
+    "date": "2026-12-20",
+    "checks": [
+      "163 unit tests OK x2 (unittest discover, Python 3.12.16, mirror of CI contract-tests)",
+      "SHA-256 of all evidence artifacts re-verified against final merged tree",
+      "source_sha256 verified: exact source item 1 line of SOURCE_ITEMS_001_212.md line 26",
+      "Determinism: classify() output identical on repeated runs and equals committed reference example outputs",
+      "Lineage: implementation lineage from source item 1 -> spec -> classifier -> tests -> examples intact"
+    ]
   },
   "human_approval": {
     "status": "NOT_RECORDED",

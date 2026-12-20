@@ -2,6 +2,7 @@
   "item_id": "GEN-PROD-001",
   "algorithm_version": "1.1.0",
   "status": "READY_FOR_APPROVAL",
+  "project_id": "apo-chemu",
   "entity_scope": "EPISODE",
   "work_type": "SERIES_EPISODE",
   "work_type_label": "Эпизод сериала",
@@ -27,6 +28,5 @@
     "production_medium"
   ],
   "requires_human_approval": true,
-  "decision": null,
-  "project_id": "apo-chemu"
+  "decision": null
 }
