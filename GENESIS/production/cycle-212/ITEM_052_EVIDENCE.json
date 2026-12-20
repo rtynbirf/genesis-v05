@@ -1,0 +1,18 @@
+{
+  "item_id": "GEN-PROD-052",
+  "source_title": "Поиск центральной идеи произведения.",
+  "artifacts": [
+    "item_052_central_idea.py",
+    "ITEM_052_SPEC.md",
+    "test_item_052.py",
+    "examples/item_052_central_idea.json"
+  ],
+  "test_cases": 20,
+  "execution_status": "PENDING_CI",
+  "acceptance_status": "IMPLEMENTED_NOT_ACCEPTED",
+  "limitations": [
+    "Lexical overlap heuristic, not semantic reasoning",
+    "Human author approval required"
+  ],
+  "next_item": 53
+}
