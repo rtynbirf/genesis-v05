@@ -41,9 +41,9 @@ def audience_decision():
 
 def evidence_records():
     out=[]
-    for skey in ("PRIMARY","SECONDARY-001"):
+    for skey,name in (("PRIMARY","Family co-viewers"),("SECONDARY-001","Animation enthusiasts")):
         out.append({"evidence_id":f"AUD-{skey}","kind":"AUDIENCE_PROFILE","source":f"fixture://audience/{skey}",
-        "description":f"Synthetic audience profile for {skey}.","status":"SYNTHETIC",
+        "description":f"Synthetic audience profile for {name}.","status":"SYNTHETIC",
         "limitations":["Synthetic fixture; not actual audience research."]})
     for i in range(1,4):
         for prefix,kind in (("CON","CONCEPT_MATERIAL"),("ACC","ACCESSIBILITY_REVIEW"),("REP","REPRESENTATION_REVIEW")):
