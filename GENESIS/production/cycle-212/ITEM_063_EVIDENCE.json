@@ -18,7 +18,7 @@
     "examples/item_063_dramatic_potential_output.json",
     "ITEM_063_EVIDENCE.json"
   ],
-  "test_cases": 40,
+  "test_cases": 45,
   "execution_status": "CI_PENDING",
   "acceptance_status": "IMPLEMENTED_NOT_ACCEPTED",
   "claims_not_made": [
@@ -32,9 +32,9 @@
   "concept_variants_sha256": "40f0c615ab97e1114926c98663b80444a4ae64c78f24c89b24cb50758980d50d",
   "example_output_sha256": "5355631f7e40e925764f0d5fd3530cb303069b569f4923be83cef1da10d32cd0",
   "artifact_blob_shas": {
-    "module": "df1f5e976288f1104f705375e672fc0e9c9cc39c",
+    "module": "0ec122a43da3cec28731c101fc31c8b4e3797d59",
     "spec": "bfb37326dc31bd9bdfd039480fbcc2703869cb66",
-    "tests": "28f594b136ec91afcb7f94701aad24dc92c01d41",
+    "tests": "06106a91af13522ab6f91540d1f96c55c91e77f2",
     "input": "845304e86f465690fadddfc2cdd4fdac43d98641",
     "output": "a8f46afb50ec0e65c2d5fa760ee0e145f879f154"
   },
