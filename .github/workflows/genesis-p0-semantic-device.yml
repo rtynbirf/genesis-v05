@@ -76,6 +76,7 @@ jobs:
           LOGS_DIR: ${{ runner.temp }}/semantic-core-device-tests
           OUTPUT_DIR: ${{ runner.temp }}/semantic-core-device-artifact
         run: |
+          set -euo pipefail
           mkdir -p "$LOGS_DIR" "$OUTPUT_DIR"
           python GENESIS/production/semantic-core-device/two_process_e2e.py \
             --source-root work/singulyar/ДОКУМЕНТЫ/ЕДИНОЕ_ОКНО/EMERGENT/emergent-communicator \
