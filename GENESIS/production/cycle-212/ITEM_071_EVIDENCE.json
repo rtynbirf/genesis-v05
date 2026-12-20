@@ -1,0 +1,23 @@
+{
+  "item": "GEN-PROD-071",
+  "source": "SOURCE_ITEMS_001_1585.md:71",
+  "requirement": "Определение начала, развития, кульминации и завершения.",
+  "artifacts": [
+    "item_071_story_phases.py",
+    "ITEM_071_SPEC.md",
+    "test_item_071.py",
+    "examples/item_071_story_phases.json",
+    "ITEM_071_EVIDENCE.json"
+  ],
+  "coverage": {
+    "canonical_phases": 4,
+    "phase_order_enforced": true,
+    "unique_beat_ids": true,
+    "unique_evidence_ids": true,
+    "evidence_references_resolved": true,
+    "invalid_documents_block_compilation": true,
+    "unit_tests": 20
+  },
+  "example_status": "synthetic_not_approved_story",
+  "quality_boundary": "Structural validation only; no claim of literary quality."
+}
