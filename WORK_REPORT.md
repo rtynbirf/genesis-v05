@@ -90,5 +90,7 @@ INV_LEDGER.jsonl, .github/dependabot.yml (github-actions only — stdlib-only),
   worker и отклонение подмены содержимого/провенанса.
 - Реализация добавлена поверх v0.6 planner/runtime; `engine_v0_2.py` и состояние
   производственного pipeline не менялись.
-- CI для интеграционной ветки: ожидает выполнения; статус будет указан только после
-  наблюдения результата на точном HEAD SHA.
+- CI подтверждён на точном HEAD SHA `c7617e50758d7b928d69ba4be55c5017b16d226d`:
+  `genesis-v05-watch` run `50676297404` SUCCESS; `А ПОЧЕМУ? — agent PR gate`
+  run `50676303285` SUCCESS. Runtime suite: 11/11 PASS, включая restart/resume,
+  tamper rejection и provenance tampering.
