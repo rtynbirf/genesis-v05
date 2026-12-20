@@ -1,0 +1,123 @@
+{
+  "schema_version": "1.0.0",
+  "item_id": "GEN-PROD-001",
+  "source_number": 1,
+  "source_title": "Определение типа произведения: полнометражный мультфильм, короткометражка, сериал, эпизод, образовательное видео, рекламный ролик или иной формат.",
+  "source_sha256": "ddf2d9f8ceac140bbfedd321133158912ab0cfb791f4e8c67823d2496fbb80f4",
+  "disposition": "IMPLEMENTED",
+  "implementation_version": "1.1.0",
+  "implementation_commit_sha": "4c60cb044a8cd85d711dd6a56328611aeff48478",
+  "agent": {
+    "role": "WP01",
+    "run_id": "wp01-local-2026-12-20-item001-run-01",
+    "execution_environment": "local Python 3.12 standard library"
+  },
+  "artifacts": [
+    {
+      "path": "GENESIS/production/cycle-212/item_001_format_classifier.py",
+      "sha256": "72092b08b9c91a2c10d42b12e970ccdfe1043afb065d1042a65eb4582f9c123c"
+    },
+    {
+      "path": "GENESIS/production/cycle-212/ITEM_001_SPEC.md",
+      "sha256": "e8ac54adc8a666f361a830c3fe07ef8ad1df45e35f0193f1a6967abcbb62393e"
+    },
+    {
+      "path": "GENESIS/production/cycle-212/test_item_001.py",
+      "sha256": "1e4d0828bb6136889a8a9bdf8ee66265079b5a61e6180bdd2cac81f9bab3339a"
+    },
+    {
+      "path": "GENESIS/production/cycle-212/examples/item_001_project_brief.json",
+      "sha256": "26598519641171960f2fecd033df5006706cd462336db80b14bd438df94de70d"
+    },
+    {
+      "path": "GENESIS/production/cycle-212/examples/item_001_project_brief.output.json",
+      "sha256": "8bc9adaa5e3d2178cac48837ad0cca5b27f2a52a788c6ecd50393f44aa1672c9"
+    },
+    {
+      "path": "GENESIS/production/cycle-212/examples/item_001_episode_001_brief.json",
+      "sha256": "0cb2022a98939d25547f1d076445bb4c67de82018c9482be5f5d5f326fd818c5"
+    },
+    {
+      "path": "GENESIS/production/cycle-212/examples/item_001_episode_001_brief.output.json",
+      "sha256": "5ddc26b59c9c220b2f70b50637d9424761b42e92bccde21db1ddea27d5a56110"
+    }
+  ],
+  "upstream_lineage": {
+    "repository": "rtynbirf/genesis-v05",
+    "base_ref": "feat/production-cycle-212-engine",
+    "base_commit_sha": "acd222c227cc6b15175ddd542924a60aaf6a1af3",
+    "refs": [
+      {
+        "path": "GENESIS/production/full-cycle-1585/SOURCE_ITEMS_001_1585.md",
+        "git_blob_sha": "7a01d1cf41a67047d23b9be54eaf667e297ba357",
+        "role": "authoritative source catalogue"
+      },
+      {
+        "path": "GENESIS/production/apo-chemu/PRODUCTION_TZ_ADDENDUM_v1_1.md",
+        "git_blob_sha": "7079f242017ecc38a53f6779136bb6191fa42fdb",
+        "role": "accepted production brief; establishes series-level product context"
+      },
+      {
+        "path": "GENESIS/production/apo-chemu/GENESIS_SERIES_ARCHITECTURE_v1.md",
+        "git_blob_sha": "e106a1eb7bae0aaac879ade8ee9e7f9b77bfff9f",
+        "role": "multi-episode series architecture"
+      },
+      {
+        "path": "GENESIS/production/apo-chemu/EPISODE_MAP_v1.csv",
+        "git_blob_sha": "23a1659404f5a56463625219dbc12c721e7fd79e",
+        "role": "episode candidates and parent-series structure"
+      },
+      {
+        "path": "GENESIS/production/apo-chemu/episodes/apo-chemu-001.json",
+        "git_blob_sha": "c28ce1366646a5b689db920079f2644f968c8eba",
+        "role": "EP001 child episode passport"
+      },
+      {
+        "path": "GENESIS/production/apo-chemu/episodes/apo-chemu-002.json",
+        "git_blob_sha": "cd7bd345efff0002c8eef4cf367762807f8c0918",
+        "role": "EP002 child episode passport"
+      },
+      {
+        "path": "GENESIS/production/apo-chemu/DECISIONS_LOG.md",
+        "git_blob_sha": "b7bbf5165f6fd6c411219af9780ddaf5152a2ccc",
+        "role": "checked for explicit work-type signoff; no dedicated approval record identified"
+      }
+    ]
+  },
+  "test_result": {
+    "status": "PASS",
+    "passed": 33,
+    "failed": 0,
+    "skipped": 0,
+    "command": "python3 -m unittest -v /tmp/genprod001/test_item_001.py",
+    "scope": "local unit tests against the committed module and test contents; not GitHub CI"
+  },
+  "static_checks": {
+    "status": "PASS",
+    "checks": [
+      "python3 -m py_compile item_001_format_classifier.py test_item_001.py",
+      "series and episode CLI example generation"
+    ]
+  },
+  "ci": {
+    "status": "PENDING",
+    "required": "successful production-cycle workflow on exact PR HEAD"
+  },
+  "independent_qa": {
+    "status": "PENDING"
+  },
+  "human_approval": {
+    "status": "NOT_RECORDED",
+    "note": "No authorized work-type approval is claimed; both sample records remain READY_FOR_APPROVAL."
+  },
+  "acceptance_status": "REVIEW",
+  "limitations": [
+    "Local unit tests are not a substitute for exact-HEAD GitHub Actions.",
+    "Git blob identifiers are Git object IDs; source_sha256 hashes the exact source catalogue item line.",
+    "Project classification is READY_FOR_APPROVAL and is not human-approved or ACCEPTED.",
+    "This item does not choose or lock the production medium.",
+    "The parent series_id defaults to the canonical project_id namespace; the sample remains READY_FOR_APPROVAL pending authorized confirmation."
+  ],
+  "next_action": "Open focused PR, obtain exact-HEAD CI and independent QA; INT controls integration and acceptance.",
+  "source_hash_scope": "SHA-256 of the exact UTF-8 catalogue item line, including its source number and terminal punctuation, excluding the line terminator."
+}
