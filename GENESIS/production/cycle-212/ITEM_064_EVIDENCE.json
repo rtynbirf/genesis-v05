@@ -14,7 +14,7 @@
     "examples/item_064_visual_potential_output.json",
     "ITEM_064_EVIDENCE.json"
   ],
-  "test_cases": 42,
+  "test_cases": 40,
   "execution_status": "CI_PENDING",
   "acceptance_status": "IMPLEMENTED_NOT_ACCEPTED",
   "claims_not_made": [
@@ -26,5 +26,13 @@
   ],
   "concept_variants_sha256": "40f0c615ab97e1114926c98663b80444a4ae64c78f24c89b24cb50758980d50d",
   "example_output_sha256": "8846d7e4a9bb78e3758fb9d66cb5f361014db93d9876cbc1fcf50fa0937c7b85",
-  "next_item": 65
+  "next_item": 65,
+  "source_catalog_blob_sha": "7a01d1cf41a67047d23b9be54eaf667e297ba357",
+  "artifact_blob_shas": {
+    "module": "db78eb409b47d351505be3693c2628911d3e18ba",
+    "spec": "9f51a4f24d775879c92187f15bffa5836a0c9e9d",
+    "tests": "06f9a26e2c5ac2c07f9350a68730152b8d419c70",
+    "input": "557bb8bc321f7ef1a9e2bbab16f978fff3d8e5bb",
+    "output": "53085053114f5d42ec4ece9cfcd06abb703bf8ff"
+  }
 }
