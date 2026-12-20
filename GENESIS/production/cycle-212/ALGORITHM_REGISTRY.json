@@ -1452,6 +1452,32 @@
         "GEN-PROD-054"
       ],
       "next_item": 56
+    },
+    "56": {
+      "item_id": "GEN-PROD-056",
+      "source_title": "Определение проблемы или конфликта.",
+      "module": "item_056_conflict.py",
+      "entrypoint": "compile_conflict",
+      "specification": "ITEM_056_SPEC.md",
+      "tests": "test_item_056.py",
+      "example": "examples/item_056_conflict.json",
+      "evidence_manifest": "ITEM_056_EVIDENCE.json",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "GEN-PROD-055 principal thought package",
+        "author-defined conflict structure",
+        "author and independent reviewer"
+      ],
+      "outputs": [
+        "Conflict System Package",
+        "goal collision",
+        "stakes and escalation",
+        "conflict_system_sha256"
+      ],
+      "depends_on": [
+        "GEN-PROD-055"
+      ],
+      "next_item": 57
     }
   },
   "execution_policy": {
