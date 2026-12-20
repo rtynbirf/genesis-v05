@@ -61,6 +61,7 @@ jobs:
             GENESIS/production/apo-chemu/PRODUCTION_PIPELINE.json \
             GENESIS/production/apo-chemu/PRODUCTION_GATES_G0_G7.md \
             --product-id apo-chemu-001 \
+            --gate-contract-ref GENESIS/production/apo-chemu/PRODUCTION_GATES_G0_G7.md \
             --output "$RUNNER_TEMP/genesis-gate-plan-input.json"
       - name: Run read-only planning through pinned COMMONS TaskGraph
         run: |
