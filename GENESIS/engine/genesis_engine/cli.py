@@ -8,6 +8,7 @@
   status                сводка состояния
   gate <G01|G0>         статус ворот (каталог/конвейер)
   product <id>          честная поверка изделия (PASS vs доказательства)
+  bridge                связка ворот G0-G7 с операциями 1585
   recover <OPS-id>      план восстановления при отказе операции
   verify                самопроверка целостности состояния
   andon                 андо-доска TPS: цвета этапов, узкое место, heijunka
@@ -55,6 +56,7 @@ def main(argv=None) -> int:
     sub.add_parser("status")
     p_gate = sub.add_parser("gate"); p_gate.add_argument("gate_id")
     p_prod = sub.add_parser("product"); p_prod.add_argument("product_id")
+    sub.add_parser("bridge")
     p_rec = sub.add_parser("recover"); p_rec.add_argument("ref")
     p_lin = sub.add_parser("lineage"); p_lin.add_argument("ref")
     p_pok = sub.add_parser("pokayoke"); p_pok.add_argument("product_id")
@@ -101,6 +103,7 @@ def main(argv=None) -> int:
         state = orch.tick()
         print(json.dumps(state["stats"], ensure_ascii=False, indent=1))
         print(json.dumps(state["pipeline_check"], ensure_ascii=False, indent=1))
+        print(json.dumps(state["product_gate_bridge"], ensure_ascii=False, indent=1))
         return 0
 
     if args.cmd == "gate":
@@ -116,6 +119,10 @@ def main(argv=None) -> int:
 
     if args.cmd == "product":
         print(json.dumps(orch.gates.verify_product(args.product_id), ensure_ascii=False, indent=1))
+        return 0
+
+    if args.cmd == "bridge":
+        print(json.dumps(orch.product_gate_bridge.inspect_all(), ensure_ascii=False, indent=1))
         return 0
 
     if args.cmd == "recover":
