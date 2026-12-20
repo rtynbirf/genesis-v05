@@ -85,3 +85,62 @@ class ArtifactRegistry:
                 "payload": dict(payload), "previous_hash": previous}
         digest = hashlib.sha256(_canonical(body).encode("utf-8")).hexdigest()
         self._events.append({**body, "hash": digest})
+
+    def checkpoint(self) -> dict[str, Any]:
+        """Return a JSON-serializable snapshot of versions and their event chain."""
+        return {
+            "schema_version": 1,
+            "versions": [
+                dict(version)
+                for artifact_id in sorted(self._versions)
+                for version in self._versions[artifact_id].values()
+            ],
+            "events": [dict(event) for event in self._events],
+        }
+
+    @classmethod
+    def from_checkpoint(cls, data: Mapping[str, Any]) -> "ArtifactRegistry":
+        """Restore only when versions match a valid append-only publication log."""
+        if not isinstance(data, Mapping) or data.get("schema_version") != 1:
+            raise ValueError("unsupported artifact registry checkpoint schema_version")
+        rows, events = data.get("versions"), data.get("events")
+        if not isinstance(rows, list) or not isinstance(events, list):
+            raise ValueError("artifact registry checkpoint requires versions and events lists")
+        registry = cls()
+        previous = "0" * 64
+        published = []
+        for index, event in enumerate(events, 1):
+            if not isinstance(event, Mapping):
+                raise ValueError("invalid artifact registry event")
+            try:
+                body = {key: event[key] for key in ("sequence", "type", "payload", "previous_hash")}
+            except KeyError as exc:
+                raise ValueError("incomplete artifact registry event") from exc
+            if body["sequence"] != index or body["previous_hash"] != previous:
+                raise ValueError("artifact registry event chain sequence mismatch")
+            digest = hashlib.sha256(_canonical(body).encode("utf-8")).hexdigest()
+            if event.get("hash") != digest:
+                raise ValueError("artifact registry event hash mismatch")
+            if body["type"] != "ARTIFACT_VERSION_PUBLISHED" or not isinstance(body["payload"], dict):
+                raise ValueError("unsupported artifact registry event")
+            published.append(body["payload"])
+            previous = digest
+            registry._events.append({**body, "hash": digest})
+        if len(rows) != len(published):
+            raise ValueError("artifact registry versions do not match event history")
+        for version, event_version in zip(rows, published):
+            if not isinstance(version, Mapping) or dict(version) != event_version:
+                raise ValueError("artifact registry version/event mismatch")
+            artifact_id = version.get("artifact_id")
+            digest = version.get("sha256")
+            if not isinstance(artifact_id, str) or not isinstance(digest, str):
+                raise ValueError("artifact registry version has invalid identity")
+            versions = registry._versions.setdefault(artifact_id, {})
+            if digest in versions or version.get("version") != len(versions) + 1:
+                raise ValueError("artifact registry version sequence is invalid")
+            if len(digest) != 64 or any(char not in "0123456789abcdef" for char in digest):
+                raise ValueError("artifact registry version has invalid sha256")
+            versions[digest] = dict(version)
+        if not registry.verify():
+            raise ValueError("artifact registry event chain verification failed")
+        return registry
