@@ -58,7 +58,7 @@ def build_input(
     for gate_id in GATES:
         gate = gates[gate_id]
         status = gate.get("status") if isinstance(gate, dict) else None
-        if status not in VALID_STATUSES:
+        if not isinstance(status, str) or status not in VALID_STATUSES:
             raise ValueError(f"{product_id}/{gate_id}: unsupported source status {status!r}")
         states.append({"task_id": f"{product_id}/{gate_id}", "source_status": status})
 
