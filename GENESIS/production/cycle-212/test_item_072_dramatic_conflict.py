@@ -43,6 +43,10 @@ class Tests(unittest.TestCase):
     def test_revision_warning(self):
         d=sample();d["human_review"]={"status":"revise"};self.assertTrue(compile_dramatic_conflict(d)["warnings"])
     def test_optional_resolution_mode(self): self.assertTrue(compile_dramatic_conflict(sample())["warnings"])
+    def test_unhashable_conflict_type(self):
+        d=sample();d["conflict_type"]=[];self.assertTrue(compile_dramatic_conflict(d)["errors"])
+    def test_unhashable_resolution_mode(self):
+        d=sample();d["resolution_mode"]=[];self.assertTrue(compile_dramatic_conflict(d)["errors"])
     def test_invalid_resolution_mode(self):
         d=sample();d["resolution_mode"]="erase";self.assertTrue(compile_dramatic_conflict(d)["errors"])
     def test_deterministic_hash(self): self.assertEqual(compile_dramatic_conflict(sample())["output_sha256"],compile_dramatic_conflict(sample())["output_sha256"])
