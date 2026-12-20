@@ -1,4 +1,4 @@
-# GENESIS ENGINE v2.0.0 — работающий автомат производственного цикла
+# GENESIS ENGINE v2.1.0 — работающий автомат производственного цикла
 
 Не документация, а исполнимая система: семь компонентов цикла
 (INTENT → DECOMPOSITION → ORCHESTRATION → VERIFICATION → ADAPTATION →
@@ -32,6 +32,7 @@ python3 -m genesis_engine.cli pokayoke apo-chemu-004  # контентная п�
 python3 -m genesis_engine.cli brief 27  # исполнительный бриф операции №27
 python3 -m genesis_engine.cli gate G01  # статус каталожного ворот
 python3 -m genesis_engine.cli product apo-chemu-004   # честная поверка изделия
+python3 -m genesis_engine.cli bridge                 # связка G0-G7 ↔ операции 1585
 python3 -m genesis_engine.cli recover OPS-0001        # план восстановления при отказе
 python3 -m genesis_engine.cli verify    # самопроверка: топопорядок + идемпотентность
 python3 -m pytest tests/ -q             # приёмка QA (58 тестов: 29 v1 + 29 v2)
@@ -49,6 +50,10 @@ python3 -m pytest tests/ -q             # приёмка QA (58 тестов: 29
 - `out/ledger.jsonl` — производственный журнал событий (append-only,
   источник истины об изменениях; в тестах изолируется через `ledger_path`).
 
+## Product gate bridge v1.1
+
+`product_gate_bridge.py` связывает производственные ворота изделия G0–G7 с точными диапазонами исходного каталога 1,585 операций, поддерживающими сквозными системами и семантически близкими каталожными воротами G01–G16. Это карта области, а не автоматически созданные DAG-зависимости. Механизм сверяет объявленный PASS, наличие evidence, отдельный sign-off, независимое ревью там, где оно обязательно, и фактические статусы связанных операций. Он не меняет статусы операций и никогда не создаёт человеческие approvals. Изменившийся снимок наблюдения фиксируется одним событием `gate_observation` в append-only журнале; повторный идентичный тик не дублирует событие.
+
 ## Механизмы → модули
 
 | Механизм | Модуль | Что исполняет |
@@ -62,6 +67,7 @@ python3 -m pytest tests/ -q             # приёмка QA (58 тестов: 29
 | 7. State Machine | `core.StateMachine` | легальные переходы; человек-ворота не подписываются машиной; переходы = события |
 | 8. Gate Engine | `gates.GateEngine` | PASS только по доказательствам; флаг PASS_VIA_SKIPPED_GATE |
 | 9. Recovery Engine | `gates.recovery_plan` | откат + каскад NEEDS_RECHECK на потомков |
+| 11. Product Gate Bridge | `product_gate_bridge.py` | G0–G7 ↔ source operation ranges, review/sign-off, alignment |
 | 10. Knowledge Engine | `orchestrator.knowledge_summary` + `kaizen.py` | реестр решений (РШ) + кайдзен по фактам журнала |
 
 ## Инварианты (проверяются 58 тестами)
