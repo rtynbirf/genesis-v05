@@ -1,0 +1,18 @@
+{
+  "item_id": "GEN-PROD-056",
+  "source_title": "Определение проблемы или конфликта.",
+  "artifacts": [
+    "item_056_conflict.py",
+    "ITEM_056_SPEC.md",
+    "test_item_056.py",
+    "examples/item_056_conflict.json"
+  ],
+  "test_cases": 20,
+  "execution_status": "PENDING_CI",
+  "acceptance_status": "IMPLEMENTED_NOT_ACCEPTED",
+  "limitations": [
+    "Structures author-defined conflict; does not prove dramatic causality",
+    "Human approval and independent review required"
+  ],
+  "next_item": 57
+}\n
