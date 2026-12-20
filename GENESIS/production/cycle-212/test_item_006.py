@@ -27,5 +27,8 @@ class DistributionTests(unittest.TestCase):
   b={"distribution":{**BASE["distribution"],"decision":{"status":"APPROVED","approved_by":"producer","approved_at":"2026-12-19T00:00:00Z"}}}
   self.assertEqual(M.classify(b).status,"LOCKED")
  def test_playback_platform_is_distinct(self):
-  self.assertIn("платформ",M.classify(BASE).item_id.lower()+M.classify(BASE).required_followups.__str__() if False else "GEN-PROD-005 is a separate dependency")
+  result=M.classify(BASE)
+  self.assertIn("платформ",result.distinction_from_viewing_platform.lower())
+  self.assertEqual(result.primary_channel["category"],"youtube")
+  self.assertNotIn("viewing_platform",result.__dataclass_fields__)
 if __name__=="__main__":unittest.main()
