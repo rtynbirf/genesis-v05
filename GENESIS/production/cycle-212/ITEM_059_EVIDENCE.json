@@ -1,0 +1,27 @@
+{
+  "item_id": "GEN-PROD-059",
+  "title": "Short synopsis dossier and validation",
+  "artifacts": [
+    "item_059_short_synopsis.py",
+    "ITEM_059_SPEC.md",
+    "test_item_059.py",
+    "examples/item_059_short_synopsis.json",
+    "ITEM_059_EVIDENCE.json"
+  ],
+  "contract_test_count": 18,
+  "coverage": [
+    "required story arc fields and upstream identifiers",
+    "minimum two turning points",
+    "synopsis word limit",
+    "nine human review criteria",
+    "human approval with decision reference",
+    "deterministic SHA-256"
+  ],
+  "example_data": "synthetic placeholder only",
+  "test_execution_status": "PENDING",
+  "limitations": [
+    "No automatic synopsis generation",
+    "No automatic semantic or causal-coherence proof",
+    "Human creative and editorial approval remains required"
+  ]
+}
