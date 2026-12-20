@@ -17,6 +17,11 @@ import pathlib
 from .core import Registry, DependencyEngine, StateMachine, REPO_ROOT, ENGINE_ROOT
 from .planner import Planner, FAMILY_TO_WP, WP_ISSUES
 from .gates import GateEngine
+from .events import Ledger, LEDGER_PATH
+from .metrics import FlowMetrics
+from .andon import AndonBoard
+from .pokayoke import PokaYoke, Lineage
+from .kaizen import Kaizen
 
 OUT_DIR = ENGINE_ROOT / "out"
 DECISIONS_LOG = REPO_ROOT / "GENESIS" / "production" / "apo-chemu" / "DECISIONS_LOG.md"
@@ -29,14 +34,37 @@ def sha256_bytes(data: bytes) -> str:
 
 
 class Orchestrator:
-    def __init__(self, profile: str = "AI-2D-SERIES"):
+    def __init__(self, profile: str = "AI-2D-SERIES", ledger_path=None):
         self.profile = profile
         self.reg = Registry()
         self.deps = DependencyEngine(self.reg)
-        self.sm = StateMachine(self.reg)
+        self.ledger = Ledger(ledger_path if ledger_path is not None else LEDGER_PATH)
+        self.sm = StateMachine(self.reg, ledger=self.ledger)
         self.planner = Planner(self.reg, self.deps, profile)
         self.gates = GateEngine(self.reg, self.deps)
+        self.pokayoke = PokaYoke()
+        self.lineage = Lineage(self.reg, self.deps)
+        self._ensure_baseline()
+        self.metrics = FlowMetrics(self.reg, self.ledger)
+        self.andon = AndonBoard(self.reg, self.metrics)
+        self.kaizen = Kaizen(self.reg, self.deps, self.ledger, self.metrics)
         self.journal: list[dict] = []
+
+    # ------------------------------------------------------------ базлайн мира
+    def _ensure_baseline(self) -> None:
+        """Импорт наблюдаемого мира — один раз при пустом журнале (честный
+        базлайн: статус НЕ выдумывается, берётся из реестра-дорожки)."""
+        if self.ledger.events:
+            return
+        statuses = {oid: op.status for oid, op in self.reg.ops.items()
+                    if op.status != "NOT_STARTED"}
+        self.ledger.append(
+            "baseline_import",
+            {"op_statuses": statuses, "op_count": len(statuses),
+             "source": "full_cycle_registry_1585.json"},
+            actor="engine-adoption",
+            reason="усыновление движком текущего мира; дальнейшие изменения — только событиями",
+        )
 
     # ------------------------------------------------------------ бриф
     def full_brief(self, op_id: str) -> dict:
@@ -78,6 +106,18 @@ class Orchestrator:
     def tick(self) -> dict:
         pipeline_report = self.gates.verify_all()
         queue = self.planner.queue(limit=BRIEF_LIMIT)
+        pipe = self.gates._load_pipeline()
+        poka = [
+            self.pokayoke.check_product({
+                "product": pid,
+                "title": prod.get("title", ""),
+                "gates": prod["gates"],
+            })
+            for pid, prod in pipe["products"].items()
+        ]
+        andon_rows = self.andon.board()
+        kaizen_proposals = self.kaizen.proposals()
+        dora = self.metrics.dora()
         briefs = [self.full_brief(b["id"]) for b in queue["executable"]]
         human_briefs = [self.full_brief(b["id"]) for b in queue["human_gates"]]
         knowledge = self.knowledge_summary()
@@ -104,6 +144,21 @@ class Orchestrator:
             "briefs": briefs,
             "human_gate_briefs": human_briefs,
             "knowledge": knowledge,
+            "v2": {
+                "engine_version": "2.0.0",
+                "ledger_clock": self.ledger.clock,
+                "ledger_path": str(self.ledger.path.relative_to(REPO_ROOT)),
+                "dora": dora,
+                "bottleneck": self.metrics.bottleneck(),
+                "wip_over_limit": self.metrics.over_limit_stages(),
+                "andon_rows": andon_rows,
+                "heijunka_pulls": self.andon.pulls_by_family(),
+                "pokayoke": {"products_ok": all(p["ok"] for p in poka),
+                             "rejected_total": sum(len(p["rejected"]) for p in poka),
+                             "per_product": [{"product": p["product"], "ok": p["ok"],
+                                              "rejected": p["rejected"]} for p in poka]},
+                "kaizen_proposals": kaizen_proposals,
+            },
             "journal": self.journal,
         }
         state["state_hash"] = sha256_bytes(
@@ -169,10 +224,19 @@ class Orchestrator:
             "# GENESIS ENGINE — исполнительные брифы тика",
             "",
             f"Профиль: {s['profile']} · хэш состояния: `{s['state_hash'][:16]}…`",
+            f"Журнал событий: логические часы {s['v2']['ledger_clock']}",
             "",
             f"- К исполнению (машина): **{s['queue']['executable_total']}**",
             f"- Человеческие ворота: **{s['queue']['human_total']}**",
             f"- Блокировки: **{s['queue']['blocked_total']}**",
+            f"- Пока-ёкэ (контентная проверка артефактов): "
+            f"{'OK' if s['v2']['pokayoke']['products_ok'] else 'ОТКАЗ — см. состояние'}",
+            "",
+            "## Андо-доска (TPS)",
+            "",
+            "```",
+            self.andon.render(),
+            "```",
             "",
             "## Следующие к исполнению",
             "",

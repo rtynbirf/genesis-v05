@@ -261,10 +261,16 @@ class DependencyEngine:
 
 
 class StateMachine:
-    """Механизм 7 — State Machine: легальные переходы, журнал изменений."""
+    """Механизм 7 — State Machine: легальные переходы, журнал изменений.
 
-    def __init__(self, registry: Registry):
+    v2.0: при подключённом Ledger каждый легальный переход записывается
+    в append-only журнал событий (практика Temporal durable execution) —
+    состояние всегда можно восстановить replay() из событий.
+    """
+
+    def __init__(self, registry: Registry, ledger=None):
         self.reg = registry
+        self.ledger = ledger
         self.journal: list[dict] = []
 
     def transition(self, op_id: str, dst: str, actor: str, reason: str = "") -> dict:
@@ -287,4 +293,6 @@ class StateMachine:
         }
         op.status = dst
         self.journal.append(rec)
+        if self.ledger is not None:
+            self.ledger.append("transition", rec, actor=actor, reason=reason)
         return rec

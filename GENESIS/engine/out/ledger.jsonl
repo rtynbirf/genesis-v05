@@ -1,0 +1,1 @@
+{"actor": "engine-adoption", "payload": {"op_count": 0, "op_statuses": {}, "source": "full_cycle_registry_1585.json"}, "reason": "усыновление движком текущего мира; дальнейшие изменения — только событиями", "seq": 0, "ts": "2026-12-20T09:11:23+00:00", "type": "baseline_import"}

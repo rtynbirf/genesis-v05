@@ -10,6 +10,12 @@
   product <id>          честная поверка изделия (PASS vs доказательства)
   recover <OPS-id>      план восстановления при отказе операции
   verify                самопроверка целостности состояния
+  andon                 андо-доска TPS: цвета этапов, узкое место, heijunka
+  metrics               flow/DORA-метрики по журналу событий
+  lineage <ref>         происхождение операции/артефакта: входы, выходы, радиус
+  replay                восстановление статусов из журнала событий (durable execution)
+  kaizen                предложения непрерывного улучшения процесса
+  pokayoke <id>         контентная проверка артефактов изделия до ворот
 """
 from __future__ import annotations
 
@@ -50,7 +56,13 @@ def main(argv=None) -> int:
     p_gate = sub.add_parser("gate"); p_gate.add_argument("gate_id")
     p_prod = sub.add_parser("product"); p_prod.add_argument("product_id")
     p_rec = sub.add_parser("recover"); p_rec.add_argument("ref")
+    p_lin = sub.add_parser("lineage"); p_lin.add_argument("ref")
+    p_pok = sub.add_parser("pokayoke"); p_pok.add_argument("product_id")
     sub.add_parser("verify")
+    sub.add_parser("andon")
+    sub.add_parser("metrics")
+    sub.add_parser("replay")
+    sub.add_parser("kaizen")
     args = ap.parse_args(argv)
 
     orch = Orchestrator(args.profile)
@@ -119,6 +131,60 @@ def main(argv=None) -> int:
         state2 = orch.tick()
         assert h1 == state2["state_hash"], "тик не идемпотентен"
         print(f"OK: топопорядок {len(order)} операций без циклов; тик идемпотентен (хэш {h1[:16]}…)")
+        return 0
+
+    if args.cmd == "andon":
+        orch.tick()
+        print(orch.andon.render())
+        return 0
+
+    if args.cmd == "metrics":
+        orch.tick()
+        print(json.dumps({"dora": orch.metrics.dora(),
+                          "bottleneck": orch.metrics.bottleneck(),
+                          "wip_over_limit": orch.metrics.over_limit_stages(),
+                          "rework_hotspots": orch.metrics.rework_hotspots()},
+                         ensure_ascii=False, indent=1))
+        return 0
+
+    if args.cmd == "lineage":
+        ref = _resolve(reg, args.ref)
+        lin = orch.lineage
+        print(json.dumps({
+            "op": ref,
+            "upstream_inputs": lin.upstream(ref),
+            "direct_consumers": lin.consumers_of(ref),
+            "blast_radius": lin.blast_radius(ref),
+            "produces": orch.reg.get(ref).outputs,
+        }, ensure_ascii=False, indent=1))
+        return 0
+
+    if args.cmd == "replay":
+        fresh = Registry()
+        applied = orch.ledger.replay(fresh)
+        diffs = orch.ledger.diff_against_world(fresh)
+        print(f"REPLAY OK: применено {applied} событий из журнала (логические часы {orch.ledger.clock})")
+        print(f"Дельта журнал↔реестр: {len(diffs)} операций")
+        for d in diffs[:10]:
+            print(f"  · {d['op']}: журнал {d['ledger']} ≠ реестр {d['registry']}")
+        return 0
+
+    if args.cmd == "kaizen":
+        orch.tick()
+        props = orch.kaizen.proposals()
+        print(f"КАЙДЗЕН: {len(props)} предложений по фактам журнала")
+        for p in props:
+            print(f"  · [{p['kind']}] {p['target']}: {p['proposal'][:80]} → {p['owner']}")
+        return 0
+
+    if args.cmd == "pokayoke":
+        pipe = orch.gates._load_pipeline()
+        prod = pipe["products"].get(args.product_id)
+        if not prod:
+            raise SystemExit(f"Изделие {args.product_id} не найдено")
+        res = orch.pokayoke.check_product({"product": args.product_id,
+                                           "gates": prod["gates"]})
+        print(json.dumps(res, ensure_ascii=False, indent=1)[:4000])
         return 0
 
     return 2
