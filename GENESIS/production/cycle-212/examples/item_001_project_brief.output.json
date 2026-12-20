@@ -15,7 +15,7 @@
   "season_count": null,
   "episode_count_policy": "OPEN_ENDED",
   "episode_id": null,
-  "series_id": null,
+  "series_id": "apo-chemu",
   "duration_minutes": null,
   "confidence": 0.92,
   "reasons": [
@@ -28,5 +28,6 @@
     "duration_minutes"
   ],
   "requires_human_approval": true,
-  "decision": null
+  "decision": null,
+  "project_id": "apo-chemu"
 }
