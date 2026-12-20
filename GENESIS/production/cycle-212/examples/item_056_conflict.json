@@ -1,0 +1,26 @@
+{
+  "principal_thought_package": {
+    "item_id": "GEN-PROD-055",
+    "project_id": "GENESIS-CONFLICT-EXAMPLE",
+    "package_id": "THOUGHT-1",
+    "principal_thought_sha256": "example-thought-hash",
+    "approval_status": "NOT_APPROVED"
+  },
+  "conflict_inputs": {
+    "central_problem": "A community must choose between safety and freedom",
+    "external_conflict": "A flood barrier threatens the lower district",
+    "internal_conflict": "The protagonist fears responsibility",
+    "relational_conflict": "The protagonist and sibling disagree over evacuation",
+    "systemic_conflict": "The council excludes residents from decisions",
+    "protagonist_goal": "Open the old floodgate",
+    "opposing_force_goal": "Keep the floodgate sealed",
+    "incompatible_goals": "Opening saves one district but endangers another",
+    "stakes": "Lives, trust and the future of the town",
+    "escalation_pattern": "Each delay increases water pressure and distrust",
+    "irreversible_choice": "The protagonist publicly takes responsibility for opening it",
+    "resolution_constraint": "No solution can protect every district equally",
+    "conflict_type": "person-versus-system"
+  },
+  "author": "WP01",
+  "reviewer": "QA"
+}\n
