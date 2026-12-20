@@ -20,6 +20,7 @@ def build_plan(
     input_path: Path,
     gate_contract_path: Path,
     *,
+    gate_contract_ref: str,
     taskgraph_module=None,
 ) -> dict[str, Any]:
     snapshot_path, input_path = snapshot_path.resolve(), input_path.resolve()
@@ -44,6 +45,12 @@ def build_plan(
     manifest_sha = snapshot.get("source", {}).get("manifest_sha256")
     if source.get("manifest_sha256") != manifest_sha:
         raise ValueError("planning input manifest fingerprint mismatch")
+    if source.get("gate_contract_path") != gate_contract_ref:
+        raise ValueError("planning input gate contract path does not match the supplied source")
+    if source.get("manifest_path") != snapshot.get("source", {}).get("manifest_path"):
+        raise ValueError("planning input manifest path differs from the snapshot")
+    if source.get("genesis_source_ref") != snapshot.get("source", {}).get("ref"):
+        raise ValueError("planning input GENESIS source ref differs from the snapshot")
     if source.get("gate_contract_sha256") != hashlib.sha256(contract_raw).hexdigest():
         raise ValueError("planning input does not reference this exact gate contract")
     if "Порядок ворот последовательный" not in contract:
@@ -144,9 +151,10 @@ def main() -> int:
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("snapshot",type=Path); p.add_argument("planning_input",type=Path)
     p.add_argument("gate_contract",type=Path)
+    p.add_argument("--gate-contract-ref",required=True)
     p.add_argument("--output",type=Path,required=True)
     a=p.parse_args()
-    try: result=build_plan(a.snapshot,a.planning_input,a.gate_contract)
+    try: result=build_plan(a.snapshot,a.planning_input,a.gate_contract,gate_contract_ref=a.gate_contract_ref)
     except (OSError,UnicodeDecodeError,json.JSONDecodeError,ValueError) as e:
         print(f"ERROR: {e}",file=sys.stderr); return 2
     a.output.parent.mkdir(parents=True,exist_ok=True)
