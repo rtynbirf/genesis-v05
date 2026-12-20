@@ -14,8 +14,12 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # был v7 — канон М-28
         with:
           python-version: "3.12"
-      - name: Тесты (31)
+      - name: Тесты GENESIS v0.5 (31)
         run: python3 test_v05.py
+      - name: Тесты Intent Runtime (8)
+        run: python3 -m unittest -v test_intent_runtime.py
+      - name: Сквозной Intent → Artifact demo
+        run: python3 intent_runtime.py examples/intent_minimal.json --out intent-runtime-run.json
       - name: Неподвижная точка x* = T(x*)
         run: python3 lattice.py fixed_point_run.json
       - name: Operator Genesis на реальных находках флота
