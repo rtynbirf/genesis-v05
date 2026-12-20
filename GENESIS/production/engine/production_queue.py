@@ -282,7 +282,8 @@ class ProductionQueue:
             item.attempts += 1
             self.events.append("ITEM_STARTED", item_id, {"attempt": item.attempts})
 
-    def submit(self, item_id: str, evidence: Iterable[Evidence], worker_id: str | None = None) -> None:
+    def submit(self, item_id: str, evidence: Iterable[Evidence], worker_id: str | None = None,
+               expected_attempt: int | None = None) -> None:
         with self._claim_lock:
             item = self._item(item_id)
             if item.status != Status.IN_PROGRESS:
@@ -291,6 +292,10 @@ class ProductionQueue:
                 raise ValueError(f"{item_id} lease is owned by {item.claimed_by}; stale worker rejected")
             if worker_id is not None and item.claimed_by != worker_id:
                 raise ValueError(f"{item_id} is no longer leased to {worker_id}")
+            if item.claimed_by is not None and expected_attempt != item.attempts:
+                raise ValueError(f"{item_id} lease generation changed; stale attempt rejected")
+            if item.claimed_by is not None and expected_attempt != item.attempts:
+                raise ValueError(f"{item_id} lease generation changed; stale attempt rejected")
             supplied = list(evidence)
             if not supplied:
                 raise ValueError("at least one evidence record is required")
@@ -323,7 +328,8 @@ class ProductionQueue:
             self.events.append("ITEM_ACCEPTED", item_id, {"reviewer": reviewer})
             return self.refresh_ready()
 
-    def fail(self, item_id: str, reason: str, worker_id: str | None = None) -> Status:
+    def fail(self, item_id: str, reason: str, worker_id: str | None = None,
+             expected_attempt: int | None = None) -> Status:
         with self._claim_lock:
             item = self._item(item_id)
             if item.status != Status.IN_PROGRESS:
