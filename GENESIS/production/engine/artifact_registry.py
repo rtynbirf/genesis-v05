@@ -91,9 +91,9 @@ class ArtifactRegistry:
         return {
             "schema_version": 1,
             "versions": [
-                dict(version)
-                for artifact_id in sorted(self._versions)
-                for version in self._versions[artifact_id].values()
+                dict(event["payload"])
+                for event in self._events
+                if event["type"] == "ARTIFACT_VERSION_PUBLISHED"
             ],
             "events": [dict(event) for event in self._events],
         }
