@@ -83,6 +83,20 @@ class ConceptEvaluationTests(unittest.TestCase):
         d=sample(); del d["concept_variants_package"]["variants"][0]["logline"]
         d["concept_variants_package"]["variants_sha256"]=_canonical_sha({k:v for k,v in d["concept_variants_package"].items() if k!="variants_sha256"})
         self.assertIn("VARIANT_FIELDS",self.codes(d))
+
+    def test_upstream_package_missing_field(self):
+        d=sample(); del d["concept_variants_package"]["guardrails"]
+        d["concept_variants_package"]["variants_sha256"]=_canonical_sha({k:v for k,v in d["concept_variants_package"].items() if k!="variants_sha256"})
+        self.assertIn("UPSTREAM_FIELDS",self.codes(d))
+    def test_upstream_brief_missing_field(self):
+        d=sample(); del d["concept_variants_package"]["variant_brief"]["target_audience"]
+        d["concept_variants_package"]["variants_sha256"]=_canonical_sha({k:v for k,v in d["concept_variants_package"].items() if k!="variants_sha256"})
+        self.assertIn("UPSTREAM_BRIEF",self.codes(d))
+    def test_upstream_author_reviewer_must_differ(self):
+        d=sample(); d["concept_variants_package"]["independent_reviewer"]=d["concept_variants_package"]["author"]
+        d["concept_variants_package"]["variants_sha256"]=_canonical_sha({k:v for k,v in d["concept_variants_package"].items() if k!="variants_sha256"})
+        self.assertIn("UPSTREAM_REVIEWER",self.codes(d))
+
     def test_missing_assessment(self):
         d=sample(); d["assessments"].pop()
         self.assertIn("ASSESSMENT_COVERAGE",self.codes(d))
