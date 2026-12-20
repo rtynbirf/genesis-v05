@@ -29,6 +29,7 @@ INPUTS = [
     "GENESIS/engine/tests/test_product_gate_bridge.py",
     "GENESIS/engine/tests/test_product_gate_bridge_integration.py",
     "GENESIS/engine/tests/test_evidence_manifest.py",
+    "GENESIS/engine/scripts/__init__.py",
     "GENESIS/engine/scripts/build_evidence_manifest.py",
     "GENESIS/production/apo-chemu/PRODUCTION_PIPELINE.json",
     "GENESIS/production/apo-chemu/AGENT_WORK_RULES.json",
