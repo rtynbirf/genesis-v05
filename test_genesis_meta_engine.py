@@ -65,7 +65,7 @@ class MetaEngineTests(unittest.TestCase):
             validate_plan(bad, self.ops)
 
     def test_type_mismatch_is_not_selected(self):
-        ops = (Operation("wrong-type", "1", {}, {"source": "binary"}),)
+        ops = (Operation("wrong-type", "1", {}, {"source": "integer"}),)
         plan = ProcessGenerator(ops).generate(Goal({"source": "text"}))
         self.assertEqual(plan.missing_outputs, ("source",))
 
