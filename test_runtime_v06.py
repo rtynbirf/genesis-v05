@@ -244,5 +244,21 @@ class TestRuntimeV06(unittest.TestCase):
                 ArtifactRegistry(root)
 
 
+    def test_durable_registry_rejects_provenance_tampering(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            registry = ArtifactRegistry(root)
+            registry.publish("science_card", {"fact": "verified"}, "research")
+            state_path = root / "registry.json"
+            state = json.loads(state_path.read_text(encoding="utf-8"))
+            artifact = next(iter(state["artifacts"].values()))
+            artifact["producer"] = "forged-producer"
+            state_path.write_text(
+                json.dumps(state, ensure_ascii=False), encoding="utf-8"
+            )
+            with self.assertRaisesRegex(ValueError, "provenance integrity"):
+                ArtifactRegistry(root)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
