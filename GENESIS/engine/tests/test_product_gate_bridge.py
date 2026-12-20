@@ -85,7 +85,7 @@ class ProductGateBridgeTests(unittest.TestCase):
         gate_engine = FakeGateEngine(self.pipeline_path, self.pipeline, evidence_ok=evidence_ok)
         return ProductGateBridge(FakeRegistry(operation_status), gate_engine, self.rules_path)
 
-    def write_review(self, checklist=None):
+    def write_review(self, checklist=None, date="2026-12-20"):
         review_dir = self.root / "reviews"
         review_dir.mkdir(exist_ok=True)
         record = {
@@ -93,7 +93,7 @@ class ProductGateBridgeTests(unittest.TestCase):
             "gate": "G4",
             "reviewer_role": "science_editor",
             "verdict": "accepted",
-            "date": "2026-12-20",
+            "date": date,
             "checklist": checklist if checklist is not None else [{"item": "mix checked", "result": "pass"}],
             "findings": [],
         }
@@ -136,6 +136,12 @@ class ProductGateBridgeTests(unittest.TestCase):
         self.assertFalse(gate0["operations_aligned"])
         self.assertEqual(gate0["alignment"], "NOT_ALIGNED")
 
+    def test_impossible_calendar_date_invalidates_review(self):
+        self.write_review(date="2026-02-30")
+        report = self.bridge().inspect_product("apo-chemu-001")
+        gate4 = next(row for row in report["gates"] if row["gate"] == "G4")
+        self.assertEqual(gate4["review"]["status"], "INVALID")
+        self.assertEqual(gate4["acceptance_status"], "REVIEW_REQUIRED")
     def test_empty_review_checklist_is_invalid(self):
         self.write_review(checklist=[])
         report = self.bridge().inspect_product("apo-chemu-001")
