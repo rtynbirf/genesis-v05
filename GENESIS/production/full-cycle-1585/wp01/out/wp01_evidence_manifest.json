@@ -1,0 +1,20 @@
+{
+ "created": "2026-12-20",
+ "agent": "WP01 foreman-run",
+ "inputs": {
+  "data/evidence/ap/E01-outline-g05.md": "f1a926b79fff4bdf798d74f45a1c2fa3eb1b7e81dd0cfba9fa2e2e2ee426cdba",
+  "data/evidence/ap/E01-script-g06.md": "c2b918427894b68416b430a9ba080178d337f3028cbf8cc89bfa7138d93740a8",
+  "data/evidence/ap/G01_Gate_Report.md": "2c0b6584b8cb05d75baa680d51fd67a66b7da2dd147b2ce15aa476cbdd607975",
+  "data/evidence/ap/G02_Gate_Report.md": "0fcf12f4f857864abd194b9c32fc6169f1dfc094cdb075d113ede4f495d21a72",
+  "data/evidence/ap/bible_tables.json": "d4479963ea2272715a3cfffa2a74267aa26d68d8d4a1e1409468d7f0b57b0bd6",
+  "data/evidence/ap/e01_qa_check.py": "0053200d348dcd56885e4dcfe72fc69d0835ac496596511e3f23e54478f524f2",
+  "data/evidence/ap/registry.json": "b7cadd71584aa0a2bbc627e04f59326d91e7b57f85e24c62efbee5a9e055f222",
+  "data/wp01_algorithms_001_149.json": "0259b0fdcbe0f191f0a952afcf7b8b2e5e0875005f22adf80be1425348d08f68",
+  "data/wp01_qc_checklists_001_149.json": "4f0f1ce9a1186a3246551eacd0daeb481a0c9908548d9b9bac04a4730de8913a"
+ },
+ "outputs": {
+  "out/wp01_contracts_001_149.json": "825485da07d9472a8cf62fd8923118d76638e0c31d90b366707d94ae3e4967ca",
+  "out/wp01_e01_breakdown.json": "870e978ff3012823ab5a31511d338377e4acbe6ea1b511fc557dc75def8dd518",
+  "out/wp01_status_001_149.json": "18bd59a08bad4b6da1c1c9b82ead082c3305869201173a2ca2367a0dccb3570c"
+ }
+}

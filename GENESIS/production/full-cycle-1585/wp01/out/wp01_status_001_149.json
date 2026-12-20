@@ -1,0 +1,1203 @@
+{
+ "wp": "WP01 (stages 1–6, items 1–149)",
+ "date": "2026-12-20",
+ "agent": "PROORAB (foreman-run, repo rtynbirf/genesis-v05 branch agent/wp01-full-production)",
+ "statuses": {
+  "ACCEPTED": 98,
+  "TESTED": 51
+ },
+ "items": [
+  {
+   "source_number": 1,
+   "id": "OPS-0001",
+   "stage": 1,
+   "status": "ACCEPTED",
+   "gate": "G01",
+   "evidence": "registry.resolved_parameters + JR-0001..JR-0007 + G01 APPROVED 2026-12-19; ключ: episode_duration|season1_episodes"
+  },
+  {
+   "source_number": 2,
+   "id": "OPS-0002",
+   "stage": 1,
+   "status": "ACCEPTED",
+   "gate": "G01",
+   "evidence": "registry.resolved_parameters + JR-0001..JR-0007 + G01 APPROVED 2026-12-19; ключ: episode_duration"
+  },
+  {
+   "source_number": 3,
+   "id": "OPS-0003",
+   "stage": 1,
+   "status": "ACCEPTED",
+   "gate": "G01",
+   "evidence": "registry.resolved_parameters + JR-0001..JR-0007 + G01 APPROVED 2026-12-19; ключ: age"
+  },
+  {
+   "source_number": 4,
+   "id": "OPS-0004",
+   "stage": 1,
+   "status": "ACCEPTED",
+   "gate": "G01",
+   "evidence": "registry.resolved_parameters + JR-0001..JR-0007 + G01 APPROVED 2026-12-19; ключ: age"
+  },
+  {
+   "source_number": 5,
+   "id": "OPS-0005",
+   "stage": 1,
+   "status": "ACCEPTED",
+   "gate": "G01",
+   "evidence": "registry.resolved_parameters + JR-0001..JR-0007 + G01 APPROVED 2026-12-19; ключ: episode_duration|frame"
+  },
+  {
+   "source_number": 6,
+   "id": "OPS-0006",
+   "stage": 1,
+   "status": "ACCEPTED",
+   "gate": "G01",
+   "evidence": "registry.resolved_parameters + JR-0001..JR-0007 + G01 APPROVED 2026-12-19; ключ: episode_duration|frame"
+  },
+  {
+   "source_number": 7,
+   "id": "OPS-0007",
+   "stage": 1,
+   "status": "ACCEPTED",
+   "gate": "G01",
+   "evidence": "registry.resolved_parameters + JR-0001..JR-0007 + G01 APPROVED 2026-12-19"
+  },
+  {
+   "source_number": 8,
+   "id": "OPS-0008",
+   "stage": 1,
+   "status": "ACCEPTED",
+   "gate": "G01",
+   "evidence": "registry.resolved_parameters + JR-0001..JR-0007 + G01 APPROVED 2026-12-19"
+  },
+  {
+   "source_number": 9,
+   "id": "OPS-0009",
+   "stage": 1,
+   "status": "ACCEPTED",
+   "gate": "G01",
+   "evidence": "registry.resolved_parameters + JR-0001..JR-0007 + G01 APPROVED 2026-12-19"
+  },
+  {
+   "source_number": 10,
+   "id": "OPS-0010",
+   "stage": 1,
+   "status": "ACCEPTED",
+   "gate": "G01",
+   "evidence": "registry.resolved_parameters + JR-0001..JR-0007 + G01 APPROVED 2026-12-19"
+  },
+  {
+   "source_number": 11,
+   "id": "OPS-0011",
+   "stage": 1,
+   "status": "ACCEPTED",
+   "gate": "G01",
+   "evidence": "registry.resolved_parameters + JR-0001..JR-0007 + G01 APPROVED 2026-12-19"
+  },
+  {
+   "source_number": 12,
+   "id": "OPS-0012",
+   "stage": 1,
+   "status": "ACCEPTED",
+   "gate": "G01",
+   "evidence": "registry.resolved_parameters + JR-0001..JR-0007 + G01 APPROVED 2026-12-19; ключ: episode_duration"
+  },
+  {
+   "source_number": 13,
+   "id": "OPS-0013",
+   "stage": 1,
+   "status": "ACCEPTED",
+   "gate": "G01",
+   "evidence": "registry.resolved_parameters + JR-0001..JR-0007 + G01 APPROVED 2026-12-19; ключ: season1_episodes|gate_instances"
+  },
+  {
+   "source_number": 14,
+   "id": "OPS-0014",
+   "stage": 1,
+   "status": "ACCEPTED",
+   "gate": "G01",
+   "evidence": "registry.resolved_parameters + JR-0001..JR-0007 + G01 APPROVED 2026-12-19; ключ: frame|audio"
+  },
+  {
+   "source_number": 15,
+   "id": "OPS-0015",
+   "stage": 1,
+   "status": "ACCEPTED",
+   "gate": "G01",
+   "evidence": "registry.resolved_parameters + JR-0001..JR-0007 + G01 APPROVED 2026-12-19; ключ: profile AI-2D-SERIES"
+  },
+  {
+   "source_number": 16,
+   "id": "OPS-0016",
+   "stage": 1,
+   "status": "ACCEPTED",
+   "gate": "G01",
+   "evidence": "registry.resolved_parameters + JR-0001..JR-0007 + G01 APPROVED 2026-12-19; ключ: frame|pilot_weeks"
+  },
+  {
+   "source_number": 17,
+   "id": "OPS-0017",
+   "stage": 1,
+   "status": "ACCEPTED",
+   "gate": "G01",
+   "evidence": "registry.resolved_parameters + JR-0001..JR-0007 + G01 APPROVED 2026-12-19; ключ: pilot_weeks"
+  },
+  {
+   "source_number": 18,
+   "id": "OPS-0018",
+   "stage": 1,
+   "status": "ACCEPTED",
+   "gate": "G01",
+   "evidence": "registry.resolved_parameters + JR-0001..JR-0007 + G01 APPROVED 2026-12-19"
+  },
+  {
+   "source_number": 19,
+   "id": "OPS-0019",
+   "stage": 1,
+   "status": "ACCEPTED",
+   "gate": "G01",
+   "evidence": "registry.resolved_parameters + JR-0001..JR-0007 + G01 APPROVED 2026-12-19"
+  },
+  {
+   "source_number": 20,
+   "id": "OPS-0020",
+   "stage": 1,
+   "status": "ACCEPTED",
+   "gate": "G01",
+   "evidence": "registry.resolved_parameters + JR-0001..JR-0007 + G01 APPROVED 2026-12-19"
+  },
+  {
+   "source_number": 21,
+   "id": "OPS-0021",
+   "stage": 1,
+   "status": "ACCEPTED",
+   "gate": "G01",
+   "evidence": "registry.resolved_parameters + JR-0001..JR-0007 + G01 APPROVED 2026-12-19"
+  },
+  {
+   "source_number": 22,
+   "id": "OPS-0022",
+   "stage": 1,
+   "status": "ACCEPTED",
+   "gate": "G01",
+   "evidence": "registry.resolved_parameters + JR-0001..JR-0007 + G01 APPROVED 2026-12-19"
+  },
+  {
+   "source_number": 23,
+   "id": "OPS-0023",
+   "stage": 1,
+   "status": "ACCEPTED",
+   "gate": "G01",
+   "evidence": "registry.resolved_parameters + JR-0001..JR-0007 + G01 APPROVED 2026-12-19"
+  },
+  {
+   "source_number": 24,
+   "id": "OPS-0024",
+   "stage": 1,
+   "status": "ACCEPTED",
+   "gate": "G01",
+   "evidence": "registry.resolved_parameters + JR-0001..JR-0007 + G01 APPROVED 2026-12-19"
+  },
+  {
+   "source_number": 25,
+   "id": "OPS-0025",
+   "stage": 1,
+   "status": "ACCEPTED",
+   "gate": "G01",
+   "evidence": "registry.resolved_parameters + JR-0001..JR-0007 + G01 APPROVED 2026-12-19"
+  },
+  {
+   "source_number": 26,
+   "id": "OPS-0026",
+   "stage": 1,
+   "status": "ACCEPTED",
+   "gate": "G01",
+   "evidence": "registry.resolved_parameters + JR-0001..JR-0007 + G01 APPROVED 2026-12-19"
+  },
+  {
+   "source_number": 27,
+   "id": "OPS-0027",
+   "stage": 1,
+   "status": "ACCEPTED",
+   "gate": "G01",
+   "evidence": "registry.resolved_parameters + JR-0001..JR-0007 + G01 APPROVED 2026-12-19"
+  },
+  {
+   "source_number": 28,
+   "id": "OPS-0028",
+   "stage": 1,
+   "status": "ACCEPTED",
+   "gate": "G01",
+   "evidence": "registry.resolved_parameters + JR-0001..JR-0007 + G01 APPROVED 2026-12-19"
+  },
+  {
+   "source_number": 29,
+   "id": "OPS-0029",
+   "stage": 1,
+   "status": "ACCEPTED",
+   "gate": "G01",
+   "evidence": "registry.resolved_parameters + JR-0001..JR-0007 + G01 APPROVED 2026-12-19"
+  },
+  {
+   "source_number": 30,
+   "id": "OPS-0030",
+   "stage": 1,
+   "status": "ACCEPTED",
+   "gate": "G01",
+   "evidence": "registry.resolved_parameters + JR-0001..JR-0007 + G01 APPROVED 2026-12-19"
+  },
+  {
+   "source_number": 31,
+   "id": "OPS-0031",
+   "stage": 2,
+   "status": "ACCEPTED",
+   "gate": "—",
+   "evidence": "FACTS V1.0.0: 8 тем × ≥3 источника (24 источников, verified 2026-12-20)"
+  },
+  {
+   "source_number": 32,
+   "id": "OPS-0032",
+   "stage": 2,
+   "status": "ACCEPTED",
+   "gate": "—",
+   "evidence": "FACTS V1.0.0: 8 тем × ≥3 источника (24 источников, verified 2026-12-20)"
+  },
+  {
+   "source_number": 33,
+   "id": "OPS-0033",
+   "stage": 2,
+   "status": "ACCEPTED",
+   "gate": "—",
+   "evidence": "FACTS V1.0.0: 8 тем × ≥3 источника (24 источников, verified 2026-12-20)"
+  },
+  {
+   "source_number": 34,
+   "id": "OPS-0034",
+   "stage": 2,
+   "status": "ACCEPTED",
+   "gate": "—",
+   "evidence": "FACTS V1.0.0: 8 тем × ≥3 источника (24 источников, verified 2026-12-20)"
+  },
+  {
+   "source_number": 35,
+   "id": "OPS-0035",
+   "stage": 2,
+   "status": "ACCEPTED",
+   "gate": "—",
+   "evidence": "FACTS V1.0.0: 8 тем × ≥3 источника (24 источников, verified 2026-12-20)"
+  },
+  {
+   "source_number": 36,
+   "id": "OPS-0036",
+   "stage": 2,
+   "status": "ACCEPTED",
+   "gate": "—",
+   "evidence": "FACTS V1.0.0: 8 тем × ≥3 источника (24 источников, verified 2026-12-20)"
+  },
+  {
+   "source_number": 37,
+   "id": "OPS-0037",
+   "stage": 2,
+   "status": "ACCEPTED",
+   "gate": "—",
+   "evidence": "FACTS V1.0.0: 8 тем × ≥3 источника (24 источников, verified 2026-12-20)"
+  },
+  {
+   "source_number": 38,
+   "id": "OPS-0038",
+   "stage": 2,
+   "status": "ACCEPTED",
+   "gate": "—",
+   "evidence": "FACTS V1.0.0: 8 тем × ≥3 источника (24 источников, verified 2026-12-20)"
+  },
+  {
+   "source_number": 39,
+   "id": "OPS-0039",
+   "stage": 2,
+   "status": "ACCEPTED",
+   "gate": "—",
+   "evidence": "FACTS V1.0.0: 8 тем × ≥3 источника (24 источников, verified 2026-12-20)"
+  },
+  {
+   "source_number": 40,
+   "id": "OPS-0040",
+   "stage": 2,
+   "status": "ACCEPTED",
+   "gate": "—",
+   "evidence": "FACTS V1.0.0: 8 тем × ≥3 источника (24 источников, verified 2026-12-20)"
+  },
+  {
+   "source_number": 41,
+   "id": "OPS-0041",
+   "stage": 2,
+   "status": "ACCEPTED",
+   "gate": "—",
+   "evidence": "FACTS V1.0.0: 8 тем × ≥3 источника (24 источников, verified 2026-12-20)"
+  },
+  {
+   "source_number": 42,
+   "id": "OPS-0042",
+   "stage": 2,
+   "status": "ACCEPTED",
+   "gate": "—",
+   "evidence": "FACTS V1.0.0: 8 тем × ≥3 источника (24 источников, verified 2026-12-20)"
+  },
+  {
+   "source_number": 43,
+   "id": "OPS-0043",
+   "stage": 2,
+   "status": "ACCEPTED",
+   "gate": "—",
+   "evidence": "FACTS V1.0.0: 8 тем × ≥3 источника (24 источников, verified 2026-12-20)"
+  },
+  {
+   "source_number": 44,
+   "id": "OPS-0044",
+   "stage": 2,
+   "status": "ACCEPTED",
+   "gate": "—",
+   "evidence": "FACTS V1.0.0: 8 тем × ≥3 источника (24 источников, verified 2026-12-20)"
+  },
+  {
+   "source_number": 45,
+   "id": "OPS-0045",
+   "stage": 2,
+   "status": "ACCEPTED",
+   "gate": "—",
+   "evidence": "FACTS V1.0.0: 8 тем × ≥3 источника (24 источников, verified 2026-12-20)"
+  },
+  {
+   "source_number": 46,
+   "id": "OPS-0046",
+   "stage": 2,
+   "status": "ACCEPTED",
+   "gate": "—",
+   "evidence": "FACTS V1.0.0: 8 тем × ≥3 источника (24 источников, verified 2026-12-20)"
+  },
+  {
+   "source_number": 47,
+   "id": "OPS-0047",
+   "stage": 2,
+   "status": "ACCEPTED",
+   "gate": "—",
+   "evidence": "FACTS V1.0.0: 8 тем × ≥3 источника (24 источников, verified 2026-12-20)"
+  },
+  {
+   "source_number": 48,
+   "id": "OPS-0048",
+   "stage": 2,
+   "status": "ACCEPTED",
+   "gate": "—",
+   "evidence": "FACTS V1.0.0: 8 тем × ≥3 источника (24 источников, verified 2026-12-20)"
+  },
+  {
+   "source_number": 49,
+   "id": "OPS-0049",
+   "stage": 2,
+   "status": "ACCEPTED",
+   "gate": "—",
+   "evidence": "FACTS V1.0.0: 8 тем × ≥3 источника (24 источников, verified 2026-12-20)"
+  },
+  {
+   "source_number": 50,
+   "id": "OPS-0050",
+   "stage": 2,
+   "status": "ACCEPTED",
+   "gate": "—",
+   "evidence": "FACTS V1.0.0: 8 тем × ≥3 источника (24 источников, verified 2026-12-20)"
+  },
+  {
+   "source_number": 51,
+   "id": "OPS-0051",
+   "stage": 3,
+   "status": "ACCEPTED",
+   "gate": "—",
+   "evidence": "AP/CON-LOG#V1.0.0 APPROVED (G01, критерий 7: логлайн ≤ 50 слов, 5:30 ± 0:20, 4–8 согласованы)"
+  },
+  {
+   "source_number": 52,
+   "id": "OPS-0052",
+   "stage": 3,
+   "status": "ACCEPTED",
+   "gate": "—",
+   "evidence": "AP/CON-LOG#V1.0.0 APPROVED (G01, критерий 7: логлайн ≤ 50 слов, 5:30 ± 0:20, 4–8 согласованы)"
+  },
+  {
+   "source_number": 53,
+   "id": "OPS-0053",
+   "stage": 3,
+   "status": "ACCEPTED",
+   "gate": "—",
+   "evidence": "AP/CON-LOG#V1.0.0 APPROVED (G01, критерий 7: логлайн ≤ 50 слов, 5:30 ± 0:20, 4–8 согласованы)"
+  },
+  {
+   "source_number": 54,
+   "id": "OPS-0054",
+   "stage": 3,
+   "status": "ACCEPTED",
+   "gate": "—",
+   "evidence": "AP/CON-LOG#V1.0.0 APPROVED (G01, критерий 7: логлайн ≤ 50 слов, 5:30 ± 0:20, 4–8 согласованы)"
+  },
+  {
+   "source_number": 55,
+   "id": "OPS-0055",
+   "stage": 3,
+   "status": "ACCEPTED",
+   "gate": "—",
+   "evidence": "AP/CON-LOG#V1.0.0 APPROVED (G01, критерий 7: логлайн ≤ 50 слов, 5:30 ± 0:20, 4–8 согласованы)"
+  },
+  {
+   "source_number": 56,
+   "id": "OPS-0056",
+   "stage": 3,
+   "status": "ACCEPTED",
+   "gate": "—",
+   "evidence": "AP/CON-LOG#V1.0.0 APPROVED (G01, критерий 7: логлайн ≤ 50 слов, 5:30 ± 0:20, 4–8 согласованы)"
+  },
+  {
+   "source_number": 57,
+   "id": "OPS-0057",
+   "stage": 3,
+   "status": "ACCEPTED",
+   "gate": "—",
+   "evidence": "AP/CON-LOG#V1.0.0 APPROVED (G01, критерий 7: логлайн ≤ 50 слов, 5:30 ± 0:20, 4–8 согласованы)"
+  },
+  {
+   "source_number": 58,
+   "id": "OPS-0058",
+   "stage": 3,
+   "status": "ACCEPTED",
+   "gate": "—",
+   "evidence": "AP/CON-LOG#V1.0.0 APPROVED (G01, критерий 7: логлайн ≤ 50 слов, 5:30 ± 0:20, 4–8 согласованы)"
+  },
+  {
+   "source_number": 59,
+   "id": "OPS-0059",
+   "stage": 3,
+   "status": "ACCEPTED",
+   "gate": "—",
+   "evidence": "AP/CON-LOG#V1.0.0 APPROVED (G01, критерий 7: логлайн ≤ 50 слов, 5:30 ± 0:20, 4–8 согласованы)"
+  },
+  {
+   "source_number": 60,
+   "id": "OPS-0060",
+   "stage": 3,
+   "status": "ACCEPTED",
+   "gate": "—",
+   "evidence": "AP/CON-LOG#V1.0.0 APPROVED (G01, критерий 7: логлайн ≤ 50 слов, 5:30 ± 0:20, 4–8 согласованы)"
+  },
+  {
+   "source_number": 61,
+   "id": "OPS-0061",
+   "stage": 3,
+   "status": "ACCEPTED",
+   "gate": "—",
+   "evidence": "AP/CON-LOG#V1.0.0 APPROVED (G01, критерий 7: логлайн ≤ 50 слов, 5:30 ± 0:20, 4–8 согласованы)"
+  },
+  {
+   "source_number": 62,
+   "id": "OPS-0062",
+   "stage": 3,
+   "status": "ACCEPTED",
+   "gate": "—",
+   "evidence": "AP/CON-LOG#V1.0.0 APPROVED (G01, критерий 7: логлайн ≤ 50 слов, 5:30 ± 0:20, 4–8 согласованы)"
+  },
+  {
+   "source_number": 63,
+   "id": "OPS-0063",
+   "stage": 3,
+   "status": "ACCEPTED",
+   "gate": "—",
+   "evidence": "AP/CON-LOG#V1.0.0 APPROVED (G01, критерий 7: логлайн ≤ 50 слов, 5:30 ± 0:20, 4–8 согласованы)"
+  },
+  {
+   "source_number": 64,
+   "id": "OPS-0064",
+   "stage": 3,
+   "status": "ACCEPTED",
+   "gate": "—",
+   "evidence": "AP/CON-LOG#V1.0.0 APPROVED (G01, критерий 7: логлайн ≤ 50 слов, 5:30 ± 0:20, 4–8 согласованы)"
+  },
+  {
+   "source_number": 65,
+   "id": "OPS-0065",
+   "stage": 3,
+   "status": "ACCEPTED",
+   "gate": "—",
+   "evidence": "AP/CON-LOG#V1.0.0 APPROVED (G01, критерий 7: логлайн ≤ 50 слов, 5:30 ± 0:20, 4–8 согласованы)"
+  },
+  {
+   "source_number": 66,
+   "id": "OPS-0066",
+   "stage": 3,
+   "status": "ACCEPTED",
+   "gate": "—",
+   "evidence": "AP/CON-LOG#V1.0.0 APPROVED (G01, критерий 7: логлайн ≤ 50 слов, 5:30 ± 0:20, 4–8 согласованы)"
+  },
+  {
+   "source_number": 67,
+   "id": "OPS-0067",
+   "stage": 3,
+   "status": "ACCEPTED",
+   "gate": "—",
+   "evidence": "AP/CON-LOG#V1.0.0 APPROVED (G01, критерий 7: логлайн ≤ 50 слов, 5:30 ± 0:20, 4–8 согласованы)"
+  },
+  {
+   "source_number": 68,
+   "id": "OPS-0068",
+   "stage": 3,
+   "status": "ACCEPTED",
+   "gate": "—",
+   "evidence": "AP/CON-LOG#V1.0.0 APPROVED (G01, критерий 7: логлайн ≤ 50 слов, 5:30 ± 0:20, 4–8 согласованы)"
+  },
+  {
+   "source_number": 69,
+   "id": "OPS-0069",
+   "stage": 3,
+   "status": "ACCEPTED",
+   "gate": "—",
+   "evidence": "AP/CON-LOG#V1.0.0 APPROVED (G01, критерий 7: логлайн ≤ 50 слов, 5:30 ± 0:20, 4–8 согласованы)"
+  },
+  {
+   "source_number": 70,
+   "id": "OPS-0070",
+   "stage": 4,
+   "status": "ACCEPTED",
+   "gate": "G02",
+   "evidence": "BIB-SER#V1.0.0 LOCKED (G02 8/8): блоков 6, правил 6, карточек героев 2, гэгов 5"
+  },
+  {
+   "source_number": 71,
+   "id": "OPS-0071",
+   "stage": 4,
+   "status": "ACCEPTED",
+   "gate": "G02",
+   "evidence": "BIB-SER#V1.0.0 LOCKED (G02 8/8): блоков 6, правил 6, карточек героев 2, гэгов 5"
+  },
+  {
+   "source_number": 72,
+   "id": "OPS-0072",
+   "stage": 4,
+   "status": "ACCEPTED",
+   "gate": "G02",
+   "evidence": "BIB-SER#V1.0.0 LOCKED (G02 8/8): блоков 6, правил 6, карточек героев 2, гэгов 5"
+  },
+  {
+   "source_number": 73,
+   "id": "OPS-0073",
+   "stage": 4,
+   "status": "ACCEPTED",
+   "gate": "G02",
+   "evidence": "BIB-SER#V1.0.0 LOCKED (G02 8/8): блоков 6, правил 6, карточек героев 2, гэгов 5"
+  },
+  {
+   "source_number": 74,
+   "id": "OPS-0074",
+   "stage": 4,
+   "status": "ACCEPTED",
+   "gate": "G02",
+   "evidence": "BIB-SER#V1.0.0 LOCKED (G02 8/8): блоков 6, правил 6, карточек героев 2, гэгов 5"
+  },
+  {
+   "source_number": 75,
+   "id": "OPS-0075",
+   "stage": 4,
+   "status": "ACCEPTED",
+   "gate": "G02",
+   "evidence": "BIB-SER#V1.0.0 LOCKED (G02 8/8): блоков 6, правил 6, карточек героев 2, гэгов 5"
+  },
+  {
+   "source_number": 76,
+   "id": "OPS-0076",
+   "stage": 4,
+   "status": "ACCEPTED",
+   "gate": "G02",
+   "evidence": "BIB-SER#V1.0.0 LOCKED (G02 8/8): блоков 6, правил 6, карточек героев 2, гэгов 5"
+  },
+  {
+   "source_number": 77,
+   "id": "OPS-0077",
+   "stage": 4,
+   "status": "ACCEPTED",
+   "gate": "G02",
+   "evidence": "BIB-SER#V1.0.0 LOCKED (G02 8/8): блоков 6, правил 6, карточек героев 2, гэгов 5"
+  },
+  {
+   "source_number": 78,
+   "id": "OPS-0078",
+   "stage": 4,
+   "status": "ACCEPTED",
+   "gate": "G02",
+   "evidence": "BIB-SER#V1.0.0 LOCKED (G02 8/8): блоков 6, правил 6, карточек героев 2, гэгов 5"
+  },
+  {
+   "source_number": 79,
+   "id": "OPS-0079",
+   "stage": 4,
+   "status": "ACCEPTED",
+   "gate": "G02",
+   "evidence": "BIB-SER#V1.0.0 LOCKED (G02 8/8): блоков 6, правил 6, карточек героев 2, гэгов 5"
+  },
+  {
+   "source_number": 80,
+   "id": "OPS-0080",
+   "stage": 4,
+   "status": "ACCEPTED",
+   "gate": "G02",
+   "evidence": "BIB-SER#V1.0.0 LOCKED (G02 8/8): блоков 6, правил 6, карточек героев 2, гэгов 5"
+  },
+  {
+   "source_number": 81,
+   "id": "OPS-0081",
+   "stage": 4,
+   "status": "ACCEPTED",
+   "gate": "G02",
+   "evidence": "BIB-SER#V1.0.0 LOCKED (G02 8/8): блоков 6, правил 6, карточек героев 2, гэгов 5"
+  },
+  {
+   "source_number": 82,
+   "id": "OPS-0082",
+   "stage": 4,
+   "status": "ACCEPTED",
+   "gate": "G02",
+   "evidence": "BIB-SER#V1.0.0 LOCKED (G02 8/8): блоков 6, правил 6, карточек героев 2, гэгов 5"
+  },
+  {
+   "source_number": 83,
+   "id": "OPS-0083",
+   "stage": 4,
+   "status": "ACCEPTED",
+   "gate": "G02",
+   "evidence": "BIB-SER#V1.0.0 LOCKED (G02 8/8): блоков 6, правил 6, карточек героев 2, гэгов 5"
+  },
+  {
+   "source_number": 84,
+   "id": "OPS-0084",
+   "stage": 4,
+   "status": "ACCEPTED",
+   "gate": "G02",
+   "evidence": "BIB-SER#V1.0.0 LOCKED (G02 8/8): блоков 6, правил 6, карточек героев 2, гэгов 5"
+  },
+  {
+   "source_number": 85,
+   "id": "OPS-0085",
+   "stage": 4,
+   "status": "ACCEPTED",
+   "gate": "G02",
+   "evidence": "BIB-SER#V1.0.0 LOCKED (G02 8/8): блоков 6, правил 6, карточек героев 2, гэгов 5"
+  },
+  {
+   "source_number": 86,
+   "id": "OPS-0086",
+   "stage": 4,
+   "status": "ACCEPTED",
+   "gate": "G02",
+   "evidence": "BIB-SER#V1.0.0 LOCKED (G02 8/8): блоков 6, правил 6, карточек героев 2, гэгов 5"
+  },
+  {
+   "source_number": 87,
+   "id": "OPS-0087",
+   "stage": 4,
+   "status": "ACCEPTED",
+   "gate": "G02",
+   "evidence": "BIB-SER#V1.0.0 LOCKED (G02 8/8): блоков 6, правил 6, карточек героев 2, гэгов 5"
+  },
+  {
+   "source_number": 88,
+   "id": "OPS-0088",
+   "stage": 4,
+   "status": "ACCEPTED",
+   "gate": "G02",
+   "evidence": "BIB-SER#V1.0.0 LOCKED (G02 8/8): блоков 6, правил 6, карточек героев 2, гэгов 5"
+  },
+  {
+   "source_number": 89,
+   "id": "OPS-0089",
+   "stage": 4,
+   "status": "ACCEPTED",
+   "gate": "G02",
+   "evidence": "BIB-SER#V1.0.0 LOCKED (G02 8/8): блоков 6, правил 6, карточек героев 2, гэгов 5"
+  },
+  {
+   "source_number": 90,
+   "id": "OPS-0090",
+   "stage": 4,
+   "status": "ACCEPTED",
+   "gate": "G02",
+   "evidence": "BIB-SER#V1.0.0 LOCKED (G02 8/8): блоков 6, правил 6, карточек героев 2, гэгов 5"
+  },
+  {
+   "source_number": 91,
+   "id": "OPS-0091",
+   "stage": 4,
+   "status": "ACCEPTED",
+   "gate": "G02",
+   "evidence": "BIB-SER#V1.0.0 LOCKED (G02 8/8): блоков 6, правил 6, карточек героев 2, гэгов 5"
+  },
+  {
+   "source_number": 92,
+   "id": "OPS-0092",
+   "stage": 4,
+   "status": "ACCEPTED",
+   "gate": "G02",
+   "evidence": "BIB-SER#V1.0.0 LOCKED (G02 8/8): блоков 6, правил 6, карточек героев 2, гэгов 5"
+  },
+  {
+   "source_number": 93,
+   "id": "OPS-0093",
+   "stage": 4,
+   "status": "ACCEPTED",
+   "gate": "G02",
+   "evidence": "BIB-SER#V1.0.0 LOCKED (G02 8/8): блоков 6, правил 6, карточек героев 2, гэгов 5"
+  },
+  {
+   "source_number": 94,
+   "id": "OPS-0094",
+   "stage": 4,
+   "status": "ACCEPTED",
+   "gate": "G02",
+   "evidence": "BIB-SER#V1.0.0 LOCKED (G02 8/8): блоков 6, правил 6, карточек героев 2, гэгов 5"
+  },
+  {
+   "source_number": 95,
+   "id": "OPS-0095",
+   "stage": 4,
+   "status": "ACCEPTED",
+   "gate": "G02",
+   "evidence": "BIB-SER#V1.0.0 LOCKED (G02 8/8): блоков 6, правил 6, карточек героев 2, гэгов 5"
+  },
+  {
+   "source_number": 96,
+   "id": "OPS-0096",
+   "stage": 4,
+   "status": "ACCEPTED",
+   "gate": "G02",
+   "evidence": "BIB-SER#V1.0.0 LOCKED (G02 8/8): блоков 6, правил 6, карточек героев 2, гэгов 5"
+  },
+  {
+   "source_number": 97,
+   "id": "OPS-0097",
+   "stage": 4,
+   "status": "ACCEPTED",
+   "gate": "G02",
+   "evidence": "BIB-SER#V1.0.0 LOCKED (G02 8/8): блоков 6, правил 6, карточек героев 2, гэгов 5"
+  },
+  {
+   "source_number": 98,
+   "id": "OPS-0098",
+   "stage": 4,
+   "status": "ACCEPTED",
+   "gate": "G02",
+   "evidence": "BIB-SER#V1.0.0 LOCKED (G02 8/8): блоков 6, правил 6, карточек героев 2, гэгов 5"
+  },
+  {
+   "source_number": 99,
+   "id": "OPS-0099",
+   "stage": 5,
+   "status": "TESTED",
+   "gate": "G02",
+   "evidence": "SCR-STD#V1.0.0 LOCKED (G02, критерий 5: 27/27) + E01-SCRIPT#V0.5: 751 слов, приёмка e01_qa_check.py 13/13 PASS"
+  },
+  {
+   "source_number": 100,
+   "id": "OPS-0100",
+   "stage": 5,
+   "status": "TESTED",
+   "gate": "G02",
+   "evidence": "SCR-STD#V1.0.0 LOCKED (G02, критерий 5: 27/27) + E01-SCRIPT#V0.5: 751 слов, приёмка e01_qa_check.py 13/13 PASS"
+  },
+  {
+   "source_number": 101,
+   "id": "OPS-0101",
+   "stage": 5,
+   "status": "TESTED",
+   "gate": "G02",
+   "evidence": "SCR-STD#V1.0.0 LOCKED (G02, критерий 5: 27/27) + E01-SCRIPT#V0.5: 751 слов, приёмка e01_qa_check.py 13/13 PASS"
+  },
+  {
+   "source_number": 102,
+   "id": "OPS-0102",
+   "stage": 5,
+   "status": "TESTED",
+   "gate": "G02",
+   "evidence": "SCR-STD#V1.0.0 LOCKED (G02, критерий 5: 27/27) + E01-SCRIPT#V0.5: 751 слов, приёмка e01_qa_check.py 13/13 PASS"
+  },
+  {
+   "source_number": 103,
+   "id": "OPS-0103",
+   "stage": 5,
+   "status": "TESTED",
+   "gate": "G02",
+   "evidence": "SCR-STD#V1.0.0 LOCKED (G02, критерий 5: 27/27) + E01-SCRIPT#V0.5: 751 слов, приёмка e01_qa_check.py 13/13 PASS"
+  },
+  {
+   "source_number": 104,
+   "id": "OPS-0104",
+   "stage": 5,
+   "status": "TESTED",
+   "gate": "G02",
+   "evidence": "SCR-STD#V1.0.0 LOCKED (G02, критерий 5: 27/27) + E01-SCRIPT#V0.5: 751 слов, приёмка e01_qa_check.py 13/13 PASS"
+  },
+  {
+   "source_number": 105,
+   "id": "OPS-0105",
+   "stage": 5,
+   "status": "TESTED",
+   "gate": "G02",
+   "evidence": "SCR-STD#V1.0.0 LOCKED (G02, критерий 5: 27/27) + E01-SCRIPT#V0.5: 751 слов, приёмка e01_qa_check.py 13/13 PASS"
+  },
+  {
+   "source_number": 106,
+   "id": "OPS-0106",
+   "stage": 5,
+   "status": "TESTED",
+   "gate": "G02",
+   "evidence": "SCR-STD#V1.0.0 LOCKED (G02, критерий 5: 27/27) + E01-SCRIPT#V0.5: 751 слов, приёмка e01_qa_check.py 13/13 PASS"
+  },
+  {
+   "source_number": 107,
+   "id": "OPS-0107",
+   "stage": 5,
+   "status": "TESTED",
+   "gate": "G02",
+   "evidence": "SCR-STD#V1.0.0 LOCKED (G02, критерий 5: 27/27) + E01-SCRIPT#V0.5: 751 слов, приёмка e01_qa_check.py 13/13 PASS"
+  },
+  {
+   "source_number": 108,
+   "id": "OPS-0108",
+   "stage": 5,
+   "status": "TESTED",
+   "gate": "G02",
+   "evidence": "SCR-STD#V1.0.0 LOCKED (G02, критерий 5: 27/27) + E01-SCRIPT#V0.5: 751 слов, приёмка e01_qa_check.py 13/13 PASS"
+  },
+  {
+   "source_number": 109,
+   "id": "OPS-0109",
+   "stage": 5,
+   "status": "TESTED",
+   "gate": "G02",
+   "evidence": "SCR-STD#V1.0.0 LOCKED (G02, критерий 5: 27/27) + E01-SCRIPT#V0.5: 751 слов, приёмка e01_qa_check.py 13/13 PASS"
+  },
+  {
+   "source_number": 110,
+   "id": "OPS-0110",
+   "stage": 5,
+   "status": "TESTED",
+   "gate": "G02",
+   "evidence": "SCR-STD#V1.0.0 LOCKED (G02, критерий 5: 27/27) + E01-SCRIPT#V0.5: 751 слов, приёмка e01_qa_check.py 13/13 PASS"
+  },
+  {
+   "source_number": 111,
+   "id": "OPS-0111",
+   "stage": 5,
+   "status": "TESTED",
+   "gate": "G02",
+   "evidence": "SCR-STD#V1.0.0 LOCKED (G02, критерий 5: 27/27) + E01-SCRIPT#V0.5: 751 слов, приёмка e01_qa_check.py 13/13 PASS"
+  },
+  {
+   "source_number": 112,
+   "id": "OPS-0112",
+   "stage": 5,
+   "status": "TESTED",
+   "gate": "G02",
+   "evidence": "SCR-STD#V1.0.0 LOCKED (G02, критерий 5: 27/27) + E01-SCRIPT#V0.5: 751 слов, приёмка e01_qa_check.py 13/13 PASS"
+  },
+  {
+   "source_number": 113,
+   "id": "OPS-0113",
+   "stage": 5,
+   "status": "TESTED",
+   "gate": "G02",
+   "evidence": "SCR-STD#V1.0.0 LOCKED (G02, критерий 5: 27/27) + E01-SCRIPT#V0.5: 751 слов, приёмка e01_qa_check.py 13/13 PASS"
+  },
+  {
+   "source_number": 114,
+   "id": "OPS-0114",
+   "stage": 5,
+   "status": "TESTED",
+   "gate": "G02",
+   "evidence": "SCR-STD#V1.0.0 LOCKED (G02, критерий 5: 27/27) + E01-SCRIPT#V0.5: 751 слов, приёмка e01_qa_check.py 13/13 PASS"
+  },
+  {
+   "source_number": 115,
+   "id": "OPS-0115",
+   "stage": 5,
+   "status": "TESTED",
+   "gate": "G02",
+   "evidence": "SCR-STD#V1.0.0 LOCKED (G02, критерий 5: 27/27) + E01-SCRIPT#V0.5: 751 слов, приёмка e01_qa_check.py 13/13 PASS"
+  },
+  {
+   "source_number": 116,
+   "id": "OPS-0116",
+   "stage": 5,
+   "status": "TESTED",
+   "gate": "G02",
+   "evidence": "SCR-STD#V1.0.0 LOCKED (G02, критерий 5: 27/27) + E01-SCRIPT#V0.5: 751 слов, приёмка e01_qa_check.py 13/13 PASS"
+  },
+  {
+   "source_number": 117,
+   "id": "OPS-0117",
+   "stage": 5,
+   "status": "TESTED",
+   "gate": "G02",
+   "evidence": "SCR-STD#V1.0.0 LOCKED (G02, критерий 5: 27/27) + E01-SCRIPT#V0.5: 751 слов, приёмка e01_qa_check.py 13/13 PASS"
+  },
+  {
+   "source_number": 118,
+   "id": "OPS-0118",
+   "stage": 5,
+   "status": "TESTED",
+   "gate": "G02",
+   "evidence": "SCR-STD#V1.0.0 LOCKED (G02, критерий 5: 27/27) + E01-SCRIPT#V0.5: 751 слов, приёмка e01_qa_check.py 13/13 PASS"
+  },
+  {
+   "source_number": 119,
+   "id": "OPS-0119",
+   "stage": 5,
+   "status": "TESTED",
+   "gate": "G02",
+   "evidence": "SCR-STD#V1.0.0 LOCKED (G02, критерий 5: 27/27) + E01-SCRIPT#V0.5: 751 слов, приёмка e01_qa_check.py 13/13 PASS"
+  },
+  {
+   "source_number": 120,
+   "id": "OPS-0120",
+   "stage": 5,
+   "status": "TESTED",
+   "gate": "G02",
+   "evidence": "SCR-STD#V1.0.0 LOCKED (G02, критерий 5: 27/27) + E01-SCRIPT#V0.5: 751 слов, приёмка e01_qa_check.py 13/13 PASS"
+  },
+  {
+   "source_number": 121,
+   "id": "OPS-0121",
+   "stage": 5,
+   "status": "TESTED",
+   "gate": "G02",
+   "evidence": "SCR-STD#V1.0.0 LOCKED (G02, критерий 5: 27/27) + E01-SCRIPT#V0.5: 751 слов, приёмка e01_qa_check.py 13/13 PASS"
+  },
+  {
+   "source_number": 122,
+   "id": "OPS-0122",
+   "stage": 5,
+   "status": "TESTED",
+   "gate": "G02",
+   "evidence": "SCR-STD#V1.0.0 LOCKED (G02, критерий 5: 27/27) + E01-SCRIPT#V0.5: 751 слов, приёмка e01_qa_check.py 13/13 PASS"
+  },
+  {
+   "source_number": 123,
+   "id": "OPS-0123",
+   "stage": 5,
+   "status": "TESTED",
+   "gate": "G02",
+   "evidence": "SCR-STD#V1.0.0 LOCKED (G02, критерий 5: 27/27) + E01-SCRIPT#V0.5: 751 слов, приёмка e01_qa_check.py 13/13 PASS"
+  },
+  {
+   "source_number": 124,
+   "id": "OPS-0124",
+   "stage": 5,
+   "status": "TESTED",
+   "gate": "G02",
+   "evidence": "SCR-STD#V1.0.0 LOCKED (G02, критерий 5: 27/27) + E01-SCRIPT#V0.5: 751 слов, приёмка e01_qa_check.py 13/13 PASS"
+  },
+  {
+   "source_number": 125,
+   "id": "OPS-0125",
+   "stage": 5,
+   "status": "TESTED",
+   "gate": "G02",
+   "evidence": "SCR-STD#V1.0.0 LOCKED (G02, критерий 5: 27/27) + E01-SCRIPT#V0.5: 751 слов, приёмка e01_qa_check.py 13/13 PASS"
+  },
+  {
+   "source_number": 126,
+   "id": "OPS-0126",
+   "stage": 6,
+   "status": "TESTED",
+   "gate": "—",
+   "evidence": "разбор Э01: 8 сцен, 15 планов, 330 с, локаций 5, реквизита 13, очередь 11 шагов"
+  },
+  {
+   "source_number": 127,
+   "id": "OPS-0127",
+   "stage": 6,
+   "status": "TESTED",
+   "gate": "—",
+   "evidence": "разбор Э01: 8 сцен, 15 планов, 330 с, локаций 5, реквизита 13, очередь 11 шагов"
+  },
+  {
+   "source_number": 128,
+   "id": "OPS-0128",
+   "stage": 6,
+   "status": "TESTED",
+   "gate": "—",
+   "evidence": "разбор Э01: 8 сцен, 15 планов, 330 с, локаций 5, реквизита 13, очередь 11 шагов"
+  },
+  {
+   "source_number": 129,
+   "id": "OPS-0129",
+   "stage": 6,
+   "status": "TESTED",
+   "gate": "—",
+   "evidence": "разбор Э01: 8 сцен, 15 планов, 330 с, локаций 5, реквизита 13, очередь 11 шагов"
+  },
+  {
+   "source_number": 130,
+   "id": "OPS-0130",
+   "stage": 6,
+   "status": "TESTED",
+   "gate": "—",
+   "evidence": "разбор Э01: 8 сцен, 15 планов, 330 с, локаций 5, реквизита 13, очередь 11 шагов"
+  },
+  {
+   "source_number": 131,
+   "id": "OPS-0131",
+   "stage": 6,
+   "status": "TESTED",
+   "gate": "—",
+   "evidence": "разбор Э01: 8 сцен, 15 планов, 330 с, локаций 5, реквизита 13, очередь 11 шагов"
+  },
+  {
+   "source_number": 132,
+   "id": "OPS-0132",
+   "stage": 6,
+   "status": "TESTED",
+   "gate": "—",
+   "evidence": "разбор Э01: 8 сцен, 15 планов, 330 с, локаций 5, реквизита 13, очередь 11 шагов"
+  },
+  {
+   "source_number": 133,
+   "id": "OPS-0133",
+   "stage": 6,
+   "status": "TESTED",
+   "gate": "—",
+   "evidence": "разбор Э01: 8 сцен, 15 планов, 330 с, локаций 5, реквизита 13, очередь 11 шагов"
+  },
+  {
+   "source_number": 134,
+   "id": "OPS-0134",
+   "stage": 6,
+   "status": "TESTED",
+   "gate": "—",
+   "evidence": "разбор Э01: 8 сцен, 15 планов, 330 с, локаций 5, реквизита 13, очередь 11 шагов"
+  },
+  {
+   "source_number": 135,
+   "id": "OPS-0135",
+   "stage": 6,
+   "status": "TESTED",
+   "gate": "—",
+   "evidence": "разбор Э01: 8 сцен, 15 планов, 330 с, локаций 5, реквизита 13, очередь 11 шагов"
+  },
+  {
+   "source_number": 136,
+   "id": "OPS-0136",
+   "stage": 6,
+   "status": "TESTED",
+   "gate": "—",
+   "evidence": "разбор Э01: 8 сцен, 15 планов, 330 с, локаций 5, реквизита 13, очередь 11 шагов"
+  },
+  {
+   "source_number": 137,
+   "id": "OPS-0137",
+   "stage": 6,
+   "status": "TESTED",
+   "gate": "—",
+   "evidence": "разбор Э01: 8 сцен, 15 планов, 330 с, локаций 5, реквизита 13, очередь 11 шагов"
+  },
+  {
+   "source_number": 138,
+   "id": "OPS-0138",
+   "stage": 6,
+   "status": "TESTED",
+   "gate": "—",
+   "evidence": "разбор Э01: 8 сцен, 15 планов, 330 с, локаций 5, реквизита 13, очередь 11 шагов"
+  },
+  {
+   "source_number": 139,
+   "id": "OPS-0139",
+   "stage": 6,
+   "status": "TESTED",
+   "gate": "—",
+   "evidence": "разбор Э01: 8 сцен, 15 планов, 330 с, локаций 5, реквизита 13, очередь 11 шагов"
+  },
+  {
+   "source_number": 140,
+   "id": "OPS-0140",
+   "stage": 6,
+   "status": "TESTED",
+   "gate": "—",
+   "evidence": "разбор Э01: 8 сцен, 15 планов, 330 с, локаций 5, реквизита 13, очередь 11 шагов"
+  },
+  {
+   "source_number": 141,
+   "id": "OPS-0141",
+   "stage": 6,
+   "status": "TESTED",
+   "gate": "—",
+   "evidence": "разбор Э01: 8 сцен, 15 планов, 330 с, локаций 5, реквизита 13, очередь 11 шагов"
+  },
+  {
+   "source_number": 142,
+   "id": "OPS-0142",
+   "stage": 6,
+   "status": "TESTED",
+   "gate": "—",
+   "evidence": "разбор Э01: 8 сцен, 15 планов, 330 с, локаций 5, реквизита 13, очередь 11 шагов"
+  },
+  {
+   "source_number": 143,
+   "id": "OPS-0143",
+   "stage": 6,
+   "status": "TESTED",
+   "gate": "—",
+   "evidence": "разбор Э01: 8 сцен, 15 планов, 330 с, локаций 5, реквизита 13, очередь 11 шагов"
+  },
+  {
+   "source_number": 144,
+   "id": "OPS-0144",
+   "stage": 6,
+   "status": "TESTED",
+   "gate": "—",
+   "evidence": "разбор Э01: 8 сцен, 15 планов, 330 с, локаций 5, реквизита 13, очередь 11 шагов"
+  },
+  {
+   "source_number": 145,
+   "id": "OPS-0145",
+   "stage": 6,
+   "status": "TESTED",
+   "gate": "—",
+   "evidence": "разбор Э01: 8 сцен, 15 планов, 330 с, локаций 5, реквизита 13, очередь 11 шагов"
+  },
+  {
+   "source_number": 146,
+   "id": "OPS-0146",
+   "stage": 6,
+   "status": "TESTED",
+   "gate": "—",
+   "evidence": "разбор Э01: 8 сцен, 15 планов, 330 с, локаций 5, реквизита 13, очередь 11 шагов"
+  },
+  {
+   "source_number": 147,
+   "id": "OPS-0147",
+   "stage": 6,
+   "status": "TESTED",
+   "gate": "—",
+   "evidence": "разбор Э01: 8 сцен, 15 планов, 330 с, локаций 5, реквизита 13, очередь 11 шагов"
+  },
+  {
+   "source_number": 148,
+   "id": "OPS-0148",
+   "stage": 6,
+   "status": "TESTED",
+   "gate": "—",
+   "evidence": "разбор Э01: 8 сцен, 15 планов, 330 с, локаций 5, реквизита 13, очередь 11 шагов"
+  },
+  {
+   "source_number": 149,
+   "id": "OPS-0149",
+   "stage": 6,
+   "status": "TESTED",
+   "gate": "—",
+   "evidence": "разбор Э01: 8 сцен, 15 планов, 330 с, локаций 5, реквизита 13, очередь 11 шагов"
+  }
+ ]
+}
