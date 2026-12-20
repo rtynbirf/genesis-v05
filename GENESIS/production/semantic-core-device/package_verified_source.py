@@ -38,6 +38,7 @@ TEST_LOG_NAMES = (
     "test-v40.log",
     "schema-check.log",
     "demo.log",
+    "two-process-e2e.log",
 )
 EXCLUDED_PARTS = {".git", "__pycache__", ".pytest_cache", "node_modules"}
 LIMITATIONS = [
@@ -100,10 +101,60 @@ def _write_deterministic_tar(source_root: Path, paths: list[Path], destination: 
                     archive.addfile(info, io.BytesIO(data))
 
 
+
+def validate_process_trace(trace: dict[str, Any], source_commit: str) -> None:
+    if trace.get("schema") != "genesis.semantic-core-device-two-process-e2e" or trace.get("schema_version") != "0.1.0":
+        raise ValueError("unsupported two-process trace schema")
+    if trace.get("verdict") != "PASS" or trace.get("source_commit") != source_commit:
+        raise ValueError("two-process trace verdict/source commit mismatch")
+    if trace.get("transport") != "HTTP/1.1 loopback; TLS/authentication not claimed":
+        raise ValueError("two-process transport boundary mismatch")
+    if trace.get("key_exchange") != "temporary files shared only between test child processes; not production PKI":
+        raise ValueError("two-process key-exchange boundary mismatch")
+    authority = trace.get("authority", {})
+    if authority != {
+        "source_mutated": False,
+        "production_enabled": False,
+        "human_signoff": "NOT_GRANTED",
+        "independent_validation": "NOT_RUN",
+        "release_authorized": False,
+    }:
+        raise ValueError("two-process authority boundary was modified")
+
+    processes = trace.get("processes", {})
+    if processes.get("distinct") is not True or processes.get("sender_pid") == processes.get("receiver_pid"):
+        raise ValueError("two-process trace does not prove separate processes")
+    sender = trace.get("sender", {})
+    receiver = trace.get("receiver", {})
+    first = trace.get("first_receipt", {})
+    duplicate = trace.get("duplicate_receipt", {})
+    message_id = trace.get("message_id")
+    if not isinstance(message_id, str) or not message_id or receiver.get("message_id") != message_id:
+        raise ValueError("two-process logical message ID mismatch")
+    if sender.get("status") != "delivered" or sender.get("e2ee") is not True or sender.get("wire_plaintext_absent") is not True:
+        raise ValueError("sender delivery/E2EE/plaintext assertion failed")
+    if sender.get("journal_ok") is not True or sender.get("consent_audit_ok") is not True:
+        raise ValueError("sender journal or consent audit invalid")
+    if first.get("accepted") is not True or first.get("duplicate") is not False:
+        raise ValueError("first receiver receipt is not a single accepted application")
+    if duplicate.get("accepted") is not True or duplicate.get("duplicate") is not True:
+        raise ValueError("duplicate replay was not acknowledged as duplicate")
+    if receiver.get("inbox_count") != 1 or receiver.get("perceived_confirmed") is not True:
+        raise ValueError("receiver did not apply exactly one message or receipt")
+    if receiver.get("understood_confirmed") is not False:
+        raise ValueError("UNDERSTOOD was auto-promoted without explicit human proof")
+    if receiver.get("journal_ok") is not True or receiver.get("consent_audit_ok") is not True:
+        raise ValueError("receiver journal or consent audit invalid")
+    checks = trace.get("checks", {})
+    if not checks or any(value is not True for value in checks.values()):
+        raise ValueError("one or more two-process acceptance checks failed")
+
+
 def build_artifact(
     source_root: Path,
     logs_root: Path,
     output_root: Path,
+    process_trace_path: Path,
     *,
     source_commit: str,
     workflow_run_id: str,
@@ -111,6 +162,9 @@ def build_artifact(
     cryptography_version: str,
 ) -> dict[str, Any]:
     source_root, logs_root, output_root = source_root.resolve(), logs_root.resolve(), output_root.resolve()
+    process_trace_path = process_trace_path.resolve()
+    if process_trace_path != (output_root / "two-process-e2e-trace.json"):
+        raise ValueError("process trace must be two-process-e2e-trace.json inside output root")
     if not re.fullmatch(r"[0-9a-f]{40}", source_commit):
         raise ValueError("source_commit must be a full lowercase Git SHA-1")
     if not workflow_run_id or not python_version or not cryptography_version:
@@ -132,6 +186,9 @@ def build_artifact(
 
     file_rows = _records(paths, source_root)
     output_root.mkdir(parents=True, exist_ok=True)
+    trace_bytes = process_trace_path.read_bytes()
+    trace_data = json.loads(trace_bytes.decode("utf-8"))
+    validate_process_trace(trace_data, source_commit)
     archive_path = output_root / "semantic-core-device-source.tar.gz"
     _write_deterministic_tar(source_root, paths, archive_path)
     archive_bytes = archive_path.read_bytes()
@@ -156,6 +213,17 @@ def build_artifact(
             "tests": [{"name": name.removesuffix(".log"), "verdict": "PASS"}
                       for name in TEST_LOG_NAMES],
             "logs": log_rows,
+            "process_trace": {
+                "filename": process_trace_path.name,
+                "size_bytes": len(trace_bytes),
+                "sha256": sha256_bytes(trace_bytes),
+                "message_id": trace_data["message_id"],
+                "sender_pid": trace_data["processes"]["sender_pid"],
+                "receiver_pid": trace_data["processes"]["receiver_pid"],
+                "inbox_count": trace_data["receiver"]["inbox_count"],
+                "perceived_confirmed": trace_data["receiver"]["perceived_confirmed"],
+                "understood_confirmed": trace_data["receiver"]["understood_confirmed"],
+            },
         },
         "artifact": {
             "filename": archive_path.name,
@@ -222,6 +290,29 @@ def verify_artifact(source_root: Path, logs_root: Path, output_root: Path) -> bo
     if manifest.get("limitations") != LIMITATIONS:
         raise ValueError("source limitations were modified or omitted")
 
+    trace_record = manifest.get("execution", {}).get("process_trace", {})
+    if trace_record.get("filename") != "two-process-e2e-trace.json":
+        raise ValueError("two-process trace filename mismatch")
+    trace_path = output_root / trace_record["filename"]
+    trace_bytes = trace_path.read_bytes()
+    if len(trace_bytes) != trace_record.get("size_bytes") or sha256_bytes(trace_bytes) != trace_record.get("sha256"):
+        raise ValueError("two-process trace digest mismatch")
+    trace_data = json.loads(trace_bytes.decode("utf-8"))
+    validate_process_trace(trace_data, source.get("commit", ""))
+    expected_trace_record = {
+        "filename": trace_path.name,
+        "size_bytes": len(trace_bytes),
+        "sha256": sha256_bytes(trace_bytes),
+        "message_id": trace_data["message_id"],
+        "sender_pid": trace_data["processes"]["sender_pid"],
+        "receiver_pid": trace_data["processes"]["receiver_pid"],
+        "inbox_count": trace_data["receiver"]["inbox_count"],
+        "perceived_confirmed": trace_data["receiver"]["perceived_confirmed"],
+        "understood_confirmed": trace_data["receiver"]["understood_confirmed"],
+    }
+    if trace_record != expected_trace_record:
+        raise ValueError("two-process trace summary differs from trace")
+
     artifact = manifest.get("artifact", {})
     if artifact.get("filename") != "semantic-core-device-source.tar.gz":
         raise ValueError("unexpected source archive filename")
@@ -258,6 +349,7 @@ def main() -> int:
     parser.add_argument("--source-root", type=Path, required=True)
     parser.add_argument("--logs-root", type=Path, required=True)
     parser.add_argument("--output-root", type=Path, required=True)
+    parser.add_argument("--process-trace", type=Path, required=True)
     parser.add_argument("--source-commit", required=True)
     parser.add_argument("--workflow-run-id", required=True)
     parser.add_argument("--python-version", required=True)
@@ -265,7 +357,7 @@ def main() -> int:
     args = parser.parse_args()
     try:
         manifest = build_artifact(
-            args.source_root, args.logs_root, args.output_root,
+            args.source_root, args.logs_root, args.output_root, args.process_trace,
             source_commit=args.source_commit,
             workflow_run_id=args.workflow_run_id,
             python_version=args.python_version,
@@ -278,6 +370,8 @@ def main() -> int:
         "source_commit": manifest["source"]["commit"],
         "source_files": manifest["source"]["file_count"],
         "archive_sha256": manifest["artifact"]["sha256"],
+        "process_trace_sha256": manifest["execution"]["process_trace"]["sha256"],
+        "processes_distinct": manifest["execution"]["process_trace"]["sender_pid"] != manifest["execution"]["process_trace"]["receiver_pid"],
         "production_enabled": manifest["authority"]["production_enabled"],
         "independent_validation": manifest["authority"]["independent_validation"],
     }, ensure_ascii=False, sort_keys=True))
