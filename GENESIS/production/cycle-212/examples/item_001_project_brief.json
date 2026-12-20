@@ -1,14 +1,15 @@
 {
-  "project_id": "GENESIS-PROJECT",
-  "work_type": "EDUCATIONAL_VIDEO",
-  "production_medium": "ANIMATION_2D",
-  "distribution": ["YOUTUBE"],
+  "project_id": "apo-chemu",
+  "entity_scope": "SERIES",
+  "production_medium": "UNDECIDED",
+  "distribution": [
+    "YOUTUBE"
+  ],
   "primary_purpose": "EDUCATION",
-  "duration_minutes": 4.33,
-  "episode_count": 1,
-  "season_count": 1,
+  "episode_count": null,
+  "season_count": null,
+  "episode_count_policy": "OPEN_ENDED",
   "is_episode": false,
-  "hybrid": false,
-  "work_type_description": "Детское образовательное анимационное видео",
+  "episodic": true,
   "decision": null
 }
