@@ -15,7 +15,7 @@
     "examples/item_062_audience_fit_output.json",
     "ITEM_062_EVIDENCE.json"
   ],
-  "test_cases": 46,
+  "test_cases": 53,
   "execution_status": "CI_PENDING",
   "acceptance_status": "IMPLEMENTED_NOT_ACCEPTED",
   "claims_not_made": [
@@ -31,9 +31,9 @@
   "audience_decision_sha256": "6cc2ad980eb671ada184a39bcc3727454e1a6d2103d604c159716232e36ee5a0",
   "example_output_sha256": "fda9ef7cfc911ff941c6969319ec74039722b2c24ab84d53372834c2738d9639",
   "artifact_blob_shas": {
-    "module": "95a4aa19fca361efeb77e994c1969161b60322db",
+    "module": "b3d33826b23cbd88256953a52760e6821b0af131",
     "spec": "030dad2e52171e8e617078e707b9753d336df266",
-    "tests": "13b67c2fa1bc69f39be595436139b38519dbc081",
+    "tests": "cdc19c35dc822fe2d79f8d8cbda04719825233d9",
     "input": "f744e4d6b95bb04b431aca38c0bb205fdb3b71b9",
     "output": "e5bb01c95a577c493dc1b6e480afb817754cb871"
   },
