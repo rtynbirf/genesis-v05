@@ -32,6 +32,7 @@ class ProductionOrchestrator:
         if item is None:
             self.state_store.save(self.queue, self.registry)
             return {"status": "NO_WORK", "worker": worker_id}
+        lease_generation = item.attempts
         self.state_store.save(self.queue, self.registry)
         try:
             result = worker(item)
@@ -60,7 +61,7 @@ class ProductionOrchestrator:
                 raise ValueError("publication commit must match passing evidence")
             if any(not self.registry.has_version(parent) for parent in (parents or [])):
                 raise ValueError("worker result references an unknown parent artifact version")
-            self.queue.submit(item.id, evidence, worker_id=worker_id)
+            self.queue.submit(item.id, evidence, worker_id=worker_id, expected_attempt=lease_generation)
             self.state_store.save(self.queue, self.registry)
             if self.queue.items[item.id].status.value != "REVIEW":
                 return {"status": self.queue.items[item.id].status.value, "item_id": item.id}
@@ -73,6 +74,6 @@ class ProductionOrchestrator:
         except Exception as exc:
             current = self.queue.items[item.id]
             if current.status.value == "IN_PROGRESS":
-                self.queue.fail(item.id, f"worker execution failed: {type(exc).__name__}: {exc}", worker_id=worker_id)
+                self.queue.fail(item.id, f"worker execution failed: {type(exc).__name__}: {exc}", worker_id=worker_id, expected_attempt=lease_generation)
             self.state_store.save(self.queue, self.registry)
             raise
