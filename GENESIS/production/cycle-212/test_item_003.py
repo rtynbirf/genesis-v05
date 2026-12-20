@@ -18,6 +18,17 @@ class AudienceTests(unittest.TestCase):
         with self.assertRaises(ValueError): M.classify(self.brief(secondary_audiences=[self.profile()]))
     def test_invalid_profile_field_rejected(self):
         with self.assertRaises(ValueError): M.classify(self.brief(primary_audience=self.profile(interests="nature")))
+    def test_missing_prior_knowledge_needs_input(self):
+        self.assertEqual(M.classify(self.brief(primary_audience=self.profile(prior_knowledge=[]))).status,"NEEDS_INPUT")
+    def test_duplicate_profile_values_rejected(self):
+        with self.assertRaises(ValueError):
+            M.classify(self.brief(primary_audience=self.profile(interests=["Nature","nature"])))
+    def test_duplicate_excluded_audiences_rejected(self):
+        with self.assertRaises(ValueError):
+            M.classify(self.brief(excluded_audiences=["Toddlers","toddlers"]))
+    def test_secondary_audience_limit_review(self):
+        segments=[self.profile(name=f"segment-{i}") for i in range(6)]
+        self.assertEqual(M.classify(self.brief(secondary_audiences=segments)).status,"NEEDS_REVIEW")
     def test_valid_approval_locks(self):
         b=self.brief(); b["decision"]={"status":"APPROVED","approved_by":"producer","approved_at":"2026-12-19T00:00:00Z"}
         self.assertEqual(M.classify(b).status,"LOCKED")
