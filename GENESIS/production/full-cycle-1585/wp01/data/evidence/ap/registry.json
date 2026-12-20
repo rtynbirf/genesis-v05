@@ -371,6 +371,21 @@
         "https://github.com/rtynbirf/genesis-v05/issues/179",
         "https://github.com/rtynbirf/genesis-v05/pull/229"
       ]
+    },
+    {
+      "id": "JR-0034",
+      "date": "2026-12-20",
+      "type": "QA_PASS_ACCEPTANCE",
+      "author": "INT/QA",
+      "gate": "AP/VS1",
+      "what": "GEN-PROD-006 доведён до ACCEPTED: PR #230 смержен (040767feb), тик-тест заменён на 4 контрактных ассерта, evidence-манифест создан, независимая QA PASS (163 теста x2, hashes, lineage п.6, детерминизм). Реестр синхронизирован с фактическим состоянием: items 2-5,7-13 NOT_STARTED -> TESTED (реализованы и тесты зелёные на точном HEAD; ACCEPTED им присваивается только после собственных QA-контуров — Quality-over-Quantity Rule D: не присваиваем ACCEPTED декоративно).",
+      "evidence": [
+        "GENESIS/production/cycle-212/ITEM_006_EVIDENCE.json",
+        "GENESIS/production/cycle-212/ITEM_006_QA_REPORT.json",
+        "GENESIS/production/full-cycle-1585/full_cycle_registry_1585.json",
+        "https://github.com/rtynbirf/genesis-v05/pull/230",
+        "https://github.com/rtynbirf/genesis-v05/issues/179"
+      ]
     }
   ],
   "gates": [

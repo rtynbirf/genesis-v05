@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0.0",
+  "report_id": "QA-GEN-PROD-006-2026-12-20",
+  "item_id": "GEN-PROD-006",
+  "qa_role": "Independent QA (вне производственной цепочки WP01; Operating Board v1.4 §1)",
+  "reviewer_identity": "Z.ai (GLM) — независимая QA-сессия; реализация — WP01 «Полимат-Универсум» (PR #230) + INT reconciliation (fddba6f0)",
+  "date": "2026-12-20",
+  "target": {
+    "merged_tree": "040767feb",
+    "verified_at_base_head": "d7a2eb3c66b3996368ffb4af8b48bfde005f70b9"
+  },
+  "checks": [
+    {
+      "check": "unit+contract tests (полный сьют, mirror CI)",
+      "result": "PASS",
+      "detail": "163 tests OK x2 (OK)"
+    },
+    {
+      "check": "SHA-256 артефактов манифеста",
+      "result": "PASS",
+      "detail": "spec/classifier/test сверены на дереве базы"
+    },
+    {
+      "check": "upstream lineage: source_sha256",
+      "result": "PASS",
+      "detail": "точная строка п.6 (SOURCE_ITEMS_001_212.md:31): 7a5c067894a3…"
+    },
+    {
+      "check": "детерминированность classify()",
+      "result": "PASS",
+      "detail": "двойной прогон на BASE-примере идентичен"
+    },
+    {
+      "check": "тик-тест заменён",
+      "result": "PASS",
+      "detail": "test_playback_platform_is_distinct теперь 4 реальных контрактных ассерта (платформенная различимость, alignment, primary_channel=youtube, отсутствие playback_platform)"
+    }
+  ],
+  "verdict": "PASS",
+  "acceptance_recommendation": "GEN-PROD-006 соответствует бинарному DoD; рекомендуется INT acceptance: disposition ACCEPTED, registry item 6 ACCEPTED.",
+  "references": [
+    "GENESIS/production/cycle-212/ITEM_006_EVIDENCE.json",
+    "https://github.com/rtynbirf/genesis-v05/pull/230",
+    "https://github.com/rtynbirf/genesis-v05/issues/179"
+  ]
+}
