@@ -2,10 +2,8 @@
 # -*- coding: utf-8 -*-
 """Experimental GENESIS meta-engine: typed process generation and evidence.
 
-This layer is deliberately additive. It does not modify engine_v0_2.py,
-meta_operator.py, lattice.py, or witness_v05.py. It generates a process from
-a structured goal and an operation registry; it never invents implementations.
-stdlib only.
+Additive layer only. Does not modify engine_v0_2.py, meta_operator.py,
+lattice.py, or witness_v05.py. stdlib only.
 """
 from __future__ import annotations
 
@@ -96,6 +94,16 @@ class ExecutionResult:
     blocked: tuple[str, ...]
 
 
+def _plan_payload(plan: ProcessPlan) -> dict:
+    return {
+        "schema": plan.schema,
+        "goal": asdict(plan.goal),
+        "steps": [asdict(step) for step in plan.steps],
+        "missing_outputs": list(plan.missing_outputs),
+        "missing_capabilities": list(plan.missing_capabilities),
+    }
+
+
 class ProcessGenerator:
     """Deterministic backward-chaining planner over explicit typed contracts."""
 
@@ -154,7 +162,7 @@ class ProcessGenerator:
                 dependencies.append(producer.operation_id)
             visiting.pop()
             selected[op.operation_id] = Step(op.operation_id, tuple(sorted(set(dependencies))))
-            for name, kind in op.outputs.items():
+            for name in op.outputs:
                 previous = produced.get(name)
                 if previous is not None and previous != op.operation_id:
                     raise MetaEngineError(f"multiple producers selected for artifact {name}")
@@ -162,8 +170,6 @@ class ProcessGenerator:
             return True
 
         for name, expected_type in sorted(goal.required_outputs.items()):
-            if name in produced:
-                continue
             candidates = [op for op in self.producers.get(name, [])
                           if op.outputs[name] == expected_type]
             if not candidates:
@@ -181,19 +187,15 @@ class ProcessGenerator:
                 missing_capabilities.add(capability)
 
         ordered = self._topological(selected)
-        payload = {
-            "schema": "GENESIS-PROCESS-PLAN-0.1",
-            "goal": asdict(goal),
-            "steps": [asdict(step) for step in ordered],
-            "missing_outputs": sorted(missing_outputs),
-            "missing_capabilities": sorted(missing_capabilities),
-        }
-        return ProcessPlan(
-            schema=payload["schema"], goal=goal, steps=tuple(ordered),
+        plan = ProcessPlan(
+            schema="GENESIS-PROCESS-PLAN-0.1",
+            goal=goal,
+            steps=tuple(ordered),
             missing_outputs=tuple(sorted(missing_outputs)),
             missing_capabilities=tuple(sorted(missing_capabilities)),
-            plan_sha256=sha256(payload),
+            plan_sha256="",
         )
+        return ProcessPlan(**{**asdict(plan), "plan_sha256": sha256(_plan_payload(plan))})
 
     @staticmethod
     def _topological(selected: Mapping[str, Step]) -> list[Step]:
@@ -219,6 +221,8 @@ def validate_plan(plan: ProcessPlan, operations: tuple[Operation, ...]) -> None:
     registry = {op.operation_id: op for op in operations}
     if len(registry) != len(operations):
         raise MetaEngineError("operation registry contains duplicate IDs")
+    if plan.plan_sha256 != sha256(_plan_payload(plan)):
+        raise MetaEngineError("plan fingerprint mismatch")
     seen: set[str] = set()
     produced: dict[str, str] = {}
     for step in plan.steps:
@@ -285,41 +289,47 @@ def execute_plan(
             "input_sha256": {name: sha256(value) for name, value in inputs.items()},
             "output_sha256": {name: sha256(value) for name, value in outputs.items()},
         })
-    for name, kind in plan.goal.required_outputs.items():
-        if name not in artifacts or not _json_value(artifacts[name]):
-            return ExecutionResult("BLOCKED", artifacts, tuple(evidence),
-                                   (f"required output unavailable: {name}",))
     return ExecutionResult("COMPLETED", artifacts, tuple(evidence), ())
 
 
-def verify_evidence(result: ExecutionResult, operations: tuple[Operation, ...]) -> bool:
-    """Recompute contract and output hashes against the supplied operation registry."""
-    registry = {op.operation_id: op for op in operations}
+def verify_evidence(
+    plan: ProcessPlan, result: ExecutionResult, operations: tuple[Operation, ...]
+) -> bool:
+    """Require one ordered, complete evidence record per planned operation."""
     if result.status != "COMPLETED" or result.blocked:
         return False
+    registry = {op.operation_id: op for op in operations}
+    expected_ids = [step.operation_id for step in plan.steps]
+    actual_ids = [record.get("operation_id") for record in result.evidence]
+    if actual_ids != expected_ids:
+        return False
     for record in result.evidence:
-        op_id = record.get("operation_id")
-        op = registry.get(op_id)
+        op = registry.get(record.get("operation_id"))
         if op is None or record.get("operation_version") != op.version:
             return False
         if record.get("contract_sha256") != sha256(asdict(op)):
             return False
-        for name, expected_hash in record.get("output_sha256", {}).items():
-            if name not in result.outputs or sha256(result.outputs[name]) != expected_hash:
-                return False
-    return True
+        expected_inputs = {name: sha256(result.outputs[name]) for name in op.inputs
+                           if name in result.outputs}
+        if set(expected_inputs) != set(op.inputs):
+            return False
+        if record.get("input_sha256") != expected_inputs:
+            return False
+        expected_outputs = {name: sha256(result.outputs[name]) for name in op.outputs
+                            if name in result.outputs}
+        if set(expected_outputs) != set(op.outputs):
+            return False
+        if record.get("output_sha256") != expected_outputs:
+            return False
+    return all(name in result.outputs for name in plan.goal.required_outputs)
 
 
 def accept(plan: ProcessPlan, result: ExecutionResult, operations: tuple[Operation, ...]) -> str:
-    """Independent acceptance over plan completeness, goal outputs, and evidence."""
+    """Independent acceptance over plan integrity, goal outputs, and complete evidence."""
     try:
         validate_plan(plan, operations)
     except MetaEngineError:
         return "FAIL"
     if result.status != "COMPLETED" or result.blocked:
         return "BLOCKED"
-    if not verify_evidence(result, operations):
-        return "FAIL"
-    if any(name not in result.outputs for name in plan.goal.required_outputs):
-        return "FAIL"
-    return "PASS"
+    return "PASS" if verify_evidence(plan, result, operations) else "FAIL"
