@@ -27,7 +27,7 @@ class DryRunTests(unittest.TestCase):
                     for i,gate in enumerate(GATES)]
         self.snapshot.write_text(json.dumps({
           "schema":"aaps.genesis-integration-snapshot","mode":"read_only",
-          "source":{"manifest_sha256":"a"*64,"ref":"test-sha"},
+          "source":{"manifest_sha256":"a"*64,"manifest_path":"manifest.json","ref":"test-sha"},
           "observation":{"products":[{"product_id":"demo","gates":self.gates}]}
         }))
         snapsha=hashlib.sha256(self.snapshot.read_bytes()).hexdigest()
@@ -35,6 +35,7 @@ class DryRunTests(unittest.TestCase):
         self.input.write_text(json.dumps({
           "schema":"aaps.genesis-planning-input","schema_version":"0.1.0","mode":"read_only_proposal",
           "source":{"snapshot_sha256":snapsha,"manifest_sha256":"a"*64,
+                    "manifest_path":"manifest.json","genesis_source_ref":"test-sha",
                     "gate_contract_path":"gates.md","gate_contract_sha256":contractsha},
           "product_id":"demo",
           "task_states":[{"task_id":f"demo/{gate['gate_id']}","source_status":gate["status"]} for gate in self.gates],
