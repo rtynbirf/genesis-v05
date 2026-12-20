@@ -44,7 +44,7 @@ class DryRunTests(unittest.TestCase):
         }))
     def tearDown(self): self.tmp.cleanup()
     def test_hash_bound_read_only_plan_has_no_schedule(self):
-        r=build_plan(self.snapshot,self.input,self.contract,taskgraph_module=FakeTaskgraph)
+        r=build_plan(self.snapshot,self.input,self.contract,gate_contract_ref="gates.md",taskgraph_module=FakeTaskgraph)
         self.assertEqual(r["planning"]["topological_order"],IDS)
         self.assertEqual(r["planning"]["source_task_states"][6]["source_status"],"BLOCKED")
         self.assertFalse(r["planning"]["scheduling_enabled"])
@@ -54,23 +54,23 @@ class DryRunTests(unittest.TestCase):
     def test_rejects_snapshot_hash_mismatch(self):
         d=json.loads(self.input.read_text()); d["source"]["snapshot_sha256"]="0"*64
         self.input.write_text(json.dumps(d))
-        with self.assertRaisesRegex(ValueError,"exact snapshot"): build_plan(self.snapshot,self.input,self.contract,taskgraph_module=FakeTaskgraph)
+        with self.assertRaisesRegex(ValueError,"exact snapshot"): build_plan(self.snapshot,self.input,self.contract,gate_contract_ref="gates.md",taskgraph_module=FakeTaskgraph)
     def test_rejects_non_read_only_snapshot(self):
         d=json.loads(self.snapshot.read_text()); d["mode"]="write"
         self.snapshot.write_text(json.dumps(d))
-        with self.assertRaisesRegex(ValueError,"read-only"): build_plan(self.snapshot,self.input,self.contract,taskgraph_module=FakeTaskgraph)
+        with self.assertRaisesRegex(ValueError,"read-only"): build_plan(self.snapshot,self.input,self.contract,gate_contract_ref="gates.md",taskgraph_module=FakeTaskgraph)
     def test_rejects_tampered_source_gate_state(self):
         d=json.loads(self.input.read_text()); d["task_states"][6]["source_status"]="PASS"
         self.input.write_text(json.dumps(d))
         with self.assertRaisesRegex(ValueError,"differ from the source GENESIS snapshot"):
-            build_plan(self.snapshot,self.input,self.contract,taskgraph_module=FakeTaskgraph)
+            build_plan(self.snapshot,self.input,self.contract,gate_contract_ref="gates.md",taskgraph_module=FakeTaskgraph)
     def test_rejects_tampered_dependency_edges(self):
         d=json.loads(self.input.read_text()); d["graph"]["dependencies"][0]["to"]="demo/G7"
         self.input.write_text(json.dumps(d))
         with self.assertRaisesRegex(ValueError,"dependencies do not match"):
-            build_plan(self.snapshot,self.input,self.contract,taskgraph_module=FakeTaskgraph)
+            build_plan(self.snapshot,self.input,self.contract,gate_contract_ref="gates.md",taskgraph_module=FakeTaskgraph)
     def test_rejects_gate_contract_hash_mismatch(self):
         self.contract.write_text(self.contract.read_text()+" ")
         with self.assertRaisesRegex(ValueError,"exact gate contract"):
-            build_plan(self.snapshot,self.input,self.contract,taskgraph_module=FakeTaskgraph)
+            build_plan(self.snapshot,self.input,self.contract,gate_contract_ref="gates.md",taskgraph_module=FakeTaskgraph)
 if __name__=="__main__": unittest.main()
