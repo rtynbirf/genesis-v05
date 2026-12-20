@@ -1,0 +1,95 @@
+{
+  "project_id": "DEMO-065",
+  "work_title": "Synthetic animation scene assessment",
+  "concept_id": "CONCEPT-DEMO-060",
+  "sequence_id": "SEQ-DEMO-01",
+  "animation_format": "2D character animation",
+  "facilitator_id": "PRODUCER",
+  "team_member_ids": [
+    "PRODUCER",
+    "ANIMATION_DIRECTOR"
+  ],
+  "prepared_on": "2026-01-01",
+  "scenes": [
+    {
+      "scene_id": "SC-01",
+      "dramatic_intent": "Reveal doubt",
+      "animated_action": "A hesitant reach becomes decisive",
+      "character_performance": "Weight shift and eye-line change",
+      "staging": "Silhouette against negative space",
+      "timing_plan": "Hold, hesitation, acceleration",
+      "transition_in": "Cut from wide shot",
+      "transition_out": "Match action to close-up",
+      "animation_method": "Hand-drawn animation",
+      "production_estimate_ref": "SYNTH-EST-01",
+      "reference_refs": [
+        "SYNTH-BOARD-01"
+      ],
+      "technical_risks": [
+        "Synthetic risk placeholder"
+      ]
+    }
+  ],
+  "production_constraints": [
+    "Synthetic constraint: limited animation capacity"
+  ],
+  "ratings": {
+    "motion_readability": {
+      "score": 3,
+      "rationale": "Synthetic placeholder; replace with animation-director review",
+      "evidence_refs": [
+        "SYNTH-motion_readability"
+      ]
+    },
+    "acting_and_performance": {
+      "score": 3,
+      "rationale": "Synthetic placeholder; replace with animation-director review",
+      "evidence_refs": [
+        "SYNTH-acting_and_performance"
+      ]
+    },
+    "staging_and_screen_direction": {
+      "score": 3,
+      "rationale": "Synthetic placeholder; replace with animation-director review",
+      "evidence_refs": [
+        "SYNTH-staging_and_screen_direction"
+      ]
+    },
+    "timing_and_rhythm": {
+      "score": 3,
+      "rationale": "Synthetic placeholder; replace with animation-director review",
+      "evidence_refs": [
+        "SYNTH-timing_and_rhythm"
+      ]
+    },
+    "emotional_expression": {
+      "score": 3,
+      "rationale": "Synthetic placeholder; replace with animation-director review",
+      "evidence_refs": [
+        "SYNTH-emotional_expression"
+      ]
+    },
+    "technical_feasibility": {
+      "score": 3,
+      "rationale": "Synthetic placeholder; replace with animation-director review",
+      "evidence_refs": [
+        "SYNTH-technical_feasibility"
+      ]
+    },
+    "sequence_continuity": {
+      "score": 3,
+      "rationale": "Synthetic placeholder; replace with animation-director review",
+      "evidence_refs": [
+        "SYNTH-sequence_continuity"
+      ]
+    }
+  },
+  "validation_checks": {
+    "scene_intent_reviewed": "not_assessed",
+    "motion_and_staging_reviewed": "not_assessed",
+    "animation_method_selected": "not_assessed",
+    "technical_risks_assessed": "not_assessed",
+    "animatic_or_motion_test_reviewed": "not_assessed"
+  },
+  "decision": {}
+}
