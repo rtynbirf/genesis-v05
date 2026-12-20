@@ -341,6 +341,20 @@
         "GENESIS/production/full-cycle-1585/full_cycle_registry_1585.json",
         "https://github.com/rtynbirf/genesis-v05/pull/229"
       ]
+    },
+    {
+      "id": "JR-0032",
+      "date": "2026-12-20",
+      "type": "CORRECTION",
+      "author": "INT",
+      "gate": "AP/VS1",
+      "what": "Коррекция JR-0031: запись ACCEPTANCE/QA PASS не имеет отдельного QA-role отчёта, reviewer identity, QA PR/ветки или вердикта в Issue #179. CI подтверждён на PR merge ref и post-merge commit, но отдельный production-cycle push-run на c463b12 отсутствует; G0–G7 gate не применим к WP01 branch naming contract. GEN-PROD-001 удерживается в TESTED, independent QA=PENDING, acceptance не присваивается. Дополнительно требуется явный crosswalk: full-cycle pilot E01 «Почему небо голубое?» vs canonical apo-chemu EP001 «Куда пропали углы?» / EP003 «Почему небо голубое?». JR-0031 сохранён как историческая запись и этим событием помечен как неподтверждённый claim.",
+      "evidence": [
+        "GENESIS/production/cycle-212/ITEM_001_EVIDENCE.json",
+        "GENESIS/production/full-cycle-1585/full_cycle_registry_1585.json",
+        "https://github.com/rtynbirf/genesis-v05/pull/229",
+        "https://github.com/rtynbirf/genesis-v05/issues/179"
+      ]
     }
   ],
   "gates": [
