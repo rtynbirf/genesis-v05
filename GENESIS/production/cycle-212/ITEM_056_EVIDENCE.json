@@ -1,0 +1,32 @@
+{
+  "item_id": "GEN-PROD-056",
+  "title": "Story problem and dramatic conflict record",
+  "artifacts": [
+    "item_056_story_conflict.py",
+    "ITEM_056_SPEC.md",
+    "test_item_056.py",
+    "examples/item_056_story_conflict.json",
+    "ITEM_056_EVIDENCE.json"
+  ],
+  "contract_test_count": 16,
+  "coverage": [
+    "required problem and conflict definition",
+    "supported conflict taxonomy",
+    "protagonist goal and opposing force",
+    "stakes and irreconcilable pressure",
+    "dramatic question and escalation",
+    "difficult choices and costs",
+    "possible outcomes",
+    "traceability to theme, thesis and concept",
+    "six human review criteria",
+    "human approval with decision reference",
+    "deterministic SHA-256"
+  ],
+  "example_data": "synthetic placeholder only",
+  "test_execution_status": "PENDING",
+  "limitations": [
+    "No automatic plot invention",
+    "No automated dramaturgical quality judgement",
+    "Research references are not independently verified"
+  ]
+}
