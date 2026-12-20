@@ -1,0 +1,92 @@
+{
+  "project_id": "DEMO-061",
+  "work_title": "Синтетическое сравнение концепций",
+  "concept_variants_id": "VARIANTS-DEMO-060",
+  "facilitator_id": "PRODUCER",
+  "team_member_ids": [
+    "PRODUCER",
+    "WRITER"
+  ],
+  "prepared_on": "2026-01-01",
+  "variant_ids": [
+    "V1",
+    "V2",
+    "V3"
+  ],
+  "weights": {
+    "originality": 0.25,
+    "expressiveness": 0.25,
+    "feasibility": 0.25,
+    "audience_potential": 0.25
+  },
+  "ratings": {
+    "V1": {
+      "originality": 5,
+      "expressiveness": 4,
+      "feasibility": 3,
+      "audience_potential": 4,
+      "evidence_refs": {
+        "originality": [
+          "V1-originality-DEMO"
+        ],
+        "expressiveness": [
+          "V1-expressiveness-DEMO"
+        ],
+        "feasibility": [
+          "V1-feasibility-DEMO"
+        ],
+        "audience_potential": [
+          "V1-audience_potential-DEMO"
+        ]
+      }
+    },
+    "V2": {
+      "originality": 4,
+      "expressiveness": 5,
+      "feasibility": 4,
+      "audience_potential": 3,
+      "evidence_refs": {
+        "originality": [
+          "V2-originality-DEMO"
+        ],
+        "expressiveness": [
+          "V2-expressiveness-DEMO"
+        ],
+        "feasibility": [
+          "V2-feasibility-DEMO"
+        ],
+        "audience_potential": [
+          "V2-audience_potential-DEMO"
+        ]
+      }
+    },
+    "V3": {
+      "originality": 3,
+      "expressiveness": 4,
+      "feasibility": 5,
+      "audience_potential": 4,
+      "evidence_refs": {
+        "originality": [
+          "V3-originality-DEMO"
+        ],
+        "expressiveness": [
+          "V3-expressiveness-DEMO"
+        ],
+        "feasibility": [
+          "V3-feasibility-DEMO"
+        ],
+        "audience_potential": [
+          "V3-audience_potential-DEMO"
+        ]
+      }
+    }
+  },
+  "decision": {
+    "validation_checks": {
+      "scoring_method_approved": "not_assessed",
+      "evidence_reviewed": "not_assessed",
+      "weights_approved": "not_assessed",
+      "ranking_discussed": "not_assessed"
+    }
+  }
+}
