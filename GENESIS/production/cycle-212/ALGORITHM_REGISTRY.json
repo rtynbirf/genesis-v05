@@ -1321,6 +1321,33 @@
         "GEN-PROD-049"
       ],
       "next_item": 51
+    },
+    "51": {
+      "item_id": "GEN-PROD-051",
+      "source_title": "Генерация первоначальных идей.",
+      "module": "item_051_initial_ideas.py",
+      "entrypoint": "compile_initial_ideas",
+      "specification": "ITEM_051_SPEC.md",
+      "tests": "test_item_051.py",
+      "example": "examples/item_051_initial_ideas.json",
+      "evidence_manifest": "ITEM_051_EVIDENCE.json",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "GEN-PROD-050 Creative Development Input",
+        "idea_count",
+        "generation_modes",
+        "author"
+      ],
+      "outputs": [
+        "traceable initial idea seeds",
+        "diversity report",
+        "idea provenance",
+        "ideas_sha256"
+      ],
+      "depends_on": [
+        "GEN-PROD-050"
+      ],
+      "next_item": 52
     }
   },
   "execution_policy": {
