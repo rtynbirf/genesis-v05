@@ -51,6 +51,9 @@ def _profile_segments(decision, add):
         add("AUDIENCE_DECISION_STATE", "$.audience_decision.status", "Audience profile must be READY_FOR_APPROVAL or LOCKED.")
     if decision.get("requires_human_approval") is not True:
         add("AUDIENCE_HUMAN_GATE", "$.audience_decision.requires_human_approval", "Audience approval remains a human gate.")
+    confidence = decision.get("confidence")
+    if not isinstance(confidence, (int, float)) or isinstance(confidence, bool) or not 0 <= confidence <= 1:
+        add("AUDIENCE_CONFIDENCE", "$.audience_decision.confidence", "Audience profile confidence must be between 0 and 1.")
     if not _text(decision.get("audience_rationale")):
         add("AUDIENCE_RATIONALE", "$.audience_decision.audience_rationale", "Audience rationale is required.")
     if decision.get("required_followups") not in ([], None):
@@ -96,12 +99,7 @@ def _profile_segments(decision, add):
             add("AUDIENCE_LOCK_PROOF", "$.audience_decision.decision", "LOCKED requires APPROVED, approved_by and approved_at.")
     elif decision.get("decision") is not None:
         add("AUDIENCE_PREMATURE_APPROVAL", "$.audience_decision.decision", "A non-LOCKED profile cannot carry an approval decision.")
-    return segments if findings_for_profiles(profiles, add) else profiles
-
-def findings_for_profiles(profiles, add):
-    # Keep profile validation side-effect-free while returning a validity flag.
-    # Findings are collected by the caller's add callback.
-    return False
+    return profiles
 
 def _validate_segments(decision, add):
     # Separate wrapper: _profile_segments returns the normalized primary/secondary key map.
@@ -133,6 +131,8 @@ def validate_audience_fit(data):
             add("UPSTREAM_FIELDS", "$.concept_variants_package", "Expected the complete GEN-PROD-060 output contract.")
         if package.get("item_id") != "GEN-PROD-060":
             add("UPSTREAM_ID", "$.concept_variants_package.item_id", "Expected GEN-PROD-060.")
+        if not _text(package.get("project_id")):
+            add("UPSTREAM_PROJECT", "$.concept_variants_package.project_id", "A project ID is required.")
         if package.get("selection_status") != "NOT_SELECTED" or package.get("approval_status") != "NOT_APPROVED":
             add("UPSTREAM_STATE", "$.concept_variants_package", "Concept alternatives must remain unselected and unapproved.")
         digest = package.get("variants_sha256")
