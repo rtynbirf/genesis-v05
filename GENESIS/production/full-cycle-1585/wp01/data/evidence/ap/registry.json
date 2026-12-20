@@ -302,6 +302,32 @@
         "pilot/E01_RELEASE_PACKAGE.md",
         "pilot/E01_PRODUCTION_REPORT.md"
       ]
+    },
+    {
+      "id": "JR-0029",
+      "date": "2026-12-20",
+      "type": "CORRECTION",
+      "author": "PRODUCER",
+      "gate": "AP/Н5-Э01",
+      "what": "Rule A применена и закрыта: SHA-256 артефекта AP/E01-EPISODE#V1.0.0 был устаревшим — релейк персонажей v3 (2e719e7) пересобрал финал, реестр не обновлялся. Исправлено: sha256_16 → cad54dd2f78f0956 (факт файла на HEAD f044e87), объём отчёта 40.6 → 41.9 МБ (41899816 байт). Независимый перезапуск QA на точном HEAD: e01_qa_check.py 13/13 PASS; ebur128-замер актуального файла I=−14.5 LUFS / LRA=7.9 LU / TP=−1.0 dBFS — цели приёмки 6/6 подтверждены. Урок зафиксирован как правило Rule F «Evidence Sync» (JR-0030).",
+      "evidence": [
+        "pilot/E01_PRODUCTION_REPORT.md",
+        "wp02/out/episode_qa.json",
+        "wp01/data/evidence/ap/registry.json"
+      ]
+    },
+    {
+      "id": "JR-0030",
+      "date": "2026-12-20",
+      "type": "DECISION",
+      "author": "PRODUCER",
+      "gate": "AP/VS1",
+      "what": "Lesson-артефакт вертикального среза №1 создан (Rule C выполнена): что сработало (детерминизм JR-0025, стайл-лок ≤3 итераций, рецепт JR-0027, TC-плейсменты, последовательная генерация), что хрупко (Evidence Sync, стайл-дрейф, loudnorm, параллелизм), одно правило для Operating Board — Rule F «Evidence Sync». Автоматические условия Slice DoD выполнены: цепочка JR-0001…JR-0029 непрерывна, срез запускаем (финал 330.16 с на HEAD), перезапуск QA зелёный, Lesson создан. Срез №1 готов к формальной приёмке INT; table read, панель ЦА T1 и публикация — человеческие врата.",
+      "evidence": [
+        "pilot/E01_LESSON_SLICE1.md",
+        "pilot/E01_EPISODE_530s.mp4",
+        "pilot/E01_RELEASE_PACKAGE.md"
+      ]
     }
   ],
   "gates": [
@@ -905,10 +931,18 @@
     {
       "id": "AP/E01-EPISODE#V1.0.0",
       "name": "Финальный эпизод Э01 «Почему небо голубое?» 5:30",
-      "status": "APPROVED (машинная приёмка 6/6)",
+      "status": "APPROVED (машинная приёмка 6/6; перезапуск на HEAD 2026-12-20 после релейка v3)",
       "gate": "AP/Н5-Э01",
       "file": "pilot/E01_EPISODE_530s.mp4",
-      "sha256_16": "d4055b36f2ae7425"
+      "sha256_16": "cad54dd2f78f0956"
+    },
+    {
+      "id": "AP/E01-LESSON#V1.0.0",
+      "name": "Lesson-артефакт вертикального среза №1 (Э01)",
+      "status": "READY_FOR_INT_ACCEPTANCE",
+      "gate": "AP/VS1",
+      "file": "pilot/E01_LESSON_SLICE1.md",
+      "sha256_16": "322b89c0533cadc6"
     }
   ],
   "budget": {
