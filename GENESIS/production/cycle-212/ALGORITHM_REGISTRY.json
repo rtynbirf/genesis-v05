@@ -1556,6 +1556,32 @@
         "GEN-PROD-058"
       ],
       "next_item": 60
+    },
+    "60": {
+      "item_id": "GEN-PROD-060",
+      "source_title": "Разработка нескольких вариантов концепции.",
+      "module": "item_060_concept_variants.py",
+      "entrypoint": "compile_concept_variants",
+      "specification": "ITEM_060_SPEC.md",
+      "tests": "test_item_060.py",
+      "example": "examples/item_060_concept_variants.json",
+      "evidence_manifest": "ITEM_060_EVIDENCE.json",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "GEN-PROD-059 synopsis package",
+        "variant brief",
+        "at least three author-supplied concept alternatives",
+        "author and independent reviewer"
+      ],
+      "outputs": [
+        "Concept Variants Package",
+        "comparison dimensions",
+        "variants_sha256"
+      ],
+      "depends_on": [
+        "GEN-PROD-059"
+      ],
+      "next_item": 61
     }
   },
   "execution_policy": {
