@@ -1,0 +1,30 @@
+{
+  "item_id": "GEN-PROD-061",
+  "title": "Weighted concept evaluation and ranking",
+  "artifacts": [
+    "item_061_concept_scoring.py",
+    "ITEM_061_SPEC.md",
+    "test_item_061.py",
+    "examples/item_061_concept_scoring.json",
+    "ITEM_061_EVIDENCE.json"
+  ],
+  "contract_test_count": 20,
+  "coverage": [
+    "minimum three unique variants",
+    "four weighted criteria",
+    "weight normalization",
+    "1-5 human ratings",
+    "per-criterion evidence references",
+    "deterministic weighted ranking",
+    "human selection and approval gate",
+    "tie warning",
+    "deterministic SHA-256"
+  ],
+  "example_data": "synthetic ratings and evidence IDs; not actual market research",
+  "test_execution_status": "PENDING",
+  "limitations": [
+    "Ratings are human supplied",
+    "No automated market research or commercial prediction",
+    "Weighted score is decision support, not an automatic selection"
+  ]
+}
