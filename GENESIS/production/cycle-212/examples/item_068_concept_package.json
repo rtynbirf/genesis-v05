@@ -1,0 +1,105 @@
+{
+  "project_id": "DEMO-068",
+  "work_title": "Synthetic Concept Package",
+  "concept_id": "C-DEMO-01",
+  "version": "0.1.0",
+  "package_owner_id": "PRODUCER",
+  "prepared_on": "2026-01-01",
+  "team_member_ids": [
+    "PRODUCER",
+    "WRITER"
+  ],
+  "sections": {
+    "logline": {
+      "content": "Synthetic placeholder; replace with approved project material",
+      "evidence_refs": [
+        "SYNTH-logline"
+      ],
+      "owner_id": "WRITER"
+    },
+    "synopsis": {
+      "content": "Synthetic placeholder; replace with approved project material",
+      "evidence_refs": [
+        "SYNTH-synopsis"
+      ],
+      "owner_id": "WRITER"
+    },
+    "theme_and_message": {
+      "content": "Synthetic placeholder; replace with approved project material",
+      "evidence_refs": [
+        "SYNTH-theme_and_message"
+      ],
+      "owner_id": "WRITER"
+    },
+    "world_and_setting": {
+      "content": "Synthetic placeholder; replace with approved project material",
+      "evidence_refs": [
+        "SYNTH-world_and_setting"
+      ],
+      "owner_id": "WRITER"
+    },
+    "main_characters": {
+      "content": "Synthetic placeholder; replace with approved project material",
+      "evidence_refs": [
+        "SYNTH-main_characters"
+      ],
+      "owner_id": "WRITER"
+    },
+    "story_structure": {
+      "content": "Synthetic placeholder; replace with approved project material",
+      "evidence_refs": [
+        "SYNTH-story_structure"
+      ],
+      "owner_id": "WRITER"
+    },
+    "visual_direction": {
+      "content": "Synthetic placeholder; replace with approved project material",
+      "evidence_refs": [
+        "SYNTH-visual_direction"
+      ],
+      "owner_id": "WRITER"
+    },
+    "audience_and_format": {
+      "content": "Synthetic placeholder; replace with approved project material",
+      "evidence_refs": [
+        "SYNTH-audience_and_format"
+      ],
+      "owner_id": "WRITER"
+    },
+    "production_approach": {
+      "content": "Synthetic placeholder; replace with approved project material",
+      "evidence_refs": [
+        "SYNTH-production_approach"
+      ],
+      "owner_id": "WRITER"
+    },
+    "risks_and_open_questions": {
+      "content": "Synthetic placeholder; replace with approved project material",
+      "evidence_refs": [
+        "SYNTH-risks_and_open_questions"
+      ],
+      "owner_id": "WRITER"
+    }
+  },
+  "source_refs": [
+    "SYNTH-SOURCE-01"
+  ],
+  "approvals": [
+    {
+      "role": "producer",
+      "reviewer_id": "PRODUCER",
+      "status": "not_reviewed",
+      "decision_ref": "PENDING"
+    }
+  ],
+  "required_approval_roles": [
+    "producer"
+  ],
+  "checks": {
+    "selected_concept_confirmed": "not_assessed",
+    "source_material_linked": "not_assessed",
+    "all_sections_owned": "not_assessed",
+    "version_controlled": "not_assessed",
+    "rights_status_recorded": "not_assessed"
+  }
+}
