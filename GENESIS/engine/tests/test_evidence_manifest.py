@@ -1,7 +1,11 @@
 import hashlib
+import sys
 from pathlib import Path
 
 import pytest
+
+ENGINE_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ENGINE_ROOT))
 
 from scripts.build_evidence_manifest import INPUTS, OUTPUTS, build_manifest
 
