@@ -112,7 +112,6 @@ def _sender(source_root: Path, work: Path, timeout_s: float) -> int:
     from adapters.reference import PlainTextAdapter, LossyASRAdapter
     from runtime.device import HumanCommunicatorDevice
     from runtime.transport import HTTPTransportClient
-    from core.canonical import b64e
 
     class Capture(HTTPTransportClient):
         def __init__(self):
@@ -168,7 +167,7 @@ def _sender(source_root: Path, work: Path, timeout_s: float) -> int:
     device.bind_transport(capture)
 
     _write_json(work / "sender-public.json", {
-        "sign_pub_b64": b64e(device.person_sign_key("vasya")),
+        "sign_pub_b64": device.person_sign_key("vasya"),
     })
     peer_ready_path = work / "receiver-peer-ready.json"
     deadline = time.monotonic() + timeout_s
