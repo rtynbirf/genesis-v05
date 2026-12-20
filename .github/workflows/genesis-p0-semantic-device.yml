@@ -91,6 +91,7 @@ jobs:
       - name: Build and independently verify GENESIS evidence artifact
         env:
           SOURCE_SHA: e336549e723e51118fc959196efaaf6f6d02d278
+          GENESIS_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
           RUN_ID: ${{ github.run_id }}
           LOGS_DIR: ${{ runner.temp }}/semantic-core-device-tests
           OUTPUT_DIR: ${{ runner.temp }}/semantic-core-device-artifact
@@ -101,6 +102,7 @@ jobs:
             --output-root "$OUTPUT_DIR" \
             --process-trace "$OUTPUT_DIR/two-process-e2e-trace.json" \
             --source-commit "$SOURCE_SHA" \
+            --genesis-commit "$GENESIS_COMMIT" \
             --workflow-run-id "$RUN_ID" \
             --python-version "$(python -c 'import platform; print(platform.python_version())')" \
             --cryptography-version "$(python -c 'from importlib.metadata import version; print(version("cryptography"))')"
