@@ -52,8 +52,15 @@ def tmp_ledger() -> Ledger:
 
 # ---------------------------------------------------------------- журнал событий
 def test_event_types_closed_set():
+    # v3.0.0: множество РАСШИРЕНО новыми механизмами ТЗ (intents/planning/
+    # scheduler/artifacts/learning/dod — см. CHANGELOG v3.0.0); свойство
+    # «закрытое множество» сохранено: неизвестный тип по-прежнему отвергается
     assert EVENT_TYPES == {"baseline_import", "transition", "gate_observation",
-                           "pokayoke_reject", "recovery", "kaizen_proposal"}
+                           "pokayoke_reject", "recovery", "kaizen_proposal",
+                           "intent_validated", "plan_built", "artifact_registered",
+                           "artifact_reused", "wave_executed", "op_executed",
+                           "budget_exhausted", "cancelled", "proposal_proven",
+                           "proposal_adopted", "proposal_rejected", "dod_check"}
 
 
 def test_ledger_append_persists(tmp_ledger):

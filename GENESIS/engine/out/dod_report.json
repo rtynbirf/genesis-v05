@@ -1,0 +1,261 @@
+{
+ "all_pass": true,
+ "checks": [
+  {
+   "check": "DoD-1 intent: валидный принят, недоопределённый отвергнут с причинами; неоднозначность → ворота уточнения",
+   "evidence": {
+    "rejects": {
+     "bad_risk": "REJECTED",
+     "high_risk_no_approver": "CLARIFICATION_REQUIRED",
+     "no_criteria": "REJECTED",
+     "no_location": "CLARIFICATION_REQUIRED",
+     "no_outputs": "REJECTED",
+     "unknown_field": "IntentValidationError"
+    },
+    "valid": "VALID",
+    "valid_verdict": "VALID"
+   },
+   "verdict": "PASS"
+  },
+  {
+   "check": "DoD-2 DAG: валидные волны без циклов и перескоков зависимостей",
+   "evidence": {
+    "executable": 4,
+    "gates_in_plan": [],
+    "totals": {
+     "ALTERNATIVE": 0,
+     "BLOCKED_DEP": 0,
+     "BLOCKED_HUMAN": 0,
+     "CAPABILITY_GAP": 0,
+     "INCLUDED": 4,
+     "REUSED": 0,
+     "SKIPPED_PROFILE": 0
+    },
+    "waves": 3
+   },
+   "verdict": "PASS"
+  },
+  {
+   "check": "DoD-3 reuse: совместимый принятый артефакт переиспользуется, план сжимается без потери результата",
+   "evidence": {
+    "after_exec": 2,
+    "artifact": "ART-OPS-0051@v1",
+    "before_exec": 3,
+    "reused": [
+     "OPS-0051"
+    ]
+   },
+   "verdict": "PASS"
+  },
+  {
+   "check": "DoD-4 concurrency: независимые задачи в параллельных лайнах внутри бюджетов (max_parallel уважен)",
+   "evidence": {
+    "budget_limit": 48,
+    "budget_used": 4,
+    "executed": 4,
+    "lanes_seen": [
+     2,
+     1,
+     1
+    ],
+    "max_parallel": 3,
+    "waves": 3
+   },
+   "verdict": "PASS"
+  },
+  {
+   "check": "DoD-5 provenance: каждый переход в журнале; у артефакта производитель, родители и хэш",
+   "evidence": {
+    "executed": 4,
+    "ledger_clock": 19,
+    "violations": []
+   },
+   "verdict": "PASS"
+  },
+  {
+   "check": "DoD-6 evidence gate: заявление без доказательства НЕ даёт APPROVED",
+   "evidence": {
+    "final_status": "NEEDS_REVISION",
+    "rejection_reason": [
+     "доказательство отсутствует/пусто — APPROVED запрещён",
+     "доказательство отсутствует/пусто — APPROVED запрещён"
+    ],
+    "target": "OPS-0031"
+   },
+   "verdict": "PASS"
+  },
+  {
+   "check": "DoD-7 recovery: засеянный отказ обнаружен; поражён только каскад предка, независимая работа сохранена",
+   "evidence": {
+    "blocked_descendant": "OPS-0053",
+    "cascade_size": 17,
+    "executed_total": 2,
+    "failed_root": "OPS-0052",
+    "preserved_executed": [
+     "OPS-0031",
+     "OPS-0051"
+    ],
+    "root_status": "NEEDS_REVISION"
+   },
+   "verdict": "PASS"
+  },
+  {
+   "check": "DoD-8 resume: после прерывания состояние восстановлено из журнала; доисполнение без дубликатов действий",
+   "evidence": {
+    "interrupt_reason": "run dod-resume: прервано после 1 исполнений",
+    "interrupted": true,
+    "ok_events": {
+     "OPS-0051": 1,
+     "OPS-0052": 1,
+     "OPS-0053": 1
+    },
+    "run2_skipped": [
+     "OPS-0051"
+    ],
+    "run3_completed": [
+     "OPS-0053"
+    ]
+   },
+   "verdict": "PASS"
+  },
+  {
+   "check": "DoD-9 learning: улучшение принято ТОЛЬКО после регрессии; худший вариант отвергнут; откат записан",
+   "evidence": {
+    "bad": {
+     "change": {
+      "new": "prefer_first",
+      "old": "prefer_smaller"
+     },
+     "evidence": [
+      "контрпример"
+     ],
+     "param": "alternative_rule",
+     "proposal_id": "PP-002",
+     "proven_on": [
+      "C1",
+      "C2",
+      "C3"
+     ],
+     "regression_cases": 3,
+     "rollback": "вернуть prefer_smaller",
+     "status": "REJECTED",
+     "target": "планировщик: выбор альтернативы",
+     "verdict": {
+      "adoptable": false,
+      "all_new_pass": false,
+      "new_pass_count": 2,
+      "old_pass_count": 3,
+      "regressions": [
+       "C1"
+      ]
+     }
+    },
+    "effective_param": "prefer_smaller",
+    "good": {
+     "change": {
+      "new": "prefer_smaller",
+      "old": "prefer_first"
+     },
+     "evidence": [
+      "dod-run: DoD-4 перерасход лайнов при одинаковом приоритете"
+     ],
+     "param": "alternative_rule",
+     "proposal_id": "PP-001",
+     "proven_on": [
+      "C1",
+      "C2",
+      "C3"
+     ],
+     "regression_cases": 3,
+     "rollback": "вернуть alternative_rule=prefer_first (предыдущее значение записано в change_old)",
+     "status": "ADOPTED",
+     "target": "планировщик: выбор альтернативы",
+     "verdict": {
+      "adoptable": true,
+      "all_new_pass": true,
+      "new_pass_count": 3,
+      "old_pass_count": 2,
+      "regressions": []
+     }
+    }
+   },
+   "verdict": "PASS"
+  },
+  {
+   "check": "DoD-10 reproducibility: полный прогон воспроизводится из манифеста (план и статусы байт-в-байт)",
+   "evidence": {
+    "manifest": {
+     "engine_version": "3.0.0",
+     "intent_id": "dod-ep-science-script",
+     "ledger": "out/dod/check-10/ledger.jsonl",
+     "plan_hash": "973a4d2d4363cd18247f5f9d1d3bcc0f69cd897e1726d85db1a34fbdd9d68546",
+     "profile": "AI-2D-SERIES",
+     "schema": "genesis-dod-run-manifest",
+     "statuses_hash": "fb5a0bd8a921b4b928c435ef887786665d387ff0dbd1660029d21a043062e328"
+    },
+    "plan_hash_match": true,
+    "replayed_events": 12,
+    "statuses_hash_match": true
+   },
+   "verdict": "PASS"
+  }
+ ],
+ "engine_version": "3.0.0",
+ "gateops": {
+  "alignment_products": 4,
+  "binding": {
+   "G0": {
+    "approved": 0,
+    "feeding_ops": 74,
+    "human_gate_ops": 0,
+    "readiness": 0.0
+   },
+   "G1": {
+    "approved": 0,
+    "feeding_ops": 482,
+    "human_gate_ops": 0,
+    "readiness": 0.0
+   },
+   "G2": {
+    "approved": 0,
+    "feeding_ops": 43,
+    "human_gate_ops": 0,
+    "readiness": 0.0
+   },
+   "G3": {
+    "approved": 0,
+    "feeding_ops": 423,
+    "human_gate_ops": 76,
+    "readiness": 0.0
+   },
+   "G4": {
+    "approved": 0,
+    "feeding_ops": 96,
+    "human_gate_ops": 0,
+    "readiness": 0.0
+   },
+   "G5": {
+    "approved": 0,
+    "feeding_ops": 246,
+    "human_gate_ops": 0,
+    "readiness": 0.0
+   },
+   "G6": {
+    "approved": 0,
+    "feeding_ops": 361,
+    "human_gate_ops": 0,
+    "readiness": 0.0
+   },
+   "G7": {
+    "approved": 0,
+    "feeding_ops": 139,
+    "human_gate_ops": 0,
+    "readiness": 0.0
+   }
+  }
+ },
+ "passed": 10,
+ "schema": "genesis-dod-report",
+ "source_tz": "GENESIS_ENGINE_ARCHITECTURE_TARGET_v1.md §7",
+ "total": 10
+}

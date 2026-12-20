@@ -16,6 +16,9 @@
   replay                восстановление статусов из журнала событий (durable execution)
   kaizen                предложения непрерывного улучшения процесса
   pokayoke <id>         контентная проверка артефактов изделия до ворот
+  intent <file.json>    v3: валидация контракта замысла (ТЗ §4.1)
+  plan-intent <file>    v3: минимально-достаточный план по замыслу с объяснением
+  dod                   v3: прогон 10 пунктов Definition of Done (ТЗ §7)
 """
 from __future__ import annotations
 
@@ -27,6 +30,9 @@ from .core import Registry, DependencyEngine, StateMachine, IllegalTransition
 from .planner import Planner, PROFILES
 from .gates import GateEngine
 from .orchestrator import Orchestrator
+from .intents import intent_from_dict, validate, IntentValidationError
+from .planning import IntentPlanner
+from .dod import run_dod
 
 
 def _resolve(reg: Registry, ref: str) -> str:
@@ -63,6 +69,9 @@ def main(argv=None) -> int:
     sub.add_parser("metrics")
     sub.add_parser("replay")
     sub.add_parser("kaizen")
+    p_intent = sub.add_parser("intent"); p_intent.add_argument("file")
+    p_planint = sub.add_parser("plan-intent"); p_planint.add_argument("file")
+    sub.add_parser("dod")
     args = ap.parse_args(argv)
 
     orch = Orchestrator(args.profile)
@@ -186,6 +195,45 @@ def main(argv=None) -> int:
                                            "gates": prod["gates"]})
         print(json.dumps(res, ensure_ascii=False, indent=1)[:4000])
         return 0
+
+    if args.cmd == "intent":
+        data = json.loads(open(args.file, encoding="utf-8").read())
+        try:
+            intent = intent_from_dict(data)
+        except IntentValidationError as e:
+            print(f"REJECTED: {e}")
+            return 1
+        rep = validate(intent)
+        print(json.dumps(rep, ensure_ascii=False, indent=1))
+        return 0 if rep["verdict"] == "VALID" else 1
+
+    if args.cmd == "plan-intent":
+        data = json.loads(open(args.file, encoding="utf-8").read())
+        intent = intent_from_dict(data)
+        rep = validate(intent)
+        if rep["verdict"] != "VALID":
+            print(f"Замысел не исполняем: {rep['verdict']}")
+            print(json.dumps(rep, ensure_ascii=False, indent=1))
+            return 1
+        planner = IntentPlanner(reg, deps, profile=args.profile)
+        plan = planner.build(intent)
+        print(plan.explain())
+        print()
+        for wno, wave in enumerate(plan.waves):
+            print(f"  волна {wno}: {', '.join(wave)}")
+        print()
+        print(json.dumps(plan.to_dict(), ensure_ascii=False, indent=1)[:6000])
+        return 0
+
+    if args.cmd == "dod":
+        rep = run_dod()
+        print(f"DEFINITION OF DONE §7 — {rep['passed']}/{rep['total']} PASS")
+        for c in rep["checks"]:
+            mark = "PASS" if c["verdict"] == "PASS" else "FAIL"
+            print(f"  [{mark}] {c['check'][:90]}")
+        from .dod import REPORT_PATH
+        print(f"Отчёт: {REPORT_PATH}")
+        return 0 if rep["all_pass"] else 1
 
     return 2
 

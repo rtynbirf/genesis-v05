@@ -1,0 +1,6 @@
+{"actor": "dod", "payload": {"intent_id": "dod-ep-science-script", "verdict": "VALID"}, "reason": "DoD-1: валидный замысел", "seq": 0, "ts": "2026-12-20T10:12:20+00:00", "type": "intent_validated"}
+{"actor": "dod", "payload": {"case": "no_outputs", "intent_id": "dod-ep-science-script", "verdict": "REJECTED"}, "reason": "DoD-1: случай no_outputs", "seq": 1, "ts": "2026-12-20T10:12:20+00:00", "type": "intent_validated"}
+{"actor": "dod", "payload": {"case": "no_criteria", "intent_id": "dod-ep-science-script", "verdict": "REJECTED"}, "reason": "DoD-1: случай no_criteria", "seq": 2, "ts": "2026-12-20T10:12:20+00:00", "type": "intent_validated"}
+{"actor": "dod", "payload": {"case": "bad_risk", "intent_id": "dod-ep-science-script", "verdict": "REJECTED"}, "reason": "DoD-1: случай bad_risk", "seq": 3, "ts": "2026-12-20T10:12:20+00:00", "type": "intent_validated"}
+{"actor": "dod", "payload": {"case": "high_risk_no_approver", "intent_id": "dod-ep-science-script", "verdict": "CLARIFICATION_REQUIRED"}, "reason": "DoD-1: случай high_risk_no_approver", "seq": 4, "ts": "2026-12-20T10:12:20+00:00", "type": "intent_validated"}
+{"actor": "dod", "payload": {"case": "no_location", "intent_id": "dod-ep-science-script", "verdict": "CLARIFICATION_REQUIRED"}, "reason": "DoD-1: случай no_location", "seq": 5, "ts": "2026-12-20T10:12:20+00:00", "type": "intent_validated"}

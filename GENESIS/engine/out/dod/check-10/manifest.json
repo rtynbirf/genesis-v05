@@ -1,0 +1,9 @@
+{
+ "engine_version": "3.0.0",
+ "intent_id": "dod-ep-science-script",
+ "ledger": "out/dod/check-10/ledger.jsonl",
+ "plan_hash": "973a4d2d4363cd18247f5f9d1d3bcc0f69cd897e1726d85db1a34fbdd9d68546",
+ "profile": "AI-2D-SERIES",
+ "schema": "genesis-dod-run-manifest",
+ "statuses_hash": "fb5a0bd8a921b4b928c435ef887786665d387ff0dbd1660029d21a043062e328"
+}

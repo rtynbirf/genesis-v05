@@ -22,6 +22,7 @@ from .metrics import FlowMetrics
 from .andon import AndonBoard
 from .pokayoke import PokaYoke, Lineage
 from .kaizen import Kaizen
+from .gateops import gate_binding
 
 OUT_DIR = ENGINE_ROOT / "out"
 DECISIONS_LOG = REPO_ROOT / "GENESIS" / "production" / "apo-chemu" / "DECISIONS_LOG.md"
@@ -121,9 +122,11 @@ class Orchestrator:
         briefs = [self.full_brief(b["id"]) for b in queue["executable"]]
         human_briefs = [self.full_brief(b["id"]) for b in queue["human_gates"]]
         knowledge = self.knowledge_summary()
+        dod_summary = self.dod_summary()
+        binding = gate_binding(self.reg)
         state = {
             "schema": "genesis-engine-state",
-            "engine_version": "1.0.0",
+            "engine_version": "3.0.0",
             "profile": self.profile,
             "rules": self.reg.rules,
             "stats": self.reg.stats(),
@@ -144,6 +147,11 @@ class Orchestrator:
             "briefs": briefs,
             "human_gate_briefs": human_briefs,
             "knowledge": knowledge,
+            "v3": {
+                "engine_version": "3.0.0",
+                "gate_binding_readiness": {g: b["readiness"] for g, b in binding.items()},
+                "dod": dod_summary,
+            },
             "v2": {
                 "engine_version": "2.0.0",
                 "ledger_clock": self.ledger.clock,
@@ -175,6 +183,19 @@ class Orchestrator:
             k["decision_records"] = sum(1 for ln in text.splitlines() if "| РШ-" in ln or ln.strip().startswith("### РШ-") or "| **РШ-" in ln)
             k["bytes"] = len(text.encode("utf-8"))
         return k
+
+    def dod_summary(self) -> dict:
+        """Итог последнего прогона Definition of Done (если исполнялся)."""
+        p = ENGINE_ROOT / "out" / "dod_report.json"
+        if not p.is_file():
+            return {"run": False}
+        try:
+            rep = json.loads(p.read_text(encoding="utf-8"))
+            return {"run": True, "passed": rep.get("passed"), "total": rep.get("total"),
+                    "all_pass": rep.get("all_pass"),
+                    "engine_version": rep.get("engine_version")}
+        except (json.JSONDecodeError, OSError):
+            return {"run": False}
 
     # ------------------------------------------------------------ артефакты
     def artifact_manifest(self, state: dict) -> dict:

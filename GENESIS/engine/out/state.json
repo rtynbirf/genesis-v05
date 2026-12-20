@@ -778,7 +778,7 @@
    "trigger": "Этап 12 активен; вход: зависимый артефакт в статусе APPROVED"
   }
  ],
- "engine_version": "1.0.0",
+ "engine_version": "3.0.0",
  "human_gate_briefs": [
   {
    "agent_role": "Владелец ворот (режиссёр/продюсер по карте решений)",
@@ -965,8 +965,8 @@
  ],
  "journal": [],
  "knowledge": {
-  "bytes": 20779,
-  "decision_records": 13,
+  "bytes": 23335,
+  "decision_records": 14,
   "decisions_log": "GENESIS/production/apo-chemu/DECISIONS_LOG.md"
  },
  "pipeline_check": {
@@ -1192,7 +1192,7 @@
   "Детерминизм: версии движка/моделей/seed/промптов фиксируются на ассете (повтор = идентичный результат)"
  ],
  "schema": "genesis-engine-state",
- "state_hash": "f5f9f4a9cf6ebd726cccf04b886a375392a07c6b4c785dd7541deec7a69fc3ab",
+ "state_hash": "7a5ac54e83fe412a28bbcd15cf7b7ed95d0c5893ccc805048034a26de2583ce5",
  "stats": {
   "cross_ops": 25,
   "families": {
@@ -2152,5 +2152,25 @@
    "rejected_total": 1
   },
   "wip_over_limit": []
+ },
+ "v3": {
+  "dod": {
+   "all_pass": true,
+   "engine_version": "3.0.0",
+   "passed": 10,
+   "run": true,
+   "total": 10
+  },
+  "engine_version": "3.0.0",
+  "gate_binding_readiness": {
+   "G0": 0.0,
+   "G1": 0.0,
+   "G2": 0.0,
+   "G3": 0.0,
+   "G4": 0.0,
+   "G5": 0.0,
+   "G6": 0.0,
+   "G7": 0.0
+  }
  }
 }

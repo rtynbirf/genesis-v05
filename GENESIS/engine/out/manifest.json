@@ -6,13 +6,13 @@
   },
   "GENESIS/engine/out/next_briefs.md": {
    "bytes": 37950,
-   "sha256": "06a0c55ddef03fbce31e012bc1cab9d205928d9c00c7492ecdd0a450d8f75354"
+   "sha256": "a9362c07d4e2079b14fab5f9ccc2f4cb41121298dfb14504d2b535d28e7429ea"
   },
   "GENESIS/engine/out/state.json": {
-   "bytes": 67810,
-   "sha256": "66399d0f0b3385d4d2bab0e36fff725f76684f7df0f4e9bb531853ac89e32d32"
+   "bytes": 68112,
+   "sha256": "5f25a032d4119d5d71abd3d8cbb974f0a222853b6b3f7b05d8ef57c62d2c7c8e"
   }
  },
  "schema": "genesis-artifact-registry",
- "tick_state_hash": "f5f9f4a9cf6ebd726cccf04b886a375392a07c6b4c785dd7541deec7a69fc3ab"
+ "tick_state_hash": "7a5ac54e83fe412a28bbcd15cf7b7ed95d0c5893ccc805048034a26de2583ce5"
 }
