@@ -221,7 +221,14 @@ class ProcessGenerator:
             missing_capabilities=tuple(sorted(missing_capabilities)),
             plan_sha256="",
         )
-        return ProcessPlan(**{**asdict(plan), "plan_sha256": sha256(_plan_payload(plan))})
+        return ProcessPlan(
+            schema=plan.schema,
+            goal=plan.goal,
+            steps=plan.steps,
+            missing_outputs=plan.missing_outputs,
+            missing_capabilities=plan.missing_capabilities,
+            plan_sha256=sha256(_plan_payload(plan)),
+        )
 
     @staticmethod
     def _topological(selected: Mapping[str, Step]) -> list[Step]:
