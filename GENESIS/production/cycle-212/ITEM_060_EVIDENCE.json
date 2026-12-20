@@ -1,0 +1,29 @@
+{
+  "item_id": "GEN-PROD-060",
+  "title": "Multiple concept variants",
+  "artifacts": [
+    "item_060_concept_variants.py",
+    "ITEM_060_SPEC.md",
+    "test_item_060.py",
+    "examples/item_060_concept_variants.json",
+    "ITEM_060_EVIDENCE.json"
+  ],
+  "contract_test_count": 19,
+  "coverage": [
+    "minimum three distinct variants",
+    "required creative dimensions",
+    "unique variant IDs",
+    "seven comparison criteria",
+    "evidence traceability",
+    "selection and human approval gate",
+    "similarity heuristic warning",
+    "deterministic SHA-256"
+  ],
+  "example_data": "synthetic alternatives, not approved concepts",
+  "test_execution_status": "PENDING",
+  "limitations": [
+    "No automatic concept generation",
+    "No external market or competitor research",
+    "Variant distinctness heuristic is not semantic proof"
+  ]
+}
