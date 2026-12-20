@@ -1,0 +1,28 @@
+{
+  "item_id": "GEN-PROD-070",
+  "source": "SOURCE_ITEMS_001_1585.md item 70",
+  "artifacts": [
+    "item_070_story_structure.py",
+    "ITEM_070_SPEC.md",
+    "test_item_070.py",
+    "examples/item_070_story_structure.json",
+    "ITEM_070_EVIDENCE.json"
+  ],
+  "contract_test_count": 20,
+  "coverage": [
+    "three-act structural container",
+    "beat identity, ownership, evidence and duration",
+    "character arc mapping",
+    "causal links and reference integrity",
+    "runtime estimation and variance warning",
+    "five handoff gates",
+    "deterministic structure SHA-256"
+  ],
+  "example_data": "synthetic structure only; not project-approved story material",
+  "test_execution_status": "PENDING",
+  "limitations": [
+    "No automatic creative-quality assessment",
+    "Act model is adaptable, not prescriptive",
+    "Runtime and causal rationale require human review"
+  ]
+}
