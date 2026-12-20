@@ -6,6 +6,7 @@ approval, promotes operation state, or treats a declared PASS as human sign-off.
 """
 from __future__ import annotations
 
+import datetime as dt
 import hashlib
 import json
 import pathlib
@@ -83,7 +84,12 @@ class ProductGateBridge:
             for row in checklist
         )
         review_date = record.get("date")
-        date_ok = isinstance(review_date, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", review_date) is not None
+        date_ok = False
+        if isinstance(review_date, str):
+            try:
+                date_ok = dt.date.fromisoformat(review_date).isoformat() == review_date
+            except ValueError:
+                date_ok = False
         findings = record.get("findings")
         valid = (
             record.get("product") == product_id
