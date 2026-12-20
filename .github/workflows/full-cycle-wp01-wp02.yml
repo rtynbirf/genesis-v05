@@ -1,0 +1,56 @@
+name: GENESIS full-cycle WP01-WP02 verification
+
+on:
+  pull_request:
+    paths:
+      - "GENESIS/production/full-cycle-1585/**"
+      - "GENESIS/production/cycle-212/**"
+      - ".github/workflows/full-cycle-wp01-wp02.yml"
+  push:
+    branches:
+      - main
+      - feat/production-cycle-212-engine
+    paths:
+      - "GENESIS/production/full-cycle-1585/**"
+      - "GENESIS/production/cycle-212/**"
+      - ".github/workflows/full-cycle-wp01-wp02.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: genesis-full-cycle-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  wp01:
+    name: WP01 source items 1-149
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Verify Python runtime
+        run: python3 --version
+      - name: Regenerate WP01 evidence
+        run: python3 GENESIS/production/full-cycle-1585/wp01/wp01_runner.py
+      - name: WP01 acceptance tests
+        run: python3 GENESIS/production/full-cycle-1585/wp01/wp01_tests.py
+      - name: Independent E01 QA
+        run: python3 GENESIS/production/full-cycle-1585/wp01/data/evidence/ap/e01_qa_check.py
+      - name: Verify committed WP01 outputs are reproducible
+        run: git diff --exit-code -- GENESIS/production/full-cycle-1585/wp01/out
+
+  wp02:
+    name: WP02 source items 150-290
+    needs: wp01
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Regenerate WP02 evidence
+        run: python3 GENESIS/production/full-cycle-1585/wp02/wp02_runner.py
+      - name: WP02 acceptance suite
+        run: python3 GENESIS/production/full-cycle-1585/wp02/wp02_tests.py
+      - name: Palette validator unit tests
+        working-directory: GENESIS/production/full-cycle-1585/wp02
+        run: python3 -m unittest -v test_validate_style_lock_palette.py
+      - name: Verify committed WP02 outputs are reproducible
+        run: git diff --exit-code -- GENESIS/production/full-cycle-1585/wp02/out
