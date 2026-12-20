@@ -1,409 +1,437 @@
 {
-  "schema": "genesis-production-pipeline",
-  "version": "1.9",
-  "updated": "2026-12-18",
-  "channel": "А ПОЧЕМУ?",
-  "tz": "PRODUCTION_TZ_ADDENDUM_v1_1.md",
-  "roadmap": "ROADMAP_v1.1.md",
-  "gates_doc": "PRODUCTION_GATES_G0_G7.md",
-  "validator": "validate_pipeline.py",
-  "rules": [
-    "PASS ставится только по доказательствам (существующие непустые файлы в evidence)",
-    "PASS не ставится через пропущенные ворота",
-    "поле signoff — человеческая приёмка; null означает: приёмка не поставлена",
-    "незаписанные файлы и несуществующие ролики не засчитываются",
-    "готовность ядра GENESIS не смешивается с готовностью мультсериала",
-    "модельные листы статуса PROPOSED каноном не являются (canon rule CHARACTER_BIBLE.md; РШ-018)",
-    "Внешние sign-off по TZ v1.2 обязательны; null не заменяется внутренним PASS."
-  ],
-  "products": {
-    "apo-chemu-001": {
-      "title": "Куда пропали углы?",
-      "tz_code": "СПМ-001",
-      "gates": {
-        "G0": {
-          "status": "PASS",
-          "date": "2026-12-17",
-          "who": "полимат-агент (сессия хозяина)",
-          "evidence": [
-            "EPISODE_001_SCIENCE_CARD_v2.md",
-            "episodes/apo-chemu-001.json"
-          ],
-          "signoff": null,
-          "note": "финальный sign-off научного редактора перед записью обязателен"
-        },
-        "G1": {
-          "status": "PASS",
-          "date": "2026-12-17",
-          "who": "полимат-агент (сессия хозяина)",
-          "evidence": [
-            "EPISODE_001_SAFETY_CARD.md",
-            "PILOT_001_SCIENCE_SAFETY_REVIEW.md"
-          ],
-          "signoff": null,
-          "note": "sign-off детского safety-специалиста перед съёмкой"
-        },
-        "G2": {
-          "status": "PASS",
-          "date": "2026-12-17",
-          "who": "полимат-агент (сессия хозяина)",
-          "evidence": [
-            "EPISODE_001_SCREENPLAY_v2.md"
-          ],
-          "signoff": null,
-          "note": "полный сценарий v2 на редактуре: table read и тайминг-проход"
-        },
-        "G3": {
-          "status": "PASS",
-          "date": "2026-12-17",
-          "who": "полимат-агент (мандат хозяина)",
-          "evidence": [
-            "EPISODE_001_STORYBOARD.md",
-            "PILOT_001_STORYBOARD_SHOTLIST.md",
-            "CHARACTER_MODEL_SHEETS_SPEC.md",
-            "assets/model-sheets/MS_TIM_v1.png",
-            "assets/model-sheets/MS_MIRA_v1.png",
-            "assets/model-sheets/MS_BEEP_v1.png",
-            "assets/model-sheets/MS_PIXEL_v1.png",
-            "assets/model-sheets/MS_BUBLIK_v1.png"
-          ],
-          "signoff": "полимат-агент (мандат хозяина, РШ-018)",
-          "note": "раскадровка, шотлист и спека готовы; визуальный канон УТВЕРЖДЁН РШ-018 — 5 модельных листов v1 CANON (canon rule CHARACTER_BIBLE.md v1.0.1); нет PROPOSED-арта, выданного за канон"
-        },
-        "G4": {
-          "status": "PASS",
-          "date": "2026-12-17",
-          "who": "полимат-агент (сессия хозяина)",
-          "evidence": [
-            "MUSIC_SONG_SOUND_SYSTEM.md",
-            "PILOT_001_VOICE_DIRECTION.md",
-            "PILOT_001_AUDIO_CUE_SHEET.md",
-            "assets/audio/ep001/scene2_demo_mix_v1.wav"
-          ],
-          "signoff": null,
-          "note": "производственный звук по РШ-016: 27 TTS-дублей по паспортам голосов; дубль v24 пересинтезирован 2026-12-17 (3,36 с, ЗАМ-008 закрыта), оригинальные синтез-музыка и SFX, джингл серии-марки; баланс реализован в демо-сведении; человеческий sign-off звукорежиссёра перед G6"
-        },
-        "G5": {
-          "status": "PASS",
-          "date": "2026-12-17",
-          "who": "полимат-агент (мандат хозяина)",
-          "evidence": [
-            "PILOT_001_ANIMATIC_REPORT.md",
-            "PILOT_001_ANIMATIC_TIMING.md",
-            "assets/video/ep001/animatic_scratch_v1.mp4",
-            "assets/audio/ep001/ep001_animatic_audio_v1.wav"
-          ],
-          "signoff": null,
-          "note": "аниматик-скретч v1 собран и проверен по чек-листу G5 (отчёт PILOT_001_ANIMATIC_REPORT.md): тайминг в коридоре 230+30 с, наложений нет; находка про взрослого в кадре — ЗАМ-010; человеческий просмотр трека перед G6 обязателен"
-        },
-        "G6": {
-          "status": "PASS",
-          "date": "2026-12-18",
-          "who": "полимат-агент (исполнитель animation_postproduction, мандат владельца)",
-          "evidence": [
-            "assets/release/ep001/ep001_master_16x9_v1.mp4",
-            "assets/release/ep001/ep001_final_mix_v1.wav",
-            "assets/release/ep001/ep001_captions_ru_v1.srt",
-            "assets/release/ep001/ep001_thumb_1280x720_v1.jpg",
-            "assets/release/ep001/ep001_shorts_9x16_full_v1.mp4",
-            "assets/release/ep001/ep001_shorts_9x16_hook_v1.mp4",
-            "assets/release/ep001/ep001_shorts_9x16_discovery_v1.mp4",
-            "assets/release/ep001/qc/master_acceptance_record.md",
-            "assets/release/ep001/qc/master_audio_stems_check.json",
-            "assets/release/ep001/qc/master_luma_flash_check.json",
-            "assets/release/ep001/qc/agent_sound_qc.md",
-            "assets/release/ep001/qc/agent_visual_qc.md",
-            "assets/release/ep001/SHA256SUMS_release.txt",
-            "PILOT_001_G6_ACCEPTANCE.md",
-            "../../../scripts/gen_ep001_final.py"
-          ],
-          "signoff": "мастер проекта (мандат владельца, 2026-12-18): приёмка подписана после независимых вердиктов accepted (G4/G5/G6 — reviews/*.r1.json); доказательства — qc/master_acceptance_record.md",
-          "note": "G6 PASS: все производные собраны из одного оригинала (scripts/gen_ep001_final.py, воспроизводимый) и просмотрены; «потом доделаем» нет — обложка 1280×720 создана 2026-12-18; приёмочная батарея мастера: 12/12 PASS (qc/master_acceptance_record.md): ffprobe 1920×1080@25/260.0 с, мастер↔сведение corr 0.999925, окна 27/27 голосов, I=−16.38 LUFS / TP=−0.94 dBTP (независимый замер), фоточувствительность 6500 кадров max 1 скачок luma/с; честные наблюдения — ISSUES_LOG ЗАМ-012 (стемы — независимые рендеры, окна цифровой тишины по замыслу G5)"
-        },
-        "G7": {
-          "status": "PASS",
-          "date": "2026-12-18",
-          "who": "полимат-агент (исполнитель release_producer, мандат владельца)",
-          "evidence": [
-            "PILOT_001_RELEASE_MANIFEST.json",
-            "assets/release/ep001/SHA256SUMS_release.txt",
-            "assets/release/ep001/ep001_thumb_1280x720_v1.jpg",
-            "assets/release/ep001/qc/master_acceptance_record.md",
-            "DECISIONS_LOG.md",
-            "ROADMAP_v1.1.md",
-            "PILOT_001_G6_ACCEPTANCE.md"
-          ],
-          "signoff": "мастер проекта (мандат владельца, 2026-12-18): релиз-фиксация подтверждена, ревью accepted (reviews/apo-chemu-001__G7.r1.json); Release ep001-v1.0.0",
-          "note": "первый выпущенный выпуск «А ПОЧЕМУ?»: released_episodes 0 → 1; GitHub Release ep001-v1.0.0 — https://github.com/rtynbirf/genesis-v05/releases/tag/ep001-v1.0.0 (мастер, 3 производных 9:16, субтитры, обложка); контрольные суммы SHA256SUMS_release.txt; ревью science_editor — reviews/apo-chemu-001__G7.r1.json (вервикт в review-PR); публикация на платформе YouTube — действие владельца канала по YOUTUBE_LAUNCH_PACKAGE.md (Definition of Ready to Publish выполнен: мастер+производные+субтитры+обложка, права самородные, аудитория made_for_kids)"
-        }
-      }
+ "schema": "genesis-production-pipeline",
+ "version": "2.1",
+ "updated": "2026-12-20",
+ "channel": "А ПОЧЕМУ?",
+ "tz": "PRODUCTION_TZ_ADDENDUM_v1_1.md",
+ "roadmap": "ROADMAP_v1.1.md",
+ "gates_doc": "PRODUCTION_GATES_G0_G7.md",
+ "validator": "validate_pipeline.py",
+ "rules": [
+  "PASS ставится только по доказательствам (существующие непустые файлы в evidence)",
+  "PASS не ставится через пропущенные ворота",
+  "поле signoff — человеческая приёмка; null означает: приёмка не поставлена",
+  "незаписанные файлы и несуществующие ролики не засчитываются",
+  "готовность ядра GENESIS не смешивается с готовностью мультсериала",
+  "модельные листы статуса PROPOSED каноном не являются (canon rule CHARACTER_BIBLE.md; РШ-018)",
+  "Внешние sign-off по TZ v1.2 обязательны; null не заменяется внутренним PASS."
+ ],
+ "products": {
+  "apo-chemu-001": {
+   "title": "Куда пропали углы?",
+   "tz_code": "СПМ-001",
+   "gates": {
+    "G0": {
+     "status": "PASS",
+     "date": "2026-12-17",
+     "who": "полимат-агент (сессия хозяина)",
+     "evidence": [
+      "EPISODE_001_SCIENCE_CARD_v2.md",
+      "episodes/apo-chemu-001.json"
+     ],
+     "signoff": null,
+     "note": "финальный sign-off научного редактора перед записью обязателен"
     },
-    "apo-chemu-002": {
-      "title": "Почему мыльный пузырь переливается цветами?",
-      "tz_code": "пилот-02",
-      "gates": {
-        "G0": {
-          "status": "PASS",
-          "date": "2026-12-17",
-          "who": "полимат-агент (сессия хозяина)",
-          "evidence": [
-            "pilot-02-why-bubbles-have-colors.md",
-            "EPISODE_002_SCIENCE_CARD.md",
-            "episodes/apo-chemu-002.json"
-          ],
-          "signoff": null,
-          "note": "ЗАМ-006 закрыта: карточка утверждений с источниками и границами оформлена (ru.wikipedia «Мыльный пузырь», «Интерференция света», en.wikipedia «Thin-film interference»; обращения 2026-12-17); открытый пункт (последовательность цветов) помечен ОТКРЫТО и в сценарии не утверждается"
-        },
-        "G1": {
-          "status": "PASS",
-          "date": "2026-12-17",
-          "who": "полимат-агент (сессия хозяина)",
-          "evidence": [
-            "EPISODE_002_SAFETY_CARD.md",
-            "EPISODE_002_SCREENPLAY.md"
-          ],
-          "signoff": null,
-          "note": "ЗАМ-006 закрыта: отдельная карточка безопасности создана (взрослый с раствором и фонариком; фонарик не в глаза; плавные переливы без мерцания); sign-off safety-специалиста перед съёмкой"
-        },
-        "G2": {
-          "status": "PASS",
-          "date": "2026-12-17",
-          "who": "полимат-агент (сессия хозяина)",
-          "evidence": [
-            "EPISODE_002_SCREENPLAY.md"
-          ],
-          "signoff": null,
-          "note": "полный сценарий v1.0.0 по беатам, квалификаторы «обычно/почти/малый/свободный» сохранены; на научной/safety/режиссёрской приёмке"
-        },
-        "G3": {
-          "status": "PASS",
-          "date": "2026-12-17",
-          "who": "полимат-агент (мандат хозяина)",
-          "evidence": [
-            "EPISODE_002_STORYBOARD.md",
-            "EPISODE_001_STORYBOARD.md",
-            "assets/model-sheets/MS_TIM_v1.png",
-            "assets/model-sheets/MS_MIRA_v1.png",
-            "assets/model-sheets/MS_BEEP_v1.png",
-            "assets/model-sheets/MS_PIXEL_v1.png",
-            "assets/model-sheets/MS_BUBLIK_v1.png"
-          ],
-          "signoff": "полимат-агент (мандат хозяина, РШ-018)",
-          "note": "раскадровка готова (8 сцен, плавная ирисация, модель-подписи); визуальный канон УТВЕРЖДЁН РШ-018 — листы CANON; нет PROPOSED-арта, выданного за канон"
-        },
-        "G4": {
-          "status": "PASS",
-          "date": "2026-12-17",
-          "who": "полимат-агент (мандат хозяина)",
-          "evidence": [
-            "PILOT_002_AUDIO_CUE_SHEET.md",
-            "assets/audio/ep002/scene2_demo_mix_v1.wav",
-            "assets/audio/ep002/sfx_gliss_shimmer_v1.wav",
-            "assets/audio/ep002/bed_canopy_shade_v1.wav",
-            "assets/audio/ep002/sfx_flashlight_click_v1.wav"
-          ],
-          "signoff": null,
-          "note": "партия звука записана полностью (РШ-016/РШ-019): 30/30 дублей по паспортам голосов (24 прямым синтезом, 6 восстановлены WSOLA/ресемплингом без сдвига тона при детерминированном растяжении синтеза), 3 оригинальные фонограммы серии, демо-сведение сцены 2; аудит темпа 30/30 в норме; человеческий sign-off звукорежиссёра перед G6"
-        },
-        "G5": {
-          "status": "PASS",
-          "date": "2026-12-18",
-          "who": "полимат-агент (мандат хозяина, animatic_editor)",
-          "evidence": [
-            "PILOT_002_ANIMATIC_REPORT.md",
-            "PILOT_002_ANIMATIC_TIMING.md",
-            "assets/video/ep002/animatic_scratch_v1.mp4",
-            "assets/audio/ep002/ep002_animatic_audio_v1.wav",
-            "assets/video/ep002/qc/animatic_scratch_v1_verify.json",
-            "scripts/real_video_engine.py",
-            "scripts/episodes/apo-chemu-002.json"
-          ],
-          "signoff": null,
-          "note": "аниматик-скретч v1 собран МЕХАНИЗМОМ РЕАЛЬНОГО ВИДЕО (scripts/real_video_engine.py, контракт episodes/apo-chemu-002.json): полный прогон 260.000 c (ffprobe), 11 ключевых кадров по VISUAL_CANON_v1 (стиль B) + карта серии, 30/30 дублей G4 в окнах партитуры, бэд/SFX/джингл; прогоны: пустых кадров 0.19%, вспышек 0 (WBL W3), громкость −19.48 LUFS; чипы «МОДЕЛЬ» постоянны на сценах 2/4/5 в зоне 9:16; человеческий просмотр трека перед G6 обязателен"
-        },
-        "G6": {
-          "status": "PASS",
-          "date": "2026-12-18",
-          "who": "полимат-агент (мандат хозяина, animation_postproduction)",
-          "evidence": [
-            "assets/release/ep002/ep002_master_16x9_v1.mp4",
-            "assets/release/ep002/ep002_final_mix_v1.wav",
-            "assets/subtitles/ep002/ep002_captions_ru_v1.srt",
-            "assets/release/ep002/ep002_shorts_9x16_full_v1.mp4",
-            "assets/release/ep002/ep002_shorts_9x16_hook_v1.mp4",
-            "assets/release/ep002/ep002_shorts_9x16_discovery_v1.mp4",
-            "assets/release/ep002/ep002_thumb_1280x720_v1.jpg",
-            "assets/release/ep002/stems/dialogue_stem_v1.wav",
-            "assets/release/ep002/stems/effects_stem_v1.wav",
-            "assets/release/ep002/stems/music_stem_v1.wav",
-            "assets/release/ep002/qc/agent_sound_qc.md",
-            "assets/release/ep002/qc/agent_visual_qc.md",
-            "assets/release/ep002/qc/contact_sheet.jpg",
-            "assets/release/ep002/qc/ep002_master_16x9_v1_ffprobe.json",
-            "assets/release/ep002/qc/ep002_master_16x9_v1_luma_flash_check.json",
-            "assets/release/ep002/qc/ep002_master_16x9_v1_verify.json",
-            "assets/release/ep002/qc/master_acceptance_record.md",
-            "assets/release/ep002/qc/master_audio_stems_check.json",
-            "assets/release/ep002/qc/silence_gaps.json",
-            "assets/release/ep002/SHA256SUMS_release.txt",
-            "PILOT_002_G6_ACCEPTANCE.md",
-            "scripts/real_video_engine.py"
-          ],
-          "signoff": "мастер проекта (мандат владельца, 2026-12-18): приёмка подписана после независимых вердиктов accepted (G5/G6 — reviews/*.r1.json); доказательства — qc/master_acceptance_record.md, 12/12 приёмочной батареи",
-          "note": "техническая сборка G6 выполнена механизмом (мастер 16:9 + производные 9:16 из одного оригинала + субтитры + стемы + QC; РШ-022/РШ-024): приёмочная батарея 12/12 PASS, независимые QC звука/картинки PASS, реальный просмотр video-understand — все 8 сцен + карта серии, 0 вспышек; замечания неблокирующие зафиксированы честно; человеческая приёмка — sign-off мастера по мандату владельца"
-        },
-        "G7": {
-          "status": "PASS",
-          "date": "2026-12-18",
-          "who": "полимат-агент (мандат хозяина, release_producer)",
-          "evidence": [
-            "PILOT_002_RELEASE_MANIFEST.json",
-            "PILOT_002_RELEASE_PACK.md",
-            "assets/release/ep002/SHA256SUMS_release.txt",
-            "ROADMAP_v1.1.md",
-            "DECISIONS_LOG.md"
-          ],
-          "signoff": "мастер проекта (мандат владельца, 2026-12-18): релиз-фиксация подтверждена, ревью accepted (reviews/apo-chemu-002__G7.r1.json); Release ep002-v1.0.0",
-          "note": "релиз-фиксация EP002 v1.0.0: манифест с проверенными deliverables (противоречие «animatic: not_created» устранено фактом), SHA256SUMS_release.txt (17 артефактов), GitHub Release ep002-v1.0.0, ROADMAP 20/24 (83.33%), released_episodes 2"
-        }
-      }
+    "G1": {
+     "status": "PASS",
+     "date": "2026-12-17",
+     "who": "полимат-агент (сессия хозяина)",
+     "evidence": [
+      "EPISODE_001_SAFETY_CARD.md",
+      "PILOT_001_SCIENCE_SAFETY_REVIEW.md"
+     ],
+     "signoff": null,
+     "note": "sign-off детского safety-специалиста перед съёмкой"
     },
-    "apo-chemu-003": {
-      "title": "Почему небо голубое?",
-      "tz_code": "СПМ-002 (ред. v1.1)",
-      "gates": {
-        "G0": {
-          "status": "PASS",
-          "date": "2026-12-17",
-          "who": "полимат-агент (сессия хозяина)",
-          "evidence": [
-            "EPISODE_003_SCIENCE_CARD.md"
-          ],
-          "signoff": null,
-          "note": "источники NASA Space Place (RU/EN) и ru.wikipedia (Рэлей); открытый пункт «почему не фиолетовое» помечен ОТКРЫТО (ЗАМ-007)"
-        },
-        "G1": {
-          "status": "PASS",
-          "date": "2026-12-17",
-          "who": "полимат-агент (сессия хозяина)",
-          "evidence": [
-            "EPISODE_003_SAFETY_CARD.md"
-          ],
-          "signoff": null,
-          "note": "призма/фонарик: риски и меры описаны; sign-off safety-специалиста перед съёмкой"
-        },
-        "G2": {
-          "status": "PASS",
-          "date": "2026-12-17",
-          "who": "полимат-агент (сессия хозяина)",
-          "evidence": [
-            "EPISODE_003_SCREENPLAY_v1.md"
-          ],
-          "signoff": null,
-          "note": "сценарий v1 по беатам редакции хозяина v1.1; на редактуре"
-        },
-        "G3": {
-          "status": "PASS",
-          "date": "2026-12-17",
-          "who": "полимат-агент (мандат хозяина)",
-          "evidence": [
-            "EPISODE_003_STORYBOARD.md",
-            "EPISODE_003_WARDROBE_BREAKDOWN.md",
-            "assets/model-sheets/MS_TIM_v1.png",
-            "assets/model-sheets/MS_MIRA_v1.png",
-            "assets/model-sheets/MS_BEEP_v1.png",
-            "assets/model-sheets/MS_PIXEL_v1.png",
-            "assets/model-sheets/MS_BUBLIK_v1.png"
-          ],
-          "signoff": "полимат-агент (мандат хозяина, РШ-018)",
-          "note": "раскадровка (8 сцен, включая «сухую» версию сцены 6 без песни) и гардеробная разбивка готовы; визуальный канон УТВЕРЖДЁН РШ-018 — листы CANON; нет PROPOSED-арта, выданного за канон"
-        },
-        "G4": {
-          "status": "NOT_STARTED",
-          "evidence": [
-            "PILOT_003_AUDIO_CUE_SHEET.md",
-            "EP003_AUDIO_SESSION_MANIFEST.json",
-            "EPISODE_003_SCREENPLAY_v1.md",
-            "EPISODE_003_SCIENCE_CARD.md",
-            "MUSIC_SONG_SOUND_SYSTEM.md",
-            "assets/audio/system/ep03_blue_light_song_ref.wav"
-          ],
-          "note": "Подготовка G4 зафиксирована: cue sheet и 20-позиционный session manifest сверены с актуальным сценарием; запись не выполнялась. Диалоги, SFX, stems и premix отсутствуют; текст песни требует построчного science sign-off. G4 остаётся NOT_STARTED до фактических аудиофайлов, QC и human review."
-        },
-        "G5": {
-          "status": "NOT_STARTED",
-          "evidence": [],
-          "note": "аниматик не создавался"
-        },
-        "G6": {
-          "status": "NOT_STARTED",
-          "evidence": [],
-          "note": "мастер-файл и субтитры — не начинались"
-        },
-        "G7": {
-          "status": "NOT_STARTED",
-          "evidence": [],
-          "note": "релиз-фиксация не начиналась"
-        }
-      }
+    "G2": {
+     "status": "PASS",
+     "date": "2026-12-17",
+     "who": "полимат-агент (сессия хозяина)",
+     "evidence": [
+      "EPISODE_001_SCREENPLAY_v2.md"
+     ],
+     "signoff": null,
+     "note": "полный сценарий v2 на редактуре: table read и тайминг-проход"
     },
-    "apo-chemu-004": {
-      "title": "Как знак сохраняет знание?",
-      "tz_code": "GEN-APO-004",
-      "status": "DRAFT",
-      "gates": {
-        "G0": {
-          "status": "NOT_STARTED",
-          "evidence": [],
-          "note": "Research dossier exists; fact-check and subject-matter review still required."
-        },
-        "G1": {
-          "status": "NOT_STARTED",
-          "evidence": [],
-          "note": "No acceptance evidence yet."
-        },
-        "G2": {
-          "status": "NOT_STARTED",
-          "evidence": [],
-          "note": "No acceptance evidence yet."
-        },
-        "G3": {
-          "status": "NOT_STARTED",
-          "evidence": [],
-          "note": "No acceptance evidence yet."
-        },
-        "G4": {
-          "status": "NOT_STARTED",
-          "evidence": [],
-          "note": "No acceptance evidence yet."
-        },
-        "G5": {
-          "status": "NOT_STARTED",
-          "evidence": [],
-          "note": "No acceptance evidence yet."
-        },
-        "G6": {
-          "status": "NOT_STARTED",
-          "evidence": [],
-          "note": "No acceptance evidence yet."
-        },
-        "G7": {
-          "status": "NOT_STARTED",
-          "evidence": [],
-          "note": "No acceptance evidence yet."
-        }
-      }
+    "G3": {
+     "status": "PASS",
+     "date": "2026-12-17",
+     "who": "полимат-агент (мандат хозяина)",
+     "evidence": [
+      "EPISODE_001_STORYBOARD.md",
+      "PILOT_001_STORYBOARD_SHOTLIST.md",
+      "CHARACTER_MODEL_SHEETS_SPEC.md",
+      "assets/model-sheets/MS_TIM_v1.png",
+      "assets/model-sheets/MS_MIRA_v1.png",
+      "assets/model-sheets/MS_BEEP_v1.png",
+      "assets/model-sheets/MS_PIXEL_v1.png",
+      "assets/model-sheets/MS_BUBLIK_v1.png"
+     ],
+     "signoff": "полимат-агент (мандат хозяина, РШ-018)",
+     "note": "раскадровка, шотлист и спека готовы; визуальный канон УТВЕРЖДЁН РШ-018 — 5 модельных листов v1 CANON (canon rule CHARACTER_BIBLE.md v1.0.1); нет PROPOSED-арта, выданного за канон"
+    },
+    "G4": {
+     "status": "PASS",
+     "date": "2026-12-17",
+     "who": "полимат-агент (сессия хозяина)",
+     "evidence": [
+      "MUSIC_SONG_SOUND_SYSTEM.md",
+      "PILOT_001_VOICE_DIRECTION.md",
+      "PILOT_001_AUDIO_CUE_SHEET.md",
+      "assets/audio/ep001/scene2_demo_mix_v1.wav"
+     ],
+     "signoff": null,
+     "note": "производственный звук по РШ-016: 27 TTS-дублей по паспортам голосов; дубль v24 пересинтезирован 2026-12-17 (3,36 с, ЗАМ-008 закрыта), оригинальные синтез-музыка и SFX, джингл серии-марки; баланс реализован в демо-сведении; человеческий sign-off звукорежиссёра перед G6"
+    },
+    "G5": {
+     "status": "PASS",
+     "date": "2026-12-17",
+     "who": "полимат-агент (мандат хозяина)",
+     "evidence": [
+      "PILOT_001_ANIMATIC_REPORT.md",
+      "PILOT_001_ANIMATIC_TIMING.md",
+      "assets/video/ep001/animatic_scratch_v1.mp4",
+      "assets/audio/ep001/ep001_animatic_audio_v1.wav"
+     ],
+     "signoff": null,
+     "note": "аниматик-скретч v1 собран и проверен по чек-листу G5 (отчёт PILOT_001_ANIMATIC_REPORT.md): тайминг в коридоре 230+30 с, наложений нет; находка про взрослого в кадре — ЗАМ-010; человеческий просмотр трека перед G6 обязателен"
+    },
+    "G6": {
+     "status": "PASS",
+     "date": "2026-12-18",
+     "who": "полимат-агент (исполнитель animation_postproduction, мандат владельца)",
+     "evidence": [
+      "assets/release/ep001/ep001_master_16x9_v1.mp4",
+      "assets/release/ep001/ep001_final_mix_v1.wav",
+      "assets/release/ep001/ep001_captions_ru_v1.srt",
+      "assets/release/ep001/ep001_thumb_1280x720_v1.jpg",
+      "assets/release/ep001/ep001_shorts_9x16_full_v1.mp4",
+      "assets/release/ep001/ep001_shorts_9x16_hook_v1.mp4",
+      "assets/release/ep001/ep001_shorts_9x16_discovery_v1.mp4",
+      "assets/release/ep001/qc/master_acceptance_record.md",
+      "assets/release/ep001/qc/master_audio_stems_check.json",
+      "assets/release/ep001/qc/master_luma_flash_check.json",
+      "assets/release/ep001/qc/agent_sound_qc.md",
+      "assets/release/ep001/qc/agent_visual_qc.md",
+      "assets/release/ep001/SHA256SUMS_release.txt",
+      "PILOT_001_G6_ACCEPTANCE.md",
+      "../../../scripts/gen_ep001_final.py"
+     ],
+     "signoff": "мастер проекта (мандат владельца, 2026-12-18): приёмка подписана после независимых вердиктов accepted (G4/G5/G6 — reviews/*.r1.json); доказательства — qc/master_acceptance_record.md",
+     "note": "G6 PASS: все производные собраны из одного оригинала (scripts/gen_ep001_final.py, воспроизводимый) и просмотрены; «потом доделаем» нет — обложка 1280×720 создана 2026-12-18; приёмочная батарея мастера: 12/12 PASS (qc/master_acceptance_record.md): ffprobe 1920×1080@25/260.0 с, мастер↔сведение corr 0.999925, окна 27/27 голосов, I=−16.38 LUFS / TP=−0.94 dBTP (независимый замер), фоточувствительность 6500 кадров max 1 скачок luma/с; честные наблюдения — ISSUES_LOG ЗАМ-012 (стемы — независимые рендеры, окна цифровой тишины по замыслу G5)"
+    },
+    "G7": {
+     "status": "PASS",
+     "date": "2026-12-18",
+     "who": "полимат-агент (исполнитель release_producer, мандат владельца)",
+     "evidence": [
+      "PILOT_001_RELEASE_MANIFEST.json",
+      "assets/release/ep001/SHA256SUMS_release.txt",
+      "assets/release/ep001/ep001_thumb_1280x720_v1.jpg",
+      "assets/release/ep001/qc/master_acceptance_record.md",
+      "DECISIONS_LOG.md",
+      "ROADMAP_v1.1.md",
+      "PILOT_001_G6_ACCEPTANCE.md"
+     ],
+     "signoff": "мастер проекта (мандат владельца, 2026-12-18): релиз-фиксация подтверждена, ревью accepted (reviews/apo-chemu-001__G7.r1.json); Release ep001-v1.0.0",
+     "note": "первый выпущенный выпуск «А ПОЧЕМУ?»: released_episodes 0 → 1; GitHub Release ep001-v1.0.0 — https://github.com/rtynbirf/genesis-v05/releases/tag/ep001-v1.0.0 (мастер, 3 производных 9:16, субтитры, обложка); контрольные суммы SHA256SUMS_release.txt; ревью science_editor — reviews/apo-chemu-001__G7.r1.json (вервикт в review-PR); публикация на платформе YouTube — действие владельца канала по YOUTUBE_LAUNCH_PACKAGE.md (Definition of Ready to Publish выполнен: мастер+производные+субтитры+обложка, права самородные, аудитория made_for_kids)"
     }
+   }
   },
-  "progress_snapshot": {
-    "source": "products[*].gates",
-    "total_gates": 24,
-    "passed": 20,
-    "blocked": 0,
-    "not_started": 4,
-    "gate_coverage_pct": 83.33,
-    "released_episodes": 2,
-    "calculated_from_statuses": true,
-    "meaning": "gate coverage only; not percentage of completed video or release readiness"
+  "apo-chemu-002": {
+   "title": "Почему мыльный пузырь переливается цветами?",
+   "tz_code": "пилот-02",
+   "gates": {
+    "G0": {
+     "status": "PASS",
+     "date": "2026-12-17",
+     "who": "полимат-агент (сессия хозяина)",
+     "evidence": [
+      "pilot-02-why-bubbles-have-colors.md",
+      "EPISODE_002_SCIENCE_CARD.md",
+      "episodes/apo-chemu-002.json"
+     ],
+     "signoff": null,
+     "note": "ЗАМ-006 закрыта: карточка утверждений с источниками и границами оформлена (ru.wikipedia «Мыльный пузырь», «Интерференция света», en.wikipedia «Thin-film interference»; обращения 2026-12-17); открытый пункт (последовательность цветов) помечен ОТКРЫТО и в сценарии не утверждается"
+    },
+    "G1": {
+     "status": "PASS",
+     "date": "2026-12-17",
+     "who": "полимат-агент (сессия хозяина)",
+     "evidence": [
+      "EPISODE_002_SAFETY_CARD.md",
+      "EPISODE_002_SCREENPLAY.md"
+     ],
+     "signoff": null,
+     "note": "ЗАМ-006 закрыта: отдельная карточка безопасности создана (взрослый с раствором и фонариком; фонарик не в глаза; плавные переливы без мерцания); sign-off safety-специалиста перед съёмкой"
+    },
+    "G2": {
+     "status": "PASS",
+     "date": "2026-12-17",
+     "who": "полимат-агент (сессия хозяина)",
+     "evidence": [
+      "EPISODE_002_SCREENPLAY.md"
+     ],
+     "signoff": null,
+     "note": "полный сценарий v1.0.0 по беатам, квалификаторы «обычно/почти/малый/свободный» сохранены; на научной/safety/режиссёрской приёмке"
+    },
+    "G3": {
+     "status": "PASS",
+     "date": "2026-12-17",
+     "who": "полимат-агент (мандат хозяина)",
+     "evidence": [
+      "EPISODE_002_STORYBOARD.md",
+      "EPISODE_001_STORYBOARD.md",
+      "assets/model-sheets/MS_TIM_v1.png",
+      "assets/model-sheets/MS_MIRA_v1.png",
+      "assets/model-sheets/MS_BEEP_v1.png",
+      "assets/model-sheets/MS_PIXEL_v1.png",
+      "assets/model-sheets/MS_BUBLIK_v1.png"
+     ],
+     "signoff": "полимат-агент (мандат хозяина, РШ-018)",
+     "note": "раскадровка готова (8 сцен, плавная ирисация, модель-подписи); визуальный канон УТВЕРЖДЁН РШ-018 — листы CANON; нет PROPOSED-арта, выданного за канон"
+    },
+    "G4": {
+     "status": "PASS",
+     "date": "2026-12-17",
+     "who": "полимат-агент (мандат хозяина)",
+     "evidence": [
+      "PILOT_002_AUDIO_CUE_SHEET.md",
+      "assets/audio/ep002/scene2_demo_mix_v1.wav",
+      "assets/audio/ep002/sfx_gliss_shimmer_v1.wav",
+      "assets/audio/ep002/bed_canopy_shade_v1.wav",
+      "assets/audio/ep002/sfx_flashlight_click_v1.wav"
+     ],
+     "signoff": null,
+     "note": "партия звука записана полностью (РШ-016/РШ-019): 30/30 дублей по паспортам голосов (24 прямым синтезом, 6 восстановлены WSOLA/ресемплингом без сдвига тона при детерминированном растяжении синтеза), 3 оригинальные фонограммы серии, демо-сведение сцены 2; аудит темпа 30/30 в норме; человеческий sign-off звукорежиссёра перед G6"
+    },
+    "G5": {
+     "status": "PASS",
+     "date": "2026-12-18",
+     "who": "полимат-агент (мандат хозяина, animatic_editor)",
+     "evidence": [
+      "PILOT_002_ANIMATIC_REPORT.md",
+      "PILOT_002_ANIMATIC_TIMING.md",
+      "assets/video/ep002/animatic_scratch_v1.mp4",
+      "assets/audio/ep002/ep002_animatic_audio_v1.wav",
+      "assets/video/ep002/qc/animatic_scratch_v1_verify.json",
+      "scripts/real_video_engine.py",
+      "scripts/episodes/apo-chemu-002.json"
+     ],
+     "signoff": null,
+     "note": "аниматик-скретч v1 собран МЕХАНИЗМОМ РЕАЛЬНОГО ВИДЕО (scripts/real_video_engine.py, контракт episodes/apo-chemu-002.json): полный прогон 260.000 c (ffprobe), 11 ключевых кадров по VISUAL_CANON_v1 (стиль B) + карта серии, 30/30 дублей G4 в окнах партитуры, бэд/SFX/джингл; прогоны: пустых кадров 0.19%, вспышек 0 (WBL W3), громкость −19.48 LUFS; чипы «МОДЕЛЬ» постоянны на сценах 2/4/5 в зоне 9:16; человеческий просмотр трека перед G6 обязателен"
+    },
+    "G6": {
+     "status": "PASS",
+     "date": "2026-12-18",
+     "who": "полимат-агент (мандат хозяина, animation_postproduction)",
+     "evidence": [
+      "assets/release/ep002/ep002_master_16x9_v1.mp4",
+      "assets/release/ep002/ep002_final_mix_v1.wav",
+      "assets/subtitles/ep002/ep002_captions_ru_v1.srt",
+      "assets/release/ep002/ep002_shorts_9x16_full_v1.mp4",
+      "assets/release/ep002/ep002_shorts_9x16_hook_v1.mp4",
+      "assets/release/ep002/ep002_shorts_9x16_discovery_v1.mp4",
+      "assets/release/ep002/ep002_thumb_1280x720_v1.jpg",
+      "assets/release/ep002/stems/dialogue_stem_v1.wav",
+      "assets/release/ep002/stems/effects_stem_v1.wav",
+      "assets/release/ep002/stems/music_stem_v1.wav",
+      "assets/release/ep002/qc/agent_sound_qc.md",
+      "assets/release/ep002/qc/agent_visual_qc.md",
+      "assets/release/ep002/qc/contact_sheet.jpg",
+      "assets/release/ep002/qc/ep002_master_16x9_v1_ffprobe.json",
+      "assets/release/ep002/qc/ep002_master_16x9_v1_luma_flash_check.json",
+      "assets/release/ep002/qc/ep002_master_16x9_v1_verify.json",
+      "assets/release/ep002/qc/master_acceptance_record.md",
+      "assets/release/ep002/qc/master_audio_stems_check.json",
+      "assets/release/ep002/qc/silence_gaps.json",
+      "assets/release/ep002/SHA256SUMS_release.txt",
+      "PILOT_002_G6_ACCEPTANCE.md",
+      "scripts/real_video_engine.py"
+     ],
+     "signoff": "мастер проекта (мандат владельца, 2026-12-18): приёмка подписана после независимых вердиктов accepted (G5/G6 — reviews/*.r1.json); доказательства — qc/master_acceptance_record.md, 12/12 приёмочной батареи",
+     "note": "техническая сборка G6 выполнена механизмом (мастер 16:9 + производные 9:16 из одного оригинала + субтитры + стемы + QC; РШ-022/РШ-024): приёмочная батарея 12/12 PASS, независимые QC звука/картинки PASS, реальный просмотр video-understand — все 8 сцен + карта серии, 0 вспышек; замечания неблокирующие зафиксированы честно; человеческая приёмка — sign-off мастера по мандату владельца"
+    },
+    "G7": {
+     "status": "PASS",
+     "date": "2026-12-18",
+     "who": "полимат-агент (мандат хозяина, release_producer)",
+     "evidence": [
+      "PILOT_002_RELEASE_MANIFEST.json",
+      "PILOT_002_RELEASE_PACK.md",
+      "assets/release/ep002/SHA256SUMS_release.txt",
+      "ROADMAP_v1.1.md",
+      "DECISIONS_LOG.md"
+     ],
+     "signoff": "мастер проекта (мандат владельца, 2026-12-18): релиз-фиксация подтверждена, ревью accepted (reviews/apo-chemu-002__G7.r1.json); Release ep002-v1.0.0",
+     "note": "релиз-фиксация EP002 v1.0.0: манифест с проверенными deliverables (противоречие «animatic: not_created» устранено фактом), SHA256SUMS_release.txt (17 артефактов), GitHub Release ep002-v1.0.0, ROADMAP 20/24 (83.33%), released_episodes 2"
+    }
+   }
+  },
+  "apo-chemu-003": {
+   "title": "Почему небо голубое?",
+   "tz_code": "СПМ-002 (ред. v1.1)",
+   "gates": {
+    "G0": {
+     "status": "PASS",
+     "date": "2026-12-17",
+     "who": "полимат-агент (сессия хозяина)",
+     "evidence": [
+      "EPISODE_003_SCIENCE_CARD.md"
+     ],
+     "signoff": null,
+     "note": "источники NASA Space Place (RU/EN) и ru.wikipedia (Рэлей); открытый пункт «почему не фиолетовое» помечен ОТКРЫТО (ЗАМ-007)"
+    },
+    "G1": {
+     "status": "PASS",
+     "date": "2026-12-17",
+     "who": "полимат-агент (сессия хозяина)",
+     "evidence": [
+      "EPISODE_003_SAFETY_CARD.md"
+     ],
+     "signoff": null,
+     "note": "призма/фонарик: риски и меры описаны; sign-off safety-специалиста перед съёмкой"
+    },
+    "G2": {
+     "status": "PASS",
+     "date": "2026-12-17",
+     "who": "полимат-агент (сессия хозяина)",
+     "evidence": [
+      "EPISODE_003_SCREENPLAY_v1.md"
+     ],
+     "signoff": null,
+     "note": "сценарий v1 по беатам редакции хозяина v1.1; на редактуре"
+    },
+    "G3": {
+     "status": "PASS",
+     "date": "2026-12-17",
+     "who": "полимат-агент (мандат хозяина)",
+     "evidence": [
+      "EPISODE_003_STORYBOARD.md",
+      "EPISODE_003_WARDROBE_BREAKDOWN.md",
+      "assets/model-sheets/MS_TIM_v1.png",
+      "assets/model-sheets/MS_MIRA_v1.png",
+      "assets/model-sheets/MS_BEEP_v1.png",
+      "assets/model-sheets/MS_PIXEL_v1.png",
+      "assets/model-sheets/MS_BUBLIK_v1.png"
+     ],
+     "signoff": "полимат-агент (мандат хозяина, РШ-018)",
+     "note": "раскадровка (8 сцен, включая «сухую» версию сцены 6 без песни) и гардеробная разбивка готовы; визуальный канон УТВЕРЖДЁН РШ-018 — листы CANON; нет PROPOSED-арта, выданного за канон"
+    },
+    "G4": {
+     "status": "NOT_STARTED",
+     "evidence": [
+      "PILOT_003_AUDIO_CUE_SHEET.md",
+      "EP003_AUDIO_SESSION_MANIFEST.json",
+      "EPISODE_003_SCREENPLAY_v1.md",
+      "EPISODE_003_SCIENCE_CARD.md",
+      "MUSIC_SONG_SOUND_SYSTEM.md",
+      "assets/audio/system/ep03_blue_light_song_ref.wav"
+     ],
+     "note": "Подготовка G4 зафиксирована: cue sheet и 20-позиционный session manifest сверены с актуальным сценарием; запись не выполнялась. Диалоги, SFX, stems и premix отсутствуют; текст песни требует построчного science sign-off. G4 остаётся NOT_STARTED до фактических аудиофайлов, QC и human review."
+    },
+    "G5": {
+     "status": "NOT_STARTED",
+     "evidence": [],
+     "note": "аниматик не создавался"
+    },
+    "G6": {
+     "status": "NOT_STARTED",
+     "evidence": [],
+     "note": "мастер-файл и субтитры — не начинались"
+    },
+    "G7": {
+     "status": "NOT_STARTED",
+     "evidence": [],
+     "note": "релиз-фиксация не начиналась"
+    }
+   }
+  },
+  "apo-chemu-004": {
+   "title": "Как знак сохраняет знание?",
+   "tz_code": "GEN-APO-004",
+   "status": "DIRECTING",
+   "gates": {
+    "G0": {
+     "status": "PASS",
+     "date": "2026-12-20",
+     "who": "полимат-агент (сессия хозяина; прораб-исполнитель по мандату владельца)",
+     "evidence": [
+      "EPISODE_004_SCIENCE_CARD.md",
+      "episodes/apo-chemu-004.json",
+      "EPISODE_004_RESEARCH_DOSSIER.md"
+     ],
+     "signoff": null,
+     "note": "предметная проверка досье выполнена 2026-12-20 по открытым источникам: Met 1988.433.1 (proto-cuneiform, Jemdet Nasr ~3100–2900 BCE, Public Domain, официальный API), Getty («около 3400 до н. э.», постепенное развитие), Schmandt-Besserat (жетоны/конверты/таблички, позиция исследователя), CDLI + en.wikipedia (Uruk IV ≈ 3350–3200; протоклинопись 3350–3000). Гипотеза токенов — DEBATED; открытый пункт досье «музейный объект» ЗАКРЫТ; остался ОТКРЫТО ассириологический sign-off (ЗАМ-014): обязателен перед записью"
+    },
+    "G1": {
+     "status": "PASS",
+     "date": "2026-12-20",
+     "who": "полимат-агент (сессия хозяина; прораб-исполнитель по мандату владельца)",
+     "evidence": [
+      "EPISODE_004_SAFETY_CARD.md"
+     ],
+     "signoff": null,
+     "note": "карточка v1.0: пластилин/бумага/горшочки; штампы крупнее 5 см; острые инструменты, раскопки и работа с артефактами исключены; взрослый в кадре; эмоциональная безопасность (ошибки не высмеиваются); рекомендации зрителям включены; sign-off детского safety-специалиста перед съёмкой"
+    },
+    "G2": {
+     "status": "PASS",
+     "date": "2026-12-20",
+     "who": "полимат-агент (сессия хозяина; прораб-исполнитель по мандату владельца)",
+     "evidence": [
+      "EPISODE_004_SCREENPLAY_v2.md"
+     ],
+     "signoff": null,
+     "note": "сценарий v2.0 по беатам досье GEN-APO-004: 9 сцен с функциями и таймингом, квалификаторы сохранены, must-not-say соблюдён, editorial lock v2.0 зафиксирован; музейный объект выбран: Met 1988.433.1 (Public Domain); на редактуре table-read"
+    },
+    "G3": {
+     "status": "PASS",
+     "evidence": [
+      "EPISODE_004_STORYBOARD_v2.md",
+      "EPISODE_004_WARDROBE_BREAKDOWN.md",
+      "assets/model-sheets/MS_TIM_v1.png",
+      "assets/model-sheets/MS_MIRA_v1.png",
+      "assets/model-sheets/MS_BEEP_v1.png",
+      "assets/model-sheets/MS_PIXEL_v1.png",
+      "assets/model-sheets/MS_BUBLIK_v1.png"
+     ],
+     "note": "раскадровка v2.0 согласована со сценарием v2.0 (9 сцен, 34 плана, 280 с — машинная проверка scripts/check_ep004_storyboard_v2.py); гардеробная разбивка по канон-листам РШ-018; музейный объект выбран: Met 1988.433.1 (Public Domain CC0, DP293243.jpg); раскадровка v1 заменена v2 (ЗАМ-015); ЗАМ-014 (sign-off ассириолога перед записью) — ОТКРЫТО, блокирует запись, не G3",
+     "date": "2026-12-20",
+     "who": "полимат-агент (мандат хозяина)",
+     "signoff": "полимат-агент (мандат хозяина, РШ-018)"
+    },
+    "G4": {
+     "status": "NOT_STARTED",
+     "evidence": [],
+     "note": "No acceptance evidence yet."
+    },
+    "G5": {
+     "status": "NOT_STARTED",
+     "evidence": [],
+     "note": "No acceptance evidence yet."
+    },
+    "G6": {
+     "status": "NOT_STARTED",
+     "evidence": [],
+     "note": "No acceptance evidence yet."
+    },
+    "G7": {
+     "status": "NOT_STARTED",
+     "evidence": [],
+     "note": "No acceptance evidence yet."
+    }
+   }
   }
+ },
+ "progress_snapshot": {
+  "source": "products[*].gates",
+  "total_gates": 32,
+  "passed": 23,
+  "blocked": 0,
+  "not_started": 9,
+  "gate_coverage_pct": 71.88,
+  "released_episodes": 2,
+  "calculated_from_statuses": true,
+  "meaning": "gate coverage only; not percentage of completed video or release readiness"
+ }
 }

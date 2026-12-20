@@ -1,0 +1,207 @@
+# -*- coding: utf-8 -*-
+"""GENESIS ENGINE — оркестратор: тик производственного цикла.
+
+Механизм 4 (Orchestrator): один тик = поверка ворот по доказательствам →
+пересчёт готовности → генерация исполнительных брифов → фиксация состояния.
+Детерминирован и идемпотентен: те же входы дают то же состояние.
+
+Механизм 6 (Artifact Registry): манифест SHA-256 всех артефактов тика.
+Механизм 10 (Knowledge Engine): живые решения (реестр РШ) подшиваются в состояние.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import pathlib
+
+from .core import Registry, DependencyEngine, StateMachine, REPO_ROOT, ENGINE_ROOT
+from .planner import Planner, FAMILY_TO_WP, WP_ISSUES
+from .gates import GateEngine
+
+OUT_DIR = ENGINE_ROOT / "out"
+DECISIONS_LOG = REPO_ROOT / "GENESIS" / "production" / "apo-chemu" / "DECISIONS_LOG.md"
+
+BRIEF_LIMIT = 12
+
+
+def sha256_bytes(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+class Orchestrator:
+    def __init__(self, profile: str = "AI-2D-SERIES"):
+        self.profile = profile
+        self.reg = Registry()
+        self.deps = DependencyEngine(self.reg)
+        self.sm = StateMachine(self.reg)
+        self.planner = Planner(self.reg, self.deps, profile)
+        self.gates = GateEngine(self.reg, self.deps)
+        self.journal: list[dict] = []
+
+    # ------------------------------------------------------------ бриф
+    def full_brief(self, op_id: str) -> dict:
+        op = self.reg.get(op_id)
+        wp = FAMILY_TO_WP.get(op.family, "INT")
+        deps = [self.reg.get(d).id for d in self.deps.deps_of(op_id)]
+        missing = [d for d in deps if self.reg.get(d).status not in {"APPROVED", "LOCKED"}]
+        return {
+            "id": op.id,
+            "no": op.global_no,
+            "hier": op.hier,
+            "stage": op.stage,
+            "stage_title": op.stage_title,
+            "text": op.op_text,
+            "family": op.family,
+            "mode": op.mode,
+            "owner_wp": wp,
+            "owner_issue": WP_ISSUES.get(wp, "#178"),
+            "agent_role": op.agent_role,
+            "human_gate": op.is_human_gate,
+            "status_now": op.status,
+            "ready": self.deps.is_ready(op_id),
+            "trigger": op.trigger,
+            "depends_on": deps,
+            "missing_deps": missing,
+            "steps": op.steps,
+            "tools": op.tools,
+            "exit_gate": {
+                "criterion": op.gate.get("criterion"),
+                "evidence": op.evidence,
+            },
+            "outputs": op.outputs,
+            "fallback": op.fallback,
+            "catalog_gate": op.gate_ref,
+            "profile": self.profile,
+        }
+
+    # ------------------------------------------------------------ тик
+    def tick(self) -> dict:
+        pipeline_report = self.gates.verify_all()
+        queue = self.planner.queue(limit=BRIEF_LIMIT)
+        briefs = [self.full_brief(b["id"]) for b in queue["executable"]]
+        human_briefs = [self.full_brief(b["id"]) for b in queue["human_gates"]]
+        knowledge = self.knowledge_summary()
+        state = {
+            "schema": "genesis-engine-state",
+            "engine_version": "1.0.0",
+            "profile": self.profile,
+            "rules": self.reg.rules,
+            "stats": self.reg.stats(),
+            "pipeline_check": {
+                "version": pipeline_report["pipeline_version"],
+                "products": [
+                    {k: v for k, v in p.items() if k != "gates"}
+                    for p in pipeline_report["products"]
+                ],
+            },
+            "queue": {
+                "executable_total": queue["executable_total"],
+                "human_total": queue["human_total"],
+                "blocked_total": queue["blocked_total"],
+                "next": queue["executable"],
+                "human_gates": queue["human_gates"],
+            },
+            "briefs": briefs,
+            "human_gate_briefs": human_briefs,
+            "knowledge": knowledge,
+            "journal": self.journal,
+        }
+        state["state_hash"] = sha256_bytes(
+            json.dumps(state, ensure_ascii=False, sort_keys=True).encode("utf-8")
+        )
+        self.state = state
+        return state
+
+    # ------------------------------------------------------------ знания
+    def knowledge_summary(self) -> dict:
+        k: dict = {"decisions_log": str(DECISIONS_LOG.relative_to(REPO_ROOT))}
+        if DECISIONS_LOG.is_file():
+            text = DECISIONS_LOG.read_text(encoding="utf-8")
+            k["decision_records"] = sum(1 for ln in text.splitlines() if "| РШ-" in ln or ln.strip().startswith("### РШ-") or "| **РШ-" in ln)
+            k["bytes"] = len(text.encode("utf-8"))
+        return k
+
+    # ------------------------------------------------------------ артефакты
+    def artifact_manifest(self, state: dict) -> dict:
+        files = [
+            ENGINE_ROOT / "data" / "algorithms_1585.json",
+            OUT_DIR / "state.json",
+            OUT_DIR / "next_briefs.md",
+        ]
+        entries = {}
+        for f in files:
+            if f.is_file():
+                entries[str(f.relative_to(REPO_ROOT))] = {
+                    "bytes": f.stat().st_size,
+                    "sha256": sha256_bytes(f.read_bytes()),
+                }
+        return {
+            "schema": "genesis-artifact-registry",
+            "tick_state_hash": state.get("state_hash"),
+            "artifacts": entries,
+        }
+
+    # ------------------------------------------------------------ запись
+    def persist(self) -> pathlib.Path:
+        OUT_DIR.mkdir(parents=True, exist_ok=True)
+        state = self.state
+        state_path = OUT_DIR / "state.json"
+        state_path.write_text(
+            json.dumps(state, ensure_ascii=False, indent=1, sort_keys=True),
+            encoding="utf-8",
+        )
+        (OUT_DIR / "next_briefs.md").write_text(self.render_briefs_md(), encoding="utf-8")
+        manifest = self.artifact_manifest(state)
+        # хэш state.json вычисляем уже после записи — самоподпись артефакта
+        manifest["artifacts"][str(state_path.relative_to(REPO_ROOT))] = {
+            "bytes": state_path.stat().st_size,
+            "sha256": sha256_bytes(state_path.read_bytes()),
+        }
+        (OUT_DIR / "manifest.json").write_text(
+            json.dumps(manifest, ensure_ascii=False, indent=1, sort_keys=True),
+            encoding="utf-8",
+        )
+        return state_path
+
+    def render_briefs_md(self) -> str:
+        s = self.state
+        lines = [
+            "# GENESIS ENGINE — исполнительные брифы тика",
+            "",
+            f"Профиль: {s['profile']} · хэш состояния: `{s['state_hash'][:16]}…`",
+            "",
+            f"- К исполнению (машина): **{s['queue']['executable_total']}**",
+            f"- Человеческие ворота: **{s['queue']['human_total']}**",
+            f"- Блокировки: **{s['queue']['blocked_total']}**",
+            "",
+            "## Следующие к исполнению",
+            "",
+        ]
+        for b in s["briefs"]:
+            lines += self._brief_lines(b)
+        lines += ["", "## Человеческие ворота (машина не подписывает)", ""]
+        for b in s["human_gate_briefs"]:
+            lines += self._brief_lines(b)
+        return "\n".join(lines) + "\n"
+
+    @staticmethod
+    def _brief_lines(b: dict) -> list[str]:
+        out = [
+            f"### {b['id']} ({b['hier']}, этап {b['stage']}) → {b['owner_wp']} {b['owner_issue']}",
+            "",
+            b["text"],
+            "",
+            f"- Статус: {b['status_now']} · READY: {b['ready']} · семья: {b['family']}"
+            + (" · **ЧЕЛОВЕЧЕСКИЕ ВОРОТА**" if b["human_gate"] else ""),
+            f"- Агент: {b['agent_role']}",
+            f"- Зависимости: {', '.join(b['depends_on']) or '—'}"
+            + (f" · недостающие: {', '.join(b['missing_deps'])}" if b["missing_deps"] else ""),
+        ]
+        for st in b["steps"][:6]:
+            out.append(f"  - Шаг {st['no']}: {st['action']} [{st.get('tool', '')}]")
+        if len(b["steps"]) > 6:
+            out.append(f"  - … всего шагов: {len(b['steps'])}")
+        out += [f"- Выход: {', '.join(b['outputs']) or '—'}",
+                f"- Критерий выхода: {b['exit_gate']['criterion'] or '—'}",
+                f"- Откат: {b['fallback'] or '—'}", ""]
+        return out

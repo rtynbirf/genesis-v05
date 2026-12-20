@@ -1,0 +1,18 @@
+{
+ "artifacts": {
+  "GENESIS/engine/data/algorithms_1585.json": {
+   "bytes": 4901285,
+   "sha256": "2aea5210b0c35f0af5783387865ab3eda2a6163d494567450a786957a2abba5f"
+  },
+  "GENESIS/engine/out/next_briefs.md": {
+   "bytes": 28161,
+   "sha256": "533ba21465349527bff5112f2b3ddf69e2cc274ffbbdb9d41d2938b352b85432"
+  },
+  "GENESIS/engine/out/state.json": {
+   "bytes": 48390,
+   "sha256": "d13666607de0bc75246198566a3974f3598ee4c4bc907e9b2799f9f883c2303d"
+  }
+ },
+ "schema": "genesis-artifact-registry",
+ "tick_state_hash": "f6238c7193899df74854b93f38e0eed8a471cff91230c73c6011b0835a0e9cdb"
+}
