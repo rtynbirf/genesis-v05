@@ -112,12 +112,6 @@ class ProductGateBridge:
 
         for gate_id in GATE_ORDER:
             declared = product.get("gates", {}).get(gate_id)
-            if declared is None:
-                continue
-            evidence_row = evidence_by_gate.get(gate_id, {})
-            evidence_items = evidence_row.get("evidence", [])\n            evidence_ok = bool(evidence_items) and all(item.get("ok") for item in evidence_items)
-            signoff_present = bool(str(declared.get("signoff") or "").strip())
-            review = self._latest_review(product_id, gate_id)
             mapping = PRODUCT_GATE_MAPPING[gate_id]
             operations = self._mapped_operations(gate_id)
             status_counts = Counter(op.status for op in operations)
@@ -126,6 +120,33 @@ class ProductGateBridge:
                 ref: self.gate_engine.catalog_gate_status(ref)
                 for ref in mapping["catalog_gate_refs"]
             }
+            if declared is None:
+                result_gates.append({
+                    "gate": gate_id,
+                    "declared_status": "MISSING",
+                    "evidence_status": "UNKNOWN",
+                    "evidence_ok": False,
+                    "signoff_present": False,
+                    "review": {"status": "UNKNOWN", "file": None},
+                    "acceptance_status": "MISSING_GATE",
+                    "source_ranges": mapping["source_ranges"],
+                    "cross_cutting_ids": mapping["cross_cutting_ids"],
+                    "catalog_gate_refs": mapping["catalog_gate_refs"],
+                    "mapping_note": mapping["mapping_note"],
+                    "operation_count": len(operations),
+                    "operation_status_counts": dict(sorted(status_counts.items())),
+                    "blocking_operation_count": len(blocking),
+                    "blocking_operation_sample": blocking[:20],
+                    "related_catalog_gates": related_catalog,
+                    "operations_aligned": False,
+                    "alignment": "NOT_ALIGNED",
+                })
+                previous_accepted = False
+                continue
+            evidence_row = evidence_by_gate.get(gate_id, {})
+            evidence_items = evidence_row.get("evidence", [])\n            evidence_ok = bool(evidence_items) and all(item.get("ok") for item in evidence_items)
+            signoff_present = bool(str(declared.get("signoff") or "").strip())
+            review = self._latest_review(product_id, gate_id)
 
             if declared.get("status") != "PASS":
                 acceptance = declared.get("status", "UNKNOWN")
