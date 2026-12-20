@@ -23,6 +23,7 @@ BRIEF_FIELDS = {"target_audience", "format", "production_constraints", "resource
 EVIDENCE_FIELDS = {"evidence_id", "kind", "source", "description", "status", "limitations"}
 ASSESSMENT_FIELDS = {"variant_id", "criteria", "strengths", "weaknesses", "risks", "unresolved_questions", "tradeoffs"}
 RATING_FIELDS = {"score", "rationale", "evidence_refs", "confidence", "limitations"}
+VARIANT_FIELDS = {"variant_id", "working_title", "core_premise", "central_idea", "theme_expression", "protagonist", "protagonist_goal", "opposing_force", "central_conflict", "world_and_setting", "distinctive_mechanism", "emotional_promise", "visual_promise", "logline", "story_direction", "ending_direction", "tradeoffs", "departure_from_source"}
 
 def _text(value):
     return isinstance(value, str) and bool(value.strip())
@@ -59,12 +60,21 @@ def validate_concept_evaluation(data):
         if not isinstance(variants, list) or len(variants) < 3:
             add("VARIANTS_REQUIRED", "$.concept_variants_package.variants", "At least three concept alternatives are required.")
             variants = []
+        if package.get("variant_count") != len(variants):
+            add("VARIANT_COUNT", "$.concept_variants_package.variant_count", "variant_count must match the variants array.")
         ids = []
         for i, variant in enumerate(variants):
-            if not isinstance(variant, dict) or not _text(variant.get("variant_id")):
-                add("VARIANT_ID", f"$.concept_variants_package.variants[{i}].variant_id", "Each variant needs a non-empty ID.")
+            vpath = "$.concept_variants_package.variants[" + str(i) + "]"
+            if not isinstance(variant, dict) or set(variant) != VARIANT_FIELDS:
+                add("VARIANT_FIELDS", vpath, "Upstream variant must contain the complete GEN-PROD-060 contract.")
+                continue
+            if not _text(variant.get("variant_id")):
+                add("VARIANT_ID", vpath + ".variant_id", "Each variant needs a non-empty ID.")
             else:
                 ids.append(variant["variant_id"])
+            for field in VARIANT_FIELDS - {"variant_id"}:
+                if not _text(variant.get(field)):
+                    add("VARIANT_TEXT", vpath + "." + field, "Every concept field must be non-empty.")
         if len(ids) != len(set(ids)):
             add("VARIANT_ID_DUPLICATE", "$.concept_variants_package.variants", "Variant IDs must be unique.")
     brief = data.get("evaluation_brief")
