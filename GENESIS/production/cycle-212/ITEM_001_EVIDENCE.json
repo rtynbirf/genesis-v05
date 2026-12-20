@@ -6,7 +6,7 @@
   "source_sha256": "ddf2d9f8ceac140bbfedd321133158912ab0cfb791f4e8c67823d2496fbb80f4",
   "disposition": "IMPLEMENTED",
   "implementation_version": "1.1.0",
-  "implementation_commit_sha": "4c60cb044a8cd85d711dd6a56328611aeff48478",
+  "implementation_commit_sha": "7f9861fbf8187b1ad8183e9f314002080a199d63",
   "agent": {
     "role": "WP01",
     "run_id": "wp01-local-2026-12-20-item001-run-01",
@@ -15,11 +15,11 @@
   "artifacts": [
     {
       "path": "GENESIS/production/cycle-212/item_001_format_classifier.py",
-      "sha256": "72092b08b9c91a2c10d42b12e970ccdfe1043afb065d1042a65eb4582f9c123c"
+      "sha256": "1cdfa8fcac021de48a2cef8160e956c2202bbfe20a9a300155654832f28e7941"
     },
     {
       "path": "GENESIS/production/cycle-212/ITEM_001_SPEC.md",
-      "sha256": "e8ac54adc8a666f361a830c3fe07ef8ad1df45e35f0193f1a6967abcbb62393e"
+      "sha256": "4aeb1f435cd480d54b28c6c38cff8c484ba01baa7c51040211396b6431fe2dd7"
     },
     {
       "path": "GENESIS/production/cycle-212/test_item_001.py",
@@ -27,25 +27,25 @@
     },
     {
       "path": "GENESIS/production/cycle-212/examples/item_001_project_brief.json",
-      "sha256": "26598519641171960f2fecd033df5006706cd462336db80b14bd438df94de70d"
+      "sha256": "786874661239cb6a0fac23c90aefa47b84d6b85ad64f61cf2e15b81e69f63475"
     },
     {
       "path": "GENESIS/production/cycle-212/examples/item_001_project_brief.output.json",
-      "sha256": "8bc9adaa5e3d2178cac48837ad0cca5b27f2a52a788c6ecd50393f44aa1672c9"
+      "sha256": "0834748eb7add879d220fedc912bdd47010598c3858a1ce3a66489e11a62b93e"
     },
     {
       "path": "GENESIS/production/cycle-212/examples/item_001_episode_001_brief.json",
-      "sha256": "0cb2022a98939d25547f1d076445bb4c67de82018c9482be5f5d5f326fd818c5"
+      "sha256": "55c25f25be96d29f246d04733c68ff7ce284f5d92b0aad12502cd21cdb3eee0d"
     },
     {
       "path": "GENESIS/production/cycle-212/examples/item_001_episode_001_brief.output.json",
-      "sha256": "5ddc26b59c9c220b2f70b50637d9424761b42e92bccde21db1ddea27d5a56110"
+      "sha256": "e3b40477293913cb8176f9c1ebabf2bbcae1c53d218449d00f78fd48b937de84"
     }
   ],
   "upstream_lineage": {
     "repository": "rtynbirf/genesis-v05",
     "base_ref": "feat/production-cycle-212-engine",
-    "base_commit_sha": "acd222c227cc6b15175ddd542924a60aaf6a1af3",
+    "base_commit_sha": "fa5f76e54a2bbdd2a7443c99f3b03c259a0c49b1",
     "refs": [
       {
         "path": "GENESIS/production/full-cycle-1585/SOURCE_ITEMS_001_1585.md",
@@ -116,7 +116,8 @@
     "Git blob identifiers are Git object IDs; source_sha256 hashes the exact source catalogue item line.",
     "Project classification is READY_FOR_APPROVAL and is not human-approved or ACCEPTED.",
     "This item does not choose or lock the production medium.",
-    "The parent series_id defaults to the canonical project_id namespace; the sample remains READY_FOR_APPROVAL pending authorized confirmation."
+    "The parent series_id defaults to the canonical project_id namespace; the sample remains READY_FOR_APPROVAL pending authorized confirmation.",
+    "Evidence refresh 2026-12-20: 6 of 7 artifact SHA-256 hashes were stale relative to the implementation tree (only test_item_001.py matched); hashes regenerated from the actual bytes of the clean-rebuild commit and lineage re-pinned to the current base. Operating rule proposed: Rule F \"Evidence Sync\" — any byte-level artifact replacement must update its SHA-256 evidence in the same commit."
   ],
   "next_action": "Open focused PR, obtain exact-HEAD CI and independent QA; INT controls integration and acceptance.",
   "source_hash_scope": "SHA-256 of the exact UTF-8 catalogue item line, including its source number and terminal punctuation, excluding the line terminator."
