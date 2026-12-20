@@ -19,7 +19,7 @@ GATE_ORDER = ("G0", "G1", "G2", "G3", "G4", "G5", "G6", "G7")
 # Ranges are source-catalogue associations, not fabricated dependency edges.
 # Cross-cutting IDs are supporting controls, not stage replacements.
 PRODUCT_GATE_MAPPING = {
-    "G0": {"source_ranges": [[31, 50]], "cross_cutting_ids": [], "catalog_gate_refs": [],
+    "G0": {"source_ranges": [[31, 69]], "cross_cutting_ids": [], "catalog_gate_refs": [],
            "mapping_note": "Research and factual-source operations; no exact G01-G16 equivalent."},
     "G1": {"source_ranges": [], "cross_cutting_ids": [1567, 1571, 1574], "catalog_gate_refs": [],
            "mapping_note": "Safety is supported by QA, risk and approval systems; no exact G01-G16 equivalent."},
@@ -31,8 +31,8 @@ PRODUCT_GATE_MAPPING = {
            "mapping_note": "Voice/sound preproduction and sound production/mastering."},
     "G5": {"source_ranges": [[317, 366]], "cross_cutting_ids": [1561, 1573, 1574], "catalog_gate_refs": ["G05"],
            "mapping_note": "Storyboard/animatic time-structure operations; overlaps G3 intentionally."},
-    "G6": {"source_ranges": [[1068, 1276]], "cross_cutting_ids": [1567, 1568, 1584], "catalog_gate_refs": ["G13", "G14"],
-           "mapping_note": "Final assembly, QC, correction, acceptance and mastering."},
+    "G6": {"source_ranges": [[926, 960], [1049, 1276]], "cross_cutting_ids": [1567, 1568, 1584], "catalog_gate_refs": ["G13", "G14"],
+           "mapping_note": "Image post-production/editing, subtitles, final assembly, QC, correction, acceptance and mastering."},
     "G7": {"source_ranges": [[1309, 1387], [1547, 1560]], "cross_cutting_ids": [1574, 1580, 1585], "catalog_gate_refs": ["G15", "G16"],
            "mapping_note": "Publication readiness/distribution/archive plus rights clearance."},
 }
