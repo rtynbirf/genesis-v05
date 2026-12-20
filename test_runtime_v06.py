@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """Runtime execution, provenance, retries, cache and recovery tests."""
+import json
+import tempfile
 import threading
 import unittest
+from pathlib import Path
 
 from operator_space_v06 import GoalSpec
 from planner_v06 import DAGPlanner, ProcessCatalog, ProcessSpec
@@ -173,6 +176,72 @@ class TestRuntimeV06(unittest.TestCase):
         plan = planner.plan(self.goal, self.workers.capabilities, max_parallel=4)
         run = ExecutionEngine(self.catalog, self.workers).execute(plan)
         self.assertEqual(run["status"], "ACCEPTED")
+
+
+    def test_durable_registry_resumes_after_engine_restart(self):
+        calls = {"n": 0}
+        def render(_):
+            calls["n"] += 1
+            return {"master_video": {"rendered": True}}
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            catalog = ProcessCatalog()
+            catalog.upsert(
+                ProcessSpec("render", (), ("master_video",), "render"),
+                "durable resume test",
+            )
+            workers = WorkerRegistry()
+            workers.register("render", render, version="stable-1")
+            planner = DAGPlanner(catalog)
+            plan = planner.plan(
+                GoalSpec("durable-master", ("master_video",)),
+                workers.capabilities,
+            )
+            journal = root / "events.jsonl"
+
+            first_registry = ArtifactRegistry(root / "registry")
+            first = ExecutionEngine(
+                catalog, workers, first_registry, journal
+            ).execute(plan)
+            self.assertEqual(first["status"], "ACCEPTED")
+
+            # A fresh registry and engine simulate a process restart.
+            second_registry = ArtifactRegistry(root / "registry")
+            second = ExecutionEngine(
+                catalog, workers, second_registry, journal
+            ).execute(plan)
+            self.assertEqual(second["status"], "ACCEPTED")
+            self.assertEqual(second["tasks"]["render"]["status"], "REUSED")
+            self.assertEqual(calls["n"], 1)
+            self.assertEqual(
+                second_registry.get("master_video")["producer"], "render"
+            )
+            events = [
+                json.loads(line)
+                for line in journal.read_text(encoding="utf-8").splitlines()
+            ]
+            self.assertEqual(
+                [event["event"] for event in events].count("RUN_STARTED"), 2
+            )
+            self.assertEqual(
+                [event["event"] for event in events].count("RUN_FINISHED"), 2
+            )
+
+    def test_durable_registry_rejects_tampered_artifact(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            registry = ArtifactRegistry(root)
+            registry.publish("science_card", {"fact": "verified"}, "research")
+            state_path = root / "registry.json"
+            state = json.loads(state_path.read_text(encoding="utf-8"))
+            artifact = next(iter(state["artifacts"].values()))
+            artifact["value"]["fact"] = "tampered"
+            state_path.write_text(
+                json.dumps(state, ensure_ascii=False), encoding="utf-8"
+            )
+            with self.assertRaisesRegex(ValueError, "integrity failure"):
+                ArtifactRegistry(root)
 
 
 if __name__ == "__main__":
