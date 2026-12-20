@@ -210,11 +210,20 @@ class ExecutionEngine:
                 os.fsync(stream.fileno())
 
     def execute(self, plan: dict, initial_artifacts: dict[str, object] | None = None,
-                max_retries: int = 1, cancelled_tasks: set[str] | None = None) -> dict:
+                max_retries: int = 1, cancelled_tasks: set[str] | None = None,
+                approval_evidence: set[str] | None = None) -> dict:
         if max_retries < 0:
             raise ValueError("max_retries must be non-negative")
         if plan.get("status") != "READY":
             return {"status": "BLOCKED", "reason": "plan is not READY", "tasks": {}}
+        missing_approvals = set(plan.get("required_approvals", ())) - set(approval_evidence or ())
+        if missing_approvals:
+            return {
+                "status": "BLOCKED",
+                "reason": "required human approval evidence is missing",
+                "missing_approvals": sorted(missing_approvals),
+                "tasks": {},
+            }
         run_id = str(uuid4())
         self._event(run_id, "RUN_STARTED", goal_id=plan.get("goal_id"))
         if initial_artifacts:
@@ -346,7 +355,8 @@ class ExecutionEngine:
                               max_replans: int = 1, max_retries: int = 1,
                               max_cost: float = float("inf"),
                               max_parallel: int = 4,
-                              initial_artifacts: dict[str, object] | None = None) -> dict:
+                              initial_artifacts: dict[str, object] | None = None,
+                              approval_evidence: set[str] | None = None) -> dict:
         """Execute, then exclude failed implementations and replan within a bounded loop."""
         if max_replans < 0:
             raise ValueError("max_replans must be non-negative")
@@ -362,7 +372,8 @@ class ExecutionEngine:
                 max_cost=max_cost, max_parallel=max_parallel,
                 excluded_processes=excluded,
             )
-            run = self.execute(plan, max_retries=max_retries)
+            run = self.execute(plan, max_retries=max_retries,
+                               approval_evidence=approval_evidence)
             attempts.append({"plan": plan, "run": run, "excluded_processes": sorted(excluded)})
             if run["status"] == "ACCEPTED":
                 return {"status": "ACCEPTED", "attempts": attempts}
