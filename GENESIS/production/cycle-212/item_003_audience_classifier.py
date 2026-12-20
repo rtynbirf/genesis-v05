@@ -38,7 +38,10 @@ def _profile(value: Any, field: str) -> dict[str, Any]:
         item = value.get(key, [])
         if not isinstance(item, list) or any(not isinstance(x, str) or not x.strip() for x in item):
             raise ValueError(f"{field}.{key} должен быть массивом непустых строк")
-        result[key] = [x.strip() for x in item]
+        cleaned = [x.strip() for x in item]
+        if len({x.casefold() for x in cleaned}) != len(cleaned):
+            raise ValueError(f"{field}.{key} содержит дубликаты")
+        result[key] = cleaned
     description = value.get("description")
     if description is not None and (not isinstance(description, str) or not description.strip()):
         raise ValueError(f"{field}.description должен быть непустой строкой")
@@ -61,6 +64,9 @@ def classify(brief: dict[str, Any]) -> AudienceDecision:
     excluded = brief.get("excluded_audiences", [])
     if not isinstance(excluded, list) or any(not isinstance(x, str) or not x.strip() for x in excluded):
         raise ValueError("excluded_audiences должен быть массивом непустых строк")
+    excluded = [x.strip() for x in excluded]
+    if len({x.casefold() for x in excluded}) != len(excluded):
+        raise ValueError("excluded_audiences содержит дубликаты")
     rationale = brief.get("audience_rationale")
     if rationale is not None and (not isinstance(rationale, str) or not rationale.strip()):
         raise ValueError("audience_rationale должен быть непустой строкой")
@@ -70,7 +76,7 @@ def classify(brief: dict[str, Any]) -> AudienceDecision:
     else:
         followups.append("Определить один основной сегмент целевой аудитории.")
     if primary:
-        missing = [k for k in ("needs", "interests", "viewing_context") if not primary[k]]
+        missing = [k for k in ("needs", "interests", "viewing_context", "prior_knowledge") if not primary[k]]
         if missing:
             followups.append("Описать для основного сегмента: " + ", ".join(missing) + ".")
     if not rationale:
@@ -89,7 +95,7 @@ def classify(brief: dict[str, Any]) -> AudienceDecision:
     elif approved:
         warnings.append("Утверждение не принято: остаются вопросы или предупреждения.")
     return AudienceDecision(ITEM_ID, VERSION, status, primary, secondary,
-        [x.strip() for x in excluded], rationale.strip() if rationale else None,
+        excluded, rationale.strip() if rationale else None,
         1.0 if primary and rationale else 0.0, reasons, warnings, followups, True,
         approval if status == "LOCKED" else None)
 
