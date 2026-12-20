@@ -1505,6 +1505,31 @@
         "GEN-PROD-056"
       ],
       "next_item": 58
+    },
+    "58": {
+      "item_id": "GEN-PROD-058",
+      "source_title": "Формирование логлайна.",
+      "module": "item_058_logline.py",
+      "entrypoint": "compile_logline",
+      "specification": "ITEM_058_SPEC.md",
+      "tests": "test_item_058.py",
+      "example": "examples/item_058_logline.json",
+      "evidence_manifest": "ITEM_058_EVIDENCE.json",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "GEN-PROD-057 differentiation package",
+        "author-written logline and alternate versions",
+        "author and independent editor"
+      ],
+      "outputs": [
+        "Logline Package",
+        "completeness checks",
+        "logline_sha256"
+      ],
+      "depends_on": [
+        "GEN-PROD-057"
+      ],
+      "next_item": 59
     }
   },
   "execution_policy": {
