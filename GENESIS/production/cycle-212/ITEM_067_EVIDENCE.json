@@ -1,0 +1,30 @@
+{
+  "item_id": "GEN-PROD-067",
+  "source": "SOURCE_ITEMS_001_1585.md item 67",
+  "artifacts": [
+    "item_067_primary_concept.py",
+    "ITEM_067_SPEC.md",
+    "test_item_067.py",
+    "examples/item_067_primary_concept.json",
+    "ITEM_067_EVIDENCE.json"
+  ],
+  "contract_test_count": 24,
+  "coverage": [
+    "minimum candidate pool and unique IDs",
+    "candidate ownership validation",
+    "complete weighted evaluation rubric",
+    "evidence and rationale requirements",
+    "one evaluation per candidate",
+    "weighted ranking",
+    "tie and close-score warnings",
+    "review and producer approval gates",
+    "deterministic SHA-256"
+  ],
+  "example_data": "synthetic candidates and ratings; not an actual creative selection",
+  "test_execution_status": "PENDING",
+  "limitations": [
+    "No audience research or budget verification",
+    "Human panel provides scores and weights",
+    "Final creative decision requires producer approval"
+  ]
+}
