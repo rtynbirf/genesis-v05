@@ -1,0 +1,21 @@
+{
+  "created": "2026-12-20",
+  "agent": "WP02-DEV foreman-run #2",
+  "inputs": {
+    "data/evidence/DCON_APochemu_V0.5.md": "4166ecfe63a065494f44f747c4de29c88a2b94ee95c2a129e471673841fe27da",
+    "data/evidence/e01_visual_staging_v0.5.json": "f3afee4fb0419d300336842979e7a40bc16315ec4e7003b7b0d4dcf34a293725",
+    "data/evidence/style_lock_board_v0.5.json": "78ee415d3c2a7969aa83de96cb413e9a046e0e63a0b13a685871f0420fa0cf62",
+    "data/wp02_algorithms_150_290.json": "b69e355680a0b43cf324a9af8f470fb1f0d13279fc00e5ccd71665c0787fdc85",
+    "data/wp02_qc_checklists_150_290.json": "e98f1b3139487d3af07d0009dc8a3e89ccc89b9cf5a12f232acdf2910592a7e1",
+    "cross:full_cycle_registry_1585.json": "a704191c279602ee93eccf1e139ed0c01822914dbce8cdc2cd8ed88e976b6049",
+    "cross:wp01/data/evidence/ap/registry.json": "df58987415e3a5950f4df60760bea799439601856fa48752b8b84026e2ae9fa7",
+    "cross:wp01/data/evidence/ap/bible_tables.json": "d4479963ea2272715a3cfffa2a74267aa26d68d8d4a1e1409468d7f0b57b0bd6",
+    "cross:wp01/data/evidence/ap/E01-outline-g05.md": "f1a926b79fff4bdf798d74f45a1c2fa3eb1b7e81dd0cfba9fa2e2e2ee426cdba",
+    "cross:wp01/data/evidence/ap/E01-script-g06.md": "c2b918427894b68416b430a9ba080178d337f3028cbf8cc89bfa7138d93740a8",
+    "cross:wp01/out/wp01_e01_breakdown.json": "870e978ff3012823ab5a31511d338377e4acbe6ea1b511fc557dc75def8dd518"
+  },
+  "outputs": {
+    "out/wp02_contracts_150_290.json": "8ea46bf59a26193270f27f53e00b524629418e00316946be3210d0a06ca71df2",
+    "out/wp02_status_150_290.json": "ad45dd95bdb322669fa60d7e70cbcb9b5bb486867e1b7616af6885cc449d7bf8"
+  }
+}
