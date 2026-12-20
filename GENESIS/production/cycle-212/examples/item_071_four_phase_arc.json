@@ -1,0 +1,61 @@
+{
+  "project_id": "SYNTHETIC-DEMO",
+  "story_structure_ref": "SYNTHETIC-ITEM-070",
+  "version": "0.1.0",
+  "phases": {
+    "beginning": {
+      "summary": "Synthetic placeholder beginning",
+      "dramatic_function": "Authored by creative team",
+      "entry_state": "S0",
+      "exit_state": "S1",
+      "turning_point": "TP0",
+      "stakes": "TBD 0",
+      "evidence_refs": [
+        "SYNTH-beginning"
+      ]
+    },
+    "development": {
+      "summary": "Synthetic placeholder development",
+      "dramatic_function": "Authored by creative team",
+      "entry_state": "S1",
+      "exit_state": "S2",
+      "turning_point": "TP1",
+      "stakes": "TBD 1",
+      "evidence_refs": [
+        "SYNTH-development"
+      ]
+    },
+    "climax": {
+      "summary": "Synthetic placeholder climax",
+      "dramatic_function": "Authored by creative team",
+      "entry_state": "S2",
+      "exit_state": "S3",
+      "turning_point": "TP2",
+      "stakes": "TBD 2",
+      "evidence_refs": [
+        "SYNTH-climax"
+      ],
+      "irreversible_choice": "TBD",
+      "consequence": "TBD"
+    },
+    "resolution": {
+      "summary": "Synthetic placeholder resolution",
+      "dramatic_function": "Authored by creative team",
+      "entry_state": "S3",
+      "exit_state": "S4",
+      "turning_point": "TP3",
+      "stakes": "TBD 3",
+      "evidence_refs": [
+        "SYNTH-resolution"
+      ],
+      "outcome": "TBD",
+      "open_threads": [],
+      "closure_evidence_refs": [
+        "SYNTH-CLOSURE"
+      ]
+    }
+  },
+  "human_review": {
+    "status": "not_reviewed"
+  }
+}
