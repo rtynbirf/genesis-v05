@@ -1,0 +1,38 @@
+{
+  "project_id": "DEMO-055",
+  "work_title": "Synthetic main-thought example",
+  "theme_id": "THEME-DEMO-054",
+  "central_idea_id": "CI-DEMO-052",
+  "concept_id": "CONCEPT-DEMO-053",
+  "research_package_id": "RP-DEMO-049",
+  "creative_brief_id": "CB-DEMO-050",
+  "facilitator_id": "EDITOR",
+  "prepared_on": "2026-01-01",
+  "team_member_ids": [
+    "EDITOR",
+    "PRODUCER"
+  ],
+  "main_thought": "Shared responsibility can transform fear into collective courage.",
+  "thesis_statement": "People can face difficult change when they choose to act together.",
+  "reasoning": "Illustrated through a fictional village rebuilding a common beacon.",
+  "audience_takeaway": "Cooperation creates agency while preserving individual differences.",
+  "nuance_or_counterpoint": "Collective action requires trust and is not automatically harmonious.",
+  "supporting_claims": [
+    {
+      "claim": "Synthetic placeholder claim; replace with verified research",
+      "source_ref": "RESEARCH-DEMO-1"
+    }
+  ],
+  "scope_boundaries": [
+    "A thematic proposition, not a universal rule"
+  ],
+  "validation_checks": {
+    "clarity": "pass",
+    "consistency_with_theme": "pass",
+    "supportability": "not_assessed",
+    "audience_relevance": "not_assessed",
+    "nuance": "not_assessed",
+    "dramatic_integration": "not_assessed"
+  },
+  "decision": {}
+}
