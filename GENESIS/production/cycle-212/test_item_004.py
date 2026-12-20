@@ -20,6 +20,12 @@ class AgeTests(unittest.TestCase):
  def test_unknown_rating_rejected(self):
   r=dict(REVIEW);r["violence"]="MAYBE"
   with self.assertRaises(ValueError):M.classify(self.brief(content_suitability_review=r))
+ def test_unhashable_rating_rejected(self):
+  r=dict(REVIEW);r["violence"]=[]
+  with self.assertRaises(ValueError):M.classify(self.brief(content_suitability_review=r))
+ def test_non_string_rating_rejected(self):
+  r=dict(REVIEW);r["fear"]=1
+  with self.assertRaises(ValueError):M.classify(self.brief(content_suitability_review=r))
  def test_valid_approval_locks(self):
   b=self.brief();b["decision"]={"status":"APPROVED","approved_by":"producer","approved_at":"2026-12-19T00:00:00Z"};self.assertEqual(M.classify(b).status,"LOCKED")
 if __name__=="__main__":unittest.main()
