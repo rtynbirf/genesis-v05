@@ -69,6 +69,11 @@ class MetaEngineTests(unittest.TestCase):
         plan = ProcessGenerator(ops).generate(Goal({"source": "text"}))
         self.assertEqual(plan.missing_outputs, ("source",))
 
+    def test_runtime_output_type_violation_rejected(self):
+        plan = ProcessGenerator(self.ops).generate(Goal({"source": "text"}))
+        with self.assertRaises(MetaEngineError):
+            execute_plan(plan, self.ops, {"op-source": lambda _: {"source": 42}})
+
     def test_duplicate_operation_id_rejected(self):
         with self.assertRaises(MetaEngineError):
             ProcessGenerator((self.ops[0], self.ops[0]))
