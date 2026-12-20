@@ -1,0 +1,23 @@
+{
+  "intent_id": "demo-animated-short-001",
+  "objective": "Produce a verified production manifest from supplied creative inputs",
+  "required_outputs": ["production_manifest"],
+  "constraints": {"execution": "registered_capabilities_only"},
+  "tasks": [
+    {
+      "task_id": "creative_brief",
+      "capability": "core.emit",
+      "output_type": "text",
+      "inputs": {"value": "A short animated film: premise, audience, tone and target duration."},
+      "acceptance": {"type": "string"}
+    },
+    {
+      "task_id": "production_manifest",
+      "capability": "core.manifest",
+      "depends_on": ["creative_brief"],
+      "output_type": "json",
+      "inputs": {"title": "Generated production manifest"},
+      "acceptance": {"type": "object", "required_keys": ["title", "sections"]}
+    }
+  ]
+}
