@@ -94,7 +94,7 @@ class ArtifactRegistry:
             "task_cache": self.task_cache,
         }
         temp = self.state_path.with_suffix(".json.tmp")
-        temp.write_text(json.dumps(payload, ensure_ascii=False, sort_keys=True, indent=2) + "\\n",
+        temp.write_text(json.dumps(payload, ensure_ascii=False, sort_keys=True, indent=2) + "\n",
                         encoding="utf-8")
         os.replace(temp, self.state_path)
 
@@ -194,7 +194,7 @@ class ExecutionEngine:
         line = json.dumps(record, ensure_ascii=False, sort_keys=True)
         with self._journal_lock:
             with self.journal_path.open("a", encoding="utf-8") as stream:
-                stream.write(line + "\\n")
+                stream.write(line + "\n")
                 stream.flush()
                 os.fsync(stream.fileno())
 
