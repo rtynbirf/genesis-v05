@@ -78,8 +78,7 @@ Latest verified run: [50265428925](https://github.com/rtynbirf/genesis-v05/actio
 ## 6. Remaining engineering gates
 
 - Recover canonical C12–C17 / I74–I75 input/output schemas and artifact ownership from original sources; current registry remains a provenance-labelled reconstruction.
-- Define a lossless, versioned AAPS planning-input envelope that references the GENESIS snapshot and does not copy/alter donor decisions.
-- Add a COMMONS planning dry-run that consumes only that envelope and produces a proposed impact/critical-path report; no task execution.
+- Recover canonical AAPS cycle contracts and verify producer/consumer I/O ownership before mapping cycle dependencies; reconstructed edges remain non-executable.
 - Audit POLYMATH OS executor permissions, retry/idempotency and rollback boundaries before selecting any execution adapter.
 - Audit rights, license and runtime compatibility for every proposed code-level reuse.
 - Keep narrative/world runtime gaps UNVERIFIED until source-tree and test evidence support a conclusion.
@@ -90,8 +89,28 @@ Latest verified run: [50265428925](https://github.com/rtynbirf/genesis-v05/actio
 - [x] Add machine-readable reuse map with source paths and evidence states.
 - [x] Link successful GENESIS and COMMONS runtime integration evidence.
 - [ ] Verify canonical AAPS cycle contracts.
-- [ ] Run end-to-end read-only GENESIS snapshot → COMMONS planning dry-run.
+- [x] Run end-to-end read-only GENESIS snapshot → COMMONS planning dry-run (CI run 50626951651; exact HEAD `02d5035dd0afb9ff6bf3a067684f36b81c7e080f`; artifact `17366656111`).
 - [ ] Complete license/runtime review for code-level donors.
 - [ ] Obtain explicit human approval before any write-capable production integration.
 
-**Conclusion:** reuse first, adapt second, build only proven gaps. The current safe next implementation is a read-only planning bridge, not another production or quality engine.
+**Conclusion:** reuse first, adapt second, build only proven gaps. The read-only GENESIS → COMMONS planning bridge is now implemented and clean-checkout verified. It is a dependency-order proposal only, not a scheduler or executor. Next safe work is canonical AAPS cycle contract recovery and ownership verification; any write-capable production integration remains blocked pending the required explicit human approval.
+
+## 8. Verified end-to-end read-only production plan — 2026-12-20
+
+Implementation PR: [genesis-v05#233](https://github.com/rtynbirf/genesis-v05/pull/233)
+
+Exact tested HEAD: `02d5035dd0afb9ff6bf3a067684f36b81c7e080f`.
+
+Workflow: [AAPS GENESIS read-only integration, run 50626951651](https://github.com/rtynbirf/genesis-v05/actions/runs/50626951651) — **success**. The same HEAD also passed the protected GENESIS watch workflow [run 50626951643](https://github.com/rtynbirf/genesis-v05/actions/runs/50626951643), including the original 31 tests, fixed-point, Operator Genesis, Reconcile and fail-closed witness checks.
+
+Observed from the actual source tree:
+- 4 GENESIS products; 32 G0-G7 gate records.
+- 111 evidence references; 88 unique present evidence files; 0 missing or empty.
+- For `apo-chemu-001`, COMMONS produced the exact documented sequence G0→G7 (8 tasks, 7 explicit dependencies).
+- Source statuses were independently compared to the GENESIS snapshot and preserved: PASS for all eight gates at this source revision.
+- Gate-order semantics were checked against the exact hashed `PRODUCTION_GATES_G0_G7.md` contract.
+- Scheduling remained disabled; `critical_path = null`; no durations were inferred; no task execution, source mutation or human approval was inferred.
+
+Published run artifact: ID `17366656111`, 14,315 bytes, SHA-256 `8ba2c7110ea58968bcda9899667c8a235c59fb7883f3dfb03d99ed4ffa31a3f1`, 30-day retention.
+
+This closes only the read-only planning bridge acceptance item. Canonical AAPS cycle contract recovery, license/runtime review of other donors and approval for any write-capable integration remain OPEN.
