@@ -216,11 +216,16 @@ def verify_artifact(source_root: Path, logs_root: Path, output_root: Path) -> bo
         expected_logs.append({"name": name, "size_bytes": len(data), "sha256": sha256_bytes(data)})
     if expected_logs != manifest.get("execution", {}).get("logs"):
         raise ValueError("test log evidence differs from manifest")
-    if [x.get("verdict") for x in manifest["execution"].get("tests", [])] != ["PASS"] * len(TEST_LOG_NAMES):
-        raise ValueError("one or more tests are not marked PASS")
+    expected_tests = [{"name": name.removesuffix(".log"), "verdict": "PASS"} for name in TEST_LOG_NAMES]
+    if manifest.get("execution", {}).get("tests") != expected_tests:
+        raise ValueError("test list or test verdicts differ from the required suite")
+    if manifest.get("limitations") != LIMITATIONS:
+        raise ValueError("source limitations were modified or omitted")
 
     artifact = manifest.get("artifact", {})
-    archive_path = output_root / artifact.get("filename", "")
+    if artifact.get("filename") != "semantic-core-device-source.tar.gz":
+        raise ValueError("unexpected source archive filename")
+    archive_path = output_root / artifact["filename"]
     archive_bytes = archive_path.read_bytes()
     if len(archive_bytes) != artifact.get("size_bytes") or sha256_bytes(archive_bytes) != artifact.get("sha256"):
         raise ValueError("source archive digest mismatch")
