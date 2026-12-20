@@ -89,7 +89,7 @@ jobs:
             --workflow-run-id "$RUN_ID" \
             --python-version "$(python -c 'import platform; print(platform.python_version())')" \
             --cryptography-version "$(python -c 'from importlib.metadata import version; print(version("cryptography"))')" \
-            2>&1 | tee "$LOGS_DIR/two-process-e2e.log"
+            2>&1 | tee "$LOGS_DIR/genesis-p0-goal.log"
 
       - name: Verify source checkout remained unchanged
         run: |
