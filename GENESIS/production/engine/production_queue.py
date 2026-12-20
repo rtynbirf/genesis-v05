@@ -297,6 +297,8 @@ class ProductionQueue:
             for record in supplied:
                 record.validate()
             item.evidence = supplied
+            item.claimed_by = None
+            item.lease_expires_at = None
             if any(record.test_result != "passed" for record in supplied):
                 item.status = Status.NEEDS_REVISION
                 item.reason = "evidence contains failed or unrun tests"
@@ -333,6 +335,8 @@ class ProductionQueue:
             if not reason.strip():
                 raise ValueError("failure reason is required")
             item.reason = reason
+            item.claimed_by = None
+            item.lease_expires_at = None
             item.status = Status.READY if item.attempts <= item.retry_limit else Status.BLOCKED_WITH_EVIDENCE
             self.events.append("ITEM_FAILED", item_id, {
                 "reason": reason, "attempt": item.attempts, "next_status": item.status.value,
