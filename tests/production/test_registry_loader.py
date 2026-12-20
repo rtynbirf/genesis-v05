@@ -21,11 +21,15 @@ def fixture():
         "stage_ranges": [{
             "stage": 1, "title": "Main stage", "first": 1, "last": 1560, "count": 1560
         }],
-        "work_packages": [{
-            "id": "WP01", "ranges": [{
-                "stage": 1, "title": "Main stage", "first": 1, "last": 1560, "count": 1560
-            }]
-        }],
+        "work_packages": [
+            {"id": f"WP{index:02d}", "ranges": (
+                [{
+                    "stage": 1, "title": "Main stage",
+                    "first": 1, "last": 1560, "count": 1560
+                }] if index == 1 else []
+            )}
+            for index in range(1, 17)
+        ],
         "item_registry": rows,
     }
     return json.dumps(registry), "\n".join(lines)
@@ -43,6 +47,27 @@ class RegistryLoaderTests(unittest.TestCase):
         self.assertEqual(queue.snapshot()["total"], 1585)
         self.assertEqual(queue.snapshot()["counts"], {Status.NOT_STARTED.value: 1585})
         self.assertFalse(any(item.schedule_enabled for item in queue.items.values()))
+
+    def test_missing_work_package_ownership_is_rejected(self):
+        registry, source = fixture()
+        data = json.loads(registry)
+        data["work_packages"][0]["ranges"] = []
+        with self.assertRaisesRegex(ValueError, "ownership must cover 1..1560 exactly"):
+            load_catalog(json.dumps(data), source)
+
+    def test_stage_registry_mismatch_is_rejected(self):
+        registry, source = fixture()
+        data = json.loads(registry)
+        data["item_registry"][0][2] = 2
+        with self.assertRaisesRegex(ValueError, "registry stage mismatch"):
+            load_catalog(json.dumps(data), source)
+
+    def test_missing_work_package_definition_is_rejected(self):
+        registry, source = fixture()
+        data = json.loads(registry)
+        data["work_packages"].pop()
+        with self.assertRaisesRegex(ValueError, "must define WP01-WP16 exactly once"):
+            load_catalog(json.dumps(data), source)
 
     def test_source_title_mismatch_is_rejected(self):
         registry, source = fixture()
