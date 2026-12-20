@@ -205,4 +205,26 @@ class AudienceFit062Tests(unittest.TestCase):
         d=sample();before=copy.deepcopy(d);compile_audience_fit(d)
         self.assertEqual(d,before)
 
+    def test_non_string_audience_status(self):
+        d=sample();d["audience_decision"]["status"]=["LOCKED"]
+        self.assertIn("AUDIENCE_DECISION_STATE",self.codes(d))
+    def test_non_string_evidence_kind(self):
+        d=sample();d["evidence"][0]["kind"]=["AUDIENCE_PROFILE"]
+        self.assertIn("EVIDENCE_KIND",self.codes(d))
+    def test_non_string_evidence_status(self):
+        d=sample();d["evidence"][0]["status"]=["SYNTHETIC"]
+        self.assertIn("EVIDENCE_STATUS",self.codes(d))
+    def test_non_string_variant_id(self):
+        d=sample();d["assessments"][0]["variant_id"]=["V1"]
+        self.assertIn("ASSESSMENT_VARIANT",self.codes(d))
+    def test_non_string_segment_key(self):
+        d=sample();d["assessments"][0]["segment_key"]=["PRIMARY"]
+        self.assertIn("ASSESSMENT_SEGMENT",self.codes(d))
+    def test_non_string_rating_confidence(self):
+        d=sample();d["assessments"][0]["criteria"]["needs_alignment"]["confidence"]=["low"]
+        self.assertIn("CONFIDENCE_INVALID",self.codes(d))
+    def test_non_object_package_fails_closed(self):
+        d=sample();d["concept_variants_package"]="not-an-object"
+        self.assertIn("UPSTREAM_PACKAGE",self.codes(d))
+
 if __name__ == "__main__": unittest.main()
