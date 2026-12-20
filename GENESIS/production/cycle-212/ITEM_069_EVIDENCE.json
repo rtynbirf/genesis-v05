@@ -1,0 +1,30 @@
+{
+  "item_id": "GEN-PROD-069",
+  "source": "SOURCE_ITEMS_001_1585.md item 69",
+  "artifacts": [
+    "item_069_concept_approval.py",
+    "ITEM_069_SPEC.md",
+    "test_item_069.py",
+    "examples/item_069_concept_approval.json",
+    "ITEM_069_EVIDENCE.json"
+  ],
+  "contract_test_count": 20,
+  "coverage": [
+    "version-specific package approval",
+    "four discipline review records",
+    "reviewer membership validation",
+    "documented waivers",
+    "five approval gates",
+    "approve/conditional/revise/reject outcomes",
+    "conditional approval requirements",
+    "decision provenance",
+    "deterministic SHA-256"
+  ],
+  "example_data": "synthetic identifiers and unassessed gates; not a real approval",
+  "test_execution_status": "PENDING",
+  "limitations": [
+    "Not an electronic signature",
+    "No legal opinion or rights clearance",
+    "Authorized humans make the approval decision"
+  ]
+}
