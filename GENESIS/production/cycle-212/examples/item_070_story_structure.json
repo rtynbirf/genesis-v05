@@ -1,0 +1,111 @@
+{
+  "project_id": "DEMO-WP01",
+  "concept_id": "SYNTH-C-70",
+  "concept_package_ref": "SYNTH-PKG-69",
+  "version": "0.1.0",
+  "prepared_by": "WRITER",
+  "prepared_on": "2026-12-20",
+  "target_duration_seconds": 120,
+  "phases": {
+    "beginning": {
+      "summary": "Synthetic placeholder",
+      "dramatic_function": "To be authored by the creative team",
+      "entry_state": "TBD",
+      "exit_state": "TBD",
+      "evidence_refs": [
+        "SYNTHETIC-beginning"
+      ]
+    },
+    "development": {
+      "summary": "Synthetic placeholder",
+      "dramatic_function": "To be authored by the creative team",
+      "entry_state": "TBD",
+      "exit_state": "TBD",
+      "evidence_refs": [
+        "SYNTHETIC-development"
+      ]
+    },
+    "climax": {
+      "summary": "Synthetic placeholder",
+      "dramatic_function": "To be authored by the creative team",
+      "entry_state": "TBD",
+      "exit_state": "TBD",
+      "evidence_refs": [
+        "SYNTHETIC-climax"
+      ]
+    },
+    "resolution": {
+      "summary": "Synthetic placeholder",
+      "dramatic_function": "To be authored by the creative team",
+      "entry_state": "TBD",
+      "exit_state": "TBD",
+      "evidence_refs": [
+        "SYNTHETIC-resolution"
+      ]
+    }
+  },
+  "beats": [
+    {
+      "beat_id": "B1",
+      "phase": "beginning",
+      "order": 1,
+      "title": "Synthetic beat 1",
+      "description": "Replace with authored content",
+      "dramatic_function": "TBD",
+      "owner_id": "WRITER",
+      "duration_seconds": 20,
+      "character_ids": [],
+      "evidence_refs": [
+        "SYNTHETIC-B1"
+      ]
+    },
+    {
+      "beat_id": "B2",
+      "phase": "development",
+      "order": 2,
+      "title": "Synthetic beat 2",
+      "description": "Replace with authored content",
+      "dramatic_function": "TBD",
+      "owner_id": "WRITER",
+      "duration_seconds": 20,
+      "character_ids": [],
+      "evidence_refs": [
+        "SYNTHETIC-B2"
+      ]
+    },
+    {
+      "beat_id": "B3",
+      "phase": "climax",
+      "order": 3,
+      "title": "Synthetic beat 3",
+      "description": "Replace with authored content",
+      "dramatic_function": "TBD",
+      "owner_id": "WRITER",
+      "duration_seconds": 20,
+      "character_ids": [],
+      "evidence_refs": [
+        "SYNTHETIC-B3"
+      ]
+    },
+    {
+      "beat_id": "B4",
+      "phase": "resolution",
+      "order": 4,
+      "title": "Synthetic beat 4",
+      "description": "Replace with authored content",
+      "dramatic_function": "TBD",
+      "owner_id": "WRITER",
+      "duration_seconds": 20,
+      "character_ids": [],
+      "evidence_refs": [
+        "SYNTHETIC-B4"
+      ]
+    }
+  ],
+  "human_review": {
+    "status": "not_reviewed"
+  },
+  "source_refs": [
+    "SYNTHETIC-INPUT-ONLY"
+  ]
+}
