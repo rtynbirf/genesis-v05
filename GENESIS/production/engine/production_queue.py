@@ -11,6 +11,7 @@ from enum import Enum
 import hashlib
 import json
 import threading
+import time
 from typing import Any, Iterable, Mapping
 
 
@@ -64,6 +65,8 @@ class WorkItem:
     stage_number: int | None = None
     stage_title: str | None = None
     work_package: str | None = None
+    claimed_by: str | None = None
+    lease_expires_at: float | None = None
 
     def __post_init__(self) -> None:
         if not self.id or self.source_number < 1 or not self.title.strip():
@@ -205,7 +208,7 @@ class ProductionQueue:
         })
         return self.refresh_ready()
 
-    def claim_next(self, worker_id: str) -> WorkItem | None:
+    def claim_next(self, worker_id: str, lease_seconds: float = 900, now: float | None = None) -> WorkItem | None:
         """Claim the earliest ready item explicitly assigned to this worker.
 
         Assignment is never inferred from task title or neighboring work.
@@ -213,6 +216,9 @@ class ProductionQueue:
         """
         if not worker_id or not worker_id.strip():
             raise ValueError("worker_id is required")
+        if lease_seconds <= 0:
+            raise ValueError("lease_seconds must be positive")
+        claimed_at = time.time() if now is None else now
         with self._claim_lock:
             candidates = sorted(
                 (item for item in self.items.values()
@@ -224,8 +230,48 @@ class ProductionQueue:
                 return None
             item = candidates[0]
             self.start(item.id)
-            self.events.append("ITEM_CLAIMED", item.id, {"worker_id": worker_id})
+            item.claimed_by = worker_id
+            item.lease_expires_at = claimed_at + lease_seconds
+            self.events.append("ITEM_CLAIMED", item.id, {
+                "worker_id": worker_id, "lease_expires_at": item.lease_expires_at,
+            })
             return item
+
+    def heartbeat(self, item_id: str, worker_id: str, lease_seconds: float = 900,
+                  now: float | None = None) -> float:
+        if not worker_id or not worker_id.strip() or lease_seconds <= 0:
+            raise ValueError("worker identity and positive lease_seconds are required")
+        current = time.time() if now is None else now
+        with self._claim_lock:
+            item = self._item(item_id)
+            if item.status != Status.IN_PROGRESS or item.claimed_by != worker_id:
+                raise ValueError(f"{item_id} is not leased to {worker_id}")
+            item.lease_expires_at = current + lease_seconds
+            self.events.append("WORKER_HEARTBEAT", item_id, {
+                "worker_id": worker_id, "lease_expires_at": item.lease_expires_at,
+            })
+            return item.lease_expires_at
+
+    def recover_expired_leases(self, now: float | None = None) -> list[str]:
+        current = time.time() if now is None else now
+        recovered: list[str] = []
+        with self._claim_lock:
+            for item in sorted(self.items.values(), key=lambda row: row.source_number):
+                if (item.status != Status.IN_PROGRESS or item.lease_expires_at is None
+                        or item.lease_expires_at > current):
+                    continue
+                previous_worker = item.claimed_by
+                item.claimed_by = None
+                item.lease_expires_at = None
+                item.status = (Status.READY if item.attempts <= item.retry_limit
+                               else Status.BLOCKED_WITH_EVIDENCE)
+                item.reason = "worker lease expired"
+                self.events.append("WORKER_LEASE_EXPIRED", item.id, {
+                    "previous_worker": previous_worker, "attempts": item.attempts,
+                    "retry_limit": item.retry_limit, "next_status": item.status.value,
+                })
+                recovered.append(item.id)
+            return recovered
 
     def start(self, item_id: str) -> None:
         with self._claim_lock:
@@ -394,6 +440,8 @@ class ProductionQueue:
                     "stage_number": item.stage_number,
                     "stage_title": item.stage_title,
                     "work_package": item.work_package,
+                    "claimed_by": item.claimed_by,
+                    "lease_expires_at": item.lease_expires_at,
                 }
                 for item in sorted(self.items.values(), key=lambda row: row.source_number)
             ],
@@ -429,6 +477,8 @@ class ProductionQueue:
                     stage_number=row.get("stage_number"),
                     stage_title=row.get("stage_title"),
                     work_package=row.get("work_package"),
+                    claimed_by=row.get("claimed_by"),
+                    lease_expires_at=row.get("lease_expires_at"),
                 ))
             except (KeyError, TypeError, ValueError) as exc:
                 raise ValueError(f"invalid checkpoint work item: {exc}") from exc
