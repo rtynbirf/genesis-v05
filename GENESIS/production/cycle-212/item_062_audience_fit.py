@@ -47,7 +47,7 @@ def _profile_segments(decision, add):
     if decision.get("item_id") != "GEN-PROD-003":
         add("AUDIENCE_DECISION_ID", "$.audience_decision.item_id", "Expected GEN-PROD-003.")
     status = decision.get("status")
-    if status not in {"READY_FOR_APPROVAL", "LOCKED"}:
+    if not isinstance(status,str) or status not in {"READY_FOR_APPROVAL", "LOCKED"}:
         add("AUDIENCE_DECISION_STATE", "$.audience_decision.status", "Audience profile must be READY_FOR_APPROVAL or LOCKED.")
     if decision.get("requires_human_approval") is not True:
         add("AUDIENCE_HUMAN_GATE", "$.audience_decision.requires_human_approval", "Audience approval remains a human gate.")
@@ -210,13 +210,14 @@ def validate_audience_fit(data):
             add("ASSESSMENT_FIELDS", path, "Assessment must match the declared schema.")
             continue
         vid, skey, sname = item.get("variant_id"), item.get("segment_key"), item.get("segment_name")
-        if vid not in variant_ids:
+        if not isinstance(vid,str) or vid not in variant_ids:
             add("ASSESSMENT_VARIANT", path + ".variant_id", "Unknown concept variant.")
-        if skey not in segment_keys:
+        if not isinstance(skey,str) or skey not in segment_keys:
             add("ASSESSMENT_SEGMENT", path + ".segment_key", "Unknown audience segment key.")
         elif not _text(sname) or sname != next((p.get("name") for k,p in segments if k == skey), None):
             add("ASSESSMENT_SEGMENT_NAME", path + ".segment_name", "Segment name must match the linked audience profile.")
-        pairs.append((vid, skey))
+        if isinstance(vid,str) and isinstance(skey,str):
+            pairs.append((vid, skey))
         criteria = item.get("criteria")
         if not isinstance(criteria, dict) or set(criteria) != set(CRITERIA):
             add("CRITERIA_FIELDS", path + ".criteria", "All six audience-fit dimensions are required.")
@@ -231,7 +232,7 @@ def validate_audience_fit(data):
                 add("SCORE_RANGE", rpath + ".score", "Score must be an integer from 0 to 5.")
             if not _text(rating.get("rationale")):
                 add("RATIONALE_REQUIRED", rpath + ".rationale", "Rationale is required.")
-            if rating.get("confidence") not in CONFIDENCE:
+            if not isinstance(rating.get("confidence"),str) or rating.get("confidence") not in CONFIDENCE:
                 add("CONFIDENCE_INVALID", rpath + ".confidence", "Confidence must be low, medium or high.")
             refs = rating.get("evidence_refs")
             if not isinstance(refs, list) or not refs:
