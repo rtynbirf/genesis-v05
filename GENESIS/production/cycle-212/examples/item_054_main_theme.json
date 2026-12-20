@@ -1,0 +1,43 @@
+{
+  "project_id": "DEMO-054",
+  "work_title": "Synthetic theme example",
+  "concept_id": "CONCEPT-DEMO-053",
+  "central_idea_id": "CI-DEMO-052",
+  "research_package_id": "RP-DEMO-049",
+  "creative_brief_id": "CB-DEMO-050",
+  "facilitator_id": "EDITOR",
+  "prepared_on": "2026-01-01",
+  "team_member_ids": [
+    "EDITOR",
+    "PRODUCER"
+  ],
+  "main_theme": "Collective responsibility in the face of fear",
+  "theme_statement": "Synthetic placeholder exploring how shared responsibility can transform fear into solidarity.",
+  "thematic_scope": "Trust, courage, mutual care and community.",
+  "audience_relevance": "Invites reflection on cooperation.",
+  "theme_dimensions": {
+    "human_or_social_concern": "Isolation versus mutual support",
+    "value_or_tension": "Individual safety versus collective responsibility",
+    "story_world_expression": "A village coordinates to keep a beacon lit",
+    "recurring_motifs": [
+      "Light",
+      "Shared signals"
+    ]
+  },
+  "related_elements": {
+    "central_idea_difference": "Theme is broad inquiry; central idea is the specific story premise.",
+    "thesis_difference": "Theme is explored; thesis is the work's conclusion.",
+    "concept_connection": "Community coordination dramatizes the theme."
+  },
+  "research_links": [
+    "CLAIM-DEMO-1"
+  ],
+  "validation_checks": {
+    "clarity": "pass",
+    "alignment_with_concept": "pass",
+    "depth": "not_assessed",
+    "audience_relevance": "not_assessed",
+    "dramatic_expressibility": "not_assessed"
+  },
+  "decision": {}
+}
