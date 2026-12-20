@@ -1,0 +1,32 @@
+{
+  "item_id": "GEN-PROD-066",
+  "source": "SOURCE_ITEMS_001_1585.md item 66",
+  "title": "Franchise and series expansion potential",
+  "artifacts": [
+    "item_066_franchise_potential.py",
+    "ITEM_066_SPEC.md",
+    "test_item_066.py",
+    "examples/item_066_franchise_potential.json",
+    "ITEM_066_EVIDENCE.json"
+  ],
+  "contract_test_count": 24,
+  "coverage": [
+    "standalone story closure",
+    "sequel and series expansion paths",
+    "unique path identifiers and creative owners",
+    "franchise asset ownership evidence",
+    "seven expert assessment criteria",
+    "rights and market review gates",
+    "not-applicable branch when expansion not intended",
+    "approval gate and warnings",
+    "deterministic SHA-256"
+  ],
+  "example_data": "synthetic scenario and evidence identifiers; not market research or rights clearance",
+  "test_execution_status": "PENDING",
+  "limitations": [
+    "No legal rights clearance",
+    "No audience or market research",
+    "No revenue prediction",
+    "Human creative and producer approval required"
+  ]
+}
