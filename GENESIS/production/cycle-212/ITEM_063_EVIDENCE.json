@@ -1,0 +1,30 @@
+{
+  "item_id": "GEN-PROD-063",
+  "title": "Dramatic potential assessment",
+  "artifacts": [
+    "item_063_dramatic_potential.py",
+    "ITEM_063_SPEC.md",
+    "test_item_063.py",
+    "examples/item_063_dramatic_potential.json",
+    "ITEM_063_EVIDENCE.json"
+  ],
+  "contract_test_count": 21,
+  "coverage": [
+    "story engine required elements",
+    "minimum three causal turning points",
+    "character arc evidence",
+    "seven dramatic potential criteria",
+    "human ratings and evidence refs",
+    "five editorial readiness checks",
+    "producer approval gate",
+    "low score and stakes variation warnings",
+    "deterministic SHA-256"
+  ],
+  "example_data": "synthetic story elements and evidence references; not editorial findings",
+  "test_execution_status": "PENDING",
+  "limitations": [
+    "No automatic story generation or causal reasoning proof",
+    "Scores require editorial judgement",
+    "No audience retention or commercial prediction"
+  ]
+}
