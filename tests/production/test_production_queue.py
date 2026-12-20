@@ -52,6 +52,19 @@ class ProductionQueueTests(unittest.TestCase):
         self.assertEqual(results.count("rejected"), 1)
         self.assertEqual(queue.items["A"].status, Status.REVIEW)
         self.assertTrue(queue.events.verify())
+    def test_expired_worker_attempt_is_fenced_after_reclaim(self):
+        queue = ProductionQueue([WorkItem("A", 1, "Task", "WP01")])
+        first = queue.claim_next("WP01", lease_seconds=10, now=100)
+        self.assertEqual(first.attempts, 1)
+        self.assertEqual(queue.recover_expired_leases(now=111), ["A"])
+        second = queue.claim_next("WP01", lease_seconds=10, now=112)
+        self.assertEqual(second.attempts, 2)
+        with self.assertRaisesRegex(ValueError, "generation changed"):
+            queue.submit("A", [proof()], worker_id="WP01", expected_attempt=1)
+        self.assertEqual(queue.items["A"].status, Status.IN_PROGRESS)
+        queue.submit("A", [proof()], worker_id="WP01", expected_attempt=2)
+        self.assertEqual(queue.items["A"].status, Status.REVIEW)
+        self.assertTrue(queue.events.verify())
     def test_worker_heartbeat_extends_lease_and_rejects_wrong_worker(self):
         queue = ProductionQueue([WorkItem("A", 1, "Task", "WP01")])
         queue.claim_next("WP01", lease_seconds=10, now=100)
