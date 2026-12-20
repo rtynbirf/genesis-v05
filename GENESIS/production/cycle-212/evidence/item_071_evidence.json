@@ -7,13 +7,17 @@
   "spec": "ITEM_071_SPEC.md",
   "tests": "test_item_071_four_phase_arc.py",
   "fixture": "examples/item_071_four_phase_arc.json",
-  "test_count": 23,
-  "test_execution": "PENDING_CI",
+  "test_count": 24,
+  "test_execution": "PENDING_AUTHORIZED_CI",
   "upstream_item": 70,
   "status": "IMPLEMENTED_NOT_ACCEPTED",
   "limitations": [
     "Synthetic fixture only",
     "Tension checks are editorial diagnostics",
     "Human approval and independent QA required"
-  ]
+  ],
+  "artifact_blob_shas": {
+    "algorithm": "6506a1d1f55d03f7cd7da71437833af9f2076666",
+    "tests": "53b315227aac8a3bdc87a04bcc521273bda65633"
+  }
 }
