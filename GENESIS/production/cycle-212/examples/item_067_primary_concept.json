@@ -1,0 +1,156 @@
+{
+  "project_id": "DEMO-067",
+  "work_title": "Synthetic concept selection",
+  "selection_round_id": "ROUND-DEMO-01",
+  "facilitator_id": "PRODUCER",
+  "team_member_ids": [
+    "PRODUCER",
+    "WRITER"
+  ],
+  "prepared_on": "2026-01-01",
+  "candidates": [
+    {
+      "concept_id": "A",
+      "title": "Alpha",
+      "logline": "A synthetic story concept",
+      "owner_id": "WRITER"
+    },
+    {
+      "concept_id": "B",
+      "title": "Beta",
+      "logline": "Another synthetic concept",
+      "owner_id": "WRITER"
+    }
+  ],
+  "weights": {
+    "creative_strength": 1,
+    "audience_fit": 1,
+    "dramatic_potential": 1,
+    "visual_potential": 1,
+    "production_feasibility": 1,
+    "distinctiveness": 1,
+    "strategic_fit": 1
+  },
+  "evaluations": [
+    {
+      "concept_id": "A",
+      "ratings": {
+        "creative_strength": {
+          "score": 4,
+          "rationale": "Synthetic placeholder; replace with panel assessment",
+          "evidence_refs": [
+            "SYNTH-creative_strength"
+          ]
+        },
+        "audience_fit": {
+          "score": 4,
+          "rationale": "Synthetic placeholder; replace with panel assessment",
+          "evidence_refs": [
+            "SYNTH-audience_fit"
+          ]
+        },
+        "dramatic_potential": {
+          "score": 4,
+          "rationale": "Synthetic placeholder; replace with panel assessment",
+          "evidence_refs": [
+            "SYNTH-dramatic_potential"
+          ]
+        },
+        "visual_potential": {
+          "score": 4,
+          "rationale": "Synthetic placeholder; replace with panel assessment",
+          "evidence_refs": [
+            "SYNTH-visual_potential"
+          ]
+        },
+        "production_feasibility": {
+          "score": 4,
+          "rationale": "Synthetic placeholder; replace with panel assessment",
+          "evidence_refs": [
+            "SYNTH-production_feasibility"
+          ]
+        },
+        "distinctiveness": {
+          "score": 4,
+          "rationale": "Synthetic placeholder; replace with panel assessment",
+          "evidence_refs": [
+            "SYNTH-distinctiveness"
+          ]
+        },
+        "strategic_fit": {
+          "score": 4,
+          "rationale": "Synthetic placeholder; replace with panel assessment",
+          "evidence_refs": [
+            "SYNTH-strategic_fit"
+          ]
+        }
+      }
+    },
+    {
+      "concept_id": "B",
+      "ratings": {
+        "creative_strength": {
+          "score": 3,
+          "rationale": "Synthetic placeholder; replace with panel assessment",
+          "evidence_refs": [
+            "SYNTH-creative_strength"
+          ]
+        },
+        "audience_fit": {
+          "score": 3,
+          "rationale": "Synthetic placeholder; replace with panel assessment",
+          "evidence_refs": [
+            "SYNTH-audience_fit"
+          ]
+        },
+        "dramatic_potential": {
+          "score": 3,
+          "rationale": "Synthetic placeholder; replace with panel assessment",
+          "evidence_refs": [
+            "SYNTH-dramatic_potential"
+          ]
+        },
+        "visual_potential": {
+          "score": 3,
+          "rationale": "Synthetic placeholder; replace with panel assessment",
+          "evidence_refs": [
+            "SYNTH-visual_potential"
+          ]
+        },
+        "production_feasibility": {
+          "score": 3,
+          "rationale": "Synthetic placeholder; replace with panel assessment",
+          "evidence_refs": [
+            "SYNTH-production_feasibility"
+          ]
+        },
+        "distinctiveness": {
+          "score": 3,
+          "rationale": "Synthetic placeholder; replace with panel assessment",
+          "evidence_refs": [
+            "SYNTH-distinctiveness"
+          ]
+        },
+        "strategic_fit": {
+          "score": 3,
+          "rationale": "Synthetic placeholder; replace with panel assessment",
+          "evidence_refs": [
+            "SYNTH-strategic_fit"
+          ]
+        }
+      }
+    }
+  ],
+  "risks_and_constraints": [
+    "Synthetic risk: audience demand untested",
+    "Synthetic constraint: budget not approved"
+  ],
+  "validation_checks": {
+    "candidate_set_complete": "not_assessed",
+    "evaluation_evidence_reviewed": "not_assessed",
+    "weights_approved": "not_assessed",
+    "risks_and_constraints_reviewed": "not_assessed",
+    "selection_rationale_documented": "not_assessed"
+  },
+  "decision": {}
+}
