@@ -1,0 +1,99 @@
+{
+  "project_id": "DEMO-070",
+  "work_title": "Synthetic story structure",
+  "concept_id": "SYNTH-C-01",
+  "structure_version": "0.1.0",
+  "structure_owner_id": "PRODUCER",
+  "prepared_on": "2026-12-20",
+  "team_member_ids": [
+    "PRODUCER",
+    "WRITER"
+  ],
+  "acts": [
+    {
+      "act_id": "setup",
+      "purpose": "Synthetic setup",
+      "beats": [
+        {
+          "beat_id": "B1",
+          "title": "Opening",
+          "description": "Synthetic opening beat",
+          "dramatic_function": "Introduce premise",
+          "owner_id": "WRITER",
+          "estimated_minutes": 10,
+          "evidence_refs": [
+            "SYNTH-1"
+          ]
+        }
+      ]
+    },
+    {
+      "act_id": "development",
+      "purpose": "Synthetic escalation",
+      "beats": [
+        {
+          "beat_id": "B2",
+          "title": "Crisis",
+          "description": "Synthetic conflict escalation",
+          "dramatic_function": "Turning point",
+          "owner_id": "WRITER",
+          "estimated_minutes": 20,
+          "evidence_refs": [
+            "SYNTH-2"
+          ]
+        }
+      ]
+    },
+    {
+      "act_id": "resolution",
+      "purpose": "Synthetic resolution",
+      "beats": [
+        {
+          "beat_id": "B3",
+          "title": "Payoff",
+          "description": "Synthetic conclusion",
+          "dramatic_function": "Resolve conflict",
+          "owner_id": "WRITER",
+          "estimated_minutes": 10,
+          "evidence_refs": [
+            "SYNTH-3"
+          ]
+        }
+      ]
+    }
+  ],
+  "character_arcs": [
+    {
+      "character_id": "HERO",
+      "starting_state": "Uncertain",
+      "ending_state": "Confident",
+      "change_description": "Synthetic arc",
+      "owner_id": "WRITER",
+      "beat_refs": [
+        "B1",
+        "B2",
+        "B3"
+      ]
+    }
+  ],
+  "causal_links": [
+    {
+      "from_beat_id": "B1",
+      "to_beat_id": "B2",
+      "causal_explanation": "Synthetic cause to conflict"
+    },
+    {
+      "from_beat_id": "B2",
+      "to_beat_id": "B3",
+      "causal_explanation": "Synthetic crisis to payoff"
+    }
+  ],
+  "target_runtime_minutes": 40,
+  "gates": {
+    "approved_concept_linked": "not_assessed",
+    "major_turning_points_defined": "not_assessed",
+    "character_arcs_mapped": "not_assessed",
+    "causal_continuity_reviewed": "not_assessed",
+    "runtime_estimate_reviewed": "not_assessed"
+  }
+}
