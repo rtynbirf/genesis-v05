@@ -280,7 +280,7 @@
       "segment_name": "Family co-viewers",
       "criteria": {
         "needs_alignment": {
-          "score": 4,
+          "score": 3,
           "rationale": "Provisional needs_alignment assessment for V1 and Family co-viewers.",
           "evidence_refs": [
             "AUD-PRIMARY",
@@ -292,7 +292,7 @@
           ]
         },
         "interests_alignment": {
-          "score": 4,
+          "score": 3,
           "rationale": "Provisional interests_alignment assessment for V1 and Family co-viewers.",
           "evidence_refs": [
             "AUD-PRIMARY",
@@ -328,7 +328,7 @@
           ]
         },
         "prior_knowledge_fit": {
-          "score": 4,
+          "score": 3,
           "rationale": "Provisional prior_knowledge_fit assessment for V1 and Family co-viewers.",
           "evidence_refs": [
             "AUD-PRIMARY",
@@ -371,7 +371,7 @@
       "segment_name": "Animation enthusiasts",
       "criteria": {
         "needs_alignment": {
-          "score": 4,
+          "score": 3,
           "rationale": "Provisional needs_alignment assessment for V1 and Animation enthusiasts.",
           "evidence_refs": [
             "AUD-SECONDARY-001",
@@ -383,7 +383,7 @@
           ]
         },
         "interests_alignment": {
-          "score": 4,
+          "score": 3,
           "rationale": "Provisional interests_alignment assessment for V1 and Animation enthusiasts.",
           "evidence_refs": [
             "AUD-SECONDARY-001",
@@ -419,7 +419,7 @@
           ]
         },
         "prior_knowledge_fit": {
-          "score": 4,
+          "score": 3,
           "rationale": "Provisional prior_knowledge_fit assessment for V1 and Animation enthusiasts.",
           "evidence_refs": [
             "AUD-SECONDARY-001",
@@ -462,7 +462,7 @@
       "segment_name": "Family co-viewers",
       "criteria": {
         "needs_alignment": {
-          "score": 4,
+          "score": 3,
           "rationale": "Provisional needs_alignment assessment for V2 and Family co-viewers.",
           "evidence_refs": [
             "AUD-PRIMARY",
@@ -474,7 +474,7 @@
           ]
         },
         "interests_alignment": {
-          "score": 4,
+          "score": 3,
           "rationale": "Provisional interests_alignment assessment for V2 and Family co-viewers.",
           "evidence_refs": [
             "AUD-PRIMARY",
@@ -510,7 +510,7 @@
           ]
         },
         "prior_knowledge_fit": {
-          "score": 4,
+          "score": 3,
           "rationale": "Provisional prior_knowledge_fit assessment for V2 and Family co-viewers.",
           "evidence_refs": [
             "AUD-PRIMARY",
@@ -553,7 +553,7 @@
       "segment_name": "Animation enthusiasts",
       "criteria": {
         "needs_alignment": {
-          "score": 4,
+          "score": 3,
           "rationale": "Provisional needs_alignment assessment for V2 and Animation enthusiasts.",
           "evidence_refs": [
             "AUD-SECONDARY-001",
@@ -565,7 +565,7 @@
           ]
         },
         "interests_alignment": {
-          "score": 4,
+          "score": 3,
           "rationale": "Provisional interests_alignment assessment for V2 and Animation enthusiasts.",
           "evidence_refs": [
             "AUD-SECONDARY-001",
@@ -601,7 +601,7 @@
           ]
         },
         "prior_knowledge_fit": {
-          "score": 4,
+          "score": 3,
           "rationale": "Provisional prior_knowledge_fit assessment for V2 and Animation enthusiasts.",
           "evidence_refs": [
             "AUD-SECONDARY-001",
@@ -644,7 +644,7 @@
       "segment_name": "Family co-viewers",
       "criteria": {
         "needs_alignment": {
-          "score": 4,
+          "score": 3,
           "rationale": "Provisional needs_alignment assessment for V3 and Family co-viewers.",
           "evidence_refs": [
             "AUD-PRIMARY",
@@ -656,7 +656,7 @@
           ]
         },
         "interests_alignment": {
-          "score": 4,
+          "score": 3,
           "rationale": "Provisional interests_alignment assessment for V3 and Family co-viewers.",
           "evidence_refs": [
             "AUD-PRIMARY",
@@ -692,7 +692,7 @@
           ]
         },
         "prior_knowledge_fit": {
-          "score": 4,
+          "score": 3,
           "rationale": "Provisional prior_knowledge_fit assessment for V3 and Family co-viewers.",
           "evidence_refs": [
             "AUD-PRIMARY",
@@ -735,7 +735,7 @@
       "segment_name": "Animation enthusiasts",
       "criteria": {
         "needs_alignment": {
-          "score": 4,
+          "score": 3,
           "rationale": "Provisional needs_alignment assessment for V3 and Animation enthusiasts.",
           "evidence_refs": [
             "AUD-SECONDARY-001",
@@ -747,7 +747,7 @@
           ]
         },
         "interests_alignment": {
-          "score": 4,
+          "score": 3,
           "rationale": "Provisional interests_alignment assessment for V3 and Animation enthusiasts.",
           "evidence_refs": [
             "AUD-SECONDARY-001",
@@ -783,7 +783,7 @@
           ]
         },
         "prior_knowledge_fit": {
-          "score": 4,
+          "score": 3,
           "rationale": "Provisional prior_knowledge_fit assessment for V3 and Animation enthusiasts.",
           "evidence_refs": [
             "AUD-SECONDARY-001",
