@@ -1,0 +1,41 @@
+{
+  "project_id": "DEMO-058",
+  "work_title": "Synthetic logline example",
+  "genre": "Animated family adventure",
+  "intended_audience": "Family audience",
+  "concept_id": "CONCEPT-DEMO-053",
+  "central_idea_id": "CI-DEMO-052",
+  "theme_id": "THEME-DEMO-054",
+  "conflict_id": "CONFLICT-DEMO-056",
+  "differentiator_id": "DIFF-DEMO-057",
+  "facilitator_id": "WRITER",
+  "team_member_ids": [
+    "WRITER",
+    "PRODUCER"
+  ],
+  "prepared_on": "2026-01-01",
+  "protagonist": "A young lighthouse apprentice",
+  "protagonist_goal": "Unite the village to restore its beacon",
+  "inciting_situation": "A dense fog rolls in as the beacon fails",
+  "opposing_force": "Neighbourly distrust and worsening weather",
+  "stakes": "The village may lose its only safe route home",
+  "distinctive_hook": "Homes become a coordinated living beacon",
+  "logline": "When a failing beacon leaves her coastal village lost in fog, a young apprentice must unite feuding neighbours to create a living network of lights before the community is cut off.",
+  "word_limit": 40,
+  "source_artifact_ids": [
+    "CONCEPT-DEMO-053",
+    "CONFLICT-DEMO-056",
+    "DIFF-DEMO-057"
+  ],
+  "alternate_loglines": [],
+  "validation_checks": {
+    "protagonist_agency": "pass",
+    "goal_clarity": "pass",
+    "conflict_clarity": "pass",
+    "stakes_clarity": "pass",
+    "distinctiveness": "not_assessed",
+    "genre_and_audience_fit": "not_assessed",
+    "brevity_and_cohesion": "not_assessed"
+  },
+  "decision": {}
+}
