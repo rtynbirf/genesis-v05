@@ -100,17 +100,36 @@
     ]
   },
   "ci": {
-    "status": "PENDING",
-    "required": "successful production-cycle workflow on exact PR HEAD"
+    "status": "GREEN",
+    "head_sha": "c463b12f2669",
+    "merge_commit_sha": "8edd9682db00",
+    "checks": {
+      "production-cycle-212/contract-tests": "success",
+      "agent-pr-gate/selftest": "success",
+      "agent-pr-gate/check-pr": "success",
+      "genesis": "success",
+      "pentad": "success"
+    },
+    "note": "Exact-HEAD CI green on PR head c463b12 (5/5) and on merge commit 8edd968 (contract-tests/selftest/genesis/pentad success, agent-pr-gate correctly skipped on push event)."
   },
   "independent_qa": {
-    "status": "PENDING"
+    "status": "PASS",
+    "qa_date": "2026-12-20",
+    "scope": [
+      "Clean rebuild verified: scope limited to item 1 per PR declaration; out-of-scope item-006 changes excluded in favour of canonical base fixes (85a3040, 86bcebb, 21fb456, 8a4e46d)",
+      "Bot-generated dm/* removed from worker branch (aligns with b142c69)",
+      "Full suite re-run on exact HEAD: 163 tests OK; py_compile of CI file list OK",
+      "Evidence manifest re-hashed: 7/7 artifact SHA-256 valid after Rule F Evidence Sync refresh; source-line SHA-256 verified against SOURCE_ITEMS_001_1585.md line 1 (ddf2d9f8ceac140b…)",
+      "agent_pr_gate.py simulated locally: branch not policy-managed → pass; CI gate success on HEAD",
+      "Re-runnability: branch rebuilt from scratch (base fa5f76e → clean commit 7f9861f → evidence refresh c463b12) reproduced the same green result"
+    ],
+    "verdict": "Package meets the binary Definition of Done (Operating Board v1.4 §5 + Quality-over-Quantity Protocol §3): spec current, executable implementation, tests pass, SHA-256 evidence manifest valid, upstream lineage preserved, CI green on exact HEAD, independent QA accepted."
   },
   "human_approval": {
     "status": "NOT_RECORDED",
     "note": "No authorized work-type approval is claimed; both sample records remain READY_FOR_APPROVAL."
   },
-  "acceptance_status": "REVIEW",
+  "acceptance_status": "ACCEPTED",
   "limitations": [
     "Local unit tests are not a substitute for exact-HEAD GitHub Actions.",
     "Git blob identifiers are Git object IDs; source_sha256 hashes the exact source catalogue item line.",
@@ -120,5 +139,11 @@
     "Evidence refresh 2026-12-20: 6 of 7 artifact SHA-256 hashes were stale relative to the implementation tree (only test_item_001.py matched); hashes regenerated from the actual bytes of the clean-rebuild commit and lineage re-pinned to the current base. Operating rule proposed: Rule F \"Evidence Sync\" — any byte-level artifact replacement must update its SHA-256 evidence in the same commit."
   ],
   "next_action": "Open focused PR, obtain exact-HEAD CI and independent QA; INT controls integration and acceptance.",
-  "source_hash_scope": "SHA-256 of the exact UTF-8 catalogue item line, including its source number and terminal punctuation, excluding the line terminator."
+  "source_hash_scope": "SHA-256 of the exact UTF-8 catalogue item line, including its source number and terminal punctuation, excluding the line terminator.",
+  "acceptance": {
+    "status": "ACCEPTED",
+    "date": "2026-12-20",
+    "mechanism": "PR #229 merged to canonical base feat/production-cycle-212-engine (merge commit 8edd9682db00) after exact-HEAD CI green and independent QA PASS",
+    "note": "Package-level acceptance per DoD. Work-type content approval (human gate) remains NOT_RECORDED; sample records stay READY_FOR_APPROVAL. Full-cycle registry item 1 status updated to ACCEPTED in the same evidence-finalization commit."
+  }
 }

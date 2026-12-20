@@ -328,6 +328,19 @@
         "pilot/E01_EPISODE_530s.mp4",
         "pilot/E01_RELEASE_PACKAGE.md"
       ]
+    },
+    {
+      "id": "JR-0031",
+      "date": "2026-12-20",
+      "type": "ACCEPTANCE",
+      "author": "ORCHESTRATOR",
+      "gate": "AP/VS1",
+      "what": "GEN-PROD-001 (source item 1 — классификация серия/эпизод, первый пакет Vertical Slice #1) принят по бинарному DoD: точный SHA c463b12 с 5/5 зелёными проверками CI (production-cycle-212 contract-tests, agent-pr-gate selftest+check-pr, genesis, pentad), merge 8edd9682db00 в каноническую базу; независимая QA PASS (пересборка скоупа, перезапуск suite 163 OK, перехэширование манифеста 7/7, gate-симуляция, повторная воспроизводимость); реестр 1585: item 1 NOT_STARTED → ACCEPTED. Статусы первого ACCEPTED-пакета среза зафиксированы. Work-type approval (human gate) остаётся за человеком; примеры — READY_FOR_APPROVAL.",
+      "evidence": [
+        "GENESIS/production/cycle-212/ITEM_001_EVIDENCE.json",
+        "GENESIS/production/full-cycle-1585/full_cycle_registry_1585.json",
+        "https://github.com/rtynbirf/genesis-v05/pull/229"
+      ]
     }
   ],
   "gates": [
