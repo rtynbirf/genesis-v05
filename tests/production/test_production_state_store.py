@@ -32,12 +32,13 @@ class ProductionStateStoreTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "not ACCEPTED"):
                 store.save(queue, registry)
 
-    def test_rejects_artifact_without_matching_commit_evidence(self):
+    def test_historical_artifact_versions_survive_later_accepted_commit(self):
         queue, registry = self.make_state()
-        queue.items["C14"].evidence = [Evidence("storyboard", "b" * 64, "passed", "different-commit")]
+        registry.publish("storyboard", b"approved-v2", source_item="C14", producer="WP02", commit="commit-2")
+        queue.items["C14"].evidence = [Evidence("storyboard", "b" * 64, "passed", "commit-2")]
         with tempfile.TemporaryDirectory() as directory:
             store = ProductionStateStore(Path(directory) / "state.json")
-            with self.assertRaisesRegex(ValueError, "matching accepted evidence"):
-                store.save(queue, registry)
-
+            store.save(queue, registry)
+            _, restored = store.load()
+        self.assertEqual([row["commit"] for row in restored.history("storyboard")], ["commit-1", "commit-2"])
 if __name__ == "__main__": unittest.main()
