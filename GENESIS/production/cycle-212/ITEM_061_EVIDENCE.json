@@ -14,7 +14,7 @@
     "examples/item_061_concept_evaluation_output.json"
   ],
   "test_cases": 43,
-  "execution_status": "LOCAL_TARGETED_CHECKS_36_PASS_CI_PENDING",
+  "execution_status": "LOCAL_43_PASS_CI_PENDING",
   "acceptance_status": "IMPLEMENTED_NOT_ACCEPTED",
   "claims_not_made": [
     "No global originality claim",
@@ -26,5 +26,18 @@
   "next_item": 62,
   "source_catalog_blob_sha": "7a01d1cf41a67047d23b9be54eaf667e297ba357",
   "upstream_variants_sha256": "40f0c615ab97e1114926c98663b80444a4ae64c78f24c89b24cb50758980d50d",
-  "example_output_sha256": "922c69a605fc43dfa896eb364679bf088302a395892ad0a2cf229c5ad3f5d530"
+  "example_output_sha256": "922c69a605fc43dfa896eb364679bf088302a395892ad0a2cf229c5ad3f5d530",
+  "local_validation": {
+    "passed": 43,
+    "failed": 0,
+    "errors": 0,
+    "method": "stdlib unittest contract suite executed against the current compiler snapshot",
+    "module_blob_sha": "28ec93ea6e9e0b4de410435b98df98d2a2b1c619",
+    "test_blob_sha": "e8ec2e160159a64e4296805e69b9f630ef9f5daf"
+  },
+  "artifact_blob_shas": {
+    "input_example": "6eb2ca1a3401550907ae31ac26fb57cf8a0cadb9",
+    "output_example": "36ae75314053b9c00bc89fa1e3e93f610071d3ba"
+  },
+  "ci_status": "PENDING"
 }
