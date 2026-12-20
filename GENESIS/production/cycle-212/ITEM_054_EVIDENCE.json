@@ -1,0 +1,29 @@
+{
+  "item_id": "GEN-PROD-054",
+  "title": "Main theme definition record",
+  "artifacts": [
+    "item_054_main_theme.py",
+    "ITEM_054_SPEC.md",
+    "test_item_054.py",
+    "examples/item_054_main_theme.json",
+    "ITEM_054_EVIDENCE.json"
+  ],
+  "contract_test_count": 15,
+  "coverage": [
+    "required theme definition fields",
+    "theme dimensions and recurring motifs",
+    "distinction from central idea and thesis",
+    "concept and research traceability",
+    "five human review criteria",
+    "human approval with decision reference",
+    "deterministic SHA-256"
+  ],
+  "example_data": "synthetic placeholder only",
+  "automatic_theme_generation": false,
+  "test_execution_status": "PENDING",
+  "limitations": [
+    "No automatic theme generation",
+    "No automated literary quality judgement",
+    "Research references are not automatically resolved"
+  ]
+}
