@@ -69,8 +69,24 @@ jobs:
           run_test test-v40 python3 tests/test_v40.py
           run_test schema-check python3 tests/check_schemas.py
           run_test demo python3 communicate.py --demo
-          git -C "$GITHUB_WORKSPACE/work/singulyar" diff --exit-code
-          test -z "$(git -C "$GITHUB_WORKSPACE/work/singulyar" status --porcelain)"
+
+      - name: Run two independent EHC processes and verify delivery/replay
+        env:
+          SOURCE_SHA: e336549e723e51118fc959196efaaf6f6d02d278
+          LOGS_DIR: ${{ runner.temp }}/semantic-core-device-tests
+          OUTPUT_DIR: ${{ runner.temp }}/semantic-core-device-artifact
+        run: |
+          mkdir -p "$LOGS_DIR" "$OUTPUT_DIR"
+          python GENESIS/production/semantic-core-device/two_process_e2e.py \
+            --source-root work/singulyar/ДОКУМЕНТЫ/ЕДИНОЕ_ОКНО/EMERGENT/emergent-communicator \
+            --source-commit "$SOURCE_SHA" \
+            --output "$OUTPUT_DIR/two-process-e2e-trace.json" \
+            2>&1 | tee "$LOGS_DIR/two-process-e2e.log"
+
+      - name: Verify source checkout remained unchanged
+        run: |
+          git -C work/singulyar diff --exit-code
+          test -z "$(git -C work/singulyar status --porcelain)"
 
       - name: Build and independently verify GENESIS evidence artifact
         env:
@@ -83,6 +99,7 @@ jobs:
             --source-root work/singulyar/ДОКУМЕНТЫ/ЕДИНОЕ_ОКНО/EMERGENT/emergent-communicator \
             --logs-root "$LOGS_DIR" \
             --output-root "$OUTPUT_DIR" \
+            --process-trace "$OUTPUT_DIR/two-process-e2e-trace.json" \
             --source-commit "$SOURCE_SHA" \
             --workflow-run-id "$RUN_ID" \
             --python-version "$(python -c 'import platform; print(platform.python_version())')" \
@@ -94,6 +111,7 @@ jobs:
           path: |
             ${{ runner.temp }}/semantic-core-device-artifact/evidence.json
             ${{ runner.temp }}/semantic-core-device-artifact/semantic-core-device-source.tar.gz
+            ${{ runner.temp }}/semantic-core-device-artifact/two-process-e2e-trace.json
             ${{ runner.temp }}/semantic-core-device-tests/
           if-no-files-found: error
           retention-days: 30
