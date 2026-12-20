@@ -1,0 +1,26 @@
+{
+  "item_id": "GEN-PROD-061",
+  "source_title": "Сравнение концепций по оригинальности, выразительности, реализуемости и потенциалу.",
+  "source_file": "GENESIS/production/full-cycle-1585/SOURCE_ITEMS_001_1585.md",
+  "source_line": 61,
+  "depends_on": [
+    "GEN-PROD-060"
+  ],
+  "artifacts": [
+    "item_061_concept_evaluation.py",
+    "ITEM_061_SPEC.md",
+    "test_item_061.py",
+    "examples/item_061_concept_evaluation_input.json",
+    "examples/item_061_concept_evaluation_output.json"
+  ],
+  "test_cases": 38,
+  "execution_status": "PENDING_LOCAL_AND_CI",
+  "acceptance_status": "IMPLEMENTED_NOT_ACCEPTED",
+  "claims_not_made": [
+    "No global originality claim",
+    "No legal clearance",
+    "No market or audience forecast",
+    "No automatic concept selection or approval"
+  ],
+  "next_item": 62
+}
