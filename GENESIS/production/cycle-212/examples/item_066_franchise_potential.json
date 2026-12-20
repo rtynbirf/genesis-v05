@@ -1,0 +1,109 @@
+{
+  "project_id": "DEMO-066",
+  "work_title": "Synthetic franchise potential example",
+  "concept_id": "CONCEPT-DEMO-060",
+  "expansion_intent": "yes",
+  "facilitator_id": "PRODUCER",
+  "team_member_ids": [
+    "PRODUCER",
+    "WRITER"
+  ],
+  "prepared_on": "2026-01-01",
+  "standalone_story": {
+    "central_resolution": "The city reconciles with its past",
+    "emotional_payoff": "Hero accepts responsibility",
+    "closure_evidence_ref": "SYNTH-ENDING-01"
+  },
+  "expansion_paths": [
+    {
+      "path_id": "PATH-01",
+      "format": "sequel",
+      "premise": "A new generation explores the archive",
+      "new_value": "New moral dilemma",
+      "continuity_link": "Shared city history",
+      "creative_owner_id": "WRITER",
+      "feasibility_evidence_ref": "SYNTH-FEAS-01"
+    },
+    {
+      "path_id": "PATH-02",
+      "format": "series",
+      "premise": "Stories from neighboring districts",
+      "new_value": "Wider world perspectives",
+      "continuity_link": "Shared city history",
+      "creative_owner_id": "WRITER",
+      "feasibility_evidence_ref": "SYNTH-FEAS-02"
+    }
+  ],
+  "franchise_assets": [
+    {
+      "asset_id": "WORLD-01",
+      "asset_type": "world",
+      "description": "Layered floating city",
+      "ownership_status": "to_be_confirmed",
+      "evidence_ref": "SYNTH-IP-01"
+    }
+  ],
+  "ratings": {
+    "world_expansion": {
+      "score": 3,
+      "rationale": "Synthetic placeholder; replace with editorial and business assessment",
+      "evidence_refs": [
+        "SYNTH-world_expansion"
+      ]
+    },
+    "character_longevity": {
+      "score": 3,
+      "rationale": "Synthetic placeholder; replace with editorial and business assessment",
+      "evidence_refs": [
+        "SYNTH-character_longevity"
+      ]
+    },
+    "story_engine_repeatability": {
+      "score": 3,
+      "rationale": "Synthetic placeholder; replace with editorial and business assessment",
+      "evidence_refs": [
+        "SYNTH-story_engine_repeatability"
+      ]
+    },
+    "thematic_sustainability": {
+      "score": 3,
+      "rationale": "Synthetic placeholder; replace with editorial and business assessment",
+      "evidence_refs": [
+        "SYNTH-thematic_sustainability"
+      ]
+    },
+    "format_flexibility": {
+      "score": 3,
+      "rationale": "Synthetic placeholder; replace with editorial and business assessment",
+      "evidence_refs": [
+        "SYNTH-format_flexibility"
+      ]
+    },
+    "audience_promise_clarity": {
+      "score": 3,
+      "rationale": "Synthetic placeholder; replace with editorial and business assessment",
+      "evidence_refs": [
+        "SYNTH-audience_promise_clarity"
+      ]
+    },
+    "creative_distinctiveness": {
+      "score": 3,
+      "rationale": "Synthetic placeholder; replace with editorial and business assessment",
+      "evidence_refs": [
+        "SYNTH-creative_distinctiveness"
+      ]
+    }
+  },
+  "assumptions_and_risks": [
+    "Synthetic assumption: audience demand untested",
+    "Synthetic risk: rights status needs legal confirmation"
+  ],
+  "validation_checks": {
+    "core_story_stands_alone": "not_assessed",
+    "expansion_paths_documented": "not_assessed",
+    "character_and_world_bible_reviewed": "not_assessed",
+    "rights_and_ownership_checked": "not_assessed",
+    "production_and_market_assumptions_reviewed": "not_assessed"
+  },
+  "decision": {}
+}
