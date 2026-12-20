@@ -50,7 +50,7 @@ def validate_visual_potential(data):
         else: variant=matches[0]
     for k in ("project_id","work_title","concept_id","visual_direction_id","format","facilitator_id","reviewer_id","prepared_on"):
         if not _text(data.get(k)): add("REQUIRED","$."+k,k+" is required.")
-    if package and package.get("project_id")!=data.get("project_id"): add("PROJECT_LINK","$.project_id","Project ID must match upstream package.")
+    if isinstance(package,dict) and package.get("project_id")!=data.get("project_id"): add("PROJECT_LINK","$.project_id","Project ID must match upstream package.")
     if variant and data.get("work_title")!=variant.get("working_title"): add("TITLE_LINK","$.work_title","Work title must match linked concept.")
     team=data.get("team_member_ids")
     if not isinstance(team,list) or not team or not all(_text(x) for x in team): add("TEAM_REQUIRED","$.team_member_ids","Non-empty team list required.");team=[]
@@ -70,8 +70,8 @@ def validate_visual_potential(data):
         if not _text(eid): add("EVIDENCE_ID",p+".evidence_id","Evidence ID required.");continue
         if eid in emap: add("EVIDENCE_DUPLICATE",p+".evidence_id","Evidence IDs must be unique.");continue
         emap[eid]=e
-        if e.get("kind") not in EVIDENCE_KINDS: add("EVIDENCE_KIND",p+".kind","Unknown evidence kind.")
-        if e.get("status") not in EVIDENCE_STATUSES: add("EVIDENCE_STATUS",p+".status","Unknown evidence status.")
+        if not isinstance(e.get("kind"),str) or e.get("kind") not in EVIDENCE_KINDS: add("EVIDENCE_KIND",p+".kind","Unknown evidence kind.")
+        if not isinstance(e.get("status"),str) or e.get("status") not in EVIDENCE_STATUSES: add("EVIDENCE_STATUS",p+".status","Unknown evidence status.")
         for k in ("source","description"):
             if not _text(e.get(k)): add("EVIDENCE_TEXT",p+"."+k,k+" required.")
         if not isinstance(e.get("limitations"),list) or not e["limitations"] or not all(_text(x) for x in e["limitations"]): add("EVIDENCE_LIMITATIONS",p+".limitations","Evidence limitations required.")
@@ -84,7 +84,7 @@ def validate_visual_potential(data):
         for k in ("target_id","target_type","visual_description","design_evidence_ref"):
             if not _text(t.get(k)): add("TARGET_REQUIRED",p+"."+k,k+" is required.")
         if _text(t.get("target_id")): tids.append(t["target_id"])
-        ev=emap.get(t.get("design_evidence_ref"))
+        ref=t.get("design_evidence_ref");ev=emap.get(ref) if isinstance(ref,str) else None
         if not ev or ev.get("kind")!="DESIGN_TARGET": add("TARGET_EVIDENCE",p+".design_evidence_ref","Reference must resolve to DESIGN_TARGET evidence.")
     if len(tids)!=len(set(tids)): add("TARGET_DUPLICATE","$.design_targets","Target IDs must be unique.")
     scenes=data.get("visual_scenes")
@@ -96,7 +96,7 @@ def validate_visual_potential(data):
         for k in ("scene_id","dramatic_purpose","visual_action","audience_read","visual_evidence_ref"):
             if not _text(s.get(k)): add("SCENE_REQUIRED",p+"."+k,k+" is required.")
         if _text(s.get("scene_id")): sids.append(s["scene_id"])
-        ev=emap.get(s.get("visual_evidence_ref"))
+        ref=s.get("visual_evidence_ref");ev=emap.get(ref) if isinstance(ref,str) else None
         if not ev or ev.get("kind")!="VISUAL_SCENE": add("SCENE_EVIDENCE",p+".visual_evidence_ref","Reference must resolve to VISUAL_SCENE evidence.")
     if len(sids)!=len(set(sids)): add("SCENE_DUPLICATE","$.visual_scenes","Scene IDs must be unique.")
     constraints=data.get("production_constraints")
@@ -111,7 +111,7 @@ def validate_visual_potential(data):
         if not isinstance(score,int) or isinstance(score,bool) or not 1<=score<=5: add("SCORE_RANGE",p+".score","Score must be integer 1–5.")
         else: scores[c]=score
         if not _text(r.get("rationale")): add("RATIONALE_REQUIRED",p+".rationale","Rationale required.")
-        if r.get("confidence") not in {"low","medium","high"}: add("CONFIDENCE_INVALID",p+".confidence","Confidence must be low, medium or high.")
+        if not isinstance(r.get("confidence"),str) or r.get("confidence") not in {"low","medium","high"}: add("CONFIDENCE_INVALID",p+".confidence","Confidence must be low, medium or high.")
         refs=r.get("evidence_refs")
         if not isinstance(refs,list) or not refs: add("RATING_EVIDENCE",p+".evidence_refs","Evidence references required.");refs=[]
         kinds=set()
@@ -124,7 +124,7 @@ def validate_visual_potential(data):
     checks=data.get("validation_checks")
     if not isinstance(checks,dict) or set(checks)!=set(CHECKS): add("CHECKS_FIELDS","$.validation_checks","All five readiness checks required.");checks={}
     for k in CHECKS:
-        if checks.get(k) not in {"pass","revise","not_assessed"}: add("CHECK_VALUE","$.validation_checks."+k,"Check must be pass, revise or not_assessed.")
+        if not isinstance(checks.get(k),str) or checks.get(k) not in {"pass","revise","not_assessed"}: add("CHECK_VALUE","$.validation_checks."+k,"Check must be pass, revise or not_assessed.")
         elif checks[k]=="revise": warnings.append(k+" requires revision.")
         elif checks[k]=="not_assessed": warnings.append(k+" has not been assessed.")
     decision=data.get("decision")
