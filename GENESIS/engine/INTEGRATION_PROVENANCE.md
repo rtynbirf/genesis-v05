@@ -5,7 +5,7 @@ The engine package is integrated from the existing WP02 engine implementation wi
 Source branch: `agent/wp02-full-production`
 Source integration point: GENESIS ENGINE v2.0.0 work recorded in issue #178 (2026-12-20).
 Target branch: `agent/int-full-production`
-Generated runtime state is intentionally excluded: `GENESIS/engine/out/**`, `dm/ledger.jsonl`, and `dm/state.json`.
+Engine-generated runtime state is intentionally excluded: `GENESIS/engine/out/**`. The account-wide `dm/ledger.jsonl` and `dm/state.json` are maintained by the existing Pentad push workflow; its append-only observation was automatically recorded during this branch's pushes and is preserved as account provenance, not authored by the GENESIS engine.
 
 | Path | Source blob SHA-1 |
 |---|---|
