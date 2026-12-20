@@ -294,7 +294,7 @@ def test_persist_writes_ledger_and_state(orch):
     orch.persist()
     assert (ENGINE_ROOT / "out" / "ledger.jsonl").is_file()
     state = json.loads((ENGINE_ROOT / "out" / "state.json").read_text(encoding="utf-8"))
-    assert state["v2"]["engine_version"] == "2.0.0"
+    assert state["v2"]["engine_version"] == "2.1.0"
 
 
 # ---------------------------------------------------------------- CLI v2
@@ -302,7 +302,7 @@ def test_cli_v2_commands():
     from genesis_engine.cli import main
     import io, contextlib
     for cmd, ref in (("andon", None), ("metrics", None), ("replay", None),
-                     ("kaizen", None), ("lineage", "1"), ("pokayoke", "apo-chemu-004")):
+                     ("kaizen", None), ("lineage", "1"), ("pokayoke", "apo-chemu-004"), ("bridge", None)):
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf):
             argv = [cmd] + ([ref] if ref else [])
