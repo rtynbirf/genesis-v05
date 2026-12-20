@@ -101,14 +101,14 @@ def main() -> int:
     engine_root = Path(__file__).resolve().parents[1]
     repo_root = engine_root.parent.parent
     manifest = build_manifest(repo_root, {
-        "commit_sha": os.environ.get("GITHUB_SHA"),
+        "commit_sha": os.environ.get("GENESIS_COMMIT_SHA") or os.environ.get("GITHUB_SHA"),
         "run_id": os.environ.get("GITHUB_RUN_ID"),
         "actor": os.environ.get("GITHUB_ACTOR"),
         "workflow": os.environ.get("GITHUB_WORKFLOW"),
         "branch": os.environ.get("GITHUB_HEAD_REF") or os.environ.get("GITHUB_REF"),
         "event": os.environ.get("GITHUB_EVENT_NAME"),
         "run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
-        "pr_number": os.environ.get("GITHUB_PR_NUMBER"),
+        "pr_number": os.environ.get("GENESIS_PR_NUMBER"),
         "test_result": os.environ.get("GENESIS_TEST_RESULT", "UNVERIFIED"),
     })
     output = engine_root / "out" / "evidence_manifest.json"
