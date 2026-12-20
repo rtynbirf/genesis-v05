@@ -176,6 +176,14 @@ class WorkTypeTests(unittest.TestCase):
         self.assertEqual(result.work_type, "EDUCATIONAL_VIDEO")
         self.assertEqual(result.entity_scope, "STANDALONE")
 
+    def test_invalid_boolean_episode_flag_rejected(self):
+        with self.assertRaises(ValueError):
+            MODULE.classify(series_brief(is_episode="false"))
+
+    def test_fractional_episode_count_rejected(self):
+        with self.assertRaises(ValueError):
+            MODULE.classify(series_brief(episode_count=1.5))
+
     def test_missing_project_id_rejected(self):
         with self.assertRaises(ValueError):
             MODULE.classify({"entity_scope": "SERIES"})
