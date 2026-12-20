@@ -1,0 +1,1152 @@
+{
+ "wp": "WP02-DEV (stages 7–11, items 150–290; фаза DEV достроена: 1–149 WP01 + 150–290 WP02)",
+ "date": "2026-12-20",
+ "agent": "PROORAB (foreman-run #2, repo rtynbirf/genesis-v05 branch agent/wp02-full-production)",
+ "layer_b_artifacts": {
+  "DCON": "AP/DCON#V0.5 — 21 решение Э07.01–Э07.21",
+  "STYLE-LOCK": "AP/STYLE-LOCK#V0.5 — борд 10 артефактов, пакет G04 Design Bible",
+  "VSTAGE": "AP/E01-VSTAGE#V0.5 — визуальная постановка 15 планов Э01, 330 с"
+ },
+ "statuses": {
+  "TESTED": 135,
+  "HUMAN_GATE_READY": 6
+ },
+ "human_gate_ready_ops": [
+  170,
+  212,
+  229,
+  242,
+  266,
+  290
+ ],
+ "items": [
+  {
+   "source_number": 150,
+   "id": "OPS-0150",
+   "stage": 7,
+   "status": "TESTED",
+   "gate": "—",
+   "evidence": "DCON §1 «Режиссёрское видение» (5 строк решения)"
+  },
+  {
+   "source_number": 151,
+   "id": "OPS-0151",
+   "stage": 7,
+   "status": "TESTED",
+   "gate": "—",
+   "evidence": "DCON §2 «Характер повествования» (3 строк решения)"
+  },
+  {
+   "source_number": 152,
+   "id": "OPS-0152",
+   "stage": 7,
+   "status": "TESTED",
+   "gate": "—",
+   "evidence": "DCON §3 «Визуальная драматургия» (4 строк решения)"
+  },
+  {
+   "source_number": 153,
+   "id": "OPS-0153",
+   "stage": 7,
+   "status": "TESTED",
+   "gate": "—",
+   "evidence": "DCON §4 «Визуальная метафора» (3 строк решения)"
+  },
+  {
+   "source_number": 154,
+   "id": "OPS-0154",
+   "stage": 7,
+   "status": "TESTED",
+   "gate": "—",
+   "evidence": "DCON §5 «Художественное направление» (4 строк решения)"
+  },
+  {
+   "source_number": 155,
+   "id": "OPS-0155",
+   "stage": 7,
+   "status": "TESTED",
+   "gate": "—",
+   "evidence": "DCON §6 «Принципы композиции» (4 строк решения)"
+  },
+  {
+   "source_number": 156,
+   "id": "OPS-0156",
+   "stage": 7,
+   "status": "TESTED",
+   "gate": "—",
+   "evidence": "DCON §7 «Визуальная иерархия» (3 строк решения)"
+  },
+  {
+   "source_number": 157,
+   "id": "OPS-0157",
+   "stage": 7,
+   "status": "TESTED",
+   "gate": "—",
+   "evidence": "DCON §8 «Работа с цветом» (4 строк решения)"
+  },
+  {
+   "source_number": 158,
+   "id": "OPS-0158",
+   "stage": 7,
+   "status": "TESTED",
+   "gate": "—",
+   "evidence": "DCON §9 «Световая концепция» (3 строк решения)"
+  },
+  {
+   "source_number": 159,
+   "id": "OPS-0159",
+   "stage": 7,
+   "status": "TESTED",
+   "gate": "—",
+   "evidence": "DCON §10 «Визуальный ритм» (3 строк решения)"
+  },
+  {
+   "source_number": 160,
+   "id": "OPS-0160",
+   "stage": 7,
+   "status": "TESTED",
+   "gate": "—",
+   "evidence": "DCON §11 «Движение камеры» (3 строк решения)"
+  },
+  {
+   "source_number": 161,
+   "id": "OPS-0161",
+   "stage": 7,
+   "status": "TESTED",
+   "gate": "—",
+   "evidence": "DCON §12 «Движение персонажей» (3 строк решения)"
+  },
+  {
+   "source_number": 162,
+   "id": "OPS-0162",
+   "stage": 7,
+   "status": "TESTED",
+   "gate": "—",
+   "evidence": "DCON §13 «Работа с пространством» (3 строк решения)"
+  },
+  {
+   "source_number": 163,
+   "id": "OPS-0163",
+   "stage": 7,
+   "status": "TESTED",
+   "gate": "—",
+   "evidence": "DCON §14 «Реализм или стилизация» (4 строк решения)"
+  },
+  {
+   "source_number": 164,
+   "id": "OPS-0164",
+   "stage": 7,
+   "status": "TESTED",
+   "gate": "—",
+   "evidence": "DCON §15 «Принципы визуальной выразительности» (3 строк решения)"
+  },
+  {
+   "source_number": 165,
+   "id": "OPS-0165",
+   "stage": 7,
+   "status": "TESTED",
+   "gate": "—",
+   "evidence": "DCON §16 «Референсные подборки» (3 строк решения)"
+  },
+  {
+   "source_number": 166,
+   "id": "OPS-0166",
+   "stage": 7,
+   "status": "TESTED",
+   "gate": "—",
+   "evidence": "DCON §17 «Style Frames» (2 строк решения)"
+  },
+  {
+   "source_number": 167,
+   "id": "OPS-0167",
+   "stage": 7,
+   "status": "TESTED",
+   "gate": "—",
+   "evidence": "DCON §18 «Moodboard» (2 строк решения)"
+  },
+  {
+   "source_number": 168,
+   "id": "OPS-0168",
+   "stage": 7,
+   "status": "TESTED",
+   "gate": "—",
+   "evidence": "DCON §19 «Look Development Guide» (3 строк решения)"
+  },
+  {
+   "source_number": 169,
+   "id": "OPS-0169",
+   "stage": 7,
+   "status": "TESTED",
+   "gate": "—",
+   "evidence": "DCON §20 «Visual Direction Bible» (3 строк решения)"
+  },
+  {
+   "source_number": 170,
+   "id": "OPS-0170",
+   "stage": 7,
+   "status": "HUMAN_GATE_READY",
+   "gate": "—",
+   "evidence": "DCON §21 «Утверждение направления» (2 строк решения)"
+  },
+  {
+   "source_number": 171,
+   "id": "OPS-0171",
+   "stage": 8,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-01 «Поя» + SL-02 «Вопросик»: дизайн-пакеты (features/sheets/acceptance) + канон JR-0011 + табл. 2 библии; героев 2 (табл. 2 библии)"
+  },
+  {
+   "source_number": 172,
+   "id": "OPS-0172",
+   "stage": 8,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-01 «Поя» + SL-02 «Вопросик»: дизайн-пакеты (features/sheets/acceptance) + канон JR-0011 + табл. 2 библии; героев 2 (табл. 2 библии)"
+  },
+  {
+   "source_number": 173,
+   "id": "OPS-0173",
+   "stage": 8,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-01 «Поя» + SL-02 «Вопросик»: дизайн-пакеты (features/sheets/acceptance) + канон JR-0011 + табл. 2 библии; массовка: 0 в Э01/Н1 (определено), фоновые — природа-фон без лиц (SL-05)"
+  },
+  {
+   "source_number": 174,
+   "id": "OPS-0174",
+   "stage": 8,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-01 «Поя» + SL-02 «Вопросик»: дизайн-пакеты (features/sheets/acceptance) + канон JR-0011 + табл. 2 библии; героев 2 (табл. 2 библии)"
+  },
+  {
+   "source_number": 175,
+   "id": "OPS-0175",
+   "stage": 8,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-01 «Поя» + SL-02 «Вопросик»: дизайн-пакеты (features/sheets/acceptance) + канон JR-0011 + табл. 2 библии"
+  },
+  {
+   "source_number": 176,
+   "id": "OPS-0176",
+   "stage": 8,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-01 «Поя» + SL-02 «Вопросик»: дизайн-пакеты (features/sheets/acceptance) + канон JR-0011 + табл. 2 библии"
+  },
+  {
+   "source_number": 177,
+   "id": "OPS-0177",
+   "stage": 8,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-01 «Поя» + SL-02 «Вопросик»: дизайн-пакеты (features/sheets/acceptance) + канон JR-0011 + табл. 2 библии"
+  },
+  {
+   "source_number": 178,
+   "id": "OPS-0178",
+   "stage": 8,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-01 «Поя» + SL-02 «Вопросик»: дизайн-пакеты (features/sheets/acceptance) + канон JR-0011 + табл. 2 библии"
+  },
+  {
+   "source_number": 179,
+   "id": "OPS-0179",
+   "stage": 8,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-01 «Поя» + SL-02 «Вопросик»: дизайн-пакеты (features/sheets/acceptance) + канон JR-0011 + табл. 2 библии"
+  },
+  {
+   "source_number": 180,
+   "id": "OPS-0180",
+   "stage": 8,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-01 «Поя» + SL-02 «Вопросик»: дизайн-пакеты (features/sheets/acceptance) + канон JR-0011 + табл. 2 библии"
+  },
+  {
+   "source_number": 181,
+   "id": "OPS-0181",
+   "stage": 8,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-01 «Поя» + SL-02 «Вопросик»: дизайн-пакеты (features/sheets/acceptance) + канон JR-0011 + табл. 2 библии"
+  },
+  {
+   "source_number": 182,
+   "id": "OPS-0182",
+   "stage": 8,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-01 «Поя» + SL-02 «Вопросик»: дизайн-пакеты (features/sheets/acceptance) + канон JR-0011 + табл. 2 библии"
+  },
+  {
+   "source_number": 183,
+   "id": "OPS-0183",
+   "stage": 8,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-01 «Поя» + SL-02 «Вопросик»: дизайн-пакеты (features/sheets/acceptance) + канон JR-0011 + табл. 2 библии"
+  },
+  {
+   "source_number": 184,
+   "id": "OPS-0184",
+   "stage": 8,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-01 «Поя» + SL-02 «Вопросик»: дизайн-пакеты (features/sheets/acceptance) + канон JR-0011 + табл. 2 библии"
+  },
+  {
+   "source_number": 185,
+   "id": "OPS-0185",
+   "stage": 8,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-01 «Поя» + SL-02 «Вопросик»: дизайн-пакеты (features/sheets/acceptance) + канон JR-0011 + табл. 2 библии"
+  },
+  {
+   "source_number": 186,
+   "id": "OPS-0186",
+   "stage": 8,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-01 «Поя» + SL-02 «Вопросик»: дизайн-пакеты (features/sheets/acceptance) + канон JR-0011 + табл. 2 библии"
+  },
+  {
+   "source_number": 187,
+   "id": "OPS-0187",
+   "stage": 8,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-01 «Поя» + SL-02 «Вопросик»: дизайн-пакеты (features/sheets/acceptance) + канон JR-0011 + табл. 2 библии"
+  },
+  {
+   "source_number": 188,
+   "id": "OPS-0188",
+   "stage": 8,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-01 «Поя» + SL-02 «Вопросик»: дизайн-пакеты (features/sheets/acceptance) + канон JR-0011 + табл. 2 библии"
+  },
+  {
+   "source_number": 189,
+   "id": "OPS-0189",
+   "stage": 8,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-01 «Поя» + SL-02 «Вопросик»: дизайн-пакеты (features/sheets/acceptance) + канон JR-0011 + табл. 2 библии"
+  },
+  {
+   "source_number": 190,
+   "id": "OPS-0190",
+   "stage": 8,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-01 «Поя» + SL-02 «Вопросик»: дизайн-пакеты (features/sheets/acceptance) + канон JR-0011 + табл. 2 библии"
+  },
+  {
+   "source_number": 191,
+   "id": "OPS-0191",
+   "stage": 8,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-01 «Поя» + SL-02 «Вопросик»: дизайн-пакеты (features/sheets/acceptance) + канон JR-0011 + табл. 2 библии"
+  },
+  {
+   "source_number": 192,
+   "id": "OPS-0192",
+   "stage": 8,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-01 «Поя» + SL-02 «Вопросик»: дизайн-пакеты (features/sheets/acceptance) + канон JR-0011 + табл. 2 библии"
+  },
+  {
+   "source_number": 193,
+   "id": "OPS-0193",
+   "stage": 8,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-01 «Поя» + SL-02 «Вопросик»: дизайн-пакеты (features/sheets/acceptance) + канон JR-0011 + табл. 2 библии"
+  },
+  {
+   "source_number": 194,
+   "id": "OPS-0194",
+   "stage": 8,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-01 «Поя» + SL-02 «Вопросик»: дизайн-пакеты (features/sheets/acceptance) + канон JR-0011 + табл. 2 библии"
+  },
+  {
+   "source_number": 195,
+   "id": "OPS-0195",
+   "stage": 8,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-01 «Поя» + SL-02 «Вопросик»: дизайн-пакеты (features/sheets/acceptance) + канон JR-0011 + табл. 2 библии"
+  },
+  {
+   "source_number": 196,
+   "id": "OPS-0196",
+   "stage": 8,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-01 «Поя» + SL-02 «Вопросик»: дизайн-пакеты (features/sheets/acceptance) + канон JR-0011 + табл. 2 библии"
+  },
+  {
+   "source_number": 197,
+   "id": "OPS-0197",
+   "stage": 8,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-01 «Поя» + SL-02 «Вопросик»: дизайн-пакеты (features/sheets/acceptance) + канон JR-0011 + табл. 2 библии"
+  },
+  {
+   "source_number": 198,
+   "id": "OPS-0198",
+   "stage": 8,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-01 «Поя» + SL-02 «Вопросик»: дизайн-пакеты (features/sheets/acceptance) + канон JR-0011 + табл. 2 библии; соответствующий лист в sheets_required"
+  },
+  {
+   "source_number": 199,
+   "id": "OPS-0199",
+   "stage": 8,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-01 «Поя» + SL-02 «Вопросик»: дизайн-пакеты (features/sheets/acceptance) + канон JR-0011 + табл. 2 библии; соответствующий лист в sheets_required"
+  },
+  {
+   "source_number": 200,
+   "id": "OPS-0200",
+   "stage": 8,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-01 «Поя» + SL-02 «Вопросик»: дизайн-пакеты (features/sheets/acceptance) + канон JR-0011 + табл. 2 библии; соответствующий лист в sheets_required"
+  },
+  {
+   "source_number": 201,
+   "id": "OPS-0201",
+   "stage": 8,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-01 «Поя» + SL-02 «Вопросик»: дизайн-пакеты (features/sheets/acceptance) + канон JR-0011 + табл. 2 библии; соответствующий лист в sheets_required"
+  },
+  {
+   "source_number": 202,
+   "id": "OPS-0202",
+   "stage": 8,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-01 «Поя» + SL-02 «Вопросик»: дизайн-пакеты (features/sheets/acceptance) + канон JR-0011 + табл. 2 библии; соответствующий лист в sheets_required"
+  },
+  {
+   "source_number": 203,
+   "id": "OPS-0203",
+   "stage": 8,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-01 «Поя» + SL-02 «Вопросик»: дизайн-пакеты (features/sheets/acceptance) + канон JR-0011 + табл. 2 библии; соответствующий лист в sheets_required"
+  },
+  {
+   "source_number": 204,
+   "id": "OPS-0204",
+   "stage": 8,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-01 «Поя» + SL-02 «Вопросик»: дизайн-пакеты (features/sheets/acceptance) + канон JR-0011 + табл. 2 библии; соответствующий лист в sheets_required"
+  },
+  {
+   "source_number": 205,
+   "id": "OPS-0205",
+   "stage": 8,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-01 «Поя» + SL-02 «Вопросик»: дизайн-пакеты (features/sheets/acceptance) + канон JR-0011 + табл. 2 библии"
+  },
+  {
+   "source_number": 206,
+   "id": "OPS-0206",
+   "stage": 8,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-01 «Поя» + SL-02 «Вопросик»: дизайн-пакеты (features/sheets/acceptance) + канон JR-0011 + табл. 2 библии; героев 2 (табл. 2 библии)"
+  },
+  {
+   "source_number": 207,
+   "id": "OPS-0207",
+   "stage": 8,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-01 «Поя» + SL-02 «Вопросик»: дизайн-пакеты (features/sheets/acceptance) + канон JR-0011 + табл. 2 библии"
+  },
+  {
+   "source_number": 208,
+   "id": "OPS-0208",
+   "stage": 8,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-01 «Поя» + SL-02 «Вопросик»: дизайн-пакеты (features/sheets/acceptance) + канон JR-0011 + табл. 2 библии"
+  },
+  {
+   "source_number": 209,
+   "id": "OPS-0209",
+   "stage": 8,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-01 «Поя» + SL-02 «Вопросик»: дизайн-пакеты (features/sheets/acceptance) + канон JR-0011 + табл. 2 библии"
+  },
+  {
+   "source_number": 210,
+   "id": "OPS-0210",
+   "stage": 8,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-01 «Поя» + SL-02 «Вопросик»: дизайн-пакеты (features/sheets/acceptance) + канон JR-0011 + табл. 2 библии"
+  },
+  {
+   "source_number": 211,
+   "id": "OPS-0211",
+   "stage": 8,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-01 «Поя» + SL-02 «Вопросик»: дизайн-пакеты (features/sheets/acceptance) + канон JR-0011 + табл. 2 библии"
+  },
+  {
+   "source_number": 212,
+   "id": "OPS-0212",
+   "stage": 8,
+   "status": "HUMAN_GATE_READY",
+   "gate": "G03",
+   "evidence": "SL-01 «Поя» + SL-02 «Вопросик»: дизайн-пакеты (features/sheets/acceptance) + канон JR-0011 + табл. 2 библии"
+  },
+  {
+   "source_number": 213,
+   "id": "OPS-0213",
+   "stage": 9,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-03…SL-06 (двор, Полка Знаний, природа-фон, Стол Почему) + локации Э01 ['ВСТАВКА', 'ДВОР', 'ДВОР, ЗАКАТ', 'ДВОР, УТРО', 'СТОЛ ПОЧЕМУ']"
+  },
+  {
+   "source_number": 214,
+   "id": "OPS-0214",
+   "stage": 9,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-03…SL-06 (двор, Полка Знаний, природа-фон, Стол Почему) + локации Э01 ['ВСТАВКА', 'ДВОР', 'ДВОР, ЗАКАТ', 'ДВОР, УТРО', 'СТОЛ ПОЧЕМУ']"
+  },
+  {
+   "source_number": 215,
+   "id": "OPS-0215",
+   "stage": 9,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-03…SL-06 (двор, Полка Знаний, природа-фон, Стол Почему) + локации Э01 ['ВСТАВКА', 'ДВОР', 'ДВОР, ЗАКАТ', 'ДВОР, УТРО', 'СТОЛ ПОЧЕМУ']"
+  },
+  {
+   "source_number": 216,
+   "id": "OPS-0216",
+   "stage": 9,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-03…SL-06 (двор, Полка Знаний, природа-фон, Стол Почему) + локации Э01 ['ВСТАВКА', 'ДВОР', 'ДВОР, ЗАКАТ', 'ДВОР, УТРО', 'СТОЛ ПОЧЕМУ']"
+  },
+  {
+   "source_number": 217,
+   "id": "OPS-0217",
+   "stage": 9,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-03…SL-06 (двор, Полка Знаний, природа-фон, Стол Почему) + локации Э01 ['ВСТАВКА', 'ДВОР', 'ДВОР, ЗАКАТ', 'ДВОР, УТРО', 'СТОЛ ПОЧЕМУ']"
+  },
+  {
+   "source_number": 218,
+   "id": "OPS-0218",
+   "stage": 9,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-03…SL-06 (двор, Полка Знаний, природа-фон, Стол Почему) + локации Э01 ['ВСТАВКА', 'ДВОР', 'ДВОР, ЗАКАТ', 'ДВОР, УТРО', 'СТОЛ ПОЧЕМУ']"
+  },
+  {
+   "source_number": 219,
+   "id": "OPS-0219",
+   "stage": 9,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-03…SL-06 (двор, Полка Знаний, природа-фон, Стол Почему) + локации Э01 ['ВСТАВКА', 'ДВОР', 'ДВОР, ЗАКАТ', 'ДВОР, УТРО', 'СТОЛ ПОЧЕМУ']"
+  },
+  {
+   "source_number": 220,
+   "id": "OPS-0220",
+   "stage": 9,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-03…SL-06 (двор, Полка Знаний, природа-фон, Стол Почему) + локации Э01 ['ВСТАВКА', 'ДВОР', 'ДВОР, ЗАКАТ', 'ДВОР, УТРО', 'СТОЛ ПОЧЕМУ']"
+  },
+  {
+   "source_number": 221,
+   "id": "OPS-0221",
+   "stage": 9,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-03…SL-06 (двор, Полка Знаний, природа-фон, Стол Почему) + локации Э01 ['ВСТАВКА', 'ДВОР', 'ДВОР, ЗАКАТ', 'ДВОР, УТРО', 'СТОЛ ПОЧЕМУ']"
+  },
+  {
+   "source_number": 222,
+   "id": "OPS-0222",
+   "stage": 9,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-03…SL-06 (двор, Полка Знаний, природа-фон, Стол Почему) + локации Э01 ['ВСТАВКА', 'ДВОР', 'ДВОР, ЗАКАТ', 'ДВОР, УТРО', 'СТОЛ ПОЧЕМУ']"
+  },
+  {
+   "source_number": 223,
+   "id": "OPS-0223",
+   "stage": 9,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-03…SL-06 (двор, Полка Знаний, природа-фон, Стол Почему) + локации Э01 ['ВСТАВКА', 'ДВОР', 'ДВОР, ЗАКАТ', 'ДВОР, УТРО', 'СТОЛ ПОЧЕМУ']"
+  },
+  {
+   "source_number": 224,
+   "id": "OPS-0224",
+   "stage": 9,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-03…SL-06 (двор, Полка Знаний, природа-фон, Стол Почему) + локации Э01 ['ВСТАВКА', 'ДВОР', 'ДВОР, ЗАКАТ', 'ДВОР, УТРО', 'СТОЛ ПОЧЕМУ']"
+  },
+  {
+   "source_number": 225,
+   "id": "OPS-0225",
+   "stage": 9,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-03…SL-06 (двор, Полка Знаний, природа-фон, Стол Почему) + локации Э01 ['ВСТАВКА', 'ДВОР', 'ДВОР, ЗАКАТ', 'ДВОР, УТРО', 'СТОЛ ПОЧЕМУ']"
+  },
+  {
+   "source_number": 226,
+   "id": "OPS-0226",
+   "stage": 9,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-03…SL-06 (двор, Полка Знаний, природа-фон, Стол Почему) + локации Э01 ['ВСТАВКА', 'ДВОР', 'ДВОР, ЗАКАТ', 'ДВОР, УТРО', 'СТОЛ ПОЧЕМУ']"
+  },
+  {
+   "source_number": 227,
+   "id": "OPS-0227",
+   "stage": 9,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-03…SL-06 (двор, Полка Знаний, природа-фон, Стол Почему) + локации Э01 ['ВСТАВКА', 'ДВОР', 'ДВОР, ЗАКАТ', 'ДВОР, УТРО', 'СТОЛ ПОЧЕМУ']"
+  },
+  {
+   "source_number": 228,
+   "id": "OPS-0228",
+   "stage": 9,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-03…SL-06 (двор, Полка Знаний, природа-фон, Стол Почему) + локации Э01 ['ВСТАВКА', 'ДВОР', 'ДВОР, ЗАКАТ', 'ДВОР, УТРО', 'СТОЛ ПОЧЕМУ']"
+  },
+  {
+   "source_number": 229,
+   "id": "OPS-0229",
+   "stage": 9,
+   "status": "HUMAN_GATE_READY",
+   "gate": "G03",
+   "evidence": "SL-03…SL-06 (двор, Полка Знаний, природа-фон, Стол Почему) + локации Э01 ['ВСТАВКА', 'ДВОР', 'ДВОР, ЗАКАТ', 'ДВОР, УТРО', 'СТОЛ ПОЧЕМУ']"
+  },
+  {
+   "source_number": 230,
+   "id": "OPS-0230",
+   "stage": 9,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-03…SL-06 (двор, Полка Знаний, природа-фон, Стол Почему) + локации Э01 ['ВСТАВКА', 'ДВОР', 'ДВОР, ЗАКАТ', 'ДВОР, УТРО', 'СТОЛ ПОЧЕМУ']"
+  },
+  {
+   "source_number": 231,
+   "id": "OPS-0231",
+   "stage": 9,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-03…SL-06 (двор, Полка Знаний, природа-фон, Стол Почему) + локации Э01 ['ВСТАВКА', 'ДВОР', 'ДВОР, ЗАКАТ', 'ДВОР, УТРО', 'СТОЛ ПОЧЕМУ']; М-4: погода/сезон = теме эпизода; календарь сезонов — на G03 PLAN-SEA V1.0.0"
+  },
+  {
+   "source_number": 232,
+   "id": "OPS-0232",
+   "stage": 9,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-03…SL-06 (двор, Полка Знаний, природа-фон, Стол Почему) + локации Э01 ['ВСТАВКА', 'ДВОР', 'ДВОР, ЗАКАТ', 'ДВОР, УТРО', 'СТОЛ ПОЧЕМУ']"
+  },
+  {
+   "source_number": 233,
+   "id": "OPS-0233",
+   "stage": 9,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-03…SL-06 (двор, Полка Знаний, природа-фон, Стол Почему) + локации Э01 ['ВСТАВКА', 'ДВОР', 'ДВОР, ЗАКАТ', 'ДВОР, УТРО', 'СТОЛ ПОЧЕМУ']"
+  },
+  {
+   "source_number": 234,
+   "id": "OPS-0234",
+   "stage": 9,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-03…SL-06 (двор, Полка Знаний, природа-фон, Стол Почему) + локации Э01 ['ВСТАВКА', 'ДВОР', 'ДВОР, ЗАКАТ', 'ДВОР, УТРО', 'СТОЛ ПОЧЕМУ']"
+  },
+  {
+   "source_number": 235,
+   "id": "OPS-0235",
+   "stage": 9,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-03…SL-06 (двор, Полка Знаний, природа-фон, Стол Почему) + локации Э01 ['ВСТАВКА', 'ДВОР', 'ДВОР, ЗАКАТ', 'ДВОР, УТРО', 'СТОЛ ПОЧЕМУ']"
+  },
+  {
+   "source_number": 236,
+   "id": "OPS-0236",
+   "stage": 9,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-03…SL-06 (двор, Полка Знаний, природа-фон, Стол Почему) + локации Э01 ['ВСТАВКА', 'ДВОР', 'ДВОР, ЗАКАТ', 'ДВОР, УТРО', 'СТОЛ ПОЧЕМУ']"
+  },
+  {
+   "source_number": 237,
+   "id": "OPS-0237",
+   "stage": 9,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-03…SL-06 (двор, Полка Знаний, природа-фон, Стол Почему) + локации Э01 ['ВСТАВКА', 'ДВОР', 'ДВОР, ЗАКАТ', 'ДВОР, УТРО', 'СТОЛ ПОЧЕМУ']"
+  },
+  {
+   "source_number": 238,
+   "id": "OPS-0238",
+   "stage": 9,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-03…SL-06 (двор, Полка Знаний, природа-фон, Стол Почему) + локации Э01 ['ВСТАВКА', 'ДВОР', 'ДВОР, ЗАКАТ', 'ДВОР, УТРО', 'СТОЛ ПОЧЕМУ']; реквизит Э01: 13 позиций размещены в VSTAGE (Э11.13)"
+  },
+  {
+   "source_number": 239,
+   "id": "OPS-0239",
+   "stage": 9,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-03…SL-06 (двор, Полка Знаний, природа-фон, Стол Почему) + локации Э01 ['ВСТАВКА', 'ДВОР', 'ДВОР, ЗАКАТ', 'ДВОР, УТРО', 'СТОЛ ПОЧЕМУ']"
+  },
+  {
+   "source_number": 240,
+   "id": "OPS-0240",
+   "stage": 9,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-03…SL-06 (двор, Полка Знаний, природа-фон, Стол Почему) + локации Э01 ['ВСТАВКА', 'ДВОР', 'ДВОР, ЗАКАТ', 'ДВОР, УТРО', 'СТОЛ ПОЧЕМУ']"
+  },
+  {
+   "source_number": 241,
+   "id": "OPS-0241",
+   "stage": 9,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-03…SL-06 (двор, Полка Знаний, природа-фон, Стол Почему) + локации Э01 ['ВСТАВКА', 'ДВОР', 'ДВОР, ЗАКАТ', 'ДВОР, УТРО', 'СТОЛ ПОЧЕМУ']; VSTAGE: места съёмки ⊆ локаций SL (проверено)"
+  },
+  {
+   "source_number": 242,
+   "id": "OPS-0242",
+   "stage": 9,
+   "status": "HUMAN_GATE_READY",
+   "gate": "G03",
+   "evidence": "SL-03…SL-06 (двор, Полка Знаний, природа-фон, Стол Почему) + локации Э01 ['ВСТАВКА', 'ДВОР', 'ДВОР, ЗАКАТ', 'ДВОР, УТРО', 'СТОЛ ПОЧЕМУ']"
+  },
+  {
+   "source_number": 243,
+   "id": "OPS-0243",
+   "stage": 10,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-07 палитра (12 цветов) + SL-08 свет (3 режима) + SL-09 текстура форм + SL-10 шрифт формулы; DCON §5, §8, §9, §15"
+  },
+  {
+   "source_number": 244,
+   "id": "OPS-0244",
+   "stage": 10,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-07 палитра (12 цветов) + SL-08 свет (3 режима) + SL-09 текстура форм + SL-10 шрифт формулы; DCON §5, §8, §9, §15"
+  },
+  {
+   "source_number": 245,
+   "id": "OPS-0245",
+   "stage": 10,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-07 палитра (12 цветов) + SL-08 свет (3 режима) + SL-09 текстура форм + SL-10 шрифт формулы; DCON §5, §8, §9, §15"
+  },
+  {
+   "source_number": 246,
+   "id": "OPS-0246",
+   "stage": 10,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-07 палитра (12 цветов) + SL-08 свет (3 режима) + SL-09 текстура форм + SL-10 шрифт формулы; DCON §5, §8, §9, §15"
+  },
+  {
+   "source_number": 247,
+   "id": "OPS-0247",
+   "stage": 10,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-07 палитра (12 цветов) + SL-08 свет (3 режима) + SL-09 текстура форм + SL-10 шрифт формулы; DCON §5, §8, §9, §15"
+  },
+  {
+   "source_number": 248,
+   "id": "OPS-0248",
+   "stage": 10,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-07 палитра (12 цветов) + SL-08 свет (3 режима) + SL-09 текстура форм + SL-10 шрифт формулы; DCON §5, §8, §9, §15"
+  },
+  {
+   "source_number": 249,
+   "id": "OPS-0249",
+   "stage": 10,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-07 палитра (12 цветов) + SL-08 свет (3 режима) + SL-09 текстура форм + SL-10 шрифт формулы; DCON §5, §8, §9, §15"
+  },
+  {
+   "source_number": 250,
+   "id": "OPS-0250",
+   "stage": 10,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-07 палитра (12 цветов) + SL-08 свет (3 режима) + SL-09 текстура форм + SL-10 шрифт формулы; DCON §5, §8, §9, §15"
+  },
+  {
+   "source_number": 251,
+   "id": "OPS-0251",
+   "stage": 10,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-07 палитра (12 цветов) + SL-08 свет (3 режима) + SL-09 текстура форм + SL-10 шрифт формулы; DCON §5, §8, §9, §15"
+  },
+  {
+   "source_number": 252,
+   "id": "OPS-0252",
+   "stage": 10,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-07 палитра (12 цветов) + SL-08 свет (3 режима) + SL-09 текстура форм + SL-10 шрифт формулы; DCON §5, §8, §9, §15"
+  },
+  {
+   "source_number": 253,
+   "id": "OPS-0253",
+   "stage": 10,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-07 палитра (12 цветов) + SL-08 свет (3 режима) + SL-09 текстура форм + SL-10 шрифт формулы; DCON §5, §8, §9, §15"
+  },
+  {
+   "source_number": 254,
+   "id": "OPS-0254",
+   "stage": 10,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-07 палитра (12 цветов) + SL-08 свет (3 режима) + SL-09 текстура форм + SL-10 шрифт формулы; DCON §5, §8, §9, §15"
+  },
+  {
+   "source_number": 255,
+   "id": "OPS-0255",
+   "stage": 10,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-07 палитра (12 цветов) + SL-08 свет (3 режима) + SL-09 текстура форм + SL-10 шрифт формулы; DCON §5, §8, §9, §15"
+  },
+  {
+   "source_number": 256,
+   "id": "OPS-0256",
+   "stage": 10,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-07 палитра (12 цветов) + SL-08 свет (3 режима) + SL-09 текстура форм + SL-10 шрифт формулы; DCON §5, §8, §9, §15"
+  },
+  {
+   "source_number": 257,
+   "id": "OPS-0257",
+   "stage": 10,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-07 палитра (12 цветов) + SL-08 свет (3 режима) + SL-09 текстура форм + SL-10 шрифт формулы; DCON §5, §8, §9, §15; воздушная перспектива: насыщенность заднего плана −20% (SL-05)"
+  },
+  {
+   "source_number": 258,
+   "id": "OPS-0258",
+   "stage": 10,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-07 палитра (12 цветов) + SL-08 свет (3 режима) + SL-09 текстура форм + SL-10 шрифт формулы; DCON §5, §8, §9, §15"
+  },
+  {
+   "source_number": 259,
+   "id": "OPS-0259",
+   "stage": 10,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-07 палитра (12 цветов) + SL-08 свет (3 режима) + SL-09 текстура форм + SL-10 шрифт формулы; DCON §5, §8, §9, §15"
+  },
+  {
+   "source_number": 260,
+   "id": "OPS-0260",
+   "stage": 10,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-07 палитра (12 цветов) + SL-08 свет (3 режима) + SL-09 текстура форм + SL-10 шрифт формулы; DCON §5, §8, §9, §15"
+  },
+  {
+   "source_number": 261,
+   "id": "OPS-0261",
+   "stage": 10,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-07 палитра (12 цветов) + SL-08 свет (3 режима) + SL-09 текстура форм + SL-10 шрифт формулы; DCON §5, §8, §9, §15"
+  },
+  {
+   "source_number": 262,
+   "id": "OPS-0262",
+   "stage": 10,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-07 палитра (12 цветов) + SL-08 свет (3 режима) + SL-09 текстура форм + SL-10 шрифт формулы; DCON §5, §8, §9, §15"
+  },
+  {
+   "source_number": 263,
+   "id": "OPS-0263",
+   "stage": 10,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-07 палитра (12 цветов) + SL-08 свет (3 режима) + SL-09 текстура форм + SL-10 шрифт формулы; DCON §5, §8, §9, §15"
+  },
+  {
+   "source_number": 264,
+   "id": "OPS-0264",
+   "stage": 10,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-07 палитра (12 цветов) + SL-08 свет (3 режима) + SL-09 текстура форм + SL-10 шрифт формулы; DCON §5, §8, §9, §15"
+  },
+  {
+   "source_number": 265,
+   "id": "OPS-0265",
+   "stage": 10,
+   "status": "TESTED",
+   "gate": "G03",
+   "evidence": "SL-07 палитра (12 цветов) + SL-08 свет (3 режима) + SL-09 текстура форм + SL-10 шрифт формулы; DCON §5, §8, §9, §15"
+  },
+  {
+   "source_number": 266,
+   "id": "OPS-0266",
+   "stage": 10,
+   "status": "HUMAN_GATE_READY",
+   "gate": "G03",
+   "evidence": "SL-07 палитра (12 цветов) + SL-08 свет (3 режима) + SL-09 текстура форм + SL-10 шрифт формулы; DCON §5, §8, §9, §15"
+  },
+  {
+   "source_number": 267,
+   "id": "OPS-0267",
+   "stage": 11,
+   "status": "TESTED",
+   "gate": "G04",
+   "evidence": "VSTAGE Э01: 15 планов, 330 с, статика 12/15 (80% ≥ 60%), гэгов 5, VO {'VO1': 11, 'VO2': 12, 'VO3': 15}"
+  },
+  {
+   "source_number": 268,
+   "id": "OPS-0268",
+   "stage": 11,
+   "status": "TESTED",
+   "gate": "G04",
+   "evidence": "VSTAGE Э01: 15 планов, 330 с, статика 12/15 (80% ≥ 60%), гэгов 5, VO {'VO1': 11, 'VO2': 12, 'VO3': 15}"
+  },
+  {
+   "source_number": 269,
+   "id": "OPS-0269",
+   "stage": 11,
+   "status": "TESTED",
+   "gate": "G04",
+   "evidence": "VSTAGE Э01: 15 планов, 330 с, статика 12/15 (80% ≥ 60%), гэгов 5, VO {'VO1': 11, 'VO2': 12, 'VO3': 15}"
+  },
+  {
+   "source_number": 270,
+   "id": "OPS-0270",
+   "stage": 11,
+   "status": "TESTED",
+   "gate": "G04",
+   "evidence": "VSTAGE Э01: 15 планов, 330 с, статика 12/15 (80% ≥ 60%), гэгов 5, VO {'VO1': 11, 'VO2': 12, 'VO3': 15}"
+  },
+  {
+   "source_number": 271,
+   "id": "OPS-0271",
+   "stage": 11,
+   "status": "TESTED",
+   "gate": "G04",
+   "evidence": "VSTAGE Э01: 15 планов, 330 с, статика 12/15 (80% ≥ 60%), гэгов 5, VO {'VO1': 11, 'VO2': 12, 'VO3': 15}"
+  },
+  {
+   "source_number": 272,
+   "id": "OPS-0272",
+   "stage": 11,
+   "status": "TESTED",
+   "gate": "G04",
+   "evidence": "VSTAGE Э01: 15 планов, 330 с, статика 12/15 (80% ≥ 60%), гэгов 5, VO {'VO1': 11, 'VO2': 12, 'VO3': 15}"
+  },
+  {
+   "source_number": 273,
+   "id": "OPS-0273",
+   "stage": 11,
+   "status": "TESTED",
+   "gate": "G04",
+   "evidence": "VSTAGE Э01: 15 планов, 330 с, статика 12/15 (80% ≥ 60%), гэгов 5, VO {'VO1': 11, 'VO2': 12, 'VO3': 15}"
+  },
+  {
+   "source_number": 274,
+   "id": "OPS-0274",
+   "stage": 11,
+   "status": "TESTED",
+   "gate": "G04",
+   "evidence": "VSTAGE Э01: 15 планов, 330 с, статика 12/15 (80% ≥ 60%), гэгов 5, VO {'VO1': 11, 'VO2': 12, 'VO3': 15}"
+  },
+  {
+   "source_number": 275,
+   "id": "OPS-0275",
+   "stage": 11,
+   "status": "TESTED",
+   "gate": "G04",
+   "evidence": "VSTAGE Э01: 15 планов, 330 с, статика 12/15 (80% ≥ 60%), гэгов 5, VO {'VO1': 11, 'VO2': 12, 'VO3': 15}"
+  },
+  {
+   "source_number": 276,
+   "id": "OPS-0276",
+   "stage": 11,
+   "status": "TESTED",
+   "gate": "G04",
+   "evidence": "VSTAGE Э01: 15 планов, 330 с, статика 12/15 (80% ≥ 60%), гэгов 5, VO {'VO1': 11, 'VO2': 12, 'VO3': 15}"
+  },
+  {
+   "source_number": 277,
+   "id": "OPS-0277",
+   "stage": 11,
+   "status": "TESTED",
+   "gate": "G04",
+   "evidence": "VSTAGE Э01: 15 планов, 330 с, статика 12/15 (80% ≥ 60%), гэгов 5, VO {'VO1': 11, 'VO2': 12, 'VO3': 15}"
+  },
+  {
+   "source_number": 278,
+   "id": "OPS-0278",
+   "stage": 11,
+   "status": "TESTED",
+   "gate": "G04",
+   "evidence": "VSTAGE Э01: 15 планов, 330 с, статика 12/15 (80% ≥ 60%), гэгов 5, VO {'VO1': 11, 'VO2': 12, 'VO3': 15}"
+  },
+  {
+   "source_number": 279,
+   "id": "OPS-0279",
+   "stage": 11,
+   "status": "TESTED",
+   "gate": "G04",
+   "evidence": "VSTAGE Э01: 15 планов, 330 с, статика 12/15 (80% ≥ 60%), гэгов 5, VO {'VO1': 11, 'VO2': 12, 'VO3': 15}; 13/13 позиций реквизита размещены (план 2 — без реквизита по решению, поле присутствует)"
+  },
+  {
+   "source_number": 280,
+   "id": "OPS-0280",
+   "stage": 11,
+   "status": "TESTED",
+   "gate": "G04",
+   "evidence": "VSTAGE Э01: 15 планов, 330 с, статика 12/15 (80% ≥ 60%), гэгов 5, VO {'VO1': 11, 'VO2': 12, 'VO3': 15}"
+  },
+  {
+   "source_number": 281,
+   "id": "OPS-0281",
+   "stage": 11,
+   "status": "TESTED",
+   "gate": "G04",
+   "evidence": "VSTAGE Э01: 15 планов, 330 с, статика 12/15 (80% ≥ 60%), гэгов 5, VO {'VO1': 11, 'VO2': 12, 'VO3': 15}"
+  },
+  {
+   "source_number": 282,
+   "id": "OPS-0282",
+   "stage": 11,
+   "status": "TESTED",
+   "gate": "G04",
+   "evidence": "VSTAGE Э01: 15 планов, 330 с, статика 12/15 (80% ≥ 60%), гэгов 5, VO {'VO1': 11, 'VO2': 12, 'VO3': 15}"
+  },
+  {
+   "source_number": 283,
+   "id": "OPS-0283",
+   "stage": 11,
+   "status": "TESTED",
+   "gate": "G04",
+   "evidence": "VSTAGE Э01: 15 планов, 330 с, статика 12/15 (80% ≥ 60%), гэгов 5, VO {'VO1': 11, 'VO2': 12, 'VO3': 15}"
+  },
+  {
+   "source_number": 284,
+   "id": "OPS-0284",
+   "stage": 11,
+   "status": "TESTED",
+   "gate": "G04",
+   "evidence": "VSTAGE Э01: 15 планов, 330 с, статика 12/15 (80% ≥ 60%), гэгов 5, VO {'VO1': 11, 'VO2': 12, 'VO3': 15}"
+  },
+  {
+   "source_number": 285,
+   "id": "OPS-0285",
+   "stage": 11,
+   "status": "TESTED",
+   "gate": "G04",
+   "evidence": "VSTAGE Э01: 15 планов, 330 с, статика 12/15 (80% ≥ 60%), гэгов 5, VO {'VO1': 11, 'VO2': 12, 'VO3': 15}"
+  },
+  {
+   "source_number": 286,
+   "id": "OPS-0286",
+   "stage": 11,
+   "status": "TESTED",
+   "gate": "G04",
+   "evidence": "VSTAGE Э01: 15 планов, 330 с, статика 12/15 (80% ≥ 60%), гэгов 5, VO {'VO1': 11, 'VO2': 12, 'VO3': 15}"
+  },
+  {
+   "source_number": 287,
+   "id": "OPS-0287",
+   "stage": 11,
+   "status": "TESTED",
+   "gate": "G04",
+   "evidence": "VSTAGE Э01: 15 планов, 330 с, статика 12/15 (80% ≥ 60%), гэгов 5, VO {'VO1': 11, 'VO2': 12, 'VO3': 15}"
+  },
+  {
+   "source_number": 288,
+   "id": "OPS-0288",
+   "stage": 11,
+   "status": "TESTED",
+   "gate": "G04",
+   "evidence": "VSTAGE Э01: 15 планов, 330 с, статика 12/15 (80% ≥ 60%), гэгов 5, VO {'VO1': 11, 'VO2': 12, 'VO3': 15}"
+  },
+  {
+   "source_number": 289,
+   "id": "OPS-0289",
+   "stage": 11,
+   "status": "TESTED",
+   "gate": "G04",
+   "evidence": "VSTAGE Э01: 15 планов, 330 с, статика 12/15 (80% ≥ 60%), гэгов 5, VO {'VO1': 11, 'VO2': 12, 'VO3': 15}; Composition Blueprint = сам файл VSTAGE (машинный след)"
+  },
+  {
+   "source_number": 290,
+   "id": "OPS-0290",
+   "stage": 11,
+   "status": "HUMAN_GATE_READY",
+   "gate": "G04",
+   "evidence": "VSTAGE Э01: 15 планов, 330 с, статика 12/15 (80% ≥ 60%), гэгов 5, VO {'VO1': 11, 'VO2': 12, 'VO3': 15}"
+  }
+ ]
+}
