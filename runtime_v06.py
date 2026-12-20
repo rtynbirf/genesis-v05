@@ -74,14 +74,23 @@ class ArtifactRegistry:
         if not all(isinstance(v, dict) for v in (artifacts, latest, cache)):
             raise ValueError("corrupt artifact registry structure")
         for artifact_id, record in artifacts.items():
+            record_body = {key: value for key, value in record.items()
+                           if key != "record_sha256"}
+            if record.get("record_sha256") != digest(record_body):
+                raise ValueError(f"artifact provenance integrity failure: {artifact_id}")
             value_sha = digest(record.get("value"))
             expected_id = digest({"name": record.get("name"), "content_sha256": value_sha})
             if record.get("content_sha256") != value_sha or artifact_id != expected_id:
-                raise ValueError(f"artifact integrity failure: {artifact_id}")
-        if any(aid not in artifacts for aid in latest.values()):
-            raise ValueError("latest pointer references missing artifact")
-        if any(aid not in artifacts for outputs in cache.values() for aid in outputs.values()):
-            raise ValueError("task cache references missing artifact")
+                raise ValueError(f"artifact content integrity failure: {artifact_id}")
+            parents = record.get("parent_artifacts", {})
+            if not isinstance(parents, dict) or any(aid not in artifacts for aid in parents.values()):
+                raise ValueError(f"artifact lineage references missing parent: {artifact_id}")
+        if any(aid not in artifacts or artifacts[aid].get("name") != name
+               for name, aid in latest.items()):
+            raise ValueError("latest pointer references missing or mismatched artifact")
+        if any(aid not in artifacts or artifacts[aid].get("name") != name
+               for outputs in cache.values() for name, aid in outputs.items()):
+            raise ValueError("task cache references missing or mismatched artifact")
         self.artifacts, self.latest, self.task_cache = artifacts, latest, cache
 
     def _persist_locked(self) -> None:
@@ -116,12 +125,14 @@ class ArtifactRegistry:
             frozen_value = json.loads(canonical(value))
             value_sha = digest(frozen_value)
             artifact_id = digest({"name": name, "content_sha256": value_sha})
-            staged[name] = (artifact_id, {
+            record = {
                 "artifact_id": artifact_id, "name": name,
                 "content_sha256": value_sha, "value": frozen_value,
                 "producer": producer, "task_id": task_id,
                 "parent_artifacts": parents, "created_at": time(),
-            })
+            }
+            record["record_sha256"] = digest(record)
+            staged[name] = (artifact_id, record)
         with self._lock:
             for name, (artifact_id, record) in staged.items():
                 self.artifacts.setdefault(artifact_id, record)
