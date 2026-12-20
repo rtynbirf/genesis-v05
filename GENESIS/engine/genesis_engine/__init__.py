@@ -19,13 +19,14 @@ from .metrics import FlowMetrics
 from .andon import AndonBoard
 from .pokayoke import PokaYoke, Lineage, artifact_fingerprint
 from .kaizen import Kaizen
+from .product_gate_bridge import ProductGateBridge
 
-__version__ = "2.0.0"
+__version__ = "2.1.0"
 __all__ = [
     "Registry", "DependencyEngine", "StateMachine", "Operation",
     "Planner", "PROFILES", "GateEngine", "Orchestrator",
     "Ledger", "EVENT_TYPES", "FlowMetrics", "AndonBoard",
-    "PokaYoke", "Lineage", "Kaizen", "artifact_fingerprint",
+    "PokaYoke", "Lineage", "Kaizen", "ProductGateBridge", "artifact_fingerprint",
     "STATES", "TRANSITIONS", "IllegalTransition",
     "FAMILY_TO_WP", "WP_ISSUES", "REPO_ROOT", "ENGINE_ROOT", "__version__",
 ]
