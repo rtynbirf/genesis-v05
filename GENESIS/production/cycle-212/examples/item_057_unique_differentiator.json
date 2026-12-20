@@ -1,0 +1,59 @@
+{
+  "project_id": "DEMO-057",
+  "work_title": "Synthetic differentiator example",
+  "concept_id": "CONCEPT-DEMO-053",
+  "central_idea_id": "CI-DEMO-052",
+  "theme_id": "THEME-DEMO-054",
+  "conflict_id": "CONFLICT-DEMO-056",
+  "research_package_id": "RP-DEMO-049",
+  "creative_brief_id": "CB-DEMO-050",
+  "facilitator_id": "PRODUCER",
+  "prepared_on": "2026-01-01",
+  "team_member_ids": [
+    "PRODUCER",
+    "WRITER"
+  ],
+  "distinctive_claim": "Synthetic hypothesis: the village functions as a living beacon through coordinated light patterns.",
+  "audience_perceived_difference": "Audience interprets the setting's lights as a shared language.",
+  "creative_mechanism": "Character actions change patterns in a network of lights.",
+  "category_or_comparison_frame": "Animated family adventure about community resilience.",
+  "why_it_matters": "Makes cooperation visible and consequential.",
+  "differentiator_dimensions": {
+    "narrative": "Community coordination advances the plot",
+    "character_or_subject": "An apprentice learns interdependence",
+    "world": "Coastal village shaped by fog",
+    "visual_language": "Interlocking light patterns",
+    "sound_or_music": "Recurring signal motif",
+    "format_or_structure": "Clues revealed through patterns",
+    "audience_experience": "Audience decodes signals with characters"
+  },
+  "primary_dimensions": [
+    "world",
+    "visual_language",
+    "audience_experience"
+  ],
+  "comparison_references": [
+    {
+      "work_or_reference": "SYNTHETIC-REFERENCE-A",
+      "comparison_basis": "Illustrative comparison only; replace with research"
+    }
+  ],
+  "evidence_links": [
+    "RESEARCH-DEMO-1"
+  ],
+  "similarity_risks": [
+    "Beacon and fog are familiar motifs"
+  ],
+  "risk_responses": [
+    "Develop a distinct community-operated light grammar"
+  ],
+  "validation_checks": {
+    "specificity": "pass",
+    "traceability_to_concept": "pass",
+    "audience_legibility": "not_assessed",
+    "meaningful_difference": "not_assessed",
+    "feasibility": "not_assessed",
+    "evidence_quality": "not_assessed"
+  },
+  "decision": {}
+}
