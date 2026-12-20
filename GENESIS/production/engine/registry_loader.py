@@ -76,16 +76,39 @@ def load_catalog(registry_text: str, source_markdown: str) -> Catalog:
         raise ValueError(f"regular stages must cover 1..1560, ended at {expected - 1}")
 
     ownership: dict[int, str] = {}
-    for package in registry["work_packages"]:
+    packages = registry["work_packages"]
+    package_ids = [str(package.get("id", "")) for package in packages]
+    expected_packages = {f"WP{i:02d}" for i in range(1, 17)}
+    if len(package_ids) != len(set(package_ids)) or set(package_ids) != expected_packages:
+        raise ValueError("registry work_packages must define WP01-WP16 exactly once")
+    for package in packages:
+        owner = str(package["id"])
         for span in package.get("ranges", []):
-            for number in range(int(span["first"]), int(span["last"]) + 1):
+            first, last = int(span["first"]), int(span["last"])
+            if first < 1 or last < first or last > 1560:
+                raise ValueError(f"{owner} has out-of-range source span {first}..{last}")
+            for number in range(first, last + 1):
                 if number in ownership:
                     raise ValueError(f"item {number} assigned to multiple work packages")
-                ownership[number] = package["id"]
+                ownership[number] = owner
+    expected_sequential = set(range(1, 1561))
+    actual_sequential = set(ownership)
+    if actual_sequential != expected_sequential:
+        missing_owners = sorted(expected_sequential - actual_sequential)
+        extra_owners = sorted(actual_sequential - expected_sequential)
+        raise ValueError(
+            f"work-package ownership must cover 1..1560 exactly; "
+            f"missing={missing_owners[:20]}, extra={extra_owners[:20]}"
+        )
     for number in range(1561, 1586):
         if number in ownership:
             raise ValueError(f"cross-cutting item {number} unexpectedly assigned to stage package")
         ownership[number] = "WP17"
+
+    stage_for_item: dict[int, int] = {}
+    for stage in stage_ranges:
+        for number in range(int(stage["first"]), int(stage["last"]) + 1):
+            stage_for_item[number] = int(stage["stage"])
 
     items: list[WorkItem] = []
     seen: set[int] = set()
@@ -107,6 +130,14 @@ def load_catalog(registry_text: str, source_markdown: str) -> Catalog:
         if owner is None:
             raise ValueError(f"item {number} has no work-package owner")
         stage_number = None if stage_value == "X" else int(stage_value)
+        expected_stage = stage_for_item.get(number)
+        if number <= 1560 and stage_number != expected_stage:
+            raise ValueError(
+                f"registry stage mismatch for item {number}: "
+                f"item_registry={stage_number}, stage_ranges={expected_stage}"
+            )
+        if number >= 1561 and stage_number is not None:
+            raise ValueError(f"cross-cutting item {number} must use stage marker X")
         items.append(WorkItem(
             id=f"GEN-PROD-{number:04d}",
             source_number=number,
