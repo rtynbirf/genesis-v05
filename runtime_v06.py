@@ -274,7 +274,15 @@ class ExecutionEngine:
                 except KeyError as exc:
                     tasks[pid].update({"status": "BLOCKED", "reason": str(exc)})
                     continue
-                runnable.append((pid, process, worker, inputs, input_ids))
+                acceptance = plan.get("acceptance_criteria", {})
+                if not isinstance(acceptance, dict):
+                    tasks[pid].update({"status": "BLOCKED", "reason": "acceptance_criteria must be an object"})
+                    continue
+                output_rules = {
+                    name: acceptance.get(name, {})
+                    for name in process.produces
+                }
+                runnable.append((pid, process, worker, inputs, input_ids, output_rules))
                 self._event(run_id, "TASK_QUEUED", task_id=pid, capability=process.capability)
 
             if not runnable:
@@ -282,8 +290,8 @@ class ExecutionEngine:
             with ThreadPoolExecutor(max_workers=len(runnable)) as pool:
                 futures = {
                     pid: pool.submit(self._run_task, pid, process, worker, inputs,
-                                     input_ids, max_retries)
-                    for pid, process, worker, inputs, input_ids in runnable
+                                     input_ids, output_rules, max_retries)
+                    for pid, process, worker, inputs, input_ids, output_rules in runnable
                 }
                 for pid, future in futures.items():
                     tasks[pid] = future.result()
@@ -306,8 +314,33 @@ class ExecutionEngine:
                     total=len(tasks))
         return result
 
+    @staticmethod
+    def _verify_output_contract(outputs: dict, rules_by_name: dict) -> None:
+        for name, rules in rules_by_name.items():
+            if not isinstance(rules, dict):
+                raise ValueError(f"acceptance rules for {name} must be an object")
+            value = outputs[name]
+            expected_type = rules.get("type")
+            if expected_type == "object" and not isinstance(value, dict):
+                raise ValueError(f"{name} must be an object")
+            if expected_type == "string" and not isinstance(value, str):
+                raise ValueError(f"{name} must be a string")
+            if expected_type == "list" and not isinstance(value, list):
+                raise ValueError(f"{name} must be a list")
+            if "required_keys" in rules:
+                if not isinstance(value, dict):
+                    raise ValueError(f"{name} required_keys needs an object")
+                missing = set(rules["required_keys"]) - set(value)
+                if missing:
+                    raise ValueError(f"{name} missing keys: {', '.join(sorted(missing))}")
+            if "equals" in rules and value != rules["equals"]:
+                raise ValueError(f"{name} does not match required value")
+            if rules.get("non_empty") and not value:
+                raise ValueError(f"{name} must not be empty")
+
     def _run_task(self, task_id: str, process: ProcessSpec, worker,
-                  inputs: dict, input_ids: dict, max_retries: int) -> dict:
+                  inputs: dict, input_ids: dict, acceptance_criteria: dict,
+                  max_retries: int) -> dict:
         fingerprint = digest({
             "process": asdict(process),
             "worker_version": self.workers.version(process.capability),
@@ -333,6 +366,7 @@ class ExecutionEngine:
                     raise ValueError(
                         f"output contract mismatch: expected={sorted(expected)}, actual={sorted(actual)}"
                     )
+                self._verify_output_contract(result, acceptance_criteria)
                 output_ids = self.artifacts.publish_many(
                     result, producer=process.process_id,
                     task_id=task_id, parent_artifacts=input_ids,
