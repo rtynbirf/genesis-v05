@@ -69,6 +69,7 @@ jobs:
             "$RUNNER_TEMP/aaps-genesis-snapshot.json" \
             "$RUNNER_TEMP/genesis-gate-plan-input.json" \
             GENESIS/production/apo-chemu/PRODUCTION_GATES_G0_G7.md \
+            --gate-contract-ref GENESIS/production/apo-chemu/PRODUCTION_GATES_G0_G7.md \
             --output "$RUNNER_TEMP/genesis-gate-plan.json"
           python -c 'import json,sys; p=json.load(open(sys.argv[1])); assert p["planning"]["topological_order"] == [f"apo-chemu-001/G{i}" for i in range(8)]; assert p["planning"]["task_count"] == 8 and p["planning"]["dependency_count"] == 7; assert p["planning"]["scheduling_enabled"] is False and p["planning"]["critical_path"] is None; assert p["authority"]["no_task_execution"] and p["authority"]["human_approval_not_inferred"] and p["authority"]["source_statuses_verified_against_snapshot"] and p["authority"]["dependencies_verified_against_gate_contract"]; print("GENESIS→COMMONS read-only plan verified: 8 gates, 7 explicit dependencies, no schedule or execution")' "$RUNNER_TEMP/genesis-gate-plan.json"
       - name: Publish immutable run snapshot
