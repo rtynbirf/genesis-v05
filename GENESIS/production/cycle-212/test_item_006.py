@@ -31,4 +31,5 @@ class DistributionTests(unittest.TestCase):
   self.assertIn("платформ",result.distinction_from_viewing_platform.lower())
   self.assertEqual(result.platform_alignment,ALIGN)
   self.assertEqual(result.primary_channel["category"],"youtube")
+  self.assertNotIn("playback_platform",result.primary_channel)
 if __name__=="__main__":unittest.main()
