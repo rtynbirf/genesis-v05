@@ -19,6 +19,8 @@ EVIDENCE_KINDS = frozenset({"COMPARATOR", "CREATIVE_MATERIAL", "PRODUCTION_CONTE
 EVIDENCE_STATUSES = frozenset({"OBSERVED", "INFERRED", "ASSUMED", "UNKNOWN", "SYNTHETIC"})
 CONFIDENCE = frozenset({"low", "medium", "high"})
 TOP_FIELDS = {"concept_variants_package", "evaluation_brief", "evidence", "assessments", "evaluator", "reviewer"}
+PACKAGE_FIELDS = {"item_id", "project_id", "upstream_synopsis_sha256", "source_synopsis_title", "variant_brief", "variant_count", "variants", "comparison_dimensions", "author", "independent_reviewer", "selection_status", "approval_status", "review_gates", "guardrails", "variants_sha256"}
+UPSTREAM_BRIEF_FIELDS = {"creative_goal", "non_negotiable_elements", "permitted_change_space", "target_audience", "format", "constraints", "variant_count_rationale"}
 BRIEF_FIELDS = {"target_audience", "format", "production_constraints", "resource_envelope", "evaluation_horizon", "weights"}
 EVIDENCE_FIELDS = {"evidence_id", "kind", "source", "description", "status", "limitations"}
 ASSESSMENT_FIELDS = {"variant_id", "criteria", "strengths", "weaknesses", "risks", "unresolved_questions", "tradeoffs"}
@@ -44,6 +46,24 @@ def validate_concept_evaluation(data):
     if not isinstance(package, dict):
         add("UPSTREAM_TYPE", "$.concept_variants_package", "GEN-PROD-060 package must be an object.")
     else:
+        if set(package) != PACKAGE_FIELDS:
+            add("UPSTREAM_FIELDS", "$.concept_variants_package", "Package must match the complete GEN-PROD-060 output contract.")
+        upstream_brief = package.get("variant_brief")
+        if not isinstance(upstream_brief, dict) or set(upstream_brief) != UPSTREAM_BRIEF_FIELDS:
+            add("UPSTREAM_BRIEF", "$.concept_variants_package.variant_brief", "Upstream brief must match the GEN-PROD-060 contract.")
+        else:
+            for field in UPSTREAM_BRIEF_FIELDS:
+                if not _text(upstream_brief.get(field)):
+                    add("UPSTREAM_BRIEF_REQUIRED", "$.concept_variants_package.variant_brief." + field, "Upstream brief fields must be non-empty.")
+        for field in ("project_id", "upstream_synopsis_sha256", "source_synopsis_title", "author", "independent_reviewer"):
+            if not _text(package.get(field)):
+                add("UPSTREAM_REQUIRED", "$.concept_variants_package." + field, "Upstream package field must be non-empty.")
+        if _text(package.get("author")) and _text(package.get("independent_reviewer")) and package["author"].strip() == package["independent_reviewer"].strip():
+            add("UPSTREAM_REVIEWER", "$.concept_variants_package.independent_reviewer", "Upstream author and independent reviewer must differ.")
+        for field in ("comparison_dimensions", "review_gates", "guardrails"):
+            values = package.get(field)
+            if not isinstance(values, list) or not values or not all(_text(x) for x in values):
+                add("UPSTREAM_LIST", "$.concept_variants_package." + field, "Upstream package list must contain non-empty entries.")
         if package.get("item_id") != "GEN-PROD-060":
             add("UPSTREAM_ID", "$.concept_variants_package.item_id", "Expected GEN-PROD-060.")
         if package.get("selection_status") != "NOT_SELECTED" or package.get("approval_status") != "NOT_APPROVED":
