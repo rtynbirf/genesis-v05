@@ -319,6 +319,10 @@ class ExecutionEngine:
         for name, rules in rules_by_name.items():
             if not isinstance(rules, dict):
                 raise ValueError(f"acceptance rules for {name} must be an object")
+            allowed = {"type", "required_keys", "equals", "non_empty"}
+            unknown = set(rules) - allowed
+            if unknown:
+                raise ValueError(f"unsupported acceptance rules for {name}: {', '.join(sorted(unknown))}")
             value = outputs[name]
             expected_type = rules.get("type")
             if expected_type == "object" and not isinstance(value, dict):
@@ -328,6 +332,9 @@ class ExecutionEngine:
             if expected_type == "list" and not isinstance(value, list):
                 raise ValueError(f"{name} must be a list")
             if "required_keys" in rules:
+                if (not isinstance(rules["required_keys"], list)
+                        or any(not isinstance(key, str) for key in rules["required_keys"])):
+                    raise ValueError(f"{name} required_keys must be a list of strings")
                 if not isinstance(value, dict):
                     raise ValueError(f"{name} required_keys needs an object")
                 missing = set(rules["required_keys"]) - set(value)
