@@ -1,0 +1,58 @@
+{
+  "project_id": "SYNTH-DEMO",
+  "story_arc_ref": "GEN-PROD-071 synthetic fixture; PR #221 dependency",
+  "story_arc_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "central_question": "Can the lead protect the community at personal cost?",
+  "protagonist": {
+    "entity_id": "P1",
+    "description": "Synthetic protagonist",
+    "want": "Protect community",
+    "need": "Accept shared responsibility"
+  },
+  "goal": "Protect the community",
+  "opposing_force": "Exploitative institution",
+  "stakes": "Community loses its home",
+  "obstacle": "Institution controls resources",
+  "incompatibility": "Protection threatens institutional control",
+  "escalation": "Costs increase with each attempt",
+  "resolution_condition": "Community gains agency",
+  "conflict_type": "institutional",
+  "evidence_refs": [
+    "SYNTH-CONFLICT"
+  ],
+  "phase_alignment": {
+    "beginning": {
+      "conflict_state": "Synthetic placeholder",
+      "change_from_previous": "TBD",
+      "evidence_refs": [
+        "SYNTH-beginning"
+      ]
+    },
+    "development": {
+      "conflict_state": "Synthetic placeholder",
+      "change_from_previous": "TBD",
+      "evidence_refs": [
+        "SYNTH-development"
+      ]
+    },
+    "climax": {
+      "conflict_state": "Synthetic placeholder",
+      "change_from_previous": "TBD",
+      "evidence_refs": [
+        "SYNTH-climax"
+      ]
+    },
+    "resolution": {
+      "conflict_state": "Synthetic placeholder",
+      "change_from_previous": "TBD",
+      "evidence_refs": [
+        "SYNTH-resolution"
+      ]
+    }
+  },
+  "prepared_by": "WRITER",
+  "prepared_on": "2026-12-20",
+  "human_review": {
+    "status": "not_reviewed"
+  }
+}
