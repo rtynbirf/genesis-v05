@@ -32,6 +32,7 @@ class Result:
     item_id: str
     algorithm_version: str
     status: str
+    project_id: str
     entity_scope: str | None
     work_type: str | None
     work_type_label: str | None
@@ -90,7 +91,7 @@ def _approval_is_valid(decision: Any) -> bool:
 def classify(brief: dict[str, Any]) -> Result:
     if not isinstance(brief, dict):
         raise ValueError("brief must be a JSON object")
-    _text(brief.get("project_id"), "project_id")
+    project_id = _text(brief.get("project_id"), "project_id")
 
     work_type = brief.get("work_type")
     if work_type is not None:
@@ -183,6 +184,8 @@ def classify(brief: dict[str, Any]) -> Result:
     if scope in {"PROJECT", "STANDALONE"} and work_type in {"ANIMATED_SERIES", "SERIES_EPISODE"}:
         warnings.append("Project scope conflicts with a series/episode work_type; set entity_scope explicitly.")
     if work_type == "ANIMATED_SERIES":
+        # A parent series uses its canonical project namespace as its stable series ID.
+        series_id = series_id or project_id
         if is_episode is True:
             warnings.append("A parent series cannot simultaneously be marked is_episode=true.")
         if episodic is False:
@@ -248,7 +251,7 @@ def classify(brief: dict[str, Any]) -> Result:
         status = "LOCKED"
 
     return Result(
-        item_id=ITEM_ID, algorithm_version=VERSION, status=status,
+        item_id=ITEM_ID, algorithm_version=VERSION, status=status, project_id=project_id,
         entity_scope=scope, work_type=work_type, work_type_label=TYPES.get(work_type),
         production_medium=medium, distribution=distribution, episodic=episodic,
         is_episode=is_episode, episode_count=episodes, season_count=seasons,
