@@ -1,0 +1,300 @@
+{
+  "concept_variants_package": {
+    "item_id": "GEN-PROD-060",
+    "project_id": "TEST-PROJECT",
+    "upstream_synopsis_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "source_synopsis_title": "The Last Gate",
+    "variant_brief": {
+      "creative_goal": "Compare three flood-story concepts.",
+      "non_negotiable_elements": "A river crisis and collective choice.",
+      "permitted_change_space": "Hero, genre and dramatic engine.",
+      "target_audience": "Family audience.",
+      "format": "Animated special.",
+      "constraints": "No unsupported claims.",
+      "variant_count_rationale": "Three distinct dramatic engines."
+    },
+    "variant_count": 3,
+    "variants": [
+      {
+        "variant_id": "V1",
+        "working_title": "Concept 1",
+        "core_premise": "A novice engineer unites rival families to open a floodgate.",
+        "central_idea": "Central idea 1",
+        "theme_expression": "Theme 1",
+        "protagonist": "Hero 1",
+        "protagonist_goal": "Goal 1",
+        "opposing_force": "Opposition 1",
+        "central_conflict": "Conflict 1",
+        "world_and_setting": "World 1",
+        "distinctive_mechanism": "Mechanism 1",
+        "emotional_promise": "Emotion 1",
+        "visual_promise": "Visual 1",
+        "logline": "Logline 1",
+        "story_direction": "Direction 1",
+        "ending_direction": "Ending 1",
+        "tradeoffs": "Tradeoffs 1",
+        "departure_from_source": "Departure 1"
+      },
+      {
+        "variant_id": "V2",
+        "working_title": "Concept 2",
+        "core_premise": "A radio host restores a silenced flood warning network.",
+        "central_idea": "Central idea 2",
+        "theme_expression": "Theme 2",
+        "protagonist": "Hero 2",
+        "protagonist_goal": "Goal 2",
+        "opposing_force": "Opposition 2",
+        "central_conflict": "Conflict 2",
+        "world_and_setting": "World 2",
+        "distinctive_mechanism": "Mechanism 2",
+        "emotional_promise": "Emotion 2",
+        "visual_promise": "Visual 2",
+        "logline": "Logline 2",
+        "story_direction": "Direction 2",
+        "ending_direction": "Ending 2",
+        "tradeoffs": "Tradeoffs 2",
+        "departure_from_source": "Departure 2"
+      },
+      {
+        "variant_id": "V3",
+        "working_title": "Concept 3",
+        "core_premise": "Two siblings evacuate a floating market before a river changes course.",
+        "central_idea": "Central idea 3",
+        "theme_expression": "Theme 3",
+        "protagonist": "Hero 3",
+        "protagonist_goal": "Goal 3",
+        "opposing_force": "Opposition 3",
+        "central_conflict": "Conflict 3",
+        "world_and_setting": "World 3",
+        "distinctive_mechanism": "Mechanism 3",
+        "emotional_promise": "Emotion 3",
+        "visual_promise": "Visual 3",
+        "logline": "Logline 3",
+        "story_direction": "Direction 3",
+        "ending_direction": "Ending 3",
+        "tradeoffs": "Tradeoffs 3",
+        "departure_from_source": "Departure 3"
+      }
+    ],
+    "comparison_dimensions": [
+      "central idea",
+      "theme expression",
+      "protagonist and goal",
+      "central conflict",
+      "world and setting",
+      "distinctive mechanism",
+      "emotional promise",
+      "visual promise",
+      "story direction and ending",
+      "tradeoffs and departure from source"
+    ],
+    "author": "WP01",
+    "independent_reviewer": "QA",
+    "selection_status": "NOT_SELECTED",
+    "approval_status": "NOT_APPROVED",
+    "review_gates": [
+      "Confirm every option addresses the same declared creative goal and respects non-negotiable elements.",
+      "Confirm options differ in premise and dramatic engine, not merely renamed characters or locations.",
+      "Trace each option to the upstream synopsis and explain what is retained, changed or discarded.",
+      "Check coherence between idea, conflict, world, visual promise and ending direction.",
+      "Identify production, audience, rights, research and continuity questions without inventing answers.",
+      "Preserve unconventional options; do not collapse the set into a premature winner.",
+      "Selection requires a separate documented decision by an authorized human."
+    ],
+    "guardrails": [
+      "Compiles author-supplied alternatives; does not autonomously invent concepts, measure global originality or choose a winner.",
+      "Textual difference is not proof of substantive originality; comparative analysis belongs to GEN-PROD-061.",
+      "All options remain candidates until reviewed; none is silently promoted to canonical project truth."
+    ],
+    "variants_sha256": "40f0c615ab97e1114926c98663b80444a4ae64c78f24c89b24cb50758980d50d"
+  },
+  "project_id": "TEST-PROJECT",
+  "work_title": "Concept 1",
+  "concept_id": "V1",
+  "visual_direction_id": "VD-1",
+  "format": "Animated feature",
+  "facilitator_id": "ART",
+  "reviewer_id": "QA",
+  "team_member_ids": [
+    "ART",
+    "QA",
+    "PRODUCER"
+  ],
+  "prepared_on": "2026-12-20",
+  "visual_direction": {
+    "style_description": "Stylized 2D with layered depth.",
+    "visual_world": "A river town under rising water.",
+    "palette_direction": "Cool river palette with warm focal accents.",
+    "composition_principles": "Clear silhouettes and readable staging.",
+    "reference_summary": "Synthetic references only."
+  },
+  "design_targets": [
+    {
+      "target_id": "CHAR-1",
+      "target_type": "character",
+      "visual_description": "Distinct silhouette and costume.",
+      "design_evidence_ref": "E-DESIGN"
+    }
+  ],
+  "visual_scenes": [
+    {
+      "scene_id": "SC-1",
+      "dramatic_purpose": "Reveal the scale of the flood.",
+      "visual_action": "Water rises around the town.",
+      "audience_read": "Immediate danger is clear.",
+      "visual_evidence_ref": "E-SCENE"
+    }
+  ],
+  "production_constraints": [
+    "Budget unknown.",
+    "Schedule not approved."
+  ],
+  "evidence_register": [
+    {
+      "evidence_id": "E-REF",
+      "kind": "VISUAL_REFERENCE",
+      "source": "fixture://visual-reference",
+      "description": "Synthetic visual reference.",
+      "status": "SYNTHETIC",
+      "limitations": [
+        "No licensed or actual reference artwork."
+      ]
+    },
+    {
+      "evidence_id": "E-DESIGN",
+      "kind": "DESIGN_TARGET",
+      "source": "fixture://design-target",
+      "description": "Synthetic character design target.",
+      "status": "SYNTHETIC",
+      "limitations": [
+        "No concept art has been produced."
+      ]
+    },
+    {
+      "evidence_id": "E-SCENE",
+      "kind": "VISUAL_SCENE",
+      "source": "fixture://visual-scene",
+      "description": "Synthetic visual storytelling scene.",
+      "status": "SYNTHETIC",
+      "limitations": [
+        "No storyboard or animatic exists."
+      ]
+    },
+    {
+      "evidence_id": "E-STYLE",
+      "kind": "STYLE_REVIEW",
+      "source": "fixture://style-review",
+      "description": "Synthetic style review.",
+      "status": "SYNTHETIC",
+      "limitations": [
+        "No art director review exists."
+      ]
+    },
+    {
+      "evidence_id": "E-PROD",
+      "kind": "PRODUCTION_ESTIMATE",
+      "source": "fixture://production-estimate",
+      "description": "Synthetic animation production estimate.",
+      "status": "SYNTHETIC",
+      "limitations": [
+        "No approved budget or production quote."
+      ]
+    }
+  ],
+  "ratings": {
+    "visual_identity": {
+      "score": 3,
+      "rationale": "Provisional visual assessment; no real concept art has been reviewed.",
+      "evidence_refs": [
+        "E-REF",
+        "E-DESIGN"
+      ],
+      "confidence": "low",
+      "limitations": [
+        "Synthetic evidence only; art-direction and production review required."
+      ]
+    },
+    "style_coherence": {
+      "score": 3,
+      "rationale": "Provisional visual assessment; no real concept art has been reviewed.",
+      "evidence_refs": [
+        "E-REF",
+        "E-STYLE"
+      ],
+      "confidence": "low",
+      "limitations": [
+        "Synthetic evidence only; art-direction and production review required."
+      ]
+    },
+    "visual_storytelling": {
+      "score": 3,
+      "rationale": "Provisional visual assessment; no real concept art has been reviewed.",
+      "evidence_refs": [
+        "E-SCENE"
+      ],
+      "confidence": "low",
+      "limitations": [
+        "Synthetic evidence only; art-direction and production review required."
+      ]
+    },
+    "character_environment_design": {
+      "score": 3,
+      "rationale": "Provisional visual assessment; no real concept art has been reviewed.",
+      "evidence_refs": [
+        "E-DESIGN"
+      ],
+      "confidence": "low",
+      "limitations": [
+        "Synthetic evidence only; art-direction and production review required."
+      ]
+    },
+    "color_and_composition": {
+      "score": 3,
+      "rationale": "Provisional visual assessment; no real concept art has been reviewed.",
+      "evidence_refs": [
+        "E-REF",
+        "E-STYLE"
+      ],
+      "confidence": "low",
+      "limitations": [
+        "Synthetic evidence only; art-direction and production review required."
+      ]
+    },
+    "recognizability": {
+      "score": 3,
+      "rationale": "Provisional visual assessment; no real concept art has been reviewed.",
+      "evidence_refs": [
+        "E-REF",
+        "E-DESIGN"
+      ],
+      "confidence": "low",
+      "limitations": [
+        "Synthetic evidence only; art-direction and production review required."
+      ]
+    },
+    "animation_realizability": {
+      "score": 3,
+      "rationale": "Provisional visual assessment; no real concept art has been reviewed.",
+      "evidence_refs": [
+        "E-PROD"
+      ],
+      "confidence": "low",
+      "limitations": [
+        "Synthetic evidence only; art-direction and production review required."
+      ]
+    }
+  },
+  "validation_checks": {
+    "visual_references_reviewed": "not_assessed",
+    "style_direction_defined": "not_assessed",
+    "design_language_reviewed": "not_assessed",
+    "production_constraints_assessed": "not_assessed",
+    "visual_risks_reviewed": "not_assessed"
+  },
+  "decision": {
+    "approved": false,
+    "approved_by": "",
+    "approved_at": "",
+    "decision_ref": ""
+  }
+}
