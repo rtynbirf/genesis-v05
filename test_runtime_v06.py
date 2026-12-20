@@ -260,5 +260,22 @@ class TestRuntimeV06(unittest.TestCase):
                 ArtifactRegistry(root)
 
 
+    def test_execution_blocks_until_required_human_approval_evidence(self):
+        plan = dict(self.plan)
+        plan["required_approvals"] = ["creative_signoff", "rights_clearance"]
+        engine = ExecutionEngine(self.catalog, self.workers)
+        blocked = engine.execute(plan)
+        self.assertEqual(blocked["status"], "BLOCKED")
+        self.assertEqual(
+            blocked["missing_approvals"],
+            ["creative_signoff", "rights_clearance"],
+        )
+        accepted = engine.execute(
+            plan,
+            approval_evidence={"creative_signoff", "rights_clearance"},
+        )
+        self.assertEqual(accepted["status"], "ACCEPTED")
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
