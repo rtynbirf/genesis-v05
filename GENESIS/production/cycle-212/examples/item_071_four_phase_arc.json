@@ -1,0 +1,100 @@
+{
+  "project_id": "SYNTH-DEMO",
+  "story_structure_ref": "GEN-PROD-070 synthetic fixture",
+  "story_structure_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "target_duration_seconds": 100,
+  "prepared_by": "WRITER",
+  "prepared_on": "2026-12-20",
+  "beats": [
+    {
+      "beat_id": "B01",
+      "phase": "beginning",
+      "order": 1,
+      "duration_seconds": 20,
+      "tension_score": 2,
+      "dramatic_function": "Synthetic placeholder",
+      "causal_link": "Synthetic causal link",
+      "evidence_refs": [
+        "SYNTH-B01"
+      ]
+    },
+    {
+      "beat_id": "B02",
+      "phase": "development",
+      "order": 2,
+      "duration_seconds": 20,
+      "tension_score": 5,
+      "dramatic_function": "Synthetic placeholder",
+      "causal_link": "Synthetic causal link",
+      "evidence_refs": [
+        "SYNTH-B02"
+      ]
+    },
+    {
+      "beat_id": "B03",
+      "phase": "climax",
+      "order": 3,
+      "duration_seconds": 20,
+      "tension_score": 10,
+      "dramatic_function": "Synthetic placeholder",
+      "causal_link": "Synthetic causal link",
+      "evidence_refs": [
+        "SYNTH-B03"
+      ]
+    },
+    {
+      "beat_id": "B04",
+      "phase": "resolution",
+      "order": 4,
+      "duration_seconds": 20,
+      "tension_score": 3,
+      "dramatic_function": "Synthetic placeholder",
+      "causal_link": "Synthetic causal link",
+      "evidence_refs": [
+        "SYNTH-B04"
+      ]
+    }
+  ],
+  "phase_notes": {
+    "beginning": {
+      "objective": "Synthetic placeholder",
+      "entry_condition": "TBD",
+      "exit_condition": "TBD",
+      "transition_rationale": "TBD",
+      "evidence_refs": [
+        "SYNTH-beginning"
+      ]
+    },
+    "development": {
+      "objective": "Synthetic placeholder",
+      "entry_condition": "TBD",
+      "exit_condition": "TBD",
+      "transition_rationale": "TBD",
+      "evidence_refs": [
+        "SYNTH-development"
+      ]
+    },
+    "climax": {
+      "objective": "Synthetic placeholder",
+      "entry_condition": "TBD",
+      "exit_condition": "TBD",
+      "transition_rationale": "TBD",
+      "evidence_refs": [
+        "SYNTH-climax"
+      ]
+    },
+    "resolution": {
+      "objective": "Synthetic placeholder",
+      "entry_condition": "TBD",
+      "exit_condition": "TBD",
+      "transition_rationale": "TBD",
+      "evidence_refs": [
+        "SYNTH-resolution"
+      ],
+      "closure": "resolved"
+    }
+  },
+  "human_review": {
+    "status": "not_reviewed"
+  }
+}
