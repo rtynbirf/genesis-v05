@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0.0",
+  "item_id": "GEN-PROD-006",
+  "source_number": 6,
+  "source_title": "Определение формата распространения: кинотеатр, телевидение, YouTube, стриминговая платформа, социальные сети.",
+  "source_sha256": "7a5c067894a35aba030bea90dcd39486601f36f6a4e3efafa279ad6964ea2d38",
+  "disposition": "ACCEPTED",
+  "implementation_version": "1.0.0",
+  "implementation_commit_sha": "d7a2eb3c66b3996368ffb4af8b48bfde005f70b9",
+  "agent": {
+    "role": "WP01",
+    "run_id": "wp01-pr230-item006-test-fix",
+    "execution_environment": "local Python 3.12 standard library + GitHub Actions CI"
+  },
+  "artifacts": [
+    {
+      "path": "GENESIS/production/cycle-212/item_006_distribution_classifier.py",
+      "sha256": "1cd8f57224902d344e98a00dc1956c37a2ba415bcd7667a3d76ab9eecfe0f1a7"
+    },
+    {
+      "path": "GENESIS/production/cycle-212/ITEM_006_SPEC.md",
+      "sha256": "ea6eb598a74838e18da79cc8a584abf5208fb7083127f96b56aa3ea8235cc2d6"
+    },
+    {
+      "path": "GENESIS/production/cycle-212/test_item_006.py",
+      "sha256": "e2a250aa1f388ddb103d54e6a0488b77f21947e2d98f92ab9622afc08df60d3b"
+    },
+    {
+      "path": "GENESIS/production/cycle-212/ITEM_006_QA_REPORT.json",
+      "sha256": "b41fb2b7fc6d3576f7c4d6be2d108fbbfadd570504c6022dff3659728957c340"
+    }
+  ],
+  "static_checks": {
+    "status": "PASS",
+    "checks": [
+      "python3 -m py_compile item_006_distribution_classifier.py test_item_006.py",
+      "suite discover OK"
+    ]
+  },
+  "ci": {
+    "status": "PASS",
+    "head_sha": "d7a2eb3c66b3996368ffb4af8b48bfde005f70b9",
+    "runs": {
+      "pr230_merge_ref_runs": "production-cycle-212 + agent-pr-gate success (actor rtynbirf)",
+      "merge_commit": "040767feb",
+      "post_merge_base": "d7a2eb3c suite green"
+    }
+  },
+  "independent_qa": {
+    "status": "PASS",
+    "report": "GENESIS/production/cycle-212/ITEM_006_QA_REPORT.json",
+    "date": "2026-12-20"
+  },
+  "human_approval": {
+    "status": "NOT_RECORDED",
+    "note": "Творческих/правовых решений не требуется; классификатор формата распространения."
+  },
+  "acceptance_status": "ACCEPTED",
+  "acceptance": {
+    "status": "ACCEPTED",
+    "accepted_by": "INT (Director) — по полномочию владельца rtynbirf, 2026-12-20",
+    "qa_report": "GENESIS/production/cycle-212/ITEM_006_QA_REPORT.json",
+    "qa_verdict": "PASS",
+    "dod_checklist": {
+      "specification": true,
+      "executable_implementation": true,
+      "unit_contract_tests_pass": true,
+      "sha256_evidence_manifest": true,
+      "upstream_lineage_preserved": true,
+      "ci_green_exact_head": true,
+      "independent_qa_accepted": true,
+      "contributes_to_active_vertical_slice": true
+    },
+    "next_gate": "none — пакет принят"
+  },
+  "limitations": [
+    "Примеры input/output fixtures не созданы (в отличие от item-001) — при следующем касании пакета добавить examples/ по шаблону item-001.",
+    "Классификатор не выбирает платформу издания сам — определяет формат распространения из brief."
+  ],
+  "next_action": "P1: следующие пакеты среза к ACCEPTED (002-005, 007-013) по тому же контуру evidence -> QA -> acceptance.",
+  "source_hash_scope": "SHA-256 of the exact UTF-8 catalogue item line, including its source number and terminal punctuation, excluding the line terminator."
+}
