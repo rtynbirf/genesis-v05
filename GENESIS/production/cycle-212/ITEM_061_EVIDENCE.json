@@ -13,14 +13,18 @@
     "examples/item_061_concept_evaluation_input.json",
     "examples/item_061_concept_evaluation_output.json"
   ],
-  "test_cases": 38,
-  "execution_status": "PENDING_LOCAL_AND_CI",
+  "test_cases": 43,
+  "execution_status": "LOCAL_TARGETED_CHECKS_36_PASS_CI_PENDING",
   "acceptance_status": "IMPLEMENTED_NOT_ACCEPTED",
   "claims_not_made": [
     "No global originality claim",
     "No legal clearance",
     "No market or audience forecast",
-    "No automatic concept selection or approval"
+    "No automatic concept selection or approval",
+    "Synthetic example scores are illustrative and are not an evaluation of a real approved project."
   ],
-  "next_item": 62
+  "next_item": 62,
+  "source_catalog_blob_sha": "7a01d1cf41a67047d23b9be54eaf667e297ba357",
+  "upstream_variants_sha256": "40f0c615ab97e1114926c98663b80444a4ae64c78f24c89b24cb50758980d50d",
+  "example_output_sha256": "922c69a605fc43dfa896eb364679bf088302a395892ad0a2cf229c5ad3f5d530"
 }
