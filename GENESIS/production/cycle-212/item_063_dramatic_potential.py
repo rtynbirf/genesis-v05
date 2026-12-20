@@ -36,6 +36,7 @@ def validate_dramatic_potential(data):
     else:
         if set(package)!=PACKAGE_FIELDS: add("UPSTREAM_FIELDS","$.concept_variants_package","Expected the complete GEN-PROD-060 output contract.")
         if package.get("item_id")!="GEN-PROD-060": add("UPSTREAM_ID","$.concept_variants_package.item_id","Expected GEN-PROD-060.")
+        if not _text(package.get("project_id")): add("PROJECT_REQUIRED","$.concept_variants_package.project_id","Project ID required.")
         if not _text(package.get("project_id")): add("PROJECT_REQUIRED","$.concept_variants_package.project_id","Project ID is required.")
         if package.get("selection_status")!="NOT_SELECTED" or package.get("approval_status")!="NOT_APPROVED":
             add("UPSTREAM_STATE","$.concept_variants_package","Concept alternatives must remain unselected and unapproved.")
@@ -73,8 +74,8 @@ def validate_dramatic_potential(data):
         if not _text(eid): add("EVIDENCE_ID",path+".evidence_id","Evidence ID required.");continue
         if eid in emap: add("EVIDENCE_DUPLICATE",path+".evidence_id","Evidence IDs must be unique.");continue
         emap[eid]=e
-        if e.get("kind") not in EVIDENCE_KINDS: add("EVIDENCE_KIND",path+".kind","Unknown evidence kind.")
-        if e.get("status") not in EVIDENCE_STATUSES: add("EVIDENCE_STATUS",path+".status","Unknown evidence status.")
+        if not isinstance(e.get("kind"),str) or e.get("kind") not in EVIDENCE_KINDS: add("EVIDENCE_KIND",path+".kind","Unknown evidence kind.")
+        if not isinstance(e.get("status"),str) or e.get("status") not in EVIDENCE_STATUSES: add("EVIDENCE_STATUS",path+".status","Unknown evidence status.")
         for k in ("source","description"):
             if not _text(e.get(k)): add("EVIDENCE_TEXT",path+"."+k,k+" is required.")
         if not isinstance(e.get("limitations"),list) or not e["limitations"] or not all(_text(x) for x in e["limitations"]):
@@ -88,7 +89,7 @@ def validate_dramatic_potential(data):
         path="$.assessments["+str(i)+"]"
         if not isinstance(a,dict) or set(a)!=ASSESSMENT_FIELDS: add("ASSESSMENT_FIELDS",path,"Assessment must match declared schema.");continue
         vid=a.get("variant_id")
-        if vid not in variant_ids: add("ASSESSMENT_VARIANT",path+".variant_id","Unknown concept variant.")
+        if not isinstance(vid,str) or vid not in variant_ids: add("ASSESSMENT_VARIANT",path+".variant_id","Unknown concept variant.")
         seen.append(vid)
         if not _text(a.get("dramatic_engine")): add("ENGINE_REQUIRED",path+".dramatic_engine","Explain how the conflict renews and escalates.")
         for field in ("failure_modes","revision_levers","open_questions"):
@@ -102,7 +103,7 @@ def validate_dramatic_potential(data):
             score=r.get("score")
             if not isinstance(score,int) or isinstance(score,bool) or not 0<=score<=5: add("SCORE_RANGE",rpath+".score","Score must be integer 0–5.")
             if not _text(r.get("rationale")): add("RATIONALE_REQUIRED",rpath+".rationale","Rationale required.")
-            if r.get("confidence") not in CONFIDENCE: add("CONFIDENCE_INVALID",rpath+".confidence","Confidence must be low, medium or high.")
+            if not isinstance(r.get("confidence"),str) or r.get("confidence") not in CONFIDENCE: add("CONFIDENCE_INVALID",rpath+".confidence","Confidence must be low, medium or high.")
             refs=r.get("evidence_refs")
             if not isinstance(refs,list) or not refs: add("RATING_EVIDENCE",rpath+".evidence_refs","Evidence references required.");refs=[]
             resolved=[]
