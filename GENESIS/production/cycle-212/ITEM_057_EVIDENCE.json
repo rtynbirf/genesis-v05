@@ -1,0 +1,32 @@
+{
+  "item_id": "GEN-PROD-057",
+  "title": "Unique differentiator record",
+  "artifacts": [
+    "item_057_unique_differentiator.py",
+    "ITEM_057_SPEC.md",
+    "test_item_057.py",
+    "examples/item_057_unique_differentiator.json",
+    "ITEM_057_EVIDENCE.json"
+  ],
+  "contract_test_count": 17,
+  "coverage": [
+    "required differentiation claim and audience distinction",
+    "seven differentiation dimensions",
+    "primary dimension selection and validation",
+    "comparison reference structure",
+    "evidence traceability and warnings",
+    "similarity risks and responses",
+    "six human review criteria",
+    "human approval with decision reference",
+    "deterministic SHA-256"
+  ],
+  "example_data": "synthetic placeholder only",
+  "automatic_similarity_search": false,
+  "plagiarism_detection": false,
+  "test_execution_status": "PENDING",
+  "limitations": [
+    "No automated search for comparable works",
+    "No plagiarism or legal clearance determination",
+    "Uniqueness remains a research-backed creative hypothesis"
+  ]
+}
