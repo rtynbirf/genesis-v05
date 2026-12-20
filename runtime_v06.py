@@ -14,8 +14,11 @@ from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
 from dataclasses import asdict
 import json
+import os
+from pathlib import Path
 from threading import Lock
 from time import time
+from uuid import uuid4
 from typing import Callable
 
 from engine_v0_2 import canonical, digest
@@ -48,11 +51,52 @@ class WorkerRegistry:
 class ArtifactRegistry:
     """Immutable artifact versions with content hashes and producer provenance."""
 
-    def __init__(self):
+    def __init__(self, storage_dir: str | Path | None = None):
         self.artifacts: dict[str, dict] = {}
         self.latest: dict[str, str] = {}
         self.task_cache: dict[str, dict[str, str]] = {}
         self._lock = Lock()
+        self.storage_dir = Path(storage_dir) if storage_dir is not None else None
+        self.state_path = self.storage_dir / "registry.json" if self.storage_dir else None
+        if self.storage_dir:
+            self.storage_dir.mkdir(parents=True, exist_ok=True)
+            self._load_state()
+
+    def _load_state(self) -> None:
+        if not self.state_path or not self.state_path.exists():
+            return
+        state = json.loads(self.state_path.read_text(encoding="utf-8"))
+        if state.get("schema") != "GENESIS-ARTIFACT-REGISTRY-1":
+            raise ValueError("unsupported artifact registry schema")
+        artifacts = state.get("artifacts", {})
+        latest = state.get("latest", {})
+        cache = state.get("task_cache", {})
+        if not all(isinstance(v, dict) for v in (artifacts, latest, cache)):
+            raise ValueError("corrupt artifact registry structure")
+        for artifact_id, record in artifacts.items():
+            value_sha = digest(record.get("value"))
+            expected_id = digest({"name": record.get("name"), "content_sha256": value_sha})
+            if record.get("content_sha256") != value_sha or artifact_id != expected_id:
+                raise ValueError(f"artifact integrity failure: {artifact_id}")
+        if any(aid not in artifacts for aid in latest.values()):
+            raise ValueError("latest pointer references missing artifact")
+        if any(aid not in artifacts for outputs in cache.values() for aid in outputs.values()):
+            raise ValueError("task cache references missing artifact")
+        self.artifacts, self.latest, self.task_cache = artifacts, latest, cache
+
+    def _persist_locked(self) -> None:
+        if not self.state_path:
+            return
+        payload = {
+            "schema": "GENESIS-ARTIFACT-REGISTRY-1",
+            "artifacts": self.artifacts,
+            "latest": self.latest,
+            "task_cache": self.task_cache,
+        }
+        temp = self.state_path.with_suffix(".json.tmp")
+        temp.write_text(json.dumps(payload, ensure_ascii=False, sort_keys=True, indent=2) + "\\n",
+                        encoding="utf-8")
+        os.replace(temp, self.state_path)
 
     def publish(self, name: str, value, producer: str,
                 task_id: str | None = None,
@@ -82,6 +126,7 @@ class ArtifactRegistry:
             for name, (artifact_id, record) in staged.items():
                 self.artifacts.setdefault(artifact_id, record)
                 self.latest[name] = artifact_id
+            self._persist_locked()
         return {name: item[0] for name, item in staged.items()}
 
     def seed(self, values: dict[str, object]) -> None:
@@ -114,11 +159,13 @@ class ArtifactRegistry:
     def cache_put(self, fingerprint: str, outputs: dict[str, str]) -> None:
         with self._lock:
             self.task_cache[fingerprint] = dict(outputs)
+            self._persist_locked()
 
     def activate_cached(self, outputs: dict[str, str]) -> None:
         with self._lock:
             for name, artifact_id in outputs.items():
                 self.latest[name] = artifact_id
+            self._persist_locked()
 
     def snapshot(self) -> dict:
         with self._lock:
@@ -131,10 +178,25 @@ class ArtifactRegistry:
 
 class ExecutionEngine:
     def __init__(self, catalog: ProcessCatalog, workers: WorkerRegistry,
-                 artifacts: ArtifactRegistry | None = None):
+                 artifacts: ArtifactRegistry | None = None,
+                 journal_path: str | Path | None = None):
         self.catalog = catalog
         self.workers = workers
         self.artifacts = artifacts or ArtifactRegistry()
+        self.journal_path = Path(journal_path) if journal_path else None
+        self._journal_lock = Lock()
+
+    def _event(self, run_id: str, event: str, **fields) -> None:
+        if not self.journal_path:
+            return
+        self.journal_path.parent.mkdir(parents=True, exist_ok=True)
+        record = {"at": time(), "run_id": run_id, "event": event, **fields}
+        line = json.dumps(record, ensure_ascii=False, sort_keys=True)
+        with self._journal_lock:
+            with self.journal_path.open("a", encoding="utf-8") as stream:
+                stream.write(line + "\\n")
+                stream.flush()
+                os.fsync(stream.fileno())
 
     def execute(self, plan: dict, initial_artifacts: dict[str, object] | None = None,
                 max_retries: int = 1, cancelled_tasks: set[str] | None = None) -> dict:
@@ -142,6 +204,8 @@ class ExecutionEngine:
             raise ValueError("max_retries must be non-negative")
         if plan.get("status") != "READY":
             return {"status": "BLOCKED", "reason": "plan is not READY", "tasks": {}}
+        run_id = str(uuid4())
+        self._event(run_id, "RUN_STARTED", goal_id=plan.get("goal_id"))
         if initial_artifacts:
             self.artifacts.seed(initial_artifacts)
 
@@ -191,6 +255,7 @@ class ExecutionEngine:
                     tasks[pid].update({"status": "BLOCKED", "reason": str(exc)})
                     continue
                 runnable.append((pid, process, worker, inputs, input_ids))
+                self._event(run_id, "TASK_QUEUED", task_id=pid, capability=process.capability)
 
             if not runnable:
                 continue
@@ -202,15 +267,24 @@ class ExecutionEngine:
                 }
                 for pid, future in futures.items():
                     tasks[pid] = future.result()
+                    self._event(run_id, "TASK_" + tasks[pid]["status"],
+                                task_id=pid, attempts=tasks[pid].get("attempts", 0),
+                                outputs=tasks[pid].get("outputs", {}),
+                                errors=tasks[pid].get("errors", []))
 
         accepted = all(t["status"] in {"ACCEPTED", "REUSED"} for t in tasks.values())
         failed = any(t["status"] == "FAILED" for t in tasks.values())
         status = "ACCEPTED" if accepted else ("FAILED" if failed else "PARTIAL")
-        return {
-            "schema": "GENESIS-RUNTIME-RUN-0.6",
+        result = {
+            "schema": "GENESIS-RUNTIME-RUN-0.7",
+            "run_id": run_id,
             "status": status, "goal_id": plan.get("goal_id"),
             "tasks": tasks, "artifacts": self.artifacts.snapshot(),
         }
+        self._event(run_id, "RUN_FINISHED", status=status,
+                    accepted=sum(t["status"] in {"ACCEPTED", "REUSED"} for t in tasks.values()),
+                    total=len(tasks))
+        return result
 
     def _run_task(self, task_id: str, process: ProcessSpec, worker,
                   inputs: dict, input_ids: dict, max_retries: int) -> dict:
