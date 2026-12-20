@@ -57,3 +57,20 @@ INV_LEDGER.jsonl, .github/dependabot.yml (github-actions only — stdlib-only),
   Operator Genesis и Witness — SUCCESS.
 - Граница: это планировщик, не runtime-исполнитель. Workers, leases, retries,
   persistent artifact registry, idempotency и реальные рендереры ещё не подключены.
+
+
+## Продолжение волны 2026-12-20 · runtime-исполнение v0.6
+- Добавлен `runtime_v06.py`: capability-bound workers, параллельное исполнение
+  независимых задач, проверка полного набора выходов, повторные попытки, отмена,
+  content-addressed SHA-256 артефакты, provenance, idempotency cache и
+  recovery-replan после отказа реализации.
+- В fingerprint входят контракт процесса, входные artifact IDs и версия worker;
+  план отклоняется, если контракт процесса изменился после построения DAG.
+- Добавлено 6 регрессионных тестов в `test_runtime_v06.py`, включая конкурентное
+  исполнение через barrier, повтор после временного сбоя, кэширование, отмену и
+  переход на альтернативный renderer.
+- CI run `50664903255` — SUCCESS на SHA
+  `f6a1786dd4003362e6be7f45398ca44da48a6c53`; тесты v0.5, operation-space,
+  DAG, runtime, lattice, Operator Genesis и Witness — SUCCESS.
+- Граница: registry/cache пока in-memory; нет durable queue/leases/restart recovery,
+  binary media storage и подключённых реальных TTS/T2I/video workers.
