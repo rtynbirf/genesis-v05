@@ -1262,6 +1262,36 @@
         "GEN-PROD-047"
       ],
       "next_item": 49
+    },
+    "49": {
+      "item_id": "GEN-PROD-049",
+      "source_title": "Подготовка Research Package.",
+      "module": "item_049_research_package.py",
+      "entrypoint": "compile_research_package",
+      "specification": "ITEM_049_SPEC.md",
+      "tests": "test_item_049.py",
+      "example": "examples/item_049_research_package.json",
+      "evidence_manifest": "ITEM_049_EVIDENCE.json",
+      "status": "IMPLEMENTED_TESTS_PENDING",
+      "inputs": [
+        "research brief",
+        "objectives and research questions",
+        "GEN-PROD-047 reference library",
+        "GEN-PROD-048 claim ledger"
+      ],
+      "outputs": [
+        "traceable research package",
+        "source map",
+        "claim map",
+        "contradiction list",
+        "evidence coverage",
+        "research_package_sha256"
+      ],
+      "depends_on": [
+        "GEN-PROD-047",
+        "GEN-PROD-048"
+      ],
+      "next_item": 50
     }
   },
   "execution_policy": {
