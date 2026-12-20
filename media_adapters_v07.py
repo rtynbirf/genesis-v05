@@ -72,8 +72,16 @@ class BinaryArtifactStore:
             "producer": producer,
             "inputs": dict(inputs or {}),
         }
+        # Sidecar describes content only. Producer/input provenance belongs to
+        # each runtime descriptor, because identical bytes may have multiple producers.
         sidecar = target.with_suffix(target.suffix + ".json")
-        encoded = json.dumps(descriptor, ensure_ascii=False, sort_keys=True, indent=2) + "\n"
+        stable_metadata = {
+            "schema": "GENESIS-BINARY-CONTENT-1",
+            "sha256": checksum,
+            "size_bytes": target.stat().st_size,
+            "media_type": descriptor["media_type"],
+        }
+        encoded = json.dumps(stable_metadata, ensure_ascii=False, sort_keys=True, indent=2) + "\n"
         if sidecar.exists():
             if sidecar.read_text(encoding="utf-8") != encoded:
                 raise ValueError("immutable artifact metadata conflict")
