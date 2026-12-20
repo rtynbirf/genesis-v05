@@ -117,6 +117,21 @@ class VerifiedSourcePackageTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "required source files missing"):
             self.build()
 
+    def test_process_trace_tampering_is_detected(self):
+        self.build()
+        data = json.loads(self.trace_path.read_text())
+        data["receiver"]["understood_confirmed"] = True
+        self.trace_path.write_text(json.dumps(data), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "two-process trace digest"):
+            verify_artifact(self.source, self.logs, self.out)
+
+    def test_understood_promotion_is_rejected_before_packaging(self):
+        data = dict(self.trace)
+        data["receiver"] = dict(data["receiver"], understood_confirmed=True)
+        self.trace_path.write_text(json.dumps(data), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "UNDERSTOOD was auto-promoted"):
+            self.build()
+
 
 if __name__ == "__main__":
     unittest.main()
