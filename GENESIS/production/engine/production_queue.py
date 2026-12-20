@@ -285,48 +285,54 @@ class ProductionQueue:
     def submit(self, item_id: str, evidence: Iterable[Evidence]) -> None:
         item = self._item(item_id)
         if item.status != Status.IN_PROGRESS:
-            raise ValueError(f"{item_id} is not IN_PROGRESS")
-        supplied = list(evidence)
-        if not supplied:
-            raise ValueError("at least one evidence record is required")
-        for record in supplied:
-            record.validate()
-        item.evidence = supplied
-        if any(record.test_result != "passed" for record in supplied):
-            item.status = Status.NEEDS_REVISION
-            item.reason = "evidence contains failed or unrun tests"
-        else:
-            item.status = Status.REVIEW
-        self.events.append("EVIDENCE_SUBMITTED", item_id, {
-            "status": item.status.value,
-            "evidence": [asdict(record) for record in supplied],
-        })
+        with self._claim_lock:
+                raise ValueError(f"{item_id} is not IN_PROGRESS")
+            supplied = list(evidence)
+            if not supplied:
+                raise ValueError("at least one evidence record is required")
+            for record in supplied:
+                record.validate()
+            item.evidence = supplied
+            if any(record.test_result != "passed" for record in supplied):
+                item.status = Status.NEEDS_REVISION
+                item.reason = "evidence contains failed or unrun tests"
+            else:
+                item.status = Status.REVIEW
+            self.events.append("EVIDENCE_SUBMITTED", item_id, {
+                "status": item.status.value,
+                "evidence": [asdict(record) for record in supplied],
+            })
+
 
     def accept(self, item_id: str, reviewer: str) -> list[str]:
         item = self._item(item_id)
         if item.status != Status.REVIEW:
-            raise ValueError(f"{item_id} is not in REVIEW")
-        if not reviewer.strip():
-            raise ValueError("independent reviewer identity is required")
-        if not item.evidence or any(e.test_result != "passed" for e in item.evidence):
-            raise ValueError("cannot accept without passing evidence")
-        item.status = Status.ACCEPTED
-        item.reason = None
-        self.events.append("ITEM_ACCEPTED", item_id, {"reviewer": reviewer})
-        return self.refresh_ready()
+        with self._claim_lock:
+                raise ValueError(f"{item_id} is not in REVIEW")
+            if not reviewer.strip():
+                raise ValueError("independent reviewer identity is required")
+            if not item.evidence or any(e.test_result != "passed" for e in item.evidence):
+                raise ValueError("cannot accept without passing evidence")
+            item.status = Status.ACCEPTED
+            item.reason = None
+            self.events.append("ITEM_ACCEPTED", item_id, {"reviewer": reviewer})
+            return self.refresh_ready()
+
 
     def fail(self, item_id: str, reason: str) -> Status:
         item = self._item(item_id)
         if item.status != Status.IN_PROGRESS:
-            raise ValueError(f"{item_id} is not IN_PROGRESS")
-        if not reason.strip():
-            raise ValueError("failure reason is required")
-        item.reason = reason
-        item.status = Status.READY if item.attempts <= item.retry_limit else Status.BLOCKED_WITH_EVIDENCE
-        self.events.append("ITEM_FAILED", item_id, {
-            "reason": reason, "attempt": item.attempts, "next_status": item.status.value,
-        })
-        return item.status
+        with self._claim_lock:
+                raise ValueError(f"{item_id} is not IN_PROGRESS")
+            if not reason.strip():
+                raise ValueError("failure reason is required")
+            item.reason = reason
+            item.status = Status.READY if item.attempts <= item.retry_limit else Status.BLOCKED_WITH_EVIDENCE
+            self.events.append("ITEM_FAILED", item_id, {
+                "reason": reason, "attempt": item.attempts, "next_status": item.status.value,
+            })
+            return item.status
+
 
     def request_human_approval(self, item_id: str, reason: str) -> None:
         item = self._item(item_id)
