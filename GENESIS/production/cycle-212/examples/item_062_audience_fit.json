@@ -1,0 +1,826 @@
+{
+  "concept_variants_package": {
+    "item_id": "GEN-PROD-060",
+    "project_id": "TEST-PROJECT",
+    "upstream_synopsis_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "source_synopsis_title": "The Last Gate",
+    "variant_brief": {
+      "creative_goal": "Compare three flood-story concepts.",
+      "non_negotiable_elements": "A river crisis and collective choice.",
+      "permitted_change_space": "Hero, genre and dramatic engine.",
+      "target_audience": "Family audience.",
+      "format": "Animated special.",
+      "constraints": "No unsupported claims.",
+      "variant_count_rationale": "Three distinct dramatic engines."
+    },
+    "variant_count": 3,
+    "variants": [
+      {
+        "variant_id": "V1",
+        "working_title": "Concept 1",
+        "core_premise": "A novice engineer unites rival families to open a floodgate.",
+        "central_idea": "Central idea 1",
+        "theme_expression": "Theme 1",
+        "protagonist": "Hero 1",
+        "protagonist_goal": "Goal 1",
+        "opposing_force": "Opposition 1",
+        "central_conflict": "Conflict 1",
+        "world_and_setting": "World 1",
+        "distinctive_mechanism": "Mechanism 1",
+        "emotional_promise": "Emotion 1",
+        "visual_promise": "Visual 1",
+        "logline": "Logline 1",
+        "story_direction": "Direction 1",
+        "ending_direction": "Ending 1",
+        "tradeoffs": "Tradeoffs 1",
+        "departure_from_source": "Departure 1"
+      },
+      {
+        "variant_id": "V2",
+        "working_title": "Concept 2",
+        "core_premise": "A radio host restores a silenced flood warning network.",
+        "central_idea": "Central idea 2",
+        "theme_expression": "Theme 2",
+        "protagonist": "Hero 2",
+        "protagonist_goal": "Goal 2",
+        "opposing_force": "Opposition 2",
+        "central_conflict": "Conflict 2",
+        "world_and_setting": "World 2",
+        "distinctive_mechanism": "Mechanism 2",
+        "emotional_promise": "Emotion 2",
+        "visual_promise": "Visual 2",
+        "logline": "Logline 2",
+        "story_direction": "Direction 2",
+        "ending_direction": "Ending 2",
+        "tradeoffs": "Tradeoffs 2",
+        "departure_from_source": "Departure 2"
+      },
+      {
+        "variant_id": "V3",
+        "working_title": "Concept 3",
+        "core_premise": "Two siblings evacuate a floating market before a river changes course.",
+        "central_idea": "Central idea 3",
+        "theme_expression": "Theme 3",
+        "protagonist": "Hero 3",
+        "protagonist_goal": "Goal 3",
+        "opposing_force": "Opposition 3",
+        "central_conflict": "Conflict 3",
+        "world_and_setting": "World 3",
+        "distinctive_mechanism": "Mechanism 3",
+        "emotional_promise": "Emotion 3",
+        "visual_promise": "Visual 3",
+        "logline": "Logline 3",
+        "story_direction": "Direction 3",
+        "ending_direction": "Ending 3",
+        "tradeoffs": "Tradeoffs 3",
+        "departure_from_source": "Departure 3"
+      }
+    ],
+    "comparison_dimensions": [
+      "central idea",
+      "theme expression",
+      "protagonist and goal",
+      "central conflict",
+      "world and setting",
+      "distinctive mechanism",
+      "emotional promise",
+      "visual promise",
+      "story direction and ending",
+      "tradeoffs and departure from source"
+    ],
+    "author": "WP01",
+    "independent_reviewer": "QA",
+    "selection_status": "NOT_SELECTED",
+    "approval_status": "NOT_APPROVED",
+    "review_gates": [
+      "Confirm every option addresses the same declared creative goal and respects non-negotiable elements.",
+      "Confirm options differ in premise and dramatic engine, not merely renamed characters or locations.",
+      "Trace each option to the upstream synopsis and explain what is retained, changed or discarded.",
+      "Check coherence between idea, conflict, world, visual promise and ending direction.",
+      "Identify production, audience, rights, research and continuity questions without inventing answers.",
+      "Preserve unconventional options; do not collapse the set into a premature winner.",
+      "Selection requires a separate documented decision by an authorized human."
+    ],
+    "guardrails": [
+      "Compiles author-supplied alternatives; does not autonomously invent concepts, measure global originality or choose a winner.",
+      "Textual difference is not proof of substantive originality; comparative analysis belongs to GEN-PROD-061.",
+      "All options remain candidates until reviewed; none is silently promoted to canonical project truth."
+    ],
+    "variants_sha256": "40f0c615ab97e1114926c98663b80444a4ae64c78f24c89b24cb50758980d50d"
+  },
+  "audience_decision": {
+    "item_id": "GEN-PROD-003",
+    "algorithm_version": "1.0.0",
+    "status": "READY_FOR_APPROVAL",
+    "primary_audience": {
+      "name": "Family co-viewers",
+      "needs": [
+        "shared experience"
+      ],
+      "interests": [
+        "adventure and discovery"
+      ],
+      "viewing_context": [
+        "family co-viewing"
+      ],
+      "accessibility_needs": [
+        "clear dialogue and captions"
+      ],
+      "prior_knowledge": [
+        "no specialist knowledge assumed"
+      ]
+    },
+    "secondary_audiences": [
+      {
+        "name": "Animation enthusiasts",
+        "needs": [
+          "shared experience"
+        ],
+        "interests": [
+          "adventure and discovery"
+        ],
+        "viewing_context": [
+          "family co-viewing"
+        ],
+        "accessibility_needs": [
+          "clear dialogue and captions"
+        ],
+        "prior_knowledge": [
+          "no specialist knowledge assumed"
+        ]
+      }
+    ],
+    "excluded_audiences": [],
+    "audience_rationale": "The work is intended to support shared family viewing.",
+    "confidence": 1,
+    "reasons": [
+      "Primary segment explicitly supplied."
+    ],
+    "warnings": [],
+    "required_followups": [],
+    "requires_human_approval": true,
+    "decision": null
+  },
+  "evidence": [
+    {
+      "evidence_id": "AUD-PRIMARY",
+      "kind": "AUDIENCE_PROFILE",
+      "source": "fixture://audience/PRIMARY",
+      "description": "Synthetic audience profile for Family co-viewers.",
+      "status": "SYNTHETIC",
+      "limitations": [
+        "Synthetic fixture; not actual audience research."
+      ]
+    },
+    {
+      "evidence_id": "AUD-SECONDARY-001",
+      "kind": "AUDIENCE_PROFILE",
+      "source": "fixture://audience/SECONDARY-001",
+      "description": "Synthetic audience profile for Animation enthusiasts.",
+      "status": "SYNTHETIC",
+      "limitations": [
+        "Synthetic fixture; not actual audience research."
+      ]
+    },
+    {
+      "evidence_id": "CON-V1",
+      "kind": "CONCEPT_MATERIAL",
+      "source": "fixture://con/v1",
+      "description": "Synthetic CONCEPT_MATERIAL record for V1.",
+      "status": "SYNTHETIC",
+      "limitations": [
+        "Synthetic fixture; no real review or audience test."
+      ]
+    },
+    {
+      "evidence_id": "ACC-V1",
+      "kind": "ACCESSIBILITY_REVIEW",
+      "source": "fixture://acc/v1",
+      "description": "Synthetic ACCESSIBILITY_REVIEW record for V1.",
+      "status": "SYNTHETIC",
+      "limitations": [
+        "Synthetic fixture; no real review or audience test."
+      ]
+    },
+    {
+      "evidence_id": "REP-V1",
+      "kind": "REPRESENTATION_REVIEW",
+      "source": "fixture://rep/v1",
+      "description": "Synthetic REPRESENTATION_REVIEW record for V1.",
+      "status": "SYNTHETIC",
+      "limitations": [
+        "Synthetic fixture; no real review or audience test."
+      ]
+    },
+    {
+      "evidence_id": "CON-V2",
+      "kind": "CONCEPT_MATERIAL",
+      "source": "fixture://con/v2",
+      "description": "Synthetic CONCEPT_MATERIAL record for V2.",
+      "status": "SYNTHETIC",
+      "limitations": [
+        "Synthetic fixture; no real review or audience test."
+      ]
+    },
+    {
+      "evidence_id": "ACC-V2",
+      "kind": "ACCESSIBILITY_REVIEW",
+      "source": "fixture://acc/v2",
+      "description": "Synthetic ACCESSIBILITY_REVIEW record for V2.",
+      "status": "SYNTHETIC",
+      "limitations": [
+        "Synthetic fixture; no real review or audience test."
+      ]
+    },
+    {
+      "evidence_id": "REP-V2",
+      "kind": "REPRESENTATION_REVIEW",
+      "source": "fixture://rep/v2",
+      "description": "Synthetic REPRESENTATION_REVIEW record for V2.",
+      "status": "SYNTHETIC",
+      "limitations": [
+        "Synthetic fixture; no real review or audience test."
+      ]
+    },
+    {
+      "evidence_id": "CON-V3",
+      "kind": "CONCEPT_MATERIAL",
+      "source": "fixture://con/v3",
+      "description": "Synthetic CONCEPT_MATERIAL record for V3.",
+      "status": "SYNTHETIC",
+      "limitations": [
+        "Synthetic fixture; no real review or audience test."
+      ]
+    },
+    {
+      "evidence_id": "ACC-V3",
+      "kind": "ACCESSIBILITY_REVIEW",
+      "source": "fixture://acc/v3",
+      "description": "Synthetic ACCESSIBILITY_REVIEW record for V3.",
+      "status": "SYNTHETIC",
+      "limitations": [
+        "Synthetic fixture; no real review or audience test."
+      ]
+    },
+    {
+      "evidence_id": "REP-V3",
+      "kind": "REPRESENTATION_REVIEW",
+      "source": "fixture://rep/v3",
+      "description": "Synthetic REPRESENTATION_REVIEW record for V3.",
+      "status": "SYNTHETIC",
+      "limitations": [
+        "Synthetic fixture; no real review or audience test."
+      ]
+    }
+  ],
+  "assessments": [
+    {
+      "variant_id": "V1",
+      "segment_key": "PRIMARY",
+      "segment_name": "Family co-viewers",
+      "criteria": {
+        "needs_alignment": {
+          "score": 3,
+          "rationale": "Provisional needs_alignment assessment for V1 and Family co-viewers.",
+          "evidence_refs": [
+            "AUD-PRIMARY",
+            "CON-V1"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Synthetic evidence; human review and real research remain required."
+          ]
+        },
+        "interests_alignment": {
+          "score": 3,
+          "rationale": "Provisional interests_alignment assessment for V1 and Family co-viewers.",
+          "evidence_refs": [
+            "AUD-PRIMARY",
+            "CON-V1"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Synthetic evidence; human review and real research remain required."
+          ]
+        },
+        "viewing_context_fit": {
+          "score": 3,
+          "rationale": "Provisional viewing_context_fit assessment for V1 and Family co-viewers.",
+          "evidence_refs": [
+            "AUD-PRIMARY",
+            "CON-V1"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Synthetic evidence; human review and real research remain required."
+          ]
+        },
+        "accessibility_fit": {
+          "score": 3,
+          "rationale": "Provisional accessibility_fit assessment for V1 and Family co-viewers.",
+          "evidence_refs": [
+            "AUD-PRIMARY",
+            "ACC-V1"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Synthetic evidence; human review and real research remain required."
+          ]
+        },
+        "prior_knowledge_fit": {
+          "score": 3,
+          "rationale": "Provisional prior_knowledge_fit assessment for V1 and Family co-viewers.",
+          "evidence_refs": [
+            "AUD-PRIMARY",
+            "CON-V1"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Synthetic evidence; human review and real research remain required."
+          ]
+        },
+        "representation_and_inclusion": {
+          "score": 3,
+          "rationale": "Provisional representation_and_inclusion assessment for V1 and Family co-viewers.",
+          "evidence_refs": [
+            "AUD-PRIMARY",
+            "REP-V1"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Synthetic evidence; human review and real research remain required."
+          ]
+        }
+      },
+      "risks": [
+        "Risk for V1/PRIMARY"
+      ],
+      "recommendations": [
+        "Recommendation for V1/PRIMARY"
+      ],
+      "adaptations": [
+        "Adaptation to test for V1/PRIMARY"
+      ],
+      "unresolved_questions": [
+        "Open question for V1/PRIMARY"
+      ]
+    },
+    {
+      "variant_id": "V1",
+      "segment_key": "SECONDARY-001",
+      "segment_name": "Animation enthusiasts",
+      "criteria": {
+        "needs_alignment": {
+          "score": 3,
+          "rationale": "Provisional needs_alignment assessment for V1 and Animation enthusiasts.",
+          "evidence_refs": [
+            "AUD-SECONDARY-001",
+            "CON-V1"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Synthetic evidence; human review and real research remain required."
+          ]
+        },
+        "interests_alignment": {
+          "score": 3,
+          "rationale": "Provisional interests_alignment assessment for V1 and Animation enthusiasts.",
+          "evidence_refs": [
+            "AUD-SECONDARY-001",
+            "CON-V1"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Synthetic evidence; human review and real research remain required."
+          ]
+        },
+        "viewing_context_fit": {
+          "score": 3,
+          "rationale": "Provisional viewing_context_fit assessment for V1 and Animation enthusiasts.",
+          "evidence_refs": [
+            "AUD-SECONDARY-001",
+            "CON-V1"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Synthetic evidence; human review and real research remain required."
+          ]
+        },
+        "accessibility_fit": {
+          "score": 3,
+          "rationale": "Provisional accessibility_fit assessment for V1 and Animation enthusiasts.",
+          "evidence_refs": [
+            "AUD-SECONDARY-001",
+            "ACC-V1"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Synthetic evidence; human review and real research remain required."
+          ]
+        },
+        "prior_knowledge_fit": {
+          "score": 3,
+          "rationale": "Provisional prior_knowledge_fit assessment for V1 and Animation enthusiasts.",
+          "evidence_refs": [
+            "AUD-SECONDARY-001",
+            "CON-V1"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Synthetic evidence; human review and real research remain required."
+          ]
+        },
+        "representation_and_inclusion": {
+          "score": 3,
+          "rationale": "Provisional representation_and_inclusion assessment for V1 and Animation enthusiasts.",
+          "evidence_refs": [
+            "AUD-SECONDARY-001",
+            "REP-V1"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Synthetic evidence; human review and real research remain required."
+          ]
+        }
+      },
+      "risks": [
+        "Risk for V1/SECONDARY-001"
+      ],
+      "recommendations": [
+        "Recommendation for V1/SECONDARY-001"
+      ],
+      "adaptations": [
+        "Adaptation to test for V1/SECONDARY-001"
+      ],
+      "unresolved_questions": [
+        "Open question for V1/SECONDARY-001"
+      ]
+    },
+    {
+      "variant_id": "V2",
+      "segment_key": "PRIMARY",
+      "segment_name": "Family co-viewers",
+      "criteria": {
+        "needs_alignment": {
+          "score": 3,
+          "rationale": "Provisional needs_alignment assessment for V2 and Family co-viewers.",
+          "evidence_refs": [
+            "AUD-PRIMARY",
+            "CON-V2"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Synthetic evidence; human review and real research remain required."
+          ]
+        },
+        "interests_alignment": {
+          "score": 3,
+          "rationale": "Provisional interests_alignment assessment for V2 and Family co-viewers.",
+          "evidence_refs": [
+            "AUD-PRIMARY",
+            "CON-V2"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Synthetic evidence; human review and real research remain required."
+          ]
+        },
+        "viewing_context_fit": {
+          "score": 3,
+          "rationale": "Provisional viewing_context_fit assessment for V2 and Family co-viewers.",
+          "evidence_refs": [
+            "AUD-PRIMARY",
+            "CON-V2"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Synthetic evidence; human review and real research remain required."
+          ]
+        },
+        "accessibility_fit": {
+          "score": 3,
+          "rationale": "Provisional accessibility_fit assessment for V2 and Family co-viewers.",
+          "evidence_refs": [
+            "AUD-PRIMARY",
+            "ACC-V2"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Synthetic evidence; human review and real research remain required."
+          ]
+        },
+        "prior_knowledge_fit": {
+          "score": 3,
+          "rationale": "Provisional prior_knowledge_fit assessment for V2 and Family co-viewers.",
+          "evidence_refs": [
+            "AUD-PRIMARY",
+            "CON-V2"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Synthetic evidence; human review and real research remain required."
+          ]
+        },
+        "representation_and_inclusion": {
+          "score": 3,
+          "rationale": "Provisional representation_and_inclusion assessment for V2 and Family co-viewers.",
+          "evidence_refs": [
+            "AUD-PRIMARY",
+            "REP-V2"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Synthetic evidence; human review and real research remain required."
+          ]
+        }
+      },
+      "risks": [
+        "Risk for V2/PRIMARY"
+      ],
+      "recommendations": [
+        "Recommendation for V2/PRIMARY"
+      ],
+      "adaptations": [
+        "Adaptation to test for V2/PRIMARY"
+      ],
+      "unresolved_questions": [
+        "Open question for V2/PRIMARY"
+      ]
+    },
+    {
+      "variant_id": "V2",
+      "segment_key": "SECONDARY-001",
+      "segment_name": "Animation enthusiasts",
+      "criteria": {
+        "needs_alignment": {
+          "score": 3,
+          "rationale": "Provisional needs_alignment assessment for V2 and Animation enthusiasts.",
+          "evidence_refs": [
+            "AUD-SECONDARY-001",
+            "CON-V2"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Synthetic evidence; human review and real research remain required."
+          ]
+        },
+        "interests_alignment": {
+          "score": 3,
+          "rationale": "Provisional interests_alignment assessment for V2 and Animation enthusiasts.",
+          "evidence_refs": [
+            "AUD-SECONDARY-001",
+            "CON-V2"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Synthetic evidence; human review and real research remain required."
+          ]
+        },
+        "viewing_context_fit": {
+          "score": 3,
+          "rationale": "Provisional viewing_context_fit assessment for V2 and Animation enthusiasts.",
+          "evidence_refs": [
+            "AUD-SECONDARY-001",
+            "CON-V2"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Synthetic evidence; human review and real research remain required."
+          ]
+        },
+        "accessibility_fit": {
+          "score": 3,
+          "rationale": "Provisional accessibility_fit assessment for V2 and Animation enthusiasts.",
+          "evidence_refs": [
+            "AUD-SECONDARY-001",
+            "ACC-V2"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Synthetic evidence; human review and real research remain required."
+          ]
+        },
+        "prior_knowledge_fit": {
+          "score": 3,
+          "rationale": "Provisional prior_knowledge_fit assessment for V2 and Animation enthusiasts.",
+          "evidence_refs": [
+            "AUD-SECONDARY-001",
+            "CON-V2"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Synthetic evidence; human review and real research remain required."
+          ]
+        },
+        "representation_and_inclusion": {
+          "score": 3,
+          "rationale": "Provisional representation_and_inclusion assessment for V2 and Animation enthusiasts.",
+          "evidence_refs": [
+            "AUD-SECONDARY-001",
+            "REP-V2"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Synthetic evidence; human review and real research remain required."
+          ]
+        }
+      },
+      "risks": [
+        "Risk for V2/SECONDARY-001"
+      ],
+      "recommendations": [
+        "Recommendation for V2/SECONDARY-001"
+      ],
+      "adaptations": [
+        "Adaptation to test for V2/SECONDARY-001"
+      ],
+      "unresolved_questions": [
+        "Open question for V2/SECONDARY-001"
+      ]
+    },
+    {
+      "variant_id": "V3",
+      "segment_key": "PRIMARY",
+      "segment_name": "Family co-viewers",
+      "criteria": {
+        "needs_alignment": {
+          "score": 3,
+          "rationale": "Provisional needs_alignment assessment for V3 and Family co-viewers.",
+          "evidence_refs": [
+            "AUD-PRIMARY",
+            "CON-V3"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Synthetic evidence; human review and real research remain required."
+          ]
+        },
+        "interests_alignment": {
+          "score": 3,
+          "rationale": "Provisional interests_alignment assessment for V3 and Family co-viewers.",
+          "evidence_refs": [
+            "AUD-PRIMARY",
+            "CON-V3"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Synthetic evidence; human review and real research remain required."
+          ]
+        },
+        "viewing_context_fit": {
+          "score": 3,
+          "rationale": "Provisional viewing_context_fit assessment for V3 and Family co-viewers.",
+          "evidence_refs": [
+            "AUD-PRIMARY",
+            "CON-V3"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Synthetic evidence; human review and real research remain required."
+          ]
+        },
+        "accessibility_fit": {
+          "score": 3,
+          "rationale": "Provisional accessibility_fit assessment for V3 and Family co-viewers.",
+          "evidence_refs": [
+            "AUD-PRIMARY",
+            "ACC-V3"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Synthetic evidence; human review and real research remain required."
+          ]
+        },
+        "prior_knowledge_fit": {
+          "score": 3,
+          "rationale": "Provisional prior_knowledge_fit assessment for V3 and Family co-viewers.",
+          "evidence_refs": [
+            "AUD-PRIMARY",
+            "CON-V3"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Synthetic evidence; human review and real research remain required."
+          ]
+        },
+        "representation_and_inclusion": {
+          "score": 3,
+          "rationale": "Provisional representation_and_inclusion assessment for V3 and Family co-viewers.",
+          "evidence_refs": [
+            "AUD-PRIMARY",
+            "REP-V3"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Synthetic evidence; human review and real research remain required."
+          ]
+        }
+      },
+      "risks": [
+        "Risk for V3/PRIMARY"
+      ],
+      "recommendations": [
+        "Recommendation for V3/PRIMARY"
+      ],
+      "adaptations": [
+        "Adaptation to test for V3/PRIMARY"
+      ],
+      "unresolved_questions": [
+        "Open question for V3/PRIMARY"
+      ]
+    },
+    {
+      "variant_id": "V3",
+      "segment_key": "SECONDARY-001",
+      "segment_name": "Animation enthusiasts",
+      "criteria": {
+        "needs_alignment": {
+          "score": 3,
+          "rationale": "Provisional needs_alignment assessment for V3 and Animation enthusiasts.",
+          "evidence_refs": [
+            "AUD-SECONDARY-001",
+            "CON-V3"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Synthetic evidence; human review and real research remain required."
+          ]
+        },
+        "interests_alignment": {
+          "score": 3,
+          "rationale": "Provisional interests_alignment assessment for V3 and Animation enthusiasts.",
+          "evidence_refs": [
+            "AUD-SECONDARY-001",
+            "CON-V3"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Synthetic evidence; human review and real research remain required."
+          ]
+        },
+        "viewing_context_fit": {
+          "score": 3,
+          "rationale": "Provisional viewing_context_fit assessment for V3 and Animation enthusiasts.",
+          "evidence_refs": [
+            "AUD-SECONDARY-001",
+            "CON-V3"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Synthetic evidence; human review and real research remain required."
+          ]
+        },
+        "accessibility_fit": {
+          "score": 3,
+          "rationale": "Provisional accessibility_fit assessment for V3 and Animation enthusiasts.",
+          "evidence_refs": [
+            "AUD-SECONDARY-001",
+            "ACC-V3"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Synthetic evidence; human review and real research remain required."
+          ]
+        },
+        "prior_knowledge_fit": {
+          "score": 3,
+          "rationale": "Provisional prior_knowledge_fit assessment for V3 and Animation enthusiasts.",
+          "evidence_refs": [
+            "AUD-SECONDARY-001",
+            "CON-V3"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Synthetic evidence; human review and real research remain required."
+          ]
+        },
+        "representation_and_inclusion": {
+          "score": 3,
+          "rationale": "Provisional representation_and_inclusion assessment for V3 and Animation enthusiasts.",
+          "evidence_refs": [
+            "AUD-SECONDARY-001",
+            "REP-V3"
+          ],
+          "confidence": "low",
+          "limitations": [
+            "Synthetic evidence; human review and real research remain required."
+          ]
+        }
+      },
+      "risks": [
+        "Risk for V3/SECONDARY-001"
+      ],
+      "recommendations": [
+        "Recommendation for V3/SECONDARY-001"
+      ],
+      "adaptations": [
+        "Adaptation to test for V3/SECONDARY-001"
+      ],
+      "unresolved_questions": [
+        "Open question for V3/SECONDARY-001"
+      ]
+    }
+  ],
+  "evaluator": "Writer A",
+  "reviewer": "Editor B"
+}
