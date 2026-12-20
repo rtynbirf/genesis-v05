@@ -1,0 +1,30 @@
+{
+  "item_id": "GEN-PROD-064",
+  "source_title": "Проверка визуального потенциала.",
+  "source_file": "GENESIS/production/full-cycle-1585/SOURCE_ITEMS_001_1585.md",
+  "source_line": 64,
+  "depends_on": [
+    "GEN-PROD-060"
+  ],
+  "artifacts": [
+    "item_064_visual_potential.py",
+    "ITEM_064_SPEC.md",
+    "test_item_064.py",
+    "examples/item_064_visual_potential_input.json",
+    "examples/item_064_visual_potential_output.json",
+    "ITEM_064_EVIDENCE.json"
+  ],
+  "test_cases": 42,
+  "execution_status": "CI_PENDING",
+  "acceptance_status": "IMPLEMENTED_NOT_ACCEPTED",
+  "claims_not_made": [
+    "No image analysis or concept-art generation",
+    "No proof of originality or audience response",
+    "No animation render or technical certification",
+    "No automatic concept selection or approval",
+    "Synthetic fixture evidence is not actual art-direction review"
+  ],
+  "concept_variants_sha256": "40f0c615ab97e1114926c98663b80444a4ae64c78f24c89b24cb50758980d50d",
+  "example_output_sha256": "8846d7e4a9bb78e3758fb9d66cb5f361014db93d9876cbc1fcf50fa0937c7b85",
+  "next_item": 65
+}
