@@ -71,6 +71,8 @@ class VerifiedSourcePackageTests(unittest.TestCase):
         self.assertFalse(manifest["authority"]["production_enabled"])
         self.assertEqual(manifest["authority"]["independent_validation"], "NOT_RUN")
         self.assertEqual(manifest["source"]["file_count"], len(SOURCE_FILES))
+        self.assertEqual(manifest["producer"]["commit"], "c" * 40)
+        self.assertEqual(manifest["execution"]["process_trace"]["message_id"], "message-001")
 
     def test_deterministic_archive_for_same_source(self):
         first = self.build()["artifact"]["sha256"]
@@ -132,6 +134,15 @@ class VerifiedSourcePackageTests(unittest.TestCase):
         self.trace_path.write_text(json.dumps(data), encoding="utf-8")
         with self.assertRaisesRegex(ValueError, "UNDERSTOOD was auto-promoted"):
             self.build()
+
+    def test_limitations_cannot_be_removed(self):
+        self.build()
+        path = self.out / "evidence.json"
+        data = json.loads(path.read_text())
+        data["limitations"] = []
+        path.write_text(json.dumps(data), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "limitations"):
+            verify_artifact(self.source, self.logs, self.out)
 
 
 if __name__ == "__main__":
