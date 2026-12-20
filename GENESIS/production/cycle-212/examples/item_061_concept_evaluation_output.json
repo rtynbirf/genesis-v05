@@ -2,7 +2,7 @@
   "item_id": "GEN-PROD-061",
   "source_title": "Сравнение концепций по оригинальности, выразительности, реализуемости и потенциалу.",
   "upstream_item_id": "GEN-PROD-060",
-  "upstream_variants_sha256": "1bda93d1a7d82cad32b53eef09e5e32821a827ce9f98dce2057e53a67de08c6f",
+  "upstream_variants_sha256": "40f0c615ab97e1114926c98663b80444a4ae64c78f24c89b24cb50758980d50d",
   "evaluation_brief": {
     "target_audience": "Family audience; final band unknown.",
     "format": "Animated special.",
@@ -391,5 +391,5 @@
     "Which feasibility assumptions require production, rights, technical, or budget owners?",
     "What evidence would change the current evaluation?"
   ],
-  "evaluation_sha256": "5663c17cbbe4c65d96333f6db02b345bd1e0c74a89780477727eb1b10039750e"
+  "evaluation_sha256": "922c69a605fc43dfa896eb364679bf088302a395892ad0a2cf229c5ad3f5d530"
 }
