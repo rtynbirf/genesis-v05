@@ -34,6 +34,24 @@ class ProductionQueueTests(unittest.TestCase):
         self.assertEqual(queue.items["A"].status, Status.IN_PROGRESS)
         self.assertTrue(queue.events.verify())
 
+    def test_concurrent_evidence_submissions_are_serialized(self):
+        from threading import Barrier
+        queue = ProductionQueue([WorkItem("A", 1, "Task", "WP01")])
+        queue.start("A")
+        barrier = Barrier(2)
+        def submit(name):
+            barrier.wait()
+            try:
+                queue.submit("A", [proof(name)])
+                return "accepted_for_review"
+            except ValueError:
+                return "rejected"
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            results = list(pool.map(submit, ["first.json", "second.json"]))
+        self.assertEqual(results.count("accepted_for_review"), 1)
+        self.assertEqual(results.count("rejected"), 1)
+        self.assertEqual(queue.items["A"].status, Status.REVIEW)
+        self.assertTrue(queue.events.verify())
     def test_worker_heartbeat_extends_lease_and_rejects_wrong_worker(self):
         queue = ProductionQueue([WorkItem("A", 1, "Task", "WP01")])
         queue.claim_next("WP01", lease_seconds=10, now=100)
