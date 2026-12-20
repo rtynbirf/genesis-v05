@@ -1,0 +1,57 @@
+{
+  "project_id": "DEMO-056",
+  "work_title": "Synthetic conflict example",
+  "concept_id": "CONCEPT-DEMO-053",
+  "central_idea_id": "CI-DEMO-052",
+  "theme_id": "THEME-DEMO-054",
+  "main_thought_id": "THOUGHT-DEMO-055",
+  "research_package_id": "RP-DEMO-049",
+  "creative_brief_id": "CB-DEMO-050",
+  "facilitator_id": "WRITER",
+  "prepared_on": "2026-01-01",
+  "team_member_ids": [
+    "WRITER",
+    "PRODUCER"
+  ],
+  "problem_statement": "Synthetic placeholder: a coastal community loses its guiding beacon as dangerous fog approaches.",
+  "conflict_statement": "An apprentice must unite neighbours who distrust one another to restore a shared signal.",
+  "conflict_type": "person_vs_society",
+  "protagonist_or_subject": "Young lighthouse apprentice",
+  "protagonist_goal": "Restore a safe guiding signal.",
+  "opposing_force": "Distrust, worsening weather and scarce resources.",
+  "stakes": "The community risks becoming isolated.",
+  "irreconcilable_pressure": "The apprentice needs help but asking exposes old rivalries.",
+  "dramatic_question": "Can the community cooperate before the beacon fails?",
+  "escalation_and_turning_points": [
+    "Beacon fails intermittently",
+    "Solo repair attempt fails",
+    "Storm forces a shared decision"
+  ],
+  "difficult_choices": [
+    {
+      "choice": "Ask a rival family for help",
+      "cost": "Risk rejection"
+    }
+  ],
+  "possible_outcomes": [
+    "Community cooperates",
+    "Community remains divided"
+  ],
+  "narrative_links": {
+    "theme_connection": "Collective responsibility becomes a concrete action",
+    "main_thought_connection": "Tests the thesis about shared courage",
+    "concept_connection": "Uses coordinated lights as the story mechanism"
+  },
+  "research_links": [
+    "RESEARCH-DEMO-1"
+  ],
+  "validation_checks": {
+    "clarity": "pass",
+    "goal_obstacle_alignment": "pass",
+    "stakes_significance": "not_assessed",
+    "causal_coherence": "not_assessed",
+    "theme_integration": "not_assessed",
+    "dramatic_potential": "not_assessed"
+  },
+  "decision": {}
+}
