@@ -1,0 +1,281 @@
+"""Small, deterministic Intent -> Artifact runtime for GENESIS.
+
+This module deliberately executes only explicitly registered capabilities. It never
+turns model-produced strings into shell commands or imports arbitrary Python.
+Python 3.10+, standard library only.
+"""
+from __future__ import annotations
+
+from dataclasses import asdict, dataclass, field
+from datetime import datetime, timezone
+from hashlib import sha256
+import json
+from pathlib import Path
+from typing import Any, Callable, Iterable
+
+
+class ContractError(ValueError):
+    pass
+
+
+def _utc() -> str:
+    return datetime.now(timezone.utc).isoformat()
+
+
+def _canonical(value: Any) -> bytes:
+    return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()
+
+
+@dataclass(frozen=True)
+class Artifact:
+    artifact_id: str
+    artifact_type: str
+    content: Any
+    content_hash: str
+    producer_task: str
+    parents: tuple[str, ...] = ()
+    created_at: str = field(default_factory=_utc)
+    verdict: str = "UNVERIFIED"
+
+
+@dataclass
+class Task:
+    task_id: str
+    capability: str
+    depends_on: list[str] = field(default_factory=list)
+    inputs: dict[str, Any] = field(default_factory=dict)
+    output_type: str = "json"
+    acceptance: dict[str, Any] = field(default_factory=dict)
+    fallback_capability: str | None = None
+    status: str = "DRAFT"
+    attempts: int = 0
+    error: str | None = None
+
+
+@dataclass
+class Run:
+    intent_id: str
+    objective: str
+    tasks: dict[str, Task]
+    artifacts: dict[str, Artifact] = field(default_factory=dict)
+    events: list[dict[str, Any]] = field(default_factory=list)
+    verdict: str = "NOT_RUN"
+
+    def event(self, kind: str, **data: Any) -> None:
+        self.events.append({"at": _utc(), "kind": kind, **data})
+
+
+Handler = Callable[[dict[str, Any], dict[str, Artifact]], Any]
+
+
+class IntentRuntime:
+    """Validates, plans, executes and verifies a bounded process graph."""
+
+    def __init__(self, handlers: dict[str, Handler], artifact_store: str | Path | None = None):
+        self.handlers = dict(handlers)
+        self.store = Path(artifact_store) if artifact_store else None
+        if self.store:
+            self.store.mkdir(parents=True, exist_ok=True)
+
+    @staticmethod
+    def from_intent(intent: dict[str, Any]) -> Run:
+        required = ("intent_id", "objective", "required_outputs", "tasks")
+        missing = [key for key in required if key not in intent]
+        if missing:
+            raise ContractError(f"missing intent fields: {', '.join(missing)}")
+        if not isinstance(intent["tasks"], list) or not intent["tasks"]:
+            raise ContractError("tasks must be a non-empty list")
+        tasks: dict[str, Task] = {}
+        for raw in intent["tasks"]:
+            if not isinstance(raw, dict):
+                raise ContractError("each task must be an object")
+            task = Task(
+                task_id=str(raw.get("task_id", "")),
+                capability=str(raw.get("capability", "")),
+                depends_on=list(raw.get("depends_on", [])),
+                inputs=dict(raw.get("inputs", {})),
+                output_type=str(raw.get("output_type", "json")),
+                acceptance=dict(raw.get("acceptance", {})),
+                fallback_capability=raw.get("fallback_capability"),
+            )
+            if not task.task_id or not task.capability:
+                raise ContractError("every task needs task_id and capability")
+            if task.task_id in tasks:
+                raise ContractError(f"duplicate task_id: {task.task_id}")
+            tasks[task.task_id] = task
+        run = Run(str(intent["intent_id"]), str(intent["objective"]), tasks)
+        run.event("INTENT_ACCEPTED", required_outputs=intent["required_outputs"])
+        run.event("PLAN_VALIDATED", topological_order=IntentRuntime.topological_order(tasks))
+        return run
+
+    @staticmethod
+    def topological_order(tasks: dict[str, Task]) -> list[str]:
+        indegree = {key: 0 for key in tasks}
+        children = {key: [] for key in tasks}
+        for task in tasks.values():
+            for parent in task.depends_on:
+                if parent not in tasks:
+                    raise ContractError(f"{task.task_id} depends on unknown task {parent}")
+                if parent == task.task_id:
+                    raise ContractError(f"task cannot depend on itself: {parent}")
+                indegree[task.task_id] += 1
+                children[parent].append(task.task_id)
+        ready = sorted(key for key, degree in indegree.items() if degree == 0)
+        order: list[str] = []
+        while ready:
+            current = ready.pop(0)
+            order.append(current)
+            for child in sorted(children[current]):
+                indegree[child] -= 1
+                if indegree[child] == 0:
+                    ready.append(child)
+                    ready.sort()
+        if len(order) != len(tasks):
+            cyclic = sorted(key for key, degree in indegree.items() if degree)
+            raise ContractError(f"dependency cycle detected: {', '.join(cyclic)}")
+        return order
+
+    def execute(self, run: Run) -> Run:
+        order = self.topological_order(run.tasks)
+        for task_id in order:
+            task = run.tasks[task_id]
+            if any(run.tasks[parent].status != "ACCEPTED" for parent in task.depends_on):
+                task.status = "BLOCKED"
+                run.event("TASK_BLOCKED", task_id=task_id, reason="dependency_not_accepted")
+                continue
+            handler_name = task.capability
+            handler = self.handlers.get(handler_name)
+            if handler is None:
+                task.status, task.error = "FAILED", f"unregistered capability: {handler_name}"
+                run.event("TASK_FAILED", task_id=task_id, error=task.error)
+                continue
+            task.status = "RUNNING"
+            task.attempts += 1
+            run.event("TASK_STARTED", task_id=task_id, capability=handler_name)
+            parents = {parent: run.artifacts[parent] for parent in task.depends_on}
+            try:
+                content = handler(dict(task.inputs), parents)
+                self._verify_task_output(task, content)
+                digest = sha256(_canonical(content)).hexdigest()
+                artifact_id = f"art-{digest[:16]}"
+                artifact = Artifact(
+                    artifact_id=artifact_id,
+                    artifact_type=task.output_type,
+                    content=content,
+                    content_hash=digest,
+                    producer_task=task_id,
+                    parents=tuple(a.artifact_id for a in parents.values()),
+                    verdict="PASS",
+                )
+                run.artifacts[task_id] = artifact
+                self._persist(artifact)
+                task.status = "ACCEPTED"
+                run.event("TASK_ACCEPTED", task_id=task_id, artifact_id=artifact_id, sha256=digest)
+            except Exception as exc:  # failures become traceable state, never silent success
+                task.error = f"{type(exc).__name__}: {exc}"
+                if task.fallback_capability and task.fallback_capability in self.handlers:
+                    fallback = task.fallback_capability
+                    run.event("RECOVERY_SELECTED", task_id=task_id, from_capability=handler_name, to_capability=fallback)
+                    task.status = "RUNNING"
+                    task.attempts += 1
+                    try:
+                        content = self.handlers[fallback](dict(task.inputs), parents)
+                        self._verify_task_output(task, content)
+                        digest = sha256(_canonical(content)).hexdigest()
+                        artifact = Artifact(f"art-{digest[:16]}", task.output_type, content, digest,
+                                            task_id, tuple(a.artifact_id for a in parents.values()), verdict="PASS")
+                        run.artifacts[task_id] = artifact
+                        self._persist(artifact)
+                        task.status, task.error = "ACCEPTED", None
+                        run.event("TASK_RECOVERED", task_id=task_id, capability=fallback, artifact_id=artifact.artifact_id)
+                        continue
+                    except Exception as recovery_error:
+                        task.error += f"; fallback failed: {type(recovery_error).__name__}: {recovery_error}"
+                task.status = "FAILED"
+                run.event("TASK_FAILED", task_id=task_id, error=task.error)
+        run.verdict = "PASS" if all(t.status == "ACCEPTED" for t in run.tasks.values()) else "PARTIAL"
+        run.event("RUN_FINISHED", verdict=run.verdict)
+        return run
+
+    @staticmethod
+    def _verify_task_output(task: Task, content: Any) -> None:
+        rules = task.acceptance
+        if rules.get("type") == "object" and not isinstance(content, dict):
+            raise ContractError("output must be an object")
+        if rules.get("type") == "string" and not isinstance(content, str):
+            raise ContractError("output must be a string")
+        if rules.get("required_keys"):
+            if not isinstance(content, dict):
+                raise ContractError("required_keys needs object output")
+            missing = sorted(set(rules["required_keys"]) - set(content))
+            if missing:
+                raise ContractError(f"output missing required keys: {', '.join(missing)}")
+        if "equals" in rules and content != rules["equals"]:
+            raise ContractError("output does not match required value")
+
+    def _persist(self, artifact: Artifact) -> None:
+        if not self.store:
+            return
+        path = self.store / f"{artifact.artifact_id}.json"
+        payload = asdict(artifact)
+        if path.exists():
+            existing = json.loads(path.read_text(encoding="utf-8"))
+            if existing.get("content_hash") != artifact.content_hash:
+                raise ContractError(f"artifact identity collision: {artifact.artifact_id}")
+            return
+        path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    @staticmethod
+    def report(run: Run) -> dict[str, Any]:
+        return {
+            "intent_id": run.intent_id,
+            "objective": run.objective,
+            "verdict": run.verdict,
+            "tasks": {key: {"status": task.status, "attempts": task.attempts, "error": task.error}
+                      for key, task in run.tasks.items()},
+            "artifacts": {key: asdict(value) for key, value in run.artifacts.items()},
+            "events": run.events,
+        }
+
+
+def builtin_handlers() -> dict[str, Handler]:
+    """Safe reference capabilities; production adapters register real media tools."""
+    def emit(inputs: dict[str, Any], _parents: dict[str, Artifact]) -> Any:
+        if "value" not in inputs:
+            raise ContractError("emit requires inputs.value")
+        return inputs["value"]
+
+    def merge(inputs: dict[str, Any], parents: dict[str, Artifact]) -> Any:
+        result = {key: artifact.content for key, artifact in sorted(parents.items())}
+        result.update(inputs.get("values", {}))
+        return result
+
+    def format_manifest(inputs: dict[str, Any], parents: dict[str, Artifact]) -> Any:
+        return {
+            "title": inputs.get("title", "Untitled"),
+            "sections": [artifact.content for _, artifact in sorted(parents.items())],
+        }
+
+    return {"core.emit": emit, "core.merge": merge, "core.manifest": format_manifest}
+
+
+def run_file(intent_path: str, output_path: str, artifact_store: str = ".genesis-artifacts") -> dict[str, Any]:
+    intent = json.loads(Path(intent_path).read_text(encoding="utf-8"))
+    runtime = IntentRuntime(builtin_handlers(), artifact_store)
+    run = runtime.execute(runtime.from_intent(intent))
+    report = runtime.report(run)
+    Path(output_path).write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return report
+
+
+if __name__ == "__main__":
+    import argparse
+    parser = argparse.ArgumentParser(description="GENESIS bounded Intent -> Artifact runtime")
+    parser.add_argument("intent", help="path to intent JSON")
+    parser.add_argument("--out", default="genesis-run.json", help="execution report path")
+    parser.add_argument("--artifacts", default=".genesis-artifacts", help="immutable artifact directory")
+    args = parser.parse_args()
+    result = run_file(args.intent, args.out, args.artifacts)
+    print(json.dumps({"intent_id": result["intent_id"], "verdict": result["verdict"],
+                      "tasks": result["tasks"], "report": args.out}, ensure_ascii=False, indent=2))
+    raise SystemExit(0 if result["verdict"] == "PASS" else 2)
