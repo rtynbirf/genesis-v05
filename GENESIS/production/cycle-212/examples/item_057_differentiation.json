@@ -1,0 +1,56 @@
+{
+  "conflict_package": {
+    "item_id": "GEN-PROD-056",
+    "project_id": "GENESIS-DIFFERENTIATION-EXAMPLE",
+    "conflict_system_sha256": "example-conflict-hash",
+    "approval_status": "NOT_APPROVED"
+  },
+  "differentiation_inputs": {
+    "distinctive_premise": "A climate mystery told through communal memory",
+    "distinctive_conflict": "Truth versus collective survival",
+    "world_or_setting_signature": "A city whose streets move with the tides",
+    "character_relationship_signature": "Estranged siblings sharing memories",
+    "narrative_form_signature": "Alternating testimony and present action",
+    "emotional_signature": "Grief transformed into collective agency",
+    "visual_or_aesthetic_signature": "Hand-drawn tide maps and shifting architecture",
+    "audience_promise": "A mystery about who owns a shared past",
+    "reference_projects": [
+      {
+        "reference_id": "R1",
+        "title": "Reference One",
+        "creator_or_source": "Source One"
+      }
+    ],
+    "comparison_dimensions": [
+      "premise",
+      "narrative form",
+      "worldbuilding"
+    ],
+    "claimed_differences": [
+      {
+        "dimension": "premise",
+        "work_feature": "Communal memory determines physical geography",
+        "reference_id": "R1",
+        "difference_explanation": "The supplied reference uses individual recollection, not shared civic memory",
+        "confidence": "MEDIUM"
+      }
+    ],
+    "supporting_evidence": [
+      {
+        "claim_dimension": "premise",
+        "evidence_id": "E1",
+        "source": "Comparative analysis paragraph 4",
+        "supports": "The reference describes individual recollection"
+      }
+    ],
+    "known_similarities": [
+      "Both works use a mystery structure"
+    ],
+    "uncertainties": [
+      "The reference set is small"
+    ],
+    "search_scope": "Three named works reviewed by the author"
+  },
+  "author": "WP01",
+  "reviewer": "QA"
+}
