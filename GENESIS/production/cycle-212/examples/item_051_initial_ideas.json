@@ -1,0 +1,27 @@
+{
+  "creative_input": {
+    "item_id": "GEN-PROD-050",
+    "project_id": "GENESIS-IDEATION-EXAMPLE",
+    "handoff_status": "READY_FOR_CREATIVE_REVIEW",
+    "requires_human_creative_approval": true,
+    "creative_brief": "Develop an original short animation.",
+    "creative_objectives": [
+      "Explore courage",
+      "Show the consequences of a choice"
+    ],
+    "creative_constraints": [
+      "Family audience"
+    ],
+    "verified_facts": [],
+    "hypotheses_and_unknowns": [],
+    "disputed_or_rejected_claims": [],
+    "creative_input_sha256": "example-upstream-hash"
+  },
+  "idea_count": 6,
+  "generation_modes": [
+    "character_driven",
+    "world_driven",
+    "conflict_driven"
+  ],
+  "author": "WP01"
+}
