@@ -94,7 +94,7 @@ def classify(brief:dict[str,Any])->DistributionDecision:
     approved=(isinstance(approval,dict) and approval.get("status")=="APPROVED" and isinstance(approval.get("approved_by"),str) and approval["approved_by"].strip() and isinstance(approval.get("approved_at"),str) and approval["approved_at"].strip())
     if approved and status=="READY_FOR_APPROVAL": status="LOCKED"
     elif approved: warnings.append("Утверждение не принято: остаются вопросы или предупреждения.")
-    return DistributionDecision(ITEM_ID,VERSION,status,primary,secondary,model,territories,languages,rights,rationale.strip() if rationale else None,alignment_clean,1.0 if primary and rationale else 0.0,reasons,warnings,follow,True,approval if status=="LOCKED" else None)
+    return DistributionDecision(ITEM_ID,VERSION,status,primary,secondary,model,territories,languages,rights,rationale.strip() if rationale else None,"Канал распространения фиксирует способ доставки произведения аудитории; платформа просмотра и устройство воспроизведения учитываются отдельно по GEN-PROD-005.",alignment_clean,1.0 if primary and rationale else 0.0,reasons,warnings,follow,True,approval if status=="LOCKED" else None)
 
 def main()->int:
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("brief",type=Path);p.add_argument("--output",type=Path);a=p.parse_args()
