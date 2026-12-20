@@ -1,0 +1,34 @@
+{
+  "artifact": "AP/E01-ANIMATIC#V0.5",
+  "gate": "AP/G08-Э01",
+  "date": "2026-12-20",
+  "source_timing": "wp02/out/E01_storyboard.json (15 планов, 330 с, QA 20/20)",
+  "duration_s": 330.0,
+  "size_mb": 45.3,
+  "streams": [
+    {
+      "codec_name": "h264",
+      "width": 1344,
+      "height": 768,
+      "r_frame_rate": "25/1",
+      "bit_rate": 890681
+    },
+    {
+      "codec_name": "aac",
+      "bit_rate": 198284
+    }
+  ],
+  "loudnorm": [
+    "I: -14.0 LUFS",
+    "LRA: 1.2 LU",
+    "Peak: -0.9 dBFS (sample peak; TP-контроль -1.0 dBTP на Н5)"
+  ],
+  "vo_trace": [
+    "VO место 1 (пл. 11) @ 200 с",
+    "VO место 2 (пл. 12) @ 220 с",
+    "детский голос (пл. 13) @ 250 с",
+    "VO место 3 (пл. 15) @ 310 с"
+  ],
+  "clips": 15,
+  "note": "fade-обрамление перенесено на Н5 (машинное ограничение ре-энкода среды); тайминг и нормализация полные"
+}
