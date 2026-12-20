@@ -1,0 +1,31 @@
+{
+  "item_id": "GEN-PROD-064",
+  "title": "Visual potential assessment",
+  "artifacts": [
+    "item_064_visual_potential.py",
+    "ITEM_064_SPEC.md",
+    "test_item_064.py",
+    "examples/item_064_visual_potential.json",
+    "ITEM_064_EVIDENCE.json"
+  ],
+  "contract_test_count": 22,
+  "coverage": [
+    "visual direction contract",
+    "design targets and unique IDs",
+    "visual storytelling scene evidence",
+    "seven visual potential criteria",
+    "human ratings and references",
+    "production constraints",
+    "five art direction readiness checks",
+    "producer approval gate",
+    "low score warning",
+    "deterministic SHA-256"
+  ],
+  "example_data": "synthetic visual direction and evidence references; not actual concept art or art review",
+  "test_execution_status": "PENDING",
+  "limitations": [
+    "No image analysis or concept art generation",
+    "Ratings require art direction review",
+    "No automatic originality determination"
+  ]
+}
