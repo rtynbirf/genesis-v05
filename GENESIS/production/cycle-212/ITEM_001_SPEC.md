@@ -19,7 +19,7 @@ JSON object:
 - `episode_count_policy`: `FIXED | OPEN_ENDED | UNSPECIFIED`
 - `series_id`, `episode_id`, `decision`
 
-The parent series and child episode are separate invocations and separate records. `OPEN_ENDED` explicitly means no fixed episode total has been approved; it is not an error and does not permit the classifier to invent a count.
+The parent series and child episode are separate invocations and separate records. `project_id` is preserved in every output. For a series-level record, the stable `series_id` defaults to its canonical `project_id`; a child episode must carry that same parent ID explicitly. `OPEN_ENDED` explicitly means no fixed episode total has been approved; it is not an error and does not permit the classifier to invent a count.
 
 ## Rules
 1. Preserve an explicitly supplied `work_type`; never silently replace it with a heuristic.
@@ -36,7 +36,7 @@ Typed `Work Type Decision Record`: item/version/status, scope, work type and lab
 
 ## «А ПОЧЕМУ?» vertical-slice mapping
 The repository contains a multi-episode educational animation project: series architecture, an episode map and separate episode records for EP001 and EP002 (with additional episode candidates in the map). The correct unit distinction is therefore:
-- parent: `entity_scope=SERIES`, candidate `work_type=ANIMATED_SERIES`, `episode_count_policy=OPEN_ENDED`;
+- parent: `project_id=apo-chemu`, `entity_scope=SERIES`, candidate `work_type=ANIMATED_SERIES`, `series_id=apo-chemu`, `episode_count_policy=OPEN_ENDED`;
 - child: `entity_scope=EPISODE`, `work_type=SERIES_EPISODE`, `series_id=apo-chemu`, `episode_id=apo-chemu-001` for EP001.
 
 The project documents establish the multi-episode structure, but the inspected decision ledger does not contain a dedicated authorized work-type approval record. Accordingly the example output remains `READY_FOR_APPROVAL`; it is not `LOCKED`, `ACCEPTED`, or a human sign-off.
