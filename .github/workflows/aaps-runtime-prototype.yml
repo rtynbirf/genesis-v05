@@ -1,0 +1,28 @@
+name: AAPS runtime prototype tests
+
+on:
+  push:
+    branches:
+      - aaps/runtime-execution-prototype-20261220
+    paths:
+      - "AAPS/runtime/**"
+      - ".github/workflows/aaps-runtime-prototype.yml"
+  pull_request:
+    paths:
+      - "AAPS/runtime/**"
+      - ".github/workflows/aaps-runtime-prototype.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  runtime-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run runtime contract tests
+        run: python -m unittest AAPS.runtime.test_dag_runner -v
