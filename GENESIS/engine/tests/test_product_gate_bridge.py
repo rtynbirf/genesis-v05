@@ -137,6 +137,12 @@ class ProductGateBridgeTests(unittest.TestCase):
         self.assertEqual(gate4["review"]["status"], "INVALID")
         self.assertEqual(gate4["acceptance_status"], "REVIEW_REQUIRED")
 
+    def test_missing_gate_is_reported_and_blocks_downstream(self):
+        del self.pipeline["products"]["apo-chemu-001"]["gates"]["G2"]
+        report = self.bridge().inspect_product("apo-chemu-001")
+        by_gate = {row["gate"]: row for row in report["gates"]}
+        self.assertEqual(by_gate["G2"]["acceptance_status"], "MISSING_GATE")
+        self.assertEqual(by_gate["G3"]["acceptance_status"], "BLOCKED_UPSTREAM")
     def test_mapping_does_not_invent_catalog_gate_equivalents(self):
         report = self.bridge().inspect_product("apo-chemu-001")
         by_gate = {row["gate"]: row for row in report["gates"]}
