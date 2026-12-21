@@ -1,0 +1,119 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+from __future__ import annotations
+
+import hashlib
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from media_adapters_v07 import BinaryArtifactStore
+from real_video_runtime_worker import (
+    FinalMasterQAWorker,
+    RealVideoEngineWorker,
+    register_real_video_workers,
+)
+
+
+class RealVideoRuntimeWorkerTests(unittest.TestCase):
+    def test_engine_worker_runs_real_stages_and_publishes_master_and_evidence(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "apo"
+            scripts = root / "scripts"
+            scripts.mkdir(parents=True)
+            engine = scripts / "real_video_engine.py"
+            engine.write_text("# engine fixture path", encoding="utf-8")
+            config = scripts / "episode.json"
+            config.write_text(json.dumps({"episode_dir": "ep002"}), encoding="utf-8")
+            store = BinaryArtifactStore(Path(tmp) / "store")
+            master = root / "assets/release/ep002/ep002_master_16x9_v1.mp4"
+            report_path = root / "assets/release/ep002/qc/ep002_master_16x9_v1_verify.json"
+            calls = []
+
+            def fake_run(command, **kwargs):
+                stage = command[command.index("--stage") + 1]
+                calls.append(stage)
+                if stage == "verify":
+                    master.parent.mkdir(parents=True, exist_ok=True)
+                    master.write_bytes(b"real-master-bytes")
+                    report_path.parent.mkdir(parents=True, exist_ok=True)
+                    report_path.write_text(json.dumps({
+                        "status": "PASS",
+                        "video": str(master),
+                        "master_sha256": hashlib.sha256(master.read_bytes()).hexdigest(),
+                        "master_size_bytes": master.stat().st_size,
+                    }), encoding="utf-8")
+                return type("Completed", (), {"returncode": 0, "stderr": "", "stdout": ""})()
+
+            worker = RealVideoEngineWorker(
+                store, engine_script=engine, episode_config=config,
+            )
+            with patch("real_video_runtime_worker.subprocess.run", side_effect=fake_run):
+                outputs = worker({})
+            self.assertEqual(calls, ["art", "assemble", "verify"])
+            self.assertEqual(set(outputs), {"master_video", "engine_qa"})
+            self.assertTrue(store.verify(outputs["master_video"]))
+            self.assertTrue(store.verify(outputs["engine_qa"]))
+
+    def test_final_master_qa_binds_engine_report_to_exact_bytes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            store = BinaryArtifactStore(Path(tmp) / "store")
+            master_source = Path(tmp) / "master.mp4"
+            master_source.write_bytes(b"master-bytes")
+            master = store.put_file(master_source, artifact_type="video/master", producer="test")
+            report_source = Path(tmp) / "qa.json"
+            report_source.write_text(json.dumps({
+                "status": "PASS",
+                "master_sha256": master["sha256"],
+                "master_size_bytes": master["size_bytes"],
+            }), encoding="utf-8")
+            evidence = store.put_file(report_source, artifact_type="qa/report", producer="test")
+            worker = FinalMasterQAWorker(store)
+            with patch("real_video_runtime_worker.verify_media", return_value={"status": "PASS", "failures": []}):
+                result = worker({"master_video": master, "engine_qa": evidence})
+            self.assertEqual(result["media_qa"]["status"], "PASS")
+            self.assertEqual(result["media_qa"]["master_sha256"], master["sha256"])
+
+    def test_final_master_qa_fails_if_report_hash_does_not_match(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            store = BinaryArtifactStore(Path(tmp) / "store")
+            master_source = Path(tmp) / "master.mp4"
+            master_source.write_bytes(b"master-bytes")
+            master = store.put_file(master_source, artifact_type="video/master", producer="test")
+            report_source = Path(tmp) / "qa.json"
+            report_source.write_text(json.dumps({
+                "status": "PASS", "master_sha256": "0" * 64,
+                "master_size_bytes": master["size_bytes"],
+            }), encoding="utf-8")
+            evidence = store.put_file(report_source, artifact_type="qa/report", producer="test")
+            with patch("real_video_runtime_worker.verify_media", return_value={"status": "PASS", "failures": []}):
+                result = FinalMasterQAWorker(store)({"master_video": master, "engine_qa": evidence})
+            self.assertEqual(result["media_qa"]["status"], "FAIL")
+
+    def test_registration_exposes_real_engine_qa_and_package_capabilities(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            engine = root / "real_video_engine.py"
+            config = root / "episode.json"
+            engine.write_text("# engine", encoding="utf-8")
+            config.write_text(json.dumps({"episode_dir": "ep002"}), encoding="utf-8")
+            class Registry:
+                def __init__(self):
+                    self.items = {}
+                def register(self, capability, worker, version):
+                    self.items[capability] = (worker, version)
+            registry = Registry()
+            versions = register_real_video_workers(
+                registry, BinaryArtifactStore(root / "store"),
+                engine_script=engine, episode_config=config,
+            )
+            self.assertEqual(set(versions), {
+                "media.video.real_engine", "media.qa.final_master", "media.video.package",
+            })
+            self.assertEqual(set(registry.items), set(versions))
+
+
+if __name__ == "__main__":
+    unittest.main()
