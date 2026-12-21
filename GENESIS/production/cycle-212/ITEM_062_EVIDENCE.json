@@ -1,0 +1,18 @@
+{
+  "item_id": "GEN-PROD-062",
+  "source_title": "Проверка соответствия аудитории.",
+  "artifacts": [
+    "item_062_audience_fit.py",
+    "ITEM_062_SPEC.md",
+    "test_item_062.py",
+    "examples/item_062_audience_fit.json"
+  ],
+  "test_cases": 17,
+  "execution_status": "PENDING_CI",
+  "acceptance_status": "IMPLEMENTED_NOT_ACCEPTED",
+  "limitations": [
+    "Модуль проверяет записанные доказательства рецензирования, но не проводит исследования аудитории и не чинит провалившиеся концепции.",
+    "Детерминированный компилятор: не выдумывает данные и не подписывает вердикты за людей."
+  ],
+  "next_item": 63
+}
