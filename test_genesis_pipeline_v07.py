@@ -130,9 +130,11 @@ class GenesisPipelineTests(unittest.TestCase):
             )
             self.assertEqual(result["status"], "REJECTED")
             self.assertEqual(result["stage"], "independent_qa")
-            self.assertIn("does not match", result["reason"])
+            self.assertIn("does not attest", result["reason"])
+            self.assertEqual(result["qa"]["artifact_id"], "unrelated-artifact")
             self.assertFalse((root / "release" / "release.json").exists())
             self.assertFalse((root / "release" / "final.mp4").exists())
+            self.assertTrue((root / "release" / "run_manifest.json").exists())
 
 
 if __name__ == "__main__":

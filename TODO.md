@@ -24,10 +24,16 @@
       lineage. Capability `media.qa.structural` выполняет отдельную ffprobe-проверку.
       Сквозной DAG image → video → QA принят в CI; media suites 13/13 PASS.
       Реализация: PR #243 и #247; production pipeline не запускался и не менялся.
-- [ ] **v0.8 — реальное production execution**: адаптер существующего
-      `GENESIS/production/apo-chemu/scripts/real_video_engine.py` к runtime-контрактам;
-      distributed queues/leases и shared-store locking; подтверждённые production
-      T2I/TTS/video providers; независимый визуальный/aesthetic QA и release adapters.
+- [x] **v0.8 — runtime adapter существующего production video engine**:
+      `real_video_runtime_v08.py` регистрирует `production.episode.render_verify`,
+      вызывает существующий `real_video_engine.py` в полном master-режиме, требует
+      машинные доказательства VERIFY (duration, frame/flash, audio, loudness) и
+      только после PASS публикует master + QC report в content-addressed media store.
+      Конфиги и выходы ограничены `project_root`; тесты: `test_real_video_runtime_v08.py`.
+      Адаптер не подменяет production credentials и не запускает публикацию.
+- [ ] **v0.8 follow-up — distributed execution**: durable межпроцессные/межхостовые
+      leases, очереди и shared-store locking; реальный multi-worker deployment,
+      независимый visual/aesthetic QA и release adapters.
 - [ ] **Bridges-композит**: категория мостов (12 mixed / 1 content-copy, см.
       KNOWN_ISSUES №2) — отдельный композит bridges+dedup либо пересмотр Budget
       после измерения полезности и стоимости.

@@ -44,6 +44,11 @@ class WorkerRegistry:
         return self._versions.get(capability, "unregistered")
 
     @property
+    def versions(self) -> dict[str, str]:
+        """Snapshot of capability -> version for reproducible run manifests."""
+        return dict(self._versions)
+
+    @property
     def capabilities(self) -> set[str]:
         return set(self._workers)
 
@@ -319,7 +324,7 @@ class ExecutionEngine:
         for name, rules in rules_by_name.items():
             if not isinstance(rules, dict):
                 raise ValueError(f"acceptance rules for {name} must be an object")
-            allowed = {"type", "required_keys", "equals", "non_empty"}
+            allowed = {"type", "required_keys", "equals", "field_equals", "non_empty"}
             unknown = set(rules) - allowed
             if unknown:
                 raise ValueError(f"unsupported acceptance rules for {name}: {', '.join(sorted(unknown))}")
@@ -342,6 +347,21 @@ class ExecutionEngine:
                     raise ValueError(f"{name} missing keys: {', '.join(sorted(missing))}")
             if "equals" in rules and value != rules["equals"]:
                 raise ValueError(f"{name} does not match required value")
+            if "field_equals" in rules:
+                field_equals = rules["field_equals"]
+                if not isinstance(field_equals, dict) or not all(
+                        isinstance(key, str) for key in field_equals):
+                    raise ValueError(f"{name} field_equals must be an object with string keys")
+                if not isinstance(value, dict):
+                    raise ValueError(f"{name} field_equals needs an object")
+                mismatches = {
+                    key: expected for key, expected in field_equals.items()
+                    if value.get(key) != expected
+                }
+                if mismatches:
+                    raise ValueError(
+                        f"{name} field verdict mismatch: {mismatches!r}"
+                    )
             if rules.get("non_empty") and not value:
                 raise ValueError(f"{name} must not be empty")
 
