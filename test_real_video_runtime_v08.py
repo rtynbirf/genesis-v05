@@ -175,11 +175,14 @@ class RealVideoRuntimeTests(unittest.TestCase):
             root = Path(tmp)
             config = root / "episodes" / "episode.json"
             config.parent.mkdir()
-            config.write_text(json.dumps({"episode_dir": "episode-001"}), encoding="utf-8")
+            config.write_text(json.dumps({"episode_dir": "episode-001", "episode_no": 1}), encoding="utf-8")
+            script = root / "scripts" / "real_video_engine.py"
+            script.parent.mkdir(parents=True)
+            script.write_text("# engine fixture", encoding="utf-8")
             manifest = build_real_video_manifest(
                 intent_id="one-episode", objective="Create a verified cartoon",
-                project_root=root, config_path=config, state_dir=root / "state",
-                release_dir=root / "release",
+                project_root=root, config_path=config, script_path=script,
+                state_dir=root / "state", release_dir=root / "release",
             )
             self.assertEqual(
                 [p["process_id"] for p in manifest["processes"]],
