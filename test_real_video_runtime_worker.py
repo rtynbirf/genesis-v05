@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import py_compile
 from pathlib import Path
 import tempfile
 import unittest
@@ -16,10 +17,27 @@ from real_video_runtime_worker import (
     RealVideoEngineWorker,
     register_real_video_workers,
     register_real_video_processes,
+    make_real_video_intent,
 )
 
 
 class RealVideoRuntimeWorkerTests(unittest.TestCase):
+    def test_engine_script_compiles_under_ci_python(self):
+        engine = Path(__file__).parent / "GENESIS/production/apo-chemu/scripts/real_video_engine.py"
+        with tempfile.TemporaryDirectory() as tmp:
+            py_compile.compile(str(engine), cfile=str(Path(tmp) / "engine.pyc"), doraise=True)
+
+    def test_intent_requires_explicit_screenplay_and_production_approvals(self):
+        intent = make_real_video_intent("episode-1", "Produce a verified cartoon master")
+        self.assertEqual(
+            set(intent["required_approvals"]),
+            {"approved_screenplay", "production_authorization"},
+        )
+        self.assertEqual(
+            intent["acceptance_criteria"]["media_qa"]["field_equals"]["status"],
+            "PASS",
+        )
+
     def test_engine_worker_runs_real_stages_and_publishes_master_and_evidence(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp) / "apo"
