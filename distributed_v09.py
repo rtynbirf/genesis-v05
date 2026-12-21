@@ -53,6 +53,7 @@ CREATE TABLE IF NOT EXISTS tasks (
   max_attempts INTEGER NOT NULL,
   claim_owner  TEXT,
   claim_expires REAL,
+  claim_inputs TEXT,
   last_error   TEXT,
   created_at   REAL NOT NULL,
   updated_at   REAL NOT NULL
@@ -100,6 +101,10 @@ class DistributedStore:
         with closing(_connect(self.db_path)) as conn:
             conn.execute("PRAGMA journal_mode=WAL")
             conn.executescript(_SCHEMA_SQL)
+            # Additive migration for stores created before input snapshots existed.
+            task_columns = {row[1] for row in conn.execute("PRAGMA table_info(tasks)")}
+            if "claim_inputs" not in task_columns:
+                conn.execute("ALTER TABLE tasks ADD COLUMN claim_inputs TEXT")
             created = conn.execute(
                 "SELECT COUNT(*) FROM events WHERE event='STORE_CREATED'"
             ).fetchone()[0]
@@ -224,14 +229,16 @@ class DistributedStore:
         with closing(_connect(self.db_path)) as conn:
             return dict(conn.execute("SELECT name, artifact_id FROM latest"))
 
-    def get_value(self, name: str) -> dict:
+    def get_value(self, name: str, *, artifact_id: str | None = None) -> dict:
+        """Read the latest artifact, or an exact immutable version when supplied."""
         with closing(_connect(self.db_path)) as conn:
-            found = conn.execute(
-                "SELECT artifact_id FROM latest WHERE name=?", (name,)
-            ).fetchone()
-            if found is None:
-                raise KeyError(f"artifact not published: {name}")
-            artifact_id = found[0]
+            if artifact_id is None:
+                found = conn.execute(
+                    "SELECT artifact_id FROM latest WHERE name=?", (name,)
+                ).fetchone()
+                if found is None:
+                    raise KeyError(f"artifact not published: {name}")
+                artifact_id = found[0]
             row = conn.execute(
                 "SELECT name, artifact_id, content_sha256, producer, task_id,"
                 " parent_artifacts, value, record_sha256, created_at"
@@ -304,9 +311,11 @@ class DistributedStore:
                     requires = json.loads(req_json)
                     if any(name not in latest for name in requires):
                         continue
+                    input_artifacts = {name: latest[name] for name in requires}
                     chosen = {
                         "task_id": pid, "capability": cap,
                         "requires": requires, "produces": json.loads(prod_json),
+                        "input_artifacts": input_artifacts,
                     }
                     break
                 if chosen is None:
@@ -314,11 +323,12 @@ class DistributedStore:
                     return None
                 updated = conn.execute(
                     "UPDATE tasks SET status='RUNNING', claim_owner=?,"
-                    " claim_expires=?, attempt=attempt+1, updated_at=?"
+                    " claim_expires=?, claim_inputs=?, attempt=attempt+1, updated_at=?"
                     " WHERE process_id=? AND (status='QUEUED' OR status='RUNNING')"
                     " AND (claim_owner IS ? OR claim_expires IS NULL"
                     "      OR claim_expires < ?)",
-                    (owner, now + ttl_seconds, now, chosen["task_id"], owner, now),
+                    (owner, now + ttl_seconds, canonical(chosen["input_artifacts"]),
+                     now, chosen["task_id"], owner, now),
                 ).rowcount
                 if updated != 1:
                     conn.rollback()
@@ -364,7 +374,8 @@ class DistributedStore:
             try:
                 row = conn.execute(
                     "SELECT status, claim_owner, claim_expires, requires,"
-                    " produces, acceptance FROM tasks WHERE process_id=?",
+                    " produces, acceptance, claim_inputs, attempt, max_attempts"
+                    " FROM tasks WHERE process_id=?",
                     (task_id,),
                 ).fetchone()
                 if row is None:
@@ -378,6 +389,36 @@ class DistributedStore:
                     conn.commit()
                     return False
                 produces = json.loads(row[4])
+                requires = json.loads(row[3])
+                claimed_inputs = json.loads(row[6]) if row[6] else None
+                latest = dict(conn.execute("SELECT name, artifact_id FROM latest"))
+                current_inputs = {name: latest.get(name) for name in requires}
+                if claimed_inputs is None or claimed_inputs != current_inputs:
+                    attempt, max_attempts = row[7], row[8]
+                    if attempt >= max_attempts:
+                        conn.execute(
+                            "UPDATE tasks SET status='FAILED', claim_owner=NULL,"
+                            " claim_expires=NULL, claim_inputs=NULL,"
+                            " last_error='stale input versions at completion', updated_at=?"
+                            " WHERE process_id=? AND claim_owner=? AND status='RUNNING'",
+                            (now, task_id, owner),
+                        )
+                        self._event(conn, "TASK_FAILED_STALE_INPUTS", task_id=task_id,
+                                    owner=owner, claimed_inputs=claimed_inputs,
+                                    current_inputs=current_inputs, attempt=attempt)
+                    else:
+                        conn.execute(
+                            "UPDATE tasks SET status='QUEUED', claim_owner=NULL,"
+                            " claim_expires=NULL, claim_inputs=NULL,"
+                            " last_error='stale input versions at completion', updated_at=?"
+                            " WHERE process_id=? AND claim_owner=? AND status='RUNNING'",
+                            (now, task_id, owner),
+                        )
+                        self._event(conn, "TASK_REQUEUED_STALE_INPUTS", task_id=task_id,
+                                    owner=owner, claimed_inputs=claimed_inputs,
+                                    current_inputs=current_inputs, attempt=attempt)
+                    conn.commit()
+                    return False
                 if not isinstance(outputs, dict) or set(outputs) != set(produces):
                     raise ValueError(
                         "output contract mismatch: expected="
@@ -386,15 +427,11 @@ class DistributedStore:
                 acceptance = json.loads(row[5])
                 rules = {name: acceptance.get(name, {}) for name in produces}
                 ExecutionEngine._verify_output_contract(outputs, rules)
-                requires = json.loads(row[3])
-                latest = dict(conn.execute("SELECT name, artifact_id FROM latest"))
-                parents = {name: latest[name] for name in requires
-                           if name in latest}
                 self._publish_locked(conn, outputs, producer=task_id,
-                                     task_id=task_id, parent_artifacts=parents)
+                                     task_id=task_id, parent_artifacts=claimed_inputs)
                 updated = conn.execute(
                     "UPDATE tasks SET status='DONE', claim_owner=NULL,"
-                    " claim_expires=NULL, last_error=NULL, updated_at=?"
+                    " claim_expires=NULL, claim_inputs=NULL, last_error=NULL, updated_at=?"
                     " WHERE process_id=? AND claim_owner=? AND status='RUNNING'",
                     (now, task_id, owner),
                 ).rowcount
@@ -431,7 +468,7 @@ class DistributedStore:
                 if attempt >= max_attempts:
                     conn.execute(
                         "UPDATE tasks SET status='FAILED', claim_owner=NULL,"
-                        " claim_expires=NULL, last_error=?, updated_at=?"
+                        " claim_expires=NULL, claim_inputs=NULL, last_error=?, updated_at=?"
                         " WHERE process_id=?",
                         (str(error)[:2000], now, task_id),
                     )
@@ -441,7 +478,7 @@ class DistributedStore:
                 else:
                     conn.execute(
                         "UPDATE tasks SET status='QUEUED', claim_owner=NULL,"
-                        " claim_expires=NULL, last_error=?, updated_at=?"
+                        " claim_expires=NULL, claim_inputs=NULL, last_error=?, updated_at=?"
                         " WHERE process_id=?",
                         (str(error)[:2000], now, task_id),
                     )
@@ -462,7 +499,7 @@ class DistributedStore:
             try:
                 updated = conn.execute(
                     "UPDATE tasks SET status='QUEUED', claim_owner=NULL,"
-                    " claim_expires=NULL, updated_at=?"
+                    " claim_expires=NULL, claim_inputs=NULL, updated_at=?"
                     " WHERE process_id=? AND claim_owner=? AND status='RUNNING'",
                     (now, task_id, owner),
                 ).rowcount
@@ -610,13 +647,15 @@ class DistributedWorker:
             return dict(task, result="ABANDONED")
         inputs = {}
         for name in task["requires"]:
-            inputs[name] = self.store.get_value(name)["value"]
+            inputs[name] = self.store.get_value(
+                name, artifact_id=task["input_artifacts"][name]
+            )["value"]
         try:
             outputs = worker(dict(inputs))
             if not isinstance(outputs, dict):
                 raise TypeError("worker must return a dict of named outputs")
             accepted = self.store.complete(task_id, self.owner, outputs)
-            return dict(task, result="COMPLETED" if accepted else "LOST_LEASE")
+            return dict(task, result="COMPLETED" if accepted else "REJECTED")
         except Exception as exc:
             self.store.fail(task_id, self.owner, f"{type(exc).__name__}: {exc}")
             return dict(task, result="FAILED")
