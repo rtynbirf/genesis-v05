@@ -88,5 +88,17 @@ class TechnicalProfileTests(unittest.TestCase):
         )
 
 
+    def test_approval_rejects_malformed_timestamp(self):
+        data = brief(decision={"status": "APPROVED", "approved_by": "producer", "approved_at": "not-a-date"})
+        result = MODULE.compile_profile(data)
+        self.assertEqual(result["status"], "NEEDS_REVIEW")
+        self.assertNotIn("approval", result)
+
+    def test_approval_rejects_timezone_naive_timestamp(self):
+        data = brief(decision={"status": "APPROVED", "approved_by": "producer", "approved_at": "2026-12-19T12:00:00"})
+        result = MODULE.compile_profile(data)
+        self.assertEqual(result["status"], "NEEDS_REVIEW")
+        self.assertNotIn("approval", result)
+
 if __name__ == "__main__":
     unittest.main()
