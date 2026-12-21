@@ -15,14 +15,15 @@
     "GENESIS/production/cycle-212/examples/item_004_project_brief.json"
   ],
   "test_command": "python -m unittest discover -s GENESIS/production/cycle-212 -p 'test_item_004.py' -v",
-  "test_cases": 11,
+  "test_cases": 20,
   "execution_status": "PENDING_CI",
   "acceptance_status": "IMPLEMENTED_NOT_ACCEPTED",
   "limitations": [
     "Fixture is synthetic and is not an age-rating decision for «А ПОЧЕМУ?»",
     "Age suitability does not replace statutory classification or expert child-safety review.",
     "NOT_ASSESSED is treated as missing evidence, never as NONE.",
-    "Human approval remains required."
+    "Evidence references are not independently authenticated by this classifier.",
+    "Reviewer and approver identity are not authenticated; human approval remains required."
   ],
   "next_item": 5
 }
