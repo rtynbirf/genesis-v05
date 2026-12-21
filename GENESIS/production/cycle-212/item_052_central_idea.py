@@ -27,7 +27,7 @@ def compile_central_idea(data):
   premise=req(i.get("premise"),f"{iid}.premise")
   objective=req(i.get("objective_anchor"),f"{iid}.objective_anchor")
   if i.get("development_status")!="UNSELECTED_IDEA_SEED":raise ValueError(f"{iid}: only unselected seeds are accepted")
-  rows.append({"idea_id":iid,"premise":premise,"objective":objective,"tokens":tokens(premise+" "+objective),"research_basis":i.get("research_basis"),"mode":i.get("generation_mode")})
+  rows.append({"idea_id":iid,"premise":premise,"objective":objective,"tokens":tokens(premise+" "+objective),"premise_tokens":tokens(premise),"objective_tokens":tokens(objective),"research_basis":i.get("research_basis"),"mode":i.get("generation_mode")})
  if len({x["idea_id"] for x in rows})!=len(rows):raise ValueError("idea IDs must be unique")
  objectives=sorted({x["objective"] for x in rows})
  candidates=[]
@@ -38,13 +38,13 @@ def compile_central_idea(data):
    common=sorted(row["tokens"] & other["tokens"])
    if common:shared.append({"idea_id":other["idea_id"],"shared_terms":common})
   coverage=len(shared)/max(1,len(rows)-1)
-  objective_coverage=sum(row["objective"]==o for o in objectives)/max(1,len(objectives))
+  objective_alignment=len(row["premise_tokens"] & row["objective_tokens"])/max(1,len(row["objective_tokens"]))
   evidence=1.0 if row["research_basis"] else 0.0
-  score=round(0.55*coverage+0.30*objective_coverage+0.15*evidence,6)
-  candidates.append({"candidate_id":"CENTRAL-"+row["idea_id"],"anchor_idea_id":row["idea_id"],"candidate_statement":row["premise"],"theme_terms":sorted(row["tokens"]),"shared_idea_support":shared,"objective_anchor":row["objective"],"research_basis":row["research_basis"],"score":score,"score_components":{"cross_idea_overlap":round(coverage,6),"objective_coverage":round(objective_coverage,6),"research_anchor":evidence},"limitations":["Lexical overlap is not semantic understanding.","Score is a sorting heuristic, not evidence of artistic quality or originality.","Human author must interpret, revise and approve the central idea."]})
+  score=round(0.55*coverage+0.30*objective_alignment+0.15*evidence,6)
+  candidates.append({"candidate_id":"CENTRAL-"+row["idea_id"],"anchor_idea_id":row["idea_id"],"candidate_statement":row["premise"],"theme_terms":sorted(row["tokens"]),"shared_idea_support":shared,"objective_anchor":row["objective"],"research_basis":row["research_basis"],"score":score,"score_components":{"cross_idea_overlap":round(coverage,6),"objective_alignment_lexical":round(objective_alignment,6),"research_anchor":evidence},"limitations":["Lexical overlap is not semantic understanding; synonyms and implicit alignment may be missed.","The score is a candidate-set triage heuristic, not evidence of artistic quality, originality or audience impact.","Human author must interpret, revise and approve the central idea."]})
  candidates.sort(key=lambda x:(-x["score"],x["candidate_id"]))
  for rank,c in enumerate(candidates,1):c["rank"]=rank
- out={"item_id":"GEN-PROD-052","project_id":pkg.get("project_id"),"input_ideas_sha256":pkg.get("ideas_sha256"),"author":author,"method":"lexical_overlap_objective_coverage_research_anchor_v1","central_idea_candidates":candidates,"recommended_candidate_id":candidates[0]["candidate_id"],"alternatives_preserved":[x["candidate_id"] for x in candidates[1:]],"decision_status":"AUTHOR_REVIEW_REQUIRED","approval_status":"NOT_APPROVED","interpretation":{"central_idea":"A unifying statement or proposition that gives the work thematic coherence; it is not identical to a plot premise or a topic label.","topic":"The subject area addressed by the work.","premise":"The situation or dramatic setup from which the story develops."},"guardrails":["Ranking does not constitute creative approval.","All candidate ideas and alternatives remain traceable to source idea IDs.","No hypothesis or disputed claim is promoted to fact.","The author may reject all candidates and supply a new central idea.","The heuristic must not be described as semantic or artistic judgement."]}
+ out={"item_id":"GEN-PROD-052","project_id":pkg.get("project_id"),"input_ideas_sha256":pkg.get("ideas_sha256"),"author":author,"method":"lexical_overlap_objective_alignment_research_anchor_v2","central_idea_candidates":candidates,"recommended_candidate_id":candidates[0]["candidate_id"],"recommendation_type":"heuristic_triage_only","alternatives_preserved":[x["candidate_id"] for x in candidates[1:]],"decision_status":"AUTHOR_REVIEW_REQUIRED","approval_status":"NOT_APPROVED","interpretation":{"central_idea":"A unifying statement or proposition that gives the work thematic coherence; it is not identical to a plot premise or a topic label.","topic":"The subject area addressed by the work.","premise":"The situation or dramatic setup from which the story develops."},"guardrails":["Ranking is heuristic triage only and does not constitute creative approval or artistic judgement.","All candidate ideas and alternatives remain traceable to source idea IDs.","No hypothesis or disputed claim is promoted to fact.","The author may reject all candidates and supply a new central idea.","The heuristic must not be described as semantic or artistic judgement."]}
  out["central_idea_sha256"]=hashlib.sha256(json.dumps(out,ensure_ascii=False,sort_keys=True,separators=(",",":")).encode()).hexdigest()
  return out
 def main(argv=None):
