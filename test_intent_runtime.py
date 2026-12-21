@@ -8,7 +8,7 @@ from intent_runtime import ContractError, IntentRuntime, builtin_handlers
 
 def intent(tasks):
     return {"intent_id": "test-1", "objective": "exercise runtime",
-            "required_outputs": ["manifest"], "tasks": tasks}
+            "required_outputs": [tasks[-1]["task_id"]], "tasks": tasks}
 
 
 class RuntimeTests(unittest.TestCase):
@@ -31,6 +31,19 @@ class RuntimeTests(unittest.TestCase):
                 {"task_id": "a", "capability": "core.emit", "depends_on": ["b"]},
                 {"task_id": "b", "capability": "core.emit", "depends_on": ["a"]}
             ]))
+
+    def test_required_output_must_reference_a_task(self):
+        bad = intent([{"task_id": "a", "capability": "core.emit"}])
+        bad["required_outputs"] = ["missing"]
+        with self.assertRaisesRegex(ContractError, "required output tasks"):
+            self.runtime.from_intent(bad)
+
+    def test_failed_required_output_prevents_run_pass(self):
+        run = self.runtime.execute(self.runtime.from_intent(intent([
+            {"task_id": "a", "capability": "not.registered"}
+        ])))
+        self.assertEqual(run.verdict, "PARTIAL")
+        self.assertTrue(any(e["kind"] == "OUTPUTS_MISSING" for e in run.events))
 
     def test_unknown_dependency_is_rejected(self):
         with self.assertRaisesRegex(ContractError, "unknown task"):
