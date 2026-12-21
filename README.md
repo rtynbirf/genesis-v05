@@ -90,7 +90,13 @@ python3 -m unittest -v test_one_run_real_media_v07    # реальный про�
 - T2I использует существующий `z-ai image` CLI; TTS и video подключаются только при явной конфигурации команды.
 - `media.qa.structural` — отдельная capability, использующая ffprobe для проверки потоков, длительности и размеров кадра. Это структурный QC, не эстетическая или редакторская приёмка.
 
-Проверенный CI fixture-граф: image → video → ffprobe QA. Он доказывает интеграцию контрактов и runtime, но не наличие production credentials/CLI или готовность реального выпуска. Адаптер существующего `real_video_engine.py`, distributed queues/leases, независимый visual QA и release automation остаются следующими инженерными задачами.
+Проверенный CI-граф image → video → ffprobe QA доказывает контрактную интеграцию, но не наличие production credentials/CLI.
+
+`real_video_runtime_v08.py` подключает существующий `real_video_engine.py` как три Runtime workers: реальный рендер, независимая проверка exact master и упаковка только после QA PASS. Worker запускает ART → ASSEMBLE → VERIFY раздельно; report привязан к master по SHA-256 и размеру. Пакетный CLI также требует sidecar независимой QA и сверяет хеш до/после упаковки.
+
+`genesis_pipeline_v07.py` остаётся единственным владельцем Final Artifact Gate и канонического Run Manifest. `build_real_video_manifest()` строит один DAG из Intent → render → independent QA → package; `run_real_video_production()` исполняет его через тот же runtime и оставляет manifest даже при BLOCKED. Требуются явные evidence `approved_screenplay` и `production_authorization`.
+
+CI включает отдельный тестовый прогон на настоящих ffmpeg/ffprobe. Он создаёт синтетический бинарный клип и не является готовым мультфильмом или производственным запуском «А ПОЧЕМУ?».
 
 ## Final Artifact Gate и Run Manifest v0.7.1
 
@@ -101,7 +107,7 @@ python3 -m unittest -v test_one_run_real_media_v07    # реальный про�
 - **Reproducible Run Manifest** (`run_manifest.json`, схема `GENESIS-RUN-MANIFEST-1`): каждый терминальный запуск — `RELEASE_CANDIDATE`, `REJECTED`, `FAILED` или `BLOCKED` — оставляет манифест с исходным Intent, снимком процессной онтологии, хешем DAG, версиями всех workers, конфигурацией провайдеров, хешами входных артефактов, статусами и fingerprints задач, графом артефактов, QA-свидетельством и итоговым вердиктом. `manifest_sha256` считается только по детерминированному ядру: повторный запуск с теми же входами даёт тот же digest, а run-scoped provenance (run_id, журнал, время) остаётся различным и объяснимым.
 - **GENESIS One Run на реальных медиа:** `test_one_run_real_media_v07.py` исполняет полный путь Intent → DAG → Runtime → ffmpeg-кодек (x264/AAC) → независимый ffprobe QA → Final Artifact. Тест-провайдеров в этом прогоне нет: кодирование и проверка выполняются реальными инструментами. Производственные материалы «А ПОЧЕМУ?» не затрагиваются (действует РШ-027).
 
-Границы остаются честными: структурный ffprobe-QC — это не эстетическая приёмка; визуальный независимый QA, адаптер `real_video_engine.py` к runtime и распределённые очереди ещё впереди.
+Границы остаются честными: независимая QA сейчас подтверждает целостность exact master и структурные свойства через ffprobe; это не независимая эстетическая или смысловая редакторская приёмка. Реальный production run всё ещё требует разрешённого сценария, двух approval-evidence и среды с production CLI/credentials. Distributed queues/leases и отдельный независимый visual/aesthetic QA остаются следующими задачами.
 
 ## Основа
 - `engine_v0_2.py` — скопирован без изменений из пакета genesis_limits v0.4
