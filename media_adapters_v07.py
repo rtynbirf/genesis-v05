@@ -268,6 +268,9 @@ class StructuralMediaQAWorker:
         )
         report["artifact_id"] = descriptor["artifact_id"]
         report["artifact_type"] = descriptor.get("artifact_type")
+        # The registered QA evidence identifies the file by content hash.
+        # Absolute paths are run-scoped and would break reproducible manifests.
+        report.pop("path", None)
         return {"media_qa": report}
 
 
