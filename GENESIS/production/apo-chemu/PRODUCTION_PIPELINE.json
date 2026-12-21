@@ -1,7 +1,7 @@
 {
   "schema": "genesis-production-pipeline",
   "version": "1.9",
-  "updated": "2026-12-20",
+  "updated": "2026-12-21",
   "channel": "А ПОЧЕМУ?",
   "tz": "PRODUCTION_TZ_ADDENDUM_v1_1.md",
   "roadmap": "ROADMAP_v1.1.md",
@@ -409,11 +409,11 @@
   },
   "progress_snapshot": {
     "source": "products[*].gates",
-    "total_gates": 24,
+    "total_gates": 32,
     "passed": 20,
     "blocked": 0,
-    "not_started": 4,
-    "gate_coverage_pct": 83.33,
+    "not_started": 12,
+    "gate_coverage_pct": 62.5,
     "released_episodes": 2,
     "calculated_from_statuses": true,
     "meaning": "gate coverage only; not percentage of completed video or release readiness",
