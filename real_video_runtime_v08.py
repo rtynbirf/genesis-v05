@@ -352,6 +352,8 @@ def build_real_video_manifest(
     release_dir: str | Path,
     approval_evidence: Sequence[str] = (),
     ffprobe: str = "ffprobe",
+    python: str = sys.executable,
+    timeout_seconds: int = 14400,
 ) -> dict:
     """Build the existing v0.7 pipeline manifest for one governed real episode run."""
     root = Path(project_root).resolve()
@@ -422,9 +424,9 @@ def build_real_video_manifest(
             "production_engine": {
                 "script_sha256": _sha256(script),
                 "episode_config_sha256": _sha256(config),
-                "python": sys.executable,
+                "python": python,
                 "mode": "master",
-                "timeout_seconds": 14400,
+                "timeout_seconds": timeout_seconds,
                 "episode_no": episode_contract.get("episode_no", 2),
                 "master_filename": episode_contract.get(
                     "master_filename",
@@ -467,6 +469,7 @@ def run_real_video_production(
         config_path=config_path, script_path=script_path,
         state_dir=state_dir, release_dir=release_dir,
         approval_evidence=approval_evidence, ffprobe=ffprobe,
+        python=python,
     )
     store = BinaryArtifactStore(manifest["paths"]["binary_store"])
     overrides = production_worker_overrides(
