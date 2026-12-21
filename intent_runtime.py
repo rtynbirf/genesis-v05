@@ -3,6 +3,11 @@
 This module deliberately executes only explicitly registered capabilities. It never
 turns model-produced strings into shell commands or imports arbitrary Python.
 Python 3.10+, standard library only.
+
+Durable features (kernel spine toward production):
+- append-only JSONL execution journal with fsync
+- resume from verified ACCEPTED artifacts (skip re-execution)
+- content-addressed artifact store with collision detection
 """
 from __future__ import annotations
 
@@ -11,7 +16,7 @@ from datetime import datetime, timezone
 from hashlib import sha256
 import json
 from pathlib import Path
-from typing import Any, Callable, Iterable
+from typing import Any, Callable
 
 
 class ContractError(ValueError):
@@ -72,11 +77,32 @@ Handler = Callable[[dict[str, Any], dict[str, Artifact]], Any]
 class IntentRuntime:
     """Validates, plans, executes and verifies a bounded process graph."""
 
-    def __init__(self, handlers: dict[str, Handler], artifact_store: str | Path | None = None):
+    def __init__(
+        self,
+        handlers: dict[str, Handler],
+        artifact_store: str | Path | None = None,
+        journal_path: str | Path | None = None,
+    ):
         self.handlers = dict(handlers)
         self.store = Path(artifact_store) if artifact_store else None
         if self.store:
             self.store.mkdir(parents=True, exist_ok=True)
+        self.journal_path = Path(journal_path) if journal_path else None
+        if self.journal_path:
+            self.journal_path.parent.mkdir(parents=True, exist_ok=True)
+
+    def _journal(self, record: dict[str, Any]) -> None:
+        if not self.journal_path:
+            return
+        line = json.dumps(record, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+        with self.journal_path.open("a", encoding="utf-8") as handle:
+            handle.write(line + "\n")
+            handle.flush()
+            try:
+                import os
+                os.fsync(handle.fileno())
+            except OSError:
+                pass
 
     @staticmethod
     def from_intent(intent: dict[str, Any]) -> Run:
@@ -138,23 +164,75 @@ class IntentRuntime:
                     ready.append(child)
                     ready.sort()
         if len(order) != len(tasks):
-            cyclic = sorted(key for key, degree in indegree.items() if degree)
+            cyclic = sorted(key for key, degree in indegree.items() if degree):
             raise ContractError(f"dependency cycle detected: {', '.join(cyclic)}")
         return order
 
-    def execute(self, run: Run) -> Run:
+    def load_accepted_from_store(self, run: Run) -> int:
+        if not self.store or not self.store.exists():
+            return 0
+        restored = 0
+        index_path = self.store / "task_index.json"
+        if not index_path.exists():
+            return 0
+        try:
+            index = json.loads(index_path.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, OSError):
+            return 0
+        if not isinstance(index, dict):
+            return 0
+        for task_id, artifact_id in index.items():
+            if task_id not in run.tasks:
+                continue
+            path = self.store / f"{artifact_id}.json"
+            if not path.exists():
+                continue
+            try:
+                payload = json.loads(path.read_text(encoding="utf-8"))
+            except (json.JSONDecodeError, OSError):
+                continue
+            if payload.get("content_hash") != sha256(_canonical(payload.get("content"))).hexdigest():
+                continue
+            if payload.get("producer_task") != task_id:
+                continue
+            artifact = Artifact(
+                artifact_id=str(payload["artifact_id"]),
+                artifact_type=str(payload.get("artifact_type", "json")),
+                content=payload.get("content"),
+                content_hash=str(payload["content_hash"]),
+                producer_task=task_id,
+                parents=tuple(payload.get("parents", ())),
+                created_at=str(payload.get("created_at", _utc())),
+                verdict=str(payload.get("verdict", "PASS")),
+            )
+            run.artifacts[task_id] = artifact
+            run.tasks[task_id].status = "ACCEPTED"
+            restored += 1
+            run.event("TASK_RESUMED", task_id=task_id, artifact_id=artifact.artifact_id)
+            self._journal({"kind": "TASK_RESUMED", "task_id": task_id, "artifact_id": artifact.artifact_id, "at": _utc()})
+        return restored
+
+    def execute(self, run: Run, resume: bool = True) -> Run:
+        if resume:
+            self.load_accepted_from_store(run)
         order = self.topological_order(run.tasks)
+        self._journal({"kind": "RUN_STARTED", "intent_id": run.intent_id, "order": order, "at": _utc()})
         for task_id in order:
             task = run.tasks[task_id]
+            if task.status == "ACCEPTED" and task_id in run.artifacts:
+                run.event("TASK_SKIPPED_RESUME", task_id=task_id)
+                continue
             if any(run.tasks[parent].status != "ACCEPTED" for parent in task.depends_on):
                 task.status = "BLOCKED"
                 run.event("TASK_BLOCKED", task_id=task_id, reason="dependency_not_accepted")
+                self._journal({"kind": "TASK_BLOCKED", "task_id": task_id, "at": _utc()})
                 continue
             handler_name = task.capability
             handler = self.handlers.get(handler_name)
             if handler is None:
                 task.status, task.error = "FAILED", f"unregistered capability: {handler_name}"
                 run.event("TASK_FAILED", task_id=task_id, error=task.error)
+                self._journal({"kind": "TASK_FAILED", "task_id": task_id, "error": task.error, "at": _utc()})
                 continue
             task.status = "RUNNING"
             task.attempts += 1
@@ -175,10 +253,11 @@ class IntentRuntime:
                     verdict="PASS",
                 )
                 run.artifacts[task_id] = artifact
-                self._persist(artifact)
+                self._persist(artifact, task_id)
                 task.status = "ACCEPTED"
                 run.event("TASK_ACCEPTED", task_id=task_id, artifact_id=artifact_id, sha256=digest)
-            except Exception as exc:  # failures become traceable state, never silent success
+                self._journal({"kind": "TASK_ACCEPTED", "task_id": task_id, "artifact_id": artifact_id, "sha256": digest, "at": _utc()})
+            except Exception as exc:
                 task.error = f"{type(exc).__name__}: {exc}"
                 if task.fallback_capability and task.fallback_capability in self.handlers:
                     fallback = task.fallback_capability
@@ -189,23 +268,33 @@ class IntentRuntime:
                         content = self.handlers[fallback](dict(task.inputs), parents)
                         self._verify_task_output(task, content)
                         digest = sha256(_canonical(content)).hexdigest()
-                        artifact = Artifact(f"art-{digest[:16]}", task.output_type, content, digest,
-                                            task_id, tuple(a.artifact_id for a in parents.values()), verdict="PASS")
+                        artifact = Artifact(
+                            f"art-{digest[:16]}", task.output_type, content, digest,
+                            task_id, tuple(a.artifact_id for a in parents.values()), verdict="PASS",
+                        )
                         run.artifacts[task_id] = artifact
-                        self._persist(artifact)
+                        self._persist(artifact, task_id)
                         task.status, task.error = "ACCEPTED", None
                         run.event("TASK_RECOVERED", task_id=task_id, capability=fallback, artifact_id=artifact.artifact_id)
+                        self._journal({"kind": "TASK_RECOVERED", "task_id": task_id, "artifact_id": artifact.artifact_id, "at": _utc()})
                         continue
                     except Exception as recovery_error:
                         task.error += f"; fallback failed: {type(recovery_error).__name__}: {recovery_error}"
                 task.status = "FAILED"
                 run.event("TASK_FAILED", task_id=task_id, error=task.error)
-        missing_outputs = [key for key in run.required_outputs
-                           if key not in run.artifacts or run.tasks[key].status != "ACCEPTED"]
+                self._journal({"kind": "TASK_FAILED", "task_id": task_id, "error": task.error, "at": _utc()})
+        missing_outputs = [
+            key for key in run.required_outputs
+            if key not in run.artifacts or run.tasks[key].status != "ACCEPTED"
+        ]
         run.verdict = "PASS" if not missing_outputs else "PARTIAL"
-        run.event("OUTPUTS_VERIFIED" if not missing_outputs else "OUTPUTS_MISSING",
-                  required_outputs=list(run.required_outputs), missing=missing_outputs)
+        run.event(
+            "OUTPUTS_VERIFIED" if not missing_outputs else "OUTPUTS_MISSING",
+            required_outputs=list(run.required_outputs),
+            missing=missing_outputs,
+        )
         run.event("RUN_FINISHED", verdict=run.verdict)
+        self._journal({"kind": "RUN_FINISHED", "intent_id": run.intent_id, "verdict": run.verdict, "at": _utc()})
         return run
 
     @staticmethod
@@ -224,7 +313,7 @@ class IntentRuntime:
         if "equals" in rules and content != rules["equals"]:
             raise ContractError("output does not match required value")
 
-    def _persist(self, artifact: Artifact) -> None:
+    def _persist(self, artifact: Artifact, task_id: str) -> None:
         if not self.store:
             return
         path = self.store / f"{artifact.artifact_id}.json"
@@ -233,8 +322,21 @@ class IntentRuntime:
             existing = json.loads(path.read_text(encoding="utf-8"))
             if existing.get("content_hash") != artifact.content_hash:
                 raise ContractError(f"artifact identity collision: {artifact.artifact_id}")
-            return
-        path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        else:
+            path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        index_path = self.store / "task_index.json"
+        index: dict[str, str] = {}
+        if index_path.exists():
+            try:
+                loaded = json.loads(index_path.read_text(encoding="utf-8"))
+                if isinstance(loaded, dict):
+                    index = {str(k): str(v) for k, v in loaded.items()}
+            except (json.JSONDecodeError, OSError):
+                index = {}
+        index[task_id] = artifact.artifact_id
+        tmp = index_path.with_suffix(".tmp")
+        tmp.write_text(json.dumps(index, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        tmp.replace(index_path)
 
     @staticmethod
     def report(run: Run) -> dict[str, Any]:
@@ -243,15 +345,16 @@ class IntentRuntime:
             "objective": run.objective,
             "verdict": run.verdict,
             "required_outputs": list(run.required_outputs),
-            "tasks": {key: {"status": task.status, "attempts": task.attempts, "error": task.error}
-                      for key, task in run.tasks.items()},
+            "tasks": {
+                key: {"status": task.status, "attempts": task.attempts, "error": task.error}
+                for key, task in run.tasks.items()
+            },
             "artifacts": {key: asdict(value) for key, value in run.artifacts.items()},
             "events": run.events,
         }
 
 
 def builtin_handlers() -> dict[str, Handler]:
-    """Safe reference capabilities; production adapters register real media tools."""
     def emit(inputs: dict[str, Any], _parents: dict[str, Artifact]) -> Any:
         if "value" not in inputs:
             raise ContractError("emit requires inputs.value")
@@ -271,10 +374,15 @@ def builtin_handlers() -> dict[str, Handler]:
     return {"core.emit": emit, "core.merge": merge, "core.manifest": format_manifest}
 
 
-def run_file(intent_path: str, output_path: str, artifact_store: str = ".genesis-artifacts") -> dict[str, Any]:
+def run_file(
+    intent_path: str,
+    output_path: str,
+    artifact_store: str = ".genesis-artifacts",
+    journal_path: str = ".genesis-artifacts/journal.jsonl",
+) -> dict[str, Any]:
     intent = json.loads(Path(intent_path).read_text(encoding="utf-8"))
-    runtime = IntentRuntime(builtin_handlers(), artifact_store)
-    run = runtime.execute(runtime.from_intent(intent))
+    runtime = IntentRuntime(builtin_handlers(), artifact_store, journal_path)
+    run = runtime.execute(runtime.from_intent(intent), resume=True)
     report = runtime.report(run)
     Path(output_path).write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return report
@@ -286,8 +394,13 @@ if __name__ == "__main__":
     parser.add_argument("intent", help="path to intent JSON")
     parser.add_argument("--out", default="genesis-run.json", help="execution report path")
     parser.add_argument("--artifacts", default=".genesis-artifacts", help="immutable artifact directory")
+    parser.add_argument("--journal", default=".genesis-artifacts/journal.jsonl", help="append-only journal path")
     args = parser.parse_args()
-    result = run_file(args.intent, args.out, args.artifacts)
-    print(json.dumps({"intent_id": result["intent_id"], "verdict": result["verdict"],
-                      "tasks": result["tasks"], "report": args.out}, ensure_ascii=False, indent=2))
+    result = run_file(args.intent, args.out, args.artifacts, args.journal)
+    print(json.dumps({
+        "intent_id": result["intent_id"],
+        "verdict": result["verdict"],
+        "tasks": result["tasks"],
+        "report": args.out,
+    }, ensure_ascii=False, indent=2))
     raise SystemExit(0 if result["verdict"] == "PASS" else 2)
