@@ -27,6 +27,9 @@ class DistributionTests(unittest.TestCase):
   b={"distribution":{**BASE["distribution"],"decision":{"status":"APPROVED","approved_by":"producer","approved_at":"2026-12-19T00:00:00Z"}}}
   self.assertEqual(M.classify(b).status,"LOCKED")
  def test_playback_platform_is_distinct(self):
+  self.assertEqual(M.ITEM_ID,"GEN-PROD-006")
+  self.assertNotEqual(M.ITEM_ID,"GEN-PROD-005")
+  self.assertIn("primary_channel",BASE["distribution"])
   self.assertIn("GEN-PROD-005",M.classify(BASE).distinction_from_viewing_platform)
 
  def test_approval_rejects_malformed_timestamp(self):

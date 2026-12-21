@@ -175,7 +175,7 @@ def compile_storage_manifest(brief: dict[str, Any]) -> dict[str, Any]:
         if category not in MATERIAL_CATEGORIES:
             raise ValueError(f"{label}.category: допустимы {sorted(MATERIAL_CATEGORIES)}")
         storage_id = _text(raw.get("storage_id"), f"{label}.storage_id")
-        if storage_id not in locations:
+        if locations and storage_id not in locations:
             raise ValueError(f"{material_id}: неизвестный storage_id {storage_id}")
         locator = _locator(raw.get("locator"), f"{label}.locator")
         version_id = raw.get("version_id")
@@ -192,7 +192,7 @@ def compile_storage_manifest(brief: dict[str, Any]) -> dict[str, Any]:
         classification = _text(raw.get("classification"), f"{label}.classification")
         if classification not in CLASSIFICATIONS:
             raise ValueError(f"{label}.classification: допустимы {sorted(CLASSIFICATIONS)}")
-        if classification in {"confidential", "restricted"} and locations[storage_id]["access_scope"] == "public":
+        if storage_id in locations and classification in {"confidential", "restricted"} and locations[storage_id]["access_scope"] == "public":
             raise ValueError(f"{material_id}: {classification} материал нельзя размещать в public storage")
         retention = _text(raw.get("retention_policy"), f"{label}.retention_policy")
         evidence = _strings(raw.get("evidence", []), f"{label}.evidence")

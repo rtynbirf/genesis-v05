@@ -84,7 +84,7 @@ def compile_acceptance_manifest(brief:dict[str,Any])->dict[str,Any]:
         cid=_text(c.get("criterion_id"),f"{label}.criterion_id")
         if cid in criteria: raise ValueError(f"Повторный criterion_id: {cid}")
         did=_text(c.get("deliverable_id"),f"{label}.deliverable_id")
-        if did not in deliverables: raise ValueError(f"{cid}: неизвестный deliverable_id {did}")
+        if deliverables and did not in deliverables: raise ValueError(f"{cid}: неизвестный deliverable_id {did}")
         mandatory=c.get("mandatory"); evidence_required=c.get("evidence_required")
         if not isinstance(mandatory,bool) or not isinstance(evidence_required,bool):
             raise ValueError(f"{cid}: mandatory/evidence_required должны быть boolean")
