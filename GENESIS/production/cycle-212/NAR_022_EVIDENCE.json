@@ -1,0 +1,20 @@
+{
+  "module_id": "NAR-022",
+  "source_title": "Narrative Intelligence & Story Architecture (исполнимый модуль реестра)",
+  "research_ref": "AAPS/research/NAR-022_narrative_intelligence_story_architecture.md",
+  "artifacts": [
+    "nar_022_narrative_event_graph.py",
+    "NAR_022_SPEC.md",
+    "test_nar_022.py",
+    "examples/nar_022_narrative_event_graph.json"
+  ],
+  "test_cases": 19,
+  "execution_status": "PENDING_CI",
+  "acceptance_status": "IMPLEMENTED_NOT_ACCEPTED",
+  "limitations": [
+    "Compiles and validates; never invents story content",
+    "Causal links require evidence; ordering graph must be acyclic",
+    "Human approval required before the ledger is canonical"
+  ],
+  "next_item": "GEN-PROD-070 (consumer of the approved concept package)"
+}

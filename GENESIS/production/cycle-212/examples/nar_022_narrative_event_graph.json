@@ -1,0 +1,108 @@
+{
+ "project_id": "P-61",
+ "concept_ref": {
+  "concept_id": "P-61-CONCEPT-V1",
+  "concept_package_ref": "70175e478f75f3e6000000000000000000000000000000000000000000000000"
+ },
+ "version": "1.0",
+ "compiled_by": "Narrative Editor",
+ "compiled_on": "2026-12-22",
+ "entities": [
+  {
+   "entity_id": "ANT",
+   "entity_type": "character",
+   "name": "Муравей"
+  },
+  {
+   "entity_id": "PEBBLE",
+   "entity_type": "object",
+   "name": "Камешек"
+  },
+  {
+   "entity_id": "MEADOW",
+   "entity_type": "place",
+   "name": "Поляна"
+  }
+ ],
+ "events": [
+  {
+   "event_id": "E1",
+   "event_type": "event",
+   "description": "Муравей находит первый камешек",
+   "precondition_states": [
+    "MEADOW:утро"
+   ],
+   "action": "ANT замечает PEBBLE",
+   "postcondition_states": [
+    "PEBBLE:замечен"
+   ],
+   "participants": [
+    "ANT",
+    "PEBBLE"
+   ],
+   "evidence_refs": [
+    "BEAT-001"
+   ]
+  },
+  {
+   "event_id": "E2",
+   "event_type": "action",
+   "description": "Муравей несёт камешек к гнезду",
+   "precondition_states": [
+    "PEBBLE:замечен"
+   ],
+   "action": "ANT поднимает и переносит PEBBLE",
+   "postcondition_states": [
+    "PEBBLE:у гнезда"
+   ],
+   "participants": [
+    "ANT",
+    "PEBBLE"
+   ],
+   "evidence_refs": [
+    "BEAT-002"
+   ]
+  },
+  {
+   "event_id": "E3",
+   "event_type": "consequence",
+   "description": "Второй камешек выстраивается в парность",
+   "precondition_states": [
+    "PEBBLE:у гнезда"
+   ],
+   "action": "PEBBLE-2 занимает парную позицию",
+   "postcondition_states": [
+    "PATTERN:парность видна"
+   ],
+   "participants": [
+    "PEBBLE"
+   ],
+   "evidence_refs": [
+    "BEAT-003"
+   ]
+  }
+ ],
+ "links": [
+  {
+   "link_id": "L1",
+   "source": "E1",
+   "target": "E2",
+   "relation": "causes",
+   "evidence_refs": [
+    "CAUSAL-01"
+   ]
+  },
+  {
+   "link_id": "L2",
+   "source": "E2",
+   "target": "E3",
+   "relation": "causes",
+   "evidence_refs": [
+    "CAUSAL-02"
+   ]
+  }
+ ],
+ "human_review": {
+  "status": "not_reviewed"
+ }
+}
