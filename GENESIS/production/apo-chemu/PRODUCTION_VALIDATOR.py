@@ -179,7 +179,7 @@ for f in ("episodes/apo-chemu-001.json", "episodes/apo-chemu-002.json", "episode
 add("V10 JSON-реестры эпизодов", "FAIL" if json_err else "PASS",
     "; ".join(json_err) if json_err else f"{len(json_ok)}/3 парсятся")
 
-# V11 — сверка дорожной карты с фактическими статусами pipeline (3 эпизода × 8 ворот)
+# V11 — сверка дорожной карты с фактическими статусами pipeline (8 ворот на каждый зарегистрированный эпизод)
 try:
     pipeline = json.loads(read(BASE / "PRODUCTION_PIPELINE.json"))
     products = pipeline.get("products", {})
@@ -197,18 +197,25 @@ try:
                 gate_bad.append(f"{pid}/{gate}={status!r}")
     pct = (100.0 * gate_pass / gate_total) if gate_total else 0.0
     roadmap = read(BASE / "ROADMAP_v1.1.md")
-    pct_match = re.search(r"([0-9]+(?:[.,][0-9]+)?)% gate coverage", roadmap)
-    count_match = re.search(r"Машиночитаемая запись[^\\n]*?([0-9]+)/([0-9]+) PASS", roadmap)
+    # Use the latest explicitly dated machine-readable snapshot; earlier
+    # 20/24 figures remain valid historical records after EP004 registration.
+    marker = "## Текущий срез pipeline v1.9"
+    current_snapshot = roadmap.rsplit(marker, 1)[-1] if marker in roadmap else ""
+    pct_match = re.search(r"([0-9]+(?:[.,][0-9]+)?)% gate coverage", current_snapshot)
+    count_match = re.search(r"Машиночитаемая запись[^\n]*?([0-9]+)/([0-9]+) PASS", current_snapshot)
     declared_pct = float(pct_match.group(1).replace(",", ".")) if pct_match else None
     declared_counts = (int(count_match.group(1)), int(count_match.group(2))) if count_match else None
-    ok = (len(products) == 3 and gate_total == 24 and not gate_bad
+    expected_total = len(products) * 8
+    ok = (len(products) > 0 and gate_total == expected_total and not gate_bad
           and declared_pct is not None and abs(declared_pct - pct) < 0.01
           and declared_counts == (gate_pass, gate_total)
           and pipeline.get("progress_snapshot", {}).get("passed") == gate_pass
           and pipeline.get("progress_snapshot", {}).get("total_gates") == gate_total
-          and abs(float(pipeline.get("progress_snapshot", {}).get("gate_coverage_pct", -999)) - pct) < 0.01)
+          and pipeline.get("progress_snapshot", {}).get("not_started") == gate_total - gate_pass
+          and abs(float(pipeline.get("progress_snapshot", {}).get("gate_coverage_pct", -999)) - pct) < 0.01
+          and pipeline.get("project_status") == "PAUSED")
     add("V11 дорожная карта ↔ pipeline", "PASS" if ok else "FAIL",
-        f"pipeline {gate_pass}/{gate_total} ({pct:.1f}%); roadmap {declared_counts}/{declared_pct}; invalid: {gate_bad}")
+        f"pipeline {gate_pass}/{gate_total} ({pct:.1f}%); roadmap {declared_counts}/{declared_pct}; products: {len(products)}; invalid: {gate_bad}")
 except Exception as e:
     add("V11 дорожная карта ↔ pipeline", "FAIL", f"ошибка сверки: {e}")
 
