@@ -11,7 +11,10 @@ class PurposeTests(unittest.TestCase):
            "success_criteria_evidence":["Ask viewer to name stages after viewing; record correct responses."]}
         b.update(kw); return M.classify(b)
 
-    def test_complete_brief_ready(self): self.assertEqual(self.good().status,"READY_FOR_APPROVAL")
+    def test_complete_brief_ready(self):
+        result = self.good()
+        self.assertEqual(result.status,"READY_FOR_APPROVAL")
+        self.assertEqual(len(result.success_criteria_evidence),len(result.success_criteria))
     def test_missing_primary_needs_input(self): self.assertEqual(self.good(primary_purpose=None).status,"NEEDS_INPUT")
     def test_unknown_primary_rejected(self):
         with self.assertRaises(ValueError): self.good(primary_purpose="VIRALITY")
@@ -50,6 +53,7 @@ class PurposeTests(unittest.TestCase):
     def test_incomplete_approval_does_not_lock(self):
         b={"primary_purpose":"EDUCATION","purpose_statement":"Explain growth.",
            "intended_audience_change":"Understand stages.","success_criteria":["Name stages."],
+           "success_criteria_evidence":["Ask viewer to name the stages and record responses."],
            "decision":{"status":"APPROVED","approved_by":" ","approved_at":" "}}
         self.assertEqual(M.classify(b).status,"READY_FOR_APPROVAL")
     def test_many_secondary_purposes_are_not_arbitrarily_rejected(self):
