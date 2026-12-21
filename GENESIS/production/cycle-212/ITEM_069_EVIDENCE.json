@@ -1,0 +1,19 @@
+{
+  "item_id": "GEN-PROD-069",
+  "source_title": "Утверждение концепции.",
+  "artifacts": [
+    "item_069_concept_approval.py",
+    "ITEM_069_SPEC.md",
+    "test_item_069.py",
+    "examples/item_069_concept_approval.json"
+  ],
+  "test_cases": 19,
+  "execution_status": "PENDING_CI",
+  "acceptance_status": "IMPLEMENTED_NOT_ACCEPTED",
+  "limitations": [
+    "Records a human attestation; never approves by itself",
+    "Signature trust belongs to the organizational contour, not this module",
+    "An approved package cannot be approved again"
+  ],
+  "next_item": 70
+}

@@ -1,0 +1,105 @@
+{
+ "concept_package": {
+  "item_id": "GEN-PROD-068",
+  "source_title": "Формирование Concept Package.",
+  "algorithm_version": "1.0.0",
+  "concept_id": "P-61-CONCEPT-V1",
+  "project_id": "P-61",
+  "concept": {
+   "variant_id": "V1",
+   "working_title": "Concept 1",
+   "core_premise": "Premise 1",
+   "central_idea": "Idea 1",
+   "theme_expression": "Theme 1",
+   "protagonist": "Hero 1",
+   "protagonist_goal": "Goal 1",
+   "opposing_force": "Opposition 1",
+   "central_conflict": "Conflict 1",
+   "world_and_setting": "World 1",
+   "distinctive_mechanism": "Mechanism 1",
+   "emotional_promise": "Emotion 1",
+   "visual_promise": "Visual 1",
+   "logline": "Logline 1",
+   "story_direction": "Direction 1",
+   "ending_direction": "Ending 1",
+   "tradeoffs": "Tradeoffs 1",
+   "departure_from_source": "Departure 1"
+  },
+  "lineage": {
+   "GEN-PROD-059_synopsis_sha256": "synopsis-hash",
+   "GEN-PROD-060_variants_sha256": "bc6e1b97e5f5c70b351280167b3dd07dc60f3cbfa3b6ff9afc9f46c4d41a1465",
+   "GEN-PROD-061_comparison_sha256": "353b0bd5a1820c46ca65f18f6343c083583bfe64415c2445392bc3fa01c4f82a",
+   "gates": {
+    "GEN-PROD-062": "75fa63c15b0fc528e6355720dbbcad74c380209041fcc4683c1a33ec3ffec849",
+    "GEN-PROD-063": "9194fab78f313bf0d631676c671b8aadc28470cf45c0d03e4181dd1e9bd18efb",
+    "GEN-PROD-064": "1148602183d81fed54ef7528893116d0d5e2286f348c46b02f7b6e540c806da2",
+    "GEN-PROD-065": "fa158bcf9b0bc25c5a50073698cfb12c42d5a221bb17dfa0a115d2e29cbff119",
+    "GEN-PROD-066": {
+     "gate_sha256": "cbad1db5891cce8c0d582ff191625a5d6a654dc2f6c14577fcf607daecf4c9f4",
+     "disposition": "PASSED"
+    }
+   },
+   "GEN-PROD-067_selection_sha256": "04f98ab5c1b34b02035ee455a2c80d373bd5c6478bb2cf379e87750ed4ada85b"
+  },
+  "frozen_acceptance_contract": {
+   "contract_id": "ACCEPTANCE_CONTRACT_V1",
+   "frozen_before_production": true,
+   "frozen_at_item": "GEN-PROD-068",
+   "hard_constraints": {
+    "duration_range_seconds": [
+     60.0,
+     120.0
+    ],
+    "resolution": "3840x2160",
+    "rights_clean": true,
+    "max_retry_budget_per_shot": 3
+   },
+   "gates": {
+    "L0_technical": {
+     "decodability": 1.0,
+     "zero_corrupt_frames": true
+    },
+    "L1_structural": {
+     "otio_coverage": 1.0,
+     "scene_adherence": true
+    },
+    "L2_artistic": {
+     "narrative_causality_verified": true,
+     "human_signoff": true
+    },
+    "L3_audience": {
+     "t1_child_comprehension_passed": true
+    }
+   },
+   "judge_ensemble": {
+    "min_distinct_model_families": 3,
+    "self_preference_bias_elimination": true
+   }
+  },
+  "packaged_by": "Integration Engineer",
+  "packaged_on": "2026-12-22",
+  "package_status": "ASSEMBLED_PENDING_APPROVAL",
+  "approval_status": "NOT_APPROVED",
+  "guardrails": [
+   "The acceptance contract is frozen here and cannot be relaxed after production starts.",
+   "A waived conditional gate is recorded with its reason and authority, never silently.",
+   "The Concept Package is not an approval; approval is a separate human gate (GEN-PROD-069).",
+   "After approval the package hash becomes the concept_package_ref consumed by GEN-PROD-070."
+  ],
+  "concept_package_sha256": "70175e478f75f3e6462a6f8fd53a0b609759f0a9f0a05224984e470ca20264fc"
+ },
+ "concept_package_sha256": "70175e478f75f3e6462a6f8fd53a0b609759f0a9f0a05224984e470ca20264fc",
+ "decision": "APPROVED",
+ "approver": "Showrunner",
+ "authority_role": "Head of Studio",
+ "answers": {
+  "q_audience_fit": true,
+  "q_dramatic_causality": true,
+  "q_visual_feasibility": true,
+  "q_gate_evidence_complete": true,
+  "q_rights_and_safety_clear": true
+ },
+ "rejection_reason": null,
+ "signature_ref": "SIG-069-001",
+ "approved_on": "2026-12-22"
+}
