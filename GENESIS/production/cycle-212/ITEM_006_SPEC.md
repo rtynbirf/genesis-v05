@@ -35,3 +35,7 @@ Distribution Decision Record: основной/дополнительные ка
 
 ## Зависимости и влияние
 Вход: GEN-PROD-001–005 и Project Brief. Выход влияет на лицензирование, договоры, локализацию, доставку мастер-файлов, кодеки/контейнеры, субтитры, дубляж, маркетинг, релизный календарь и архивирование.
+
+
+## Contract correction (v1.1.0)
+The output maps every field by name, including the distinction from GEN-PROD-005 and the full `platform_alignment` object. `approved_at` must be a valid ISO-8601 timestamp with an explicit UTC offset (`Z` or numeric offset); malformed or timezone-naive timestamps and blank approvers keep an APPROVED record in `NEEDS_REVIEW`. Human identity is not authenticated by this structural check.
