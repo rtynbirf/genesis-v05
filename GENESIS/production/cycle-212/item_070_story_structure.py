@@ -6,6 +6,7 @@ does not invent story content or approve creative decisions.
 """
 from __future__ import annotations
 
+from dataclasses import dataclass
 import hashlib
 import json
 from typing import Any
@@ -24,6 +25,19 @@ REQUIRED_FIELDS = (
 )
 MAX_PHASES = 24
 MAX_BEATS = 120
+MAX_RETRIES = 2
+
+
+@dataclass(frozen=True)
+class StoryStructureResult:
+    source_id: int
+    source_title: str
+    algorithm_version: str
+    status: str
+    structure: dict[str, Any]
+    errors: tuple[str, ...]
+    warnings: tuple[str, ...]
+    output_sha256: str
 
 
 def _canonical_hash(value: Any) -> str:
