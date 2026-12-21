@@ -36,7 +36,7 @@ def _profile(value: Any, field: str) -> dict[str, Any]:
         raise ValueError(f"{field}.name обязателен")
     result = {"name": name.strip()}
     accessibility_status = value.get("accessibility_review_status", "NOT_ASSESSED")
-    if accessibility_status not in {"ASSESSED_NEEDS", "ASSESSED_NONE", "NOT_ASSESSED"}:
+    if not isinstance(accessibility_status, str) or accessibility_status not in {"ASSESSED_NEEDS", "ASSESSED_NONE", "NOT_ASSESSED"}:
         raise ValueError(f"{field}.accessibility_review_status недопустим")
     accessibility_evidence = value.get("accessibility_review_evidence", [])
     if not isinstance(accessibility_evidence, list) or any(not isinstance(x, str) or not x.strip() for x in accessibility_evidence):
