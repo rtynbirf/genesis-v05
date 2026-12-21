@@ -116,3 +116,28 @@ python3 -m unittest -v test_media_adapters_v07 test_media_runtime_bridge_v07
 - **Nauka_Prompts_Pack v1.0:** `nauka_prompts_pack/` — «100 учёных + 100 теорем»: каталоги, 200 промпт-карточек A/A2/B, 5 стартовых экранов, MANIFEST.sha256 (218 файлов); пересчитывается по файлам, а не по заявлениям.
 
 <!--ФОРЖ:ПОДВАЛ-->
+
+
+## Runtime bridge v0.8 — existing production engine
+
+`real_video_engine_runtime_v08.py` registers the existing
+`GENESIS/production/apo-chemu/scripts/real_video_engine.py` as explicit runtime
+workers. It does not replace the production engine or bypass its visual, audio,
+editorial, or release rules.
+
+- Capabilities are stage/mode-specific: `production.real_video_engine.{art|mix|assemble|package|verify}.{master|animatic}`
+  (package is master-only).
+- Episode configuration is passed as structured runtime input; temporary config
+  files are removed even when the subprocess fails.
+- The adapter invokes the engine without a shell, applies a timeout, requires
+  non-empty stage outputs, and publishes them through the SHA-256 binary store.
+- VERIFY is fail-closed for checks explicitly marked `ok: false`; its report is
+  retained as a content-addressed artifact. Structural/visual checks remain the
+  responsibility of the existing engine and its evidence.
+- Registration is opt-in. Provider commands, credentials, production releases,
+  and human approvals are not fabricated or enabled by this bridge.
+
+Run bridge tests:
+```sh
+python3 -m unittest -v test_real_video_engine_runtime_v08
+```
