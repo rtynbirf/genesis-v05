@@ -160,6 +160,45 @@ class DistributedQueueLeaseTests(unittest.TestCase):
             self.assertTrue(store.complete("solo", "w1", {"x1": {"kind": "x"}}))
             self.assertEqual(store.run_state()["final"], "ACCEPTED")
 
+    def test_claimed_input_snapshot_rejects_stale_output_and_retries(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            store = DistributedStore(tmp)
+            store.seed_artifacts({"source": {"revision": 1}})
+            store.enqueue_plan(plan_for(
+                [ProcessSpec("derive", ("source",), ("out",), "fixture.derive")],
+                ("out",), "input-snapshot",
+            ))
+            seen = []
+
+            def derive(values):
+                revision = values["source"]["revision"]
+                seen.append(revision)
+                if revision == 1:
+                    # Simulate an upstream artifact changing while this worker runs.
+                    store.seed_artifacts({"source": {"revision": 2}})
+                return {"out": {"derived_from_revision": revision}}
+
+            registry = WorkerRegistry()
+            registry.register("fixture.derive", derive, version="1")
+            worker = DistributedWorker("local", store, registry)
+
+            first = worker.run_once()
+            self.assertEqual(first["result"], "REJECTED")
+            self.assertIsNone(store.latest_artifacts().get("out"))
+            self.assertEqual(store.run_state()["queued"], 1)
+            self.assertEqual(len(events_of(store, "TASK_REQUEUED_STALE_INPUTS")), 1)
+
+            second = worker.run_once()
+            self.assertEqual(second["result"], "COMPLETED")
+            self.assertEqual(seen, [1, 2])
+            source_id = store.latest_artifacts()["source"]
+            output = store.get_value("out")
+            self.assertEqual(output["value"]["derived_from_revision"], 2)
+            self.assertEqual(output["parent_artifacts"], {"source": source_id})
+            self.assertEqual(store.run_state()["final"], "ACCEPTED")
+            self.assertEqual(store.verify_integrity(), [])
+
+
     def test_bounded_failure_blocks_dependents_and_is_recorded(self):
         with tempfile.TemporaryDirectory() as tmp:
             store = DistributedStore(tmp)
