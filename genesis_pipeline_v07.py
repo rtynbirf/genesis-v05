@@ -218,15 +218,15 @@ def run_pipeline(manifest, *, worker_overrides=None) -> dict:
         raise ValueError("providers must be an object")
 
     workers.register("media.image.generate", image_worker(
-        store, providers.get("image_command")), version=providers.get("image_version", "z-ai-cli-v1"))
+        store, providers.get("image_command")), version=providers.get("image_version", "z-ai-cli-v2"))
     if providers.get("tts_command"):
         workers.register("media.audio.synthesize",
                          tts_worker(store, providers["tts_command"]),
-                         version=providers.get("tts_version", "configured-tts-v1"))
+                         version=providers.get("tts_version", "configured-tts-v2"))
     if providers.get("video_command"):
         workers.register("media.video.render",
                          video_worker(store, providers["video_command"]),
-                         version=providers.get("video_version", "configured-video-v1"))
+                         version=providers.get("video_version", "configured-video-v2"))
     workers.register("media.qa.structural",
                      StructuralMediaQAWorker(
                          store, ffprobe=providers.get("ffprobe", "ffprobe"),

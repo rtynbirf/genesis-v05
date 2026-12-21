@@ -22,6 +22,14 @@ from pathlib import Path
 
 BINARY_SCHEMA = "GENESIS-BINARY-ARTIFACT-1"
 
+# Published masters must carry the container extension of their artifact type.
+# Explicit inputs["filename"] still wins when a provider needs a specific name.
+DEFAULT_OUTPUT_NAMES = {
+    "image": "output.png",
+    "video": "output.mp4",
+    "audio": "output.wav",
+}
+
 
 def sha256_file(path: Path) -> str:
     digest = hashlib.sha256()
@@ -146,7 +154,8 @@ class CommandMediaWorker:
     def __call__(self, inputs: dict) -> dict:
         if not isinstance(inputs, dict):
             raise TypeError("media worker input must be an object")
-        filename = Path(str(inputs.get("filename", "output.bin"))).name
+        default_name = DEFAULT_OUTPUT_NAMES.get(self.artifact_type, "output.bin")
+        filename = Path(str(inputs.get("filename", default_name))).name
         if not filename or filename in {".", ".."}:
             raise ValueError("filename must be a non-empty basename")
         with tempfile.TemporaryDirectory(prefix="genesis-media-") as workdir:
@@ -300,16 +309,16 @@ def register_media_workers(registry, store: BinaryArtifactStore, *,
                            ffprobe: str = "ffprobe") -> dict[str, str]:
     """Register only configured providers plus the independent structural QA worker."""
     registered = {}
-    registry.register("media.image.generate", image_worker(store), version="z-ai-cli-v1")
-    registered["media.image.generate"] = "z-ai-cli-v1"
+    registry.register("media.image.generate", image_worker(store), version="z-ai-cli-v2")
+    registered["media.image.generate"] = "z-ai-cli-v2"
     if tts_command:
         registry.register("media.audio.synthesize", tts_worker(store, tts_command),
-                          version="configured-tts-command-v1")
-        registered["media.audio.synthesize"] = "configured-tts-command-v1"
+                          version="configured-tts-command-v2")
+        registered["media.audio.synthesize"] = "configured-tts-command-v2"
     if video_command:
         registry.register("media.video.render", video_worker(store, video_command),
-                          version="configured-video-command-v1")
-        registered["media.video.render"] = "configured-video-command-v1"
+                          version="configured-video-command-v2")
+        registered["media.video.render"] = "configured-video-command-v2"
     registry.register(
         "media.qa.structural", StructuralMediaQAWorker(store, ffprobe=ffprobe),
         version="ffprobe-structural-v1",
