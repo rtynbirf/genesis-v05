@@ -8,7 +8,7 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
 
-ITEM_ID="GEN-PROD-001"; VERSION="1.0.0"
+ITEM_ID="GEN-PROD-001"; VERSION="1.1.0"
 TYPES={
  "FEATURE_ANIMATION":("Полнометражный мультфильм",False),
  "SHORT_ANIMATION":("Короткометражный мультфильм",False),
