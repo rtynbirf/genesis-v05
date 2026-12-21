@@ -76,6 +76,7 @@ CREATE TABLE IF NOT EXISTS derivations (
   producer         TEXT NOT NULL,
   task_id          TEXT,
   parent_artifacts TEXT NOT NULL,
+  execution_fingerprint TEXT,
   derivation_sha256 TEXT NOT NULL,
   created_at       REAL NOT NULL,
   PRIMARY KEY (name, derivation_id)
@@ -128,7 +129,8 @@ class DistributedStore:
     @staticmethod
     def _derivation_id(name: str, artifact_id: str, producer: str,
                        task_id: str | None,
-                       parent_artifacts: dict[str, str]) -> str:
+                       parent_artifacts: dict[str, str],
+                       execution_fingerprint: str | None = None) -> str:
         # Time is excluded so identical derivations remain idempotent.
         return digest({
             "schema": "GENESIS-DERIVATION-1",
@@ -137,17 +139,20 @@ class DistributedStore:
             "producer": producer,
             "task_id": task_id,
             "parent_artifacts": dict(parent_artifacts),
+            "execution_fingerprint": execution_fingerprint,
         })
 
     @staticmethod
     def _derivation_record(name: str, derivation_id: str, artifact_id: str,
                            producer: str, task_id: str | None,
                            parent_artifacts: dict[str, str],
-                           created_at: float) -> dict:
+                           created_at: float,
+                           execution_fingerprint: str | None = None) -> dict:
         return {
             "derivation_id": derivation_id, "name": name,
             "artifact_id": artifact_id, "producer": producer,
             "task_id": task_id, "parent_artifacts": dict(parent_artifacts),
+            "execution_fingerprint": execution_fingerprint,
             "created_at": created_at,
         }
 
@@ -170,10 +175,10 @@ class DistributedStore:
             conn.execute(
                 "INSERT OR IGNORE INTO derivations"
                 "(name, derivation_id, artifact_id, producer, task_id, "
-                " parent_artifacts, derivation_sha256, created_at) "
-                "VALUES (?,?,?,?,?,?,?,?)",
+                " parent_artifacts, execution_fingerprint, derivation_sha256, created_at) "
+                "VALUES (?,?,?,?,?,?,?,?,?)",
                 (name, derivation_id, artifact_id, producer, task_id,
-                 canonical(parents), digest(record), created_at),
+                 canonical(parents), None, digest(record), created_at),
             )
 
     # ---------------------------------------------------------------- journal
@@ -251,7 +256,8 @@ class DistributedStore:
     @staticmethod
     def _publish_locked(conn: sqlite3.Connection, values: dict, producer: str,
                         task_id: str | None,
-                        parent_artifacts: dict[str, str]) -> dict[str, str]:
+                        parent_artifacts: dict[str, str],
+                        execution_fingerprint: str | None = None) -> dict[str, str]:
         if not isinstance(values, dict) or not values:
             raise ValueError("artifact values must be a non-empty object")
         now = time()
@@ -276,19 +282,21 @@ class DistributedStore:
                  canonical(parent_artifacts), canonical(frozen), record_sha, now),
             )
             derivation_id = DistributedStore._derivation_id(
-                name, artifact_id, producer, task_id, parent_artifacts
+                name, artifact_id, producer, task_id, parent_artifacts,
+                execution_fingerprint,
             )
             derivation = DistributedStore._derivation_record(
                 name, derivation_id, artifact_id, producer, task_id,
-                parent_artifacts, now,
+                parent_artifacts, now, execution_fingerprint,
             )
             conn.execute(
                 "INSERT OR IGNORE INTO derivations"
                 "(name, derivation_id, artifact_id, producer, task_id, "
-                " parent_artifacts, derivation_sha256, created_at) "
-                "VALUES (?,?,?,?,?,?,?,?)",
+                " parent_artifacts, execution_fingerprint, derivation_sha256, created_at) "
+                "VALUES (?,?,?,?,?,?,?,?,?)",
                 (name, derivation_id, artifact_id, producer, task_id,
-                 canonical(parent_artifacts), digest(derivation), now),
+                 canonical(parent_artifacts), execution_fingerprint,
+                 digest(derivation), now),
             )
             conn.execute(
                 "INSERT INTO latest(name, artifact_id) VALUES (?,?)"
@@ -307,7 +315,7 @@ class DistributedStore:
         """Return independently verifiable derivations for a content artifact."""
         query = (
             "SELECT derivation_id, artifact_id, producer, task_id, "
-            "parent_artifacts, derivation_sha256, created_at "
+            "parent_artifacts, execution_fingerprint, derivation_sha256, created_at "
             "FROM derivations WHERE name=?"
         )
         args: tuple = (name,)
@@ -318,14 +326,15 @@ class DistributedStore:
         with closing(_connect(self.db_path)) as conn:
             rows = conn.execute(query, args).fetchall()
         result = []
-        for derivation_id, artifact_id_value, producer, task_id, parents_json, record_sha, created_at in rows:
+        for derivation_id, artifact_id_value, producer, task_id, parents_json, execution_fingerprint, record_sha, created_at in rows:
             parents = json.loads(parents_json)
             record = self._derivation_record(
                 name, derivation_id, artifact_id_value, producer, task_id,
-                parents, created_at,
+                parents, created_at, execution_fingerprint,
             )
             if (self._derivation_id(
-                    name, artifact_id_value, producer, task_id, parents
+                    name, artifact_id_value, producer, task_id, parents,
+                    execution_fingerprint,
                 ) != derivation_id or digest(record) != record_sha):
                 raise ValueError(
                     f"derivation provenance integrity failure: {name}/{derivation_id[:12]}"
@@ -392,22 +401,23 @@ class DistributedStore:
         with closing(_connect(self.db_path)) as conn:
             derivation_rows = conn.execute(
                 "SELECT name, derivation_id, artifact_id, producer, task_id, "
-                "parent_artifacts, derivation_sha256, created_at FROM derivations"
+                "parent_artifacts, execution_fingerprint, derivation_sha256, created_at FROM derivations"
             ).fetchall()
         witnessed = set()
         for (name, derivation_id, artifact_id, producer, task_id, parents_json,
-             record_sha, created_at) in derivation_rows:
+             execution_fingerprint, record_sha, created_at) in derivation_rows:
             if names is not None and name not in names:
                 continue
             parents = json.loads(parents_json)
             record = self._derivation_record(
                 name, derivation_id, artifact_id, producer, task_id,
-                parents, created_at,
+                parents, created_at, execution_fingerprint,
             )
             if (name, artifact_id) not in artifact_keys:
                 failures.append(f"orphan derivation: {name}/{derivation_id[:12]}")
             elif (self._derivation_id(
-                    name, artifact_id, producer, task_id, parents
+                    name, artifact_id, producer, task_id, parents,
+                    execution_fingerprint,
                 ) != derivation_id or digest(record) != record_sha):
                 failures.append(
                     f"derivation record hash mismatch: {name}/{derivation_id[:12]}"
@@ -500,7 +510,8 @@ class DistributedStore:
                 raise
         return updated == 1
 
-    def complete(self, task_id: str, owner: str, outputs: dict) -> bool:
+    def complete(self, task_id: str, owner: str, outputs: dict,
+                 execution_fingerprint: str | None = None) -> bool:
         """Publish outputs and finish the task; only the live lease owner wins."""
         now = time()
         with closing(_connect(self.db_path)) as conn:
@@ -534,8 +545,11 @@ class DistributedStore:
                 latest = dict(conn.execute("SELECT name, artifact_id FROM latest"))
                 parents = {name: latest[name] for name in requires
                            if name in latest}
-                self._publish_locked(conn, outputs, producer=task_id,
-                                     task_id=task_id, parent_artifacts=parents)
+                self._publish_locked(
+                    conn, outputs, producer=task_id, task_id=task_id,
+                    parent_artifacts=parents,
+                    execution_fingerprint=execution_fingerprint,
+                )
                 updated = conn.execute(
                     "UPDATE tasks SET status='DONE', claim_owner=NULL,"
                     " claim_expires=NULL, last_error=NULL, updated_at=?"
@@ -761,7 +775,12 @@ class DistributedWorker:
             outputs = worker(dict(inputs))
             if not isinstance(outputs, dict):
                 raise TypeError("worker must return a dict of named outputs")
-            accepted = self.store.complete(task_id, self.owner, outputs)
+            accepted = self.store.complete(
+                task_id, self.owner, outputs,
+                execution_fingerprint=(
+                    f"{capability}@{self.registry.version(capability)}"
+                ),
+            )
             return dict(task, result="COMPLETED" if accepted else "LOST_LEASE")
         except Exception as exc:
             self.store.fail(task_id, self.owner, f"{type(exc).__name__}: {exc}")
