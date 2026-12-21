@@ -220,5 +220,11 @@ def validate_lineage(assets: list) -> None:
 
 
 def asset_chain_digest(assets: list) -> str:
-    """Deterministic digest over the whole verified chain (order-independent)."""
-    return compute_digest(sorted((a["asset_id"], a["content_digest"], a["qa_status"]) for a in assets))
+    """Deterministic digest over contract-valid assets (order-independent)."""
+    for asset in assets:
+        validate_asset(asset)
+    return compute_digest(sorted(
+        (a["asset_id"], a["intent_ref"], a["schema_version"], a["content_digest"],
+         a["execution_status"], a["qa_status"])
+        for a in assets
+    ))
