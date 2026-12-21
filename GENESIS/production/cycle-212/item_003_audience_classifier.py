@@ -113,11 +113,13 @@ def classify(brief: dict[str, Any]) -> AudienceDecision:
         warnings.append("Потребности доступности основного сегмента не оценены; провести проверку и приложить evidence.")
     if threshold is not None and len(secondary) > threshold:
         warnings.append(f"Число вторичных сегментов превышает настраиваемый порог проекта ({threshold}); проверьте адресность.")
-    status = "NEEDS_INPUT" if followups else ("NEEDS_REVIEW" if warnings else "READY_FOR_APPROVAL")
     approval = brief.get("decision")
     approved = (isinstance(approval, dict) and approval.get("status") == "APPROVED"
                 and isinstance(approval.get("approved_by"), str) and approval["approved_by"].strip()
                 and _valid_timestamp(approval.get("approved_at")))
+    if approval is not None and not approved:
+        warnings.append("Запись утверждения неполна или некорректна; она не может блокировать профиль.")
+    status = "NEEDS_INPUT" if followups else ("NEEDS_REVIEW" if warnings else "READY_FOR_APPROVAL")
     if approved and status == "READY_FOR_APPROVAL":
         status = "LOCKED"
     elif approved:
