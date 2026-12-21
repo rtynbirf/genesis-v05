@@ -23,7 +23,7 @@ class Tests(unittest.TestCase):
   d=brief();d["trends"][0]["prevalence"]="widespread"
   with self.assertRaises(ValueError):M.compile_trend_dossier(d)
  def test_hypothesis_opens_analysis(self):
-  d=brief();d["trends"][0]["evidence_class"]="hypothesis";d["trends"][0]["evidence_ids"]=[];d["trends"][0]["trajectory"]="unclear"
+  d=brief();d["trends"][0]["evidence_class"]="hypothesis";d["trends"][0]["confidence"]="medium";d["trends"][0]["evidence_ids"]=[];d["trends"][0]["trajectory"]="unclear"
   self.assertEqual(M.compile_trend_dossier(d)["status"],"OPEN_ANALYSIS")
  def test_unavailable_source_cannot_support_trend(self):
   d=brief();d["sources"][0]["access_status"]="unavailable"
@@ -64,7 +64,7 @@ class Tests(unittest.TestCase):
   d=brief();d["trends"][0]["evidence_class"]="inferred"
   with self.assertRaises(ValueError):M.compile_trend_dossier(d)
  def test_inferred_keeps_analysis_open(self):
-  d=brief();d["trends"][0]["evidence_class"]="inferred";d["trends"][0]["trajectory"]="unclear"
+  d=brief();d["trends"][0]["evidence_class"]="inferred";d["trends"][0]["confidence"]="medium";d["trends"][0]["trajectory"]="unclear"
   self.assertEqual(M.compile_trend_dossier(d)["status"],"OPEN_ANALYSIS")
  def test_period_comparison_must_be_explained(self):
   d=brief();d["trends"][0]["period_comparison"]="same"
