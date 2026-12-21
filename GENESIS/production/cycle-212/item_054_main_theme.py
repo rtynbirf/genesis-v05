@@ -16,7 +16,9 @@ def compile_main_theme(data):
  ti=data["theme_inputs"]
  fields={"theme_statement","thematic_question","value_at_stake","positive_value","counter_value","protagonist_initial_belief","protagonist_transformed_belief","dramatic_expression","recurring_motifs","ambiguity_or_counterargument","audience_resonance"}
  if not isinstance(ti,dict) or set(ti)!=fields:raise ValueError(f"theme_inputs fields must be exactly {sorted(fields)}")
- clean={k:req(v,k) for k,v in ti.items()}
+ # recurring_motifs is a list by contract; validate it separately rather than
+ # accidentally passing it through the scalar-string validator.
+ clean={k:req(v,k) for k,v in ti.items() if k!="recurring_motifs"}
  motifs=ti["recurring_motifs"]
  if not isinstance(motifs,list) or len(motifs)<2 or any(not isinstance(x,str) or not x.strip() for x in motifs):raise ValueError("recurring_motifs must contain at least two non-empty strings")
  motifs=[x.strip() for x in motifs]
