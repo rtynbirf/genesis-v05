@@ -11,7 +11,7 @@ import unittest
 from unittest.mock import patch
 
 from media_adapters_v07 import BinaryArtifactStore
-from planner_v06 import ProcessCatalog
+from planner_v06 import DAGPlanner, ProcessCatalog
 from real_video_runtime_worker import (
     FinalMasterQAWorker,
     RealVideoEngineWorker,
@@ -126,6 +126,21 @@ class RealVideoRuntimeWorkerTests(unittest.TestCase):
             ("master_video", "engine_qa"),
         )
         self.assertIn("final_artifact", catalog.processes["independent_final_master_qa"].produces)
+
+    def test_governed_intent_plans_engine_then_independent_qa(self):
+        catalog = ProcessCatalog()
+        register_real_video_processes(catalog)
+        plan = DAGPlanner(catalog).plan_intent(
+            make_real_video_intent("episode-verified", "Create one verified cartoon"),
+            {"media.video.real_engine", "media.qa.final_master"},
+        )
+        self.assertEqual(plan["status"], "READY")
+        by_id = {node["process_id"]: node for node in plan["nodes"]}
+        self.assertEqual(by_id["independent_final_master_qa"]["depends_on"], ["render_real_video_master"])
+        self.assertEqual(
+            set(plan["required_approvals"]),
+            {"approved_screenplay", "production_authorization"},
+        )
 
     def test_registration_exposes_real_engine_qa_and_package_capabilities(self):
         with tempfile.TemporaryDirectory() as tmp:
