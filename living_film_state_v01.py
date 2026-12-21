@@ -95,11 +95,13 @@ class LivingFilmState:
             raise FilmStateError(f"schema must be {SCHEMA}")
         event_id = _required_text(event.get("event_id"), "event_id")
         event_type = event.get("event_type")
-        if event_type not in EVENT_TYPES:
+        if not isinstance(event_type, str) or event_type not in EVENT_TYPES:
             raise FilmStateError(f"unsupported event_type: {event_type!r}")
 
         digest = _sha256(event)
-        if supplied_hash is not None and supplied_hash != digest:
+        if supplied_hash is not None and (
+            not isinstance(supplied_hash, str) or supplied_hash != digest
+        ):
             raise FilmStateError("event_sha256 does not match canonical event bytes")
         if event_id in self.event_hashes:
             if self.event_hashes[event_id] == digest:
@@ -107,16 +109,21 @@ class LivingFilmState:
             raise FilmStateError(f"event_id collision with different content: {event_id}")
 
         expected_seq = len(self.events) + 1
-        if event.get("sequence") != expected_seq:
-            raise FilmStateError(f"sequence must be {expected_seq}")
+        sequence = event.get("sequence")
+        if not isinstance(sequence, int) or isinstance(sequence, bool) or sequence != expected_seq:
+            raise FilmStateError(f"sequence must be integer {expected_seq}")
         if event.get("previous_event_sha256") != self.head_hash:
             raise FilmStateError("event hash-chain predecessor mismatch")
 
         parents = event.get("causal_parent_ids")
-        if not isinstance(parents, list) or len(parents) != len(set(parents)):
+        if not isinstance(parents, list) or any(not isinstance(parent, str) for parent in parents):
+            raise FilmStateError("causal_parent_ids must be a list of strings")
+        if len(parents) != len(set(parents)):
             raise FilmStateError("causal_parent_ids must be a unique list")
-        if any(not isinstance(parent, str) or parent not in self.event_hashes for parent in parents):
+        if any(parent not in self.event_hashes for parent in parents):
             raise FilmStateError("every causal parent must already exist in this history")
+        if not isinstance(event.get("payload"), dict):
+            raise FilmStateError("payload must be an object")
         if event_type == "film.intent":
             if event.get("entity_id") is not None or parents:
                 raise FilmStateError("film.intent must be a root event without entity_id")
