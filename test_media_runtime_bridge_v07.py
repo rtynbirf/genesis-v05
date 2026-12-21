@@ -146,5 +146,78 @@ class MediaRuntimeBridgeTests(unittest.TestCase):
             )
 
 
+    def test_runtime_executes_image_to_video_to_independent_qa(self):
+        from operator_space_v06 import GoalSpec
+        from planner_v06 import DAGPlanner, ProcessCatalog, ProcessSpec
+        from runtime_v06 import ArtifactRegistry, ExecutionEngine, WorkerRegistry
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            store = BinaryArtifactStore(root / "binary-store")
+            ffprobe = fake_ffprobe(root)
+            catalog = ProcessCatalog()
+            catalog.upsert(
+                ProcessSpec("image", (), ("image",), "media.image.generate"),
+                "end-to-end media test",
+            )
+            catalog.upsert(
+                ProcessSpec("render", ("image",), ("video",), "media.video.render"),
+                "end-to-end media test",
+            )
+            catalog.upsert(
+                ProcessSpec("qa", ("video",), ("media_qa",), "media.qa.structural"),
+                "end-to-end media test",
+            )
+            workers = WorkerRegistry()
+            workers.register(
+                "media.image.generate",
+                CommandMediaWorker(
+                    [sys.executable, "-c",
+                     "from pathlib import Path; import sys; Path(sys.argv[1]).write_bytes(b'image-frame')",
+                     "{output}"],
+                    store, output_name="image", artifact_type="image",
+                    producer="fixture-image-provider",
+                ),
+                version="fixture-image-v1",
+            )
+            workers.register(
+                "media.video.render",
+                CommandMediaWorker(
+                    [sys.executable, "-c",
+                     "from pathlib import Path; import sys; Path(sys.argv[1]).write_bytes(Path(sys.argv[2]).read_bytes()+b'-video')",
+                     "{output}", "{input}"],
+                    store, output_name="video", artifact_type="video",
+                    producer="fixture-video-provider",
+                ),
+                version="fixture-video-v1",
+            )
+            workers.register(
+                "media.qa.structural",
+                StructuralMediaQAWorker(store, ffprobe=ffprobe, require_audio=True),
+                version="fixture-ffprobe-v1",
+            )
+            goal = GoalSpec("verified-video", ("media_qa",))
+            plan = DAGPlanner(catalog).plan(goal, workers.capabilities)
+            run = ExecutionEngine(
+                catalog, workers, ArtifactRegistry(root / "json-registry"),
+                root / "execution.jsonl",
+            ).execute(plan)
+            self.assertEqual(run["status"], "ACCEPTED")
+            self.assertEqual(
+                [run["tasks"][name]["status"] for name in ("image", "render", "qa")],
+                ["ACCEPTED", "ACCEPTED", "ACCEPTED"],
+            )
+            report = run["artifacts"]["artifacts"][-1]["value"]
+            self.assertEqual(report["status"], "PASS")
+            video = next(
+                item["value"] for item in run["artifacts"]["artifacts"]
+                if item["name"] == "video"
+            )
+            self.assertEqual(video["inputs"], {
+                "image": run["artifacts"]["latest"]["image"]
+            })
+            self.assertEqual(report["artifact_id"], video["artifact_id"])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
