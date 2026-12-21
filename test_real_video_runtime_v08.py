@@ -196,6 +196,14 @@ class RealVideoRuntimeTests(unittest.TestCase):
                 manifest["intent"]["acceptance_criteria"]["media_qa"]["field_equals"]["status"],
                 "PASS",
             )
+            self.assertEqual(
+                manifest["providers"]["production_engine"]["script_sha256"],
+                hashlib.sha256(script.read_bytes()).hexdigest(),
+            )
+            self.assertEqual(
+                manifest["providers"]["production_engine"]["episode_config_sha256"],
+                hashlib.sha256(config.read_bytes()).hexdigest(),
+            )
 
     def test_engine_verdict_rejects_missing_frame_samples_and_loudness(self):
         no_frames = json.loads(json.dumps(PASS))
