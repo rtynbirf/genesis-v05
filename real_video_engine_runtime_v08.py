@@ -139,15 +139,42 @@ class RealVideoEngineWorker:
                 raise RuntimeError(f"engine exited successfully but required output is missing: {path}")
             if name == "verification_report":
                 report = json.loads(path.read_text(encoding="utf-8"))
-                checks = report.get("checks", {})
+                checks = report.get("checks")
+                if not isinstance(checks, dict) or not checks:
+                    raise RuntimeError("production VERIFY report has no check evidence")
                 failed = []
+                unchecked = []
+
+                def inspect_check(path: str, value) -> None:
+                    if isinstance(value, bool):
+                        if value is False:
+                            failed.append(path)
+                        return
+                    if isinstance(value, dict):
+                        verdicts = [
+                            (key, item) for key, item in value.items()
+                            if key == "ok" or key.startswith("ok_")
+                        ]
+                        if not verdicts:
+                            unchecked.append(path)
+                            return
+                        for key, verdict in verdicts:
+                            if verdict is not True:
+                                failed.append(f"{path}.{key}")
+                        return
+                    unchecked.append(path)
+
                 for key, value in checks.items():
-                    if isinstance(value, dict) and value.get("ok") is False:
-                        failed.append(key)
-                    elif isinstance(value, bool) and value is False:
-                        failed.append(key)
+                    inspect_check(key, value)
+                if unchecked:
+                    raise RuntimeError(
+                        "production VERIFY contains checks without explicit verdicts: "
+                        + ", ".join(unchecked)
+                    )
                 if failed:
-                    raise RuntimeError(f"production VERIFY failed checks: {', '.join(failed)}")
+                    raise RuntimeError(
+                        f"production VERIFY failed checks: {', '.join(failed)}"
+                    )
             published[name] = self.store.put_file(
                 path, artifact_type=name, producer=self.capability,
                 inputs={k: str(v) for k, v in inputs.get("parent_artifacts", {}).items()},
