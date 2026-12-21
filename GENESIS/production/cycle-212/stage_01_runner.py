@@ -195,8 +195,35 @@ def _read_verified_artifact(path: Path, item_id: int) -> dict[str, Any]:
         raise ValueError(f"{path}: отсутствует структурированный result")
     if sha256_bytes(canonical_bytes(result)) != artifact.get("result_sha256"):
         raise ValueError(f"{path}: result SHA-256 не совпадает")
-    if not isinstance(artifact.get("fingerprint"), str) or len(artifact["fingerprint"]) != 64:
-        raise ValueError(f"{path}: отсутствует fingerprint")
+    digest_fields = ("source_sha256", "input_sha256", "algorithm_sha256")
+    for field in digest_fields:
+        value = artifact.get(field)
+        if not isinstance(value, str) or not re.fullmatch(r"[0-9a-f]{64}", value):
+            raise ValueError(f"{path}: некорректный {field}")
+    algorithm_version = artifact.get("algorithm_version")
+    algorithm_item_id = artifact.get("algorithm_item_id")
+    if not isinstance(algorithm_version, str) or not algorithm_version.strip():
+        raise ValueError(f"{path}: отсутствует algorithm_version")
+    if algorithm_item_id != f"GEN-PROD-{item_id:03d}":
+        raise ValueError(f"{path}: algorithm_item_id не совпадает с source_item_id")
+    upstream_hashes = artifact.get("upstream_result_sha256")
+    if not isinstance(upstream_hashes, dict) or any(
+        not isinstance(key, str) or not key.isdigit()
+        or not isinstance(value, str) or not re.fullmatch(r"[0-9a-f]{64}", value)
+        for key, value in upstream_hashes.items()
+    ):
+        raise ValueError(f"{path}: некорректный upstream_result_sha256")
+    fingerprint_payload = {
+        "schema_version": artifact["schema_version"],
+        "source_sha256": artifact["source_sha256"],
+        "input_sha256": artifact["input_sha256"],
+        "algorithm_sha256": artifact["algorithm_sha256"],
+        "algorithm_version": algorithm_version,
+        "upstream_result_sha256": upstream_hashes,
+    }
+    expected_fingerprint = sha256_bytes(canonical_bytes(fingerprint_payload))
+    if artifact.get("fingerprint") != expected_fingerprint:
+        raise ValueError(f"{path}: fingerprint provenance не совпадает")
     return artifact
 
 
