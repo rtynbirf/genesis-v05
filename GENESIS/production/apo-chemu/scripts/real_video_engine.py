@@ -114,6 +114,17 @@ def sha256(path: Path) -> str:
     return h.hexdigest()
 
 
+def master_filename(cfg: dict) -> str:
+    """Derive the master name from the episode contract, not an EP002 constant."""
+    episode_no = cfg.get("episode_no", 2)
+    if not isinstance(episode_no, int) or isinstance(episode_no, bool) or episode_no < 1:
+        raise ValueError("episode_no must be a positive integer")
+    name = cfg.get("master_filename", f"ep{episode_no:03d}_master_16x9_v1.mp4")
+    if not isinstance(name, str) or Path(name).name != name or not name.endswith(".mp4"):
+        raise ValueError("master_filename must be a safe .mp4 filename")
+    return name
+
+
 def z_ai_image(prompt: str, out: Path, size: str = "1344x768", retries: int = 3) -> None:
     """Генерация ключевого кадра через платформенный T2I. W6: фикс. ретраи."""
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -441,7 +452,7 @@ def stage_assemble(cfg: dict, mode: str) -> Path:
     if mode == "animatic":
         out = vdir / "animatic_scratch_v1.mp4"
     else:
-        out = APO / "assets/release" / cfg["episode_dir"] / "ep002_master_16x9_v1.mp4"
+        out = APO / "assets/release" / cfg["episode_dir"] / master_filename(cfg)
     run_ok(ff("-i", str(silent), "-i", str(mix),
               "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac",
               "-b:a", "112k", "-ar", "48000", "-movflags", "+faststart", str(out)), f"mux {out.name}")
@@ -464,7 +475,7 @@ def stage_package(cfg: dict) -> dict:
     rel = APO / "assets/release" / cfg["episode_dir"]
     sub = APO / "assets/subtitles" / cfg["episode_dir"]
     sub.mkdir(parents=True, exist_ok=True)
-    master = rel / "ep002_master_16x9_v1.mp4"
+    master = rel / master_filename(cfg)
     verify_path = rel / "qc" / "ep002_master_16x9_v1_verify.json"
     if not verify_path.is_file():
         raise RuntimeError("package blocked: final master has no VERIFY evidence")
@@ -516,7 +527,7 @@ def stage_verify(cfg: dict, mode: str) -> dict:
     qc_dir = APO / "assets/release" / cfg["episode_dir"] / "qc"
     qc_dir.mkdir(parents=True, exist_ok=True)
     vid = ((APO / "assets/video" / cfg["episode_dir"] / "animatic_scratch_v1.mp4") if mode == "animatic"
-           else (APO / "assets/release" / cfg["episode_dir"] / "ep002_master_16x9_v1.mp4"))
+           else (APO / "assets/release" / cfg["episode_dir"] / master_filename(cfg)))
     report: dict = {"video": str(vid), "mode": mode, "checks": {}}
 
     # 1) продолжительность — проверенная, не заявленная
