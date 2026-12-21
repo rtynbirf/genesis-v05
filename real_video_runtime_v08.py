@@ -55,6 +55,7 @@ class RealVideoEngineWorker:
         self.mode = mode
         self.timeout_seconds = timeout_seconds
         self.command_prefix = tuple(command_prefix)
+        self.engine_sha256 = _sha256(self.script_path) if self.script_path.is_file() else None
         if self.mode != "master":
             raise ValueError("production release worker accepts master mode only")
         if timeout_seconds <= 0:
@@ -156,8 +157,12 @@ class RealVideoEngineWorker:
             raise ProductionRejected("; ".join(failures))
 
         video_descriptor = self.store.put_file(
-            master, artifact_type="video/master", producer=self.VERSION,
-            inputs={"episode_config_sha256": hashlib.sha256(config_path.read_bytes()).hexdigest()},
+            master, artifact_type="video/master",
+            producer=f"{self.VERSION}+{self.engine_sha256[:16]}",
+            inputs={
+                "episode_config_sha256": hashlib.sha256(config_path.read_bytes()).hexdigest(),
+                "engine_script_sha256": self.engine_sha256,
+            },
             media_type="video/mp4",
         )
         report_descriptor = self.store.put_file(
@@ -233,6 +238,7 @@ class RealVideoPackageWorker:
         self.python = python
         self.timeout_seconds = timeout_seconds
         self.command_prefix = tuple(command_prefix)
+        self.engine_sha256 = _sha256(self.script_path) if self.script_path.is_file() else None
         for path, label in ((self.script_path, "engine script"), (self.config_path, "episode config")):
             if path != self.project_root and self.project_root not in path.parents:
                 raise ValueError(f"{label} must remain inside project_root")
@@ -290,6 +296,7 @@ class RealVideoPackageWorker:
             "schema": "GENESIS-VIDEO-PACKAGE-1",
             "status": "PASS",
             "master_sha256": after,
+            "engine_script_sha256": self.engine_sha256,
             "stdout": completed.stdout[-4000:],
         }}
 
@@ -324,9 +331,13 @@ def production_worker_overrides(
         timeout_seconds=min(timeout_seconds, 3600),
     )
     return {
-        "production.episode.render_verify": (render, render.VERSION),
-        "production.episode.final_qa": (qa, qa.VERSION),
-        "production.episode.package": (package, package.VERSION),
+        "production.episode.render_verify": (
+            render, f"{render.VERSION}+engine-sha256:{render.engine_sha256[:16]}"
+        ),
+        "production.episode.final_qa": (qa, f"{qa.VERSION}+ffprobe:{Path(ffprobe).name}"),
+        "production.episode.package": (
+            package, f"{package.VERSION}+engine-sha256:{package.engine_sha256[:16]}"
+        ),
     }
 
 
@@ -336,6 +347,7 @@ def build_real_video_manifest(
     objective: str,
     project_root: str | Path,
     config_path: str | Path,
+    script_path: str | Path,
     state_dir: str | Path,
     release_dir: str | Path,
     approval_evidence: Sequence[str] = (),
@@ -348,6 +360,11 @@ def build_real_video_manifest(
         raise ValueError("episode config must remain inside project_root")
     if not config.is_file():
         raise FileNotFoundError(f"episode config not found: {config}")
+    script = Path(script_path).resolve()
+    if script != root and root not in script.parents:
+        raise ValueError("engine script must remain inside project_root")
+    if not script.is_file():
+        raise FileNotFoundError(f"engine script not found: {script}")
     episode_contract = json.loads(config.read_text(encoding="utf-8"))
     episode_dir = episode_contract.get("episode_dir")
     if not isinstance(episode_dir, str) or not episode_dir or Path(episode_dir).name != episode_dir:
@@ -400,7 +417,21 @@ def build_real_video_manifest(
             },
         ],
         "initial_artifacts": {"config_path": str(config)},
-        "providers": {"ffprobe": ffprobe},
+        "providers": {
+            "ffprobe": ffprobe,
+            "production_engine": {
+                "script_sha256": _sha256(script),
+                "episode_config_sha256": _sha256(config),
+                "python": sys.executable,
+                "mode": "master",
+                "timeout_seconds": 14400,
+                "episode_no": episode_contract.get("episode_no", 2),
+                "master_filename": episode_contract.get(
+                    "master_filename",
+                    f"ep{episode_contract.get('episode_no', 2):03d}_master_16x9_v1.mp4",
+                ),
+            },
+        },
         "approval_evidence": list(approval_evidence),
         "paths": {
             "binary_store": str(state / "binary"),
@@ -433,7 +464,8 @@ def run_real_video_production(
 
     manifest = build_real_video_manifest(
         intent_id=intent_id, objective=objective, project_root=project_root,
-        config_path=config_path, state_dir=state_dir, release_dir=release_dir,
+        config_path=config_path, script_path=script_path,
+        state_dir=state_dir, release_dir=release_dir,
         approval_evidence=approval_evidence, ffprobe=ffprobe,
     )
     store = BinaryArtifactStore(manifest["paths"]["binary_store"])
