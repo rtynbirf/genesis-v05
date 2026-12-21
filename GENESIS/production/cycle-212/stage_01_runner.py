@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Execute GENESIS production strategy items 001-030 as a dependency-aware batch.
+"""Deterministic, resumable execution for GENESIS production strategy items 001-030.
 
-Each item keeps its own domain algorithm. This module only provides orchestration,
-source binding, deterministic ordering, artifact hashing and resumable execution.
-Execution is not acceptance: creative/financial/legal approvals remain explicit
-human gates inside the item algorithms.
+Dependencies are data dependencies, not merely scheduling edges. An algorithm with
+upstream dependencies must explicitly accept an `upstream` keyword argument.
+Artifacts are reusable only when source, input, algorithm code/version and every
+upstream artifact digest match. Execution never implies acceptance.
 """
 from __future__ import annotations
 
@@ -13,7 +13,9 @@ import argparse
 import dataclasses
 import hashlib
 import importlib.util
+import inspect
 import json
+import os
 import re
 import sys
 import tempfile
@@ -52,10 +54,9 @@ ITEMS: dict[int, tuple[str, str]] = {
     29: ("item_029_change_log.py", "compile_change_ledger"),
     30: ("item_030_acceptance_criteria.py", "compile_acceptance_manifest"),
 }
-
 ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_SOURCE = ROOT / "GENESIS/production/full-cycle-1585/SOURCE_ITEMS_001_1585.md"
-SCHEMA_VERSION = "1.0.0"
+SCHEMA_VERSION = "2.0.0"
 
 
 def canonical_bytes(value: Any) -> bytes:
@@ -71,8 +72,26 @@ def sha256_file(path: Path) -> str:
     return sha256_bytes(path.read_bytes())
 
 
+def atomic_json(path: Path, value: Any) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    data = json.dumps(value, ensure_ascii=False, sort_keys=True,
+                      indent=2, allow_nan=False).encode("utf-8") + b"\n"
+    fd, temporary = tempfile.mkstemp(prefix=f".{path.name}.", suffix=".tmp", dir=path.parent)
+    try:
+        with os.fdopen(fd, "wb") as stream:
+            stream.write(data)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(temporary, path)
+    except BaseException:
+        try:
+            os.unlink(temporary)
+        except FileNotFoundError:
+            pass
+        raise
+
+
 def load_source_titles(source: Path) -> dict[int, str]:
-    """Read exact source titles; fail closed on duplicates or missing IDs."""
     found: dict[int, str] = {}
     for line in source.read_text(encoding="utf-8-sig").splitlines():
         match = re.match(r"^\s*(\d{1,4})[.)]\s+(.+?)\s*$", line)
@@ -90,7 +109,6 @@ def load_source_titles(source: Path) -> dict[int, str]:
 
 
 def topological_order(dependencies: dict[int, list[int]]) -> list[int]:
-    """Stable Kahn sort; reject unknown nodes, self-edges and cycles."""
     nodes = set(dependencies)
     indegree = {node: 0 for node in nodes}
     children = {node: [] for node in nodes}
@@ -115,8 +133,7 @@ def topological_order(dependencies: dict[int, list[int]]) -> list[int]:
                 ready.append(child)
                 ready.sort()
     if len(ordered) != len(nodes):
-        cyclic = sorted(node for node, degree in indegree.items() if degree)
-        raise ValueError(f"Циклические зависимости: {cyclic}")
+        raise ValueError(f"Циклические зависимости: {sorted(n for n, d in indegree.items() if d)}")
     return ordered
 
 
@@ -125,20 +142,20 @@ def _load_module(item_id: int, items_dir: Path):
     path = items_dir / filename
     if not path.is_file():
         raise FileNotFoundError(f"{item_id}: отсутствует алгоритм {path}")
-    module_name = f"genesis_stage01_item_{item_id:03d}"
-    spec = importlib.util.spec_from_file_location(module_name, path)
+    name = f"genesis_stage01_item_{item_id:03d}"
+    spec = importlib.util.spec_from_file_location(name, path)
     if spec is None or spec.loader is None:
         raise ImportError(f"{item_id}: невозможно загрузить {path}")
     module = importlib.util.module_from_spec(spec)
-    sys.modules[module_name] = module
+    sys.modules[name] = module
     spec.loader.exec_module(module)
     function = getattr(module, function_name, None)
     if not callable(function):
         raise TypeError(f"{item_id}: {filename} не экспортирует {function_name}()")
-    expected_id = f"GEN-PROD-{item_id:03d}"
-    if getattr(module, "ITEM_ID", None) != expected_id:
-        raise ValueError(f"{item_id}: ITEM_ID модуля не равен {expected_id}")
-    return module, function
+    expected = f"GEN-PROD-{item_id:03d}"
+    if getattr(module, "ITEM_ID", None) != expected:
+        raise ValueError(f"{item_id}: ITEM_ID модуля не равен {expected}")
+    return module, function, path
 
 
 def _jsonable(value: Any) -> Any:
@@ -148,7 +165,7 @@ def _jsonable(value: Any) -> Any:
         return value.model_dump(mode="json")
     if hasattr(value, "dict") and callable(value.dict):
         return value.dict()
-    if isinstance(value, dict):
+    if isinstance(value, (dict, list)):
         return value
     raise TypeError(f"Алгоритм вернул неподдерживаемый тип: {type(value).__name__}")
 
@@ -157,34 +174,43 @@ def _read_input(path: Path) -> tuple[dict[str, Any], list[int]]:
     payload = json.loads(path.read_text(encoding="utf-8"))
     if not isinstance(payload, dict) or set(payload) - {"brief", "depends_on"}:
         raise ValueError(f"{path}: ожидается объект с полями brief и depends_on")
-    brief = payload.get("brief")
-    deps = payload.get("depends_on", [])
+    brief, deps = payload.get("brief"), payload.get("depends_on", [])
     if not isinstance(brief, dict):
         raise ValueError(f"{path}: brief должен быть JSON-объектом")
-    if not isinstance(deps, list) or any(type(x) is not int or x < 1 or x > 30 for x in deps):
+    if not isinstance(deps, list) or any(type(x) is not int or x not in ITEMS for x in deps):
         raise ValueError(f"{path}: depends_on должен содержать ID 1..30")
     if len(deps) != len(set(deps)):
         raise ValueError(f"{path}: повторные depends_on")
     return brief, sorted(deps)
 
 
-def _verified_existing_artifact(path: Path, item_id: int) -> bool:
-    if not path.is_file():
-        return False
+def _read_verified_artifact(path: Path, item_id: int) -> dict[str, Any]:
     artifact = json.loads(path.read_text(encoding="utf-8"))
+    if artifact.get("schema_version") != SCHEMA_VERSION:
+        raise ValueError(f"{path}: неподдерживаемая schema_version")
     if artifact.get("source_item_id") != item_id:
         raise ValueError(f"{path}: source_item_id не совпадает")
     result = artifact.get("result")
-    expected = artifact.get("result_sha256")
-    if not isinstance(result, (dict, list)) or sha256_bytes(canonical_bytes(result)) != expected:
-        raise ValueError(f"{path}: повреждён result или SHA-256 не совпадает")
-    return True
+    if not isinstance(result, (dict, list)):
+        raise ValueError(f"{path}: отсутствует структурированный result")
+    if sha256_bytes(canonical_bytes(result)) != artifact.get("result_sha256"):
+        raise ValueError(f"{path}: result SHA-256 не совпадает")
+    if not isinstance(artifact.get("fingerprint"), str) or len(artifact["fingerprint"]) != 64:
+        raise ValueError(f"{path}: отсутствует fingerprint")
+    return artifact
+
+
+def _supports_upstream(function: Any) -> bool:
+    parameters = inspect.signature(function).parameters
+    return "upstream" in parameters or any(
+        p.kind is inspect.Parameter.VAR_KEYWORD for p in parameters.values()
+    )
 
 
 def execute_stage(source: Path, inputs_dir: Path, output_dir: Path,
                   items_dir: Path, item_ids: list[int] | None = None) -> dict[str, Any]:
     titles = load_source_titles(source)
-    selected = sorted(set(item_ids or range(1, 31)))
+    selected = sorted(set(range(1, 31) if item_ids is None else item_ids))
     if not selected or any(type(x) is not int or x not in ITEMS for x in selected):
         raise ValueError("Запрошены недопустимые ID; допустимы 1..30")
 
@@ -196,33 +222,56 @@ def execute_stage(source: Path, inputs_dir: Path, output_dir: Path,
         if not path.is_file():
             raise FileNotFoundError(f"Нет входного брифа для пункта {item_id}: {path}")
         brief, deps = _read_input(path)
-        inputs[item_id] = brief
-        dependencies[item_id] = [d for d in deps if d in selected]
+        inputs[item_id], dependencies[item_id] = brief, deps
         input_hashes[item_id] = sha256_file(path)
 
-    # Dependencies outside this invocation must already have valid artifacts.
     output_dir.mkdir(parents=True, exist_ok=True)
-    for item_id in selected:
-        for dep in set(_read_input(inputs_dir / f"{item_id:03d}.json")[1]):
-            if dep not in selected and not _verified_existing_artifact(
-                    output_dir / f"GEN-PROD-{dep:03d}.json", dep):
-                raise ValueError(f"{item_id}: отсутствует проверенный upstream-артефакт {dep}")
+    external = sorted({dep for deps in dependencies.values() for dep in deps if dep not in selected})
+    artifacts: dict[int, dict[str, Any]] = {}
+    for dep in external:
+        path = output_dir / f"GEN-PROD-{dep:03d}.json"
+        if not path.is_file():
+            raise ValueError(f"Отсутствует upstream-артефакт {dep}")
+        artifacts[dep] = _read_verified_artifact(path, dep)
 
-    order = topological_order(dependencies)
-    completed: list[dict[str, Any]] = []
+    order = topological_order({node: [dep for dep in deps if dep in selected]
+                               for node, deps in dependencies.items()})
     source_hash = sha256_file(source)
+    completed: list[dict[str, Any]] = []
+
     for item_id in order:
+        module, function, module_path = _load_module(item_id, items_dir)
+        algorithm_version = str(getattr(module, "VERSION", "unknown"))
+        algorithm_hash = sha256_file(module_path)
+        upstream = {dep: artifacts[dep]["result"] for dep in dependencies[item_id]}
+        upstream_hashes = {str(dep): artifacts[dep]["result_sha256"]
+                           for dep in dependencies[item_id]}
+        fingerprint_payload = {
+            "schema_version": SCHEMA_VERSION,
+            "source_sha256": source_hash,
+            "input_sha256": input_hashes[item_id],
+            "algorithm_sha256": algorithm_hash,
+            "algorithm_version": algorithm_version,
+            "upstream_result_sha256": upstream_hashes,
+        }
+        fingerprint = sha256_bytes(canonical_bytes(fingerprint_payload))
         artifact_path = output_dir / f"GEN-PROD-{item_id:03d}.json"
-        # Reuse is permitted only for an exact source+input match and a valid result hash.
-        if _verified_existing_artifact(artifact_path, item_id):
-            old = json.loads(artifact_path.read_text(encoding="utf-8"))
-            if old.get("source_sha256") == source_hash and old.get("input_sha256") == input_hashes[item_id]:
-                completed.append({"item_id": item_id, "status": "REUSED", "artifact": str(artifact_path),
+
+        if artifact_path.is_file():
+            old = _read_verified_artifact(artifact_path, item_id)
+            if old.get("fingerprint") == fingerprint:
+                artifacts[item_id] = old
+                completed.append({"item_id": item_id, "status": "REUSED",
                                   "result_sha256": old["result_sha256"]})
                 continue
 
-        module, function = _load_module(item_id, items_dir)
-        result = _jsonable(function(inputs[item_id]))
+        if upstream and not _supports_upstream(function):
+            raise TypeError(
+                f"{item_id}: объявлены зависимости {sorted(upstream)}, "
+                "но алгоритм не принимает upstream=; зависимость нельзя считать исполненной"
+            )
+        raw_result = function(inputs[item_id], upstream=upstream) if upstream else function(inputs[item_id])
+        result = _jsonable(raw_result)
         result_hash = sha256_bytes(canonical_bytes(result))
         artifact = {
             "schema_version": SCHEMA_VERSION,
@@ -230,18 +279,16 @@ def execute_stage(source: Path, inputs_dir: Path, output_dir: Path,
             "source_item_id": item_id,
             "source_title": titles[item_id],
             "algorithm_item_id": getattr(module, "ITEM_ID"),
-            "algorithm_version": getattr(module, "VERSION", "unknown"),
-            "source_sha256": source_hash,
-            "input_sha256": input_hashes[item_id],
+            "algorithm_version": algorithm_version,
+            **fingerprint_payload,
+            "fingerprint": fingerprint,
             "result_sha256": result_hash,
             "result": result,
         }
-        target = artifact_path.with_suffix(".json.tmp")
-        target.write_text(json.dumps(artifact, ensure_ascii=False, indent=2, allow_nan=False) + "\n",
-                          encoding="utf-8")
-        target.replace(artifact_path)
+        atomic_json(artifact_path, artifact)
+        artifacts[item_id] = artifact
         completed.append({"item_id": item_id, "status": "EXECUTED_NOT_ACCEPTED",
-                          "artifact": str(artifact_path), "result_sha256": result_hash})
+                          "result_sha256": result_hash})
 
     report = {
         "schema_version": SCHEMA_VERSION,
@@ -254,21 +301,17 @@ def execute_stage(source: Path, inputs_dir: Path, output_dir: Path,
         "accepted_count": 0,
         "note": "EXECUTED_NOT_ACCEPTED is not ACCEPTED; item-level QA and authorized approvals remain mandatory.",
     }
-    report_path = output_dir / "stage-01-execution-report.json"
-    tmp = report_path.with_suffix(".json.tmp")
-    tmp.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    tmp.replace(report_path)
+    atomic_json(output_dir / "stage-01-execution-report.json", report)
     return report
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, default=DEFAULT_SOURCE)
-    parser.add_argument("--inputs", type=Path, required=True,
-                        help="Каталог с 001.json..030.json; каждый файл: {brief, depends_on?}")
+    parser.add_argument("--inputs", type=Path, required=True)
     parser.add_argument("--output", type=Path, default=Path("build/stage-01"))
     parser.add_argument("--items-dir", type=Path, default=Path(__file__).resolve().parent)
-    parser.add_argument("--ids", default="1-30", help="Например 1-30 или 1,2,7")
+    parser.add_argument("--ids", default="1-30")
     args = parser.parse_args(argv)
     try:
         if "-" in args.ids:
