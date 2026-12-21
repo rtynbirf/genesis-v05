@@ -210,6 +210,87 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual(run.artifacts["charter"].content["kind"], "project_charter")
         self.assertEqual(run.artifacts["g01"].content["decision"], "APPROVED")
 
+    def test_core_story_requires_logline_and_beats(self):
+        intent = {
+            "schema": "genesis.intent.v1",
+            "intent_id": "story-bad",
+            "objective": "fail closed",
+            "required_outputs": ["story"],
+            "tasks": [
+                {
+                    "task_id": "story",
+                    "capability": "core.story",
+                    "inputs": {"logline": "only logline"},
+                    "acceptance": {"type": "object", "required_keys": ["kind"]},
+                },
+            ],
+        }
+        runtime = IntentRuntime(builtin_handlers())
+        run = runtime.execute(runtime.from_intent(intent))
+        self.assertEqual(run.tasks["story"].status, "FAILED")
+        self.assertEqual(run.verdict, "PARTIAL")
+
+    def test_core_story_then_g02_approved(self):
+        intent = {
+            "schema": "genesis.intent.v1",
+            "intent_id": "story-g02",
+            "objective": "charter → story → G02",
+            "required_outputs": ["g02"],
+            "tasks": [
+                {
+                    "task_id": "charter",
+                    "capability": "core.charter",
+                    "inputs": {
+                        "title": "Pilot",
+                        "objective": "curiosity",
+                        "audience": "children 6-9",
+                        "format": "2D 5min",
+                    },
+                    "acceptance": {"type": "object", "required_keys": ["kind", "title"]},
+                },
+                {
+                    "task_id": "story",
+                    "capability": "core.story",
+                    "depends_on": ["charter"],
+                    "inputs": {
+                        "logline": "A child asks why the sky is blue and finds a path of light.",
+                        "theme": "observation",
+                        "audience": "children 6-9",
+                        "beats": [
+                            {"id": "B01", "text": "Question appears"},
+                            {"id": "B02", "text": "Experiment with light"},
+                            {"id": "B03", "text": "Answer without spoiling wonder"},
+                        ],
+                    },
+                    "acceptance": {
+                        "type": "object",
+                        "required_keys": ["kind", "logline", "beats"],
+                    },
+                },
+                {
+                    "task_id": "g02",
+                    "capability": "core.gate_decide",
+                    "depends_on": ["story"],
+                    "inputs": {
+                        "gate_id": "G02",
+                        "decision": "APPROVED",
+                        "evidence_map": {"story_package": "story"},
+                        "required_evidence": ["story_package"],
+                        "decided_by": "qa-agent",
+                    },
+                    "acceptance": {"type": "object", "required_keys": ["kind", "decision"]},
+                },
+            ],
+        }
+        runtime = IntentRuntime(builtin_handlers())
+        run = runtime.execute(runtime.from_intent(intent))
+        self.assertEqual(run.verdict, "PASS")
+        story = run.artifacts["story"].content
+        self.assertEqual(story["kind"], "story_package")
+        self.assertEqual(len(story["beats"]), 3)
+        self.assertEqual(story["parent_charter_hash"], run.artifacts["charter"].content_hash)
+        self.assertEqual(run.artifacts["g02"].content["decision"], "APPROVED")
+
 
 if __name__ == "__main__":
     unittest.main()
