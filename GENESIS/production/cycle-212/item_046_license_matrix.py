@@ -7,7 +7,7 @@ from datetime import date
 
 ITEM_ID="GEN-PROD-046"
 TYPES={"image","music","sound_effect","font","3d_model","texture","video","stock_footage","software","plugin","dataset","voice","other"}
-USES={"internal_review","reference_only","adaptation","editing","rendering","synchronization","distribution","commercial_distribution","broadcast","marketing","streaming","archival"}
+USES={"internal_review","reference_only","adaptation","editing","rendering","synchronization","distribution","commercial_distribution","broadcast","marketing","streaming","archival","training"}
 HEX64=re.compile(r"^[0-9a-f]{64}$")
 def req(v,k):
  if not isinstance(v,str) or not v.strip(): raise ValueError(f"{k}: non-empty string required")
