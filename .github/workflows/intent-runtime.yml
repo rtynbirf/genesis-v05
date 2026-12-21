@@ -6,13 +6,18 @@ on:
       - 'intent_runtime.py'
       - 'gate_capability.py'
       - 'process_registry.py'
+      - 'production_capabilities.py'
+      - 'test_process_registry.py'
       - 'test_intent_runtime.py'
       - 'examples/intent_minimal.json'
       - '.github/workflows/intent-runtime.yml'
   pull_request:
     paths:
       - 'intent_runtime.py'
+      - 'process_registry.py'
+      - 'production_capabilities.py'
       - 'test_intent_runtime.py'
+      - 'test_process_registry.py'
       - 'examples/intent_minimal.json'
       - '.github/workflows/intent-runtime.yml'
   workflow_dispatch:
@@ -25,6 +30,8 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - name: unit tests (exact HEAD)
         run: python3 -m unittest -v test_intent_runtime.py
+      - name: CORE process registry and production capability tests
+        run: python3 -m unittest -v test_process_registry.py
       - name: end-to-end minimal intent
         run: |
           python3 intent_runtime.py examples/intent_minimal.json --out run-report.json --artifacts /tmp/g-arts --journal /tmp/g-arts/journal.jsonl
