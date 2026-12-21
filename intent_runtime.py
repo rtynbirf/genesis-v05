@@ -8,10 +8,11 @@ Durable features (kernel spine toward production):
 - append-only JSONL execution journal with fsync
 - resume from verified ACCEPTED artifacts (skip re-execution)
 - content-addressed artifact store with collision detection
-- parallel frontier waves (independent task batches) for future workers
+- parallel frontier waves with concurrent in-wave execution (ThreadPool)
 """
 from __future__ import annotations
 
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
 from hashlib import sha256
@@ -174,12 +175,7 @@ class IntentRuntime:
 
     @staticmethod
     def parallel_frontiers(tasks: dict[str, Task]) -> list[list[str]]:
-        """Return successive waves of task_ids that can run concurrently.
-
-        World practice (DAG schedulers / platform eng): expose independent
-        frontiers even when the executor is still sequential. Workers and
-        leases plug in later behind the same contract.
-        """
+        """Return successive waves of task_ids that can run concurrently."""
         remaining = set(IntentRuntime.topological_order(tasks))
         done: set[str] = set()
         waves: list[list[str]] = []
@@ -239,82 +235,55 @@ class IntentRuntime:
             self._journal({"kind": "TASK_RESUMED", "task_id": task_id, "artifact_id": artifact.artifact_id, "at": _utc()})
         return restored
 
-    def execute(self, run: Run, resume: bool = True) -> Run:
+    def execute(self, run: Run, resume: bool = True, max_workers: int = 8) -> Run:
         if resume:
             self.load_accepted_from_store(run)
-        order = self.topological_order(run.tasks)
-        self._journal({"kind": "RUN_STARTED", "intent_id": run.intent_id, "order": order, "at": _utc()})
-        for task_id in order:
-            task = run.tasks[task_id]
-            if task.status == "ACCEPTED" and task_id in run.artifacts:
-                run.event("TASK_SKIPPED_RESUME", task_id=task_id)
+        waves = self.parallel_frontiers(run.tasks)
+        self._journal({"kind": "RUN_STARTED", "intent_id": run.intent_id, "waves": waves, "at": _utc()})
+        run.event("RUN_STARTED", parallel_frontiers=waves)
+
+        for wave_index, wave in enumerate(waves):
+            run.event("WAVE_STARTED", wave_index=wave_index, task_ids=list(wave))
+            self._journal({"kind": "WAVE_STARTED", "wave_index": wave_index, "task_ids": list(wave), "at": _utc()})
+
+            to_run: list[str] = []
+            for task_id in wave:
+                task = run.tasks[task_id]
+                if task.status == "ACCEPTED" and task_id in run.artifacts:
+                    run.event("TASK_SKIPPED_RESUME", task_id=task_id)
+                    continue
+                if any(run.tasks[parent].status != "ACCEPTED" for parent in task.depends_on):
+                    task.status = "BLOCKED"
+                    run.event("TASK_BLOCKED", task_id=task_id, reason="dependency_not_accepted")
+                    self._journal({"kind": "TASK_BLOCKED", "task_id": task_id, "at": _utc()})
+                    continue
+                to_run.append(task_id)
+
+            if not to_run:
+                run.event("WAVE_FINISHED", wave_index=wave_index, ran=[])
                 continue
-            if any(run.tasks[parent].status != "ACCEPTED" for parent in task.depends_on):
-                task.status = "BLOCKED"
-                run.event("TASK_BLOCKED", task_id=task_id, reason="dependency_not_accepted")
-                self._journal({"kind": "TASK_BLOCKED", "task_id": task_id, "at": _utc()})
-                continue
-            handler_name = task.capability
-            handler = self.handlers.get(handler_name)
-            if handler is None:
-                task.status, task.error = "FAILED", f"unregistered capability: {handler_name}"
-                run.event("TASK_FAILED", task_id=task_id, error=task.error)
-                self._journal({"kind": "TASK_FAILED", "task_id": task_id, "error": task.error, "at": _utc()})
-                continue
-            task.status = "RUNNING"
-            task.attempts += 1
-            run.event("TASK_STARTED", task_id=task_id, capability=handler_name)
-            parents = {parent: run.artifacts[parent] for parent in task.depends_on}
-            try:
-                content = handler(dict(task.inputs), parents)
-                self._verify_task_output(task, content)
-                digest = sha256(_canonical(content)).hexdigest()
-                artifact_id = f"art-{digest[:16]}"
-                artifact = Artifact(
-                    artifact_id=artifact_id,
-                    artifact_type=task.output_type,
-                    content=content,
-                    content_hash=digest,
-                    producer_task=task_id,
-                    parents=tuple(a.artifact_id for a in parents.values()),
-                    verdict="PASS",
-                )
-                run.artifacts[task_id] = artifact
-                self._persist(artifact, task_id)
-                task.status = "ACCEPTED"
-                run.event("TASK_ACCEPTED", task_id=task_id, artifact_id=artifact_id, sha256=digest)
-                self._journal({"kind": "TASK_ACCEPTED", "task_id": task_id, "artifact_id": artifact_id, "sha256": digest, "at": _utc()})
-            except Exception as exc:
-                task.error = f"{type(exc).__name__}: {exc}"
-                if task.fallback_capability and task.fallback_capability in self.handlers:
-                    fallback = task.fallback_capability
-                    run.event("RECOVERY_SELECTED", task_id=task_id, from_capability=handler_name, to_capability=fallback)
-                    task.status = "RUNNING"
-                    task.attempts += 1
+
+            workers = max(1, min(max_workers, len(to_run)))
+            results: dict[str, dict[str, Any]] = {}
+            with ThreadPoolExecutor(max_workers=workers) as pool:
+                futures = {pool.submit(self._compute_task, run, task_id): task_id for task_id in to_run}
+                for fut in as_completed(futures):
+                    task_id = futures[fut]
                     try:
-                        content = self.handlers[fallback](dict(task.inputs), parents)
-                        self._verify_task_output(task, content)
-                        digest = sha256(_canonical(content)).hexdigest()
-                        artifact = Artifact(
-                            f"art-{digest[:16]}",
-                            task.output_type,
-                            content,
-                            digest,
-                            task_id,
-                            tuple(a.artifact_id for a in parents.values()),
-                            verdict="PASS",
-                        )
-                        run.artifacts[task_id] = artifact
-                        self._persist(artifact, task_id)
-                        task.status, task.error = "ACCEPTED", None
-                        run.event("TASK_RECOVERED", task_id=task_id, capability=fallback, artifact_id=artifact.artifact_id)
-                        self._journal({"kind": "TASK_RECOVERED", "task_id": task_id, "artifact_id": artifact.artifact_id, "at": _utc()})
-                        continue
-                    except Exception as recovery_error:
-                        task.error += f"; fallback failed: {type(recovery_error).__name__}: {recovery_error}"
-                task.status = "FAILED"
-                run.event("TASK_FAILED", task_id=task_id, error=task.error)
-                self._journal({"kind": "TASK_FAILED", "task_id": task_id, "error": task.error, "at": _utc()})
+                        results[task_id] = fut.result()
+                    except Exception as exc:
+                        results[task_id] = {
+                            "ok": False,
+                            "error": f"{type(exc).__name__}: {exc}",
+                            "recovered": False,
+                        }
+
+            for task_id in sorted(results):
+                self._apply_task_result(run, task_id, results[task_id])
+
+            run.event("WAVE_FINISHED", wave_index=wave_index, ran=sorted(to_run))
+            self._journal({"kind": "WAVE_FINISHED", "wave_index": wave_index, "ran": sorted(to_run), "at": _utc()})
+
         missing_outputs = [
             key
             for key in run.required_outputs
@@ -329,6 +298,87 @@ class IntentRuntime:
         run.event("RUN_FINISHED", verdict=run.verdict)
         self._journal({"kind": "RUN_FINISHED", "intent_id": run.intent_id, "verdict": run.verdict, "at": _utc()})
         return run
+
+    def _compute_task(self, run: Run, task_id: str) -> dict[str, Any]:
+        """Worker body: no Run mutation. Main thread applies the result."""
+        task = run.tasks[task_id]
+        parents = {parent: run.artifacts[parent] for parent in task.depends_on}
+        handler_name = task.capability
+        handler = self.handlers.get(handler_name)
+        if handler is None:
+            return {"ok": False, "error": f"unregistered capability: {handler_name}", "recovered": False}
+
+        try:
+            content = handler(dict(task.inputs), parents)
+            self._verify_task_output(task, content)
+            digest = sha256(_canonical(content)).hexdigest()
+            return {
+                "ok": True,
+                "recovered": False,
+                "capability": handler_name,
+                "content": content,
+                "digest": digest,
+                "output_type": task.output_type,
+                "parent_ids": tuple(a.artifact_id for a in parents.values()),
+            }
+        except Exception as exc:
+            error = f"{type(exc).__name__}: {exc}"
+            if task.fallback_capability and task.fallback_capability in self.handlers:
+                fallback = task.fallback_capability
+                try:
+                    content = self.handlers[fallback](dict(task.inputs), parents)
+                    self._verify_task_output(task, content)
+                    digest = sha256(_canonical(content)).hexdigest()
+                    return {
+                        "ok": True,
+                        "recovered": True,
+                        "from_capability": handler_name,
+                        "capability": fallback,
+                        "content": content,
+                        "digest": digest,
+                        "output_type": task.output_type,
+                        "parent_ids": tuple(a.artifact_id for a in parents.values()),
+                    }
+                except Exception as recovery_error:
+                    error += f"; fallback failed: {type(recovery_error).__name__}: {recovery_error}"
+            return {"ok": False, "error": error, "recovered": False}
+
+    def _apply_task_result(self, run: Run, task_id: str, result: dict[str, Any]) -> None:
+        task = run.tasks[task_id]
+        task.attempts += 1
+        if result.get("recovered"):
+            task.attempts += 1
+            run.event(
+                "RECOVERY_SELECTED",
+                task_id=task_id,
+                from_capability=result.get("from_capability"),
+                to_capability=result.get("capability"),
+            )
+        if not result.get("ok"):
+            task.status = "FAILED"
+            task.error = str(result.get("error", "unknown failure"))
+            run.event("TASK_FAILED", task_id=task_id, error=task.error)
+            self._journal({"kind": "TASK_FAILED", "task_id": task_id, "error": task.error, "at": _utc()})
+            return
+
+        digest = result["digest"]
+        artifact_id = f"art-{digest[:16]}"
+        artifact = Artifact(
+            artifact_id=artifact_id,
+            artifact_type=result["output_type"],
+            content=result["content"],
+            content_hash=digest,
+            producer_task=task_id,
+            parents=tuple(result["parent_ids"]),
+            verdict="PASS",
+        )
+        run.artifacts[task_id] = artifact
+        self._persist(artifact, task_id)
+        task.status = "ACCEPTED"
+        task.error = None
+        kind = "TASK_RECOVERED" if result.get("recovered") else "TASK_ACCEPTED"
+        run.event(kind, task_id=task_id, artifact_id=artifact_id, sha256=digest, capability=result.get("capability"))
+        self._journal({"kind": kind, "task_id": task_id, "artifact_id": artifact_id, "sha256": digest, "at": _utc()})
 
     @staticmethod
     def _verify_task_output(task: Task, content: Any) -> None:
