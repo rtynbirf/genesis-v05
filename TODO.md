@@ -39,6 +39,16 @@
       Выбранный кандидат компилируется в IntentSpec для intent_runtime_v08.
       19 тестов; первый живой прогон — EP004 (`demo/creative_discovery_ep004/`).
       Содержание осей и утверждение концепции — ответственность проекта и человека.
+- [x] **Цикл концепции 061-069 (ТЗ GENESIS 3.1)**: Парето-сравнение без скалярного
+      score (061), пять врат — аудитория/драматургия (необходимость-вероятность)/
+      визуал/аниматик/условная серия с WAIVED-дисциплиной (062-066), выбор концепции
+      с доказательством фронта Парето (067), Concept Package с полной SHA-256 lineage
+      и заморозкой Acceptance Contract до производства (068), HUMAN_GATE утверждения
+      с пятью подписанными вопросами (069). 187 новых тестов; реестр и CI integrity-check.
+- [x] **NAR-022 — Narrative Event Ledger**: исполнимый слой Film State Graph —
+      PRECONDITION ∧ ACTION ⟹ POSTCONDITION, доказательная причинность (связь без
+      evidence запрещена), ацикличность причинности/порядка, человек-подпись.
+      19 тестов; мост между утверждённым концепт-пакетом (069) и story structure (070).
 - [ ] **v0.8 follow-up — distributed execution**: durable межпроцессные/межхостовые
       leases, очереди и shared-store locking; реальный multi-worker deployment,
       независимый visual/aesthetic QA и release adapters.
