@@ -501,3 +501,109 @@ A failed check creates a targeted repair task and reruns the affected checks. It
 - DramaAgent describes persistent story/character state and reflection-guided localized repair across audiovisual dimensions. https://aclanthology.org/2026.aacl-long.163/
 
 **Integration rule:** these principles must be implemented by extending the current GENESIS item owners, contracts, artifact schemas and dependency graph. Do not create a second orchestration layer, duplicate registries, or parallel approval system. Preserve the source item IDs and let each existing owner expose the required inputs, outputs, checks and repair effects.
+
+## Closed-loop operating policy — intent to verified film (2026-12-21)
+
+This addendum converts the research synthesis into an operating policy for the existing GENESIS owners. It is not a new orchestrator, registry, approval authority, or replacement for the 1,585-item source order.
+
+### 1. Compile intent before choosing production steps
+
+The initial brief must be compiled into a versioned **Intent Contract** using the existing project/creative-decision owners. It records:
+- author-stated purpose, audience and intended experience;
+- non-negotiable creative invariants and explicitly negotiable choices;
+- delivery requirements, constraints, rights/safety boundaries and resource envelope;
+- observable evidence that would support or contradict the intended audience effect;
+- unresolved questions, assumptions and confidence.
+
+The system may clarify, structure and expose contradictions. It must not silently invent the author's intent. If a missing decision materially changes the work, ask the authorized person; otherwise proceed with a clearly labelled reversible hypothesis.
+
+### 2. Choose the next action by value of information
+
+At every decision point, select the least expensive experiment that can resolve the most consequential uncertainty. Consider:
+- expected reduction in uncertainty or risk;
+- importance of the affected creative invariant or downstream dependency;
+- cost, latency and reversibility;
+- likelihood that the result changes a decision;
+- whether a human-only judgment is required.
+
+Examples: read-aloud before dialogue polish; thumbnails before detailed boards; scratch voices and temp sound before final recording; a short layout test before building a complex set; a low-resolution render before a full-quality render. Do not require every representation if the current evidence already answers the question.
+
+### 3. Run a closed-loop controller, not a checklist
+
+For each current artifact, GENESIS should repeatedly:
+1. observe the current version and its evidence;
+2. compare it with the Intent Contract, upstream accepted decisions and relevant quality dimensions;
+3. diagnose the smallest concrete gap or uncertainty;
+4. identify the originating artifact/decision and affected descendants in the existing DAG;
+5. choose repair, experiment, human review, or continue;
+6. execute within a declared cost/iteration budget;
+7. re-check the repaired artifact and only the affected dependents;
+8. preserve the prior version, evidence, rationale and result.
+
+The controller stops when all applicable release conditions are evidenced, when a human decision is required, or when a bounded retry/iteration budget is exhausted. It must never convert exhaustion into success.
+
+### 4. Separate quality dimensions; prohibit compensating scores
+
+Maintain distinct evidence for:
+- authorial-intent fidelity;
+- story comprehension and emotional/aesthetic effect;
+- narrative/world/character continuity;
+- visual composition, performance and motion;
+- editorial rhythm and audiovisual continuity;
+- factual accuracy where relevant;
+- rights, privacy, safety and age suitability;
+- technical integrity and delivery compliance.
+
+A strong score in one dimension cannot cancel a critical failure in another. Automated evaluators are triage and measurement instruments, not substitutes for director/author approval or real audience evidence. Any aggregate dashboard must expose the underlying dimensions, confidence, sample size and limitations.
+
+### 5. Treat creative feedback as evidence with context
+
+Every review note must bind to the exact artifact version and state the reviewer role, audience/context, question asked, method, observation, interpretation, confidence and limitation. Distinguish:
+- observed defect;
+- subjective preference;
+- alternative creative proposal;
+- factual/technical violation;
+- unresolved disagreement;
+- intentional ambiguity.
+
+Do not let majority preference erase a deliberate artistic choice. Escalate conflicts that affect authorial invariants or irreversible commitments to the authorized decision owner.
+
+### 6. Preserve intent through transformations
+
+Each major production artifact must carry traceable links to:
+**Intent Contract → dramatic/experiential function → scene/shot purpose → visual and audio execution → observed audience effect → final delivery evidence.**
+
+A downstream artist/agent may improve execution without changing the intended function. If the function itself must change, record a proposed change, impact analysis and authorized decision before treating it as the new intent baseline.
+
+### 7. Make production depth adaptive and reversible
+
+Use three operational modes inside existing item contracts:
+- **Explore:** cheap, disposable, parallel alternatives; minimal administration.
+- **Develop:** selected direction, living edit/animatic, tracked versions and targeted review.
+- **Commit/Deliver:** stable IDs, dependency tracking, rights and safety evidence, formal QC, reproducible build and release manifest.
+
+Promotion between modes depends on evidence and commitment, not elapsed time or a fixed stage count. A change to a committed upstream artifact invalidates only the dependent evidence that actually relied on it.
+
+### 8. Define the release proof
+
+The final deliverable is a reproducible package containing the master video, audio, subtitles/captions where required, delivery metadata, source/asset manifest, version lineage, rights/attribution records, QC report and hashes. Technical verification must decode the entire file and inspect stream properties, duration/frame count, audio-video synchronization, black/frozen/missing frames and delivery profile. Human creative acceptance remains separately recorded.
+
+**Release rule:** no “finished” state unless every applicable critical condition has current evidence bound to the exact master hash. A task marked complete, a successful render job, or a plausible preview is not proof that the film is ready.
+
+### 9. Measure whether autonomy is improving
+
+Track separate operational measures across real pilot films:
+- intent-preservation defects and unauthorized intent drift;
+- audience comprehension/response evidence against project goals;
+- continuity and technical defect escape rate;
+- rework volume and proportion of repairs localized to affected dependencies;
+- time/cost per validated creative decision;
+- human review burden and rate of escalations;
+- first-pass and final delivery validity.
+
+Do not optimize a single throughput metric. Promote a policy change only after a controlled pilot shows improvement without degrading other critical dimensions.
+
+### 10. Integration and rollout
+
+Map each rule to the existing owner, schema, tests and DAG edge before implementation. If an owner already exists, extend it; if ownership is unclear, record the gap rather than create a duplicate. Pilot the loop on one short film end-to-end, including at least one intentional creative revision and one localized technical repair. Compare the delivered film and evidence against the original Intent Contract before generalizing the policy.
+
