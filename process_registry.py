@@ -179,29 +179,29 @@ class ProcessRegistry:
                         },
                     }
                 )
-            elif pid == "PRE.storyboard":
+            elif pid == "POST.master":
                 tasks.append(
                     {
                         "task_id": pid,
-                        "capability": "core.storyboard",
+                        "capability": "core.master",
+                        "depends_on": list(proc.depends_on),
+                        "inputs": {"title": "CORE master"},
+                        "acceptance": {
+                            "type": "object",
+                            "required_keys": ["kind", "upstream"],
+                        },
+                    }
+                )
+            elif pid == "QC.report":
+                tasks.append(
+                    {
+                        "task_id": pid,
+                        "capability": "core.qc_report",
                         "depends_on": list(proc.depends_on),
                         "inputs": {},
                         "acceptance": {
                             "type": "object",
-                            "required_keys": ["kind", "shots", "source_story_hash"],
-                        },
-                    }
-                )
-            elif pid == "PRE.animatic":
-                tasks.append(
-                    {
-                        "task_id": pid,
-                        "capability": "core.animatic",
-                        "depends_on": list(proc.depends_on),
-                        "inputs": {"fps": 24},
-                        "acceptance": {
-                            "type": "object",
-                            "required_keys": ["kind", "fps", "timeline", "duration_seconds"],
+                            "required_keys": ["kind", "overall", "results"],
                         },
                     }
                 )
@@ -221,7 +221,10 @@ class ProcessRegistry:
                                 "status": "PLACEHOLDER",
                             }
                         },
-                        "acceptance": {"type": "object", "required_keys": ["process_id", "outputs"]},
+                        "acceptance": {
+                            "type": "object",
+                            "required_keys": ["process_id", "outputs"],
+                        },
                     }
                 )
         return {
