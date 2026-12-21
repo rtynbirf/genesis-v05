@@ -567,6 +567,7 @@ def stage_verify(cfg: dict, mode: str) -> dict:
     report["master_size_bytes"] = vid.stat().st_size
     required_checks = (
         report["checks"].get("duration", {}).get("ok") is True
+        and report["checks"].get("frames", {}).get("sampled", 0) > 0
         and report["checks"].get("frames", {}).get("ok_blank") is True
         and report["checks"].get("frames", {}).get("ok_flash") is True
         and report["checks"].get("audio_stream") is True
