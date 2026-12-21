@@ -131,6 +131,28 @@ class ProcessRegistry:
                         "acceptance": {"type": "object", "required_keys": ["kind", "title"]},
                     }
                 )
+            elif pid == "DEV.story":
+                tasks.append(
+                    {
+                        "task_id": pid,
+                        "capability": "core.story",
+                        "depends_on": list(proc.depends_on),
+                        "inputs": {
+                            "logline": "CORE vertical slice demonstrates Intent to Artifact",
+                            "theme": "provable production",
+                            "audience": "internal",
+                            "beats": [
+                                "Charter defines scope",
+                                "Story defines narrative spine",
+                                "Gates bind evidence",
+                            ],
+                        },
+                        "acceptance": {
+                            "type": "object",
+                            "required_keys": ["kind", "logline", "beats"],
+                        },
+                    }
+                )
             else:
                 tasks.append(
                     {
