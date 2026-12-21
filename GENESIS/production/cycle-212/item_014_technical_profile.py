@@ -163,8 +163,8 @@ def compile_profile(brief: dict[str, Any]) -> dict[str, Any]:
     missing = []
     for field in required:
         root, key = FIELD_PATHS[field]
-        present = field in normalized_video if root == "video" else (
-            field in normalized_audio if root == "audio" else bool(normalized_targets)
+        present = key in normalized_video if root == "video" else (
+            key in normalized_audio if root == "audio" else bool(normalized_targets)
         )
         if not present:
             missing.append(field)
