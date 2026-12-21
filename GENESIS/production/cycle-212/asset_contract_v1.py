@@ -178,6 +178,10 @@ def validate_asset(asset: Any) -> None:
     _non_empty_str(prov.get("created_at_utc"), "provenance.created_at_utc")
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z", prov["created_at_utc"]):
         raise ValueError("provenance.created_at_utc: UTC ISO-8601 required")
+    try:
+        datetime.strptime(prov["created_at_utc"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+    except ValueError as exc:
+        raise ValueError("provenance.created_at_utc: invalid calendar date/time") from exc
     if not isinstance(prov.get("attestations"), list):
         raise ValueError("provenance.attestations: array required")
 
@@ -210,6 +214,8 @@ def validate_asset(asset: Any) -> None:
 
 def validate_lineage(assets: list) -> None:
     """Every inputs/dependencies reference must resolve to an existing asset."""
+    for asset in assets:
+        validate_asset(asset)
     ids = {a["asset_id"] for a in assets}
     if len(ids) != len(assets):
         raise ValueError("lineage: duplicate asset_id values")
