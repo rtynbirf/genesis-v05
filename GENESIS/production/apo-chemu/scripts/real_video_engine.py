@@ -570,6 +570,8 @@ def stage_verify(cfg: dict, mode: str) -> dict:
 
     # 5) громкость (EBU R128)
     p = sh(["ffmpeg", "-nostdin", "-i", str(vid), "-af", "loudnorm=print_format=json", "-f", "null", "-"], timeout=900)
+    if p.returncode != 0:
+        raise RuntimeError(f"ffmpeg loudnorm failed ({p.returncode}): {p.stderr[-1200:]}")
     tail = p.stderr[-1200:]
     try:
         j = json.loads(tail[tail.index("{"):tail.rindex("}") + 1])
