@@ -7,8 +7,12 @@ from intent_runtime import ContractError, IntentRuntime, builtin_handlers
 
 
 def intent(tasks):
-    return {"intent_id": "test-1", "objective": "exercise runtime",
-            "required_outputs": [tasks[-1]["task_id"]], "tasks": tasks}
+    return {
+        "intent_id": "test-1",
+        "objective": "exercise runtime",
+        "required_outputs": [tasks[-1]["task_id"]],
+        "tasks": tasks,
+    }
 
 
 class RuntimeTests(unittest.TestCase):
@@ -16,21 +20,36 @@ class RuntimeTests(unittest.TestCase):
         self.runtime = IntentRuntime(builtin_handlers())
 
     def test_linear_dag_executes_and_emits_artifacts(self):
-        run = self.runtime.execute(self.runtime.from_intent(intent([
-            {"task_id": "a", "capability": "core.emit", "inputs": {"value": "story"}},
-            {"task_id": "b", "capability": "core.manifest", "depends_on": ["a"],
-             "inputs": {"title": "Pilot"}, "acceptance": {"type": "object", "required_keys": ["title", "sections"]}}
-        ])))
+        run = self.runtime.execute(
+            self.runtime.from_intent(
+                intent(
+                    [
+                        {"task_id": "a", "capability": "core.emit", "inputs": {"value": "story"}},
+                        {
+                            "task_id": "b",
+                            "capability": "core.manifest",
+                            "depends_on": ["a"],
+                            "inputs": {"title": "Pilot"},
+                            "acceptance": {"type": "object", "required_keys": ["title", "sections"]},
+                        },
+                    ]
+                )
+            )
+        )
         self.assertEqual(run.verdict, "PASS")
         self.assertEqual(run.tasks["b"].status, "ACCEPTED")
         self.assertEqual(run.artifacts["b"].content["sections"], ["story"])
 
     def test_cycle_is_rejected_before_execution(self):
         with self.assertRaisesRegex(ContractError, "cycle"):
-            self.runtime.from_intent(intent([
-                {"task_id": "a", "capability": "core.emit", "depends_on": ["b"]},
-                {"task_id": "b", "capability": "core.emit", "depends_on": ["a"]}
-            ]))
+            self.runtime.from_intent(
+                intent(
+                    [
+                        {"task_id": "a", "capability": "core.emit", "depends_on": ["b"]},
+                        {"task_id": "b", "capability": "core.emit", "depends_on": ["a"]},
+                    ]
+                )
+            )
 
     def test_required_output_must_reference_a_task(self):
         bad = intent([{"task_id": "a", "capability": "core.emit"}])
@@ -39,42 +58,59 @@ class RuntimeTests(unittest.TestCase):
             self.runtime.from_intent(bad)
 
     def test_failed_required_output_prevents_run_pass(self):
-        run = self.runtime.execute(self.runtime.from_intent(intent([
-            {"task_id": "a", "capability": "not.registered"}
-        ])))
+        run = self.runtime.execute(
+            self.runtime.from_intent(intent([{"task_id": "a", "capability": "not.registered"}]))
+        )
         self.assertEqual(run.verdict, "PARTIAL")
         self.assertTrue(any(e["kind"] == "OUTPUTS_MISSING" for e in run.events))
 
     def test_unknown_dependency_is_rejected(self):
         with self.assertRaisesRegex(ContractError, "unknown task"):
-            self.runtime.from_intent(intent([
-                {"task_id": "a", "capability": "core.emit", "depends_on": ["missing"]}
-            ]))
+            self.runtime.from_intent(
+                intent([{"task_id": "a", "capability": "core.emit", "depends_on": ["missing"]}])
+            )
 
     def test_missing_capability_fails_closed(self):
-        run = self.runtime.execute(self.runtime.from_intent(intent([
-            {"task_id": "a", "capability": "not.registered"}
-        ])))
+        run = self.runtime.execute(
+            self.runtime.from_intent(intent([{"task_id": "a", "capability": "not.registered"}]))
+        )
         self.assertEqual(run.verdict, "PARTIAL")
         self.assertEqual(run.tasks["a"].status, "FAILED")
 
     def test_failed_parent_blocks_descendant(self):
-        run = self.runtime.execute(self.runtime.from_intent(intent([
-            {"task_id": "a", "capability": "not.registered"},
-            {"task_id": "b", "capability": "core.manifest", "depends_on": ["a"]}
-        ])))
+        run = self.runtime.execute(
+            self.runtime.from_intent(
+                intent(
+                    [
+                        {"task_id": "a", "capability": "not.registered"},
+                        {"task_id": "b", "capability": "core.manifest", "depends_on": ["a"]},
+                    ]
+                )
+            )
+        )
         self.assertEqual(run.tasks["b"].status, "BLOCKED")
 
     def test_fallback_is_recorded_and_used(self):
         def fail(_inputs, _parents):
             raise RuntimeError("seeded defect")
+
         handlers = builtin_handlers()
         handlers["test.fail"] = fail
         runtime = IntentRuntime(handlers)
-        run = runtime.execute(runtime.from_intent(intent([
-            {"task_id": "a", "capability": "test.fail", "fallback_capability": "core.emit",
-             "inputs": {"value": "recovered"}}
-        ])))
+        run = runtime.execute(
+            runtime.from_intent(
+                intent(
+                    [
+                        {
+                            "task_id": "a",
+                            "capability": "test.fail",
+                            "fallback_capability": "core.emit",
+                            "inputs": {"value": "recovered"},
+                        }
+                    ]
+                )
+            )
+        )
         self.assertEqual(run.verdict, "PASS")
         self.assertEqual(run.artifacts["a"].content, "recovered")
         self.assertTrue(any(e["kind"] == "TASK_RECOVERED" for e in run.events))
@@ -82,18 +118,76 @@ class RuntimeTests(unittest.TestCase):
     def test_artifact_store_is_content_addressed(self):
         with tempfile.TemporaryDirectory() as directory:
             runtime = IntentRuntime(builtin_handlers(), directory)
-            run = runtime.execute(runtime.from_intent(intent([
-                {"task_id": "a", "capability": "core.emit", "inputs": {"value": "same"}}
-            ])))
+            run = runtime.execute(
+                runtime.from_intent(
+                    intent([{"task_id": "a", "capability": "core.emit", "inputs": {"value": "same"}}])
+                )
+            )
             artifact = next(iter(run.artifacts.values()))
             self.assertTrue((Path(directory) / f"{artifact.artifact_id}.json").exists())
 
     def test_acceptance_rejects_bad_output(self):
-        run = self.runtime.execute(self.runtime.from_intent(intent([
-            {"task_id": "a", "capability": "core.emit", "inputs": {"value": "not-object"},
-             "acceptance": {"type": "object"}}
-        ])))
+        run = self.runtime.execute(
+            self.runtime.from_intent(
+                intent(
+                    [
+                        {
+                            "task_id": "a",
+                            "capability": "core.emit",
+                            "inputs": {"value": "not-object"},
+                            "acceptance": {"type": "object"},
+                        }
+                    ]
+                )
+            )
+        )
         self.assertEqual(run.tasks["a"].status, "FAILED")
+
+
+class ResumeTests(unittest.TestCase):
+    def test_resume_skips_already_accepted_tasks(self):
+        with tempfile.TemporaryDirectory() as directory:
+            store = Path(directory) / "arts"
+            journal = Path(directory) / "journal.jsonl"
+            runtime = IntentRuntime(builtin_handlers(), store, journal)
+            payload = intent(
+                [
+                    {"task_id": "a", "capability": "core.emit", "inputs": {"value": "story"}},
+                    {
+                        "task_id": "b",
+                        "capability": "core.manifest",
+                        "depends_on": ["a"],
+                        "inputs": {"title": "Pilot"},
+                        "acceptance": {"type": "object", "required_keys": ["title", "sections"]},
+                    },
+                ]
+            )
+            first = runtime.execute(runtime.from_intent(payload), resume=False)
+            self.assertEqual(first.verdict, "PASS")
+            second = runtime.execute(runtime.from_intent(payload), resume=True)
+            self.assertEqual(second.verdict, "PASS")
+            self.assertTrue(any(e["kind"] == "TASK_RESUMED" for e in second.events))
+            self.assertTrue(any(e["kind"] == "TASK_SKIPPED_RESUME" for e in second.events))
+            self.assertTrue(journal.exists())
+            lines = journal.read_text(encoding="utf-8").strip().splitlines()
+            self.assertGreaterEqual(len(lines), 2)
+
+    def test_tampered_artifact_is_not_resumed(self):
+        with tempfile.TemporaryDirectory() as directory:
+            store = Path(directory) / "arts"
+            runtime = IntentRuntime(builtin_handlers(), store)
+            payload = intent(
+                [{"task_id": "a", "capability": "core.emit", "inputs": {"value": "clean"}}]
+            )
+            first = runtime.execute(runtime.from_intent(payload), resume=False)
+            art = first.artifacts["a"]
+            path = store / f"{art.artifact_id}.json"
+            data = json.loads(path.read_text(encoding="utf-8"))
+            data["content"] = "tampered"
+            path.write_text(json.dumps(data), encoding="utf-8")
+            second = runtime.execute(runtime.from_intent(payload), resume=True)
+            self.assertEqual(second.tasks["a"].status, "ACCEPTED")
+            self.assertFalse(any(e["kind"] == "TASK_RESUMED" for e in second.events))
 
 
 if __name__ == "__main__":
