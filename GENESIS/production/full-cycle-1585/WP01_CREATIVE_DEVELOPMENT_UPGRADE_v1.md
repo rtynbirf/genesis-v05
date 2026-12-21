@@ -433,3 +433,15 @@ These are audit findings, not claims that the modules have passed their test sui
 7. Promote only verified improvements to accepted production policy; keep context-dependent methods as selectable strategies.
 
 **No item status is changed by this research addendum.**
+
+
+## Research update — audiovisual continuity and audience-response control (2026-12-21)
+
+The following 2026 results strengthen the implementation direction without becoming artistic formulas:
+
+- **CANVAS (Findings EMNLP 2026)** studies multi-shot visual continuity through persistent character identity, background anchors and location-aware planning. Its reported gains are benchmark-specific, not proof of production-ready quality. GENESIS implication: visual continuity checks should operate across shot sequences and carry explicit character, prop and location anchors—not only compare isolated generated frames. https://aclanthology.org/2026.findings-emnlp.92/
+- **DramaAgent (AACL/IJCNLP 2026)** uses hierarchical planning, persistent story/character state, scene-wise generation and targeted repair across audiovisual dimensions. GENESIS implication: preserve a cross-scene state and route diagnosed failures to the smallest affected artifact/shot; do not regenerate whole sequences by default. https://aclanthology.org/2026.aacl-long.163/
+- **ReaderScope (EMNLP 2026)** explores reader-response trajectories as control signals for revision. GENESIS implication: audience effect can be tested at multiple points in a story, but simulated reader response must remain a hypothesis until validated with real viewers. https://aclanthology.org/2026.emnlp-main.1074/
+- **Blender Studio design principles** make editorial/previz the reference point across production, centralize review/approval and use version control rather than manual version naming. GENESIS implication: the current edit/animatic is a shared context for downstream shot work; approvals and notes must bind to exact artifact versions. https://studio.blender.org/tools/overview/design-principles
+
+These findings reinforce four separate quality dimensions: narrative consistency, visual/audio continuity, audience comprehension/response, and artistic intent. They must not be collapsed into one weighted “quality score”. Automated checks may identify risks and evidence gaps; authorial choices and final creative approval remain human decisions.
