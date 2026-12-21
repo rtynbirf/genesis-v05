@@ -69,6 +69,19 @@ CREATE TABLE IF NOT EXISTS artifacts (
   created_at       REAL NOT NULL,
   PRIMARY KEY (name, artifact_id)
 );
+CREATE TABLE IF NOT EXISTS derivations (
+  name             TEXT NOT NULL,
+  derivation_id    TEXT NOT NULL,
+  artifact_id      TEXT NOT NULL,
+  producer         TEXT NOT NULL,
+  task_id          TEXT,
+  parent_artifacts TEXT NOT NULL,
+  derivation_sha256 TEXT NOT NULL,
+  created_at       REAL NOT NULL,
+  PRIMARY KEY (name, derivation_id)
+);
+CREATE INDEX IF NOT EXISTS idx_derivations_artifact
+  ON derivations(name, artifact_id);
 CREATE TABLE IF NOT EXISTS latest (
   name        TEXT PRIMARY KEY,
   artifact_id TEXT NOT NULL
@@ -100,6 +113,7 @@ class DistributedStore:
         with closing(_connect(self.db_path)) as conn:
             conn.execute("PRAGMA journal_mode=WAL")
             conn.executescript(_SCHEMA_SQL)
+            self._backfill_derivations(conn)
             created = conn.execute(
                 "SELECT COUNT(*) FROM events WHERE event='STORE_CREATED'"
             ).fetchone()[0]
@@ -110,6 +124,57 @@ class DistributedStore:
                      canonical({"schema": STORE_SCHEMA, "root": str(self.root)})),
                 )
             conn.commit()
+
+    @staticmethod
+    def _derivation_id(name: str, artifact_id: str, producer: str,
+                       task_id: str | None,
+                       parent_artifacts: dict[str, str]) -> str:
+        # Time is excluded so identical derivations remain idempotent.
+        return digest({
+            "schema": "GENESIS-DERIVATION-1",
+            "name": name,
+            "artifact_id": artifact_id,
+            "producer": producer,
+            "task_id": task_id,
+            "parent_artifacts": dict(parent_artifacts),
+        })
+
+    @staticmethod
+    def _derivation_record(name: str, derivation_id: str, artifact_id: str,
+                           producer: str, task_id: str | None,
+                           parent_artifacts: dict[str, str],
+                           created_at: float) -> dict:
+        return {
+            "derivation_id": derivation_id, "name": name,
+            "artifact_id": artifact_id, "producer": producer,
+            "task_id": task_id, "parent_artifacts": dict(parent_artifacts),
+            "created_at": created_at,
+        }
+
+    @classmethod
+    def _backfill_derivations(cls, conn: sqlite3.Connection) -> None:
+        """Add a derivation witness for every legacy content-addressed record."""
+        rows = conn.execute(
+            "SELECT name, artifact_id, producer, task_id, parent_artifacts, created_at "
+            "FROM artifacts"
+        ).fetchall()
+        for name, artifact_id, producer, task_id, parents_json, created_at in rows:
+            parents = json.loads(parents_json)
+            derivation_id = cls._derivation_id(
+                name, artifact_id, producer, task_id, parents
+            )
+            record = cls._derivation_record(
+                name, derivation_id, artifact_id, producer, task_id,
+                parents, created_at,
+            )
+            conn.execute(
+                "INSERT OR IGNORE INTO derivations"
+                "(name, derivation_id, artifact_id, producer, task_id, "
+                " parent_artifacts, derivation_sha256, created_at) "
+                "VALUES (?,?,?,?,?,?,?,?)",
+                (name, derivation_id, artifact_id, producer, task_id,
+                 canonical(parents), digest(record), created_at),
+            )
 
     # ---------------------------------------------------------------- journal
     @staticmethod
@@ -210,15 +275,63 @@ class DistributedStore:
                 (name, artifact_id, value_sha, producer, task_id,
                  canonical(parent_artifacts), canonical(frozen), record_sha, now),
             )
+            derivation_id = DistributedStore._derivation_id(
+                name, artifact_id, producer, task_id, parent_artifacts
+            )
+            derivation = DistributedStore._derivation_record(
+                name, derivation_id, artifact_id, producer, task_id,
+                parent_artifacts, now,
+            )
+            conn.execute(
+                "INSERT OR IGNORE INTO derivations"
+                "(name, derivation_id, artifact_id, producer, task_id, "
+                " parent_artifacts, derivation_sha256, created_at) "
+                "VALUES (?,?,?,?,?,?,?,?)",
+                (name, derivation_id, artifact_id, producer, task_id,
+                 canonical(parent_artifacts), digest(derivation), now),
+            )
             conn.execute(
                 "INSERT INTO latest(name, artifact_id) VALUES (?,?)"
                 " ON CONFLICT(name) DO UPDATE SET artifact_id=excluded.artifact_id",
                 (name, artifact_id),
             )
             published[name] = artifact_id
-        DistributedStore._event(conn, "ARTIFACTS_PUBLISHED", producer=producer,
-                                task_id=task_id, artifacts=dict(published))
+        DistributedStore._event(
+            conn, "ARTIFACTS_PUBLISHED", producer=producer, task_id=task_id,
+            artifacts=dict(published),
+        )
         return published
+
+    def get_derivations(self, name: str,
+                        artifact_id: str | None = None) -> list[dict]:
+        """Return independently verifiable derivations for a content artifact."""
+        query = (
+            "SELECT derivation_id, artifact_id, producer, task_id, "
+            "parent_artifacts, derivation_sha256, created_at "
+            "FROM derivations WHERE name=?"
+        )
+        args: tuple = (name,)
+        if artifact_id is not None:
+            query += " AND artifact_id=?"
+            args = (name, artifact_id)
+        query += " ORDER BY created_at, derivation_id"
+        with closing(_connect(self.db_path)) as conn:
+            rows = conn.execute(query, args).fetchall()
+        result = []
+        for derivation_id, artifact_id_value, producer, task_id, parents_json, record_sha, created_at in rows:
+            parents = json.loads(parents_json)
+            record = self._derivation_record(
+                name, derivation_id, artifact_id_value, producer, task_id,
+                parents, created_at,
+            )
+            if (self._derivation_id(
+                    name, artifact_id_value, producer, task_id, parents
+                ) != derivation_id or digest(record) != record_sha):
+                raise ValueError(
+                    f"derivation provenance integrity failure: {name}/{derivation_id[:12]}"
+                )
+            result.append(record)
+        return result
 
     def latest_artifacts(self) -> dict[str, str]:
         with closing(_connect(self.db_path)) as conn:
@@ -259,8 +372,10 @@ class DistributedStore:
                 " parent_artifacts, value, record_sha256, created_at"
                 " FROM artifacts"
             ).fetchall()
+        artifact_keys = set()
         for (name, artifact_id, content_sha, producer, task_id, parents_json,
              value_json, record_sha, created_at) in rows:
+            artifact_keys.add((name, artifact_id))
             if names is not None and name not in names:
                 continue
             record = {
@@ -273,6 +388,35 @@ class DistributedStore:
                 failures.append(f"record hash mismatch: {name}/{artifact_id[:12]}")
             elif digest(json.loads(value_json)) != content_sha:
                 failures.append(f"content hash mismatch: {name}/{artifact_id[:12]}")
+
+        with closing(_connect(self.db_path)) as conn:
+            derivation_rows = conn.execute(
+                "SELECT name, derivation_id, artifact_id, producer, task_id, "
+                "parent_artifacts, derivation_sha256, created_at FROM derivations"
+            ).fetchall()
+        witnessed = set()
+        for (name, derivation_id, artifact_id, producer, task_id, parents_json,
+             record_sha, created_at) in derivation_rows:
+            if names is not None and name not in names:
+                continue
+            parents = json.loads(parents_json)
+            record = self._derivation_record(
+                name, derivation_id, artifact_id, producer, task_id,
+                parents, created_at,
+            )
+            if (name, artifact_id) not in artifact_keys:
+                failures.append(f"orphan derivation: {name}/{derivation_id[:12]}")
+            elif (self._derivation_id(
+                    name, artifact_id, producer, task_id, parents
+                ) != derivation_id or digest(record) != record_sha):
+                failures.append(
+                    f"derivation record hash mismatch: {name}/{derivation_id[:12]}"
+                )
+            witnessed.add((name, artifact_id))
+        for key in artifact_keys:
+            if names is None or key[0] in names:
+                if key not in witnessed:
+                    failures.append(f"missing derivation witness: {key[0]}/{key[1][:12]}")
         return failures
 
     # ------------------------------------------------------------- claiming
@@ -552,9 +696,11 @@ class DistributedStore:
             except (KeyError, ValueError) as exc:
                 failures.append(f"output unreadable: {name}: {exc}")
                 continue
+            derivations = self.get_derivations(name, record["artifact_id"])
             outputs[name] = {
                 "artifact_id": record["artifact_id"],
                 "content_sha256": record["content_sha256"],
+                "derivation_ids": [item["derivation_id"] for item in derivations],
             }
             value = record["value"]
             if isinstance(value, dict) and "status" in value:
