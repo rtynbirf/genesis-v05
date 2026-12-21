@@ -60,6 +60,7 @@ REQUIRED_FIELDS = {
     "execution_status",
     "qa_status",
     "evidence",
+    "content",
 }
 
 
@@ -132,7 +133,7 @@ def validate_asset(asset: Any) -> None:
     missing = REQUIRED_FIELDS - set(asset)
     if missing:
         raise ValueError(f"asset: missing required fields: {sorted(missing)}")
-    extra = set(asset) - REQUIRED_FIELDS - {"content", "qa_report_ref", "waiver"}
+    extra = set(asset) - REQUIRED_FIELDS - {"qa_report_ref", "waiver"}
     if extra:
         raise ValueError(f"asset: unknown fields: {sorted(extra)}")
 
@@ -164,7 +165,9 @@ def validate_asset(asset: Any) -> None:
 
     if not isinstance(asset["content_digest"], str) or not _SHA256_RE.fullmatch(asset["content_digest"]):
         raise ValueError("content_digest: lowercase SHA-256 required")
-    if isinstance(asset.get("content"), (dict, list)) and compute_digest(asset["content"]) != asset["content_digest"]:
+    # The digest is meaningful only if the content is present and always checked.
+    # Do not limit verification to dict/list: scalar JSON payloads must be bound too.
+    if compute_digest(asset["content"]) != asset["content_digest"]:
         raise ValueError("content_digest does not match content")
 
     prov = asset["provenance"]
