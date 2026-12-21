@@ -8,6 +8,7 @@ Durable features (kernel spine toward production):
 - append-only JSONL execution journal with fsync
 - resume from verified ACCEPTED artifacts (skip re-execution)
 - content-addressed artifact store with collision detection
+- parallel frontier waves (independent task batches) for future workers
 """
 from __future__ import annotations
 
@@ -139,7 +140,9 @@ class IntentRuntime:
             raise ContractError(f"required output tasks are not defined: {', '.join(unknown_outputs)}")
         run = Run(str(intent["intent_id"]), str(intent["objective"]), tasks, tuple(outputs))
         run.event("INTENT_ACCEPTED", required_outputs=list(run.required_outputs))
-        run.event("PLAN_VALIDATED", topological_order=IntentRuntime.topological_order(tasks))
+        order = IntentRuntime.topological_order(tasks)
+        frontiers = IntentRuntime.parallel_frontiers(tasks)
+        run.event("PLAN_VALIDATED", topological_order=order, parallel_frontiers=frontiers)
         return run
 
     @staticmethod
@@ -168,6 +171,29 @@ class IntentRuntime:
             cyclic = sorted(key for key, degree in indegree.items() if degree)
             raise ContractError(f"dependency cycle detected: {', '.join(cyclic)}")
         return order
+
+    @staticmethod
+    def parallel_frontiers(tasks: dict[str, Task]) -> list[list[str]]:
+        """Return successive waves of task_ids that can run concurrently.
+
+        World practice (DAG schedulers / platform eng): expose independent
+        frontiers even when the executor is still sequential. Workers and
+        leases plug in later behind the same contract.
+        """
+        remaining = set(IntentRuntime.topological_order(tasks))
+        done: set[str] = set()
+        waves: list[list[str]] = []
+        while remaining:
+            wave = sorted(
+                tid for tid in remaining if all(dep in done for dep in tasks[tid].depends_on)
+            )
+            if not wave:
+                raise ContractError("unable to form parallel frontier (hidden cycle?)")
+            waves.append(wave)
+            for tid in wave:
+                remaining.remove(tid)
+                done.add(tid)
+        return waves
 
     def load_accepted_from_store(self, run: Run) -> int:
         if not self.store or not self.store.exists():
