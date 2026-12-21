@@ -133,6 +133,29 @@ class RealVideoRuntimeTests(unittest.TestCase):
             with self.assertRaisesRegex(ProductionRejected, "must be PASS"):
                 worker({"video": {}, "media_qa": {"status": "FAIL"}})
 
+    def test_package_worker_writes_independent_qa_sidecar_and_preserves_master(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            script, config = make_fixture(root, PASS)
+            master = root / "assets/release/episode-001/ep002_master_16x9_v1.mp4"
+            master.parent.mkdir(parents=True, exist_ok=True)
+            master.write_bytes(b"final-master")
+            digest = hashlib.sha256(master.read_bytes()).hexdigest()
+            video = {"artifact_id": "video-1", "sha256": digest}
+            qa = {
+                "status": "PASS", "artifact_id": "video-1",
+                "sha256": digest, "size_bytes": master.stat().st_size,
+            }
+            worker = RealVideoPackageWorker(script, root, config)
+            completed = type("Completed", (), {"returncode": 0, "stderr": "", "stdout": "packaged"})()
+            with patch("real_video_runtime_v08.subprocess.run", return_value=completed) as run:
+                result = worker({"video": video, "media_qa": qa})
+            self.assertEqual(result["package_report"]["status"], "PASS")
+            self.assertEqual(hashlib.sha256(master.read_bytes()).hexdigest(), digest)
+            sidecar = master.parent / "qc/runtime_final_master_qa.json"
+            self.assertEqual(json.loads(sidecar.read_text())["sha256"], digest)
+            self.assertEqual(run.call_args.args[0][-4:], ["--stage", "package", "--mode", "master"])
+
     def test_manifest_declares_render_qa_and_package_as_one_dag(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
