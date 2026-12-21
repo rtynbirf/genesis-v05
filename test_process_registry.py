@@ -41,6 +41,9 @@ class RegistryTests(unittest.TestCase):
         run = runtime.execute(runtime.from_intent(intent))
         self.assertEqual(run.verdict, "PASS")
         self.assertEqual(run.artifacts["DEV.charter"].content["kind"], "project_charter")
+        self.assertEqual(run.artifacts["DEV.story"].content["kind"], "story_package")
+        self.assertEqual(run.artifacts["PRE.storyboard"].content["kind"], "storyboard_package")
+        self.assertEqual(run.artifacts["PRE.animatic"].content["kind"], "animatic_package")
 
     def test_gate_decide_approved_with_evidence(self):
         intent = {
@@ -291,7 +294,6 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual(story["parent_charter_hash"], run.artifacts["charter"].content_hash)
         self.assertEqual(run.artifacts["g02"].content["decision"], "APPROVED")
 
-
     def test_core_storyboard_is_derived_from_story_beats(self):
         plan = ["DEV.charter", "DEV.story", "PRE.storyboard"]
         intent = self.reg.intent_skeleton(plan, intent_id="storyboard-smoke")
@@ -300,9 +302,9 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual(run.verdict, "PASS")
         board = run.artifacts["PRE.storyboard"].content
         self.assertEqual(board["kind"], "storyboard_package")
-        self.assertEqual(len(board["shots"]), 3)
-        self.assertEqual(board["shots"][0]["beat_id"], "B01")
-        self.assertEqual(board["source_story_hash"], run.artifacts["DEV.story"].content_hash)
+        self.assertEqual(board["panel_count"], 3)
+        self.assertEqual(board["panels"][0]["beat_id"], "B01")
+        self.assertEqual(board["parent_story_hash"], run.artifacts["DEV.story"].content_hash)
 
     def test_core_animatic_builds_cumulative_timeline(self):
         plan = ["DEV.charter", "DEV.story", "PRE.storyboard", "PRE.animatic"]
@@ -311,14 +313,83 @@ class RegistryTests(unittest.TestCase):
         run = runtime.execute(runtime.from_intent(intent))
         self.assertEqual(run.verdict, "PASS")
         animatic = run.artifacts["PRE.animatic"].content
-        self.assertEqual(animatic["kind"], "animatic_timeline")
-        self.assertEqual(len(animatic["timeline"]), 3)
-        self.assertEqual(animatic["timeline"][0]["start_frame"], 0)
-        self.assertEqual(
-            animatic["timeline"][-1]["end_frame"],
-            sum(shot["duration_frames"] for shot in animatic["timeline"]),
-        )
+        self.assertEqual(animatic["kind"], "animatic_package")
+        self.assertEqual(animatic["frame_count"], 3)
+        self.assertEqual(animatic["frames"][0]["start_s"], 0.0)
+        self.assertEqual(animatic["duration_s"], 6.0)
+        self.assertIsNone(animatic["media"])
 
+    def test_storyboard_requires_panels_or_story(self):
+        intent = {
+            "schema": "genesis.intent.v1",
+            "intent_id": "sb-bad",
+            "objective": "fail closed",
+            "required_outputs": ["sb"],
+            "tasks": [
+                {
+                    "task_id": "sb",
+                    "capability": "core.storyboard",
+                    "inputs": {},
+                    "acceptance": {"type": "object", "required_keys": ["kind"]},
+                },
+            ],
+        }
+        runtime = IntentRuntime(builtin_handlers())
+        run = runtime.execute(runtime.from_intent(intent))
+        self.assertEqual(run.tasks["sb"].status, "FAILED")
+
+    def test_storyboard_animatic_g05(self):
+        intent = {
+            "schema": "genesis.intent.v1",
+            "intent_id": "pre-g05",
+            "objective": "story → board → animatic → G05",
+            "required_outputs": ["g05"],
+            "tasks": [
+                {
+                    "task_id": "story",
+                    "capability": "core.story",
+                    "inputs": {
+                        "logline": "Light scatters in air.",
+                        "beats": ["Question", "Scatter", "Sky blue"],
+                    },
+                    "acceptance": {"type": "object", "required_keys": ["kind", "beats"]},
+                },
+                {
+                    "task_id": "board",
+                    "capability": "core.storyboard",
+                    "depends_on": ["story"],
+                    "inputs": {},
+                    "acceptance": {"type": "object", "required_keys": ["kind", "panels"]},
+                },
+                {
+                    "task_id": "anim",
+                    "capability": "core.animatic",
+                    "depends_on": ["board"],
+                    "inputs": {"seconds_per_panel": 1.5},
+                    "acceptance": {"type": "object", "required_keys": ["kind", "duration_s"]},
+                },
+                {
+                    "task_id": "g05",
+                    "capability": "core.gate_decide",
+                    "depends_on": ["anim"],
+                    "inputs": {
+                        "gate_id": "G05",
+                        "decision": "APPROVED",
+                        "evidence_map": {"animatic_package": "anim"},
+                        "required_evidence": ["animatic_package"],
+                        "decided_by": "qa-agent",
+                    },
+                    "acceptance": {"type": "object", "required_keys": ["decision"]},
+                },
+            ],
+        }
+        runtime = IntentRuntime(builtin_handlers())
+        run = runtime.execute(runtime.from_intent(intent))
+        self.assertEqual(run.verdict, "PASS")
+        self.assertEqual(run.artifacts["board"].content["panel_count"], 3)
+        self.assertEqual(run.artifacts["anim"].content["duration_s"], 4.5)
+        self.assertIsNone(run.artifacts["anim"].content["media"])
+        self.assertEqual(run.artifacts["g05"].content["decision"], "APPROVED")
 
 
 if __name__ == "__main__":
