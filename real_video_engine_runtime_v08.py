@@ -57,7 +57,7 @@ class RealVideoEngineWorker:
         self.capability = f"{CAPABILITY_PREFIX}.{stage}"
         self.version = "real-video-engine-bridge-v08"
 
-    def _outputs(self, episode_dir: str) -> list[tuple[str, Path, str]]:
+    def _outputs(self, episode_dir: str, config: dict) -> list[tuple[str, Path, str]]:
         video_dir = self.apo_root / "assets" / "video" / episode_dir
         release_dir = self.apo_root / "assets" / "release" / episode_dir
         if self.stage == "art":
@@ -80,7 +80,7 @@ class RealVideoEngineWorker:
         candidates = [
             ("captions", self.apo_root / "assets" / "subtitles" / episode_dir /
              "ep002_captions_ru_v1.srt", "application/x-subrip"),
-            ("thumbnail", release_dir / "thumb.png", "image/png"),
+            ("thumbnail", release_dir / str(config.get("thumb", {}).get("file", "thumbnail.png")), "image/png"),
             ("short_hook", release_dir / "ep002_shorts_9x16_hook_v1.mp4", "video/mp4"),
             ("short_discovery", release_dir / "ep002_shorts_9x16_discovery_v1.mp4", "video/mp4"),
             ("short_full", release_dir / "ep002_shorts_9x16_full_v1.mp4", "video/mp4"),
@@ -134,7 +134,7 @@ class RealVideoEngineWorker:
                 temp_path.unlink(missing_ok=True)
 
         published = {}
-        for name, path, media_type in self._outputs(episode_dir):
+        for name, path, media_type in self._outputs(episode_dir, config):
             if not path.is_file() or path.stat().st_size == 0:
                 raise RuntimeError(f"engine exited successfully but required output is missing: {path}")
             if name == "verification_report":
