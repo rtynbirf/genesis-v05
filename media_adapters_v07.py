@@ -2,9 +2,9 @@
 # -*- coding: utf-8 -*-
 """GENESIS v0.7 media boundary: immutable binary artifacts and independent media QA.
 
-This module deliberately keeps binary payloads out of runtime_v06's JSON registry.
-The runtime stores only the returned JSON descriptors; bytes live in a content-
-addressed store. Provider adapters are capability-bound and fail closed.
+Binary payloads stay outside runtime_v06's JSON registry. Runtime artifacts carry
+verified descriptors; media workers resolve those descriptors to immutable files.
+Provider commands are explicit, capability-bound and executed without a shell.
 stdlib only.
 """
 from __future__ import annotations
@@ -13,11 +13,14 @@ import hashlib
 import json
 import mimetypes
 import os
+import re
 import shutil
 import subprocess
 import tempfile
 from pathlib import Path
-from typing import Callable
+
+
+BINARY_SCHEMA = "GENESIS-BINARY-ARTIFACT-1"
 
 
 def sha256_file(path: Path) -> str:
@@ -38,6 +41,8 @@ class BinaryArtifactStore:
     def put_file(self, source: str | Path, *, artifact_type: str,
                  producer: str, inputs: dict[str, str] | None = None,
                  media_type: str | None = None) -> dict:
+        if not artifact_type.strip() or not producer.strip():
+            raise ValueError("artifact_type and producer are required")
         src = Path(source).resolve()
         if not src.is_file() or src.stat().st_size == 0:
             raise ValueError("binary artifact source must be a non-empty regular file")
@@ -61,25 +66,25 @@ class BinaryArtifactStore:
             finally:
                 if temp.exists():
                     temp.unlink()
+        media = media_type or mimetypes.guess_type(src.name)[0] or "application/octet-stream"
         descriptor = {
-            "schema": "GENESIS-BINARY-ARTIFACT-1",
+            "schema": BINARY_SCHEMA,
             "artifact_id": checksum,
             "artifact_type": artifact_type,
             "uri": str(relative).replace("\\", "/"),
             "sha256": checksum,
             "size_bytes": target.stat().st_size,
-            "media_type": media_type or mimetypes.guess_type(src.name)[0] or "application/octet-stream",
+            "media_type": media,
             "producer": producer,
             "inputs": dict(inputs or {}),
         }
-        # Sidecar describes content only. Producer/input provenance belongs to
-        # each runtime descriptor, because identical bytes may have multiple producers.
+        # The sidecar describes content only; provenance belongs to each descriptor.
         sidecar = target.with_suffix(target.suffix + ".json")
         stable_metadata = {
             "schema": "GENESIS-BINARY-CONTENT-1",
             "sha256": checksum,
             "size_bytes": target.stat().st_size,
-            "media_type": descriptor["media_type"],
+            "media_type": media,
         }
         encoded = json.dumps(stable_metadata, ensure_ascii=False, sort_keys=True, indent=2) + "\n"
         if sidecar.exists():
@@ -91,24 +96,35 @@ class BinaryArtifactStore:
             os.replace(temp_sidecar, sidecar)
         return descriptor
 
-    def verify(self, descriptor: dict) -> bool:
-        if descriptor.get("schema") != "GENESIS-BINARY-ARTIFACT-1":
-            return False
+    def resolve(self, descriptor: dict) -> Path:
+        """Return a local path only after descriptor, containment and content checks."""
+        if not isinstance(descriptor, dict) or descriptor.get("schema") != BINARY_SCHEMA:
+            raise ValueError("unsupported binary artifact descriptor")
         relative = Path(str(descriptor.get("uri", "")))
-        if relative.is_absolute() or ".." in relative.parts:
-            return False
+        if relative.is_absolute() or ".." in relative.parts or not relative.parts:
+            raise ValueError("unsafe binary artifact URI")
         path = (self.root / relative).resolve()
         if self.root not in path.parents or not path.is_file():
+            raise ValueError("binary artifact is missing or outside the store")
+        if (path.stat().st_size != descriptor.get("size_bytes")
+                or sha256_file(path) != descriptor.get("sha256")
+                or descriptor.get("sha256") != descriptor.get("artifact_id")):
+            raise ValueError("binary artifact integrity check failed")
+        return path
+
+    def verify(self, descriptor: dict) -> bool:
+        try:
+            self.resolve(descriptor)
+            return True
+        except (OSError, TypeError, ValueError):
             return False
-        return (path.stat().st_size == descriptor.get("size_bytes")
-                and sha256_file(path) == descriptor.get("sha256") == descriptor.get("artifact_id"))
 
 
 class CommandMediaWorker:
-    """Run an explicitly configured provider command and publish its output file.
+    """Run a trusted provider command and publish its output file.
 
-    Command tokens support {input}, {output}, {text}, {prompt}, {voice}, {size}.
-    No shell is used. The command must be supplied by trusted deployment config.
+    Supported placeholders: {input}, {input_<artifact-name>}, {output},
+    {text}, {prompt}, {voice}, {size}. No shell is used.
     """
 
     def __init__(self, command: list[str], store: BinaryArtifactStore, *,
@@ -118,6 +134,8 @@ class CommandMediaWorker:
             raise ValueError("provider command must be a non-empty string list")
         if timeout_seconds <= 0:
             raise ValueError("timeout_seconds must be positive")
+        if not output_name.strip() or not artifact_type.strip() or not producer.strip():
+            raise ValueError("output_name, artifact_type and producer are required")
         self.command = list(command)
         self.store = store
         self.output_name = output_name
@@ -129,7 +147,7 @@ class CommandMediaWorker:
         if not isinstance(inputs, dict):
             raise TypeError("media worker input must be an object")
         filename = Path(str(inputs.get("filename", "output.bin"))).name
-        if not filename:
+        if not filename or filename in {".", ".."}:
             raise ValueError("filename must be a non-empty basename")
         with tempfile.TemporaryDirectory(prefix="genesis-media-") as workdir:
             output = Path(workdir) / filename
@@ -141,16 +159,35 @@ class CommandMediaWorker:
                 "voice": str(inputs.get("voice", "")),
                 "size": str(inputs.get("size", "1344x768")),
             }
-            command = [token.format_map(values) for token in self.command]
+            parent_ids = {}
+            for name, value in inputs.items():
+                if isinstance(value, dict) and value.get("schema") == BINARY_SCHEMA:
+                    path = self.store.resolve(value)
+                    if not re.fullmatch(r"[A-Za-z0-9_]+", name):
+                        raise ValueError(f"unsafe artifact input name: {name}")
+                    values[f"input_{name}"] = str(path)
+                    if not values["input"]:
+                        values["input"] = str(path)
+                    parent_ids[name] = value["artifact_id"]
+            # Replace only known placeholders. Literal braces in provider code remain untouched.
+            pattern = re.compile(r"\{([A-Za-z_][A-Za-z0-9_]*)\}")
+            command = [
+                pattern.sub(lambda match: values.get(match.group(1), match.group(0)), token)
+                for token in self.command
+            ]
             if not any("{output}" in token for token in self.command):
                 raise ValueError("provider command must declare an {output} destination")
-            completed = subprocess.run(command, capture_output=True, text=True,
-                                       timeout=self.timeout_seconds, check=False)
+            completed = subprocess.run(
+                command, capture_output=True, text=True,
+                timeout=self.timeout_seconds, check=False,
+            )
             if completed.returncode != 0:
-                raise RuntimeError(f"provider failed ({completed.returncode}): {completed.stderr[-2000:]}")
+                raise RuntimeError(
+                    f"provider failed ({completed.returncode}): {completed.stderr[-2000:]}"
+                )
             descriptor = self.store.put_file(
                 output, artifact_type=self.artifact_type, producer=self.producer,
-                inputs={k: str(v) for k, v in inputs.get("input_artifacts", {}).items()},
+                inputs=parent_ids,
             )
             return {self.output_name: descriptor}
 
@@ -158,7 +195,9 @@ class CommandMediaWorker:
 def verify_media(path: str | Path, *, ffprobe: str = "ffprobe",
                  require_video: bool = True, require_audio: bool = False,
                  min_duration: float = 0.1) -> dict:
-    """Independent structural QC; does not claim aesthetic or editorial acceptance."""
+    """Independent structural QC; not an aesthetic or editorial acceptance verdict."""
+    if min_duration < 0:
+        raise ValueError("min_duration must be non-negative")
     media = Path(path)
     if not media.is_file() or media.stat().st_size == 0:
         raise ValueError("media file is missing or empty")
@@ -168,10 +207,15 @@ def verify_media(path: str | Path, *, ffprobe: str = "ffprobe",
     )
     if proc.returncode:
         raise RuntimeError(f"ffprobe failed: {proc.stderr[-2000:]}")
-    data = json.loads(proc.stdout)
+    try:
+        data = json.loads(proc.stdout)
+    except json.JSONDecodeError as exc:
+        raise ValueError("ffprobe returned invalid JSON") from exc
     streams = data.get("streams", [])
-    video = [s for s in streams if s.get("codec_type") == "video"]
-    audio = [s for s in streams if s.get("codec_type") == "audio"]
+    if not isinstance(streams, list):
+        raise ValueError("ffprobe streams must be a list")
+    video = [s for s in streams if isinstance(s, dict) and s.get("codec_type") == "video"]
+    audio = [s for s in streams if isinstance(s, dict) and s.get("codec_type") == "audio"]
     duration = float(data.get("format", {}).get("duration", 0) or 0)
     failures = []
     if require_video and not video:
@@ -195,8 +239,40 @@ def verify_media(path: str | Path, *, ffprobe: str = "ffprobe",
     }
 
 
+class StructuralMediaQAWorker:
+    """Separate runtime capability: validates a stored media artifact independently."""
+
+    def __init__(self, store: BinaryArtifactStore, *, ffprobe: str = "ffprobe",
+                 require_video: bool = True, require_audio: bool = False,
+                 min_duration: float = 0.1):
+        self.store = store
+        self.ffprobe = ffprobe
+        self.require_video = require_video
+        self.require_audio = require_audio
+        self.min_duration = min_duration
+
+    def __call__(self, inputs: dict) -> dict:
+        if not isinstance(inputs, dict):
+            raise TypeError("media QA input must be an object")
+        candidates = [
+            (name, value) for name, value in inputs.items()
+            if isinstance(value, dict) and value.get("schema") == BINARY_SCHEMA
+        ]
+        if len(candidates) != 1:
+            raise ValueError("media QA requires exactly one binary artifact descriptor")
+        name, descriptor = candidates[0]
+        path = self.store.resolve(descriptor)
+        report = verify_media(
+            path, ffprobe=self.ffprobe, require_video=self.require_video,
+            require_audio=self.require_audio, min_duration=self.min_duration,
+        )
+        report["artifact_id"] = descriptor["artifact_id"]
+        report["artifact_type"] = descriptor.get("artifact_type")
+        return {"media_qa": report}
+
+
 def image_worker(store: BinaryArtifactStore, command: list[str] | None = None) -> CommandMediaWorker:
-    """T2I adapter. Default command matches the existing z-ai CLI used by the video engine."""
+    """T2I adapter matching the existing z-ai image CLI."""
     return CommandMediaWorker(
         command or ["z-ai", "image", "-p", "{prompt}", "-o", "{output}", "-s", "{size}"],
         store, output_name="image", artifact_type="image", producer="t2i-provider",
@@ -204,21 +280,22 @@ def image_worker(store: BinaryArtifactStore, command: list[str] | None = None) -
 
 
 def tts_worker(store: BinaryArtifactStore, command: list[str]) -> CommandMediaWorker:
-    """TTS adapter; provider is injected, never guessed or silently substituted."""
+    """TTS provider is injected; availability is never guessed or silently substituted."""
     return CommandMediaWorker(command, store, output_name="audio",
                               artifact_type="audio", producer="tts-provider")
 
 
 def video_worker(store: BinaryArtifactStore, command: list[str]) -> CommandMediaWorker:
-    """Video/renderer adapter; command must produce the requested output file."""
+    """Video/renderer provider is injected and must produce the requested output file."""
     return CommandMediaWorker(command, store, output_name="video",
                               artifact_type="video", producer="video-provider")
 
 
 def register_media_workers(registry, store: BinaryArtifactStore, *,
                            tts_command: list[str] | None = None,
-                           video_command: list[str] | None = None) -> dict[str, str]:
-    """Bind available providers to GENESIS WorkerRegistry; absent providers stay absent."""
+                           video_command: list[str] | None = None,
+                           ffprobe: str = "ffprobe") -> dict[str, str]:
+    """Register only configured providers plus the independent structural QA worker."""
     registered = {}
     registry.register("media.image.generate", image_worker(store), version="z-ai-cli-v1")
     registered["media.image.generate"] = "z-ai-cli-v1"
@@ -230,4 +307,9 @@ def register_media_workers(registry, store: BinaryArtifactStore, *,
         registry.register("media.video.render", video_worker(store, video_command),
                           version="configured-video-command-v1")
         registered["media.video.render"] = "configured-video-command-v1"
+    registry.register(
+        "media.qa.structural", StructuralMediaQAWorker(store, ffprobe=ffprobe),
+        version="ffprobe-structural-v1",
+    )
+    registered["media.qa.structural"] = "ffprobe-structural-v1"
     return registered
