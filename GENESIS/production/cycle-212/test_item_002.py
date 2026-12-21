@@ -7,7 +7,8 @@ class PurposeTests(unittest.TestCase):
     def good(self, **kw):
         b={"primary_purpose":"EDUCATION","purpose_statement":"Explain how plants grow.",
            "intended_audience_change":"Viewer can name the basic growth stages.",
-           "success_criteria":["Viewer identifies three growth stages."]}
+           "success_criteria":["Viewer identifies three growth stages."],
+           "success_criteria_evidence":["Ask viewer to name stages after viewing; record correct responses."]}
         b.update(kw); return M.classify(b)
 
     def test_complete_brief_ready(self): self.assertEqual(self.good().status,"READY_FOR_APPROVAL")
@@ -29,7 +30,7 @@ class PurposeTests(unittest.TestCase):
     def test_secondary_must_be_array(self):
         with self.assertRaises(ValueError): self.good(secondary_purposes="INFORMATION")
     def test_missing_success_criteria_needs_input(self):
-        self.assertEqual(self.good(success_criteria=[]).status,"NEEDS_INPUT")
+        self.assertEqual(self.good(success_criteria=[],success_criteria_evidence=[]).status,"NEEDS_INPUT")
     def test_empty_criterion_rejected(self):
         with self.assertRaises(ValueError): self.good(success_criteria=[" "])
     def test_missing_purpose_statement_needs_input(self):
@@ -50,8 +51,19 @@ class PurposeTests(unittest.TestCase):
            "intended_audience_change":"Understand stages.","success_criteria":["Name stages."],
            "decision":{"status":"APPROVED","approved_by":" ","approved_at":" "}}
         self.assertEqual(M.classify(b).status,"READY_FOR_APPROVAL")
-    def test_too_many_secondary_goes_to_review(self):
-        self.assertEqual(self.good(secondary_purposes=["INFORMATION","ENTERTAINMENT","AWARENESS","COMMUNICATION"]).status,"NEEDS_REVIEW")
+    def test_many_secondary_purposes_are_not_arbitrarily_rejected(self):
+        self.assertEqual(self.good(secondary_purposes=["INFORMATION","ENTERTAINMENT","AWARENESS","COMMUNICATION"]).status,"READY_FOR_APPROVAL")
+    def test_project_can_configure_secondary_purpose_review_threshold(self):
+        self.assertEqual(self.good(secondary_purposes=["INFORMATION","ENTERTAINMENT"],
+            secondary_purpose_review_threshold=1).status,"NEEDS_REVIEW")
+    def test_success_criteria_require_corresponding_evidence_method(self):
+        self.assertEqual(self.good(success_criteria_evidence=[]).status,"NEEDS_INPUT")
+    def test_evidence_method_count_must_match_criteria(self):
+        with self.assertRaises(ValueError):
+            self.good(success_criteria_evidence=["one","two"])
+    def test_invalid_approval_timestamp_does_not_lock(self):
+        self.assertEqual(self.good(decision={"status":"APPROVED","approved_by":"producer",
+            "approved_at":"tomorrow"}).status,"READY_FOR_APPROVAL")
     def test_deterministic_output(self):
         self.assertEqual(M.classify({"primary_purpose":"EDUCATION","purpose_statement":"Explain growth.",
             "intended_audience_change":"Understand stages.","success_criteria":["Name stages."]}),
