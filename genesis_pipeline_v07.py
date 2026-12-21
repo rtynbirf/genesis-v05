@@ -140,6 +140,17 @@ def run_pipeline(manifest, *, worker_overrides=None) -> dict:
     if not isinstance(qa, dict) or qa.get("status") != "PASS":
         return {"status": "REJECTED", "stage": "independent_qa",
                 "qa": qa, "run": run}
+    # A PASS is meaningful only when the QA report attests to this exact
+    # immutable video artifact, not merely to some other valid media file.
+    if qa.get("artifact_id") != video_descriptor.get("artifact_id"):
+        return {
+            "status": "REJECTED",
+            "stage": "independent_qa",
+            "reason": "QA artifact_id does not match the release video artifact",
+            "qa_artifact_id": qa.get("artifact_id"),
+            "video_artifact_id": video_descriptor.get("artifact_id"),
+            "run": run,
+        }
     video_path = store.resolve(video_descriptor)
 
     release_dir = paths["release_dir"]
