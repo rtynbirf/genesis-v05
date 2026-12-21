@@ -172,6 +172,25 @@ class Review(unittest.TestCase):
         self.assertTrue(any("не принимается" in x for x in e))
 
 
+class Freeze(unittest.TestCase):
+    def test_status_reports_pause(self):
+        import argparse, contextlib, io, tempfile
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / APO).mkdir(parents=True)
+            (root / g.RULES).write_text(json.dumps(RULES), encoding="utf-8")
+            pl = pipe()
+            pl["project_status"] = "PAUSED"
+            (root / g.PIPE).write_text(json.dumps(pl), encoding="utf-8")
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                rc = g.cmd_status(argparse.Namespace(root=str(root)))
+            out = json.loads(buf.getvalue())
+            self.assertEqual(rc, 0)
+            self.assertEqual(out["project_status"], "PAUSED")
+            self.assertTrue(all(s == "PAUSED" for gates in out["episodes"].values() for s in gates.values()))
+
+
 class Trailers(unittest.TestCase):
     def test_ok_missing_wrong(self):
         self.assertEqual(g.check_trailers(["a\n\nAgent-Role: sound_designer\n"], "sound_designer"), [])
@@ -199,10 +218,23 @@ class RealRules(unittest.TestCase):
                 for forb in RULES["global_forbidden"]:
                     self.assertFalse(g.glob_match(forb, sample), f"{gate}: {pat} пересекает {forb}")
 
-    def test_review_required_pairs_exist_in_real_pipeline(self):
-        for key in RULES["review_required"]:
+    def test_legacy_exempt_pairs_exist_in_real_pipeline(self):
+        for key in RULES["legacy_exempt"]:
             prod, gate = key.split(":")
             self.assertIn(gate, REAL_PIPE["products"][prod]["gates"], key)
+
+    def test_default_deny_for_unlisted_and_new_products(self):
+        pl = pipe(p3G4="PASS")
+        pl["products"]["apo-chemu-099"] = copy.deepcopy(pl["products"]["apo-chemu-003"])
+        pl["products"]["apo-chemu-099"]["gates"]["G0"]["status"] = "PASS"
+        # новое изделие без записи в правилах: PASS без ревью = in_review, а не accepted
+        self.assertEqual(g.gate_state(RULES, pl, {}, "apo-chemu-099", "G0"), "in_review")
+        # а legacy-ворота прежних изделий остаются accepted
+        self.assertEqual(g.gate_state(RULES, pl, {}, "apo-chemu-003", "G0"), "accepted")
+
+    def test_ep004_is_governed(self):
+        for gate in g.GATES:
+            self.assertNotIn(f"apo-chemu-004:{gate}", RULES["legacy_exempt"])
 
     def test_ep001_g4_g5_await_independent_review(self):
         for gate in ("G4", "G5"):
