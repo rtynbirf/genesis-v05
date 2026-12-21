@@ -26,12 +26,16 @@ EVENT_LOG = None  # set by helpers
 
 
 def plan_for(nodes: list[ProcessSpec], outputs: tuple[str, ...],
-             goal_id: str, *, acceptance: dict | None = None) -> dict:
+             goal_id: str, *, acceptance: dict | None = None,
+             initial_artifacts: tuple[str, ...] = ()) -> dict:
     catalog = ProcessCatalog()
     for node in nodes:
         catalog.upsert(node, "test fixture")
     goal = GoalSpec(goal_id, outputs)
-    plan = DAGPlanner(catalog).plan(goal, {node.capability for node in nodes})
+    plan = DAGPlanner(catalog).plan(
+        goal, {node.capability for node in nodes},
+        initial_artifacts=initial_artifacts,
+    )
     plan["acceptance_criteria"] = dict(acceptance or {})
     return plan
 
@@ -166,7 +170,7 @@ class DistributedQueueLeaseTests(unittest.TestCase):
             store.seed_artifacts({"source": {"revision": 1}})
             store.enqueue_plan(plan_for(
                 [ProcessSpec("derive", ("source",), ("out",), "fixture.derive")],
-                ("out",), "input-snapshot",
+                ("out",), "input-snapshot", initial_artifacts=("source",),
             ))
             seen = []
             original_claim = store.claim
