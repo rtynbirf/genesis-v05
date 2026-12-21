@@ -72,5 +72,28 @@ class PrevisQC(unittest.TestCase):
             previs_qc({}, {})
 
 
+class Hardening(unittest.TestCase):
+    def test_bad_seconds_per_panel(self):
+        sb, _ = chain()
+        for bad in (0, -1, float("nan"), float("inf"), True, "2"):
+            with self.assertRaises(intent_runtime.ContractError):
+                animatic({"seconds_per_panel": bad}, {"b": art(sb, "h-sb")})
+
+    def test_explicit_frames_validated(self):
+        for frames in ([{"id": "F1", "duration_s": -1}], [{"id": "F1"}], ["x"]):
+            with self.assertRaises(intent_runtime.ContractError):
+                animatic({"frames": frames}, {})
+
+    def test_duplicate_panel_ids_rejected(self):
+        p = {"id": "P1", "description": "d"}
+        with self.assertRaises(intent_runtime.ContractError):
+            storyboard({"panels": [p, dict(p)]}, {})
+
+    def test_shim_reexports_canonical(self):
+        import production_capabilities as pc
+        self.assertIs(pc.storyboard, storyboard)
+        self.assertIs(pc.animatic, animatic)
+
+
 if __name__ == "__main__":
     unittest.main()

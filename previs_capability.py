@@ -1,10 +1,20 @@
 """Previsualization capabilities: storyboard panels and animatic timing.
 
-No rendered media while production PAUSE is in force — packages are structured evidence only.
+Canonical storyboard/animatic contract (panels[] / frames[]). No rendered media while
+production PAUSE is in force: packages are structured evidence only (media is None).
 """
 from __future__ import annotations
 
+import math
 from typing import Any
+
+
+def _positive_finite(value: Any, label: str) -> float:
+    from intent_runtime import ContractError
+
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value <= 0:
+        raise ContractError(f"{label} must be a positive finite number")
+    return float(value)
 
 
 def storyboard(inputs: dict[str, Any], parents: dict[str, Any]) -> Any:
@@ -33,12 +43,17 @@ def storyboard(inputs: dict[str, Any], parents: dict[str, Any]) -> Any:
     if not isinstance(panels, list) or not panels:
         raise ContractError("storyboard requires non-empty panels")
     clean = []
+    seen: set[str] = set()
     for i, p in enumerate(panels):
         if not isinstance(p, dict) or not p.get("description"):
             raise ContractError(f"invalid panel at index {i}")
+        pid = str(p.get("id", f"P{i+1:02d}"))
+        if pid in seen:
+            raise ContractError(f"duplicate panel id: {pid}")
+        seen.add(pid)
         clean.append(
             {
-                "id": str(p.get("id", f"P{i+1:02d}")),
+                "id": pid,
                 "beat_id": str(p.get("beat_id", "")),
                 "description": str(p["description"]),
                 "shot": str(p.get("shot", "MS")),
@@ -62,9 +77,7 @@ def animatic(inputs: dict[str, Any], parents: dict[str, Any]) -> Any:
             parent_sb_hash = art.content_hash
             panels = list(art.content.get("panels") or [])
             break
-    duration_per = float(inputs.get("seconds_per_panel", 2.0))
-    if duration_per <= 0:
-        raise ContractError("seconds_per_panel must be positive")
+    duration_per = _positive_finite(inputs.get("seconds_per_panel", 2.0), "seconds_per_panel")
     if not panels and not inputs.get("frames"):
         raise ContractError("animatic requires parent storyboard_package or inputs.frames")
     frames = inputs.get("frames")
@@ -84,7 +97,11 @@ def animatic(inputs: dict[str, Any], parents: dict[str, Any]) -> Any:
             t += duration_per
     if not isinstance(frames, list) or not frames:
         raise ContractError("animatic frames empty")
-    total = sum(float(f.get("duration_s", 0)) for f in frames)
+    total = 0.0
+    for i, f in enumerate(frames):
+        if not isinstance(f, dict):
+            raise ContractError(f"invalid frame at index {i}")
+        total += _positive_finite(f.get("duration_s"), f"frames[{i}].duration_s")
     return {
         "kind": "animatic_package",
         "frames": frames,
