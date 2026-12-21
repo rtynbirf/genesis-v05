@@ -220,6 +220,79 @@ class DistributedQueueLeaseTests(unittest.TestCase):
                 "hash mismatch" in item for item in tampered["failures"]
             ))
 
+    def test_identical_content_preserves_distinct_derivations(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            store = DistributedStore(tmp)
+            value = {"frames": [1, 2, 3]}
+
+            def publish(task_id, parent_id):
+                conn = sqlite3.connect(str(store.db_path))
+                try:
+                    conn.execute("BEGIN IMMEDIATE")
+                    ids = store._publish_locked(
+                        conn, {"same_output": value}, producer="renderer",
+                        task_id=task_id, parent_artifacts={"source": parent_id},
+                    )
+                    conn.commit()
+                    return ids["same_output"]
+                finally:
+                    conn.close()
+
+            first = publish("render-a", "source-rev-a")
+            repeated = publish("render-a", "source-rev-a")
+            second = publish("render-b", "source-rev-b")
+
+            self.assertEqual(first, repeated)
+            self.assertEqual(first, second)  # same bytes => same content identity
+            derivations = store.get_derivations("same_output", first)
+            self.assertEqual(len(derivations), 2)
+            self.assertEqual(
+                {item["parent_artifacts"]["source"] for item in derivations},
+                {"source-rev-a", "source-rev-b"},
+            )
+            self.assertEqual(
+                {item["task_id"] for item in derivations},
+                {"render-a", "render-b"},
+            )
+            self.assertEqual(store.verify_integrity(), [])
+
+    def test_derivation_tampering_is_detected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            store = DistributedStore(tmp)
+            artifact_id = store.seed_artifacts({"source": {"ok": True}})["source"]
+            db = sqlite3.connect(str(Path(tmp) / "state.db"))
+            try:
+                db.execute(
+                    "UPDATE derivations SET parent_artifacts=? "
+                    "WHERE name='source' AND artifact_id=?",
+                    ('{"forged":"revision"}', artifact_id),
+                )
+                db.commit()
+            finally:
+                db.close()
+            failures = store.verify_integrity()
+            self.assertTrue(any("derivation record hash mismatch" in item
+                                for item in failures), failures)
+            with self.assertRaisesRegex(ValueError, "derivation provenance integrity"):
+                store.get_derivations("source", artifact_id)
+
+    def test_legacy_artifacts_receive_derivation_witness_on_open(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            store = DistributedStore(tmp)
+            artifact_id = store.seed_artifacts({"legacy": {"value": 7}})["legacy"]
+            db = sqlite3.connect(str(Path(tmp) / "state.db"))
+            try:
+                db.execute("DELETE FROM derivations")
+                db.commit()
+            finally:
+                db.close()
+
+            reopened = DistributedStore(tmp)
+            derivations = reopened.get_derivations("legacy", artifact_id)
+            self.assertEqual(len(derivations), 1)
+            self.assertEqual(derivations[0]["producer"], "external")
+            self.assertEqual(reopened.verify_integrity(), [])
+
     def test_heartbeat_extends_only_own_live_lease(self):
         with tempfile.TemporaryDirectory() as tmp:
             store = DistributedStore(tmp)
