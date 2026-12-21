@@ -5,6 +5,10 @@ Durable: journal+fsync, resume, content-addressed store,
 parallel frontier waves, concurrent in-wave ThreadPool,
 schema gate, per-task timeout, duration_ms,
 content-addressed binary blobs (media path).
+Phase B (gates): optional gate_registry enables required-gate enforcement
+(B2: a registry process cannot run until every gate guarding its transitive
+upstream has a valid APPROVED decision artifact), and resume treats non-APPROVED
+gate decisions as rework (B3: the gate task re-executes on the rework run).
 """
 from __future__ import annotations
 
@@ -16,6 +20,8 @@ import json
 import time
 from pathlib import Path
 from typing import Any, Callable
+
+from process_registry import ProcessRegistry, validate_gate_decision
 
 
 class ContractError(ValueError):
@@ -87,6 +93,7 @@ class IntentRuntime:
         handlers: dict[str, Handler],
         artifact_store: str | Path | None = None,
         journal_path: str | Path | None = None,
+        gate_registry: ProcessRegistry | None = None,
     ):
         self.handlers = dict(handlers)
         self.store = Path(artifact_store) if artifact_store else None
@@ -95,6 +102,11 @@ class IntentRuntime:
         self.journal_path = Path(journal_path) if journal_path else None
         if self.journal_path:
             self.journal_path.parent.mkdir(parents=True, exist_ok=True)
+        # Optional Phase B profile: when set, processes declared in the registry
+        # can only run once every gate guarding their transitive upstream holds
+        # a valid APPROVED gate.decision artifact. Without it, behavior is
+        # unchanged (direct non-APPROVED gate parents still block dependents).
+        self.gate_registry = gate_registry
 
     def _journal(self, record: dict[str, Any]) -> None:
         if not self.journal_path:
@@ -235,6 +247,29 @@ class IntentRuntime:
                     continue
             if payload.get("producer_task") != task_id:
                 continue
+            content = payload.get("content")
+            if (
+                isinstance(content, dict)
+                and content.get("kind") == "gate.decision"
+                and content.get("decision") != "APPROVED"
+            ):
+                # Phase B3 rework: a non-APPROVED gate decision is not a final
+                # result. Leave the task open so the rework run re-executes it
+                # with corrected evidence instead of restoring a dead end.
+                run.event(
+                    "TASK_REWORK_REQUIRED",
+                    task_id=task_id,
+                    decision=content.get("decision"),
+                )
+                self._journal(
+                    {
+                        "kind": "TASK_REWORK_REQUIRED",
+                        "task_id": task_id,
+                        "decision": content.get("decision"),
+                        "at": _utc(),
+                    }
+                )
+                continue
             artifact = Artifact(
                 artifact_id=str(payload["artifact_id"]),
                 artifact_type=str(payload.get("artifact_type", "json")),
@@ -303,6 +338,26 @@ class IntentRuntime:
                         }
                     )
                     continue
+                gate_guard = self._required_gate_block(run, task_id)
+                if gate_guard is not None:
+                    reason, gate_id = gate_guard
+                    task.status = "BLOCKED"
+                    run.event(
+                        "TASK_BLOCKED",
+                        task_id=task_id,
+                        reason=reason,
+                        gate_id=gate_id,
+                    )
+                    self._journal(
+                        {
+                            "kind": "TASK_BLOCKED",
+                            "task_id": task_id,
+                            "reason": reason,
+                            "gate_id": gate_id,
+                            "at": _utc(),
+                        }
+                    )
+                    continue
                 to_run.append(task_id)
 
             if not to_run:
@@ -359,6 +414,58 @@ class IntentRuntime:
         run.event("RUN_FINISHED", verdict=run.verdict)
         self._journal({"kind": "RUN_FINISHED", "intent_id": run.intent_id, "verdict": run.verdict, "at": _utc()})
         return run
+
+    def _required_gate_block(self, run: Run, task_id: str) -> tuple[str, str] | None:
+        """Phase B2: fail-closed required-gate check for registry processes.
+
+        A gate guards a task when every process producing that gate's evidence
+        is inside the task's transitive upstream (plan-derived, so joint phase
+        gates like G05 never deadlock the processes they cover). The gate must
+        then hold a structurally valid APPROVED decision artifact; a malformed
+        record blocks instead of silently passing.
+        """
+        registry = self.gate_registry
+        if registry is None or task_id not in registry.processes:
+            return None
+        producers: dict[str, set[str]] = {}
+        for tid, proc in registry.processes.items():
+            if tid not in run.tasks:
+                continue
+            for output in proc.outputs:
+                for gate_id, gate in registry.gates.items():
+                    if output in gate.evidence:
+                        producers.setdefault(gate_id, set()).add(tid)
+        upstream: set[str] = set()
+        stack = [task_id]
+        while stack:
+            current = stack.pop()
+            for parent in run.tasks[current].depends_on:
+                if parent not in upstream:
+                    upstream.add(parent)
+                    stack.append(parent)
+        for gate_id in sorted(registry.gates):
+            sources = producers.get(gate_id)
+            if not sources or not sources <= upstream:
+                continue
+            satisfied = False
+            for artifact in run.artifacts.values():
+                content = artifact.content
+                if not (
+                    isinstance(content, dict)
+                    and content.get("kind") == "gate.decision"
+                    and content.get("gate_id") == gate_id
+                ):
+                    continue
+                try:
+                    validate_gate_decision(content, registry)
+                except Exception:
+                    return ("gate_record_invalid", gate_id)
+                if content.get("decision") == "APPROVED":
+                    satisfied = True
+                    break
+            if not satisfied:
+                return ("required_gate_missing", gate_id)
+        return None
 
     def _compute_task(self, run: Run, task_id: str) -> dict[str, Any]:
         task = run.tasks[task_id]

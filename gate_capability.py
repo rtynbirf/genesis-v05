@@ -8,6 +8,7 @@ from process_registry import (
     RegistryError,
     assert_evidence_present,
     make_gate_decision,
+    validate_gate_decision,
 )
 
 
@@ -38,6 +39,8 @@ def gate_decide(inputs: dict[str, Any], parents: dict[str, Any]) -> Any:
     required = list(inputs.get("required_evidence", []))
     try:
         assert_evidence_present(record, required)
+        # Phase B1: the produced record must satisfy the full fail-closed schema.
+        validate_gate_decision(record)
     except RegistryError as exc:
         raise ContractError(str(exc)) from exc
     return record
