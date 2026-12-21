@@ -24,13 +24,16 @@
       lineage. Capability `media.qa.structural` выполняет отдельную ffprobe-проверку.
       Сквозной DAG image → video → QA принят в CI; media suites 13/13 PASS.
       Реализация: PR #243 и #247; production pipeline не запускался и не менялся.
-- [x] **v0.8 — runtime adapter существующего production video engine**:
-      `real_video_runtime_v08.py` регистрирует `production.episode.render_verify`,
-      вызывает существующий `real_video_engine.py` в полном master-режиме, требует
-      машинные доказательства VERIFY (duration, frame/flash, audio, loudness) и
-      только после PASS публикует master + QC report в content-addressed media store.
-      Конфиги и выходы ограничены `project_root`; тесты: `test_real_video_runtime_v08.py`.
-      Адаптер не подменяет production credentials и не запускает публикацию.
+- [x] **v0.8 — production engine → Intent/Runtime/Release**:
+      `real_video_runtime_v08.py` registers the existing `real_video_engine.py`
+      as a real renderer, plus independent final-master QA and QA-gated package
+      workers. ART → ASSEMBLE → VERIFY run before package; SHA-256 + size bind
+      engine evidence to the exact master; package rechecks that master is unchanged.
+      `genesis_pipeline_v07.py` remains the single owner of Final Artifact Gate
+      and deterministic Run Manifest. The one-intent manifest builder requires
+      explicit screenplay and production authorization evidence. CI tests cover
+      the worker contracts; a real APO production run remains blocked by PAUSED
+      until the required approvals and production environment exist.
 - [ ] **v0.8 follow-up — distributed execution**: durable межпроцессные/межхостовые
       leases, очереди и shared-store locking; реальный multi-worker deployment,
       независимый visual/aesthetic QA и release adapters.
