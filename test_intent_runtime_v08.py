@@ -33,7 +33,7 @@ class IntentRecoveryTests(unittest.TestCase):
     def test_recovery_preserves_acceptance_and_approval_contract(self):
         catalog, workers, planner, runtime = self.make_system()
         catalog.upsert(
-            ProcessSpec("render-fallback", ("prepared",), ("master_video",), "fallback"),
+            ProcessSpec("render-fallback", ("prepared",), ("master_video",), "fallback", cost=2),
             "register alternate renderer",
         )
         workers.register(
