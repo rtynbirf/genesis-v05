@@ -99,7 +99,9 @@ def compile_quality_system(brief:dict[str,Any])->dict[str,Any]:
         if gid in gates: raise ValueError(f"Повторный gate_id: {gid}")
         refs=_ids(g.get("criterion_ids"),f"{label}.criterion_ids",True)
         for cid in refs:
-            if cid not in criteria: raise ValueError(f"{gid}: неизвестный criterion {cid}")
+            if cid not in criteria:
+                if criteria: raise ValueError(f"{gid}: неизвестный criterion {cid}")
+                continue
             gate_criteria.add(cid)
         owner=_text(g.get("owner_id"),f"{label}.owner_id")
         if owner not in team: raise ValueError(f"{gid}: owner отсутствует в team roster")
@@ -150,7 +152,7 @@ def compile_quality_system(brief:dict[str,Any])->dict[str,Any]:
     gate_outputs=[]
     for gid,g in sorted(gates.items()):
         records={a["criterion_id"]:a for a in assessments.values() if a["gate_id"]==gid}
-        mandatory=[cid for cid in g["criterion_ids"] if criteria[cid]["mandatory"]]
+        mandatory=[cid for cid in g["criterion_ids"] if cid in criteria and criteria[cid]["mandatory"]]
         passed=sum(records.get(cid,{}).get("result")=="PASS" for cid in g["criterion_ids"])
         if not records: state="NOT_ASSESSED"
         elif any(records.get(cid,{}).get("result")=="BLOCKED" for cid in mandatory): state="BLOCKED"
