@@ -1,0 +1,36 @@
+{
+  "project_id": "GENESIS-PILOT-001",
+  "team_reviewed": true,
+  "members": [
+    {
+      "member_id": "HUMAN-PRODUCER-001",
+      "display_name": "Production lead",
+      "member_type": "human",
+      "role": "producer",
+      "responsibilities": [
+        "Own the production calendar",
+        "Coordinate approvals",
+        "Escalate blocked dependencies"
+      ],
+      "skills": ["production management", "coordination"],
+      "availability": "confirmed",
+      "evidence": ["staffing-plan:v1", "role-brief:producer:v1"]
+    },
+    {
+      "member_id": "AGENT-ASSET-001",
+      "display_name": "Asset tracking agent",
+      "member_type": "automated_agent",
+      "role": "asset-coordinator",
+      "responsibilities": [
+        "Track asset lifecycle state",
+        "Report missing evidence"
+      ],
+      "skills": ["workflow automation", "asset metadata"],
+      "availability": "planned",
+      "evidence": ["agent-spec:asset-coordinator:v1"]
+    }
+  ],
+  "decision": {
+    "status": "PENDING"
+  }
+}

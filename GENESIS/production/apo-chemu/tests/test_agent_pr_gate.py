@@ -172,6 +172,25 @@ class Review(unittest.TestCase):
         self.assertTrue(any("не принимается" in x for x in e))
 
 
+class Freeze(unittest.TestCase):
+    def test_status_reports_pause(self):
+        import argparse, contextlib, io, tempfile
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / APO).mkdir(parents=True)
+            (root / g.RULES).write_text(json.dumps(RULES), encoding="utf-8")
+            pl = pipe()
+            pl["project_status"] = "PAUSED"
+            (root / g.PIPE).write_text(json.dumps(pl), encoding="utf-8")
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                rc = g.cmd_status(argparse.Namespace(root=str(root)))
+            out = json.loads(buf.getvalue())
+            self.assertEqual(rc, 0)
+            self.assertEqual(out["project_status"], "PAUSED")
+            self.assertTrue(all(s == "PAUSED" for gates in out["episodes"].values() for s in gates.values()))
+
+
 class Trailers(unittest.TestCase):
     def test_ok_missing_wrong(self):
         self.assertEqual(g.check_trailers(["a\n\nAgent-Role: sound_designer\n"], "sound_designer"), [])

@@ -1,0 +1,67 @@
+{
+  "project_id": "GENESIS-PILOT-001",
+  "approval_rules_reviewed": true,
+  "team_member_ids": [
+    "producer-01",
+    "director-01",
+    "reviewer-01",
+    "qa-01"
+  ],
+  "policies": [
+    {
+      "policy_id": "POLICY-SOURCE",
+      "applies_to": "source",
+      "owner_id": "producer-01",
+      "reviewer_ids": [
+        "reviewer-01",
+        "qa-01"
+      ],
+      "approver_ids": [
+        "director-01",
+        "producer-01"
+      ],
+      "min_approvals": 1,
+      "separation_of_duties": true,
+      "required_evidence": [
+        "source-file",
+        "version-reference"
+      ],
+      "required_checks": [
+        "integrity",
+        "completeness"
+      ],
+      "rejection_requires_reason": true,
+      "evidence": [
+        "approval-policy:v1"
+      ]
+    },
+    {
+      "policy_id": "POLICY-DELIVERY",
+      "applies_to": "delivery",
+      "owner_id": "producer-01",
+      "reviewer_ids": [
+        "qa-01"
+      ],
+      "approver_ids": [
+        "director-01"
+      ],
+      "min_approvals": 1,
+      "separation_of_duties": true,
+      "required_evidence": [
+        "delivery-package",
+        "qa-report"
+      ],
+      "required_checks": [
+        "technical-validation",
+        "rights-clearance"
+      ],
+      "rejection_requires_reason": true,
+      "evidence": [
+        "delivery-policy:v1"
+      ]
+    }
+  ],
+  "decision": {
+    "status": "PENDING"
+  }
+}

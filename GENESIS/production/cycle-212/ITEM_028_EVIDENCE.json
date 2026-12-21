@@ -1,0 +1,22 @@
+{
+  "item_id": "GEN-PROD-028",
+  "source_item": 28,
+  "work_package": "WP01",
+  "artifacts": [
+    "GENESIS/production/cycle-212/ITEM_028_SPEC.md",
+    "GENESIS/production/cycle-212/item_028_quality_control.py",
+    "GENESIS/production/cycle-212/test_item_028.py",
+    "GENESIS/production/cycle-212/examples/item_028_quality_brief.json"
+  ],
+  "entrypoint": "compile_quality_system",
+  "test_command": "python GENESIS/production/cycle-212/test_item_028.py",
+  "test_cases": 22,
+  "execution_status": "PENDING_CI",
+  "acceptance_status": "IMPLEMENTED_NOT_ACCEPTED",
+  "notes": [
+    "Quality plan readiness is separate from gate execution state.",
+    "Missing assessments are NOT_ASSESSED, never PASS.",
+    "PASS/FAIL assessments require configured evidence; blocked assessments require notes.",
+    "No test PASS is claimed by this manifest."
+  ]
+}

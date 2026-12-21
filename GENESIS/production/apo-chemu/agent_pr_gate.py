@@ -273,6 +273,10 @@ def cmd_check_pr(a: argparse.Namespace) -> int:
         print("FATAL: в базовой ветке нет PRODUCTION_PIPELINE.json", file=sys.stderr)
         return 2
     base_pipe = json.loads(base_text)
+    if base_pipe.get("project_status") == "PAUSED":
+        print("[agent-pr-gate] GLOBAL FREEZE ACTIVE: проект «А ПОЧЕМУ?» приостановлен; agent/review PR запрещён.")
+        print("ИТОГ: BLOCKED — требуется явное снятие общей приостановки.")
+        return 1
     reviews = _reviews_at(root, a.base)
     rc, out = _git(root, "diff", "--name-only", f"{a.base}...{a.head}")
     if rc != 0:
@@ -306,6 +310,11 @@ def cmd_status(a: argparse.Namespace) -> int:
     rules = json.loads((root / RULES).read_text(encoding="utf-8"))
     pipe = json.loads((root / PIPE).read_text(encoding="utf-8"))
     reviews = _reviews_tree(root)
+    if pipe.get("project_status") == "PAUSED":
+        out = {product: {g: "PAUSED" for g in GATES if g in p["gates"]}
+               for product, p in sorted(pipe["products"].items())}
+        print(json.dumps({"project_status": "PAUSED", "episodes": out}, ensure_ascii=False, indent=2))
+        return 0
     out = {}
     for product, p in sorted(pipe["products"].items()):
         out[product] = {g: gate_state(rules, pipe, reviews, product, g) for g in GATES if g in p["gates"]}

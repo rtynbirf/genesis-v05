@@ -1,0 +1,35 @@
+{
+  "project_id": "GENESIS-REFERENCE-LIBRARY-EXAMPLE",
+  "team_member_ids": [
+    "researcher"
+  ],
+  "references": [
+    {
+      "reference_id": "REF-SYNTHETIC-001",
+      "kind": "report",
+      "title": "Example source record",
+      "creator": "Example Author",
+      "publisher": "Example Publisher",
+      "source_url": "https://example.org/source",
+      "canonical_url": "https://example.org/source",
+      "published_date": "2026-01-01",
+      "accessed_date": "2026-12-20",
+      "source_version": "1",
+      "locator": "Section 1",
+      "language": "en",
+      "source_status": "unverified",
+      "claim_ids": [],
+      "summary": "Synthetic example only.",
+      "quoted_material": null,
+      "attribution": "Example Author, Example source record, 2026",
+      "rights_record_id": null,
+      "reviewed_by": "researcher",
+      "reviewed_at": "2026-12-20",
+      "notes": "Not a real citation."
+    }
+  ],
+  "review_completed": true,
+  "open_questions": [
+    "Replace the synthetic record with an actual source and complete human verification."
+  ]
+}

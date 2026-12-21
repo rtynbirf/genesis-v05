@@ -1,0 +1,88 @@
+{
+  "project_id": "EXAMPLE-GENESIS-PHYSICS",
+  "review_completed": true,
+  "team_member_ids": [
+    "vfx-artist",
+    "research-lead"
+  ],
+  "scope": {
+    "application": "Animated VFX reference",
+    "visual_style": "Stylized naturalism",
+    "target_platform": "Feature animation"
+  },
+  "sources": [
+    {
+      "source_id": "SRC-SYNTHETIC-001",
+      "title": "Illustrative materials and processes record",
+      "creator": "Fictional research unit",
+      "source_url": "https://example.org/synthetic-physics-record",
+      "source_type": "Synthetic reference note",
+      "published_at": "2026-01",
+      "accessed_at": "2026-02",
+      "rights_status": "cleared",
+      "permitted_use": "internal_reference",
+      "reviewer_id": "research-lead",
+      "limitations": [
+        "Synthetic data; no measured values or physical constants"
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "material_id": "MAT-SYNTHETIC-001",
+      "source_id": "SRC-SYNTHETIC-001",
+      "name": "Generic liquid",
+      "material_kind": "liquid",
+      "state_and_conditions": "Illustrative ambient conditions; not experimentally specified",
+      "physical_properties": "Not quantified",
+      "response_to_forces": "Qualitative flow under gravity",
+      "surface_and_optical_properties": "Specular highlights in stylized rendering",
+      "thermal_properties": "Not measured",
+      "variation_factors": [
+        "temperature",
+        "composition"
+      ],
+      "evidence_type": "hypothesis",
+      "confidence": "low",
+      "production_translation": [
+        "Build layered art-directed flow"
+      ],
+      "limitations": "Synthetic example; not a scientific material specification"
+    }
+  ],
+  "phenomena": [
+    {
+      "phenomenon_id": "PH-SYNTHETIC-001",
+      "source_id": "SRC-SYNTHETIC-001",
+      "name": "Illustrative droplet impact",
+      "phenomenon_type": "fluid_flow",
+      "initial_conditions": "Synthetic droplets approach a horizontal surface",
+      "driving_forces": "Gravity and surface interaction as a qualitative concept",
+      "process_description": "Illustrative impact and spreading sequence",
+      "temporal_profile": "Art-directed timing; no measured duration",
+      "spatial_scale": "Close-up macro shot",
+      "measurable_parameters": [
+        "No verified numeric parameters"
+      ],
+      "visual_cues": [
+        "impact crown",
+        "secondary droplets",
+        "ripples"
+      ],
+      "interactions": [
+        "liquid-surface interaction"
+      ],
+      "evidence_type": "hypothesis",
+      "confidence": "low",
+      "production_translation": [
+        "Separate primary impact from secondary droplets"
+      ],
+      "safety_constraints": [
+        "No practical experiment implied"
+      ]
+    }
+  ],
+  "open_questions": [
+    "Replace synthetic entries with source-backed measurements and reviewed observations."
+  ]
+}

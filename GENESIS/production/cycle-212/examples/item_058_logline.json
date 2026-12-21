@@ -1,0 +1,27 @@
+{
+  "differentiation_package": {
+    "item_id": "GEN-PROD-057",
+    "project_id": "GENESIS-LOGLINE-EXAMPLE",
+    "differentiation_sha256": "example-differentiation-hash",
+    "approval_status": "NOT_APPROVED"
+  },
+  "logline_inputs": {
+    "protagonist": "Mara",
+    "protagonist_identity_or_role": "A novice flood engineer",
+    "inciting_incident": "A storm exposes a hidden breach beneath the city",
+    "concrete_goal": "Reach and close the old floodgate",
+    "opposing_force": "A council that refuses to evacuate the lower district",
+    "stakes_if_failed": "Thousands may be trapped by rising water",
+    "time_pressure_or_constraint": "The tide peaks before dawn",
+    "distinctive_hook": "The only map is divided among rival families",
+    "genre_or_tone": "Environmental thriller with intimate family drama",
+    "logline_text": "When a storm exposes a hidden breach, a novice flood engineer must unite rival families to reach the old floodgate before dawn, or thousands will be trapped by the rising tide.",
+    "alternate_loglines": [
+      "A second concise version of the same story promise."
+    ],
+    "intended_audience": "Adult thriller audience",
+    "adaptation_notes": "Keep the flood mechanics plausible and the family conflict central."
+  },
+  "author": "WP01",
+  "reviewer": "QA"
+}

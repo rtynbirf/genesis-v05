@@ -1,0 +1,52 @@
+{
+  "project_id": "GENESIS-PILOT-001",
+  "team_member_ids": [
+    "artist-01",
+    "producer-01"
+  ],
+  "tasks": [
+    {
+      "task_id": "TASK-001",
+      "title": "Prepare character model",
+      "status": "READY",
+      "priority": "HIGH",
+      "owner_id": "artist-01",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Model matches approved character sheet",
+        "Topology review recorded"
+      ],
+      "evidence": [
+        "character-sheet:v1"
+      ],
+      "failure_policy": {
+        "action": "MANUAL_REVIEW",
+        "max_retries": 0,
+        "retry_condition": ""
+      },
+      "due_at": null,
+      "notes": ""
+    },
+    {
+      "task_id": "TASK-002",
+      "title": "Review character model",
+      "status": "BACKLOG",
+      "priority": "NORMAL",
+      "owner_id": null,
+      "dependencies": [
+        "TASK-001"
+      ],
+      "acceptance_criteria": [
+        "Review decision recorded"
+      ],
+      "evidence": [],
+      "failure_policy": {
+        "action": "RETRY",
+        "max_retries": 2,
+        "retry_condition": "Retry after missing review input is supplied"
+      },
+      "due_at": null,
+      "notes": ""
+    }
+  ]
+}

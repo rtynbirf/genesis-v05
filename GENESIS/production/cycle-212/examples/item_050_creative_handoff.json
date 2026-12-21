@@ -1,0 +1,29 @@
+{
+  "project_id": "GENESIS-CREATIVE-HANDOFF-EXAMPLE",
+  "research_package": {
+    "item_id": "GEN-PROD-049",
+    "project_id": "GENESIS-CREATIVE-HANDOFF-EXAMPLE",
+    "status": "INCOMPLETE",
+    "gaps": [
+      "example_requires_real_research"
+    ],
+    "contradictions": [],
+    "research_package_sha256": null,
+    "source_map": {},
+    "claim_map": {}
+  },
+  "reference_library": {
+    "project_id": "GENESIS-CREATIVE-HANDOFF-EXAMPLE",
+    "references": []
+  },
+  "creative_brief": "Example only: develop a short animated sequence after research is approved.",
+  "creative_objectives": [
+    "Create a coherent visual story"
+  ],
+  "medium": "2D animation",
+  "decision_owner": "WP15",
+  "creative_lead": "WP02",
+  "constraints": [
+    "Do not use unverified research as fact"
+  ]
+}

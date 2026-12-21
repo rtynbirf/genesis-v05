@@ -1,0 +1,30 @@
+{
+  "item_id": "GEN-PROD-006",
+  "source_item": 6,
+  "source_title": "Определение формата распространения: кинотеатр, телевидение, YouTube, стриминговая платформа, социальные сети",
+  "work_package": "WP01",
+  "depends_on": [
+    "GEN-PROD-001",
+    "GEN-PROD-002",
+    "GEN-PROD-003",
+    "GEN-PROD-004",
+    "GEN-PROD-005"
+  ],
+  "artifacts": [
+    "GENESIS/production/cycle-212/ITEM_006_SPEC.md",
+    "GENESIS/production/cycle-212/item_006_distribution_classifier.py",
+    "GENESIS/production/cycle-212/test_item_006.py",
+    "GENESIS/production/cycle-212/examples/item_006_project_brief.json"
+  ],
+  "test_command": "python -m unittest discover -s GENESIS/production/cycle-212 -p 'test_item_006.py' -v",
+  "test_cases": 12,
+  "execution_status": "PENDING_CI",
+  "acceptance_status": "IMPLEMENTED_NOT_ACCEPTED",
+  "limitations": [
+    "Example is synthetic and does not determine the real release plan for any project.",
+    "Platform alignment booleans are declarations; they do not prove technical, rights, or accessibility verification.",
+    "Approver identity is not authenticated.",
+    "The full production-cycle-212 suite has unrelated existing failures; item-level status must be read from its own test results."
+  ],
+  "next_item": 7
+}

@@ -1,0 +1,47 @@
+{
+  "project_id": "GENESIS-PILOT-001",
+  "quality_system_reviewed": true,
+  "team_member_ids": ["qa-01", "artist-01", "producer-01"],
+  "criteria": [
+    {
+      "criterion_id": "QC-VISUAL-001",
+      "domain": "visual",
+      "description": "No visible model defects",
+      "verification_method": "Visual inspection against approved reference",
+      "acceptance_condition": "No blocker or major defect remains open",
+      "severity": "major",
+      "owner_id": "qa-01",
+      "mandatory": true,
+      "evidence_required": true,
+      "evidence": ["visual-standard:v1"]
+    },
+    {
+      "criterion_id": "QC-TECH-001",
+      "domain": "technical",
+      "description": "Asset opens in the target pipeline",
+      "verification_method": "Open and validate in the supported DCC pipeline",
+      "acceptance_condition": "No import or load errors",
+      "severity": "blocker",
+      "owner_id": "artist-01",
+      "mandatory": true,
+      "evidence_required": true,
+      "evidence": ["pipeline-compatibility:v1"]
+    }
+  ],
+  "gates": [
+    {
+      "gate_id": "GATE-ASSET-APPROVAL",
+      "name": "Approved asset gate",
+      "applies_to": "approved assets",
+      "criterion_ids": ["QC-VISUAL-001", "QC-TECH-001"],
+      "owner_id": "producer-01",
+      "min_passed": 2,
+      "failure_action": "BLOCK",
+      "evidence": ["quality-gate-definition:v1"]
+    }
+  ],
+  "assessments": [],
+  "decision": {
+    "status": "PENDING"
+  }
+}

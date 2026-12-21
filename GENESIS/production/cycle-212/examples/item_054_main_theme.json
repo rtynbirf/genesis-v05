@@ -1,0 +1,28 @@
+{
+  "creative_concept": {
+    "item_id": "GEN-PROD-053",
+    "project_id": "GENESIS-THEME-EXAMPLE",
+    "creative_concept_sha256": "example-concept-hash",
+    "selected_candidate_id": "CENTRAL-IDEA-001",
+    "concept_status": "DRAFT_FOR_ORIGINALITY_AND_CREATIVE_REVIEW",
+    "approval_status": "NOT_APPROVED"
+  },
+  "theme_inputs": {
+    "theme_statement": "Responsibility requires sharing power",
+    "thematic_question": "Can care exist without control?",
+    "value_at_stake": "Freedom and mutual care",
+    "positive_value": "Trust",
+    "counter_value": "Control",
+    "protagonist_initial_belief": "Only I can protect everyone",
+    "protagonist_transformed_belief": "Protection requires shared agency",
+    "dramatic_expression": "The hero chooses to share the only map",
+    "recurring_motifs": [
+      "A locked compass",
+      "A map drawn by many hands"
+    ],
+    "ambiguity_or_counterargument": "Sharing can expose vulnerable people to harm",
+    "audience_resonance": "Reflect on the tension between safety and autonomy"
+  },
+  "author": "WP01",
+  "reviewer": "QA"
+}

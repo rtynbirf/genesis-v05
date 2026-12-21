@@ -1,0 +1,22 @@
+{
+  "item_id": "GEN-PROD-036",
+  "source_item": 36,
+  "work_package": "WP01",
+  "artifacts": [
+    "GENESIS/production/cycle-212/ITEM_036_SPEC.md",
+    "GENESIS/production/cycle-212/item_036_competitive_projects.py",
+    "GENESIS/production/cycle-212/test_item_036.py",
+    "GENESIS/production/cycle-212/examples/item_036_competitive_projects.json"
+  ],
+  "entrypoint": "compile_competitive_projects",
+  "test_command": "python GENESIS/production/cycle-212/test_item_036.py",
+  "test_cases": 25,
+  "execution_status": "PENDING_CI",
+  "acceptance_status": "IMPLEMENTED_NOT_ACCEPTED",
+  "notes": [
+    "Distinguishes direct competitors, indirect alternatives and reference projects.",
+    "Quantitative metrics require name, unit and period.",
+    "Financial/market claims are source-bound; no inferred market share or causal success claims.",
+    "Example data are fictional placeholders."
+  ]
+}

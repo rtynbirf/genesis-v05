@@ -1,0 +1,56 @@
+{
+  "project_id": "GENESIS-PILOT-001",
+  "acceptance_reviewed": true,
+  "team_member_ids": [
+    "producer-01",
+    "qa-01",
+    "director-01"
+  ],
+  "deliverables": [
+    {
+      "deliverable_id": "DEL-001",
+      "name": "Final master",
+      "required": true,
+      "owner_id": "producer-01",
+      "evidence": [
+        "delivery-package:v1",
+        "approved-master:v1"
+      ]
+    }
+  ],
+  "criteria": [
+    {
+      "criterion_id": "ACC-001",
+      "deliverable_id": "DEL-001",
+      "statement": "Master matches the approved runtime, resolution, frame rate and delivery format",
+      "verification_method": "Technical QC against the approved delivery specification",
+      "mandatory": true,
+      "evidence_required": true,
+      "evidence": [
+        "delivery-specification:v1"
+      ]
+    }
+  ],
+  "evaluations": [
+    {
+      "evaluation_id": "EVAL-001",
+      "criterion_id": "ACC-001",
+      "result": "PASS",
+      "reviewer_id": "qa-01",
+      "assessed_at": "2027-01-20T12:00:00Z",
+      "evidence": [
+        "technical-qc-report:v1"
+      ],
+      "notes": "All declared technical checks passed."
+    }
+  ],
+  "final_acceptance": {
+    "status": "ACCEPTED",
+    "accepted_by": "director-01",
+    "accepted_at": "2027-01-21T12:00:00Z",
+    "evidence": [
+      "signed-acceptance-record:v1"
+    ],
+    "notes": "Final master accepted against the approved criteria."
+  }
+}

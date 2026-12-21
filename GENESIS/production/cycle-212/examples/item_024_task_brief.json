@@ -1,0 +1,59 @@
+{
+  "project_id": "GENESIS-PILOT-001",
+  "team_member_ids": ["producer-01", "artist-01", "asset-agent-01"],
+  "tasks": [
+    {
+      "task_id": "TASK-001",
+      "title": "Approve production brief",
+      "status": "DONE",
+      "priority": "HIGH",
+      "owner_id": "producer-01",
+      "dependencies": [],
+      "acceptance_criteria": ["Brief contains approved scope and deliverables"],
+      "evidence": ["production-brief:approved:v1"],
+      "failure_policy": {
+        "action": "MANUAL_REVIEW",
+        "max_retries": 0,
+        "retry_condition": ""
+      },
+      "due_at": "2027-01-12T17:00:00+01:00",
+      "notes": "Example completed gate."
+    },
+    {
+      "task_id": "TASK-002",
+      "title": "Prepare storyboard",
+      "status": "READY",
+      "priority": "NORMAL",
+      "owner_id": "artist-01",
+      "dependencies": ["TASK-001"],
+      "acceptance_criteria": [
+        "Every scene has a storyboard panel",
+        "Continuity issues are recorded"
+      ],
+      "evidence": [],
+      "failure_policy": {
+        "action": "RETRY",
+        "max_retries": 2,
+        "retry_condition": "Retry only after the missing source references are restored."
+      },
+      "due_at": "2027-01-20T17:00:00+01:00",
+      "notes": "Retry is bounded and requires an explicit condition."
+    },
+    {
+      "task_id": "TASK-003",
+      "title": "Index production assets",
+      "status": "BACKLOG",
+      "priority": "LOW",
+      "owner_id": null,
+      "dependencies": ["TASK-002"],
+      "acceptance_criteria": ["All approved assets have stable IDs"],
+      "evidence": [],
+      "failure_policy": {
+        "action": "BLOCK",
+        "max_retries": 0,
+        "retry_condition": ""
+      },
+      "notes": "Owner is intentionally unassigned until staffing is confirmed."
+    }
+  ]
+}

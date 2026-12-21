@@ -1,0 +1,32 @@
+{
+  "central_idea_package": {
+    "item_id": "GEN-PROD-052",
+    "project_id": "GENESIS-CONCEPT-EXAMPLE",
+    "decision_status": "AUTHOR_REVIEW_REQUIRED",
+    "central_idea_candidates": [
+      {
+        "candidate_id": "CENTRAL-IDEA-001",
+        "candidate_statement": "A brave choice changes a fragile world"
+      }
+    ],
+    "central_idea_sha256": "example-central-idea-hash"
+  },
+  "selected_candidate_id": "CENTRAL-IDEA-001",
+  "author_inputs": {
+    "theme": "Courage requires responsibility",
+    "dramatic_question": "Can the hero protect the world without controlling it?",
+    "protagonist": "A young cartographer",
+    "protagonist_want": "Map a shifting island",
+    "protagonist_need": "Trust other people",
+    "opposition": "A guardian who freezes change",
+    "stakes": "The island loses its memory",
+    "distinctive_mechanism": "Maps rewrite themselves when shared",
+    "world_rule": "Every unshared map slowly erases its place",
+    "emotional_promise": "Wonder mixed with bittersweet loss",
+    "visual_signature": "Ink coastlines moving like tides",
+    "ending_direction": "The hero gives the final map away",
+    "originality_comparison": "Compare against stories about living maps and memory loss"
+  },
+  "author": "WP01",
+  "reviewer": "QA"
+}

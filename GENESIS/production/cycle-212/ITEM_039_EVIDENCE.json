@@ -1,0 +1,32 @@
+{
+  "item_id": "GEN-PROD-039",
+  "source_item": 39,
+  "source_title": "Сбор визуальных референсов",
+  "artifacts": [
+    "item_039_visual_reference_library.py",
+    "ITEM_039_SPEC.md",
+    "test_item_039.py",
+    "examples/item_039_visual_reference_library.json"
+  ],
+  "validation": [
+    "reference metadata contract",
+    "rights and license gating",
+    "permitted-use classification",
+    "team owner and reviewer validation",
+    "deterministic SHA-256",
+    "unresolved rights restricted to internal research only",
+    "restricted references cannot be used",
+    "absolute HTTP(S) source URL and required metadata",
+    "separate human approval gate"
+  ],
+  "status": "IMPLEMENTED_TESTS_PENDING",
+  "limitations": [
+    "No external images are downloaded or copied",
+    "A rights status is a declared record, not independent legal verification",
+    "Example data is fictional"
+  ],
+  "next_item": 40,
+  "test_cases": 25,
+  "execution_status": "PENDING_CI",
+  "acceptance_status": "IMPLEMENTED_NOT_ACCEPTED"
+}

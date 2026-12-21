@@ -1,0 +1,19 @@
+{
+  "item_id": "GEN-PROD-050",
+  "source_title": "Передача проверенных материалов в творческую разработку.",
+  "artifacts": [
+    "item_050_creative_handoff.py",
+    "ITEM_050_SPEC.md",
+    "test_item_050.py",
+    "examples/item_050_creative_handoff.json"
+  ],
+  "test_cases": 21,
+  "execution_status": "PENDING_CI",
+  "acceptance_status": "IMPLEMENTED_NOT_ACCEPTED",
+  "limitations": [
+    "No independent fact or source verification",
+    "Rights record linkage is not legal clearance",
+    "Creative approval remains human"
+  ],
+  "next_item": 51
+}

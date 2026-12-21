@@ -1,0 +1,29 @@
+{
+  "project_id": "GENESIS-PILOT-001",
+  "constraints_reviewed": true,
+  "constraints": [
+    {
+      "constraint_id": "C-TECH-001",
+      "category": "technical",
+      "kind": "hard",
+      "severity": "high",
+      "description": "Render capacity must be reserved before final animation.",
+      "evidence": ["production-decision:PD-017"],
+      "response": "Reserve and validate render capacity during pipeline planning.",
+      "owner": "pipeline-lead"
+    },
+    {
+      "constraint_id": "C-SCHEDULE-001",
+      "category": "schedule",
+      "kind": "soft",
+      "severity": "medium",
+      "description": "The preferred delivery window may shift by up to two weeks.",
+      "evidence": ["producer-brief:PB-004"],
+      "response": "Keep a two-week contingency in the delivery plan.",
+      "owner": "production-manager"
+    }
+  ],
+  "decision": {
+    "status": "PENDING"
+  }
+}

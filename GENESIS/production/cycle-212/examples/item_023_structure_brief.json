@@ -1,0 +1,36 @@
+{
+  "project_id": "GENESIS-PILOT-001",
+  "project_slug": "genesis-pilot",
+  "root_path": "production/workspace",
+  "id_prefix": "GEN",
+  "structure_reviewed": true,
+  "entities": [
+    {
+      "entity_type": "sequence",
+      "local_id": "SEQ-001",
+      "name": "Opening sequence",
+      "evidence": ["series-plan:v1", "story-outline:v1"]
+    },
+    {
+      "entity_type": "episode",
+      "local_id": "EP-001",
+      "name": "Pilot",
+      "evidence": ["episode-plan:v1"]
+    },
+    {
+      "entity_type": "character",
+      "local_id": "CHAR-001",
+      "name": "Mira",
+      "evidence": ["character-bible:v1"]
+    },
+    {
+      "entity_type": "shot",
+      "local_id": "SH-001",
+      "name": "Opening shot",
+      "evidence": ["storyboard:v1"]
+    }
+  ],
+  "decision": {
+    "status": "PENDING"
+  }
+}

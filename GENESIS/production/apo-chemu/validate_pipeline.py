@@ -117,6 +117,9 @@ def main():
         print('КРИТИЧНО: в pipeline.json нет изделий (products)')
         sys.exit(2)
     print('Конфигурация: PRODUCTION_PIPELINE.json | версия:', cfg.get('version'))
+    project_paused = cfg.get('project_status') == 'PAUSED'
+    if project_paused:
+        print('GLOBAL FREEZE: ACTIVE — проект «А ПОЧЕМУ?» приостановлен; PASS в истории не разрешает производство.')
 
     total_files = len(REQUIRED_GLOBAL) + sum(len(v) for v in REQUIRED_PRODUCTS.values())
     missing = []
@@ -203,11 +206,15 @@ def main():
             print('   -', item)
     else:
         print('Нарушений: 0')
-    if release_ready and not errors:
+    if project_paused:
+        print('СТАТУС ПРОЕКТА: PAUSED — производственная деятельность запрещена до явного снятия блокировки.')
+        print('ГОТОВНОСТЬ К РЕЛИЗУ: НЕТ (глобальная блокировка активна)')
+        code = 1
+    elif release_ready and not errors:
         print('ГОТОВНОСТЬ К РЕЛИЗУ: ДА (все ворота всех изделий PASS)')
         code = 0
     else:
-        print('ГОТОВНОСТЬ К РЕЛИЗУ: НЕТ (производство идёт — это честное рабочее состояние)')
+        print('ГОТОВНОСТЬ К РЕЛИЗУ: НЕТ (есть непройденные ворота или нарушения)')
         code = 1
     sys.exit(code)
 

@@ -1,0 +1,43 @@
+{
+  "project_id": "GENESIS-PILOT-001",
+  "storage_reviewed": true,
+  "team_member_ids": [
+    "producer-01",
+    "asset-01"
+  ],
+  "version_ids": [
+    "VER-001"
+  ],
+  "storage_locations": [
+    {
+      "storage_id": "STORE-001",
+      "provider": "Example Object Storage",
+      "uri": "s3://production-bucket/genesis",
+      "kind": "object_storage",
+      "owner_id": "producer-01",
+      "access_scope": "project",
+      "encryption_at_rest": true,
+      "backup_state": "verified",
+      "evidence": [
+        "storage-policy:v1",
+        "backup-check:2027-01-05"
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "material_id": "MAT-001",
+      "name": "Character source model",
+      "category": "source",
+      "storage_id": "STORE-001",
+      "locator": "characters/mira/source.blend",
+      "version_id": "VER-001",
+      "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "classification": "confidential",
+      "retention_policy": "Retain through project archive period",
+      "evidence": [
+        "asset-register:v1"
+      ]
+    }
+  ]
+}

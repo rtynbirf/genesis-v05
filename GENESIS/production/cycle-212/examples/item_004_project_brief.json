@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0.0",
+  "example_kind": "synthetic_contract_fixture_not_project_decision",
+  "project_id": "example-age-001",
+  "age_group": {
+    "minimum_age": 6,
+    "maximum_age": 9,
+    "label": "6–9",
+    "rationale": "Synthetic example only; final age suitability requires content review."
+  },
+  "content_suitability_review": {
+    "violence": "NONE",
+    "fear": "NONE",
+    "language": "NONE",
+    "sexual_content": "NONE",
+    "substances": "NONE",
+    "dangerous_imitation": "NONE",
+    "complexity": "LOW",
+    "accessibility": "NONE"
+  },
+  "decision": null
+}

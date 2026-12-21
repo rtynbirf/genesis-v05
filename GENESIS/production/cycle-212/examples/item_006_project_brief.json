@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0.0",
+  "example_kind": "synthetic_contract_fixture_not_project_decision",
+  "project_id": "example-distribution-001",
+  "distribution": {
+    "primary_channel": {
+      "name": "YouTube",
+      "category": "youtube",
+      "notes": "Synthetic release channel."
+    },
+    "secondary_channels": [
+      {
+        "name": "Educational portal",
+        "category": "educational_portal"
+      }
+    ],
+    "release_model": "on_demand",
+    "release_territories": [
+      "Germany"
+    ],
+    "localization_languages": [
+      "Russian"
+    ],
+    "rights_status": "OWNED_OR_CLEARED",
+    "rationale": "Synthetic example for validating release-channel metadata.",
+    "platform_alignment": {
+      "viewing_platforms_reviewed": true,
+      "technical_delivery_reviewed": true,
+      "rights_reviewed": true,
+      "accessibility_reviewed": true
+    },
+    "decision": null
+  }
+}

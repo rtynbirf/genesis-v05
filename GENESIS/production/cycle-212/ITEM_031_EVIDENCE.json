@@ -1,0 +1,23 @@
+{
+  "item_id": "GEN-PROD-031",
+  "source_item": 31,
+  "work_package": "WP01",
+  "artifacts": [
+    "GENESIS/production/cycle-212/ITEM_031_SPEC.md",
+    "GENESIS/production/cycle-212/item_031_theme_research.py",
+    "GENESIS/production/cycle-212/test_item_031.py",
+    "GENESIS/production/cycle-212/examples/item_031_theme_research_brief.json"
+  ],
+  "entrypoint": "compile_theme_research",
+  "test_command": "python GENESIS/production/cycle-212/test_item_031.py",
+  "test_cases": 22,
+  "execution_status": "PENDING_CI",
+  "acceptance_status": "IMPLEMENTED_NOT_ACCEPTED",
+  "notes": [
+    "Research claims require explicit source references and declared limitations.",
+    "Facts, interpretations, hypotheses, opinions and unknowns remain distinct.",
+    "The compiler structures supplied material and does not perform external research.",
+    "Example source metadata is illustrative, not verified evidence.",
+    "No test PASS is claimed by this manifest."
+  ]
+}

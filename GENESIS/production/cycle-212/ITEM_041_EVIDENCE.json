@@ -1,0 +1,28 @@
+{
+  "item_id": "GEN-PROD-041",
+  "source_item": "41. Исследование движения, поведения и пластики объектов.",
+  "artifacts": [
+    "item_041_motion_research.py",
+    "ITEM_041_SPEC.md",
+    "test_item_041.py",
+    "examples/item_041_motion_research.json"
+  ],
+  "test_cases": 24,
+  "validation": [
+    "typed source and study schemas",
+    "source URL, creator, dates and rights status",
+    "subject/source referential integrity",
+    "movement taxonomy and evidence/confidence classification",
+    "production-use rights gate",
+    "open-question and human approval gates",
+    "deterministic SHA-256"
+  ],
+  "execution_status": "PENDING_CI",
+  "acceptance_status": "IMPLEMENTED_NOT_ACCEPTED",
+  "limitations": [
+    "No motion capture or physical simulation",
+    "External sources are not authenticated",
+    "Example is fictional and not research evidence"
+  ],
+  "next_item": 42
+}
