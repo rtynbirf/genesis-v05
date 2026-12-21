@@ -445,3 +445,59 @@ The following 2026 results strengthen the implementation direction without becom
 - **Blender Studio design principles** make editorial/previz the reference point across production, centralize review/approval and use version control rather than manual version naming. GENESIS implication: the current edit/animatic is a shared context for downstream shot work; approvals and notes must bind to exact artifact versions. https://studio.blender.org/tools/overview/design-principles
 
 These findings reinforce four separate quality dimensions: narrative consistency, visual/audio continuity, audience comprehension/response, and artistic intent. They must not be collapsed into one weighted “quality score”. Automated checks may identify risks and evidence gaps; authorial choices and final creative approval remain human decisions.
+
+
+## Operational upgrade — intent-to-film production control (2026-12-21)
+
+The studio and research sources point to a practical convergence: keep creative exploration cheap and reversible, maintain one evolving editorial representation of the film, carry story/world state across shots, and spend production effort only after uncertainty has been reduced. This is not a new pipeline; it is a set of operating rules to apply inside the existing GENESIS cycles and artifact dependencies.
+
+### A. Progressive fidelity, not a rigid waterfall
+- Start with the least expensive representation capable of testing the current uncertainty: premise/outline → read-through → thumbnails/boards → timed animatic with scratch dialogue and sound → layout/previs → final shots.
+- Promote fidelity only when the current representation answers its decision question. Do not polish a storyboard to final-art quality to test pacing.
+- Keep parallel exploration open where it is cheap; commit/version and production-track approved shots when they become real downstream dependencies.
+- Reopen earlier work when animatic, editorial, sound or layout evidence exposes a story problem. Reopening is a normal feedback path, not a process failure.
+
+### B. One living editorial source of truth
+- Maintain one current cut/animatic assembled from the best available representation of every sequence; rough boards, layout playblasts and final renders may coexist in the same edit.
+- Bind every review note, approval and timing decision to exact artifact/version IDs.
+- Editorial and sound participate from development onward. Temp dialogue, music, ambience and effects are legitimate early test materials; replace them without losing timing/intent metadata.
+- Any edit that changes shot boundaries, duration or order triggers a dependency-based impact analysis for dialogue, animation, continuity, sound, captions and delivery—not a blanket rebuild.
+
+### C. Persistent narrative and visual state
+- Carry immutable character identity plus allowed variations, current character state, props, location geometry/anchors, time-of-day, screen direction and relevant object state across scene/shot boundaries.
+- Distinguish continuity facts from deliberate changes. A change is valid when supported by the story/approved direction; not every visual difference is an error.
+- Evaluate continuity at sequence level and across transitions, not only frame-by-frame.
+- Diagnose a defect, identify its originating decision/artifact, and repair the smallest valid scope. Re-render downstream dependents only when their inputs actually changed.
+
+### D. Evidence-driven gates and explicit uncertainty
+- Each gate answers a named question and stores evidence, method, version, reviewer, limitations and decision.
+- Keep narrative causality, visual/audio continuity, audience comprehension, technical correctness, rights/safety and artistic intent as separate dimensions. A pass in one cannot compensate for a critical failure in another.
+- Simulated audience reactions and model-generated scores are hypotheses/triage signals, never audience research or creative approval.
+- Human-only decisions remain explicit. A structured approval record proves that a record was supplied; it does not authenticate the approver's identity.
+
+### E. Adaptive production mode
+- Select a production method and validation depth from the project's format, creative intent, audience, delivery target, resources, rights and risk—not from a universal fixed recipe.
+- Use CORE checks for every deliverable, then activate deeper checks where format, risk or uncertainty requires them.
+- Prefer deterministic reusable assets, templates, rigs, camera setups and versioned scene components when they preserve the intended result; avoid imposing heavy tracking on disposable exploration.
+- Track iteration time, avoidable rework, defect escape rate, continuity defects and delivery validity independently. Do not optimize throughput at the expense of the film.
+
+### F. Final output is a verified artifact, not a completed task list
+The production run is complete only when the rendered master and its evidence package pass:
+- expected duration/frame count/resolution/frame rate and audio stream checks;
+- full playback/decoding and black/frozen/missing-frame detection;
+- dialogue intelligibility, synchronization, loudness/true-peak and channel/layout checks;
+- visual continuity and approved-intent checks on final assembled sequences;
+- rights/attribution and delivery-format checks;
+- manifest/hash/version/provenance checks tying the delivered master to approved source artifacts.
+
+A failed check creates a targeted repair task and reruns the affected checks. It does not silently mark the film complete. Human final acceptance remains a separate recorded decision where required.
+
+### Evidence base for these operating rules
+- Blender Studio's editorial workflow keeps a living edit, progressively replacing boards with layout, playblasts and final renders; it also describes when shot tracking becomes appropriate. https://studio.blender.org/tools/pipeline-overview/pre-production/editorial
+- Blender Studio's Project Gold account describes rough disposable thumbnails, early feedback, animatic timing, optional sound/music, and revising boards after seeing the sequence in motion. https://studio.blender.org/blog/project-gold-storyboarding-in-blender/
+- Blender Studio's Singularity story process explicitly allows a return from previs to earlier story work when needed. https://studio.blender.org/blog/the-story-process-of-singularity/
+- Disney Animation describes editorial and sound shaping evolving story ideas, with layout and shot production collaborating across the filmmaking process. https://www.disneyanimation.com/process/
+- Google's CANVAS research describes persistent character, location and object-state anchors for multi-shot visual continuity. It is a research result, not a guarantee of production quality. https://research.google/blog/coherent-long-form-video-generation/
+- DramaAgent describes persistent story/character state and reflection-guided localized repair across audiovisual dimensions. https://aclanthology.org/2026.aacl-long.163/
+
+**Integration rule:** these principles must be implemented by extending the current GENESIS item owners, contracts, artifact schemas and dependency graph. Do not create a second orchestration layer, duplicate registries, or parallel approval system. Preserve the source item IDs and let each existing owner expose the required inputs, outputs, checks and repair effects.
