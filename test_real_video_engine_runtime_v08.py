@@ -58,6 +58,41 @@ class RealVideoEngineRuntimeTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "VERIFY failed"):
                 worker({"config": {"episode_dir": "episode-test"}})
 
+    def test_verify_stage_fails_closed_on_nested_frame_verdict(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            engine, _ = self.fixture(
+                root, {"checks": {"frames": {"ok_blank": True, "ok_flash": False}}}
+            )
+            worker = RealVideoEngineWorker(
+                engine, BinaryArtifactStore(root / "binary"),
+                stage="verify", timeout_seconds=30,
+            )
+            with self.assertRaisesRegex(RuntimeError, "frames.ok_flash"):
+                worker({"config": {"episode_dir": "episode-test"}})
+
+    def test_verify_stage_fails_closed_when_report_has_no_checks(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            engine, _ = self.fixture(root, {"checks": {}})
+            worker = RealVideoEngineWorker(
+                engine, BinaryArtifactStore(root / "binary"),
+                stage="verify", timeout_seconds=30,
+            )
+            with self.assertRaisesRegex(RuntimeError, "no check evidence"):
+                worker({"config": {"episode_dir": "episode-test"}})
+
+    def test_verify_stage_fails_closed_on_check_without_verdict(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            engine, _ = self.fixture(root, {"checks": {"frames": {"sampled": 40}}})
+            worker = RealVideoEngineWorker(
+                engine, BinaryArtifactStore(root / "binary"),
+                stage="verify", timeout_seconds=30,
+            )
+            with self.assertRaisesRegex(RuntimeError, "without explicit verdicts"):
+                worker({"config": {"episode_dir": "episode-test"}})
+
     def test_rejects_unsafe_episode_identifier_before_execution(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
