@@ -1,7 +1,7 @@
 {
   "schema": "genesis-production-pipeline",
   "version": "1.9",
-  "updated": "2026-12-18",
+  "updated": "2026-12-20",
   "channel": "А ПОЧЕМУ?",
   "tz": "PRODUCTION_TZ_ADDENDUM_v1_1.md",
   "roadmap": "ROADMAP_v1.1.md",
@@ -136,7 +136,10 @@
           "signoff": "мастер проекта (мандат владельца, 2026-12-18): релиз-фиксация подтверждена, ревью accepted (reviews/apo-chemu-001__G7.r1.json); Release ep001-v1.0.0",
           "note": "первый выпущенный выпуск «А ПОЧЕМУ?»: released_episodes 0 → 1; GitHub Release ep001-v1.0.0 — https://github.com/rtynbirf/genesis-v05/releases/tag/ep001-v1.0.0 (мастер, 3 производных 9:16, субтитры, обложка); контрольные суммы SHA256SUMS_release.txt; ревью science_editor — reviews/apo-chemu-001__G7.r1.json (вервикт в review-PR); публикация на платформе YouTube — действие владельца канала по YOUTUBE_LAUNCH_PACKAGE.md (Definition of Ready to Publish выполнен: мастер+производные+субтитры+обложка, права самородные, аудитория made_for_kids)"
         }
-      }
+      },
+      "production_status": "BLOCKED",
+      "release_authorization": "SUSPENDED",
+      "operational_note": "PROJECT-WIDE PAUSE: no production or release work until screenplay is complete and explicitly approved by the user; existing gate history is preserved and does not authorize work."
     },
     "apo-chemu-002": {
       "title": "Почему мыльный пузырь переливается цветами?",
@@ -266,7 +269,10 @@
           "signoff": "мастер проекта (мандат владельца, 2026-12-18): релиз-фиксация подтверждена, ревью accepted (reviews/apo-chemu-002__G7.r1.json); Release ep002-v1.0.0",
           "note": "релиз-фиксация EP002 v1.0.0: манифест с проверенными deliverables (противоречие «animatic: not_created» устранено фактом), SHA256SUMS_release.txt (17 артефактов), GitHub Release ep002-v1.0.0, ROADMAP 20/24 (83.33%), released_episodes 2"
         }
-      }
+      },
+      "production_status": "BLOCKED",
+      "release_authorization": "SUSPENDED",
+      "operational_note": "PROJECT-WIDE PAUSE: no production or release work until screenplay is complete and explicitly approved by the user; existing gate history is preserved and does not authorize work."
     },
     "apo-chemu-003": {
       "title": "Почему небо голубое?",
@@ -345,7 +351,10 @@
           "evidence": [],
           "note": "релиз-фиксация не начиналась"
         }
-      }
+      },
+      "production_status": "BLOCKED",
+      "release_authorization": "SUSPENDED",
+      "operational_note": "PROJECT-WIDE PAUSE: no production or release work until screenplay is complete and explicitly approved by the user; existing gate history is preserved and does not authorize work."
     },
     "apo-chemu-004": {
       "title": "Как знак сохраняет знание?",
@@ -392,7 +401,10 @@
           "evidence": [],
           "note": "No acceptance evidence yet."
         }
-      }
+      },
+      "production_status": "BLOCKED",
+      "release_authorization": "SUSPENDED",
+      "operational_note": "PROJECT-WIDE PAUSE: no production or release work until screenplay is complete and explicitly approved by the user; existing gate history is preserved and does not authorize work."
     }
   },
   "progress_snapshot": {
@@ -404,6 +416,30 @@
     "gate_coverage_pct": 83.33,
     "released_episodes": 2,
     "calculated_from_statuses": true,
-    "meaning": "gate coverage only; not percentage of completed video or release readiness"
+    "meaning": "gate coverage only; not percentage of completed video or release readiness",
+    "project_status": "PAUSED"
+  },
+  "project_status": "PAUSED",
+  "operational_freeze": {
+    "status": "ACTIVE",
+    "scope": "Весь проект «А ПОЧЕМУ?» — все эпизоды, сценарная, научная, визуальная, аудио-, анимационная, монтажная, релизная и исследовательская производственная работа.",
+    "effective_date": "2026-12-20",
+    "authority": "Прямое распоряжение пользователя в этой сессии.",
+    "reason": "EP001 и EP002 имеют зарегистрированные RELEASED-статусы, но сценарии не имеют доказуемого утверждения пользователем; до готового и утверждённого сценария дальнейшее производство и релизная деятельность запрещены.",
+    "resume_condition": "Для каждого эпизода: полный сценарий готов; имеется явная запись утверждения пользователя с датой и ссылкой на доказательство; затем отдельное решение о снятии общей приостановки.",
+    "prohibited": [
+      "новая разработка и редактура эпизодов",
+      "генерация/перегенерация визуалов и аудио",
+      "запись голосов, сборка аниматиков и мастеров",
+      "монтаж, QC как производственная стадия, упаковка и релиз",
+      "публикация, обновление релизов и производные материалы",
+      "перевод эпизодов между воротами или изменение статусов без доказуемого разрешения"
+    ],
+    "allowed": [
+      "только read-only аудит, сохранение и резервирование существующих артефактов",
+      "исправление ошибок учёта, необходимых для фиксации статуса PAUSED, без изменения творческого содержания",
+      "работа над самим механизмом блокировки/контроля без запуска производства"
+    ],
+    "note": "Исторические PASS и существующие GitHub Release не удаляются и не переписываются; они не являются разрешением продолжать работу или доказательством утверждения сценария."
   }
 }

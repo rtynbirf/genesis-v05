@@ -14,8 +14,26 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # был v7 — канон М-28
         with:
           python-version: "3.12"
-      - name: Тесты (31)
+      - name: Тесты v0.5
         run: python3 test_v05.py
+      - name: Тесты адаптивного пространства операций v0.6
+        run: python3 test_v06.py
+      - name: Тесты процессной онтологии и DAG v0.6
+        run: python3 test_planner_v06.py
+      - name: Тесты runtime-исполнителя v0.6
+        run: python3 test_runtime_v06.py
+      - name: Тесты binary media adapters v0.7
+        run: python3 -m unittest -v test_media_adapters_v07 test_media_runtime_bridge_v07
+      - name: Сквозной Intent → Release v0.7
+        run: python3 -m unittest -v test_genesis_pipeline_v07
+      - name: Final Artifact Gate и Run Manifest v0.7.1
+        run: python3 -m unittest -v test_final_artifact_gate_v07
+      - name: GENESIS One Run на реальном ffmpeg
+        run: python3 -m unittest -v test_one_run_real_media_v07
+      - name: One-call Intent → верифицированный артефакт v0.8
+        run: python3 -m unittest -v test_intent_runtime_v08
+      - name: Тесты распределённого исполнения и визуального Witness v0.9
+        run: python3 -m unittest -v test_distributed_v09
       - name: Неподвижная точка x* = T(x*)
         run: python3 lattice.py fixed_point_run.json
       - name: Operator Genesis на реальных находках флота
@@ -36,7 +54,7 @@ jobs:
           f = json.load(open('fixed_point_run.json'))
           assert f['fixed_point']['stabilized_at'] is not None, 'итерация не стабилизировалась'
           assert f['lattice_lfp']['lfp_step'] is not None, 'Кнастер-Тарский не сошёлся'
-          print('GENESIS v0.5: WITNESS CONFIRMED | ledger valid | stabilized_at =', f['fixed_point']['stabilized_at'])
+          print('GENESIS: WITNESS CONFIRMED | ledger valid | stabilized_at =', f['fixed_point']['stabilized_at'])
           PY
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # был v7 — канон М-28
         with:
