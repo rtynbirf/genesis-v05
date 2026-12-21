@@ -180,8 +180,16 @@ class RealVideoPackageWorker:
         apo_root = self.engine_script.parent.parent
         master = apo_root / "assets/release" / cfg["episode_dir"] / self.master_filename
         before = _sha256(master)
-        if before != qa.get("master_sha256"):
+        if (before != qa.get("master_sha256")
+                or qa.get("status") != "PASS"
+                or qa.get("master_size_bytes") != master.stat().st_size):
             raise RuntimeError("package blocked: master changed after independent QA")
+        qa_sidecar = master.parent / "qc" / "runtime_final_master_qa.json"
+        qa_sidecar.parent.mkdir(parents=True, exist_ok=True)
+        qa_payload = json.dumps(qa, ensure_ascii=False, sort_keys=True, indent=2) + "\\n"
+        temp_sidecar = qa_sidecar.with_suffix(".json.tmp")
+        temp_sidecar.write_text(qa_payload, encoding="utf-8")
+        os.replace(temp_sidecar, qa_sidecar)
         command = [
             self.python_executable, str(self.engine_script),
             str(self.episode_config), "--stage", "package", "--mode", "master",
