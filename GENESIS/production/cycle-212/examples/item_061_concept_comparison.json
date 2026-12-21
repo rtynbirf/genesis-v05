@@ -1,0 +1,158 @@
+{
+ "variants_package": {
+  "item_id": "GEN-PROD-060",
+  "project_id": "P-61",
+  "upstream_synopsis_sha256": "synopsis-hash",
+  "source_synopsis_title": "The Last Gate",
+  "variant_brief": {
+   "creative_goal": "Explore three ways to dramatize a flood crisis",
+   "non_negotiable_elements": "Divided river town and ethical choice",
+   "permitted_change_space": "Genre, protagonist, setting and ending",
+   "target_audience": "Family audience",
+   "format": "Feature film",
+   "constraints": "No unsupported technical claims",
+   "variant_count_rationale": "Three distinct dramatic engines"
+  },
+  "variant_count": 3,
+  "variants": [
+   {
+    "variant_id": "V1",
+    "working_title": "Concept 1",
+    "core_premise": "Premise 1",
+    "central_idea": "Idea 1",
+    "theme_expression": "Theme 1",
+    "protagonist": "Hero 1",
+    "protagonist_goal": "Goal 1",
+    "opposing_force": "Opposition 1",
+    "central_conflict": "Conflict 1",
+    "world_and_setting": "World 1",
+    "distinctive_mechanism": "Mechanism 1",
+    "emotional_promise": "Emotion 1",
+    "visual_promise": "Visual 1",
+    "logline": "Logline 1",
+    "story_direction": "Direction 1",
+    "ending_direction": "Ending 1",
+    "tradeoffs": "Tradeoffs 1",
+    "departure_from_source": "Departure 1"
+   },
+   {
+    "variant_id": "V2",
+    "working_title": "Concept 2",
+    "core_premise": "Premise 2",
+    "central_idea": "Idea 2",
+    "theme_expression": "Theme 2",
+    "protagonist": "Hero 2",
+    "protagonist_goal": "Goal 2",
+    "opposing_force": "Opposition 2",
+    "central_conflict": "Conflict 2",
+    "world_and_setting": "World 2",
+    "distinctive_mechanism": "Mechanism 2",
+    "emotional_promise": "Emotion 2",
+    "visual_promise": "Visual 2",
+    "logline": "Logline 2",
+    "story_direction": "Direction 2",
+    "ending_direction": "Ending 2",
+    "tradeoffs": "Tradeoffs 2",
+    "departure_from_source": "Departure 2"
+   },
+   {
+    "variant_id": "V3",
+    "working_title": "Concept 3",
+    "core_premise": "Premise 3",
+    "central_idea": "Idea 3",
+    "theme_expression": "Theme 3",
+    "protagonist": "Hero 3",
+    "protagonist_goal": "Goal 3",
+    "opposing_force": "Opposition 3",
+    "central_conflict": "Conflict 3",
+    "world_and_setting": "World 3",
+    "distinctive_mechanism": "Mechanism 3",
+    "emotional_promise": "Emotion 3",
+    "visual_promise": "Visual 3",
+    "logline": "Logline 3",
+    "story_direction": "Direction 3",
+    "ending_direction": "Ending 3",
+    "tradeoffs": "Tradeoffs 3",
+    "departure_from_source": "Departure 3"
+   }
+  ],
+  "comparison_dimensions": [
+   "central idea",
+   "theme expression",
+   "protagonist and goal",
+   "central conflict",
+   "world and setting",
+   "distinctive mechanism",
+   "emotional promise",
+   "visual promise",
+   "story direction and ending",
+   "tradeoffs and departure from source"
+  ],
+  "author": "Writer A",
+  "independent_reviewer": "Editor B",
+  "selection_status": "NOT_SELECTED",
+  "approval_status": "NOT_APPROVED",
+  "review_gates": [
+   "Confirm every option addresses the same declared creative goal and respects non-negotiable elements.",
+   "Confirm options differ in premise and dramatic engine, not merely renamed characters or locations.",
+   "Trace each option to the upstream synopsis and explain what is retained, changed or discarded.",
+   "Check coherence between idea, conflict, world, visual promise and ending direction.",
+   "Identify production, audience, rights, research and continuity questions without inventing answers.",
+   "Preserve unconventional options; do not collapse the set into a premature winner.",
+   "Selection requires a separate documented decision by an authorized human."
+  ],
+  "guardrails": [
+   "Compiles author-supplied alternatives; does not autonomously invent concepts, measure global originality or choose a winner.",
+   "Textual difference is not proof of substantive originality; comparative analysis belongs to GEN-PROD-061.",
+   "All options remain candidates until reviewed; none is silently promoted to canonical project truth."
+  ],
+  "variants_sha256": "bc6e1b97e5f5c70b351280167b3dd07dc60f3cbfa3b6ff9afc9f46c4d41a1465"
+ },
+ "variants_package_sha256": "bc6e1b97e5f5c70b351280167b3dd07dc60f3cbfa3b6ff9afc9f46c4d41a1465",
+ "assessments": [
+  {
+   "variant_id": "V1",
+   "dimensions": {
+    "originality": 3,
+    "expressiveness": 4,
+    "feasibility": 3,
+    "potential": 4
+   },
+   "rationale": "Panel assessment of V1",
+   "evidence_refs": [
+    "EVID-V1"
+   ],
+   "assessed_by": "Panel Lead"
+  },
+  {
+   "variant_id": "V2",
+   "dimensions": {
+    "originality": 4,
+    "expressiveness": 4,
+    "feasibility": 2,
+    "potential": 4
+   },
+   "rationale": "Panel assessment of V2",
+   "evidence_refs": [
+    "EVID-V2"
+   ],
+   "assessed_by": "Panel Lead"
+  },
+  {
+   "variant_id": "V3",
+   "dimensions": {
+    "originality": 2,
+    "expressiveness": 2,
+    "feasibility": 3,
+    "potential": 3
+   },
+   "rationale": "Panel assessment of V3",
+   "evidence_refs": [
+    "EVID-V3"
+   ],
+   "assessed_by": "Panel Lead"
+  }
+ ],
+ "assessor": "Panel Lead",
+ "independent_reviewer": "Editor B"
+}

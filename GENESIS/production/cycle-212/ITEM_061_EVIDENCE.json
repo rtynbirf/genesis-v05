@@ -1,0 +1,19 @@
+{
+  "item_id": "GEN-PROD-061",
+  "source_title": "Сравнение концепций по оригинальности, выразительности, реализуемости и потенциалу.",
+  "artifacts": [
+    "item_061_concept_comparison.py",
+    "ITEM_061_SPEC.md",
+    "test_item_061.py",
+    "examples/item_061_concept_comparison.json"
+  ],
+  "test_cases": 23,
+  "execution_status": "PENDING_CI",
+  "acceptance_status": "IMPLEMENTED_NOT_ACCEPTED",
+  "limitations": [
+    "Computes the Pareto-dominance relation only; no winner selection",
+    "Ordinal human grades are recorded evidence, not proof of originality",
+    "No scalar aggregation of dimensions into a quality score"
+  ],
+  "next_item": 62
+}
