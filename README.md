@@ -149,4 +149,13 @@ python3 -m unittest -v test_distributed_v09           # распределённ
 - **Голос и музыка (скретч-фонограммы):** `voice/VOICE_CARDS_v1.md` + `music/MUSIC_PASSPORT_v1.md` — паспорта утверждены, 7 синтез-референсов и 3 демо лежат файлами; финал — живая запись.
 - **Nauka_Prompts_Pack v1.0:** `nauka_prompts_pack/` — «100 учёных + 100 теорем»: каталоги, 200 промпт-карточек A/A2/B, 5 стартовых экранов, MANIFEST.sha256 (218 файлов); пересчитывается по файлам, а не по заявлениям.
 
+
+## Production Runtime v0.8 — реальный движок и проверка master
+
+`real_video_runtime_v08.py` подключает существующий `real_video_engine.py` к Runtime как отдельные workers: ART/ASSEMBLE/VERIFY, независимая QA именно итогового master и упаковка только после PASS. Отчёт VERIFY привязан к точным байтам master через SHA-256 и размер; независимая QA повторно проверяет master через ffprobe. Пакетный этап не может заменить или изменить проверенный master.
+
+`build_real_video_manifest()` формирует один DAG `Intent → render → independent QA → package` на базе существующего `genesis_pipeline_v07.py`; второй Runtime и второй Run Manifest не создаются. Отсутствие `approved_screenplay` или `production_authorization` оставляет долговечный `BLOCKED` Run Manifest и не запускает рендер.
+
+CI использует реальные ffmpeg/ffprobe для синтетического тестового видео. Это доказательство работы media-интеграции, но не доказательство выпуска производственного мультфильма. Контур «А ПОЧЕМУ?» остаётся `PAUSED` до отдельного утверждения сценария и разрешения производства.
+
 <!--ФОРЖ:ПОДВАЛ-->

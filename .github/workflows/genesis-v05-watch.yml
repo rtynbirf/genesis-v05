@@ -28,7 +28,13 @@ jobs:
         run: python3 -m unittest -v test_genesis_pipeline_v07
       - name: Final Artifact Gate и Run Manifest v0.7.1
         run: python3 -m unittest -v test_final_artifact_gate_v07
+      - name: Install real media tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
       - name: GENESIS One Run на реальном ffmpeg
+      - name: Production engine Runtime adapter и Final Master QA
+        run: python3 -m unittest -v test_real_video_runtime_v08
         run: python3 -m unittest -v test_one_run_real_media_v07
       - name: One-call Intent → верифицированный артефакт v0.8
         run: python3 -m unittest -v test_intent_runtime_v08
