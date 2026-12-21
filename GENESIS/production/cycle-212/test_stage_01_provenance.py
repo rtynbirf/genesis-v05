@@ -74,5 +74,17 @@ class Stage01ProvenanceTests(unittest.TestCase):
                 runner.execute_stage(source, inputs, outputs, items, [1, 2])
 
 
+    def test_provenance_metadata_tampering_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source, inputs, outputs, items = self._fixture(Path(tmp))
+            runner.execute_stage(source, inputs, outputs, items, [1, 2])
+            path = outputs / "GEN-PROD-001.json"
+            artifact = json.loads(path.read_text(encoding="utf-8"))
+            artifact["algorithm_sha256"] = "0" * 64
+            path.write_text(json.dumps(artifact), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "fingerprint provenance"):
+                runner.execute_stage(source, inputs, outputs, items, [1, 2])
+
+
 if __name__ == "__main__":
     unittest.main()
