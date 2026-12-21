@@ -3,12 +3,13 @@
 """GEN-PROD-003: define and validate the intended audience profile."""
 from __future__ import annotations
 import argparse, json, sys
+from datetime import datetime
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
 
 ITEM_ID = "GEN-PROD-003"
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 FIELDS = ("needs", "interests", "viewing_context", "accessibility_needs", "prior_knowledge")
 
 @dataclass
@@ -34,6 +35,17 @@ def _profile(value: Any, field: str) -> dict[str, Any]:
     if not isinstance(name, str) or not name.strip():
         raise ValueError(f"{field}.name обязателен")
     result = {"name": name.strip()}
+    accessibility_status = value.get("accessibility_review_status", "NOT_ASSESSED")
+    if accessibility_status not in {"ASSESSED_NEEDS", "ASSESSED_NONE", "NOT_ASSESSED"}:
+        raise ValueError(f"{field}.accessibility_review_status недопустим")
+    accessibility_evidence = value.get("accessibility_review_evidence", [])
+    if not isinstance(accessibility_evidence, list) or any(not isinstance(x, str) or not x.strip() for x in accessibility_evidence):
+        raise ValueError(f"{field}.accessibility_review_evidence должен быть массивом непустых строк")
+    accessibility_evidence = [x.strip() for x in accessibility_evidence]
+    if accessibility_status != "NOT_ASSESSED" and not accessibility_evidence:
+        raise ValueError(f"{field}: завершённая проверка доступности требует evidence")
+    result["accessibility_review_status"] = accessibility_status
+    result["accessibility_review_evidence"] = accessibility_evidence
     for key in FIELDS:
         item = value.get(key, [])
         if not isinstance(item, list) or any(not isinstance(x, str) or not x.strip() for x in item):
@@ -47,7 +59,20 @@ def _profile(value: Any, field: str) -> dict[str, Any]:
         raise ValueError(f"{field}.description должен быть непустой строкой")
     if description:
         result["description"] = description.strip()
+    if accessibility_status == "ASSESSED_NONE" and result["accessibility_needs"]:
+        raise ValueError(f"{field}: ASSESSED_NONE несовместим с перечисленными accessibility_needs")
+    if accessibility_status == "ASSESSED_NEEDS" and not result["accessibility_needs"]:
+        raise ValueError(f"{field}: ASSESSED_NEEDS требует перечислить accessibility_needs")
     return result
+
+def _valid_timestamp(value: Any) -> bool:
+    if not isinstance(value, str) or not value.strip():
+        return False
+    try:
+        parsed = datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
+        return parsed.tzinfo is not None and parsed.utcoffset() is not None
+    except ValueError:
+        return False
 
 def classify(brief: dict[str, Any]) -> AudienceDecision:
     if not isinstance(brief, dict):
@@ -67,6 +92,9 @@ def classify(brief: dict[str, Any]) -> AudienceDecision:
     excluded = [x.strip() for x in excluded]
     if len({x.casefold() for x in excluded}) != len(excluded):
         raise ValueError("excluded_audiences содержит дубликаты")
+    threshold = brief.get("secondary_audience_review_threshold")
+    if threshold is not None and (isinstance(threshold, bool) or not isinstance(threshold, int) or threshold < 1):
+        raise ValueError("secondary_audience_review_threshold должен быть положительным целым числом или null")
     rationale = brief.get("audience_rationale")
     if rationale is not None and (not isinstance(rationale, str) or not rationale.strip()):
         raise ValueError("audience_rationale должен быть непустой строкой")
@@ -81,22 +109,22 @@ def classify(brief: dict[str, Any]) -> AudienceDecision:
             followups.append("Описать для основного сегмента: " + ", ".join(missing) + ".")
     if not rationale:
         followups.append("Обосновать выбор целевой аудитории и связь с основной целью произведения.")
-    if primary and not primary["accessibility_needs"]:
-        warnings.append("Потребности доступности не описаны; подтвердить, что они рассмотрены, включая вариант «не выявлены».")
-    if len(secondary) > 5:
-        warnings.append("Слишком много вторичных сегментов: проверить, не размывают ли они адресность произведения.")
+    if primary and primary["accessibility_review_status"] == "NOT_ASSESSED":
+        warnings.append("Потребности доступности основного сегмента не оценены; провести проверку и приложить evidence.")
+    if threshold is not None and len(secondary) > threshold:
+        warnings.append(f"Число вторичных сегментов превышает настраиваемый порог проекта ({threshold}); проверьте адресность.")
     status = "NEEDS_INPUT" if followups else ("NEEDS_REVIEW" if warnings else "READY_FOR_APPROVAL")
     approval = brief.get("decision")
     approved = (isinstance(approval, dict) and approval.get("status") == "APPROVED"
                 and isinstance(approval.get("approved_by"), str) and approval["approved_by"].strip()
-                and isinstance(approval.get("approved_at"), str) and approval["approved_at"].strip())
+                and _valid_timestamp(approval.get("approved_at")))
     if approved and status == "READY_FOR_APPROVAL":
         status = "LOCKED"
     elif approved:
         warnings.append("Утверждение не принято: остаются вопросы или предупреждения.")
     return AudienceDecision(ITEM_ID, VERSION, status, primary, secondary,
         excluded, rationale.strip() if rationale else None,
-        1.0 if primary and rationale else 0.0, reasons, warnings, followups, True,
+        1.0 if primary and rationale and primary["accessibility_review_status"] != "NOT_ASSESSED" else 0.0, reasons, warnings, followups, True,
         approval if status == "LOCKED" else None)
 
 def main() -> int:
