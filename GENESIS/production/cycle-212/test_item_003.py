@@ -46,5 +46,5 @@ class AudienceTests(unittest.TestCase):
         self.assertEqual(M.classify(b).status,"LOCKED")
     def test_empty_approval_does_not_lock(self):
         b=self.brief(); b["decision"]={"status":"APPROVED","approved_by":"","approved_at":""}
-        self.assertEqual(M.classify(b).status,"READY_FOR_APPROVAL")
+        self.assertEqual(M.classify(b).status,"NEEDS_REVIEW")
 if __name__=="__main__": unittest.main()
