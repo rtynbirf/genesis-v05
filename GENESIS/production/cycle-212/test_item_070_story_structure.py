@@ -173,6 +173,11 @@ class StoryStructure070Tests(unittest.TestCase):
         payload["beats"][0]["phase"] = "epilogue"
         self.assertTrue(compile_story_structure(payload)["errors"])
 
+    def test_unhashable_phase_reference_is_rejected(self):
+        payload = sample()
+        payload["beats"][0]["phase"] = ["not", "a", "phase-id"]
+        self.assertTrue(compile_story_structure(payload)["errors"])
+
     def test_duplicate_beat_id(self):
         payload = sample()
         payload["beats"][1]["beat_id"] = payload["beats"][0]["beat_id"]
