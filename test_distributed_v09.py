@@ -169,13 +169,22 @@ class DistributedQueueLeaseTests(unittest.TestCase):
                 ("out",), "input-snapshot",
             ))
             seen = []
+            original_claim = store.claim
+            raced = {"done": False}
+
+            def claim_with_upstream_race(owner, ttl_seconds=60.0):
+                task = original_claim(owner, ttl_seconds=ttl_seconds)
+                if task is not None and not raced["done"]:
+                    # Change latest after the atomic claim snapshot, before worker input reads.
+                    store.seed_artifacts({"source": {"revision": 2}})
+                    raced["done"] = True
+                return task
+
+            store.claim = claim_with_upstream_race
 
             def derive(values):
                 revision = values["source"]["revision"]
                 seen.append(revision)
-                if revision == 1:
-                    # Simulate an upstream artifact changing while this worker runs.
-                    store.seed_artifacts({"source": {"revision": 2}})
                 return {"out": {"derived_from_revision": revision}}
 
             registry = WorkerRegistry()
