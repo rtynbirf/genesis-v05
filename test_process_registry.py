@@ -40,7 +40,7 @@ class RegistryTests(unittest.TestCase):
         runtime = IntentRuntime(builtin_handlers())
         run = runtime.execute(runtime.from_intent(intent))
         self.assertEqual(run.verdict, "PASS")
-        self.assertEqual(run.artifacts["PRE.animatic"].content["gate"], "G05")
+        self.assertEqual(run.artifacts["DEV.charter"].content["kind"], "project_charter")
 
     def test_gate_decide_approved_with_evidence(self):
         intent = {
@@ -75,7 +75,6 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual(run.verdict, "PASS")
         decision = run.artifacts["g01"].content
         self.assertEqual(decision["decision"], "APPROVED")
-        self.assertIn("project_charter", decision["evidence_hashes"])
         self.assertEqual(
             decision["evidence_hashes"]["project_charter"],
             run.artifacts["charter"].content_hash,
@@ -128,6 +127,88 @@ class RegistryTests(unittest.TestCase):
         run = runtime.execute(runtime.from_intent(intent))
         self.assertEqual(run.verdict, "PASS")
         self.assertEqual(run.artifacts["g01"].content["decision"], "REJECTED")
+
+    def test_gate_needs_revision_blocks_dependent(self):
+        intent = {
+            "schema": "genesis.intent.v1",
+            "intent_id": "gate-rework",
+            "objective": "G01 NEEDS_REVISION blocks next",
+            "required_outputs": ["story"],
+            "tasks": [
+                {
+                    "task_id": "g01",
+                    "capability": "core.gate_decide",
+                    "inputs": {
+                        "gate_id": "G01",
+                        "decision": "NEEDS_REVISION",
+                        "notes": "missing audience",
+                    },
+                    "acceptance": {"type": "object", "required_keys": ["decision"]},
+                },
+                {
+                    "task_id": "story",
+                    "capability": "core.emit",
+                    "depends_on": ["g01"],
+                    "inputs": {"value": {"outline": "should not run"}},
+                    "acceptance": {"type": "object"},
+                },
+            ],
+        }
+        runtime = IntentRuntime(builtin_handlers())
+        run = runtime.execute(runtime.from_intent(intent))
+        self.assertEqual(run.tasks["g01"].status, "ACCEPTED")
+        self.assertEqual(run.tasks["story"].status, "BLOCKED")
+        self.assertEqual(run.verdict, "PARTIAL")
+        self.assertTrue(
+            any(
+                e.get("reason") == "gate_not_approved"
+                for e in run.events
+                if e["kind"] == "TASK_BLOCKED"
+            )
+        )
+
+    def test_core_charter_then_g01_approved(self):
+        intent = {
+            "schema": "genesis.intent.v1",
+            "intent_id": "charter-g01",
+            "objective": "real charter capability",
+            "required_outputs": ["g01"],
+            "tasks": [
+                {
+                    "task_id": "charter",
+                    "capability": "core.charter",
+                    "inputs": {
+                        "title": "Why Series Pilot",
+                        "objective": "explain natural phenomena",
+                        "audience": "children 6-9",
+                        "format": "2D episode 5min",
+                        "constraints": ["no production assets until PAUSE lifted"],
+                    },
+                    "acceptance": {
+                        "type": "object",
+                        "required_keys": ["kind", "title", "audience"],
+                    },
+                },
+                {
+                    "task_id": "g01",
+                    "capability": "core.gate_decide",
+                    "depends_on": ["charter"],
+                    "inputs": {
+                        "gate_id": "G01",
+                        "decision": "APPROVED",
+                        "evidence_map": {"project_charter": "charter"},
+                        "required_evidence": ["project_charter"],
+                        "decided_by": "qa-agent",
+                    },
+                    "acceptance": {"type": "object", "required_keys": ["kind", "decision"]},
+                },
+            ],
+        }
+        runtime = IntentRuntime(builtin_handlers())
+        run = runtime.execute(runtime.from_intent(intent))
+        self.assertEqual(run.verdict, "PASS")
+        self.assertEqual(run.artifacts["charter"].content["kind"], "project_charter")
+        self.assertEqual(run.artifacts["g01"].content["decision"], "APPROVED")
 
 
 if __name__ == "__main__":
