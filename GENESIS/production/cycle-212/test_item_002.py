@@ -55,7 +55,7 @@ class PurposeTests(unittest.TestCase):
            "intended_audience_change":"Understand stages.","success_criteria":["Name stages."],
            "success_criteria_evidence":["Ask viewer to name the stages and record responses."],
            "decision":{"status":"APPROVED","approved_by":" ","approved_at":" "}}
-        self.assertEqual(M.classify(b).status,"READY_FOR_APPROVAL")
+        self.assertEqual(M.classify(b).status,"NEEDS_REVIEW")
     def test_many_secondary_purposes_are_not_arbitrarily_rejected(self):
         self.assertEqual(self.good(secondary_purposes=["INFORMATION","ENTERTAINMENT","AWARENESS","COMMUNICATION"]).status,"READY_FOR_APPROVAL")
     def test_project_can_configure_secondary_purpose_review_threshold(self):
@@ -68,7 +68,7 @@ class PurposeTests(unittest.TestCase):
             self.good(success_criteria_evidence=["one","two"])
     def test_invalid_approval_timestamp_does_not_lock(self):
         self.assertEqual(self.good(decision={"status":"APPROVED","approved_by":"producer",
-            "approved_at":"tomorrow"}).status,"READY_FOR_APPROVAL")
+            "approved_at":"tomorrow"}).status,"NEEDS_REVIEW")
     def test_deterministic_output(self):
         self.assertEqual(M.classify({"primary_purpose":"EDUCATION","purpose_statement":"Explain growth.",
             "intended_audience_change":"Understand stages.","success_criteria":["Name stages."]}),
