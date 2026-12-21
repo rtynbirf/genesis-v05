@@ -4,11 +4,12 @@
 from __future__ import annotations
 import argparse, json, sys
 from dataclasses import asdict, dataclass
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 
 ITEM_ID = "GEN-PROD-005"
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 CATEGORIES = {"cinema", "television", "streaming_service", "web_video", "social_video",
               "mobile_app", "educational_platform", "other"}
 CONTEXT_FIELDS = ("device", "screen", "audio", "connectivity", "viewing_environment",
@@ -47,6 +48,15 @@ def _platform(value: Any, field: str) -> dict[str, Any]:
     if notes:
         result["notes"] = notes.strip()
     return result
+
+def _valid_aware_timestamp(value: Any) -> bool:
+    if not isinstance(value, str) or not value.strip():
+        return False
+    try:
+        parsed = datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
+    except ValueError:
+        return False
+    return parsed.tzinfo is not None and parsed.utcoffset() is not None
 
 def classify(brief: dict[str, Any]) -> PlatformDecision:
     if not isinstance(brief, dict):
@@ -95,9 +105,16 @@ def classify(brief: dict[str, Any]) -> PlatformDecision:
         warnings.append("Для кинопросмотра требуется подтвердить условия многоканального/зального звука либо ограничения площадки.")
     status = "NEEDS_INPUT" if followups else ("NEEDS_REVIEW" if warnings else "READY_FOR_APPROVAL")
     approval = raw.get("decision")
-    approved = (isinstance(approval, dict) and approval.get("status") == "APPROVED"
-                and isinstance(approval.get("approved_by"), str) and approval["approved_by"].strip()
-                and isinstance(approval.get("approved_at"), str) and approval["approved_at"].strip())
+    approved = (
+        isinstance(approval, dict)
+        and approval.get("status") == "APPROVED"
+        and isinstance(approval.get("approved_by"), str)
+        and bool(approval["approved_by"].strip())
+        and _valid_aware_timestamp(approval.get("approved_at"))
+    )
+    if isinstance(approval, dict) and approval.get("status") == "APPROVED" and not approved:
+        warnings.append("Аттестация APPROVED неполная или некорректная: нужны непустой approved_by и корректный ISO-8601 approved_at с часовым поясом.")
+        status = "NEEDS_REVIEW"
     if approved and status == "READY_FOR_APPROVAL":
         status = "LOCKED"
     elif approved:
