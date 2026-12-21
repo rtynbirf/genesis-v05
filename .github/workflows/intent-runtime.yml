@@ -4,6 +4,8 @@ on:
   push:
     paths:
       - 'intent_runtime.py'
+      - 'gate_capability.py'
+      - 'process_registry.py'
       - 'test_intent_runtime.py'
       - 'examples/intent_minimal.json'
       - '.github/workflows/intent-runtime.yml'
