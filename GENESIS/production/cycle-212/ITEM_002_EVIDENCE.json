@@ -10,14 +10,14 @@
     "GENESIS/production/cycle-212/examples/item_002_project_brief.json"
   ],
   "test_command": "python -m unittest discover -s GENESIS/production/cycle-212 -p 'test_item_002.py' -v",
-  "test_cases": 20,
+  "test_cases": 24,
   "execution_status": "PENDING_CI",
   "acceptance_status": "IMPLEMENTED_NOT_ACCEPTED",
   "limitations": [
     "The example is synthetic and does not assert the actual primary purpose of «А ПОЧЕМУ?»",
     "The classifier validates an author-supplied purpose; it does not invent or approve intent.",
     "An APPROVED decision payload is an attestation record, not a cryptographic signature or identity verification.",
-    "Success criteria are project-specific and require human approval."
+    "Each success criterion has a corresponding method of observation/evidence; the compiler checks pairing but does not judge artistic merit."
   ],
   "next_item": 3,
   "notes": [
