@@ -319,3 +319,40 @@ class ResumeTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class GateCapabilityRuntimeTests(unittest.TestCase):
+    def test_gate_decision_is_registered_and_binds_parent_evidence(self):
+        handlers = builtin_handlers()
+        self.assertIn("core.gate_decide", handlers)
+        payload = intent([
+            {"task_id": "charter", "capability": "core.emit",
+             "inputs": {"value": {"approved_scope": "fixture"}}},
+            {"task_id": "G01", "capability": "core.gate_decide",
+             "depends_on": ["charter"],
+             "inputs": {"gate_id": "G01", "decision": "APPROVED",
+                        "evidence_map": {"charter": "charter"},
+                        "required_evidence": ["charter"], "decided_by": "qa"},
+             "output_type": "gate.decision",
+             "acceptance": {"type": "object",
+                            "required_keys": ["kind", "gate_id", "decision", "evidence_hashes"]}},
+        ])
+        run = IntentRuntime(handlers).execute(IntentRuntime.from_intent(payload))
+        self.assertEqual(run.verdict, "PASS")
+        record = run.artifacts["G01"].content
+        self.assertEqual(record["kind"], "gate.decision")
+        self.assertEqual(record["decision"], "APPROVED")
+        self.assertEqual(record["evidence_hashes"]["charter"],
+                         run.artifacts["charter"].content_hash)
+
+    def test_approved_gate_without_required_evidence_fails_closed(self):
+        payload = intent([
+            {"task_id": "G01", "capability": "core.gate_decide",
+             "inputs": {"gate_id": "G01", "decision": "APPROVED",
+                        "required_evidence": ["charter"]},
+             "output_type": "gate.decision"},
+        ])
+        run = IntentRuntime(builtin_handlers()).execute(IntentRuntime.from_intent(payload))
+        self.assertEqual(run.verdict, "PARTIAL")
+        self.assertEqual(run.tasks["G01"].status, "FAILED")
+        self.assertIn("charter", run.tasks["G01"].error or "")
