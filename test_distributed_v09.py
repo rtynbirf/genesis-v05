@@ -199,6 +199,7 @@ class DistributedQueueLeaseTests(unittest.TestCase):
             ))
             manifest = store.build_release_manifest("gate", ["x1"])
             self.assertEqual(manifest["status"], "RELEASED", manifest)
+            self.assertTrue(manifest["outputs"]["x1"]["derivation_ids"])
             body = {k: v for k, v in manifest.items() if k != "manifest_sha256"}
             self.assertEqual(manifest["manifest_sha256"], digest(body))
 
