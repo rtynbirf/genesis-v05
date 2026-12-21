@@ -16,7 +16,7 @@ jobs:
           python-version: "3.12"
       - name: Тесты GENESIS v0.5 (31)
         run: python3 test_v05.py
-      - name: Тесты Intent Runtime (8)
+      - name: Тесты Intent Runtime (10)
         run: python3 -m unittest -v test_intent_runtime.py
       - name: Сквозной Intent → Artifact demo
         run: python3 intent_runtime.py examples/intent_minimal.json --out intent-runtime-run.json
