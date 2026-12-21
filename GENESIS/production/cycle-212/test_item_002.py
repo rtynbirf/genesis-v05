@@ -44,6 +44,7 @@ class PurposeTests(unittest.TestCase):
     def test_approval_locks_only_complete_record(self):
         b={"primary_purpose":"EDUCATION","purpose_statement":"Explain growth.",
            "intended_audience_change":"Understand stages.","success_criteria":["Name stages."],
+           "success_criteria_evidence":["Ask viewer to name the stages after viewing and record responses."],
            "decision":{"status":"APPROVED","approved_by":"producer","approved_at":"2026-12-19T00:00:00Z"}}
         self.assertEqual(M.classify(b).status,"LOCKED")
     def test_incomplete_approval_does_not_lock(self):
