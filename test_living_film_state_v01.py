@@ -156,6 +156,24 @@ class LivingFilmStateTests(unittest.TestCase):
         self.assertEqual(state.snapshot(), before)
         self.assertEqual(len(state.events), 2)
 
+    def test_boolean_sequence_is_rejected_as_not_an_integer_counter(self):
+        event = make_event(
+            event_id="bad-sequence", sequence=True, event_type="film.intent",
+            entity_id=None, payload={"intent": "test"},
+            causal_parent_ids=[], previous_event_sha256=ZERO_HASH,
+        )
+        with self.assertRaisesRegex(FilmStateError, "sequence must be integer"):
+            LivingFilmState().apply(event)
+
+    def test_non_object_payload_is_rejected_as_domain_error(self):
+        event = make_event(
+            event_id="bad-payload", sequence=1, event_type="film.intent",
+            entity_id=None, payload=[], causal_parent_ids=[],
+            previous_event_sha256=ZERO_HASH,
+        )
+        with self.assertRaisesRegex(FilmStateError, "payload must be an object"):
+            LivingFilmState().apply(event)
+
 
 if __name__ == "__main__":
     unittest.main()
