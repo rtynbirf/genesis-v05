@@ -299,3 +299,28 @@ def register_real_video_runtime(
     )
     processes = register_real_video_processes(catalog)
     return {"workers": workers, "processes": processes}
+
+
+
+def make_real_video_intent(intent_id: str, objective: str) -> dict:
+    """Build the minimal governed intent for a verified master.
+
+    Both approvals are explicit evidence tokens: a screenplay approval and a
+    production authorization. The current project freeze is therefore enforced
+    by Runtime rather than being bypassed by direct worker registration.
+    """
+    if not intent_id.strip() or not objective.strip():
+        raise ValueError("intent_id and objective are required")
+    return {
+        "intent_id": intent_id,
+        "objective": objective,
+        "required_outputs": ["final_artifact"],
+        "required_approvals": ["approved_screenplay", "production_authorization"],
+        "acceptance_criteria": {
+            "media_qa": {
+                "type": "object",
+                "required_keys": ["status", "master_sha256", "master_size_bytes"],
+                "field_equals": {"status": "PASS"},
+            }
+        },
+    }
