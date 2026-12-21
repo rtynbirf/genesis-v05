@@ -150,7 +150,7 @@ def compile_story_structure(data: dict[str, Any]) -> dict[str, Any]:
             beat_ids.add(beat_id)
 
         phase_id = beat.get("phase")
-        if phase_id not in phases:
+        if not _nonempty_string(phase_id) or phase_id not in phases:
             errors.append(f"beats[{index}].phase must reference a declared phase")
         else:
             present_phases.add(phase_id)
