@@ -17,8 +17,12 @@
   - `creative_director_v30.py` — Creative Director Q-function:
     Q = f(N,E,O,C,V,A,F), hard Pixar storytelling constraints, originality capped
     vs narrative coherence, Pareto non-dominated shortlist, fail-closed.
+  - `genesis_bridge_v30.py` — Bridge: shot_worker_context (LFM+Editorial),
+    unified impact_after_entity_change, director_to_intent_payload → IntentSpec
+    for `intent_runtime_v08`, run_director_then_intent one-call.
   - Tests: `test_living_film_model_v30.py`, `test_acceptance_contract_v30.py`,
-    `test_editorial_state_v30.py`, `test_creative_director_v30.py`.
+    `test_editorial_state_v30.py`, `test_creative_director_v30.py`,
+    `test_genesis_bridge_v30.py`.
 - GENESIS v0.9 — распределённый слой исполнения: `distributed_v09.py` (очередь на SQLite WAL,
   атомарный claim с lease TTL и захватом просроченных аренд, exactly-once завершение,
   ограниченные повторные постановки, fail-closed release gate с пересчётом хэшей),
