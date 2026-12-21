@@ -188,5 +188,77 @@ class ConceptSelection067Tests(unittest.TestCase):
             select_concept(data)
 
 
+def homogenized_inputs():
+    """Build a full-chain input whose variants share one dramatic engine."""
+    from item_060_concept_variants import compile_concept_variants
+    from test_item_061 import variant
+    v1, v2, v3 = variant(1), variant(2), variant(3)
+    v2["central_conflict"] = v1["central_conflict"]
+    v2["protagonist"] = v1["protagonist"]
+    v2["logline"] = v1["logline"]
+    pkg = compile_concept_variants({
+        "synopsis_package": {
+            "item_id": "GEN-PROD-059",
+            "project_id": "P-61",
+            "synopsis_sha256": "synopsis-hash",
+            "working_title": "The Last Gate",
+            "approval_status": "NOT_APPROVED",
+        },
+        "variant_brief": {
+            "creative_goal": "Explore three ways to dramatize a flood crisis",
+            "non_negotiable_elements": "Divided river town and ethical choice",
+            "permitted_change_space": "Genre, protagonist, setting and ending",
+            "target_audience": "Family audience",
+            "format": "Feature film",
+            "constraints": "No unsupported technical claims",
+            "variant_count_rationale": "Three distinct dramatic engines",
+        },
+        "variants": [v1, v2, v3],
+        "author": "Writer A",
+        "reviewer": "Editor B",
+    })
+    data = inputs()
+    data["variants_package"] = pkg
+    data["variants_package_sha256"] = pkg["variants_sha256"]
+    return data
+
+
+class DiversityGuardTests(unittest.TestCase):
+    """Real diversity verification — Doshi & Hauser (Science Advances, 2024)."""
+
+    def test_shared_dramatic_engine_rejected(self):
+        data = homogenized_inputs()
+        with self.assertRaises(ValueError) as ctx:
+            select_concept(data)
+        self.assertIn("HOMOGENIZATION", str(ctx.exception))
+
+    def test_near_duplicate_loglines_rejected(self):
+        from item_060_concept_variants import compile_concept_variants
+        from test_item_061 import variant
+        data = inputs()
+        v1, v2, v3 = variant(1), variant(2), variant(3)
+        v1["logline"] = "The last gate must be crossed before dawn"
+        v2["logline"] = "The last gate must be crossed before dawn breaks"
+        pkg = compile_concept_variants({
+            "synopsis_package": {
+                "item_id": "GEN-PROD-059", "project_id": "P-61",
+                "synopsis_sha256": "synopsis-hash",
+                "working_title": "The Last Gate", "approval_status": "NOT_APPROVED"},
+            "variant_brief": {
+                "creative_goal": "Explore three ways to dramatize a flood crisis",
+                "non_negotiable_elements": "Divided river town and ethical choice",
+                "permitted_change_space": "Genre, protagonist, setting and ending",
+                "target_audience": "Family audience", "format": "Feature film",
+                "constraints": "No unsupported technical claims",
+                "variant_count_rationale": "Three distinct dramatic engines"},
+            "variants": [v1, v2, v3],
+            "author": "Writer A", "reviewer": "Editor B"})
+        data["variants_package"] = pkg
+        data["variants_package_sha256"] = pkg["variants_sha256"]
+        with self.assertRaises(ValueError) as ctx:
+            select_concept(data)
+        self.assertIn("near-duplicates", str(ctx.exception))
+
+
 if __name__ == "__main__":
     unittest.main()

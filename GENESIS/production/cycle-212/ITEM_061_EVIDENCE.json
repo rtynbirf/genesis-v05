@@ -7,7 +7,7 @@
     "test_item_061.py",
     "examples/item_061_concept_comparison.json"
   ],
-  "test_cases": 23,
+  "test_cases": 29,
   "execution_status": "PENDING_CI",
   "acceptance_status": "IMPLEMENTED_NOT_ACCEPTED",
   "limitations": [

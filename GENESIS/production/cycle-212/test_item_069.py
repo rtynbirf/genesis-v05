@@ -137,5 +137,51 @@ class ConceptApproval069Tests(unittest.TestCase):
             approve_concept(data)
 
 
+class MandateDecisionTests(unittest.TestCase):
+    """Owner mandate РШ-028/РШ-029: decision by achieved criterion (AS-RV-7)."""
+
+    def mandate_inputs(self, **overrides):
+        data = inputs()
+        data["authority_role"] = "polymath_agent_mandate_rsh029"
+        data["mandate_ref"] = "РШ-028 + РШ-029 (ТЗ v2, раздел 12)"
+        data["criteria_evidence_refs"] = [
+            "EV-069-Q-audience", "EV-069-Q-causality", "EV-069-Q-visual",
+            "EV-069-Q-gates", "EV-069-Q-rights"]
+        data.update(overrides)
+        return data
+
+    def test_mandate_approval_records_as_rv7_signoff(self):
+        result = approve_concept(self.mandate_inputs())
+        self.assertEqual(result["decision"], "APPROVED")
+        self.assertEqual(result["mandate"]["mandate_ref"],
+                         "РШ-028 + РШ-029 (ТЗ v2, раздел 12)")
+        self.assertEqual(
+            result["mandate"]["signoff"],
+            "мандат владельца: полимат-агент; критерии выполнены: "
+            + ", ".join(QUESTIONS))
+
+    def test_mandate_approval_sha_binds_record(self):
+        first = approve_concept(self.mandate_inputs())
+        second = approve_concept(self.mandate_inputs())
+        self.assertEqual(first["approval_sha256"], second["approval_sha256"])
+
+    def test_mandate_requires_mandate_ref(self):
+        data = self.mandate_inputs()
+        del data["mandate_ref"]
+        with self.assertRaises(ValueError):
+            approve_concept(data)
+
+    def test_mandate_requires_criteria_evidence_refs(self):
+        data = self.mandate_inputs(criteria_evidence_refs=[])
+        with self.assertRaises(ValueError):
+            approve_concept(data)
+
+    def test_mandate_fields_forbidden_for_other_roles(self):
+        data = inputs()
+        data["mandate_ref"] = "unrelated ref"
+        with self.assertRaises(ValueError):
+            approve_concept(data)
+
+
 if __name__ == "__main__":
     unittest.main()

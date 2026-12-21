@@ -7,12 +7,23 @@ Source title (verbatim): «Сравнение концепций по ориги
 This module computes the Pareto-dominance relation between author-supplied
 concept variants using four independently graded dimensions. It never
 aggregates the dimensions into a single scalar quality score: GENESIS 3.1
-forbids reducing film quality to one number. It also never selects a winner:
-selection is a separate human decision recorded by GEN-PROD-067.
+forbids reducing film quality to one number (decision AS-RV-8). It also never
+selects a winner: selection is a separate decision recorded by GEN-PROD-067.
 
 A variant A dominates a variant B if and only if A is not worse than B on all
 four dimensions and strictly better on at least one. The Pareto front is the
 set of variants that are not dominated by any other variant.
+
+Wave 2 (world-practice integration, 2026-12-22): the comparison accepts an
+optional ``critical_thresholds`` map implementing the classic outranking
+veto (discordance) principle of MCDA practice — the ELECTRE family of
+outranking methods (Roy; Figueira et al., State of the Art Surveys). A
+variant graded below a declared critical threshold on any dimension is
+excluded from the Pareto front even when not dominated. This mirrors the
+governance rule AS-RV-8: a critical failure blocks acceptance regardless of
+other scores. Thresholds are declared BEFORE the comparison runs, not chosen
+after seeing the result (AS-RV-9: the acceptance contract is fixed in
+advance and never adjusted to fit an outcome).
 """
 from __future__ import annotations
 
@@ -24,7 +35,7 @@ from pathlib import Path
 
 SOURCE_ID = 61
 SOURCE_TITLE = "Сравнение концепций по оригинальности, выразительности, реализуемости и потенциалу."
-ALGORITHM_VERSION = "1.0.0"
+ALGORITHM_VERSION = "1.1.0"
 
 DIMENSIONS = ("originality", "expressiveness", "feasibility", "potential")
 MIN_LEVEL, MAX_LEVEL = 0, 5
@@ -34,6 +45,9 @@ INPUT_FIELDS = {
     "assessments",
     "assessor",
     "independent_reviewer",
+}
+OPTIONAL_FIELDS = {
+    "critical_thresholds",
 }
 
 
@@ -125,16 +139,38 @@ def _validate_assessments(data: dict, variant_ids: list[str]) -> list[dict]:
     return sorted(normalized, key=lambda x: x["variant_id"])
 
 
+def _validate_critical_thresholds(data: dict) -> dict[str, int]:
+    """Validate the optional outranking veto map (dimension -> minimum level)."""
+    raw = data.get("critical_thresholds")
+    if raw is None:
+        return {}
+    if not isinstance(raw, dict):
+        raise ValueError("critical_thresholds must be an object of dimension -> minimum level")
+    unknown = set(raw) - set(DIMENSIONS)
+    if unknown:
+        raise ValueError(f"critical_thresholds has unknown dimensions {sorted(unknown)}")
+    for dim, level in raw.items():
+        if isinstance(level, bool) or not isinstance(level, int) \
+                or not MIN_LEVEL <= level <= MAX_LEVEL:
+            raise ValueError(
+                f"critical_thresholds.{dim} must be an integer {MIN_LEVEL}..{MAX_LEVEL}")
+    return {dim: raw[dim] for dim in DIMENSIONS if dim in raw}
+
+
 def compare_concepts(data: dict) -> dict:
     """Compile the Pareto comparison for a Concept Variants Package.
 
     Inputs are explicit human-supplied per-dimension grades. The module
     computes the dominance relation deterministically and idempotently; it
-    performs no creative rewriting and no scalar aggregation.
+    performs no creative rewriting and no scalar aggregation. Optional
+    critical thresholds apply the outranking veto: a variant below a
+    declared critical level is removed from the front with a recorded
+    reason, and the veto map is echoed into the record verbatim.
     """
     if not isinstance(data, dict):
         raise ValueError("input must be an object")
-    unknown = set(data) - INPUT_FIELDS
+    allowed = INPUT_FIELDS | OPTIONAL_FIELDS
+    unknown = set(data) - allowed
     if unknown:
         raise ValueError(f"unknown input fields {sorted(unknown)}")
     missing = INPUT_FIELDS - set(data)
@@ -143,10 +179,27 @@ def compare_concepts(data: dict) -> dict:
     package = _validate_upstream(data)
     variant_ids = [v["variant_id"] for v in package["variants"]]
     assessments = _validate_assessments(data, variant_ids)
+    thresholds = _validate_critical_thresholds(data)
+
+    vetoed: list[dict] = []
+    vetoed_ids: set[str] = set()
+    if thresholds:
+        for a in assessments:
+            for dim, min_level in thresholds.items():
+                if a["dimensions"][dim] < min_level:
+                    vetoed.append({
+                        "variant_id": a["variant_id"],
+                        "dimension": dim,
+                        "level": a["dimensions"][dim],
+                        "critical_threshold": min_level,
+                    })
+                    vetoed_ids.add(a["variant_id"])
+                    break
+    vetoed.sort(key=lambda x: x["variant_id"])
 
     pairs = []
-    front = []
-    for i, a in enumerate(assessments):
+    dominated_ids: set[str] = set()
+    for a in assessments:
         dominated_by = []
         for b in assessments:
             if a["variant_id"] == b["variant_id"]:
@@ -154,15 +207,16 @@ def compare_concepts(data: dict) -> dict:
             dom, strictly = dominates(b["dimensions"], a["dimensions"])
             if dom:
                 dominated_by.append(b["variant_id"])
+                dominated_ids.add(a["variant_id"])
                 pairs.append({
                     "dominates": b["variant_id"],
                     "dominated": a["variant_id"],
                     "strictly_better_in": strictly,
                 })
-        if not dominated_by:
-            front.append(a["variant_id"])
     pairs.sort(key=lambda p: (p["dominates"], p["dominated"]))
-    front.sort()
+    front = sorted(a["variant_id"] for a in assessments
+                   if a["variant_id"] not in dominated_ids
+                   and a["variant_id"] not in vetoed_ids)
 
     result = {
         "item_id": "GEN-PROD-061",
@@ -178,14 +232,17 @@ def compare_concepts(data: dict) -> dict:
         "assessments": assessments,
         "dominance_pairs": pairs,
         "pareto_front": front,
-        "dominated_variants": sorted(set(variant_ids) - set(front)),
+        "dominated_variants": sorted(dominated_ids),
+        "critical_thresholds": thresholds,
+        "vetoed_variants": vetoed,
         "selection_status": "NOT_SELECTED",
         "approval_status": "NOT_APPROVED",
         "guardrails": [
             "Dimensions are never aggregated into a single scalar quality score; GENESIS 3.1 forbids a scalar AI-score.",
             "Ordinal grades are human judgments recorded as evidence; they do not prove artistic originality by themselves.",
-            "The module computes the dominance relation only; choosing the concept is a separate human decision (GEN-PROD-067).",
-            "Variants outside the Pareto front stay preserved in the package and may be restored by a later human decision with a new comparison.",
+            "The module computes the dominance relation only; choosing the concept is a separate decision (GEN-PROD-067).",
+            "Variants outside the Pareto front stay preserved in the package and may be restored by a later decision with a new comparison.",
+            "Optional critical thresholds apply the outranking veto (ELECTRE discordance): a variant below a declared critical level never sits on the front; thresholds are declared before the comparison, never adjusted after it.",
         ],
     }
     result["comparison_sha256"] = _sha256(result)

@@ -219,5 +219,53 @@ class ConceptComparison061Tests(unittest.TestCase):
             compare_concepts(data)
 
 
+class CriticalThresholdVetoTests(unittest.TestCase):
+    """Outranking veto (ELECTRE discordance) — wave 2, world-practice integration."""
+
+    def test_veto_removes_undominated_variant_from_front(self):
+        data = inputs()
+        data["critical_thresholds"] = {"feasibility": 3}
+        result = compare_concepts(data)
+        self.assertEqual(result["pareto_front"], ["V1"])
+        self.assertEqual(result["vetoed_variants"], [{
+            "variant_id": "V2", "dimension": "feasibility",
+            "level": 2, "critical_threshold": 3,
+        }])
+        self.assertEqual(result["critical_thresholds"], {"feasibility": 3})
+
+    def test_vetoed_variant_listed_in_dominance_not_front(self):
+        data = inputs()
+        data["critical_thresholds"] = {"originality": 3}
+        result = compare_concepts(data)
+        # V3 (originality 2) was already dominated; the veto must not resurrect it.
+        self.assertNotIn("V3", result["pareto_front"])
+        self.assertIn("V3", result["dominated_variants"])
+
+    def test_empty_thresholds_change_nothing(self):
+        data = inputs()
+        data["critical_thresholds"] = {}
+        result = compare_concepts(data)
+        self.assertEqual(result["vetoed_variants"], [])
+        self.assertEqual(result["pareto_front"], compare_concepts(inputs())["pareto_front"])
+
+    def test_unknown_threshold_dimension_rejected(self):
+        data = inputs()
+        data["critical_thresholds"] = {"style": 3}
+        with self.assertRaises(ValueError):
+            compare_concepts(data)
+
+    def test_non_integer_threshold_rejected(self):
+        data = inputs()
+        data["critical_thresholds"] = {"feasibility": 2.5}
+        with self.assertRaises(ValueError):
+            compare_concepts(data)
+
+    def test_threshold_out_of_scale_rejected(self):
+        data = inputs()
+        data["critical_thresholds"] = {"feasibility": 6}
+        with self.assertRaises(ValueError):
+            compare_concepts(data)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -8,7 +8,7 @@
     "test_nar_022.py",
     "examples/nar_022_narrative_event_graph.json"
   ],
-  "test_cases": 19,
+  "test_cases": 24,
   "execution_status": "PENDING_CI",
   "acceptance_status": "IMPLEMENTED_NOT_ACCEPTED",
   "limitations": [

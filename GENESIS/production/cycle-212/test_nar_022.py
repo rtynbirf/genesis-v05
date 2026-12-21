@@ -185,5 +185,39 @@ class NarrativeEventGraphNAR022Tests(unittest.TestCase):
             compile_narrative_event_graph(data)
 
 
+class NarrativeStateContinuityTests(unittest.TestCase):
+    """GOAP state-space continuity (Orkin 2005) — wave 2, world-practice integration."""
+
+    def test_uncovered_precondition_reported_as_gap(self):
+        data = inputs()
+        data["events"][1]["precondition_states"] = ["PEBBLE:не найден"]
+        result = compile_narrative_event_graph(data)
+        self.assertTrue(any("state continuity gaps" in w and "E2" in w
+                            for w in result["warnings"]))
+
+    def test_initial_states_cover_entry_preconditions(self):
+        data = inputs()
+        data["initial_states"] = ["MEADOW:утро"]
+        result = compile_narrative_event_graph(data)
+        self.assertFalse(any("state continuity gaps" in w for w in result["warnings"]))
+        self.assertEqual(result["initial_states"], ["MEADOW:утро"])
+
+    def test_without_initial_states_entry_precondition_is_flagged(self):
+        result = compile_narrative_event_graph(inputs())
+        self.assertTrue(any("state continuity gaps" in w and "E1" in w
+                            for w in result["warnings"]))
+
+    def test_invalid_initial_states_rejected(self):
+        data = inputs()
+        data["initial_states"] = [""]
+        with self.assertRaises(ValueError):
+            compile_narrative_event_graph(data)
+
+    def test_continuity_gap_does_not_break_compilation(self):
+        result = compile_narrative_event_graph(inputs())
+        self.assertEqual(result["errors"], [])
+        self.assertEqual(result["status"], "HUMAN_APPROVAL_REQUIRED")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -3,18 +3,32 @@
 
 Source title (verbatim): «Выбор основной концепции.»
 
-An authorized human selects one variant; this module verifies that the
-decision is consistent with the published evidence before it is recorded:
+An authorized decision-maker selects one variant; this module verifies that
+the decision is consistent with the published evidence before it is
+recorded:
 
 - the selected variant must lie on the Pareto front of GEN-PROD-061
-  (a dominated variant can never be selected, even by a human);
+  (a dominated or vetoed variant can never be selected, even by an
+  authority);
 - every mandatory gate (062-065) must be PASS;
 - the conditional gate 066 must be PASS when a series is planned, or
   WAIVED with a documented reason when it is not;
-- all upstream SHA-256 bindings must match exactly.
+- all upstream SHA-256 bindings must match exactly;
+- the variants package must exhibit MEASURABLE diversity: per Doshi &
+  Hauser (Science Advances, 2024) generative AI improves individual ideas
+  yet collapses collective diversity, so near-duplicate variants are
+  rejected before selection. The guard is deliberately conservative: at
+  least two distinct central conflicts and protagonists among the
+  variants, and no pairwise logline similarity above 0.8 (Jaccard on
+  word sets). Mitigation practice for homogenization (diverse creative
+  personas; alternative non-conflict structure families such as
+  kishōtenketsu) belongs upstream in GEN-PROD-060, not here.
 
 The module itself never chooses between non-dominated alternatives: with
-several front candidates the decision stays with the named human.
+several front candidates the decision stays with the named authority,
+which under the owner mandate (РШ-028/РШ-029) is the polymath agent
+deciding by criteria fixed in advance; the selection record documents the
+authority role verbatim.
 """
 from __future__ import annotations
 
@@ -27,9 +41,12 @@ from pathlib import Path
 
 SOURCE_ID = 67
 SOURCE_TITLE = "Выбор основной концепции."
-ALGORITHM_VERSION = "1.0.0"
+ALGORITHM_VERSION = "1.1.0"
 MANDATORY_GATES = ("GEN-PROD-062", "GEN-PROD-063", "GEN-PROD-064", "GEN-PROD-065")
 CONDITIONAL_GATE = "GEN-PROD-066"
+MAX_LOGLINE_SIMILARITY = 0.8
+MIN_DISTINCT_CONFLICTS = 2
+MIN_DISTINCT_PROTAGONISTS = 2
 INPUT_FIELDS = {
     "variants_package",
     "variants_package_sha256",
@@ -96,8 +113,51 @@ def _validate_gate(gate: object, expected_item: str) -> dict:
 _UPSTREAM_SHA = ""
 
 
+def _tokens(text: str) -> set[str]:
+    return {token for token in text.lower().split() if token}
+
+
+def _jaccard(a: set[str], b: set[str]) -> float:
+    if not a or not b:
+        return 0.0
+    return len(a & b) / len(a | b)
+
+
+def _check_diversity(package: dict) -> None:
+    """Reject near-duplicate concept variants before selection.
+
+    Doshi & Hauser (2024): generative AI raises individual creativity but
+    reduces collective diversity; selection must therefore verify real
+    diversity, not trust the variant count (method: distinct dramatic
+    engines + conservative near-duplicate detection on loglines).
+    """
+    variants = package.get("variants", [])
+    if len(variants) < 2:
+        return
+    conflicts = {str(v.get("central_conflict", "")).strip().lower() for v in variants}
+    protagonists = {str(v.get("protagonist", "")).strip().lower() for v in variants}
+    if len(conflicts) < MIN_DISTINCT_CONFLICTS:
+        raise ValueError(
+            f"HOMOGENIZATION: variants share fewer than {MIN_DISTINCT_CONFLICTS} "
+            "distinct central_conflict values; generate genuinely different "
+            "dramatic engines before selection (Doshi & Hauser 2024)")
+    if len(protagonists) < MIN_DISTINCT_PROTAGONISTS:
+        raise ValueError(
+            f"HOMOGENIZATION: variants share fewer than {MIN_DISTINCT_PROTAGONISTS} "
+            "distinct protagonist values; diversify protagonists before selection")
+    for i, a in enumerate(variants):
+        tokens_a = _tokens(str(a.get("logline", "")))
+        for b in variants[i + 1:]:
+            similarity = _jaccard(tokens_a, _tokens(str(b.get("logline", ""))))
+            if similarity > MAX_LOGLINE_SIMILARITY:
+                raise ValueError(
+                    f"HOMOGENIZATION: loglines of {a['variant_id']} and "
+                    f"{b['variant_id']} are near-duplicates "
+                    f"(Jaccard similarity {similarity:.2f} > {MAX_LOGLINE_SIMILARITY})")
+
+
 def select_concept(data: dict) -> dict:
-    """Record a human selection after verifying Pareto-front and gate evidence."""
+    """Record a selection after verifying Pareto-front, diversity and gates."""
     global _UPSTREAM_SHA
     if not isinstance(data, dict):
         raise ValueError("input must be an object")
@@ -109,6 +169,7 @@ def select_concept(data: dict) -> dict:
         raise ValueError(f"missing input fields {sorted(missing)}")
 
     package = _validate_upstream(data)
+    _check_diversity(package)
     _UPSTREAM_SHA = data["variants_package_sha256"]
     try:
         comparison = _validate_comparison(data)
@@ -191,11 +252,12 @@ def select_concept(data: dict) -> dict:
         "selection_status": "SELECTED_PENDING_APPROVAL",
         "approval_status": "NOT_APPROVED",
         "guardrails": [
-            "The module never chooses between non-dominated alternatives; the named human decides.",
-            "A dominated variant can never be selected, even by an authority.",
+            "The module never chooses between non-dominated alternatives; the named authority decides under the owner mandate (РШ-028/РШ-029).",
+            "A dominated or vetoed variant can never be selected, even by an authority.",
             "Mandatory gates 062-065 must be PASS; 066 must be PASS or consciously WAIVED.",
             "All upstream SHA-256 bindings are verified before the record is issued.",
-            "Approval of the selection is a separate human gate (GEN-PROD-069).",
+            "The diversity guard rejects near-duplicate variants (Doshi & Hauser 2024): distinct dramatic engines and protagonists are required; logline similarity above 0.8 blocks selection.",
+            "Approval of the selection is a separate gate (GEN-PROD-069); screenplay approval remains with the user (РШ-027, AS-LC-7).",
         ],
     }
     result["selection_sha256"] = _sha256(result)

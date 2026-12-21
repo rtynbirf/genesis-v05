@@ -7,7 +7,7 @@
     "test_item_067.py",
     "examples/item_067_concept_selection.json"
   ],
-  "test_cases": 19,
+  "test_cases": 21,
   "execution_status": "PENDING_CI",
   "acceptance_status": "IMPLEMENTED_NOT_ACCEPTED",
   "limitations": [

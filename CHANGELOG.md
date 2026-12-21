@@ -66,3 +66,32 @@
 ### Added
 - что добавлено (SHA коммита, issue)
 -->
+
+- Волна 2 (мировая практика, проверено в вебе 2026-12-22) — см.
+  `GENESIS/production/cycle-212/RESEARCH_BEST_PRACTICES_2026-12-22.md`:
+  MCDA-вето (ELECTRE discordance), гомогенизация креатива (Doshi & Hauser,
+  Science Advances 2024), GOAP-непрерывность состояний (Orkin 2005),
+  классическая драматургия (Аристотель, Story Spine, Harmon Circle,
+  кишотэнку), C2PA 2.5 (2026-10-09), VBench-2.0 (первоисточник подтверждён).
+
+### Changed
+- GEN-PROD-061 v1.1.0 — необязательный `critical_thresholds`: вето
+  критического порога исключает вариант с фронта Парето с записью причины
+  (`vetoed_variants`); пороги объявляются до сравнения (AS-RV-8/AS-RV-9);
+  `test_item_061.py` — 29 тестов.
+- GEN-PROD-067 v1.1.0 — защита от гомогенизации перед записью выбора:
+  >=2 различных central_conflict и protagonist, Жаккар логлайнов <= 0.8,
+  иначе ошибка HOMOGENIZATION (Doshi & Hauser 2024); полномочие решения
+  приведено к мандату РШ-028/РШ-029; `test_item_067.py` — 21 тест.
+- GEN-PROD-069 v1.1.0 — полномочие по мандату: authority_role
+  `polymath_agent_mandate_rsh029` требует mandate_ref + per-question
+  evidence и встраивает signoff-строку AS-RV-7; утверждение сценария
+  остаётся у пользователя (РШ-027); `test_item_069.py` — 24 теста.
+- NAR-022 v1.1.0 — `initial_states` + проверка непрерывности пространства
+  состояний: каждое пред-условие = начальное состояние либо пост-условие
+  связанного более раннего события (GOAP, Orkin 2005); непокрытые —
+  предупреждение `state continuity gaps`; `test_nar_022.py` — 24 теста.
+- CI: восстановлены повреждённые триггеры push (`branches:` терял префикс
+  `[m` — GitHub видел ветку-несуществующую, CI не запускался на push в
+  main) в `production-cycle-212` и `apo-chemu-production-validation`;
+  исправление доставлено коммитом 6235baf8 и merge f6ef55bb.
