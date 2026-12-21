@@ -15,6 +15,7 @@ from planner_v06 import DAGPlanner, ProcessCatalog
 from real_video_runtime_worker import (
     FinalMasterQAWorker,
     RealVideoEngineWorker,
+    RealVideoPackageWorker,
     register_real_video_workers,
     register_real_video_processes,
     make_real_video_intent,
@@ -141,6 +142,17 @@ class RealVideoRuntimeWorkerTests(unittest.TestCase):
             set(plan["required_approvals"]),
             {"approved_screenplay", "production_authorization"},
         )
+
+    def test_package_worker_fails_closed_without_independent_qa_pass(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            engine = root / "real_video_engine.py"
+            config = root / "episode.json"
+            engine.write_text("# engine", encoding="utf-8")
+            config.write_text(json.dumps({"episode_dir": "ep002"}), encoding="utf-8")
+            worker = RealVideoPackageWorker(engine_script=engine, episode_config=config)
+            with self.assertRaisesRegex(RuntimeError, "final master QA must be PASS"):
+                worker({"media_qa": {"status": "FAIL"}})
 
     def test_registration_exposes_real_engine_qa_and_package_capabilities(self):
         with tempfile.TemporaryDirectory() as tmp:
