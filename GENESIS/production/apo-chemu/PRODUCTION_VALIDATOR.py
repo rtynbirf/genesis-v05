@@ -179,7 +179,7 @@ for f in ("episodes/apo-chemu-001.json", "episodes/apo-chemu-002.json", "episode
 add("V10 JSON-реестры эпизодов", "FAIL" if json_err else "PASS",
     "; ".join(json_err) if json_err else f"{len(json_ok)}/3 парсятся")
 
-# V11 — сверка дорожной карты с фактическими статусами pipeline (3 эпизода × 8 ворот)
+# V11 — сверка дорожной карты с фактическими статусами pipeline (8 ворот на каждый зарегистрированный эпизод)
 try:
     pipeline = json.loads(read(BASE / "PRODUCTION_PIPELINE.json"))
     products = pipeline.get("products", {})
@@ -202,7 +202,7 @@ try:
     marker = "## Текущий срез pipeline v1.9"
     current_snapshot = roadmap.rsplit(marker, 1)[-1] if marker in roadmap else ""
     pct_match = re.search(r"([0-9]+(?:[.,][0-9]+)?)% gate coverage", current_snapshot)
-    count_match = re.search(r"Машиночитаемая запись[^\\n]*?([0-9]+)/([0-9]+) PASS", current_snapshot)
+    count_match = re.search(r"Машиночитаемая запись[^\n]*?([0-9]+)/([0-9]+) PASS", current_snapshot)
     declared_pct = float(pct_match.group(1).replace(",", ".")) if pct_match else None
     declared_counts = (int(count_match.group(1)), int(count_match.group(2))) if count_match else None
     expected_total = len(products) * 8
