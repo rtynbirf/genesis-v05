@@ -1,0 +1,97 @@
+{
+  "schema": "genesis.process_registry.v1",
+  "profile": "CORE",
+  "note": "Machine-readable CORE subset for Intent→Artifact. Full 1585 catalog is coverage map, not executable checklist.",
+  "gates": {
+    "G01": {
+      "id": "G01",
+      "name": "Project Approval",
+      "requires": [],
+      "evidence": ["project_charter"],
+      "decision": ["APPROVED", "REJECTED", "NEEDS_REVISION"]
+    },
+    "G02": {
+      "id": "G02",
+      "name": "Story Approval",
+      "requires": ["G01"],
+      "evidence": ["screenplay", "story_outline"],
+      "decision": ["APPROVED", "REJECTED", "NEEDS_REVISION"]
+    },
+    "G05": {
+      "id": "G05",
+      "name": "Storyboard & Animatic Approval",
+      "requires": ["G02"],
+      "evidence": ["storyboard_package", "animatic"],
+      "decision": ["APPROVED", "REJECTED", "NEEDS_REVISION"]
+    },
+    "G13": {
+      "id": "G13",
+      "name": "Final Master Approval",
+      "requires": ["G05"],
+      "evidence": ["final_master"],
+      "decision": ["APPROVED", "REJECTED", "NEEDS_REVISION"]
+    },
+    "G14": {
+      "id": "G14",
+      "name": "QC Approval",
+      "requires": ["G13"],
+      "evidence": ["qc_report"],
+      "decision": ["APPROVED", "REJECTED", "NEEDS_REVISION"]
+    }
+  },
+  "processes": {
+    "DEV.charter": {
+      "id": "DEV.charter",
+      "stage": "DEVELOPMENT",
+      "name": "Project charter",
+      "outputs": ["project_charter"],
+      "gate": "G01",
+      "profile": "CORE"
+    },
+    "DEV.story": {
+      "id": "DEV.story",
+      "stage": "DEVELOPMENT",
+      "name": "Story and screenplay",
+      "depends_on": ["DEV.charter"],
+      "outputs": ["story_outline", "screenplay"],
+      "gate": "G02",
+      "profile": "CORE"
+    },
+    "PRE.storyboard": {
+      "id": "PRE.storyboard",
+      "stage": "PRE_PRODUCTION",
+      "name": "Storyboard package",
+      "depends_on": ["DEV.story"],
+      "outputs": ["storyboard_package"],
+      "gate": "G05",
+      "profile": "CORE"
+    },
+    "PRE.animatic": {
+      "id": "PRE.animatic",
+      "stage": "PRE_PRODUCTION",
+      "name": "Animatic",
+      "depends_on": ["PRE.storyboard"],
+      "outputs": ["animatic"],
+      "gate": "G05",
+      "profile": "CORE"
+    },
+    "POST.master": {
+      "id": "POST.master",
+      "stage": "FINALIZATION",
+      "name": "Final master assembly",
+      "depends_on": ["PRE.animatic"],
+      "outputs": ["final_master"],
+      "gate": "G13",
+      "profile": "CORE"
+    },
+    "QC.report": {
+      "id": "QC.report",
+      "stage": "QC",
+      "name": "Technical and editorial QC",
+      "depends_on": ["POST.master"],
+      "outputs": ["qc_report"],
+      "gate": "G14",
+      "profile": "CORE"
+    }
+  }
+}
