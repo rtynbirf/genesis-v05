@@ -26,6 +26,7 @@ class PurposeDecision:
     purpose_statement: str | None
     intended_audience_change: str | None
     success_criteria: list[str]
+    success_criteria_evidence: list[str]
     confidence: float
     reasons: list[str]
     warnings: list[str]
@@ -114,7 +115,7 @@ def classify(brief: dict[str, Any]) -> PurposeDecision:
         warnings.append("Утверждение не принято: остаются вопросы или предупреждения.")
     return PurposeDecision(ITEM_ID, VERSION, status, primary, secondary,
         statement.strip() if statement else None, change.strip() if change else None,
-        criteria, confidence, reasons, warnings, followups, True,
+        criteria, evidence_methods, confidence, reasons, warnings, followups, True,
         approval if status == "LOCKED" else None)
 
 def main() -> int:
