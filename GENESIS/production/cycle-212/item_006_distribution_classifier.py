@@ -4,11 +4,12 @@
 from __future__ import annotations
 import argparse, json, sys
 from dataclasses import asdict, dataclass
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 
 ITEM_ID="GEN-PROD-006"
-VERSION="1.0.0"
+VERSION="1.1.0"
 CHANNELS={"cinema","television","youtube","streaming_service","social_network","educational_portal","owned_website","festival","physical_media","other"}
 MODELS={"exclusive","simultaneous","windowed","on_demand","broadcast_schedule","campaign","undecided"}
 @dataclass
@@ -51,6 +52,12 @@ def _string_list(value:Any,field:str)->list[str]:
     if len({x.casefold() for x in cleaned})!=len(cleaned): raise ValueError(f"{field} содержит дубликаты")
     return cleaned
 
+def _valid_aware_timestamp(value:Any)->bool:
+    if not isinstance(value,str) or not value.strip(): return False
+    try: parsed=datetime.fromisoformat(value.strip().replace("Z","+00:00"))
+    except ValueError: return False
+    return parsed.tzinfo is not None and parsed.utcoffset() is not None
+
 def classify(brief:dict[str,Any])->DistributionDecision:
     if not isinstance(brief,dict): raise ValueError("brief должен быть JSON-объектом")
     raw=brief.get("distribution")
@@ -91,10 +98,23 @@ def classify(brief:dict[str,Any])->DistributionDecision:
     if not all(alignment_clean.values()): warnings.append("Не все проверки согласования с платформой просмотра, техдоставки, прав и доступности подтверждены.")
     status="NEEDS_INPUT" if follow else ("NEEDS_REVIEW" if warnings else "READY_FOR_APPROVAL")
     approval=raw.get("decision")
-    approved=(isinstance(approval,dict) and approval.get("status")=="APPROVED" and isinstance(approval.get("approved_by"),str) and approval["approved_by"].strip() and isinstance(approval.get("approved_at"),str) and approval["approved_at"].strip())
+    approved=(isinstance(approval,dict) and approval.get("status")=="APPROVED"
+              and isinstance(approval.get("approved_by"),str) and bool(approval["approved_by"].strip())
+              and _valid_aware_timestamp(approval.get("approved_at")))
+    if isinstance(approval,dict) and approval.get("status")=="APPROVED" and not approved:
+        warnings.append("Аттестация APPROVED неполная или некорректная: нужны непустой approved_by и ISO-8601 approved_at с часовым поясом.")
+        status="NEEDS_REVIEW"
     if approved and status=="READY_FOR_APPROVAL": status="LOCKED"
     elif approved: warnings.append("Утверждение не принято: остаются вопросы или предупреждения.")
-    return DistributionDecision(ITEM_ID,VERSION,status,primary,secondary,model,territories,languages,rights,rationale.strip() if rationale else None,alignment_clean,1.0 if primary and rationale else 0.0,reasons,warnings,follow,True,approval if status=="LOCKED" else None)
+    return DistributionDecision(
+        item_id=ITEM_ID, algorithm_version=VERSION, status=status,
+        primary_channel=primary, secondary_channels=secondary, release_model=model,
+        release_territories=territories, localization_languages=languages,
+        rights_status=rights, rationale=rationale.strip() if rationale else None,
+        distinction_from_viewing_platform="GEN-PROD-005 фиксирует среду просмотра зрителя; GEN-PROD-006 фиксирует канал, модель и географию распространения.",
+        platform_alignment=alignment_clean, confidence=1.0 if primary and rationale else 0.0,
+        reasons=reasons, warnings=warnings, required_followups=follow,
+        requires_human_approval=True, decision=approval if status=="LOCKED" else None)
 
 def main()->int:
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("brief",type=Path);p.add_argument("--output",type=Path);a=p.parse_args()
