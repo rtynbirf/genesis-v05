@@ -24,8 +24,9 @@ class Stage01RunnerTests(unittest.TestCase):
     def test_every_registered_module_exports_its_contract(self):
         items_dir = MODULE_PATH.parent
         for item_id in range(1, 31):
-            module, function = runner._load_module(item_id, items_dir)
+            module, function, module_path = runner._load_module(item_id, items_dir)
             self.assertEqual(module.ITEM_ID, f"GEN-PROD-{item_id:03d}")
+            self.assertTrue(module_path.is_file())
             self.assertTrue(callable(function))
 
     def test_source_titles_are_bound_to_exact_ids(self):
@@ -59,6 +60,7 @@ class Stage01RunnerTests(unittest.TestCase):
             inputs.mkdir()
             (inputs / "001.json").write_text(json.dumps({
                 "brief": {
+                    "project_id": "GENESIS-STAGE01-001",
                     "work_type": "EDUCATIONAL_VIDEO",
                     "production_medium": "ANIMATION_2D",
                     "distribution": ["YOUTUBE"],

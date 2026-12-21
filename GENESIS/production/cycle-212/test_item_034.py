@@ -38,7 +38,11 @@ class AudienceResearchTests(unittest.TestCase):
   d=brief();d["perception_profiles"][0]["dimension"]="personality"
   with self.assertRaises(ValueError):M.compile_audience_research(d)
  def test_hypothesis_not_empirical_warning(self):
-  d=brief();d["evidence"][0]["evidence_type"]="hypothesis"
+  d=brief()
+  d["evidence"][0]["source_reference"]=None
+  d["evidence"][0]["evidence_type"]="hypothesis"
+  d["evidence"].append({**d["evidence"][0],"evidence_id":"EV-02","evidence_type":"interview","source_reference":"INT-002"})
+  d["perception_profiles"][0]["evidence_ids"]=["EV-01","EV-02"]
   self.assertTrue(M.compile_audience_research(d)["warnings"])
  def test_missing_sampling_limitations_blocks_readiness(self):
   d=brief();d["research_methodology"]["sampling_limitations"]=[]

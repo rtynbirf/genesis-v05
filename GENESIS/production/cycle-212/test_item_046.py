@@ -12,13 +12,13 @@ class Tests(unittest.TestCase):
  def test_asset_types_supported(self):
   for t in M.TYPES:self.assertEqual(M.compile_license_matrix(brief(assets=[asset(asset_type=t)]))["asset_count"],1)
  def test_missing_asset(self):self.assertIn("assets_missing",M.compile_license_matrix(brief(assets=[]))["coverage"]["gaps"])
- def test_missing_use(self):self.assertIn("required_uses_not_covered",M.compile_license_matrix(brief(assets=[asset(permitted_uses=["adaptation"])] ) )["coverage"]["gaps"])
- def test_prohibited_required_use(self):self.assertIn("required_uses_prohibited",M.compile_license_matrix(brief(assets=[asset(permitted_uses=["adaptation"],prohibited_uses=["commercial_distribution"])]))["coverage"]["gaps"])
- def test_missing_attribution(self):self.assertIn("attribution_text_missing",M.compile_license_matrix(brief(assets=[asset(attribution_text="")]))["coverage"]["gaps"])
- def test_no_modification(self):self.assertIn("modification_not_permitted",M.compile_license_matrix(brief(assets=[asset(modification_allowed=False)]))["coverage"]["gaps"])
- def test_no_commercial_use(self):self.assertIn("commercial_use_not_permitted",M.compile_license_matrix(brief(assets=[asset(commercial_use_allowed=False)]))["coverage"]["gaps"])
- def test_unknown_territory(self):self.assertIn("territory_unknown",M.compile_license_matrix(brief(assets=[asset(territory_scope="unknown")]))["coverage"]["gaps"])
- def test_unbounded_term(self):self.assertIn("validity_unbounded_or_unknown",M.compile_license_matrix(brief(assets=[asset(valid_until=None)]))["coverage"]["gaps"])
+ def test_missing_use(self):self.assertIn("A-1:required_uses_not_covered",M.compile_license_matrix(brief(assets=[asset(permitted_uses=["adaptation"])] ) )["coverage"]["gaps"])
+ def test_prohibited_required_use(self):self.assertIn("A-1:required_uses_prohibited",M.compile_license_matrix(brief(assets=[asset(permitted_uses=["adaptation"],prohibited_uses=["commercial_distribution"])]))["coverage"]["gaps"])
+ def test_missing_attribution(self):self.assertIn("A-1:attribution_text_missing",M.compile_license_matrix(brief(assets=[asset(attribution_text="")]))["coverage"]["gaps"])
+ def test_no_modification(self):self.assertIn("A-1:modification_not_permitted",M.compile_license_matrix(brief(assets=[asset(modification_allowed=False)]))["coverage"]["gaps"])
+ def test_no_commercial_use(self):self.assertIn("A-1:commercial_use_not_permitted",M.compile_license_matrix(brief(assets=[asset(commercial_use_allowed=False)]))["coverage"]["gaps"])
+ def test_unknown_territory(self):self.assertIn("A-1:territory_unknown",M.compile_license_matrix(brief(assets=[asset(territory_scope="unknown")]))["coverage"]["gaps"])
+ def test_unbounded_term(self):self.assertIn("A-1:validity_unbounded_or_unknown",M.compile_license_matrix(brief(assets=[asset(valid_until=None)]))["coverage"]["gaps"])
  def test_duplicate_asset_rejected(self):
   with self.assertRaises(ValueError):M.compile_license_matrix(brief(assets=[asset(),asset()]))
  def test_bad_digest_rejected(self):

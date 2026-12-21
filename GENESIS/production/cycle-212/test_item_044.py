@@ -28,11 +28,11 @@ class Tests(unittest.TestCase):
   with self.assertRaises(ValueError):M.compile_research_base(brief(research_packages=[package(artifact_path="../outside.json")]))
  def test_reviewer_must_be_team_member(self):
   with self.assertRaises(ValueError):M.compile_research_base(brief(research_packages=[package(reviewed_by="outsider")]))
- def test_unknown_rights_blocks(self):self.assertIn("rights_review_required",M.compile_research_base(brief(research_packages=[package(rights_status="unknown",permitted_use="research_only")]))["gaps"])
+ def test_unknown_rights_blocks(self):self.assertIn("rights_review_required",M.compile_research_base(brief(research_packages=[package(rights_status="unknown",permitted_use="research_only",status="READY_FOR_APPROVAL")]))["gaps"])
  def test_pending_rights_blocks(self):self.assertIn("rights_review_required",M.compile_research_base(brief(research_packages=[package(rights_status="permission_pending",permitted_use="internal_reference")]))["gaps"])
  def test_restricted_production_rejected(self):
   with self.assertRaises(ValueError):M.compile_research_base(brief(research_packages=[package(rights_status="restricted",permitted_use="production")]))
- def test_research_only_package_not_ready(self):self.assertIn("research_only_packages",M.compile_research_base(brief(research_packages=[package(permitted_use="research_only")]))["gaps"])
+ def test_research_only_package_not_ready(self):self.assertIn("research_only_packages",M.compile_research_base(brief(research_packages=[package(permitted_use="research_only",status="READY_FOR_APPROVAL")]))["gaps"])
  def test_research_only_locked_rejected(self):
   with self.assertRaises(ValueError):M.compile_research_base(brief(research_packages=[package(permitted_use="research_only")]))
  def test_open_question_blocks(self):self.assertIn("open_questions",M.compile_research_base(brief(open_questions=["Resolve source permission"]))["gaps"])

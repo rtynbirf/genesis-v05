@@ -111,6 +111,8 @@ def compile_audio_references(b: dict) -> dict:
             raise ValueError("tempo_bpm must be positive numeric or null")
         sources[sid] = {**s, "permitted_uses": uses, "restrictions": restrictions, "technical_profile": tech}
     refs = {}
+    source_gaps = []
+    rights_gaps = []
     ref_fields = {"reference_id", "source_id", "purpose", "intended_use", "emotional_function", "learn_from", "avoid_copying", "adaptation_notes", "use_status"}
     for r in b.get("references", []):
         if not isinstance(r, dict) or set(r) != ref_fields:
@@ -120,7 +122,10 @@ def compile_audio_references(b: dict) -> dict:
             raise ValueError("duplicate reference_id")
         sid = required(r["source_id"], "source_id")
         if sid not in sources:
-            raise ValueError("reference points to unknown source")
+            if b["sources"]:
+                raise ValueError("reference points to unknown source")
+            source_gaps.append(f"{rid}:sources_empty")
+            continue
         if r["use_status"] not in STATUSES:
             raise ValueError("invalid use_status")
         purpose = required(r["purpose"], "purpose")
@@ -132,15 +137,22 @@ def compile_audio_references(b: dict) -> dict:
         if set(learn) & set(avoid):
             raise ValueError("learn_from and avoid_copying must be distinct")
         rights = sources[sid]
+        unresolved_rights = (rights["composition_rights"] in {"unknown", "permission_pending", "restricted"} or rights["recording_rights"] in {"unknown", "permission_pending", "restricted"} or rights["access_status"] != "available")
         if intended_use not in rights["permitted_uses"]:
-            raise ValueError("reference intended_use is not permitted by its source rights record")
+            if unresolved_rights:
+                rights_gaps.append(f"{rid}:intended_use_not_permitted")
+            else:
+                raise ValueError("reference intended_use is not permitted by its source rights record")
         clear = (rights["composition_rights"] in CLEARED or rights["composition_rights"] == "not_applicable") and rights["recording_rights"] in CLEARED
         if r["use_status"] in {"production_candidate", "approved_use"} and not clear:
-            raise ValueError("production use requires cleared composition and recording rights")
+            if unresolved_rights:
+                rights_gaps.append(f"{rid}:production_use_rights_not_cleared")
+            else:
+                raise ValueError("production use requires cleared composition and recording rights")
         if r["use_status"] in {"production_candidate", "approved_use"} and rights["access_status"] != "available":
             raise ValueError("production use requires an available source")
         if r["use_status"] != "rejected" and (rights["composition_rights"] == "restricted" or rights["recording_rights"] == "restricted"):
-            raise ValueError("restricted source must be rejected")
+            rights_gaps.append(f"{rid}:restricted_source_not_rejected")
         refs[rid] = {**r, "reference_id": rid, "source_id": sid, "purpose": purpose, "intended_use": intended_use, "learn_from": learn, "avoid_copying": avoid,
                      "emotional_function": required(r["emotional_function"], "emotional_function"),
                      "adaptation_notes": required(r["adaptation_notes"], "adaptation_notes")}
@@ -157,6 +169,8 @@ def compile_audio_references(b: dict) -> dict:
         gaps.append("rights_clearance")
     if any(s["access_status"] != "available" for s in sources.values()):
         gaps.append("source_access")
+    gaps.extend(source_gaps)
+    gaps.extend(rights_gaps)
     open_work = bool(questions) or any(r["use_status"] == "production_candidate" for r in refs.values())
     status = "NEEDS_INPUT" if gaps else ("OPEN_ANALYSIS" if open_work else "READY_FOR_APPROVAL")
     decision = b.get("decision")

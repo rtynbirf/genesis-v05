@@ -41,12 +41,17 @@ def compile_motion_research(b):
   if s["rights_status"] not in {"cleared","licensed","public_domain"} and s["permitted_use"]=="production": raise ValueError("unresolved source rights block production use")
   srcs[sid]={**s,"limitations":arr(s["limitations"],"limitations",True)}
  studies={}; sflds={"study_id","source_id","subject_kind","subject_name","motion_types","context","observation","biomechanics","timing_profile","evidence_type","confidence","observed_conditions","production_implications","do_not_assume"}
+ study_gaps=[]
  for x in b.get("studies",[]):
   if not isinstance(x,dict) or set(x)!=sflds: raise ValueError("study fields invalid")
   sid=req(x["study_id"],"study_id")
   if sid in studies: raise ValueError("duplicate study_id")
   source=req(x["source_id"],"source_id")
-  if source not in srcs: raise ValueError("study references unknown source")
+  if source not in srcs:
+   if b.get("sources"):
+    raise ValueError("study references unknown source")
+   study_gaps.append(sid+":sources_empty")
+   continue
   if x["subject_kind"] not in KINDS: raise ValueError("invalid subject_kind")
   if x["evidence_type"] not in EVIDENCE or x["confidence"] not in {"high","medium","low","unrated"}: raise ValueError("invalid evidence/confidence")
   if x["evidence_type"] in {"hypothesis","unknown"} and x["confidence"]=="high": raise ValueError("hypothesis/unknown cannot be high confidence")
@@ -59,6 +64,7 @@ def compile_motion_research(b):
  if not b["review_completed"]: gaps.append("review_completed")
  if not srcs: gaps.append("sources")
  if not studies: gaps.append("studies")
+ gaps.extend(study_gaps)
  if any(s["rights_status"] in {"unknown","permission_pending","restricted"} for s in srcs.values()): gaps.append("rights_review")
  if any(s["permitted_use"]=="research_only" for s in srcs.values()): gaps.append("research_only_sources")
  status="NEEDS_INPUT" if gaps else ("OPEN_ANALYSIS" if questions or any(s["evidence_type"] in {"hypothesis","unknown"} for s in studies.values()) else "READY_FOR_APPROVAL")

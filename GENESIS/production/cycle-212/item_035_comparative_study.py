@@ -100,10 +100,12 @@ def compile_comparative_study(brief: dict[str,Any]) -> dict[str,Any]:
         if aid in assessments: raise ValueError(f"duplicate assessment_id: {aid}")
         wid=_text(a["work_id"],"work_id"); cid=_text(a["criterion_id"],"criterion_id")
         typ=_text(a["assessment_type"],"assessment_type"); conf=_text(a["confidence"],"confidence")
-        if wid not in works or cid not in criteria or typ not in ASSESSMENT_TYPES or conf not in CONFIDENCE: raise ValueError(f"{aid}: invalid work/criterion/type/confidence")
+        if wid not in works or cid not in criteria or typ not in ASSESSMENT_TYPES or conf not in CONFIDENCE:
+            if not works: missing.append(f"{aid}:works_empty")
+            else: raise ValueError(f"{aid}: invalid work/criterion/type/confidence")
         eids=_strings(a["evidence_ids"],"assessment.evidence_ids",True)
         if any(e not in sources or sources[e]["access_status"]!="available" for e in eids): raise ValueError(f"{aid}: evidence_ids must reference available declared source IDs")
-        if any(e not in works[wid]["source_ids"] for e in eids): raise ValueError(f"{aid}: assessment evidence must be declared for its work")
+        if wid in works and any(e not in works[wid]["source_ids"] for e in eids): raise ValueError(f"{aid}: assessment evidence must be declared for its work")
         limits=_strings(a["limitations"],"assessment.limitations",True)
         if not limits: missing.append(f"{aid}.limitations")
         if typ=="unknown" and eids: raise ValueError(f"{aid}: unknown assessment cannot cite evidence as if it supported a finding")
@@ -122,7 +124,9 @@ def compile_comparative_study(brief: dict[str,Any]) -> dict[str,Any]:
         if iid in insights: raise ValueError(f"duplicate insight_id: {iid}")
         wids=_strings(x["work_ids"],"insight.work_ids"); cids=_strings(x["criterion_ids"],"insight.criterion_ids")
         eids=_strings(x["evidence_ids"],"insight.evidence_ids")
-        if any(w not in works for w in wids) or any(c not in criteria for c in cids): raise ValueError(f"{iid}: unknown work or criterion")
+        if any(w not in works for w in wids) or any(c not in criteria for c in cids):
+            if not works: missing.append(f"{iid}:works_empty")
+            else: raise ValueError(f"{iid}: unknown work or criterion")
         assessment_evidence={e for a in assessments.values() if a["work_id"] in wids and a["criterion_id"] in cids for e in a["evidence_ids"]}
         if any(e not in assessment_evidence for e in eids): raise ValueError(f"{iid}: evidence must be linked through assessments for selected works and criteria")
         status=_text(x["status"],"insight.status")

@@ -120,8 +120,10 @@ def compile_context_study(brief:dict[str,Any])->dict[str,Any]:
         ids=_strings(n.get("source_ids"),f"{nid}.source_ids")
         if not ids: raise ValueError(f"{nid}: требуется хотя бы один источник")
         for sid in ids:
-            if sid not in sources: raise ValueError(f"{nid}: неизвестный source_id {sid}")
-            if sources[sid]["access_status"]=="unavailable": raise ValueError(f"{nid}: unavailable source {sid} не подтверждает узел")
+            if sid not in sources:
+                if not raw_s: missing.append(f"{nid}.source_id:{sid}:sources_empty")
+                else: raise ValueError(f"{nid}: неизвестный source_id {sid}")
+            elif sources[sid]["access_status"]=="unavailable": raise ValueError(f"{nid}: unavailable source {sid} не подтверждает узел")
         limitations=_strings(n.get("limitations"),f"{nid}.limitations")
         if not limitations: missing.append(f"{nid}.limitations")
         geography=n.get("geography")
@@ -138,15 +140,19 @@ def compile_context_study(brief:dict[str,Any])->dict[str,Any]:
         if eid in edges: raise ValueError(f"Повторный edge_id: {eid}")
         src=_text(e.get("from_node_id"),f"{eid}.from_node_id")
         dst=_text(e.get("to_node_id"),f"{eid}.to_node_id")
-        if src not in nodes or dst not in nodes: raise ValueError(f"{eid}: ссылка на неизвестный узел")
+        if src not in nodes or dst not in nodes:
+            if not raw_n: missing.append(f"{eid}:context_nodes_empty")
+            else: raise ValueError(f"{eid}: ссылка на неизвестный узел")
         rel=_text(e.get("relation"),f"{eid}.relation")
         certainty=_text(e.get("certainty"),f"{eid}.certainty")
         if rel not in RELATIONS or certainty not in CERTAINTY: raise ValueError(f"{eid}: неверная relation/certainty")
         ids=_strings(e.get("source_ids"),f"{eid}.source_ids")
         if not ids: raise ValueError(f"{eid}: связь требует источники")
         for sid in ids:
-            if sid not in sources: raise ValueError(f"{eid}: неизвестный source_id {sid}")
-            if sources[sid]["access_status"]=="unavailable": raise ValueError(f"{eid}: unavailable source не подтверждает связь")
+            if sid not in sources:
+                if not raw_s: missing.append(f"{eid}.source_id:{sid}:sources_empty")
+                else: raise ValueError(f"{eid}: неизвестный source_id {sid}")
+            elif sources[sid]["access_status"]=="unavailable": raise ValueError(f"{eid}: unavailable source не подтверждает связь")
         tq=e.get("temporal_qualification")
         if not isinstance(tq,str) or not tq.strip(): raise ValueError(f"{eid}: требуется temporal_qualification; используйте unknown если неизвестно")
         edges[eid]={"edge_id":eid,"from_node_id":src,"relation":rel,"to_node_id":dst,
@@ -162,7 +168,8 @@ def compile_context_study(brief:dict[str,Any])->dict[str,Any]:
         if not isinstance(t,dict) or set(t)!={"theme_id","label","node_ids","edge_ids"}: raise ValueError(f"context_themes[{i}]: неверная структура")
         nids=_strings(t["node_ids"],"theme.node_ids"); eids=_strings(t["edge_ids"],"theme.edge_ids")
         if not nids and not eids: raise ValueError("Контекстная тема должна ссылаться на узел или связь")
-        if any(x not in nodes for x in nids) or any(x not in edges for x in eids): raise ValueError("Тема ссылается на неизвестный узел/связь")
+        if (raw_n and any(x not in nodes for x in nids)) or (raw_e and any(x not in edges for x in eids)): raise ValueError("Тема ссылается на неизвестный узел/связь")
+        if (not raw_n and nids) or (not raw_e and eids): missing.append(f"context_themes[{i}]:empty_block_reference")
         norm_themes.append({"theme_id":_text(t["theme_id"],"theme_id"),"label":_text(t["label"],"theme.label"),"node_ids":sorted(nids),"edge_ids":sorted(eids)})
     if len({x["theme_id"] for x in norm_themes})!=len(norm_themes): raise ValueError("Повторный theme_id")
     unresolved=_strings(synthesis["unresolved_issues"],"unresolved_issues")

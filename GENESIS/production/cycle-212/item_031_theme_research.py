@@ -120,12 +120,16 @@ def compile_theme_research(brief:dict[str,Any])->dict[str,Any]:
         fid=_text(f.get("finding_id"),f"{label}.finding_id")
         if fid in findings: raise ValueError(f"Повторный finding_id: {fid}")
         qid=_text(f.get("question_id"),f"{label}.question_id")
-        if qid not in questions: raise ValueError(f"{fid}: неизвестный question_id")
+        if qid not in questions:
+            if not raw_q: missing.append(f"{fid}.question_id:research_questions_empty")
+            else: raise ValueError(f"{fid}: неизвестный question_id")
         source_ids=_list(f.get("source_ids"),f"{label}.source_ids")
         if not source_ids: raise ValueError(f"{fid}: требуется хотя бы один source_id")
         for sid in source_ids:
-            if sid not in sources: raise ValueError(f"{fid}: неизвестный source_id {sid}")
-            if sources[sid]["access_status"]=="unavailable": raise ValueError(f"{fid}: unavailable source {sid} не может подтверждать finding")
+            if sid not in sources:
+                if not raw_s: missing.append(f"{fid}.source_id:{sid}:sources_empty")
+                else: raise ValueError(f"{fid}: неизвестный source_id {sid}")
+            elif sources[sid]["access_status"]=="unavailable": raise ValueError(f"{fid}: unavailable source {sid} не может подтверждать finding")
         kind=_text(f.get("finding_type"),f"{label}.finding_type")
         confidence=_text(f.get("confidence"),f"{label}.confidence")
         if kind not in FINDING_TYPES or confidence not in CONFIDENCE: raise ValueError(f"{fid}: некорректные type/confidence")
@@ -143,14 +147,18 @@ def compile_theme_research(brief:dict[str,Any])->dict[str,Any]:
     for i,t in enumerate(themes):
         if not isinstance(t,dict) or set(t)!={"theme_id","label","finding_ids"}: raise ValueError(f"themes[{i}]: неверная структура")
         ids=_list(t["finding_ids"],f"themes[{i}].finding_ids")
-        if not ids or any(fid not in findings for fid in ids): raise ValueError("Тема должна ссылаться на существующие findings")
+        if not ids or (raw_f and any(fid not in findings for fid in ids)):
+            if not raw_f and ids: missing.append(f"themes[{i}]:findings_empty")
+            else: raise ValueError("Тема должна ссылаться на существующие findings")
         normalized_themes.append({"theme_id":_text(t["theme_id"],"theme_id"),"label":_text(t["label"],"theme.label"),"finding_ids":sorted(ids)})
     if len({x["theme_id"] for x in normalized_themes})!=len(normalized_themes): raise ValueError("Повторный theme_id")
     normalized_contradictions=[]
     for i,c in enumerate(contradictions):
         if not isinstance(c,dict) or set(c)!={"contradiction_id","description","finding_ids","resolution_status"}: raise ValueError(f"contradictions[{i}]: неверная структура")
         ids=_list(c["finding_ids"],f"contradictions[{i}].finding_ids")
-        if len(ids)<2 or any(fid not in findings for fid in ids): raise ValueError("Противоречие должно ссылаться минимум на две существующие finding")
+        if len(ids)<2 or (raw_f and any(fid not in findings for fid in ids)):
+            if not raw_f and len(ids)>=2: missing.append(f"contradictions[{i}]:findings_empty")
+            else: raise ValueError("Противоречие должно ссылаться минимум на две существующие finding")
         state=_text(c["resolution_status"],"resolution_status")
         if state not in {"unresolved","partially_resolved","resolved"}: raise ValueError("Некорректный resolution_status")
         normalized_contradictions.append({"contradiction_id":_text(c["contradiction_id"],"contradiction_id"),

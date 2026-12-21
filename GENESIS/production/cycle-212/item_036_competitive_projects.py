@@ -68,9 +68,12 @@ def compile_competitive_projects(b:dict)->dict:
   if not isinstance(o,dict) or set(o)!=of: raise ValueError("observation fields invalid")
   oid=txt(o["observation_id"],"observation_id")
   pid=o["project_id"]; did=o["dimension_id"]; kind=o["kind"]
-  if oid in obs or pid not in projects or did not in dims or kind not in KINDS: raise ValueError("duplicate observation or invalid reference/type")
+  if oid in obs: raise ValueError("duplicate observation")
+  if pid not in projects or did not in dims or kind not in KINDS:
+   if not projects: missing.append(oid+":projects_empty")
+   else: raise ValueError("invalid observation reference/type")
   eids=arr(o["evidence_ids"],"evidence_ids",True)
-  if any(e not in sources or sources[e]["access_status"]!="available" or e not in projects[pid]["source_ids"] for e in eids): raise ValueError("observation evidence must be available and linked to project")
+  if any(e not in sources or sources[e]["access_status"]!="available" or (pid in projects and e not in projects[pid]["source_ids"]) for e in eids): raise ValueError("observation evidence must be available and linked to project")
   if kind in {"fact","claim"} and not eids: missing.append(oid+".evidence_ids")
   if o["metric_value"] is not None and (isinstance(o["metric_value"],bool) or not isinstance(o["metric_value"],(int,float)) or not math.isfinite(o["metric_value"])): raise ValueError("metric_value must be finite numeric or null")
   if o["metric_value"] is not None and not all(isinstance(o[k],str) and o[k].strip() for k in ("metric_name","metric_unit","period")): raise ValueError("quantified metrics require name, unit and period")
@@ -84,9 +87,12 @@ def compile_competitive_projects(b:dict)->dict:
   if not isinstance(f,dict) or set(f)!=ff: raise ValueError("finding fields invalid")
   fid=txt(f["finding_id"],"finding_id")
   pids=arr(f["project_ids"],"finding project_ids"); dids=arr(f["dimension_ids"],"finding dimension_ids"); eids=arr(f["evidence_ids"],"finding evidence_ids")
-  if fid in findings or any(p not in projects for p in pids) or any(d not in dims for d in dids): raise ValueError("duplicate finding or unknown project/dimension")
+  if fid in findings: raise ValueError("duplicate finding")
+  if any(p not in projects for p in pids) or any(d not in dims for d in dids):
+   if not projects: missing.append(fid+":projects_empty")
+   else: raise ValueError("unknown project/dimension")
   linked={e for o in obs.values() if o["project_id"] in pids and o["dimension_id"] in dids for e in o["evidence_ids"]}
-  if any(e not in linked for e in eids): raise ValueError("finding evidence not linked to selected observations")
+  if projects and any(e not in linked for e in eids): raise ValueError("finding evidence not linked to selected observations")
   status=txt(f["status"],"finding status")
   if status not in FINDING or (status=="validated" and not eids): raise ValueError("invalid finding status/evidence")
   findings[fid]={**f,"project_ids":sorted(pids),"dimension_ids":sorted(dids),"evidence_ids":sorted(eids)}
