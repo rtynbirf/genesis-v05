@@ -24,6 +24,7 @@
 
 ### Changed
 ### Fixed
+- Creative Discovery: prevent silent prefix truncation of Cartesian search spaces. If the declared search space exceeds `max_candidates`, the run now returns BLOCKED with explicit search-space/budget evidence; exact-budget runs still explore every combination. Added regression tests.
 
 <!--
 Шаблон записи:
