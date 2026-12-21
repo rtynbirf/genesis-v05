@@ -16,6 +16,7 @@ import sys
 from typing import Any
 
 from media_adapters_v07 import BinaryArtifactStore, verify_media
+from planner_v06 import ProcessCatalog, ProcessSpec
 
 
 def _sha256(path: Path) -> str:
@@ -140,17 +141,21 @@ class FinalMasterQAWorker:
             failures.append("engine QA evidence does not bind to exact master bytes")
         if independent.get("status") != "PASS":
             failures.extend(independent.get("failures", ["independent ffprobe QA failed"]))
-        return {"media_qa": {
-            "schema": "GENESIS-FINAL-MASTER-QA-1",
-            "status": "PASS" if not failures else "FAIL",
-            "master_artifact_id": master.get("artifact_id"),
-            "master_sha256": actual_sha,
-            "master_size_bytes": master_path.stat().st_size,
-            "engine_evidence_artifact_id": evidence.get("artifact_id"),
-            "engine_status": engine_report.get("status"),
-            "independent_ffprobe": independent,
-            "failures": failures,
-        }}
+        return {
+            "media_qa": {
+                "schema": "GENESIS-FINAL-MASTER-QA-1",
+                "status": "PASS" if not failures else "FAIL",
+                "master_artifact_id": master.get("artifact_id"),
+                "master_sha256": actual_sha,
+                "master_size_bytes": master_path.stat().st_size,
+                "engine_evidence_artifact_id": evidence.get("artifact_id"),
+                "engine_status": engine_report.get("status"),
+                "independent_ffprobe": independent,
+                "failures": failures,
+            },
+            # The final artifact is the same immutable descriptor that was checked.
+            "final_artifact": master,
+        }
 
 
 class RealVideoPackageWorker:
@@ -226,4 +231,50 @@ def register_real_video_workers(
         "media.video.real_engine": "real-video-engine-1.0.0-runtime-1",
         "media.qa.final_master": "final-master-qa-1",
         "media.video.package": "real-video-package-1",
+    }
+
+
+
+def register_real_video_processes(catalog: ProcessCatalog) -> dict[str, str]:
+    """Add the real engine -> independent QA -> optional package processes to ontology."""
+    catalog.upsert(
+        ProcessSpec(
+            process_id="render_real_video_master",
+            requires=(),
+            produces=("master_video", "engine_qa"),
+            capability="media.video.real_engine",
+            cost=10.0,
+            risk=0.25,
+            resources=("video-renderer",),
+        ),
+        reason="Connect the existing real_video_engine.py as the executable master renderer.",
+    )
+    catalog.upsert(
+        ProcessSpec(
+            process_id="independent_final_master_qa",
+            requires=("master_video", "engine_qa"),
+            produces=("media_qa", "final_artifact"),
+            capability="media.qa.final_master",
+            cost=1.0,
+            risk=0.05,
+            resources=("media-qa",),
+        ),
+        reason="Require independent verification of the exact immutable final master.",
+    )
+    catalog.upsert(
+        ProcessSpec(
+            process_id="package_verified_video",
+            requires=("media_qa",),
+            produces=("package_report",),
+            capability="media.video.package",
+            cost=1.0,
+            risk=0.05,
+            resources=("video-package",),
+        ),
+        reason="Permit derivative packaging only after independent final-master PASS.",
+    )
+    return {
+        "render_real_video_master": "media.video.real_engine",
+        "independent_final_master_qa": "media.qa.final_master",
+        "package_verified_video": "media.video.package",
     }
