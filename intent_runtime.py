@@ -276,6 +276,33 @@ class IntentRuntime:
                     run.event("TASK_BLOCKED", task_id=task_id, reason="dependency_not_accepted")
                     self._journal({"kind": "TASK_BLOCKED", "task_id": task_id, "at": _utc()})
                     continue
+                gate_block = None
+                for parent in task.depends_on:
+                    art = run.artifacts.get(parent)
+                    if not art or not isinstance(art.content, dict):
+                        continue
+                    if art.content.get("kind") == "gate.decision" and art.content.get("decision") != "APPROVED":
+                        gate_block = parent
+                        break
+                if gate_block is not None:
+                    task.status = "BLOCKED"
+                    run.event(
+                        "TASK_BLOCKED",
+                        task_id=task_id,
+                        reason="gate_not_approved",
+                        gate_task=gate_block,
+                        decision=run.artifacts[gate_block].content.get("decision"),
+                    )
+                    self._journal(
+                        {
+                            "kind": "TASK_BLOCKED",
+                            "task_id": task_id,
+                            "reason": "gate_not_approved",
+                            "gate_task": gate_block,
+                            "at": _utc(),
+                        }
+                    )
+                    continue
                 to_run.append(task_id)
 
             if not to_run:
@@ -557,6 +584,20 @@ def builtin_handlers() -> dict[str, Handler]:
             raise ContractError("emit_blob bytes must be bytes-like")
         return {BLOB_MARKER: bytes(data), "meta": {"label": inputs.get("label", "blob"), "size": len(data)}}
 
+    def charter(inputs: dict[str, Any], _parents: dict[str, Artifact]) -> Any:
+        """Structured project charter (CORE DEV.charter)."""
+        title = inputs.get("title")
+        if not title:
+            raise ContractError("charter requires inputs.title")
+        return {
+            "kind": "project_charter",
+            "title": str(title),
+            "objective": str(inputs.get("objective", "")),
+            "audience": str(inputs.get("audience", "")),
+            "format": str(inputs.get("format", "")),
+            "constraints": list(inputs.get("constraints", [])),
+        }
+
     from gate_capability import gate_decide
 
     return {
@@ -565,6 +606,7 @@ def builtin_handlers() -> dict[str, Handler]:
         "core.manifest": format_manifest,
         "core.emit_blob": emit_blob,
         "core.gate_decide": gate_decide,
+        "core.charter": charter,
     }
 
 
