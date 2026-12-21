@@ -127,7 +127,8 @@
         "GEN-PROD-001..005 decisions"
       ],
       "outputs": [
-        "Distribution Decision Record"
+        "Distribution Decision Record",
+        "Explicit GEN-PROD-005 viewing-platform alignment"
       ],
       "depends_on": [
         "GEN-PROD-001",
@@ -136,7 +137,8 @@
         "GEN-PROD-004",
         "GEN-PROD-005"
       ],
-      "next_item": 7
+      "next_item": 7,
+      "algorithm_version": "1.1.0"
     },
     "7": {
       "item_id": "GEN-PROD-007",
