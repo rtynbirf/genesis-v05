@@ -101,7 +101,8 @@
         "GEN-PROD-004 decision"
       ],
       "outputs": [
-        "Platform Decision Record"
+        "Platform Decision Record",
+        "Validated human approval record"
       ],
       "depends_on": [
         "GEN-PROD-001",
@@ -109,7 +110,9 @@
         "GEN-PROD-003",
         "GEN-PROD-004"
       ],
-      "next_item": 6
+      "next_item": 6,
+      "algorithm_version": "1.1.0",
+      "example": "examples/item_005_project_brief.json"
     },
     "6": {
       "item_id": "GEN-PROD-006",
