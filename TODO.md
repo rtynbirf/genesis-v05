@@ -31,6 +31,17 @@
       только после PASS публикует master + QC report в content-addressed media store.
       Конфиги и выходы ограничены `project_root`; тесты: `test_real_video_runtime_v08.py`.
       Адаптер не подменяет production credentials и не запускает публикацию.
+- [x] **v0.10 — адаптивное восстановление на one-call границе + fail-closed доказательства**:
+      `intent_runtime_v08.py` при отказе задачи исключает отказавшую реализацию и
+      пересобирает план через `plan_intent` (контракты намерения — критерии приёмки,
+      approvals — сохраняются на каждой ревизии; цикл ограничен `max_replans`;
+      история восстановления попадает в конверт `GENESIS-INTENT-RUN-0.10`).
+      `real_video_runtime_v08.py` открывает ворота VERIFY только при связке
+      «вердикт PASS + измеренные значения»: вердикт без измерения — отсутствующее
+      доказательство и публикуется как отказ (loudnorm parse fail больше не проходит
+      как PASS). Worker version повышен для инвалидации кэша. Тесты:
+      `test_intent_runtime_v08.py`, `test_real_video_runtime_v08.py` (включены в CI).
+      Производственный контур «А ПОЧЕМУ?» не запускался и не менялся.
 - [ ] **v0.8 follow-up — distributed execution**: durable межпроцессные/межхостовые
       leases, очереди и shared-store locking; реальный multi-worker deployment,
       независимый visual/aesthetic QA и release adapters.

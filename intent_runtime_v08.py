@@ -1,19 +1,31 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""GENESIS v0.8 — one-call Intent -> verified artifact execution.
+"""GENESIS v0.10 — one-call Intent -> verified artifact execution with adaptive recovery.
 
-This is an integration boundary over the existing v0.6 planner/runtime.
-It does not invent media providers: callers register real workers explicitly.
-A run is successful only when the runtime accepts and every requested output
-has a content-addressed artifact record in the registry.
+Integration boundary over the existing v0.6 planner/runtime. It does not invent
+media providers: callers register real workers explicitly.
+
+Recovery semantics (additive, GENESIS v0.10): when a task fails, the failed
+process implementation is EXCLUDED and the intent is recompiled into a new plan
+through plan_intent — recovery replaces the implementation, it does not blind-retry
+the same call. Acceptance criteria (including the independent QA verdict gate)
+re-apply on every revision. The loop is bounded by max_replans; when no viable
+alternative implementation remains, the run stays FAILED/BLOCKED — nothing is
+promoted on the strength of absence.
+
+A run is successful only when the runtime accepts a complete revision and every
+requested output has a content-addressed artifact record in the registry.
 """
 from __future__ import annotations
 
+from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
 from planner_v06 import DAGPlanner, IntentSpec, ProcessCatalog
 from runtime_v06 import ArtifactRegistry, ExecutionEngine, WorkerRegistry
+
+SCHEMA = "GENESIS-INTENT-RUN-0.10"
 
 
 def execute_intent(
@@ -26,37 +38,96 @@ def execute_intent(
     initial_artifacts: dict[str, Any] | None = None,
     approval_evidence: set[str] | None = None,
     max_retries: int = 1,
+    max_replans: int = 1,
 ) -> dict:
     """Compile and execute an intent; return a reproducible evidence envelope.
 
     BLOCKED plans and missing approvals are returned as explicit outcomes.
-    No output is promoted as final unless ExecutionEngine accepts the complete
-    plan and every intent.required_outputs entry resolves in the artifact store.
+    A failed revision excludes its failed process implementations and replans
+    while intent-level contracts (acceptance criteria, approvals) are preserved.
+    No output is promoted as final unless the runtime accepts the complete plan
+    and every intent.required_outputs entry resolves in the artifact store.
     """
     spec = IntentSpec.from_mapping(intent) if isinstance(intent, dict) else intent
     spec.validate()
+    if max_replans < 0:
+        raise ValueError("max_replans must be non-negative")
     registry = artifacts or ArtifactRegistry()
     planner = DAGPlanner(catalog)
-    plan = planner.plan_intent(spec, workers.capabilities)
+    engine = ExecutionEngine(catalog, workers, registry, journal_path)
 
-    if plan.get("status") != "READY":
+    excluded = set(spec.excluded_processes)
+    attempts: list[dict] = []
+    run: dict | None = None
+    last_plan: dict | None = None
+    revision = 0
+    replan_blockers: list[dict] = []
+    while True:
+        revision_spec = spec
+        if excluded != set(spec.excluded_processes):
+            revision_spec = replace(
+                spec, excluded_processes=tuple(sorted(excluded))
+            )
+        plan = planner.plan_intent(revision_spec, workers.capabilities)
+        last_plan = plan
+        if plan.get("status") != "READY":
+            attempts.append({
+                "revision": revision,
+                "excluded_processes": sorted(excluded),
+                "plan_status": plan.get("status"),
+                "run_status": None,
+            })
+            replan_blockers.append({
+                "kind": "replan_blocked",
+                "revision": revision,
+                "reason": plan.get("reason"),
+                "capability_gaps": plan.get("capability_gaps", []),
+            })
+            break
+        run = engine.execute(
+            plan,
+            initial_artifacts=initial_artifacts,
+            max_retries=max_retries,
+            approval_evidence=approval_evidence,
+        )
+        attempts.append({
+            "revision": revision,
+            "excluded_processes": sorted(excluded),
+            "plan_status": plan.get("status"),
+            "run_status": run.get("status"),
+        })
+        if run.get("status") == "ACCEPTED":
+            break
+        failed = {
+            pid for pid, task in run.get("tasks", {}).items()
+            if task.get("status") == "FAILED"
+        }
+        if not failed or revision >= max_replans:
+            break
+        excluded |= failed
+        revision += 1
+
+    if run is None:
+        # No revision ever reached execution: every plan was BLOCKED.
         return {
-            "schema": "GENESIS-INTENT-RUN-0.8",
+            "schema": SCHEMA,
             "status": "BLOCKED",
             "intent_id": spec.intent_id,
-            "plan": plan,
+            "plan": last_plan,
             "run": None,
             "final_artifacts": {},
-            "blockers": plan.get("capability_gaps", []),
+            "blockers": replan_blockers
+            or (last_plan or {}).get("capability_gaps", []),
+            "recovery": _recovery_summary(attempts, excluded, max_replans),
+            "evidence": {
+                "catalog_version": (last_plan or {}).get("catalog_version"),
+                "runtime_schema": None,
+                "run_id": None,
+                "artifact_count": registry.snapshot()["artifact_count"],
+                "requested_outputs": list(spec.required_outputs),
+            },
         }
 
-    engine = ExecutionEngine(catalog, workers, registry, journal_path)
-    run = engine.execute(
-        plan,
-        initial_artifacts=initial_artifacts,
-        max_retries=max_retries,
-        approval_evidence=approval_evidence,
-    )
     snapshot = registry.snapshot()
     by_id = {item["artifact_id"]: item for item in snapshot["artifacts"]}
     final_artifacts = {}
@@ -80,21 +151,34 @@ def execute_intent(
         })
     if run.get("reason"):
         blockers.append({"kind": "runtime", "reason": run["reason"]})
+    if not accepted:
+        blockers.extend(replan_blockers)
 
     return {
-        "schema": "GENESIS-INTENT-RUN-0.8",
+        "schema": SCHEMA,
         "status": status,
         "intent_id": spec.intent_id,
         "objective": spec.objective,
-        "plan": plan,
+        "plan": last_plan,
         "run": run,
         "final_artifacts": final_artifacts if accepted else {},
         "blockers": blockers,
+        "recovery": _recovery_summary(attempts, excluded, max_replans),
         "evidence": {
-            "catalog_version": plan.get("catalog_version"),
+            "catalog_version": last_plan.get("catalog_version"),
             "runtime_schema": run.get("schema"),
             "run_id": run.get("run_id"),
             "artifact_count": snapshot["artifact_count"],
             "requested_outputs": list(spec.required_outputs),
         },
+    }
+
+
+def _recovery_summary(attempts: list[dict], excluded: set[str], max_replans: int) -> dict:
+    """Recovery history: which implementations were replaced and why it stopped."""
+    return {
+        "max_replans": max_replans,
+        "revisions": len(attempts),
+        "excluded_processes": sorted(excluded),
+        "attempts": attempts,
     }

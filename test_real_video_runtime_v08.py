@@ -12,10 +12,10 @@ from real_video_runtime_v08 import ProductionRejected, RealVideoEngineWorker
 
 PASS = {
     "checks": {
-        "duration": {"ok": True},
-        "frames": {"ok_blank": True, "ok_flash": True},
+        "duration": {"ok": True, "duration_s": 12.4, "target_s": 12.0},
+        "frames": {"ok_blank": True, "ok_flash": True, "blank_pct": 0.0, "sampled": 120},
         "audio_stream": True,
-        "loudness": {"ok": True},
+        "loudness": {"ok": True, "input_i": -17.8, "input_tp": -6.2},
     }
 }
 
@@ -64,6 +64,34 @@ class RealVideoRuntimeTests(unittest.TestCase):
             with self.assertRaises(ProductionRejected):
                 worker({"config_path": str(config)})
             self.assertFalse((root / "binary").exists() and list((root / "binary").rglob("*.mp4")))
+
+    def test_loudnorm_parse_fail_never_opens_the_gate(self):
+        """The engine's fail-open note (\"loudnorm parse fail\", ok=True) is missing
+        evidence: the adapter must reject it, not trust the verdict flag."""
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            unmeasured = json.loads(json.dumps(PASS))
+            unmeasured["checks"]["loudness"] = {"note": "loudnorm parse fail", "ok": True}
+            script, config = make_fixture(root, unmeasured)
+            store = BinaryArtifactStore(root / "binary")
+            worker = RealVideoEngineWorker(script, root, store)
+            with self.assertRaisesRegex(ProductionRejected, "loudness"):
+                worker({"config_path": str(config)})
+            self.assertFalse(list((root / "binary").rglob("*.mp4")))
+
+    def test_verdicts_without_measurements_are_missing_evidence(self):
+        """A bare ok=True verdict (no duration_s, no blank_pct) proves nothing."""
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            bare = json.loads(json.dumps(PASS))
+            bare["checks"]["duration"] = {"ok": True}
+            bare["checks"]["frames"] = {"ok_blank": True, "ok_flash": True}
+            script, config = make_fixture(root, bare)
+            store = BinaryArtifactStore(root / "binary")
+            worker = RealVideoEngineWorker(script, root, store)
+            with self.assertRaisesRegex(ProductionRejected, "measured evidence"):
+                worker({"config_path": str(config)})
+            self.assertFalse(list((root / "binary").rglob("*.mp4")))
 
     def test_rejects_config_outside_approved_project_root(self):
         with tempfile.TemporaryDirectory() as tmp, tempfile.TemporaryDirectory() as outside:

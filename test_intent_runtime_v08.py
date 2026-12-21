@@ -109,6 +109,97 @@ class IntentRuntimeV08Tests(unittest.TestCase):
         self.assertEqual(result["status"], "BLOCKED")
         self.assertIsNone(result["run"])
 
+    def _recoverable_system(self):
+        """Two independent QA implementations behind one capability: a cheap broken
+        one and a solid one. Recovery must replace the broken implementation."""
+        catalog = ProcessCatalog()
+        catalog.upsert(
+            ProcessSpec("render", (), ("master_video",), "render"),
+            "fixture render",
+        )
+        catalog.upsert(
+            ProcessSpec("qa-flaky", ("master_video",), ("qa_report",), "qa-v1", cost=1.0),
+            "cheap broken QA implementation",
+        )
+        catalog.upsert(
+            ProcessSpec("qa-solid", ("master_video",), ("qa_report",), "qa-v2", cost=2.0),
+            "solid QA implementation used by recovery",
+        )
+        catalog.upsert(
+            ProcessSpec(
+                "package", ("master_video", "qa_report"),
+                ("final_movie",), "package",
+            ),
+            "package only after QA",
+        )
+        workers = WorkerRegistry()
+        workers.register(
+            "render", lambda _: {"master_video": {"sha256": "video-sha", "uri": "movie.mp4"}},
+            version="fixture-render-1",
+        )
+        workers.register(
+            "qa-v1",
+            lambda _: (_ for _ in ()).throw(RuntimeError("flaky QA down")),
+            version="fixture-qa-v1",
+        )
+        workers.register(
+            "qa-v2",
+            lambda values: {"qa_report": {
+                "status": "PASS",
+                "subject": values["master_video"]["sha256"],
+                "evidence": "independent-fixture",
+            }},
+            version="fixture-qa-v2",
+        )
+        workers.register(
+            "package",
+            lambda values: {"final_movie": {
+                "master": values["master_video"],
+                "qa": values["qa_report"],
+            }},
+            version="fixture-package-1",
+        )
+        return catalog, workers
+
+    def test_failed_implementation_is_replaced_and_intent_completes(self):
+        catalog, workers = self._recoverable_system()
+        intent = {
+            "intent_id": "movie-004",
+            "objective": "Recover by replacing the broken implementation",
+            "required_outputs": ["final_movie"],
+            "acceptance_criteria": {
+                "qa_report": {"type": "object", "field_equals": {"status": "PASS"}}
+            },
+        }
+        result = execute_intent(intent, catalog, workers, max_replans=1)
+        self.assertEqual(result["status"], "ACCEPTED")
+        self.assertIn("final_movie", result["final_artifacts"])
+        recovery = result["recovery"]
+        self.assertEqual(recovery["revisions"], 2)
+        self.assertEqual(recovery["excluded_processes"], ["qa-flaky"])
+        self.assertEqual(
+            [a["run_status"] for a in recovery["attempts"]], ["FAILED", "ACCEPTED"]
+        )
+        # The published final movie consumed the SOLID QA verdict, not the broken one.
+        self.assertEqual(result["final_artifacts"]["final_movie"]["value"]["qa"]["status"], "PASS")
+        self.assertEqual(result["run"]["tasks"]["qa-solid"]["status"], "ACCEPTED")
+
+    def test_recovery_without_replan_budget_stays_failed(self):
+        catalog, workers = self._recoverable_system()
+        intent = {
+            "intent_id": "movie-005",
+            "objective": "One-shot execution must not adapt",
+            "required_outputs": ["final_movie"],
+            "acceptance_criteria": {
+                "qa_report": {"type": "object", "field_equals": {"status": "PASS"}}
+            },
+        }
+        result = execute_intent(intent, catalog, workers, max_replans=0)
+        self.assertEqual(result["status"], "FAILED")
+        self.assertEqual(result["final_artifacts"], {})
+        self.assertEqual(result["recovery"]["revisions"], 1)
+        self.assertEqual(result["recovery"]["excluded_processes"], [])
+
 
 if __name__ == "__main__":
     unittest.main()

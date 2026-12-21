@@ -32,6 +32,8 @@ jobs:
         run: python3 -m unittest -v test_one_run_real_media_v07
       - name: One-call Intent → верифицированный артефакт v0.8
         run: python3 -m unittest -v test_intent_runtime_v08
+      - name: Адаптер реального видеодвижка — fail-closed доказательства
+        run: python3 -m unittest -v test_real_video_runtime_v08
       - name: Тесты распределённого исполнения и визуального Witness v0.9
         run: python3 -m unittest -v test_distributed_v09
       - name: Неподвижная точка x* = T(x*)
