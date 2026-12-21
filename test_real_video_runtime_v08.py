@@ -1,22 +1,28 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+import hashlib
 import json
+import py_compile
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from media_adapters_v07 import BinaryArtifactStore
-from real_video_runtime_v08 import ProductionRejected, RealVideoEngineWorker
-
+from real_video_runtime_v08 import (
+    ProductionRejected, RealVideoEngineWorker, FinalMasterQAWorker,
+    RealVideoPackageWorker, build_real_video_manifest,
+)
 
 PASS = {
+    "status": "PASS",
     "checks": {
         "duration": {"ok": True},
-        "frames": {"ok_blank": True, "ok_flash": True},
+        "frames": {"sampled": 3, "ok_blank": True, "ok_flash": True},
         "audio_stream": True,
         "loudness": {"ok": True},
-    }
+    },
 }
 
 
@@ -24,14 +30,19 @@ def make_fixture(root: Path, report: dict):
     script = root / "scripts" / "fake_engine.py"
     script.parent.mkdir(parents=True)
     script.write_text(
-        "import json, pathlib, sys\n"
+        "import hashlib, json, pathlib, sys\n"
         "cfg=json.loads(pathlib.Path(sys.argv[1]).read_text())\n"
+        "stage=sys.argv[sys.argv.index('--stage')+1]\n"
+        "with open('stages.txt','a') as f: f.write(stage+'\\n')\n"
         "ep=cfg['episode_dir']\n"
         "rel=pathlib.Path('assets/release')/ep\n"
         "(rel/'qc').mkdir(parents=True, exist_ok=True)\n"
-        "(rel/'ep002_master_16x9_v1.mp4').write_bytes(b'fake-mp4')\n"
-        "(rel/'qc'/'ep002_master_16x9_v1_verify.json').write_text("
-        + repr(json.dumps(report)) + ")\n",
+        "master=rel/'ep002_master_16x9_v1.mp4'\n"
+        "master.write_bytes(b'fake-mp4')\n"
+        "report=json.loads(" + repr(json.dumps(report)) + ")\n"
+        "report['master_sha256']=hashlib.sha256(master.read_bytes()).hexdigest()\n"
+        "report['master_size_bytes']=master.stat().st_size\n"
+        "(rel/'qc'/'ep002_master_16x9_v1_verify.json').write_text(json.dumps(report))\n",
         encoding="utf-8",
     )
     config = root / "episodes" / "episode.json"
@@ -41,17 +52,19 @@ def make_fixture(root: Path, report: dict):
 
 
 class RealVideoRuntimeTests(unittest.TestCase):
-    def test_runs_existing_engine_and_publishes_master_and_verify_evidence(self):
+    def test_runs_existing_engine_stages_and_publishes_master_and_verify_evidence(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             script, config = make_fixture(root, PASS)
             store = BinaryArtifactStore(root / "binary")
             worker = RealVideoEngineWorker(script, root, store)
             result = worker({"config_path": str(config)})
-            self.assertEqual(result["production_status"], "PASS")
-            self.assertTrue(store.verify(result["master_video"]))
+            self.assertEqual((root / "stages.txt").read_text().splitlines(),
+                             ["art", "assemble", "verify"])
+            self.assertEqual(result["video"]["artifact_type"], "video/master")
+            self.assertTrue(store.verify(result["video"]))
             self.assertTrue(store.verify(result["production_verify"]))
-            self.assertEqual(result["master_video"]["artifact_type"], "video/master")
+            self.assertEqual(result["video"]["sha256"], hashlib.sha256(b"fake-mp4").hexdigest())
 
     def test_verify_failure_never_publishes_a_master(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -64,6 +77,90 @@ class RealVideoRuntimeTests(unittest.TestCase):
             with self.assertRaises(ProductionRejected):
                 worker({"config_path": str(config)})
             self.assertFalse((root / "binary").exists() and list((root / "binary").rglob("*.mp4")))
+
+    def test_verify_report_must_bind_exact_master_sha256(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            bad = json.loads(json.dumps(PASS))
+            bad["master_sha256"] = "0" * 64
+            script, config = make_fixture(root, bad)
+            store = BinaryArtifactStore(root / "binary")
+            with self.assertRaisesRegex(ProductionRejected, "SHA-256"):
+                RealVideoEngineWorker(script, root, store)({"config_path": str(config)})
+
+    def test_final_master_qa_checks_exact_artifact_hash_and_probe_result(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            store = BinaryArtifactStore(root / "binary")
+            master_path = root / "master.mp4"
+            master_path.write_bytes(b"verified-master")
+            video = store.put_file(master_path, artifact_type="video/master", producer="test")
+            report_path = root / "verify.json"
+            report_path.write_text(json.dumps({
+                "status": "PASS",
+                "master_sha256": video["sha256"],
+                "master_size_bytes": video["size_bytes"],
+            }), encoding="utf-8")
+            evidence = store.put_file(report_path, artifact_type="production/verify-report", producer="test")
+            worker = FinalMasterQAWorker(store)
+            with patch("real_video_runtime_v08.verify_media", return_value={"status": "PASS", "failures": []}):
+                result = worker({"video": video, "production_verify": evidence})
+            self.assertEqual(result["media_qa"]["status"], "PASS")
+            self.assertEqual(result["media_qa"]["artifact_id"], video["artifact_id"])
+
+    def test_final_master_qa_rejects_mismatched_engine_digest(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            store = BinaryArtifactStore(root / "binary")
+            master_path = root / "master.mp4"
+            master_path.write_bytes(b"verified-master")
+            video = store.put_file(master_path, artifact_type="video/master", producer="test")
+            report_path = root / "verify.json"
+            report_path.write_text(json.dumps({
+                "status": "PASS", "master_sha256": "0" * 64,
+                "master_size_bytes": video["size_bytes"],
+            }), encoding="utf-8")
+            evidence = store.put_file(report_path, artifact_type="production/verify-report", producer="test")
+            with patch("real_video_runtime_v08.verify_media", return_value={"status": "PASS", "failures": []}):
+                result = FinalMasterQAWorker(store)({"video": video, "production_verify": evidence})
+            self.assertEqual(result["media_qa"]["status"], "FAIL")
+
+    def test_package_worker_requires_independent_pass(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            script, config = make_fixture(root, PASS)
+            worker = RealVideoPackageWorker(script, root, config)
+            with self.assertRaisesRegex(ProductionRejected, "must be PASS"):
+                worker({"video": {}, "media_qa": {"status": "FAIL"}})
+
+    def test_manifest_declares_render_qa_and_package_as_one_dag(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            config = root / "episodes" / "episode.json"
+            config.parent.mkdir()
+            config.write_text(json.dumps({"episode_dir": "episode-001"}), encoding="utf-8")
+            manifest = build_real_video_manifest(
+                intent_id="one-episode", objective="Create a verified cartoon",
+                project_root=root, config_path=config, state_dir=root / "state",
+                release_dir=root / "release",
+            )
+            self.assertEqual(
+                [p["process_id"] for p in manifest["processes"]],
+                ["render_episode_master", "independent_final_master_qa", "package_verified_episode"],
+            )
+            self.assertEqual(
+                set(manifest["intent"]["required_approvals"]),
+                {"approved_screenplay", "production_authorization"},
+            )
+            self.assertEqual(
+                manifest["intent"]["acceptance_criteria"]["media_qa"]["field_equals"]["status"],
+                "PASS",
+            )
+
+    def test_engine_script_compiles_under_ci_python(self):
+        engine = Path(__file__).parent / "GENESIS/production/apo-chemu/scripts/real_video_engine.py"
+        with tempfile.TemporaryDirectory() as tmp:
+            py_compile.compile(str(engine), cfile=str(Path(tmp) / "engine.pyc"), doraise=True)
 
     def test_rejects_config_outside_approved_project_root(self):
         with tempfile.TemporaryDirectory() as tmp, tempfile.TemporaryDirectory() as outside:
