@@ -145,3 +145,37 @@ class ProcessRegistry:
 
 def default_core_path() -> Path:
     return Path(__file__).resolve().parent / "genesis" / "production" / "process_registry_core.json"
+
+
+GATE_DECISIONS = frozenset({"APPROVED", "REJECTED", "NEEDS_REVISION"})
+
+
+def make_gate_decision(
+    gate_id: str,
+    decision: str,
+    *,
+    evidence_hashes: dict[str, str] | None = None,
+    notes: str = "",
+    decided_by: str = "runtime",
+) -> dict[str, Any]:
+    """Build a gate decision record (formal approval artifact)."""
+    if decision not in GATE_DECISIONS:
+        raise RegistryError(f"invalid gate decision: {decision}")
+    return {
+        "kind": "gate.decision",
+        "gate_id": str(gate_id),
+        "decision": decision,
+        "evidence_hashes": dict(evidence_hashes or {}),
+        "notes": str(notes),
+        "decided_by": str(decided_by),
+    }
+
+
+def assert_evidence_present(decision: dict[str, Any], required_keys: list[str]) -> None:
+    """Fail-closed: APPROVED requires listed evidence artifact hashes."""
+    if decision.get("decision") != "APPROVED":
+        return
+    hashes = decision.get("evidence_hashes") or {}
+    missing = [k for k in required_keys if k not in hashes or not hashes[k]]
+    if missing:
+        raise RegistryError(f"APPROVED requires evidence hashes for: {', '.join(missing)}")
