@@ -1,1 +1,1 @@
-PLACEHOLDER
+"""CORE process registry: hierarchical IDs + gate contracts for Intent plans.\n\nBridge from the 1585 coverage catalog to executable plans.\nFlat 1..1585 numbers are not primary keys.\n"""\nfrom __future__ import annotations\n\nfrom dataclasses import dataclass\nfrom pathlib import Path\nfrom typing import Any\nimport json\n\n\nclass RegistryError(ValueError):\n    pass\n
