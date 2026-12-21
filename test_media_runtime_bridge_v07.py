@@ -213,9 +213,11 @@ class MediaRuntimeBridgeTests(unittest.TestCase):
                 item["value"] for item in run["artifacts"]["artifacts"]
                 if item["name"] == "video"
             )
-            self.assertEqual(video["inputs"], {
-                "image": run["artifacts"]["latest"]["image"]
-            })
+            image = next(
+                item["value"] for item in run["artifacts"]["artifacts"]
+                if item["name"] == "image"
+            )
+            self.assertEqual(video["inputs"], {"image": image["artifact_id"]})
             self.assertEqual(report["artifact_id"], video["artifact_id"])
 
 
