@@ -95,6 +95,11 @@ class ValidationTests(unittest.TestCase):
         a = asset(); a["provenance"]["created_at_utc"] = "yesterday"
         with self.assertRaises(ValueError): ac.validate_asset(a)
 
+    def test_impossible_provenance_calendar_date_rejected(self):
+        a = asset(); a["provenance"]["created_at_utc"] = "2026-99-99T25:61:61Z"
+        with self.assertRaisesRegex(ValueError, "invalid calendar date/time"):
+            ac.validate_asset(a)
+
 
 class AcceptanceStateTests(unittest.TestCase):
     def test_waived_requires_documented_waiver(self):
