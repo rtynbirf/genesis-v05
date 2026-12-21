@@ -130,6 +130,7 @@ def _load_module(item_id: int, items_dir: Path):
     if spec is None or spec.loader is None:
         raise ImportError(f"{item_id}: невозможно загрузить {path}")
     module = importlib.util.module_from_spec(spec)
+    sys.modules[module_name] = module
     spec.loader.exec_module(module)
     function = getattr(module, function_name, None)
     if not callable(function):
