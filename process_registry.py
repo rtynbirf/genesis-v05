@@ -116,24 +116,40 @@ class ProcessRegistry:
         tasks = []
         for pid in process_ids:
             proc = self.processes[pid]
-            tasks.append(
-                {
-                    "task_id": pid,
-                    "capability": "core.emit",
-                    "depends_on": list(proc.depends_on),
-                    "inputs": {
-                        "value": {
-                            "process_id": pid,
-                            "stage": proc.stage,
-                            "name": proc.name,
-                            "outputs": list(proc.outputs),
-                            "gate": proc.gate,
-                            "status": "PLACEHOLDER",
-                        }
-                    },
-                    "acceptance": {"type": "object", "required_keys": ["process_id", "outputs"]},
-                }
-            )
+            if pid == "DEV.charter":
+                tasks.append(
+                    {
+                        "task_id": pid,
+                        "capability": "core.charter",
+                        "depends_on": list(proc.depends_on),
+                        "inputs": {
+                            "title": "CORE charter",
+                            "objective": "executable CORE plan",
+                            "audience": "internal",
+                            "format": "pipeline",
+                        },
+                        "acceptance": {"type": "object", "required_keys": ["kind", "title"]},
+                    }
+                )
+            else:
+                tasks.append(
+                    {
+                        "task_id": pid,
+                        "capability": "core.emit",
+                        "depends_on": list(proc.depends_on),
+                        "inputs": {
+                            "value": {
+                                "process_id": pid,
+                                "stage": proc.stage,
+                                "name": proc.name,
+                                "outputs": list(proc.outputs),
+                                "gate": proc.gate,
+                                "status": "PLACEHOLDER",
+                            }
+                        },
+                        "acceptance": {"type": "object", "required_keys": ["process_id", "outputs"]},
+                    }
+                )
         return {
             "schema": "genesis.intent.v1",
             "intent_id": intent_id,
