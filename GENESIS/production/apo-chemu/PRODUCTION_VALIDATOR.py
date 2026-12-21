@@ -179,7 +179,7 @@ for f in ("episodes/apo-chemu-001.json", "episodes/apo-chemu-002.json", "episode
 add("V10 JSON-реестры эпизодов", "FAIL" if json_err else "PASS",
     "; ".join(json_err) if json_err else f"{len(json_ok)}/3 парсятся")
 
-# V11 — сверка дорожной карты с фактическими статусами pipeline (3 эпизода × 8 ворот)
+# V11 — сверка дорожной карты с фактическими статусами pipeline (эпизоды × 8 ворот, число эпизодов из данных)
 try:
     pipeline = json.loads(read(BASE / "PRODUCTION_PIPELINE.json"))
     products = pipeline.get("products", {})
@@ -197,11 +197,12 @@ try:
                 gate_bad.append(f"{pid}/{gate}={status!r}")
     pct = (100.0 * gate_pass / gate_total) if gate_total else 0.0
     roadmap = read(BASE / "ROADMAP_v1.1.md")
-    pct_match = re.search(r"([0-9]+(?:[.,][0-9]+)?)% gate coverage", roadmap)
-    count_match = re.search(r"Машиночитаемая запись[^\\n]*?([0-9]+)/([0-9]+) PASS", roadmap)
-    declared_pct = float(pct_match.group(1).replace(",", ".")) if pct_match else None
-    declared_counts = (int(count_match.group(1)), int(count_match.group(2))) if count_match else None
-    ok = (len(products) == 3 and gate_total == 24 and not gate_bad
+    # Дорожная карта — журнал: актуальна последняя ревизия, старые строки не переписываются.
+    pct_all = re.findall(r"([0-9]+(?:[.,][0-9]+)?)% gate coverage", roadmap)
+    count_all = re.findall(r"Машиночитаемая запись[^\\n]*?([0-9]+)/([0-9]+) PASS", roadmap)
+    declared_pct = float(pct_all[-1].replace(",", ".")) if pct_all else None
+    declared_counts = (int(count_all[-1][0]), int(count_all[-1][1])) if count_all else None
+    ok = (len(products) >= 1 and gate_total == 8 * len(products) and not gate_bad
           and declared_pct is not None and abs(declared_pct - pct) < 0.01
           and declared_counts == (gate_pass, gate_total)
           and pipeline.get("progress_snapshot", {}).get("passed") == gate_pass

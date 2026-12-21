@@ -57,8 +57,10 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from production_guard import ensure_production_active, requires_active  # noqa: E402
+
 APO = Path(__file__).resolve().parent.parent          # GENESIS/production/apo-chemu
-from production_guard import ensure_production_active
 FONT_BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 FONT_BOOK = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 
@@ -188,6 +190,7 @@ def ffprobe_json(path: Path) -> dict:
 
 # ================================================================ СТАДИЯ ART (ключевые кадры по канону)
 
+@requires_active
 def stage_art(cfg: dict, force: bool = False) -> Path:
     art_dir = APO / "assets/video" / cfg["episode_dir"] / "art"
     art_dir.mkdir(parents=True, exist_ok=True)
@@ -224,6 +227,7 @@ def stage_art(cfg: dict, force: bool = False) -> Path:
 
 # ================================================================ СТАДИЯ MIX (только утверждённые G4-фонограммы)
 
+@requires_active
 def stage_mix(cfg: dict, mode: str) -> Path:
     total = int(round(cfg["duration_s"] * SR))
     tracks = {k: np.zeros(total, dtype=np.float32) for k in ("dialogue", "effects", "music")}
@@ -286,6 +290,7 @@ def _chip_img(text: str, fs: int = 34) -> Image.Image:
     return im
 
 
+@requires_active
 def stage_overlays(cfg: dict, art_dir: Path, mode: str) -> Path:
     """Чипы «МОДЕЛЬ» (W4) + тег аниматика. Чипы — в зоне 9:16 (W2)."""
     ov_dir = art_dir / "overlays"
@@ -385,6 +390,7 @@ def _over(seg: Path, png: Path, x: int, y: int, tag: str) -> None:
     tmp.rename(seg)
 
 
+@requires_active
 def stage_assemble(cfg: dict, mode: str) -> Path:
     art_dir = APO / "assets/video" / cfg["episode_dir"] / "art"
     ov_dir = stage_overlays(cfg, art_dir, mode)
@@ -461,6 +467,7 @@ def srt_ts(t: float) -> str:
     return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
 
 
+@requires_active
 def stage_package(cfg: dict) -> dict:
     rel = APO / "assets/release" / cfg["episode_dir"]
     sub = APO / "assets/subtitles" / cfg["episode_dir"]
@@ -496,6 +503,7 @@ def stage_package(cfg: dict) -> dict:
 
 # ================================================================ СТАДИЯ VERIFY (только реальные проверки)
 
+@requires_active
 def stage_verify(cfg: dict, mode: str) -> dict:
     qc_dir = APO / "assets/release" / cfg["episode_dir"] / "qc"
     qc_dir.mkdir(parents=True, exist_ok=True)
@@ -568,7 +576,7 @@ def main() -> None:
     try:
         ensure_production_active(APO / "PRODUCTION_PIPELINE.json")
     except RuntimeError as exc:
-        ap.exit(3, f"[engine] BLOCKED: {exc}\\n")
+        ap.exit(3, f"[engine] BLOCKED: {exc}\n")
     cfg = json.loads(a.config.read_text(encoding="utf-8"))
     if a.stage in ("art", "all"):
         stage_art(cfg, a.force)

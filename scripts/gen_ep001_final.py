@@ -27,12 +27,16 @@ import json
 import math
 import os
 import subprocess
+import sys
 import time
 import wave
 from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "GENESIS" / "production" / "apo-chemu" / "scripts"))
+from production_guard import ensure_production_active  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
@@ -1181,6 +1185,10 @@ def main():
     ap.add_argument("--to", dest="to_f", default=None)
     ap.add_argument("--out", default=None)
     args = ap.parse_args()
+    try:
+        ensure_production_active()
+    except RuntimeError as exc:
+        ap.exit(3, f"[gen_ep001_final] BLOCKED: {exc}\n")
     if args.preview:
         dubs = build_mix()
         os.makedirs("/tmp/preview", exist_ok=True)

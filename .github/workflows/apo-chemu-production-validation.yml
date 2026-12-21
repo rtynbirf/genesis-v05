@@ -25,6 +25,8 @@ jobs:
           python-version: '3.12'
       - name: Validate production artifacts and roadmap metrics
         run: python3 GENESIS/production/apo-chemu/PRODUCTION_VALIDATOR.py
+      - name: Accounting and pause consistency (genesis_ctl)
+        run: python3 GENESIS/production/apo-chemu/scripts/genesis_ctl.py check
       - name: Validate gate evidence without requiring release completion
         shell: bash
         run: |
