@@ -15,8 +15,8 @@ class Tests(unittest.TestCase):
  def test_deterministic_hash(self):self.assertEqual(M.compile_rights_register(brief())["rights_register_sha256"],M.compile_rights_register(brief())["rights_register_sha256"])
  def test_no_assets_needs_input(self):self.assertIn("assets_missing",M.compile_rights_register(brief(assets=[]))["gaps"])
  def test_review_gate(self):self.assertIn("review_not_completed",M.compile_rights_register(brief(review_completed=False))["gaps"])
- def test_unknown_rights_needs_input(self):self.assertIn("rights_unresolved",M.compile_rights_register(brief(assets=[asset(rights_basis="unknown")]))["gaps"])
- def test_pending_permission_needs_input(self):self.assertIn("rights_unresolved",M.compile_rights_register(brief(assets=[asset(rights_basis="permission_pending")]))["gaps"])
+ def test_unknown_rights_needs_input(self):self.assertIn("rights_unresolved",M.compile_rights_register(brief(assets=[asset(rights_basis="unknown",commercial_use_allowed=False)]))["gaps"])
+ def test_pending_permission_needs_input(self):self.assertIn("rights_unresolved",M.compile_rights_register(brief(assets=[asset(rights_basis="permission_pending",commercial_use_allowed=False)]))["gaps"])
  def test_missing_evidence_needs_input(self):self.assertTrue(any(x.endswith(":evidence_missing") for x in M.compile_rights_register(brief(assets=[asset(evidence_type="none",evidence_uri=None,evidence_sha256=None)]))["gaps"]))
  def test_missing_permitted_use_needs_input(self):self.assertTrue(any(x.endswith(":permitted_uses_missing") for x in M.compile_rights_register(brief(assets=[asset(permitted_uses=[])]))["gaps"]))
  def test_duplicate_asset_rejected(self):
