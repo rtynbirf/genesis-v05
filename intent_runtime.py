@@ -557,11 +557,14 @@ def builtin_handlers() -> dict[str, Handler]:
             raise ContractError("emit_blob bytes must be bytes-like")
         return {BLOB_MARKER: bytes(data), "meta": {"label": inputs.get("label", "blob"), "size": len(data)}}
 
+    from gate_capability import gate_decide
+
     return {
         "core.emit": emit,
         "core.merge": merge,
         "core.manifest": format_manifest,
         "core.emit_blob": emit_blob,
+        "core.gate_decide": gate_decide,
     }
 
 
