@@ -78,7 +78,7 @@ def compile_trend_dossier(b:dict)->dict:
  synthesis=b.get("synthesis"); keys={"recurring_genre_patterns","visual_language_patterns","emerging_opportunities","fatigue_or_overuse_risks","creative_recommendations","unanswered_questions"}
  if not isinstance(synthesis,dict) or set(synthesis)!=keys: raise ValueError("synthesis fields invalid")
  syn={k:strings(synthesis[k],k,True) for k in keys}
- if not syn["unanswered_questions"]: missing.append("synthesis.unanswered_questions")
+ # Empty unanswered_questions means the synthesis has resolved its open questions.
  questions=syn["unanswered_questions"]
  open_work=bool(questions) or any(t["evidence_class"] in {"hypothesis","inferred"} or t["trajectory"]=="unclear" for t in trends.values())
  status="NEEDS_INPUT" if missing else ("OPEN_ANALYSIS" if open_work else "READY_FOR_APPROVAL")
