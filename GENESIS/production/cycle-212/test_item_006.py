@@ -27,5 +27,13 @@ class DistributionTests(unittest.TestCase):
   b={"distribution":{**BASE["distribution"],"decision":{"status":"APPROVED","approved_by":"producer","approved_at":"2026-12-19T00:00:00Z"}}}
   self.assertEqual(M.classify(b).status,"LOCKED")
  def test_playback_platform_is_distinct(self):
-  self.assertIn("платформ",M.classify(BASE).item_id.lower()+M.classify(BASE).required_followups.__str__() if False else "GEN-PROD-005 is a separate dependency")
+  self.assertIn("GEN-PROD-005",M.classify(BASE).distinction_from_viewing_platform)
+
+ def test_approval_rejects_malformed_timestamp(self):
+  b={"distribution":{**BASE["distribution"],"decision":{"status":"APPROVED","approved_by":"producer","approved_at":"not-a-date"}}}
+  self.assertEqual(M.classify(b).status,"NEEDS_REVIEW")
+  self.assertIsNone(M.classify(b).decision)
+ def test_approval_rejects_timezone_naive_timestamp(self):
+  b={"distribution":{**BASE["distribution"],"decision":{"status":"APPROVED","approved_by":"producer","approved_at":"2026-12-19T00:00:00"}}}
+  self.assertEqual(M.classify(b).status,"NEEDS_REVIEW")
 if __name__=="__main__":unittest.main()
