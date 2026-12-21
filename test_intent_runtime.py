@@ -1,5 +1,6 @@
 import json
 import tempfile
+import time as _time
 import unittest
 from pathlib import Path
 
@@ -195,6 +196,49 @@ class RuntimeTests(unittest.TestCase):
         self.assertEqual(set(seen), {"A", "B"})
         self.assertTrue(any(e["kind"] == "WAVE_STARTED" for e in run.events))
         self.assertTrue(any(e["kind"] == "WAVE_FINISHED" for e in run.events))
+
+    def test_unsupported_schema_is_rejected(self):
+        payload = intent([{"task_id": "a", "capability": "core.emit", "inputs": {"value": 1}}])
+        payload["schema"] = "genesis.intent.v999"
+        with self.assertRaisesRegex(ContractError, "unsupported intent schema"):
+            self.runtime.from_intent(payload)
+
+    def test_task_timeout_fails_closed(self):
+        def slow(inputs, _parents):
+            _time.sleep(2.0)
+            return inputs.get("value")
+
+        handlers = builtin_handlers()
+        handlers["test.slow"] = slow
+        runtime = IntentRuntime(handlers)
+        run = runtime.execute(
+            runtime.from_intent(
+                intent(
+                    [
+                        {
+                            "task_id": "a",
+                            "capability": "test.slow",
+                            "inputs": {"value": "x"},
+                            "timeout_s": 0.05,
+                        }
+                    ]
+                )
+            )
+        )
+        self.assertEqual(run.tasks["a"].status, "FAILED")
+        self.assertIn("timeout", run.tasks["a"].error or "")
+        self.assertEqual(run.verdict, "PARTIAL")
+
+    def test_duration_ms_recorded_on_success(self):
+        run = self.runtime.execute(
+            self.runtime.from_intent(
+                intent([{"task_id": "a", "capability": "core.emit", "inputs": {"value": "fast"}}])
+            )
+        )
+        accepted = [e for e in run.events if e["kind"] == "TASK_ACCEPTED"]
+        self.assertTrue(accepted)
+        self.assertIn("duration_ms", accepted[0])
+        self.assertIsInstance(accepted[0]["duration_ms"], int)
 
 
 class ResumeTests(unittest.TestCase):
