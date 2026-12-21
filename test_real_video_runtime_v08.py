@@ -12,7 +12,7 @@ from unittest.mock import patch
 from media_adapters_v07 import BinaryArtifactStore
 from real_video_runtime_v08 import (
     ProductionRejected, RealVideoEngineWorker, FinalMasterQAWorker,
-    RealVideoPackageWorker, build_real_video_manifest,
+    RealVideoPackageWorker, build_real_video_manifest, run_real_video_production,
 )
 
 PASS = {
@@ -216,6 +216,31 @@ class RealVideoRuntimeTests(unittest.TestCase):
         passed, failures = RealVideoEngineWorker._verify_pass(no_loudness)
         self.assertFalse(passed)
         self.assertIn("loudness check did not PASS", failures)
+
+    def test_missing_approvals_write_blocked_run_manifest_without_rendering(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            script, config = make_fixture(root, PASS)
+            result = run_real_video_production(
+                intent_id="approval-gated-run",
+                objective="Create one verified cartoon",
+                script_path=script,
+                project_root=root,
+                config_path=config,
+                state_dir=root / "state",
+                release_dir=root / "release",
+                approval_evidence=(),
+            )
+            self.assertEqual(result["status"], "BLOCKED")
+            manifest_path = Path(result["run_manifest_path"])
+            self.assertTrue(manifest_path.is_file())
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            self.assertEqual(manifest["verdict"], "BLOCKED")
+            self.assertEqual(
+                set(manifest["deterministic"]["required_approvals"]),
+                {"approved_screenplay", "production_authorization"},
+            )
+            self.assertFalse((root / "stages.txt").exists())
 
     def test_engine_script_compiles_under_ci_python(self):
         engine = Path(__file__).parent / "GENESIS/production/apo-chemu/scripts/real_video_engine.py"
