@@ -314,7 +314,8 @@
         "GEN-PROD-001..013 decisions"
       ],
       "outputs": [
-        "Technical Profile"
+        "Validated Technical Profile",
+        "Missing-field and approval evidence"
       ],
       "depends_on": [
         "GEN-PROD-001",
@@ -331,7 +332,8 @@
         "GEN-PROD-012",
         "GEN-PROD-013"
       ],
-      "next_item": 15
+      "next_item": 15,
+      "algorithm_version": "1.1.0"
     },
     "15": {
       "item_id": "GEN-PROD-015",
