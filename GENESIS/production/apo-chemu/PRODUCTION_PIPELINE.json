@@ -1,7 +1,7 @@
 {
   "schema": "genesis-production-pipeline",
   "version": "1.9",
-  "updated": "2026-12-20",
+  "updated": "2026-12-21",
   "channel": "А ПОЧЕМУ?",
   "tz": "PRODUCTION_TZ_ADDENDUM_v1_1.md",
   "roadmap": "ROADMAP_v1.1.md",
