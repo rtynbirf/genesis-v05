@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import importlib.util
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -48,6 +49,33 @@ class Stage01RunnerTests(unittest.TestCase):
     def test_topological_order_rejects_duplicate_edges(self):
         with self.assertRaisesRegex(ValueError, "повторная"):
             runner.topological_order({1: [], 2: [1, 1]})
+
+
+    def test_executes_real_item_and_writes_hashed_artifact(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            inputs = root / "inputs"
+            outputs = root / "outputs"
+            inputs.mkdir()
+            (inputs / "001.json").write_text(json.dumps({
+                "brief": {
+                    "work_type": "EDUCATIONAL_VIDEO",
+                    "production_medium": "ANIMATION_2D",
+                    "distribution": ["YOUTUBE"],
+                    "duration_minutes": 5
+                },
+                "depends_on": []
+            }), encoding="utf-8")
+            report = runner.execute_stage(
+                runner.DEFAULT_SOURCE, inputs, outputs, MODULE_PATH.parent, [1]
+            )
+            self.assertEqual(report["execution_order"], [1])
+            artifact_path = outputs / "GEN-PROD-001.json"
+            artifact = json.loads(artifact_path.read_text(encoding="utf-8"))
+            self.assertEqual(artifact["execution_status"], "EXECUTED_NOT_ACCEPTED")
+            self.assertEqual(artifact["result"]["status"], "READY_FOR_APPROVAL")
+            self.assertEqual(len(artifact["result_sha256"]), 64)
+            self.assertEqual(report["accepted_count"], 0)
 
 
 if __name__ == "__main__":
