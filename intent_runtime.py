@@ -632,6 +632,7 @@ def builtin_handlers() -> dict[str, Handler]:
 
     from gate_capability import gate_decide
     from previs_capability import storyboard, animatic
+    from previs_qc import previs_qc
     from qc_capability import master_package, qc_report
 
     return {
@@ -644,6 +645,7 @@ def builtin_handlers() -> dict[str, Handler]:
         "core.story": story,
         "core.storyboard": storyboard,
         "core.animatic": animatic,
+        "core.previs_qc": previs_qc,
         "core.master": master_package,
         "core.qc_report": qc_report,
     }
@@ -668,14 +670,19 @@ if __name__ == "__main__":
 
     parser = argparse.ArgumentParser(description="GENESIS bounded Intent -> Artifact runtime")
     parser.add_argument("intent", help="path to intent JSON")
-    parser.add_argument("--out", default="genesis-run.json")
-    parser.add_argument("--artifacts", default=".genesis-artifacts")
-    parser.add_argument("--journal", default=".genesis-artifacts/journal.jsonl")
+    parser.add_argument("--out", default="genesis-run.json", help="execution report path")
+    parser.add_argument("--artifacts", default=".genesis-artifacts", help="immutable artifact directory")
+    parser.add_argument("--journal", default=".genesis-artifacts/journal.jsonl", help="append-only journal path")
     args = parser.parse_args()
     result = run_file(args.intent, args.out, args.artifacts, args.journal)
     print(
         json.dumps(
-            {"intent_id": result["intent_id"], "verdict": result["verdict"], "tasks": result["tasks"], "report": args.out},
+            {
+                "intent_id": result["intent_id"],
+                "verdict": result["verdict"],
+                "tasks": result["tasks"],
+                "report": args.out,
+            },
             ensure_ascii=False,
             indent=2,
         )
