@@ -48,3 +48,6 @@ jobs:
         with:
           name: genesis-v05-runs
           path: "*_run.json"
+
+      - name: Тесты binary media adapters v0.7
+        run: python3 -m unittest -v test_media_adapters_v07
