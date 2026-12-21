@@ -55,7 +55,7 @@ class MediaRuntimeBridgeTests(unittest.TestCase):
                     sys.executable, "-c",
                     "from pathlib import Path; import sys; "
                     "Path(sys.argv[1]).write_bytes(Path(sys.argv[2]).read_bytes()+b'-animated')",
-                    "{output}", "{input_image}",
+                    "{output}", "{input}",
                 ],
                 store, output_name="video", artifact_type="video",
                 producer="fake-video-provider",
