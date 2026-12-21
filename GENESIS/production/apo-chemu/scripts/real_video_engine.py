@@ -413,7 +413,7 @@ def stage_assemble(cfg: dict, mode: str) -> Path:
                       "-map", "[v]", "-an", "-c:v", "libx264", "-preset", "medium",
                       "-crf", "20", "-pix_fmt", "yuv420p", str(seg)), f"segment {s['name']}")
             if s["chip"]:  # чип поверх, постоянный, в зоне 9:16 (W4/W2)
-                _over(seg, ov_dir / f"{s["chip"]}.png", 660, 985, f"chip{i}")
+                _over(seg, ov_dir / f"{s['chip']}.png", 660, 985, f"chip{i}")
             if mode == "animatic":
                 _over(seg, ov_dir / "_animatic_tag.png", 1556, 34, f"tag{i}")
             print(f"[assemble] сегмент {i:02d} {s['name']}: {raw:.2f}s (encoded)")
@@ -465,6 +465,23 @@ def stage_package(cfg: dict) -> dict:
     sub = APO / "assets/subtitles" / cfg["episode_dir"]
     sub.mkdir(parents=True, exist_ok=True)
     master = rel / "ep002_master_16x9_v1.mp4"
+    verify_path = rel / "qc" / "ep002_master_16x9_v1_verify.json"
+    if not verify_path.is_file():
+        raise RuntimeError("package blocked: final master has no VERIFY evidence")
+    verify_report = json.loads(verify_path.read_text(encoding="utf-8"))
+    if (not master.is_file()
+            or verify_report.get("status") != "PASS"
+            or verify_report.get("master_sha256") != sha256(master)
+            or verify_report.get("master_size_bytes") != master.stat().st_size):
+        raise RuntimeError("package blocked: final master is not the exact verified PASS artifact")
+    independent_qa_path = rel / "qc" / "runtime_final_master_qa.json"
+    if not independent_qa_path.is_file():
+        raise RuntimeError("package blocked: independent Runtime final-master QA evidence is missing")
+    independent_qa = json.loads(independent_qa_path.read_text(encoding="utf-8"))
+    if (independent_qa.get("status") != "PASS"
+            or independent_qa.get("sha256") != sha256(master)
+            or independent_qa.get("size_bytes") != master.stat().st_size):
+        raise RuntimeError("package blocked: independent QA does not bind to the exact master bytes")
     made: dict[str, Path] = {}
 
     lines = []
@@ -548,12 +565,27 @@ def stage_verify(cfg: dict, mode: str) -> dict:
         ok_l = -21.0 <= float(j.get("input_i", -99.0)) <= -13.0
         report["checks"]["loudness"] = {"input_i": j.get("input_i"), "input_tp": j.get("input_tp"),
                                         "ok": ok_l}
-    except Exception:
-        report["checks"]["loudness"] = {"note": "loudnorm parse fail", "ok": True}
+    except Exception as exc:
+        report["checks"]["loudness"] = {
+            "note": "loudnorm parse fail", "ok": False,
+            "status": "UNKNOWN", "error": f"{type(exc).__name__}: {exc}",
+        }
 
+    # Bind the verdict to the exact master bytes, not merely its pathname.
+    report["master_sha256"] = sha256(vid)
+    report["master_size_bytes"] = vid.stat().st_size
+    required_checks = (
+        report["checks"].get("duration", {}).get("ok") is True
+        and report["checks"].get("frames", {}).get("sampled", 0) > 0
+        and report["checks"].get("frames", {}).get("ok_blank") is True
+        and report["checks"].get("frames", {}).get("ok_flash") is True
+        and report["checks"].get("audio_stream") is True
+        and report["checks"].get("loudness", {}).get("ok") is True
+    )
+    report["status"] = "PASS" if required_checks else "FAIL"
     qc_out = qc_dir / f"{vid.stem}_verify.json"
     qc_out.write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"[verify] {json.dumps(report['checks'], ensure_ascii=False, indent=1)}")
+    print(f"[verify] status={report['status']} {json.dumps(report['checks'], ensure_ascii=False, indent=1)}")
     return report
 
 
@@ -571,10 +603,14 @@ def main() -> None:
         stage_assemble(cfg, a.mode)   # mix вызывается внутри assemble
     elif a.stage == "mix":
         stage_mix(cfg, a.mode)
-    if a.stage in ("package", "all") and a.mode == "master":
-        stage_package(cfg)
     if a.stage in ("verify", "all"):
-        stage_verify(cfg, a.mode)
+        verification = stage_verify(cfg, a.mode)
+        if verification.get("status") != "PASS":
+            sys.exit("[engine] FAIL: VERIFY did not produce PASS; packaging is blocked")
+    if a.stage == "package" and a.mode == "master":
+        stage_package(cfg)
+    elif a.stage == "all" and a.mode == "master":
+        stage_package(cfg)
 
 
 if __name__ == "__main__":
