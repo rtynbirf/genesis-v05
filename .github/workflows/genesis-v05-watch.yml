@@ -30,6 +30,8 @@ jobs:
         run: python3 -m unittest -v test_final_artifact_gate_v07
       - name: GENESIS One Run на реальном ffmpeg
         run: python3 -m unittest -v test_one_run_real_media_v07
+      - name: Production engine Runtime adapter и Final Master QA
+        run: python3 -m unittest -v test_real_video_runtime_v08
       - name: Неподвижная точка x* = T(x*)
         run: python3 lattice.py fixed_point_run.json
       - name: Operator Genesis на реальных находках флота
