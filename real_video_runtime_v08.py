@@ -130,10 +130,16 @@ class RealVideoEngineWorker:
         for stage in ("art", "assemble", "verify"):
             self._run_stage(config_path, stage)
 
+        episode_no = config.get("episode_no", 2)
+        if not isinstance(episode_no, int) or isinstance(episode_no, bool) or episode_no < 1:
+            raise ValueError("episode_no must be a positive integer")
+        master_name = config.get("master_filename", f"ep{episode_no:03d}_master_16x9_v1.mp4")
+        if not isinstance(master_name, str) or Path(master_name).name != master_name or not master_name.endswith(".mp4"):
+            raise ValueError("master_filename must be a safe .mp4 filename")
         release_dir = self.project_root / "assets" / "release" / episode_dir
-        master = self._inside(release_dir / "ep002_master_16x9_v1.mp4", "master output")
+        master = self._inside(release_dir / master_name, "master output")
         qc_report = self._inside(
-            release_dir / "qc" / "ep002_master_16x9_v1_verify.json", "VERIFY report"
+            release_dir / "qc" / f"{Path(master_name).stem}_verify.json", "VERIFY report"
         )
         if not master.is_file() or master.stat().st_size == 0:
             raise RuntimeError("production engine did not create a non-empty master video")
@@ -239,7 +245,13 @@ class RealVideoPackageWorker:
         video_path = Path(self.project_root / "assets/release")
         config = json.loads(self.config_path.read_text(encoding="utf-8"))
         episode_dir = config["episode_dir"]
-        master = video_path / episode_dir / "ep002_master_16x9_v1.mp4"
+        episode_no = config.get("episode_no", 2)
+        if not isinstance(episode_no, int) or isinstance(episode_no, bool) or episode_no < 1:
+            raise ValueError("episode_no must be a positive integer")
+        master_name = config.get("master_filename", f"ep{episode_no:03d}_master_16x9_v1.mp4")
+        if not isinstance(master_name, str) or Path(master_name).name != master_name or not master_name.endswith(".mp4"):
+            raise ValueError("master_filename must be a safe .mp4 filename")
+        master = video_path / episode_dir / master_name
         before = _sha256(master)
         if (before != qa.get("sha256") or before != video.get("sha256")
                 or qa.get("artifact_id") != video.get("artifact_id")
