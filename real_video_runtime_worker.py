@@ -278,3 +278,24 @@ def register_real_video_processes(catalog: ProcessCatalog) -> dict[str, str]:
         "independent_final_master_qa": "media.qa.final_master",
         "package_verified_video": "media.video.package",
     }
+
+
+
+def register_real_video_runtime(
+    catalog: ProcessCatalog,
+    registry,
+    store: BinaryArtifactStore,
+    *,
+    engine_script: str | Path,
+    episode_config: str | Path,
+    python_executable: str = sys.executable,
+    ffprobe: str = "ffprobe",
+) -> dict[str, dict[str, str]]:
+    """One-call registration of workers and their process ontology."""
+    workers = register_real_video_workers(
+        registry, store, engine_script=engine_script,
+        episode_config=episode_config, python_executable=python_executable,
+        ffprobe=ffprobe,
+    )
+    processes = register_real_video_processes(catalog)
+    return {"workers": workers, "processes": processes}
