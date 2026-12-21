@@ -94,3 +94,26 @@ INV_LEDGER.jsonl, .github/dependabot.yml (github-actions only — stdlib-only),
   `genesis-v05-watch` run `50676297404` SUCCESS; `А ПОЧЕМУ? — agent PR gate`
   run `50676303285` SUCCESS. Runtime suite: 11/11 PASS, включая restart/resume,
   tamper rejection и provenance tampering.
+
+## Волна 2026-12-21 · durable runtime + binary media bridge v0.6/v0.7
+- PR #242 MERGED (2e929a9461debf585ece0b73f21826cf81145c21): structured intent planning,
+  durable content-addressed JSON registry, provenance/lineage validation, append-only
+  execution journal and restart/resume. Existing v0.5 engine remains unchanged.
+- PR #243 MERGED (f27efb4055c1d16188aba70fe31a1ddc96ebb11c): binary content-addressed
+  media store, configured command adapters for T2I/TTS/video and ffprobe structural QA.
+- PR #247 MERGED (c9424132490eae79f8b0128e019b043a6f4a5fdf): binary descriptor resolution
+  in downstream workers, default/named input placeholders, binary parent lineage and a
+  separate media.qa.structural capability.
+- End-to-end test executes GENESIS runtime DAG image → video → independent ffprobe QA;
+  all three tasks ACCEPTED and QA PASS using deterministic fixture workers.
+- Exact PR-head CI at e05ba45bd71ec9b378533535ceeb9b4a358cf26f:
+  genesis-v05-watch run 50755382947 SUCCESS; selftest run 50755391810 SUCCESS.
+  Suites: v0.5 31/31; operation-space 5/5; planner 11/11; runtime 14/14;
+  combined media suites 13/13. Post-merge main HEAD
+  c9424132490eae79f8b0128e019b043a6f4a5fdf: genesis run 50755601483 SUCCESS;
+  pentad run 50755601563 SUCCESS.
+- No production pipeline status, episode assets, release records or human sign-offs were
+  changed. Structural ffprobe QA is not aesthetic review. Real production provider
+  availability/credentials are not claimed; CI uses fixtures.
+- Remaining engineering gap: adapter for existing real_video_engine.py, distributed
+  queues/leases/shared-store locking, independent visual QA and release adapters.
