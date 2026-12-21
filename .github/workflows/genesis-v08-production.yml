@@ -20,5 +20,5 @@ jobs:
         run: |
           ffmpeg -version | head -1
           ffprobe -version | head -1
-      - name: Тесты production runtime v0.8 (реальный ffmpeg: кадр → аниматик → звук → мастер → QA → релиз)
+      - name: "Тесты production runtime v0.8 — реальный ffmpeg (кадр, аниматик, звук, мастер, QA, релиз)"
         run: python3 -m unittest -v test_production_runtime_v08
