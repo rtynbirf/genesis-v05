@@ -114,12 +114,16 @@ def sha256(path: Path) -> str:
     return h.hexdigest()
 
 
-def master_filename(cfg: dict) -> str:
-    """Derive the master name from the episode contract, not an EP002 constant."""
+def episode_prefix(cfg: dict) -> str:
     episode_no = cfg.get("episode_no", 2)
     if not isinstance(episode_no, int) or isinstance(episode_no, bool) or episode_no < 1:
         raise ValueError("episode_no must be a positive integer")
-    name = cfg.get("master_filename", f"ep{episode_no:03d}_master_16x9_v1.mp4")
+    return f"ep{episode_no:03d}"
+
+
+def master_filename(cfg: dict) -> str:
+    """Derive the master name from the episode contract, not an EP002 constant."""
+    name = cfg.get("master_filename", f"{episode_prefix(cfg)}_master_16x9_v1.mp4")
     if not isinstance(name, str) or Path(name).name != name or not name.endswith(".mp4"):
         raise ValueError("master_filename must be a safe .mp4 filename")
     return name
@@ -272,7 +276,7 @@ def stage_mix(cfg: dict, mode: str) -> Path:
         save_wav(out, mix)
         return out
     rel = APO / "assets/release" / cfg["episode_dir"]
-    out = rel / "ep002_final_mix_v1.wav"
+    out = rel / f"{episode_prefix(cfg)}_final_mix_v1.wav"
     save_wav(out, mix)
     stems = rel / "stems"
     stems.mkdir(parents=True, exist_ok=True)
@@ -500,7 +504,7 @@ def stage_package(cfg: dict) -> dict:
         txt = d["text"]
         parts = [txt[:44], txt[44:]] if len(txt) > 44 else [txt]
         lines.append(f"{len(lines) + 1}\n{srt_ts(d['at_s'])} --> {srt_ts(d['at_s'] + d['dur_s'])}\n" + "\n".join(parts))
-    srt = sub / "ep002_captions_ru_v1.srt"
+    srt = sub / f"{episode_prefix(cfg)}_captions_ru_v1.srt"
     srt.write_text("\n\n".join(lines) + "\n", encoding="utf-8")
     made["srt"] = srt
 
@@ -508,7 +512,7 @@ def stage_package(cfg: dict) -> dict:
              "discovery": (cfg["shorts"]["discovery_from_s"], cfg["shorts"]["discovery_s"]),
              "full": (0, cfg["duration_s"])}
     for name, (frm, dur) in crops.items():
-        out = rel / f"ep002_shorts_9x16_{name}_v1.mp4"
+        out = rel / f"{episode_prefix(cfg)}_shorts_9x16_{name}_v1.mp4"
         run_ok(ff("-ss", f"{frm:.2f}", "-t", f"{dur:.2f}", "-i", str(master),
                   "-vf", "crop=608:1080:656:0,scale=1080:1920:flags=lanczos",
                   "-c:v", "libx264", "-preset", "medium", "-crf", "22", "-pix_fmt", "yuv420p",
