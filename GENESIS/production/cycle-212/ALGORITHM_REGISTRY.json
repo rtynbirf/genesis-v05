@@ -59,7 +59,8 @@
         "GEN-PROD-001",
         "GEN-PROD-002"
       ],
-      "next_item": 4
+      "next_item": 4,
+      "example": "examples/item_003_project_brief.json"
     },
     "4": {
       "item_id": "GEN-PROD-004",
