@@ -30,9 +30,8 @@ task states, hashes, lineage, and an append-only event trace for this run.
 - No arbitrary shell, Python, network, or model-generated code execution.
 - No distributed worker leases, concurrency, persistent run-resume, external asset adapters,
   media rendering, or human approval UI yet.
-- `required_outputs` is recorded as intent metadata; this slice does not yet resolve
-  semantic output names to artifact IDs. The next increment must add output binding and
-  artifact reuse before a media adapter is called production-ready.
+- ``required_outputs` must name existing task IDs and every required output must finish ACCEPTED;
+  otherwise the run verdict is PARTIAL. Semantic artifact reuse remains a later increment.
 
 ## Adapter contract
 
