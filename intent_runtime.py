@@ -598,6 +598,38 @@ def builtin_handlers() -> dict[str, Handler]:
             "constraints": list(inputs.get("constraints", [])),
         }
 
+    def story(inputs: dict[str, Any], parents: dict[str, Artifact]) -> Any:
+        """Structured story package (CORE DEV.story): logline + beats."""
+        logline = inputs.get("logline")
+        if not logline:
+            raise ContractError("story requires inputs.logline")
+        beats = inputs.get("beats")
+        if not isinstance(beats, list) or not beats:
+            raise ContractError("story requires non-empty inputs.beats list")
+        clean_beats = []
+        for i, beat in enumerate(beats):
+            if isinstance(beat, str):
+                clean_beats.append({"id": f"B{i+1:02d}", "text": beat})
+            elif isinstance(beat, dict) and beat.get("text"):
+                clean_beats.append(
+                    {"id": str(beat.get("id", f"B{i+1:02d}")), "text": str(beat["text"])}
+                )
+            else:
+                raise ContractError(f"invalid beat at index {i}")
+        parent_charter = None
+        for art in parents.values():
+            if isinstance(art.content, dict) and art.content.get("kind") == "project_charter":
+                parent_charter = art.content_hash
+                break
+        return {
+            "kind": "story_package",
+            "logline": str(logline),
+            "beats": clean_beats,
+            "theme": str(inputs.get("theme", "")),
+            "audience": str(inputs.get("audience", "")),
+            "parent_charter_hash": parent_charter,
+        }
+
     from gate_capability import gate_decide
 
     return {
@@ -607,6 +639,7 @@ def builtin_handlers() -> dict[str, Handler]:
         "core.emit_blob": emit_blob,
         "core.gate_decide": gate_decide,
         "core.charter": charter,
+        "core.story": story,
     }
 
 
