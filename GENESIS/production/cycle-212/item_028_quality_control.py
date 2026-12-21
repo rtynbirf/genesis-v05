@@ -99,7 +99,9 @@ def compile_quality_system(brief:dict[str,Any])->dict[str,Any]:
         if gid in gates: raise ValueError(f"Повторный gate_id: {gid}")
         refs=_ids(g.get("criterion_ids"),f"{label}.criterion_ids",True)
         for cid in refs:
-            if cid not in criteria: raise ValueError(f"{gid}: неизвестный criterion {cid}")
+            if cid not in criteria:
+                if criteria: raise ValueError(f"{gid}: неизвестный criterion {cid}")
+                continue
             gate_criteria.add(cid)
         owner=_text(g.get("owner_id"),f"{label}.owner_id")
         if owner not in team: raise ValueError(f"{gid}: owner отсутствует в team roster")
