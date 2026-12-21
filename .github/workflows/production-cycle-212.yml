@@ -5,7 +5,7 @@ on:
       - "GENESIS/production/cycle-212/**"
       - ".github/workflows/production-cycle-212.yml"
   push:
-    branches: [main]
+    branches: [main, agent/wp01-full-production]
     paths:
       - "GENESIS/production/cycle-212/**"
       - ".github/workflows/production-cycle-212.yml"
