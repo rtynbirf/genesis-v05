@@ -44,6 +44,11 @@ class WorkerRegistry:
         return self._versions.get(capability, "unregistered")
 
     @property
+    def versions(self) -> dict[str, str]:
+        """Snapshot of capability -> version for reproducible run manifests."""
+        return dict(self._versions)
+
+    @property
     def capabilities(self) -> set[str]:
         return set(self._workers)
 
