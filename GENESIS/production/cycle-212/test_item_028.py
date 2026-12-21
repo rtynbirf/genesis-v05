@@ -64,7 +64,7 @@ class QualityControlTests(unittest.TestCase):
         with self.assertRaises(ValueError): MODULE.compile_quality_system(d)
 
     def test_unassigned_criterion_blocks_plan(self):
-        d=brief(); d["gates"][0]["criterion_ids"]=["QC-001"]
+        d=brief(); d["gates"][0]["criterion_ids"]=["QC-001"]; d["gates"][0]["min_passed"]=1
         r=MODULE.compile_quality_system(d)
         self.assertEqual(r["status"],"NEEDS_INPUT")
 
