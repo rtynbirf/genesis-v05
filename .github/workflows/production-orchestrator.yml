@@ -1,0 +1,25 @@
+name: Production orchestrator tests
+
+on:
+  push:
+    paths:
+      - "GENESIS/production/apo-chemu/production_orchestrator.py"
+      - "GENESIS/production/apo-chemu/tests/**"
+      - ".github/workflows/production-orchestrator.yml"
+  pull_request:
+    paths:
+      - "GENESIS/production/apo-chemu/production_orchestrator.py"
+      - "GENESIS/production/apo-chemu/tests/**"
+      - ".github/workflows/production-orchestrator.yml"
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run orchestrator unit tests
+        working-directory: GENESIS/production/apo-chemu
+        run: python -m unittest discover -s tests -v
