@@ -1,0 +1,19 @@
+{
+  "item_id": "GEN-PROD-068",
+  "source_title": "Формирование Concept Package.",
+  "artifacts": [
+    "item_068_concept_package.py",
+    "ITEM_068_SPEC.md",
+    "test_item_068.py",
+    "examples/item_068_concept_package.json"
+  ],
+  "test_cases": 21,
+  "execution_status": "PENDING_CI",
+  "acceptance_status": "IMPLEMENTED_NOT_ACCEPTED",
+  "limitations": [
+    "Assembles only verified upstream evidence; invents no creative facts",
+    "The frozen acceptance contract cannot be relaxed here",
+    "Approval is a separate human gate (GEN-PROD-069)"
+  ],
+  "next_item": 69
+}

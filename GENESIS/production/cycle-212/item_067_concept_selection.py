@@ -174,6 +174,7 @@ def select_concept(data: dict) -> dict:
         "source_title": SOURCE_TITLE,
         "algorithm_version": ALGORITHM_VERSION,
         "project_id": package.get("project_id"),
+        "upstream_synopsis_sha256": package.get("upstream_synopsis_sha256"),
         "upstream_variants_sha256": data["variants_package_sha256"],
         "comparison_sha256": data["comparison_sha256"],
         "pareto_front": comparison["pareto_front"],
