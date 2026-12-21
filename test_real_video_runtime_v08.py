@@ -82,7 +82,7 @@ class RealVideoRuntimeTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             bad = json.loads(json.dumps(PASS))
-            bad["master_sha256"] = "0" * 64
+            bad["forced_master_sha256"] = "0" * 64
             script, config = make_fixture(root, bad)
             store = BinaryArtifactStore(root / "binary")
             with self.assertRaisesRegex(ProductionRejected, "SHA-256"):
