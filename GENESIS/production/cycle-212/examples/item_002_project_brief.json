@@ -12,5 +12,9 @@
     "A viewer can correctly explain the central concept after viewing.",
     "The explanation contains no unsupported factual claim."
   ],
+  "success_criteria_evidence": [
+    "Ask the viewer to explain the concept after viewing and score against a predefined answer rubric.",
+    "Fact-check every factual claim against the approved research package and record unresolved claims."
+  ],
   "decision": null
 }
