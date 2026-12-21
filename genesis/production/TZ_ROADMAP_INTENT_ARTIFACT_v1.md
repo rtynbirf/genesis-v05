@@ -40,7 +40,7 @@
 | Компонент | Путь | Статус |
 |-----------|------|--------|
 | Intent → Artifact runtime | `intent_runtime.py` | Работает |
-| Тесты runtime | `test_intent_runtime.py` | 19 OK |
+| Тесты runtime | `test_intent_runtime.py` | 21 OK |
 | Journal + fsync | append-only JSONL | Работает |
 | Resume + anti-tamper | artifact store + hash | Работает |
 | Parallel frontiers + ThreadPool | in-wave concurrent | Работает |
@@ -49,8 +49,18 @@
 | Binary blobs (media foundation) | `blobs/aa/hash` | Работает |
 | CORE process registry | `genesis/production/process_registry_core.json` | Работает |
 | Plan validation + intent skeleton | `process_registry.py` | Работает |
-| Тесты registry | `test_process_registry.py` | 5 OK |
-| **Итого тестов** | | **24 OK** |
+| Тесты registry | `test_process_registry.py` | 16 OK |
+| Gate decision records (B1–B3) | `gate_capability.py` + `process_registry.py` | Работает, fail-closed |
+| CORE capabilities (C1–C3) | `core.charter` / `core.story` / `core.storyboard` / `core.animatic` | Работают |
+| Previs QC + runtime e2e | `previs_qc.py`, `test_previs_qc.py`, `test_previs_runtime.py` | 12+3 OK |
+| QC с числами (D1, D3) | `qc_capability.py`, `genesis/production/qc_registry_core.json` | Работает |
+| **Media probes (D2)** | `media_probe.py` — stdlib signatures + WAVE + optional ffprobe | Работает |
+| **Fixture producer (E-lite)** | `media_synth_capability.py` (`core.synth_wav`) | Работает, fixture-only |
+| **Independent media QC (E-lite)** | `media_qc_capability.py` (`core.media_qc`): hash/сигнатура/claims-vs-probe | Работает, fail-closed |
+| **QC-VERF/QC-INTG/QC-MEDIA пороги** | `qc_registry_core.json` + `when`/SKIP | Работает |
+| **Вертикальный срез с воротами (E3-lite)** | `examples/intent_media_vertical.json` → G13/G14 PASS | Работает e2e |
+| **Тесты среза** | `test_media_vertical.py` | 15 OK |
+| **Итого тестов** | 7 модулей | **101 OK** |
 
 Канонический spine: **PR Intent→Artifact Runtime** на ветке `feat/intent-to-artifact-runtime`.  
 Параллельные прототипы runtime (другие PR) — SUPERSEDED относительно этого spine, если не слиты и не перенесены сюда.
@@ -186,9 +196,16 @@ QC.report    → G14 QC Approval
 
 ## 10. Ближайший конкретный инкремент (после этого документа)
 
-1. **B1–B2** — gate decision artifact + тест.  
-2. **C1–C2** — charter/story capabilities вместо placeholder.  
-3. Держать CI/локальные тесты зелёными на каждом SHA.
+1. ~~B1–B2~~ — выполнено (gate decision records + fail-closed evidence).
+2. ~~C1–C2~~ — выполнено (charter/story/storyboard/animatic capabilities).
+3. ~~D2 + E-lite~~ — выполнено: `media_probe.py` (probe без доверия к производителю),
+   `core.synth_wav` (fixture-only), `core.media_qc` (hash/сигнатура/claims-vs-probe),
+   вертикальный срез `examples/intent_media_vertical.json` → G13/G14 PASS e2e.
+4. **Далее (приоритет)**: E1 — тонкий read-only adapter к существующему
+   `real_video_engine.py` на fixture (без записи в paused production tree);
+   F1 — инвентаризация интерфейсов task-graph/polymath-gen; реальная генерация
+   медиа — только после снятия PAUSE (РШ-027).
+5. Держать CI/локальные тесты зелёными на каждом SHA (сейчас 101 OK).
 
 ---
 

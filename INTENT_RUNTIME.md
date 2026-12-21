@@ -23,6 +23,19 @@ task states, hashes, lineage, and an append-only event trace for this run.
 - Content-addressed artifact records with producer and parent lineage.
 - One explicitly declared fallback capability; recovery is recorded as a new event.
 - Machine-readable run report and non-zero exit on incomplete execution.
+- CORE plan registry with named capabilities per process and gate contracts.
+- Gate decision records (`gate.decision`) bound to evidence hashes, fail-closed
+  on missing evidence; optional `require_qc_pass` blocks gates from approving
+  a qc_report whose overall verdict is not PASS.
+- Media path on fixtures (TZ phase D2 + E-lite): `media_probe.py` (stdlib
+  signatures + WAVE parsing + optional ffprobe enrichment), `core.synth_wav`
+  deterministic fixture producer, `core.media_qc` independent verifier
+  (hash integrity, signature, claimed-vs-probed size/duration/type).
+  QC registry thresholds for media live in
+  `genesis/production/qc_registry_core.json` (`QC-INTG-*`, `QC-VERF-*`,
+  `QC-MEDIA-001` with explicit `when`/SKIP semantics).
+- End-to-end fixture vertical slice: `examples/intent_media_vertical.json` —
+  CORE plan + blob + independent media QC + G13/G14 gate approvals.
 
 ## Deliberate boundaries
 

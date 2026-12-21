@@ -634,6 +634,7 @@ def builtin_handlers() -> dict[str, Handler]:
     from previs_capability import storyboard, animatic
     from previs_qc import previs_qc
     from qc_capability import master_package, qc_report
+    from media_synth_capability import synth_wav
 
     return {
         "core.emit": emit,
@@ -648,6 +649,7 @@ def builtin_handlers() -> dict[str, Handler]:
         "core.previs_qc": previs_qc,
         "core.master": master_package,
         "core.qc_report": qc_report,
+        "core.synth_wav": synth_wav,
     }
 
 
@@ -659,6 +661,10 @@ def run_file(
 ) -> dict[str, Any]:
     intent = json.loads(Path(intent_path).read_text(encoding="utf-8"))
     runtime = IntentRuntime(builtin_handlers(), artifact_store, journal_path)
+    if artifact_store:
+        from media_qc_capability import make_media_qc
+
+        runtime.handlers["core.media_qc"] = make_media_qc(artifact_store)
     run = runtime.execute(runtime.from_intent(intent), resume=True)
     report = runtime.report(run)
     Path(output_path).write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
