@@ -632,6 +632,7 @@ def builtin_handlers() -> dict[str, Handler]:
 
     from gate_capability import gate_decide
     from previs_capability import storyboard, animatic
+    from qc_capability import master_package, qc_report
 
     return {
         "core.emit": emit,
@@ -643,6 +644,8 @@ def builtin_handlers() -> dict[str, Handler]:
         "core.story": story,
         "core.storyboard": storyboard,
         "core.animatic": animatic,
+        "core.master": master_package,
+        "core.qc_report": qc_report,
     }
 
 
