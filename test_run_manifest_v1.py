@@ -8,9 +8,43 @@ import tempfile
 import unittest
 
 from run_manifest_v1 import write_run_manifest
+from runtime_v06 import ExecutionEngine, WorkerRegistry
+from planner_v06 import DAGPlanner, ProcessCatalog, ProcessSpec
+from operator_space_v06 import GoalSpec
 
 
 class RunManifestTests(unittest.TestCase):
+    def test_runtime_execution_writes_manifest_automatically_when_configured(self):
+        catalog = ProcessCatalog()
+        catalog.upsert(
+            ProcessSpec(
+                process_id="make_final", requires=(), produces=("final_artifact",),
+                capability="artifact.make",
+            ),
+            reason="test process",
+        )
+        workers = WorkerRegistry()
+        workers.register("artifact.make", lambda inputs: {"final_artifact": {"sha256": "abc"}}, version="test-1")
+        planner = DAGPlanner(catalog)
+        plan = planner.plan(GoalSpec("manifest-run", ("final_artifact",)), {"artifact.make"})
+        with tempfile.TemporaryDirectory() as tmp:
+            engine = ExecutionEngine(catalog, workers, manifest_dir=Path(tmp) / "runs")
+            result = engine.execute(
+                plan,
+                manifest_context={
+                    "intent": "one intent to one cartoon",
+                    "ontology_snapshot": catalog.snapshot(),
+                    "source_revision": "test-head",
+                },
+            )
+            manifest_ref = result["run_manifest"]
+            self.assertTrue(Path(manifest_ref["path"]).is_file())
+            data = json.loads(Path(manifest_ref["path"]).read_text(encoding="utf-8"))
+            self.assertEqual(data["run_id"], result["run_id"])
+            self.assertEqual(data["intent"], "one intent to one cartoon")
+            self.assertEqual(data["source_revision"], "test-head")
+            self.assertEqual(data["verdict"], "ACCEPTED")
+
     def test_manifest_binds_intent_ontology_dag_workers_and_qa(self):
         plan = {
             "goal_id": "cartoon-001",
