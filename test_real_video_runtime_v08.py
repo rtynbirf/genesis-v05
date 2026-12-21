@@ -194,6 +194,18 @@ class RealVideoRuntimeTests(unittest.TestCase):
                 "PASS",
             )
 
+    def test_engine_verdict_rejects_missing_frame_samples_and_loudness(self):
+        no_frames = json.loads(json.dumps(PASS))
+        no_frames["checks"]["frames"]["sampled"] = 0
+        passed, failures = RealVideoEngineWorker._verify_pass(no_frames)
+        self.assertFalse(passed)
+        self.assertIn("no frames were sampled", failures)
+        no_loudness = json.loads(json.dumps(PASS))
+        no_loudness["checks"]["loudness"]["ok"] = False
+        passed, failures = RealVideoEngineWorker._verify_pass(no_loudness)
+        self.assertFalse(passed)
+        self.assertIn("loudness check did not PASS", failures)
+
     def test_engine_script_compiles_under_ci_python(self):
         engine = Path(__file__).parent / "GENESIS/production/apo-chemu/scripts/real_video_engine.py"
         with tempfile.TemporaryDirectory() as tmp:
