@@ -75,12 +75,15 @@
         "GEN-PROD-003 decision"
       ],
       "outputs": [
-        "Age Suitability Decision Record"
+        "Age Suitability Decision Record",
+        "Evidence-backed Risk Control Records"
       ],
       "depends_on": [
         "GEN-PROD-003"
       ],
-      "next_item": 5
+      "next_item": 5,
+      "algorithm_version": "1.1.0",
+      "example": "examples/item_004_project_brief.json"
     },
     "5": {
       "item_id": "GEN-PROD-005",
