@@ -166,7 +166,8 @@ class CommandMediaWorker:
                     if not re.fullmatch(r"[A-Za-z0-9_]+", name):
                         raise ValueError(f"unsafe artifact input name: {name}")
                     values[f"input_{name}"] = str(path)
-                    if not values["input"]:\n                        values["input"] = str(path)
+                    if not values["input"]:
+                        values["input"] = str(path)
                     parent_ids[name] = value["artifact_id"]
             # Replace only known placeholders. Literal braces in provider code remain untouched.
             pattern = re.compile(r"\{([A-Za-z_][A-Za-z0-9_]*)\}")
