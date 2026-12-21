@@ -1,0 +1,120 @@
+{
+  "schema_version": "genesis.discovery.v1",
+  "discovery_id": "DISC-APO-EP004-001",
+  "intent": {
+    "intent_id": "APO-EP004",
+    "objective": "Раскрыть тему «Как знак сохраняет знание?» для детской серии «А ПОЧЕМУ?» без слов-терминов, через опыт ребёнка",
+    "subject": "как знак сохраняет знание",
+    "required_outputs": ["story_reel_plan"],
+    "duration_budget_s": {"min": 150, "max": 300},
+    "must_not_say": ["формула", "термин"],
+    "required_expressions": ["знак", "знание"],
+    "required_beats": ["setup", "stimulus", "turn", "resolution"]
+  },
+  "criteria": [
+    {"id": "distinct", "kind": "pairwise_distinctiveness", "weight": 0.4},
+    {"id": "balance", "kind": "beat_balance", "weight": 0.3},
+    {"id": "margin", "kind": "duration_margin", "weight": 0.2},
+    {"id": "depth", "kind": "expression_depth", "weight": 0.1}
+  ],
+  "axes": [
+    {
+      "id": "carrier",
+      "title": "Носитель открытия",
+      "variants": [
+        {
+          "id": "transforming_object",
+          "pitch": "Тема «{subject}» раскрывается через объект, который меняется на глазах, пока ребёнок смотрит",
+          "beats": [
+            {"beat": "setup", "tags": ["знак"], "seconds": 45},
+            {"beat": "stimulus", "tags": ["знание"], "seconds": 35},
+            {"beat": "turn", "tags": ["знание"], "seconds": 40},
+            {"beat": "resolution", "tags": ["знак", "знание"], "seconds": 35}
+          ]
+        },
+        {
+          "id": "journey_inside",
+          "pitch": "Герой путешествует внутрь «{subject}» и своими руками находит сохранённое",
+          "beats": [
+            {"beat": "setup", "tags": ["знание"], "seconds": 55},
+            {"beat": "stimulus", "tags": ["знак"], "seconds": 40},
+            {"beat": "turn", "tags": ["знак", "знание"], "seconds": 45},
+            {"beat": "resolution", "tags": ["знание"], "seconds": 40}
+          ]
+        },
+        {
+          "id": "play_experiment",
+          "pitch": "Ребёнок-герой сам ставит опыт с «{subject}» и проверяет каждую догадку",
+          "beats": [
+            {"beat": "setup", "tags": ["знание"], "seconds": 40},
+            {"beat": "stimulus", "tags": ["знак"], "seconds": 45},
+            {"beat": "turn", "tags": ["знание"], "seconds": 45},
+            {"beat": "resolution", "tags": ["знак", "знание"], "seconds": 40}
+          ]
+        },
+        {
+          "id": "object_narrator",
+          "pitch": "Объект сам рассказывает свою историю «{subject}»",
+          "beats": [
+            {"beat": "setup", "tags": ["знак"], "seconds": 35},
+            {"beat": "resolution", "tags": ["знание"], "seconds": 30},
+            {"beat": "turn", "tags": ["знание"], "seconds": 35}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vantage",
+      "title": "Точка зрения зрителя",
+      "variants": [
+        {
+          "id": "macro_detail",
+          "pitch": "Камера живёт в макро-детали; мир крупнее героев",
+          "beats": [
+            {"beat": "setup", "tags": ["знак"], "seconds": 20},
+            {"beat": "turn", "tags": ["знание"], "seconds": 18}
+          ]
+        },
+        {
+          "id": "hero_gaze",
+          "pitch": "Зритель видит событие глазами героя-ребёнка",
+          "beats": [
+            {"beat": "stimulus", "tags": ["знание"], "seconds": 22},
+            {"beat": "resolution", "tags": ["знак"], "seconds": 16}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dramaturgy_frame",
+      "title": "Драматургическая рамка",
+      "variants": [
+        {
+          "id": "question_search",
+          "pitch": "Рамка: живой вопрос ведёт к поиску и находке",
+          "beats": [
+            {"beat": "setup", "tags": ["знание"], "seconds": 12},
+            {"beat": "stimulus", "tags": ["знак"], "seconds": 10},
+            {"beat": "resolution", "tags": ["знание"], "seconds": 12}
+          ]
+        },
+        {
+          "id": "failure_insight",
+          "pitch": "Рамка: неудача оборачивается озарением",
+          "beats": [
+            {"beat": "setup", "tags": ["знак"], "seconds": 14},
+            {"beat": "turn", "tags": ["знание"], "seconds": 14},
+            {"beat": "resolution", "tags": ["знак"], "seconds": 10}
+          ]
+        }
+      ]
+    }
+  ],
+  "incompatibilities": [
+    ["carrier:journey_inside", "vantage:macro_detail"]
+  ],
+  "selection": {
+    "max_candidates": 16,
+    "min_pairwise_distance": 2
+  }
+}

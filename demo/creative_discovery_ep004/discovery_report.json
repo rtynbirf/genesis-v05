@@ -1,0 +1,1459 @@
+{
+  "schema": "GENESIS-DISCOVERY-1",
+  "discovery_id": "DISC-APO-EP004-001",
+  "intent_ref": {
+    "intent_id": "APO-EP004",
+    "objective": "Раскрыть тему «Как знак сохраняет знание?» для детской серии «А ПОЧЕМУ?» без слов-терминов, через опыт ребёнка",
+    "required_outputs": [
+      "story_reel_plan"
+    ]
+  },
+  "status": "SELECTED",
+  "candidates": [
+    {
+      "hypothesis_id": "H7a49c337d9",
+      "axes": {
+        "carrier": "transforming_object",
+        "vantage": "macro_detail",
+        "dramaturgy_frame": "question_search"
+      },
+      "pitch": "Тема «как знак сохраняет знание» раскрывается через объект, который меняется на глазах, пока ребёнок смотрит | Камера живёт в макро-детали; мир крупнее героев | Рамка: живой вопрос ведёт к поиску и находке",
+      "beats": [
+        {
+          "beat": "setup",
+          "tags": [
+            "знак"
+          ],
+          "seconds": 45
+        },
+        {
+          "beat": "stimulus",
+          "tags": [
+            "знание"
+          ],
+          "seconds": 35
+        },
+        {
+          "beat": "turn",
+          "tags": [
+            "знание"
+          ],
+          "seconds": 40
+        },
+        {
+          "beat": "resolution",
+          "tags": [
+            "знак",
+            "знание"
+          ],
+          "seconds": 35
+        },
+        {
+          "beat": "setup",
+          "tags": [
+            "знак"
+          ],
+          "seconds": 20
+        },
+        {
+          "beat": "turn",
+          "tags": [
+            "знание"
+          ],
+          "seconds": 18
+        },
+        {
+          "beat": "setup",
+          "tags": [
+            "знание"
+          ],
+          "seconds": 12
+        },
+        {
+          "beat": "stimulus",
+          "tags": [
+            "знак"
+          ],
+          "seconds": 10
+        },
+        {
+          "beat": "resolution",
+          "tags": [
+            "знание"
+          ],
+          "seconds": 12
+        }
+      ],
+      "total_seconds": 227.0,
+      "verdict": "ELIGIBLE",
+      "reasons": [],
+      "expression_counts": {
+        "знак": 4,
+        "знание": 6
+      },
+      "metrics": {
+        "pairwise_distinctiveness": 0.6296296296,
+        "beat_balance": 0.9826475328,
+        "duration_margin": 0.9733333333,
+        "expression_depth": 1.0
+      },
+      "score": 0.8413127783
+    },
+    {
+      "hypothesis_id": "Hf023a8d5e7",
+      "axes": {
+        "carrier": "transforming_object",
+        "vantage": "macro_detail",
+        "dramaturgy_frame": "failure_insight"
+      },
+      "pitch": "Тема «как знак сохраняет знание» раскрывается через объект, который меняется на глазах, пока ребёнок смотрит | Камера живёт в макро-детали; мир крупнее героев | Рамка: неудача оборачивается озарением",
+      "beats": [
+        {
+          "beat": "setup",
+          "tags": [
+            "знак"
+          ],
+          "seconds": 45
+        },
+        {
+          "beat": "stimulus",
+          "tags": [
+            "знание"
+          ],
+          "seconds": 35
+        },
+        {
+          "beat": "turn",
+          "tags": [
+            "знание"
+          ],
+          "seconds": 40
+        },
+        {
+          "beat": "resolution",
+          "tags": [
+            "знак",
+            "знание"
+          ],
+          "seconds": 35
+        },
+        {
+          "beat": "setup",
+          "tags": [
+            "знак"
+          ],
+          "seconds": 20
+        },
+        {
+          "beat": "turn",
+          "tags": [
+            "знание"
+          ],
+          "seconds": 18
+        },
+        {
+          "beat": "setup",
+          "tags": [
+            "знак"
+          ],
+          "seconds": 14
+        },
+        {
+          "beat": "turn",
+          "tags": [
+            "знание"
+          ],
+          "seconds": 14
+        },
+        {
+          "beat": "resolution",
+          "tags": [
+            "знак"
+          ],
+          "seconds": 10
+        }
+      ],
+      "total_seconds": 231.0,
+      "verdict": "EXCLUDED_REPHRASE",
+      "reasons": [
+        "too close to H7a49c337d9: Hamming distance < 2 over axes"
+      ],
+      "expression_counts": {
+        "знак": 5,
+        "знание": 5
+      },
+      "metrics": {
+        "pairwise_distinctiveness": 0.6296296296,
+        "beat_balance": 0.9629057455,
+        "duration_margin": 0.92,
+        "expression_depth": 1.0
+      },
+      "score": 0.8247235755
+    },
+    {
+      "hypothesis_id": "H15ed49fc45",
+      "axes": {
+        "carrier": "transforming_object",
+        "vantage": "hero_gaze",
+        "dramaturgy_frame": "question_search"
+      },
+      "pitch": "Тема «как знак сохраняет знание» раскрывается через объект, который меняется на глазах, пока ребёнок смотрит | Зритель видит событие глазами героя-ребёнка | Рамка: живой вопрос ведёт к поиску и находке",
+      "beats": [
+        {
+          "beat": "setup",
+          "tags": [
+            "знак"
+          ],
+          "seconds": 45
+        },
+        {
+          "beat": "stimulus",
+          "tags": [
+            "знание"
+          ],
+          "seconds": 35
+        },
+        {
+          "beat": "turn",
+          "tags": [
+            "знание"
+          ],
+          "seconds": 40
+        },
+        {
+          "beat": "resolution",
+          "tags": [
+            "знак",
+            "знание"
+          ],
+          "seconds": 35
+        },
+        {
+          "beat": "stimulus",
+          "tags": [
+            "знание"
+          ],
+          "seconds": 22
+        },
+        {
+          "beat": "resolution",
+          "tags": [
+            "знак"
+          ],
+          "seconds": 16
+        },
+        {
+          "beat": "setup",
+          "tags": [
+            "знание"
+          ],
+          "seconds": 12
+        },
+        {
+          "beat": "stimulus",
+          "tags": [
+            "знак"
+          ],
+          "seconds": 10
+        },
+        {
+          "beat": "resolution",
+          "tags": [
+            "знание"
+          ],
+          "seconds": 12
+        }
+      ],
+      "total_seconds": 227.0,
+      "verdict": "EXCLUDED_REPHRASE",
+      "reasons": [
+        "too close to H7a49c337d9: Hamming distance < 2 over axes"
+      ],
+      "expression_counts": {
+        "знак": 4,
+        "знание": 6
+      },
+      "metrics": {
+        "pairwise_distinctiveness": 0.5555555556,
+        "beat_balance": 0.9873965662,
+        "duration_margin": 0.9733333333,
+        "expression_depth": 1.0
+      },
+      "score": 0.8131078588
+    },
+    {
+      "hypothesis_id": "H6d32468594",
+      "axes": {
+        "carrier": "transforming_object",
+        "vantage": "hero_gaze",
+        "dramaturgy_frame": "failure_insight"
+      },
+      "pitch": "Тема «как знак сохраняет знание» раскрывается через объект, который меняется на глазах, пока ребёнок смотрит | Зритель видит событие глазами героя-ребёнка | Рамка: неудача оборачивается озарением",
+      "beats": [
+        {
+          "beat": "setup",
+          "tags": [
+            "знак"
+          ],
+          "seconds": 45
+        },
+        {
+          "beat": "stimulus",
+          "tags": [
+            "знание"
+          ],
+          "seconds": 35
+        },
+        {
+          "beat": "turn",
+          "tags": [
+            "знание"
+          ],
+          "seconds": 40
+        },
+        {
+          "beat": "resolution",
+          "tags": [
+            "знак",
+            "знание"
+          ],
+          "seconds": 35
+        },
+        {
+          "beat": "stimulus",
+          "tags": [
+            "знание"
+          ],
+          "seconds": 22
+        },
+        {
+          "beat": "resolution",
+          "tags": [
+            "знак"
+          ],
+          "seconds": 16
+        },
+        {
+          "beat": "setup",
+          "tags": [
+            "знак"
+          ],
+          "seconds": 14
+        },
+        {
+          "beat": "turn",
+          "tags": [
+            "знание"
+          ],
+          "seconds": 14
+        },
+        {
+          "beat": "resolution",
+          "tags": [
+            "знак"
+          ],
+          "seconds": 10
+        }
+      ],
+      "total_seconds": 231.0,
+      "verdict": "ELIGIBLE",
+      "reasons": [],
+      "expression_counts": {
+        "знак": 5,
+        "знание": 5
+      },
+      "metrics": {
+        "pairwise_distinctiveness": 0.5555555556,
+        "beat_balance": 0.9992737124,
+        "duration_margin": 0.92,
+        "expression_depth": 1.0
+      },
+      "score": 0.806004336
+    },
+    {
+      "hypothesis_id": "Hdcfadc4f73",
+      "axes": {
+        "carrier": "journey_inside",
+        "vantage": "macro_detail",
+        "dramaturgy_frame": "question_search"
+      },
+      "pitch": "Герой путешествует внутрь «как знак сохраняет знание» и своими руками находит сохранённое | Камера живёт в макро-детали; мир крупнее героев | Рамка: живой вопрос ведёт к поиску и находке",
+      "beats": [
+        {
+          "beat": "setup",
+          "tags": [
+            "знание"
+          ],
+          "seconds": 55
+        },
+        {
+          "beat": "stimulus",
+          "tags": [
+            "знак"
+          ],
+          "seconds": 40
+        },
+        {
+          "beat": "turn",
+          "tags": [
+            "знак",
+            "знание"
+          ],
+          "seconds": 45
+        },
+        {
+          "beat": "resolution",
+          "tags": [
+            "знание"
+          ],
+          "seconds": 40
+        },
+        {
+          "beat": "setup",
+          "tags": [
+            "знак"
+          ],
+          "seconds": 20
+        },
+        {
+          "beat": "turn",
+          "tags": [
+            "знание"
+          ],
+          "seconds": 18
+        },
+        {
+          "beat": "setup",
+          "tags": [
+            "знание"
+          ],
+          "seconds": 12
+        },
+        {
+          "beat": "stimulus",
+          "tags": [
+            "знак"
+          ],
+          "seconds": 10
+        },
+        {
+          "beat": "resolution",
+          "tags": [
+            "знание"
+          ],
+          "seconds": 12
+        }
+      ],
+      "total_seconds": 252.0,
+      "verdict": "REJECTED",
+      "reasons": [
+        "axis incompatibility: ['carrier:journey_inside <-> vantage:macro_detail']"
+      ],
+      "expression_counts": {
+        "знак": 4,
+        "знание": 6
+      }
+    },
+    {
+      "hypothesis_id": "Hf4507600e5",
+      "axes": {
+        "carrier": "journey_inside",
+        "vantage": "macro_detail",
+        "dramaturgy_frame": "failure_insight"
+      },
+      "pitch": "Герой путешествует внутрь «как знак сохраняет знание» и своими руками находит сохранённое | Камера живёт в макро-детали; мир крупнее героев | Рамка: неудача оборачивается озарением",
+      "beats": [
+        {
+          "beat": "setup",
+          "tags": [
+            "знание"
+          ],
+          "seconds": 55
+        },
+        {
+          "beat": "stimulus",
+          "tags": [
+            "знак"
+          ],
+          "seconds": 40
+        },
+        {
+          "beat": "turn",
+          "tags": [
+            "знак",
+            "знание"
+          ],
+          "seconds": 45
+        },
+        {
+          "beat": "resolution",
+          "tags": [
+            "знание"
+          ],
+          "seconds": 40
+        },
+        {
+          "beat": "setup",
+          "tags": [
+            "знак"
+          ],
+          "seconds": 20
+        },
+        {
+          "beat": "turn",
+          "tags": [
+            "знание"
+          ],
+          "seconds": 18
+        },
+        {
+          "beat": "setup",
+          "tags": [
+            "знак"
+          ],
+          "seconds": 14
+        },
+        {
+          "beat": "turn",
+          "tags": [
+            "знание"
+          ],
+          "seconds": 14
+        },
+        {
+          "beat": "resolution",
+          "tags": [
+            "знак"
+          ],
+          "seconds": 10
+        }
+      ],
+      "total_seconds": 256.0,
+      "verdict": "REJECTED",
+      "reasons": [
+        "axis incompatibility: ['carrier:journey_inside <-> vantage:macro_detail']"
+      ],
+      "expression_counts": {
+        "знак": 5,
+        "знание": 5
+      }
+    },
+    {
+      "hypothesis_id": "Hbaab6d796f",
+      "axes": {
+        "carrier": "journey_inside",
+        "vantage": "hero_gaze",
+        "dramaturgy_frame": "question_search"
+      },
+      "pitch": "Герой путешествует внутрь «как знак сохраняет знание» и своими руками находит сохранённое | Зритель видит событие глазами героя-ребёнка | Рамка: живой вопрос ведёт к поиску и находке",
+      "beats": [
+        {
+          "beat": "setup",
+          "tags": [
+            "знание"
+          ],
+          "seconds": 55
+        },
+        {
+          "beat": "stimulus",
+          "tags": [
+            "знак"
+          ],
+          "seconds": 40
+        },
+        {
+          "beat": "turn",
+          "tags": [
+            "знак",
+            "знание"
+          ],
+          "seconds": 45
+        },
+        {
+          "beat": "resolution",
+          "tags": [
+            "знание"
+          ],
+          "seconds": 40
+        },
+        {
+          "beat": "stimulus",
+          "tags": [
+            "знание"
+          ],
+          "seconds": 22
+        },
+        {
+          "beat": "resolution",
+          "tags": [
+            "знак"
+          ],
+          "seconds": 16
+        },
+        {
+          "beat": "setup",
+          "tags": [
+            "знание"
+          ],
+          "seconds": 12
+        },
+        {
+          "beat": "stimulus",
+          "tags": [
+            "знак"
+          ],
+          "seconds": 10
+        },
+        {
+          "beat": "resolution",
+          "tags": [
+            "знание"
+          ],
+          "seconds": 12
+        }
+      ],
+      "total_seconds": 252.0,
+      "verdict": "ELIGIBLE",
+      "reasons": [],
+      "expression_counts": {
+        "знак": 4,
+        "знание": 6
+      },
+      "metrics": {
+        "pairwise_distinctiveness": 0.6296296296,
+        "beat_balance": 0.9891490125,
+        "duration_margin": 0.64,
+        "expression_depth": 1.0
+      },
+      "score": 0.7765965556
+    },
+    {
+      "hypothesis_id": "H07649aae60",
+      "axes": {
+        "carrier": "journey_inside",
+        "vantage": "hero_gaze",
+        "dramaturgy_frame": "failure_insight"
+      },
+      "pitch": "Герой путешествует внутрь «как знак сохраняет знание» и своими руками находит сохранённое | Зритель видит событие глазами героя-ребёнка | Рамка: неудача оборачивается озарением",
+      "beats": [
+        {
+          "beat": "setup",
+          "tags": [
+            "знание"
+          ],
+          "seconds": 55
+        },
+        {
+          "beat": "stimulus",
+          "tags": [
+            "знак"
+          ],
+          "seconds": 40
+        },
+        {
+          "beat": "turn",
+          "tags": [
+            "знак",
+            "знание"
+          ],
+          "seconds": 45
+        },
+        {
+          "beat": "resolution",
+          "tags": [
+            "знание"
+          ],
+          "seconds": 40
+        },
+        {
+          "beat": "stimulus",
+          "tags": [
+            "знание"
+          ],
+          "seconds": 22
+        },
+        {
+          "beat": "resolution",
+          "tags": [
+            "знак"
+          ],
+          "seconds": 16
+        },
+        {
+          "beat": "setup",
+          "tags": [
+            "знак"
+          ],
+          "seconds": 14
+        },
+        {
+          "beat": "turn",
+          "tags": [
+            "знание"
+          ],
+          "seconds": 14
+        },
+        {
+          "beat": "resolution",
+          "tags": [
+            "знак"
+          ],
+          "seconds": 10
+        }
+      ],
+      "total_seconds": 256.0,
+      "verdict": "EXCLUDED_REPHRASE",
+      "reasons": [
+        "too close to H6d32468594: Hamming distance < 2 over axes"
+      ],
+      "expression_counts": {
+        "знак": 5,
+        "знание": 5
+      },
+      "metrics": {
+        "pairwise_distinctiveness": 0.6296296296,
+        "beat_balance": 0.9987220497,
+        "duration_margin": 0.5866666667,
+        "expression_depth": 1.0
+      },
+      "score": 0.7688018001
+    },
+    {
+      "hypothesis_id": "H65e6699dbd",
+      "axes": {
+        "carrier": "play_experiment",
+        "vantage": "macro_detail",
+        "dramaturgy_frame": "question_search"
+      },
+      "pitch": "Ребёнок-герой сам ставит опыт с «как знак сохраняет знание» и проверяет каждую догадку | Камера живёт в макро-детали; мир крупнее героев | Рамка: живой вопрос ведёт к поиску и находке",
+      "beats": [
+        {
+          "beat": "setup",
+          "tags": [
+            "знание"
+          ],
+          "seconds": 40
+        },
+        {
+          "beat": "stimulus",
+          "tags": [
+            "знак"
+          ],
+          "seconds": 45
+        },
+        {
+          "beat": "turn",
+          "tags": [
+            "знание"
+          ],
+          "seconds": 45
+        },
+        {
+          "beat": "resolution",
+          "tags": [
+            "знак",
+            "знание"
+          ],
+          "seconds": 40
+        },
+        {
+          "beat": "setup",
+          "tags": [
+            "знак"
+          ],
+          "seconds": 20
+        },
+        {
+          "beat": "turn",
+          "tags": [
+            "знание"
+          ],
+          "seconds": 18
+        },
+        {
+          "beat": "setup",
+          "tags": [
+            "знание"
+          ],
+          "seconds": 12
+        },
+        {
+          "beat": "stimulus",
+          "tags": [
+            "знак"
+          ],
+          "seconds": 10
+        },
+        {
+          "beat": "resolution",
+          "tags": [
+            "знание"
+          ],
+          "seconds": 12
+        }
+      ],
+      "total_seconds": 242.0,
+      "verdict": "EXCLUDED_REPHRASE",
+      "reasons": [
+        "too close to H7a49c337d9: Hamming distance < 2 over axes"
+      ],
+      "expression_counts": {
+        "знак": 4,
+        "знание": 6
+      },
+      "metrics": {
+        "pairwise_distinctiveness": 0.6296296296,
+        "beat_balance": 0.9941405342,
+        "duration_margin": 0.7733333333,
+        "expression_depth": 1.0
+      },
+      "score": 0.8047606788
+    },
+    {
+      "hypothesis_id": "H84494d68be",
+      "axes": {
+        "carrier": "play_experiment",
+        "vantage": "macro_detail",
+        "dramaturgy_frame": "failure_insight"
+      },
+      "pitch": "Ребёнок-герой сам ставит опыт с «как знак сохраняет знание» и проверяет каждую догадку | Камера живёт в макро-детали; мир крупнее героев | Рамка: неудача оборачивается озарением",
+      "beats": [
+        {
+          "beat": "setup",
+          "tags": [
+            "знание"
+          ],
+          "seconds": 40
+        },
+        {
+          "beat": "stimulus",
+          "tags": [
+            "знак"
+          ],
+          "seconds": 45
+        },
+        {
+          "beat": "turn",
+          "tags": [
+            "знание"
+          ],
+          "seconds": 45
+        },
+        {
+          "beat": "resolution",
+          "tags": [
+            "знак",
+            "знание"
+          ],
+          "seconds": 40
+        },
+        {
+          "beat": "setup",
+          "tags": [
+            "знак"
+          ],
+          "seconds": 20
+        },
+        {
+          "beat": "turn",
+          "tags": [
+            "знание"
+          ],
+          "seconds": 18
+        },
+        {
+          "beat": "setup",
+          "tags": [
+            "знак"
+          ],
+          "seconds": 14
+        },
+        {
+          "beat": "turn",
+          "tags": [
+            "знание"
+          ],
+          "seconds": 14
+        },
+        {
+          "beat": "resolution",
+          "tags": [
+            "знак"
+          ],
+          "seconds": 10
+        }
+      ],
+      "total_seconds": 246.0,
+      "verdict": "ELIGIBLE",
+      "reasons": [],
+      "expression_counts": {
+        "знак": 5,
+        "знание": 5
+      },
+      "metrics": {
+        "pairwise_distinctiveness": 0.6296296296,
+        "beat_balance": 0.9806712537,
+        "duration_margin": 0.72,
+        "expression_depth": 1.0
+      },
+      "score": 0.7900532279
+    },
+    {
+      "hypothesis_id": "Hf4e664dfa3",
+      "axes": {
+        "carrier": "play_experiment",
+        "vantage": "hero_gaze",
+        "dramaturgy_frame": "question_search"
+      },
+      "pitch": "Ребёнок-герой сам ставит опыт с «как знак сохраняет знание» и проверяет каждую догадку | Зритель видит событие глазами героя-ребёнка | Рамка: живой вопрос ведёт к поиску и находке",
+      "beats": [
+        {
+          "beat": "setup",
+          "tags": [
+            "знание"
+          ],
+          "seconds": 40
+        },
+        {
+          "beat": "stimulus",
+          "tags": [
+            "знак"
+          ],
+          "seconds": 45
+        },
+        {
+          "beat": "turn",
+          "tags": [
+            "знание"
+          ],
+          "seconds": 45
+        },
+        {
+          "beat": "resolution",
+          "tags": [
+            "знак",
+            "знание"
+          ],
+          "seconds": 40
+        },
+        {
+          "beat": "stimulus",
+          "tags": [
+            "знание"
+          ],
+          "seconds": 22
+        },
+        {
+          "beat": "resolution",
+          "tags": [
+            "знак"
+          ],
+          "seconds": 16
+        },
+        {
+          "beat": "setup",
+          "tags": [
+            "знание"
+          ],
+          "seconds": 12
+        },
+        {
+          "beat": "stimulus",
+          "tags": [
+            "знак"
+          ],
+          "seconds": 10
+        },
+        {
+          "beat": "resolution",
+          "tags": [
+            "знание"
+          ],
+          "seconds": 12
+        }
+      ],
+      "total_seconds": 242.0,
+      "verdict": "EXCLUDED_REPHRASE",
+      "reasons": [
+        "too close to Hbaab6d796f: Hamming distance < 2 over axes"
+      ],
+      "expression_counts": {
+        "знак": 4,
+        "знание": 6
+      },
+      "metrics": {
+        "pairwise_distinctiveness": 0.5555555556,
+        "beat_balance": 0.9841293634,
+        "duration_margin": 0.7733333333,
+        "expression_depth": 1.0
+      },
+      "score": 0.7721276979
+    },
+    {
+      "hypothesis_id": "H1f0eba21c1",
+      "axes": {
+        "carrier": "play_experiment",
+        "vantage": "hero_gaze",
+        "dramaturgy_frame": "failure_insight"
+      },
+      "pitch": "Ребёнок-герой сам ставит опыт с «как знак сохраняет знание» и проверяет каждую догадку | Зритель видит событие глазами героя-ребёнка | Рамка: неудача оборачивается озарением",
+      "beats": [
+        {
+          "beat": "setup",
+          "tags": [
+            "знание"
+          ],
+          "seconds": 40
+        },
+        {
+          "beat": "stimulus",
+          "tags": [
+            "знак"
+          ],
+          "seconds": 45
+        },
+        {
+          "beat": "turn",
+          "tags": [
+            "знание"
+          ],
+          "seconds": 45
+        },
+        {
+          "beat": "resolution",
+          "tags": [
+            "знак",
+            "знание"
+          ],
+          "seconds": 40
+        },
+        {
+          "beat": "stimulus",
+          "tags": [
+            "знание"
+          ],
+          "seconds": 22
+        },
+        {
+          "beat": "resolution",
+          "tags": [
+            "знак"
+          ],
+          "seconds": 16
+        },
+        {
+          "beat": "setup",
+          "tags": [
+            "знак"
+          ],
+          "seconds": 14
+        },
+        {
+          "beat": "turn",
+          "tags": [
+            "знание"
+          ],
+          "seconds": 14
+        },
+        {
+          "beat": "resolution",
+          "tags": [
+            "знак"
+          ],
+          "seconds": 10
+        }
+      ],
+      "total_seconds": 246.0,
+      "verdict": "EXCLUDED_REPHRASE",
+      "reasons": [
+        "too close to H6d32468594: Hamming distance < 2 over axes"
+      ],
+      "expression_counts": {
+        "знак": 5,
+        "знание": 5
+      },
+      "metrics": {
+        "pairwise_distinctiveness": 0.5555555556,
+        "beat_balance": 0.9972778773,
+        "duration_margin": 0.72,
+        "expression_depth": 1.0
+      },
+      "score": 0.7654055854
+    },
+    {
+      "hypothesis_id": "H1f4bad01d2",
+      "axes": {
+        "carrier": "object_narrator",
+        "vantage": "macro_detail",
+        "dramaturgy_frame": "question_search"
+      },
+      "pitch": "Объект сам рассказывает свою историю «как знак сохраняет знание» | Камера живёт в макро-детали; мир крупнее героев | Рамка: живой вопрос ведёт к поиску и находке",
+      "beats": [
+        {
+          "beat": "setup",
+          "tags": [
+            "знак"
+          ],
+          "seconds": 35
+        },
+        {
+          "beat": "resolution",
+          "tags": [
+            "знание"
+          ],
+          "seconds": 30
+        },
+        {
+          "beat": "turn",
+          "tags": [
+            "знание"
+          ],
+          "seconds": 35
+        },
+        {
+          "beat": "setup",
+          "tags": [
+            "знак"
+          ],
+          "seconds": 20
+        },
+        {
+          "beat": "turn",
+          "tags": [
+            "знание"
+          ],
+          "seconds": 18
+        },
+        {
+          "beat": "setup",
+          "tags": [
+            "знание"
+          ],
+          "seconds": 12
+        },
+        {
+          "beat": "stimulus",
+          "tags": [
+            "знак"
+          ],
+          "seconds": 10
+        },
+        {
+          "beat": "resolution",
+          "tags": [
+            "знание"
+          ],
+          "seconds": 12
+        }
+      ],
+      "total_seconds": 172.0,
+      "verdict": "REJECTED",
+      "reasons": [
+        "structure mismatch: required phase order ['setup', 'stimulus', 'turn', 'resolution'], first occurrences ['setup', 'resolution', 'turn', 'stimulus']"
+      ],
+      "expression_counts": {
+        "знак": 3,
+        "знание": 5
+      }
+    },
+    {
+      "hypothesis_id": "H62d6f7eda4",
+      "axes": {
+        "carrier": "object_narrator",
+        "vantage": "macro_detail",
+        "dramaturgy_frame": "failure_insight"
+      },
+      "pitch": "Объект сам рассказывает свою историю «как знак сохраняет знание» | Камера живёт в макро-детали; мир крупнее героев | Рамка: неудача оборачивается озарением",
+      "beats": [
+        {
+          "beat": "setup",
+          "tags": [
+            "знак"
+          ],
+          "seconds": 35
+        },
+        {
+          "beat": "resolution",
+          "tags": [
+            "знание"
+          ],
+          "seconds": 30
+        },
+        {
+          "beat": "turn",
+          "tags": [
+            "знание"
+          ],
+          "seconds": 35
+        },
+        {
+          "beat": "setup",
+          "tags": [
+            "знак"
+          ],
+          "seconds": 20
+        },
+        {
+          "beat": "turn",
+          "tags": [
+            "знание"
+          ],
+          "seconds": 18
+        },
+        {
+          "beat": "setup",
+          "tags": [
+            "знак"
+          ],
+          "seconds": 14
+        },
+        {
+          "beat": "turn",
+          "tags": [
+            "знание"
+          ],
+          "seconds": 14
+        },
+        {
+          "beat": "resolution",
+          "tags": [
+            "знак"
+          ],
+          "seconds": 10
+        }
+      ],
+      "total_seconds": 176.0,
+      "verdict": "REJECTED",
+      "reasons": [
+        "structure mismatch: missing required beats ['stimulus']"
+      ],
+      "expression_counts": {
+        "знак": 4,
+        "знание": 4
+      }
+    },
+    {
+      "hypothesis_id": "H6c36c562af",
+      "axes": {
+        "carrier": "object_narrator",
+        "vantage": "hero_gaze",
+        "dramaturgy_frame": "question_search"
+      },
+      "pitch": "Объект сам рассказывает свою историю «как знак сохраняет знание» | Зритель видит событие глазами героя-ребёнка | Рамка: живой вопрос ведёт к поиску и находке",
+      "beats": [
+        {
+          "beat": "setup",
+          "tags": [
+            "знак"
+          ],
+          "seconds": 35
+        },
+        {
+          "beat": "resolution",
+          "tags": [
+            "знание"
+          ],
+          "seconds": 30
+        },
+        {
+          "beat": "turn",
+          "tags": [
+            "знание"
+          ],
+          "seconds": 35
+        },
+        {
+          "beat": "stimulus",
+          "tags": [
+            "знание"
+          ],
+          "seconds": 22
+        },
+        {
+          "beat": "resolution",
+          "tags": [
+            "знак"
+          ],
+          "seconds": 16
+        },
+        {
+          "beat": "setup",
+          "tags": [
+            "знание"
+          ],
+          "seconds": 12
+        },
+        {
+          "beat": "stimulus",
+          "tags": [
+            "знак"
+          ],
+          "seconds": 10
+        },
+        {
+          "beat": "resolution",
+          "tags": [
+            "знание"
+          ],
+          "seconds": 12
+        }
+      ],
+      "total_seconds": 172.0,
+      "verdict": "REJECTED",
+      "reasons": [
+        "structure mismatch: required phase order ['setup', 'stimulus', 'turn', 'resolution'], first occurrences ['setup', 'resolution', 'turn', 'stimulus']"
+      ],
+      "expression_counts": {
+        "знак": 3,
+        "знание": 5
+      }
+    },
+    {
+      "hypothesis_id": "H79713756d4",
+      "axes": {
+        "carrier": "object_narrator",
+        "vantage": "hero_gaze",
+        "dramaturgy_frame": "failure_insight"
+      },
+      "pitch": "Объект сам рассказывает свою историю «как знак сохраняет знание» | Зритель видит событие глазами героя-ребёнка | Рамка: неудача оборачивается озарением",
+      "beats": [
+        {
+          "beat": "setup",
+          "tags": [
+            "знак"
+          ],
+          "seconds": 35
+        },
+        {
+          "beat": "resolution",
+          "tags": [
+            "знание"
+          ],
+          "seconds": 30
+        },
+        {
+          "beat": "turn",
+          "tags": [
+            "знание"
+          ],
+          "seconds": 35
+        },
+        {
+          "beat": "stimulus",
+          "tags": [
+            "знание"
+          ],
+          "seconds": 22
+        },
+        {
+          "beat": "resolution",
+          "tags": [
+            "знак"
+          ],
+          "seconds": 16
+        },
+        {
+          "beat": "setup",
+          "tags": [
+            "знак"
+          ],
+          "seconds": 14
+        },
+        {
+          "beat": "turn",
+          "tags": [
+            "знание"
+          ],
+          "seconds": 14
+        },
+        {
+          "beat": "resolution",
+          "tags": [
+            "знак"
+          ],
+          "seconds": 10
+        }
+      ],
+      "total_seconds": 176.0,
+      "verdict": "REJECTED",
+      "reasons": [
+        "structure mismatch: required phase order ['setup', 'stimulus', 'turn', 'resolution'], first occurrences ['setup', 'resolution', 'turn', 'stimulus']"
+      ],
+      "expression_counts": {
+        "знак": 4,
+        "знание": 4
+      }
+    }
+  ],
+  "counts": {
+    "generated": 16,
+    "eligible": 10,
+    "rejected": 6,
+    "excluded_rephrase": 6,
+    "shortlisted": 4
+  },
+  "provenance": {
+    "engine": "creative_discovery_v10",
+    "request_sha256": "a309bfb211cdea3e02615a677957c5c5d3f17ae098ec4eb3598db4d50c39ef3c",
+    "criteria": [
+      {
+        "id": "distinct",
+        "kind": "pairwise_distinctiveness",
+        "weight": 0.4
+      },
+      {
+        "id": "balance",
+        "kind": "beat_balance",
+        "weight": 0.3
+      },
+      {
+        "id": "margin",
+        "kind": "duration_margin",
+        "weight": 0.2
+      },
+      {
+        "id": "depth",
+        "kind": "expression_depth",
+        "weight": 0.1
+      }
+    ]
+  },
+  "selection": {
+    "hypothesis_id": "H7a49c337d9",
+    "score": 0.8413127783,
+    "axes": {
+      "carrier": "transforming_object",
+      "vantage": "macro_detail",
+      "dramaturgy_frame": "question_search"
+    },
+    "pitch": "Тема «как знак сохраняет знание» раскрывается через объект, который меняется на глазах, пока ребёнок смотрит | Камера живёт в макро-детали; мир крупнее героев | Рамка: живой вопрос ведёт к поиску и находке",
+    "total_seconds": 227.0,
+    "metrics": {
+      "pairwise_distinctiveness": 0.6296296296,
+      "beat_balance": 0.9826475328,
+      "duration_margin": 0.9733333333,
+      "expression_depth": 1.0
+    },
+    "reasons": [
+      "highest weighted score among distinct eligible hypotheses",
+      "diversity: min Hamming distance within shortlist = 2"
+    ]
+  },
+  "intent_spec": {
+    "intent_id": "DISC-APO-EP004-001-H7a49c337d9",
+    "objective": "Тема «как знак сохраняет знание» раскрывается через объект, который меняется на глазах, пока ребёнок смотрит | Камера живёт в макро-детали; мир крупнее героев | Рамка: живой вопрос ведёт к поиску и находке",
+    "required_outputs": [
+      "story_reel_plan"
+    ],
+    "preferences": {
+      "discovery_id": "DISC-APO-EP004-001",
+      "selected_axes": {
+        "carrier": "transforming_object",
+        "vantage": "macro_detail",
+        "dramaturgy_frame": "question_search"
+      },
+      "discovery_schema": "GENESIS-DISCOVERY-1",
+      "discovery_score": 0.8413127783
+    }
+  }
+}

@@ -31,6 +31,14 @@
       только после PASS публикует master + QC report в content-addressed media store.
       Конфиги и выходы ограничены `project_root`; тесты: `test_real_video_runtime_v08.py`.
       Адаптер не подменяет production credentials и не запускает публикацию.
+- [x] **v0.10 — Creative Discovery**: `creative_discovery_v10.py` порождает из одного
+      намерения множество действительно различных художественных гипотез (оси — данные),
+      проверяет каждую исполняемыми гейтами (фазы, покрытие выражений, длительность,
+      must-not-say, совместимость), отбирает по весам критериев с различимостью
+      (Хэмминг по осям) и fail-closed при недостатке критериев или различимых гипотез.
+      Выбранный кандидат компилируется в IntentSpec для intent_runtime_v08.
+      19 тестов; первый живой прогон — EP004 (`demo/creative_discovery_ep004/`).
+      Содержание осей и утверждение концепции — ответственность проекта и человека.
 - [ ] **v0.8 follow-up — distributed execution**: durable межпроцессные/межхостовые
       leases, очереди и shared-store locking; реальный multi-worker deployment,
       независимый visual/aesthetic QA и release adapters.

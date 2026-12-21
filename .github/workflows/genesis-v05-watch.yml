@@ -40,6 +40,8 @@ jobs:
         run: python3 -m unittest -v test_intent_runtime_v08
       - name: Тесты распределённого исполнения и визуального Witness v0.9
         run: python3 -m unittest -v test_distributed_v09
+      - name: Creative Discovery v0.10 — порождение и отбор художественных гипотез
+        run: python3 -m unittest -v test_creative_discovery_v10
       - name: Неподвижная точка x* = T(x*)
         run: python3 lattice.py fixed_point_run.json
       - name: Operator Genesis на реальных находках флота
