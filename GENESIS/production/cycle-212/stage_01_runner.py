@@ -227,6 +227,52 @@ def _read_verified_artifact(path: Path, item_id: int) -> dict[str, Any]:
     return artifact
 
 
+
+def _read_current_artifact(item_id: int, source_hash: str, inputs_dir: Path,
+                           output_dir: Path, items_dir: Path,
+                           visiting: set[int] | None = None) -> dict[str, Any]:
+    """Verify an external artifact against today's source, input, code and full lineage."""
+    visiting = set() if visiting is None else visiting
+    if item_id in visiting:
+        raise ValueError(f"Циклическая provenance-зависимость: {sorted(visiting | {item_id})}")
+    visiting.add(item_id)
+    try:
+        input_path = inputs_dir / f"{item_id:03d}.json"
+        if not input_path.is_file():
+            raise ValueError(f"Нет текущего входа для upstream-пункта {item_id}")
+        _, dependencies = _read_input(input_path)
+        module, _, module_path = _load_module(item_id, items_dir)
+        artifact_path = output_dir / f"GEN-PROD-{item_id:03d}.json"
+        if not artifact_path.is_file():
+            raise ValueError(f"Отсутствует upstream-артефакт {item_id}")
+        artifact = _read_verified_artifact(artifact_path, item_id)
+
+        current_upstream = {
+            dep: _read_current_artifact(dep, source_hash, inputs_dir, output_dir,
+                                        items_dir, visiting)
+            for dep in dependencies
+        }
+        upstream_hashes = {str(dep): current_upstream[dep]["result_sha256"]
+                           for dep in dependencies}
+        module_version = str(getattr(module, "VERSION", "unknown"))
+        expected_payload = {
+            "schema_version": SCHEMA_VERSION,
+            "source_sha256": source_hash,
+            "input_sha256": sha256_file(input_path),
+            "algorithm_sha256": sha256_file(module_path),
+            "algorithm_version": module_version,
+            "upstream_result_sha256": upstream_hashes,
+        }
+        expected_fingerprint = sha256_bytes(canonical_bytes(expected_payload))
+        if artifact.get("fingerprint") != expected_fingerprint:
+            raise ValueError(
+                f"Устаревший upstream-артефакт {item_id}: изменились источник, "
+                "вход, алгоритм или один из upstream-результатов"
+            )
+        return artifact
+    finally:
+        visiting.remove(item_id)
+
 def _supports_upstream(function: Any) -> bool:
     parameters = inspect.signature(function).parameters
     return "upstream" in parameters or any(
@@ -255,15 +301,14 @@ def execute_stage(source: Path, inputs_dir: Path, output_dir: Path,
     output_dir.mkdir(parents=True, exist_ok=True)
     external = sorted({dep for deps in dependencies.values() for dep in deps if dep not in selected})
     artifacts: dict[int, dict[str, Any]] = {}
+    source_hash = sha256_file(source)
     for dep in external:
-        path = output_dir / f"GEN-PROD-{dep:03d}.json"
-        if not path.is_file():
-            raise ValueError(f"Отсутствует upstream-артефакт {dep}")
-        artifacts[dep] = _read_verified_artifact(path, dep)
+        artifacts[dep] = _read_current_artifact(
+            dep, source_hash, inputs_dir, output_dir, items_dir
+        )
 
     order = topological_order({node: [dep for dep in deps if dep in selected]
                                for node, deps in dependencies.items()})
-    source_hash = sha256_file(source)
     completed: list[dict[str, Any]] = []
 
     for item_id in order:
