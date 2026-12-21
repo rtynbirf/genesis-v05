@@ -100,6 +100,7 @@ class IntentRuntime:
             handle.flush()
             try:
                 import os
+
                 os.fsync(handle.fileno())
             except OSError:
                 pass
@@ -144,7 +145,7 @@ class IntentRuntime:
     @staticmethod
     def topological_order(tasks: dict[str, Task]) -> list[str]:
         indegree = {key: 0 for key in tasks}
-        children = {key: [] for key in tasks}
+        children: dict[str, list[str]] = {key: [] for key in tasks}
         for task in tasks.values():
             for parent in task.depends_on:
                 if parent not in tasks:
@@ -164,7 +165,7 @@ class IntentRuntime:
                     ready.append(child)
                     ready.sort()
         if len(order) != len(tasks):
-            cyclic = sorted(key for key, degree in indegree.items() if degree):
+            cyclic = sorted(key for key, degree in indegree.items() if degree)
             raise ContractError(f"dependency cycle detected: {', '.join(cyclic)}")
         return order
 
@@ -269,8 +270,13 @@ class IntentRuntime:
                         self._verify_task_output(task, content)
                         digest = sha256(_canonical(content)).hexdigest()
                         artifact = Artifact(
-                            f"art-{digest[:16]}", task.output_type, content, digest,
-                            task_id, tuple(a.artifact_id for a in parents.values()), verdict="PASS",
+                            f"art-{digest[:16]}",
+                            task.output_type,
+                            content,
+                            digest,
+                            task_id,
+                            tuple(a.artifact_id for a in parents.values()),
+                            verdict="PASS",
                         )
                         run.artifacts[task_id] = artifact
                         self._persist(artifact, task_id)
@@ -284,7 +290,8 @@ class IntentRuntime:
                 run.event("TASK_FAILED", task_id=task_id, error=task.error)
                 self._journal({"kind": "TASK_FAILED", "task_id": task_id, "error": task.error, "at": _utc()})
         missing_outputs = [
-            key for key in run.required_outputs
+            key
+            for key in run.required_outputs
             if key not in run.artifacts or run.tasks[key].status != "ACCEPTED"
         ]
         run.verdict = "PASS" if not missing_outputs else "PARTIAL"
@@ -390,6 +397,7 @@ def run_file(
 
 if __name__ == "__main__":
     import argparse
+
     parser = argparse.ArgumentParser(description="GENESIS bounded Intent -> Artifact runtime")
     parser.add_argument("intent", help="path to intent JSON")
     parser.add_argument("--out", default="genesis-run.json", help="execution report path")
@@ -397,10 +405,16 @@ if __name__ == "__main__":
     parser.add_argument("--journal", default=".genesis-artifacts/journal.jsonl", help="append-only journal path")
     args = parser.parse_args()
     result = run_file(args.intent, args.out, args.artifacts, args.journal)
-    print(json.dumps({
-        "intent_id": result["intent_id"],
-        "verdict": result["verdict"],
-        "tasks": result["tasks"],
-        "report": args.out,
-    }, ensure_ascii=False, indent=2))
+    print(
+        json.dumps(
+            {
+                "intent_id": result["intent_id"],
+                "verdict": result["verdict"],
+                "tasks": result["tasks"],
+                "report": args.out,
+            },
+            ensure_ascii=False,
+            indent=2,
+        )
+    )
     raise SystemExit(0 if result["verdict"] == "PASS" else 2)
