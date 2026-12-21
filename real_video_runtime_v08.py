@@ -244,7 +244,9 @@ class RealVideoPackageWorker:
             raise ProductionRejected("package blocked: independent final-master QA must be PASS")
         video_path = Path(self.project_root / "assets/release")
         config = json.loads(self.config_path.read_text(encoding="utf-8"))
-        episode_dir = config["episode_dir"]
+        episode_dir = config.get("episode_dir")
+        if not isinstance(episode_dir, str) or not episode_dir or Path(episode_dir).name != episode_dir:
+            raise ValueError("episode_dir must be a safe single directory name")
         episode_no = config.get("episode_no", 2)
         if not isinstance(episode_no, int) or isinstance(episode_no, bool) or episode_no < 1:
             raise ValueError("episode_no must be a positive integer")
@@ -344,6 +346,12 @@ def build_real_video_manifest(
     config = Path(config_path).resolve()
     if config != root and root not in config.parents:
         raise ValueError("episode config must remain inside project_root")
+    if not config.is_file():
+        raise FileNotFoundError(f"episode config not found: {config}")
+    episode_contract = json.loads(config.read_text(encoding="utf-8"))
+    episode_dir = episode_contract.get("episode_dir")
+    if not isinstance(episode_dir, str) or not episode_dir or Path(episode_dir).name != episode_dir:
+        raise ValueError("episode_dir must be a safe single directory name")
     if not intent_id.strip() or not objective.strip():
         raise ValueError("intent_id and objective are required")
     state = Path(state_dir).resolve()
