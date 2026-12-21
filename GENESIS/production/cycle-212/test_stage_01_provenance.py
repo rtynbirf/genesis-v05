@@ -79,8 +79,8 @@ class Stage01ProvenanceTests(unittest.TestCase):
             runner.execute_stage(source, inputs, outputs, items, [1])
             path = items / "item_001_format_classifier.py"
             path.write_text(
-                'ITEM_ID = "GEN-PROD-001"\\nVERSION = "2"\\n'
-                'def classify(brief): return {"value": brief["value"]}\\n',
+                'ITEM_ID = "GEN-PROD-001"\nVERSION = "2"\n'
+                'def classify(brief): return {"value": brief["value"]}\n',
                 encoding="utf-8",
             )
             with self.assertRaisesRegex(ValueError, "Устаревший upstream-артефакт 1"):
