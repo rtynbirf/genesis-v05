@@ -9,12 +9,12 @@
   ],
   "artifacts": [
     "GENESIS/production/cycle-212/ITEM_003_SPEC.md",
+    "GENESIS/production/cycle-212/examples/item_003_project_brief.json",
     "GENESIS/production/cycle-212/item_003_audience_classifier.py",
-    "GENESIS/production/cycle-212/test_item_003.py",
-    "GENESIS/production/cycle-212/examples/item_003_project_brief.json"
+    "GENESIS/production/cycle-212/test_item_003.py"
   ],
   "test_command": "python -m unittest discover -s GENESIS/production/cycle-212 -p 'test_item_003.py' -v",
-  "test_cases": 13,
+  "test_cases": 17,
   "execution_status": "PENDING_CI",
   "acceptance_status": "IMPLEMENTED_NOT_ACCEPTED",
   "limitations": [
