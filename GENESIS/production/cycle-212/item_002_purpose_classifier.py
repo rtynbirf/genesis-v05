@@ -109,6 +109,9 @@ def classify(brief: dict[str, Any]) -> PurposeDecision:
     approved = (isinstance(approval, dict) and approval.get("status") == "APPROVED"
                 and isinstance(approval.get("approved_by"), str) and approval["approved_by"].strip()
                 and _valid_timestamp(approval.get("approved_at")))
+    if approval is not None and not approved:
+        warnings.append("Запись утверждения неполна или некорректна; она не может блокировать цель.")
+        status = "NEEDS_REVIEW"
     if approved and status == "READY_FOR_APPROVAL":
         status = "LOCKED"
     elif approved:
