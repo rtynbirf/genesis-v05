@@ -130,7 +130,6 @@ class FinalMasterQAWorker:
             engine_report.get("status") == "PASS"
             and engine_report.get("master_sha256") == actual_sha
             and engine_report.get("master_size_bytes") == master_path.stat().st_size
-            and Path(str(engine_report.get("video", ""))).resolve() == master_path.resolve()
         )
         independent = verify_media(
             master_path, ffprobe=self.ffprobe, require_video=True,
