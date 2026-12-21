@@ -15,7 +15,7 @@ def compile_differentiation(data):
  di=data["differentiation_inputs"]
  fields={"distinctive_premise","distinctive_conflict","world_or_setting_signature","character_relationship_signature","narrative_form_signature","emotional_signature","visual_or_aesthetic_signature","audience_promise","reference_projects","comparison_dimensions","claimed_differences","supporting_evidence","known_similarities","uncertainties","search_scope"}
  if not isinstance(di,dict) or set(di)!=fields: raise ValueError(f"differentiation_inputs fields must be exactly {sorted(fields)}")
- clean={k:req(v,k) for k,v in di.items() if k not in {"reference_projects","comparison_dimensions","claimed_differences","supporting_evidence"}}
+ clean={k:req(v,k) for k,v in di.items() if k not in {"reference_projects","comparison_dimensions","claimed_differences","supporting_evidence","known_similarities","uncertainties"}}
  refs=di["reference_projects"];dims=di["comparison_dimensions"];claims=di["claimed_differences"];evidence=di["supporting_evidence"]
  if not isinstance(refs,list) or not refs or any(not isinstance(x,dict) or set(x)!={"reference_id","title","creator_or_source"} or any(not isinstance(v,str) or not v.strip() for v in x.values()) for x in refs): raise ValueError("reference_projects must contain identified references with title and creator_or_source")
  if len({x["reference_id"] for x in refs})!=len(refs): raise ValueError("reference_id values must be unique")
