@@ -198,3 +198,13 @@ INV_LEDGER.jsonl, .github/dependabot.yml (github-actions only — stdlib-only),
 - Локальные доказательства: 1418 + волна 2 = cycle-212 discover OK;
   спецификации и реестр согласованы; статусы 061-069 остаются
   IMPLEMENTED_TESTS_PENDING до зелёного CI на точном HEAD.
+
+- Подтверждение CI (наблюдаемо, 2026-12-22): push 5df0cdf7 -> main; на точном
+  HEAD зелёные прогоны GitHub Actions: production-cycle-212 #417 (py_compile
+  glob + integrity-check реестра 001-069 + NAR-022 + контрактные тесты),
+  genesis-v05-watch #3796, pentad #3104. Триггер-фикс подтверждён: workflow
+  реально исполняется на push в main (до исправления `branches:` workflow
+  пропускал пуш в main). Статусы 061-069 в реестре остаются
+  IMPLEMENTED_TESTS_PENDING: это статус ПРИЁМКИ (ворота 062-069 по
+  доказательствам), а не CI; CI зелёный - необходимое, но недостаточное
+  условие (ТЗ v2: PR и зелёный CI не равны приёмке).
