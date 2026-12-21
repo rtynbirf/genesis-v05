@@ -153,6 +153,32 @@ class ProcessRegistry:
                         },
                     }
                 )
+            elif pid == "PRE.storyboard":
+                tasks.append(
+                    {
+                        "task_id": pid,
+                        "capability": "core.storyboard",
+                        "depends_on": list(proc.depends_on),
+                        "inputs": {},
+                        "acceptance": {
+                            "type": "object",
+                            "required_keys": ["kind", "panels", "panel_count"],
+                        },
+                    }
+                )
+            elif pid == "PRE.animatic":
+                tasks.append(
+                    {
+                        "task_id": pid,
+                        "capability": "core.animatic",
+                        "depends_on": list(proc.depends_on),
+                        "inputs": {"seconds_per_panel": 2.0},
+                        "acceptance": {
+                            "type": "object",
+                            "required_keys": ["kind", "frames", "duration_s"],
+                        },
+                    }
+                )
             else:
                 tasks.append(
                     {
