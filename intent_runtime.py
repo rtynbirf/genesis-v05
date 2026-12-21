@@ -3,7 +3,8 @@
 stdlib-only, capability-bound, fail-closed.
 Durable: journal+fsync, resume, content-addressed store,
 parallel frontier waves, concurrent in-wave ThreadPool,
-schema gate, per-task timeout, duration_ms.
+schema gate, per-task timeout, duration_ms,
+content-addressed binary blobs (media path).
 """
 from __future__ import annotations
 
@@ -23,6 +24,7 @@ class ContractError(ValueError):
 
 SUPPORTED_INTENT_SCHEMAS = frozenset({"genesis.intent.v1"})
 DEFAULT_TASK_TIMEOUT_S = 30.0
+BLOB_MARKER = "__genesis_blob__"
 
 
 def _utc() -> str:
@@ -43,6 +45,8 @@ class Artifact:
     parents: tuple[str, ...] = ()
     created_at: str = field(default_factory=_utc)
     verdict: str = "UNVERIFIED"
+    blob_relpath: str | None = None
+    blob_bytes: int | None = None
 
 
 @dataclass
@@ -218,19 +222,30 @@ class IntentRuntime:
                 payload = json.loads(path.read_text(encoding="utf-8"))
             except (json.JSONDecodeError, OSError):
                 continue
-            if payload.get("content_hash") != sha256(_canonical(payload.get("content"))).hexdigest():
-                continue
+            content_hash = str(payload.get("content_hash", ""))
+            blob_relpath = payload.get("blob_relpath")
+            if blob_relpath:
+                blob_path = self.store / str(blob_relpath)
+                if not blob_path.exists():
+                    continue
+                if sha256(blob_path.read_bytes()).hexdigest() != content_hash:
+                    continue
+            else:
+                if content_hash != sha256(_canonical(payload.get("content"))).hexdigest():
+                    continue
             if payload.get("producer_task") != task_id:
                 continue
             artifact = Artifact(
                 artifact_id=str(payload["artifact_id"]),
                 artifact_type=str(payload.get("artifact_type", "json")),
                 content=payload.get("content"),
-                content_hash=str(payload["content_hash"]),
+                content_hash=content_hash,
                 producer_task=task_id,
                 parents=tuple(payload.get("parents", ())),
                 created_at=str(payload.get("created_at", _utc())),
                 verdict=str(payload.get("verdict", "PASS")),
+                blob_relpath=str(blob_relpath) if blob_relpath else None,
+                blob_bytes=payload.get("blob_bytes"),
             )
             run.artifacts[task_id] = artifact
             run.tasks[task_id].status = "ACCEPTED"
@@ -327,16 +342,28 @@ class IntentRuntime:
             return {"ok": False, "error": f"unregistered capability: {handler_name}", "recovered": False}
         try:
             content = handler(dict(task.inputs), parents)
-            self._verify_task_output(task, content)
-            digest = sha256(_canonical(content)).hexdigest()
+            blob_bytes = None
+            meta: Any = content
+            if isinstance(content, dict) and BLOB_MARKER in content:
+                raw = content[BLOB_MARKER]
+                if not isinstance(raw, (bytes, bytearray)):
+                    raise ContractError("blob payload must be bytes")
+                blob_bytes = bytes(raw)
+                meta = content.get("meta", {})
+                self._verify_task_output(task, meta)
+                digest = sha256(blob_bytes).hexdigest()
+            else:
+                self._verify_task_output(task, content)
+                digest = sha256(_canonical(content)).hexdigest()
             return {
                 "ok": True,
                 "recovered": False,
                 "capability": handler_name,
-                "content": content,
+                "content": meta,
                 "digest": digest,
                 "output_type": task.output_type,
                 "parent_ids": tuple(a.artifact_id for a in parents.values()),
+                "blob_bytes": blob_bytes,
             }
         except Exception as exc:
             error = f"{type(exc).__name__}: {exc}"
@@ -344,17 +371,29 @@ class IntentRuntime:
                 fallback = task.fallback_capability
                 try:
                     content = self.handlers[fallback](dict(task.inputs), parents)
-                    self._verify_task_output(task, content)
-                    digest = sha256(_canonical(content)).hexdigest()
+                    blob_bytes = None
+                    meta = content
+                    if isinstance(content, dict) and BLOB_MARKER in content:
+                        raw = content[BLOB_MARKER]
+                        if not isinstance(raw, (bytes, bytearray)):
+                            raise ContractError("blob payload must be bytes")
+                        blob_bytes = bytes(raw)
+                        meta = content.get("meta", {})
+                        self._verify_task_output(task, meta)
+                        digest = sha256(blob_bytes).hexdigest()
+                    else:
+                        self._verify_task_output(task, content)
+                        digest = sha256(_canonical(content)).hexdigest()
                     return {
                         "ok": True,
                         "recovered": True,
                         "from_capability": handler_name,
                         "capability": fallback,
-                        "content": content,
+                        "content": meta,
                         "digest": digest,
                         "output_type": task.output_type,
                         "parent_ids": tuple(a.artifact_id for a in parents.values()),
+                        "blob_bytes": blob_bytes,
                     }
                 except Exception as recovery_error:
                     error += f"; fallback failed: {type(recovery_error).__name__}: {recovery_error}"
@@ -385,6 +424,12 @@ class IntentRuntime:
 
         digest = result["digest"]
         artifact_id = f"art-{digest[:16]}"
+        blob = result.get("blob_bytes")
+        blob_relpath = None
+        blob_len = None
+        if blob is not None:
+            blob_relpath = self._write_blob(digest, blob)
+            blob_len = len(blob)
         artifact = Artifact(
             artifact_id=artifact_id,
             artifact_type=result["output_type"],
@@ -393,6 +438,8 @@ class IntentRuntime:
             producer_task=task_id,
             parents=tuple(result["parent_ids"]),
             verdict="PASS",
+            blob_relpath=blob_relpath,
+            blob_bytes=blob_len,
         )
         run.artifacts[task_id] = artifact
         self._persist(artifact, task_id)
@@ -424,6 +471,20 @@ class IntentRuntime:
                 raise ContractError(f"output missing required keys: {', '.join(missing)}")
         if "equals" in rules and content != rules["equals"]:
             raise ContractError("output does not match required value")
+
+    def _write_blob(self, digest: str, data: bytes) -> str:
+        if not self.store:
+            raise ContractError("blob requires artifact_store")
+        rel = f"blobs/{digest[:2]}/{digest}"
+        path = self.store / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        if path.exists():
+            if path.read_bytes() == data:
+                return rel
+        tmp = path.with_suffix(".tmp")
+        tmp.write_bytes(data)
+        tmp.replace(path)
+        return rel
 
     def _persist(self, artifact: Artifact, task_id: str) -> None:
         if not self.store:
@@ -483,7 +544,25 @@ def builtin_handlers() -> dict[str, Handler]:
             "sections": [artifact.content for _, artifact in sorted(parents.items())],
         }
 
-    return {"core.emit": emit, "core.merge": merge, "core.manifest": format_manifest}
+    def emit_blob(inputs: dict[str, Any], _parents: dict[str, Artifact]) -> Any:
+        data = inputs.get("bytes")
+        if data is None:
+            text = inputs.get("text")
+            if text is None:
+                raise ContractError("emit_blob requires inputs.bytes or inputs.text")
+            data = str(text).encode("utf-8")
+        if isinstance(data, str):
+            data = data.encode("utf-8")
+        if not isinstance(data, (bytes, bytearray)):
+            raise ContractError("emit_blob bytes must be bytes-like")
+        return {BLOB_MARKER: bytes(data), "meta": {"label": inputs.get("label", "blob"), "size": len(data)}}
+
+    return {
+        "core.emit": emit,
+        "core.merge": merge,
+        "core.manifest": format_manifest,
+        "core.emit_blob": emit_blob,
+    }
 
 
 def run_file(
