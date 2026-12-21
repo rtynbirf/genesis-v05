@@ -71,6 +71,19 @@ class ValidationTests(unittest.TestCase):
         a = asset(); a["content"]["beats"] = ["broken"]
         with self.assertRaises(ValueError): ac.validate_asset(a)
 
+    def test_scalar_content_tampering_rejected(self):
+        a = asset(); a["content"] = "tampered scalar"
+        with self.assertRaisesRegex(ValueError, "content_digest does not match content"):
+            ac.validate_asset(a)
+
+    def test_missing_content_rejected(self):
+        a = asset(); del a["content"]
+        with self.assertRaises(ValueError): ac.validate_asset(a)
+
+    def test_chain_digest_rejects_tampered_content(self):
+        a = asset(); a["content"] = "tampered scalar"
+        with self.assertRaises(ValueError): ac.asset_chain_digest([a])
+
     def test_bad_evidence_digest_rejected(self):
         a = asset(); a["evidence"][0]["sha256"] = "nope"
         with self.assertRaises(ValueError): ac.validate_asset(a)
