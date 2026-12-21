@@ -146,7 +146,7 @@ def classify(brief: dict[str, Any]) -> AgeDecision:
         reasons.append("Для каждого MODERATE/HIGH фактора зафиксированы evidence, mitigation и экспертная оценка остаточного риска.")
 
     risk_review_complete = elevated.issubset(controls)
-    status = "NEEDS_INPUT" if follow else ("NEEDS_REVIEW" if elevated and not risk_review_complete else "READY_FOR_APPROVAL")
+    status = "NEEDS_REVIEW" if elevated and not risk_review_complete else ("NEEDS_INPUT" if follow else "READY_FOR_APPROVAL")
     approval = brief.get("decision")
     approved = (
         isinstance(approval, dict)
