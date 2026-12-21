@@ -1,0 +1,51 @@
+{
+  "schema": "genesis.qc_registry.v1",
+  "profile": "CORE",
+  "checks": {
+    "QC-STRUCT-001": {
+      "id": "QC-STRUCT-001",
+      "name": "story has beats",
+      "applies_to": "story_package",
+      "metric": "beat_count",
+      "op": "gte",
+      "threshold": 1,
+      "on_fail": "FAIL"
+    },
+    "QC-STRUCT-002": {
+      "id": "QC-STRUCT-002",
+      "name": "storyboard panel count matches story beats",
+      "applies_to": "storyboard_package",
+      "metric": "panel_count",
+      "op": "gte",
+      "threshold": 1,
+      "on_fail": "FAIL"
+    },
+    "QC-STRUCT-003": {
+      "id": "QC-STRUCT-003",
+      "name": "animatic duration positive",
+      "applies_to": "animatic_package",
+      "metric": "duration_s",
+      "op": "gt",
+      "threshold": 0,
+      "on_fail": "FAIL"
+    },
+    "QC-STRUCT-004": {
+      "id": "QC-STRUCT-004",
+      "name": "animatic has no premature media under PAUSE",
+      "applies_to": "animatic_package",
+      "metric": "media_is_null",
+      "op": "eq",
+      "threshold": true,
+      "on_fail": "FAIL"
+    },
+    "QC-STRUCT-005": {
+      "id": "QC-STRUCT-005",
+      "name": "master lists upstream hashes",
+      "applies_to": "master_package",
+      "metric": "upstream_count",
+      "op": "gte",
+      "threshold": 1,
+      "on_fail": "FAIL"
+    }
+  }
+}
