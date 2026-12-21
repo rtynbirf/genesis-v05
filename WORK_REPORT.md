@@ -2,10 +2,10 @@
 
 ## Что построено
 - GENESIS v0.5 = Operator Genesis (план из диалога-родословной) + «Вывод x* = T(x*)»
-  (матконспект) — **исполнены кодом**: `lattice.py` (точка, Кнастер–Тарский, Банах-оценка),
+  (матконспект) — исполнены кодом: `lattice.py` (точка, Кнастер–Тарский, Банах-оценка),
   `meta_operator.py` (M: panorama-под-Budget, Ψ), `reconcile.py`, `witness_v05.py`,
   `run_operator_genesis.py`. Движок `engine_v0_2.py` — копия из v0.4 без изменений.
-- **31 тест PASS** (`test_v05.py`); база v0.4 — 23/23. Композит на реальных находках
+- 31 тест PASS (`test_v05.py`); база v0.4 — 23/23. Композит на реальных находках
   флота: 6 версий, 17 событий, журнал валиден, 5 способностей, emergent_keys =
   [fleet_scale, genesis_panorama_mark], свидетель CONFIRMED/CONFIRMED.
 
@@ -28,3 +28,69 @@ INV_LEDGER.jsonl, .github/dependabot.yml (github-actions only — stdlib-only),
 ## Числа волны
 Коммитов в этой волне: 3 (сборка 69c93dd → доказательства d43ece8 → канон).
 Все числа взяты из JSON-прогонов, не из головы.
+
+## Волна 2026-12-20 · адаптивное пространство операций v0.6
+- Добавлен `operator_space_v06.py`: цель и набор правил версионируются; кандидаты
+  исполняются на контрольных состояниях; `replan()` выбирает лучший исполняемый
+  вариант; изменение набора принимается только при измеримом улучшении по текущей цели.
+- Изменение цели возможно отдельной версией с указанием причины; прежние версии
+  остаются в истории. Базовый `engine_v0_2.py` не изменялся.
+- Добавлены 5 регрессионных тестов в `test_v06.py`; CI запускает v0.5 и v0.6.
+- Наблюдаемые CI-доказательства: run `50664307082` SUCCESS на SHA
+  `8b07dcadec284bd2d512bd74ec0629fac22e5b70` (v0.5 + v0.6 + остальные шаги);
+  run `50664352496` SUCCESS на SHA `a85022d894a09ecc750b7fa7b36262163a4398c6`.
+  Последующий коммит README `01faec7d323a9da304cf120678d0c6c52eab97ac`
+  меняет только документацию; отдельный CI на нём пока не наблюдался.
+- Статус: базовый слой самоизменения реализован; интеграция с процессной онтологией,
+  DAG-планировщиком, ресурсным расписанием и выпуском реального мультимедиа не завершена.
+
+
+## Продолжение волны 2026-12-20 · процессная онтология и DAG v0.6
+- Добавлены `planner_v06.py` и `test_planner_v06.py`: каталог процессов с историей
+  замен/удалений; разрешение зависимостей артефактов; построение DAG; параллельные
+  фронтиры с блокировкой общих ресурсов; явные capability/dependency gaps; replan
+  с исключением отказавшей реализации.
+- Семь регрессионных тестов покрывают сборку графа, параллельность, ресурсные locks,
+  отсутствующую capability, альтернативный replan, цикл, бюджет и изменение каталога.
+- CI run `50664602429` — SUCCESS на SHA
+  `f6f04c5c2a6bf2ee2fe37cf936d6e9b5e1eca2d1`; все шаги v0.5, v0.6, DAG, lattice,
+  Operator Genesis и Witness — SUCCESS.
+- Граница: это планировщик, не runtime-исполнитель. Workers, leases, retries,
+  persistent artifact registry, idempotency и реальные рендереры ещё не подключены.
+
+
+## Продолжение волны 2026-12-20 · runtime-исполнение v0.6
+- Добавлен `runtime_v06.py`: capability-bound workers, параллельное исполнение
+  независимых задач, проверка полного набора выходов, повторные попытки, отмена,
+  content-addressed SHA-256 артефакты, provenance, idempotency cache и
+  recovery-replan после отказа реализации.
+- В fingerprint входят контракт процесса, входные artifact IDs и версия worker;
+  план отклоняется, если контракт процесса изменился после построения DAG.
+- Добавлено 8 регрессионных тестов в `test_runtime_v06.py`, включая конкурентное
+  исполнение через barrier, повтор после временного сбоя, кэширование, отмену и
+  переход на альтернативный renderer.
+- CI run `50665110178` — SUCCESS на SHA
+  `bc5050816b60b12328d86e56cb26b001e4ef8ad4`; тесты v0.5, operation-space,
+  DAG, runtime, lattice, Operator Genesis и Witness — SUCCESS. Дополнительно:
+  публикация набора выходов атомарна; смена версии worker инвалидирует fingerprint.
+- Граница: registry/cache пока in-memory; нет durable queue/leases/restart recovery,
+  binary media storage и подключённых реальных TTS/T2I/video workers.
+
+
+## Волна 2026-12-20 · durable runtime v0.6
+- `ArtifactRegistry` теперь опционально сохраняет content-addressed artifacts,
+  latest pointers и fingerprint cache в атомарный JSON snapshot.
+- При восстановлении проверяются content hash, identity hash, hash provenance-записи,
+  ссылки на родителей, latest pointers и cache references; повреждённое состояние
+  отклоняется fail-closed.
+- `ExecutionEngine` пишет append-only JSONL события RUN_STARTED, TASK_QUEUED,
+  TASK_ACCEPTED/REUSED/FAILED и RUN_FINISHED; каждая запись flush/fsync.
+- Регрессионные тесты моделируют перезапуск новым экземпляром registry/engine,
+  подтверждают повторное использование принятого артефакта без повторного вызова
+  worker и отклонение подмены содержимого/провенанса.
+- Реализация добавлена поверх v0.6 planner/runtime; `engine_v0_2.py` и состояние
+  производственного pipeline не менялись.
+- CI подтверждён на точном HEAD SHA `c7617e50758d7b928d69ba4be55c5017b16d226d`:
+  `genesis-v05-watch` run `50676297404` SUCCESS; `А ПОЧЕМУ? — agent PR gate`
+  run `50676303285` SUCCESS. Runtime suite: 11/11 PASS, включая restart/resume,
+  tamper rejection и provenance tampering.
