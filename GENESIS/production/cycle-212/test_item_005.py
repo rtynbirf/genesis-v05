@@ -45,4 +45,5 @@ class PlatformTests(unittest.TestCase):
  def test_approval_rejects_blank_approver(self):
   b={**BASE,"viewing_platform":{**BASE["viewing_platform"],"decision":{"status":"APPROVED","approved_by":"  ","approved_at":"2026-12-19T00:00:00Z"}}}
   self.assertEqual(M.classify(b).status,"NEEDS_REVIEW")
-\nif __name__=="__main__": unittest.main()
+
+if __name__=="__main__": unittest.main()
