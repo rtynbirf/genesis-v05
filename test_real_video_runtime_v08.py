@@ -37,12 +37,14 @@ def make_fixture(root: Path, report: dict):
         "ep=cfg['episode_dir']\n"
         "rel=pathlib.Path('assets/release')/ep\n"
         "(rel/'qc').mkdir(parents=True, exist_ok=True)\n"
-        "master=rel/'ep002_master_16x9_v1.mp4'\n"
+        "episode_no=cfg.get('episode_no',2)\n"
+        "master_name=cfg.get('master_filename',f'ep{episode_no:03d}_master_16x9_v1.mp4')\n"
+        "master=rel/master_name\n"
         "master.write_bytes(b'fake-mp4')\n"
         "report=json.loads(" + repr(json.dumps(report)) + ")\n"
         "report['master_sha256']=report.pop('forced_master_sha256',hashlib.sha256(master.read_bytes()).hexdigest())\n"
         "report['master_size_bytes']=master.stat().st_size\n"
-        "(rel/'qc'/'ep002_master_16x9_v1_verify.json').write_text(json.dumps(report))\n",
+        "(rel/'qc'/(master.stem+'_verify.json')).write_text(json.dumps(report))\n",
         encoding="utf-8",
     )
     config = root / "episodes" / "episode.json"
@@ -65,6 +67,18 @@ class RealVideoRuntimeTests(unittest.TestCase):
             self.assertTrue(store.verify(result["video"]))
             self.assertTrue(store.verify(result["production_verify"]))
             self.assertEqual(result["video"]["sha256"], hashlib.sha256(b"fake-mp4").hexdigest())
+
+    def test_master_filename_is_derived_from_episode_contract(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            script, config = make_fixture(root, PASS)
+            episode = json.loads(config.read_text())
+            episode["episode_no"] = 3
+            config.write_text(json.dumps(episode))
+            store = BinaryArtifactStore(root / "binary")
+            result = RealVideoEngineWorker(script, root, store)({"config_path": str(config)})
+            self.assertEqual(result["video"]["sha256"], hashlib.sha256(b"fake-mp4").hexdigest())
+            self.assertTrue((root / "assets/release/episode-001/ep003_master_16x9_v1.mp4").is_file())
 
     def test_verify_failure_never_publishes_a_master(self):
         with tempfile.TemporaryDirectory() as tmp:
