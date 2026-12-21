@@ -61,7 +61,7 @@ class BinaryArtifactStoreTests(unittest.TestCase):
             registered = register_media_workers(registry, BinaryArtifactStore(Path(tmp) / "store"))
             self.assertEqual(set(registered), {"media.image.generate", "media.qa.structural"})
             self.assertEqual(set(registry.items), {"media.image.generate", "media.qa.structural"})
-            self.assertEqual(registry.items["media.image.generate"][1], "z-ai-cli-v1")
+            self.assertEqual(registry.items["media.image.generate"][1], "z-ai-cli-v2")
 
     def test_detects_tampering(self):
         with tempfile.TemporaryDirectory() as tmp:
