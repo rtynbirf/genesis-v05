@@ -1,0 +1,29 @@
+# Exact-HEAD CI for the canonical Intent → Artifact kernel (PR #241 spine).
+name: intent-runtime
+on:
+  push:
+    paths:
+      - 'intent_runtime.py'
+      - 'test_intent_runtime.py'
+      - 'examples/intent_minimal.json'
+      - '.github/workflows/intent-runtime.yml'
+  pull_request:
+    paths:
+      - 'intent_runtime.py'
+      - 'test_intent_runtime.py'
+      - 'examples/intent_minimal.json'
+      - '.github/workflows/intent-runtime.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: unit tests (exact HEAD)
+        run: python3 -m unittest -v test_intent_runtime.py
+      - name: end-to-end minimal intent
+        run: |
+          python3 intent_runtime.py examples/intent_minimal.json --out run-report.json --artifacts /tmp/g-arts --journal /tmp/g-arts/journal.jsonl
+          python3 -c "import json; r=json.load(open('run-report.json')); assert r['verdict']=='PASS', r; print('e2e PASS', r['intent_id'])"
