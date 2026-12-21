@@ -44,3 +44,7 @@ Technical Profile: item_id, algorithm_version, project_id, status, normalized vi
 ## Зависимости и влияние
 Вход: пункты 1–13 (тип, цель, аудитория, возраст, платформа, распространение, жанр, концепция, эмоциональная и содержательная модель, длительность и сериализация).
 Выход: технический профиль для бюджетирования, выбора пайплайна, ассетов, рендера, звука, QC и мастеринга.
+
+
+## Contract correction (v1.1.0)
+Required-field matching uses the normalized leaf key under the declared video/audio object, rather than comparing a dotted path to a leaf-key dictionary. Approval timestamps must parse as ISO-8601 with an explicit UTC offset (`Z` or numeric offset); malformed and timezone-naive timestamps remain `NEEDS_REVIEW` and cannot lock the profile. The approval identity itself is not authenticated by this compiler.
