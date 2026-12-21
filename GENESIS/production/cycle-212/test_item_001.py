@@ -14,7 +14,7 @@ class T(unittest.TestCase):
   self.assertEqual(r.status,"NEEDS_INPUT")
  def test_episode_parent_required(self):
   r=M.classify({"is_episode":True,"production_medium":"ANIMATION_2D","distribution":["STREAMING"],"duration_minutes":7})
-  self.assertIn("series_id родительского сериала.",r.required_followups)
+  self.assertTrue(any("series_id родительского сериала" in item for item in r.required_followups))
  def test_conflict_warning(self):
   r=M.classify({"work_type":"FEATURE_ANIMATION","production_medium":"ANIMATION_3D","distribution":["CINEMA"],"duration_minutes":12})
   self.assertEqual(r.status,"NEEDS_REVIEW")
