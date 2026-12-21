@@ -4,6 +4,14 @@
 
 ## [Unreleased]
 ### Added
+- GENESIS 3.0 core (branch `genesis-3.0/living-film-model-core`):
+  - `living_film_model_v30.py` — Living Film Model: causal entity state
+    (Character / Prop / Location / Event / Shot), revision checks, impact analysis,
+    shot-context injection, SHA-256 chain hash. Pure projection, no Runtime rewrite.
+  - `acceptance_contract_v30.py` — Acceptance Contract + Independent Evaluator
+    (L1 deterministic / L2 perceptual / L3 narrative event contracts / L4 artistic).
+    L4 forbids self-approval by construction.
+  - `test_living_film_model_v30.py`, `test_acceptance_contract_v30.py`.
 - GENESIS v0.9 — распределённый слой исполнения: `distributed_v09.py` (очередь на SQLite WAL,
   атомарный claim с lease TTL и захватом просроченных аренд, exactly-once завершение,
   ограниченные повторные постановки, fail-closed release gate с пересчётом хэшей),
