@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from intent_runtime import ContractError, IntentRuntime, builtin_handlers
+from intent_runtime import ContractError, IntentRuntime, Task, builtin_handlers
 
 
 def intent(tasks):
@@ -142,6 +142,28 @@ class RuntimeTests(unittest.TestCase):
             )
         )
         self.assertEqual(run.tasks["a"].status, "FAILED")
+
+    def test_parallel_frontiers_groups_independent_tasks(self):
+        tasks = {
+            "a": Task("a", "core.emit"),
+            "b": Task("b", "core.emit"),
+            "c": Task("c", "core.merge", depends_on=["a", "b"]),
+        }
+        waves = IntentRuntime.parallel_frontiers(tasks)
+        self.assertEqual(waves[0], ["a", "b"])
+        self.assertEqual(waves[1], ["c"])
+        run = self.runtime.from_intent(
+            intent(
+                [
+                    {"task_id": "a", "capability": "core.emit", "inputs": {"value": 1}},
+                    {"task_id": "b", "capability": "core.emit", "inputs": {"value": 2}},
+                    {"task_id": "c", "capability": "core.merge", "depends_on": ["a", "b"]},
+                ]
+            )
+        )
+        plan = next(e for e in run.events if e["kind"] == "PLAN_VALIDATED")
+        self.assertEqual(plan["parallel_frontiers"][0], ["a", "b"])
+        self.assertEqual(plan["parallel_frontiers"][1], ["c"])
 
 
 class ResumeTests(unittest.TestCase):
