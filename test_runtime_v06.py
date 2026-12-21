@@ -287,6 +287,114 @@ class TestRuntimeV06(unittest.TestCase):
         self.assertEqual(run["status"], "FAILED")
         self.assertIsNone(engine.artifacts.get("master_video"))
 
+    def test_failed_independent_qa_blocks_final_artifact(self):
+        catalog = ProcessCatalog()
+        catalog.upsert(
+            ProcessSpec("render", (), ("master_video",), "render"),
+            "render master",
+        )
+        catalog.upsert(
+            ProcessSpec("independent-qa", ("master_video",), ("qa_report",), "qa"),
+            "independent QA",
+        )
+        catalog.upsert(
+            ProcessSpec("package", ("master_video", "qa_report"), ("final_artifact",), "package"),
+            "release only after QA",
+        )
+        workers = WorkerRegistry()
+        workers.register("render", lambda _: {"master_video": {"sha256": "abc"}})
+        workers.register(
+            "qa",
+            lambda x: {"qa_report": {"status": "FAIL", "subject": x["master_video"]["sha256"]}},
+        )
+        workers.register(
+            "package",
+            lambda x: {"final_artifact": {"master": x["master_video"], "qa": x["qa_report"]}},
+        )
+        planner = DAGPlanner(catalog)
+        plan = planner.plan(
+            GoalSpec("release", ("final_artifact",)), workers.capabilities
+        )
+        plan["acceptance_criteria"] = {
+            "qa_report": {
+                "type": "object",
+                "required_keys": ["status", "subject"],
+                "field_equals": {"status": "PASS"},
+            }
+        }
+        engine = ExecutionEngine(catalog, workers)
+        run = engine.execute(plan, max_retries=0)
+        self.assertEqual(run["tasks"]["render"]["status"], "ACCEPTED")
+        self.assertEqual(run["tasks"]["independent-qa"]["status"], "FAILED")
+        self.assertEqual(run["tasks"]["package"]["status"], "BLOCKED")
+        self.assertEqual(run["status"], "FAILED")
+        self.assertIsNone(engine.artifacts.get("final_artifact"))
+        self.assertIsNone(engine.artifacts.get("qa_report"))
+
+    def test_unknown_independent_qa_verdict_blocks_final_artifact(self):
+        catalog = ProcessCatalog()
+        catalog.upsert(
+            ProcessSpec("render", (), ("master_video",), "render"),
+            "render master",
+        )
+        catalog.upsert(
+            ProcessSpec("independent-qa", ("master_video",), ("qa_report",), "qa"),
+            "independent QA",
+        )
+        workers = WorkerRegistry()
+        workers.register("render", lambda _: {"master_video": {"sha256": "abc"}})
+        workers.register("qa", lambda _: {"qa_report": {"status": "UNKNOWN"}})
+        planner = DAGPlanner(catalog)
+        plan = planner.plan(
+            GoalSpec("qa-only", ("qa_report",)), workers.capabilities
+        )
+        plan["acceptance_criteria"] = {
+            "qa_report": {"type": "object", "field_equals": {"status": "PASS"}}
+        }
+        engine = ExecutionEngine(catalog, workers)
+        run = engine.execute(plan, max_retries=0)
+        self.assertEqual(run["tasks"]["independent-qa"]["status"], "FAILED")
+        self.assertIsNone(engine.artifacts.get("qa_report"))
+
+    def test_independent_qa_pass_allows_final_artifact(self):
+        catalog = ProcessCatalog()
+        catalog.upsert(
+            ProcessSpec("render", (), ("master_video",), "render"),
+            "render master",
+        )
+        catalog.upsert(
+            ProcessSpec("independent-qa", ("master_video",), ("qa_report",), "qa"),
+            "independent QA",
+        )
+        catalog.upsert(
+            ProcessSpec("package", ("master_video", "qa_report"), ("final_artifact",), "package"),
+            "release after QA",
+        )
+        workers = WorkerRegistry()
+        workers.register("render", lambda _: {"master_video": {"sha256": "abc"}})
+        workers.register(
+            "qa", lambda x: {"qa_report": {"status": "PASS", "subject": x["master_video"]["sha256"]}}
+        )
+        workers.register(
+            "package", lambda x: {"final_artifact": {"master": x["master_video"], "qa": x["qa_report"]}}
+        )
+        planner = DAGPlanner(catalog)
+        plan = planner.plan(
+            GoalSpec("release", ("final_artifact",)), workers.capabilities
+        )
+        plan["acceptance_criteria"] = {
+            "qa_report": {
+                "type": "object",
+                "required_keys": ["status", "subject"],
+                "field_equals": {"status": "PASS"},
+            }
+        }
+        engine = ExecutionEngine(catalog, workers)
+        run = engine.execute(plan, max_retries=0)
+        self.assertEqual(run["status"], "ACCEPTED")
+        self.assertEqual(run["tasks"]["independent-qa"]["status"], "ACCEPTED")
+        self.assertIsNotNone(engine.artifacts.get("final_artifact"))
+
     def test_intent_acceptance_criteria_allow_valid_artifact(self):
         plan = dict(self.plan)
         plan["acceptance_criteria"] = {
