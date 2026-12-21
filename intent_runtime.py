@@ -1,28 +1,28 @@
 """Small, deterministic Intent -> Artifact runtime for GENESIS.
 
-This module deliberately executes only explicitly registered capabilities. It never
-turns model-produced strings into shell commands or imports arbitrary Python.
-Python 3.10+, standard library only.
-
-Durable features (kernel spine toward production):
-- append-only JSONL execution journal with fsync
-- resume from verified ACCEPTED artifacts (skip re-execution)
-- content-addressed artifact store with collision detection
-- parallel frontier waves with concurrent in-wave execution (ThreadPool)
+stdlib-only, capability-bound, fail-closed.
+Durable: journal+fsync, resume, content-addressed store,
+parallel frontier waves, concurrent in-wave ThreadPool,
+schema gate, per-task timeout, duration_ms.
 """
 from __future__ import annotations
 
-from concurrent.futures import ThreadPoolExecutor, as_completed
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
 from hashlib import sha256
 import json
+import time
 from pathlib import Path
 from typing import Any, Callable
 
 
 class ContractError(ValueError):
     pass
+
+
+SUPPORTED_INTENT_SCHEMAS = frozenset({"genesis.intent.v1"})
+DEFAULT_TASK_TIMEOUT_S = 30.0
 
 
 def _utc() -> str:
@@ -54,6 +54,7 @@ class Task:
     output_type: str = "json"
     acceptance: dict[str, Any] = field(default_factory=dict)
     fallback_capability: str | None = None
+    timeout_s: float = DEFAULT_TASK_TIMEOUT_S
     status: str = "DRAFT"
     attempts: int = 0
     error: str | None = None
@@ -77,8 +78,6 @@ Handler = Callable[[dict[str, Any], dict[str, Artifact]], Any]
 
 
 class IntentRuntime:
-    """Validates, plans, executes and verifies a bounded process graph."""
-
     def __init__(
         self,
         handlers: dict[str, Handler],
@@ -109,6 +108,9 @@ class IntentRuntime:
 
     @staticmethod
     def from_intent(intent: dict[str, Any]) -> Run:
+        schema = intent.get("schema", "genesis.intent.v1")
+        if schema not in SUPPORTED_INTENT_SCHEMAS:
+            raise ContractError(f"unsupported intent schema: {schema}")
         required = ("intent_id", "objective", "required_outputs", "tasks")
         missing = [key for key in required if key not in intent]
         if missing:
@@ -127,7 +129,10 @@ class IntentRuntime:
                 output_type=str(raw.get("output_type", "json")),
                 acceptance=dict(raw.get("acceptance", {})),
                 fallback_capability=raw.get("fallback_capability"),
+                timeout_s=float(raw.get("timeout_s", DEFAULT_TASK_TIMEOUT_S)),
             )
+            if task.timeout_s <= 0:
+                raise ContractError(f"timeout_s must be positive: {task.task_id}")
             if not task.task_id or not task.capability:
                 raise ContractError("every task needs task_id and capability")
             if task.task_id in tasks:
@@ -140,7 +145,7 @@ class IntentRuntime:
         if unknown_outputs:
             raise ContractError(f"required output tasks are not defined: {', '.join(unknown_outputs)}")
         run = Run(str(intent["intent_id"]), str(intent["objective"]), tasks, tuple(outputs))
-        run.event("INTENT_ACCEPTED", required_outputs=list(run.required_outputs))
+        run.event("INTENT_ACCEPTED", required_outputs=list(run.required_outputs), schema=schema)
         order = IntentRuntime.topological_order(tasks)
         frontiers = IntentRuntime.parallel_frontiers(tasks)
         run.event("PLAN_VALIDATED", topological_order=order, parallel_frontiers=frontiers)
@@ -175,7 +180,6 @@ class IntentRuntime:
 
     @staticmethod
     def parallel_frontiers(tasks: dict[str, Task]) -> list[list[str]]:
-        """Return successive waves of task_ids that can run concurrently."""
         remaining = set(IntentRuntime.topological_order(tasks))
         done: set[str] = set()
         waves: list[list[str]] = []
@@ -266,16 +270,31 @@ class IntentRuntime:
             workers = max(1, min(max_workers, len(to_run)))
             results: dict[str, dict[str, Any]] = {}
             with ThreadPoolExecutor(max_workers=workers) as pool:
-                futures = {pool.submit(self._compute_task, run, task_id): task_id for task_id in to_run}
-                for fut in as_completed(futures):
-                    task_id = futures[fut]
+                future_map = {
+                    task_id: pool.submit(self._compute_task, run, task_id) for task_id in to_run
+                }
+                for task_id in to_run:
+                    fut = future_map[task_id]
+                    timeout = run.tasks[task_id].timeout_s
+                    t0 = time.perf_counter()
                     try:
-                        results[task_id] = fut.result()
+                        payload = fut.result(timeout=timeout)
+                        payload["duration_ms"] = int((time.perf_counter() - t0) * 1000)
+                        results[task_id] = payload
+                    except TimeoutError:
+                        fut.cancel()
+                        results[task_id] = {
+                            "ok": False,
+                            "error": f"task timeout after {timeout}s",
+                            "recovered": False,
+                            "duration_ms": int((time.perf_counter() - t0) * 1000),
+                        }
                     except Exception as exc:
                         results[task_id] = {
                             "ok": False,
                             "error": f"{type(exc).__name__}: {exc}",
                             "recovered": False,
+                            "duration_ms": int((time.perf_counter() - t0) * 1000),
                         }
 
             for task_id in sorted(results):
@@ -300,14 +319,12 @@ class IntentRuntime:
         return run
 
     def _compute_task(self, run: Run, task_id: str) -> dict[str, Any]:
-        """Worker body: no Run mutation. Main thread applies the result."""
         task = run.tasks[task_id]
         parents = {parent: run.artifacts[parent] for parent in task.depends_on}
         handler_name = task.capability
         handler = self.handlers.get(handler_name)
         if handler is None:
             return {"ok": False, "error": f"unregistered capability: {handler_name}", "recovered": False}
-
         try:
             content = handler(dict(task.inputs), parents)
             self._verify_task_output(task, content)
@@ -357,7 +374,12 @@ class IntentRuntime:
         if not result.get("ok"):
             task.status = "FAILED"
             task.error = str(result.get("error", "unknown failure"))
-            run.event("TASK_FAILED", task_id=task_id, error=task.error)
+            run.event(
+                "TASK_FAILED",
+                task_id=task_id,
+                error=task.error,
+                duration_ms=result.get("duration_ms"),
+            )
             self._journal({"kind": "TASK_FAILED", "task_id": task_id, "error": task.error, "at": _utc()})
             return
 
@@ -377,7 +399,14 @@ class IntentRuntime:
         task.status = "ACCEPTED"
         task.error = None
         kind = "TASK_RECOVERED" if result.get("recovered") else "TASK_ACCEPTED"
-        run.event(kind, task_id=task_id, artifact_id=artifact_id, sha256=digest, capability=result.get("capability"))
+        run.event(
+            kind,
+            task_id=task_id,
+            artifact_id=artifact_id,
+            sha256=digest,
+            capability=result.get("capability"),
+            duration_ms=result.get("duration_ms"),
+        )
         self._journal({"kind": kind, "task_id": task_id, "artifact_id": artifact_id, "sha256": digest, "at": _utc()})
 
     @staticmethod
@@ -476,19 +505,14 @@ if __name__ == "__main__":
 
     parser = argparse.ArgumentParser(description="GENESIS bounded Intent -> Artifact runtime")
     parser.add_argument("intent", help="path to intent JSON")
-    parser.add_argument("--out", default="genesis-run.json", help="execution report path")
-    parser.add_argument("--artifacts", default=".genesis-artifacts", help="immutable artifact directory")
-    parser.add_argument("--journal", default=".genesis-artifacts/journal.jsonl", help="append-only journal path")
+    parser.add_argument("--out", default="genesis-run.json")
+    parser.add_argument("--artifacts", default=".genesis-artifacts")
+    parser.add_argument("--journal", default=".genesis-artifacts/journal.jsonl")
     args = parser.parse_args()
     result = run_file(args.intent, args.out, args.artifacts, args.journal)
     print(
         json.dumps(
-            {
-                "intent_id": result["intent_id"],
-                "verdict": result["verdict"],
-                "tasks": result["tasks"],
-                "report": args.out,
-            },
+            {"intent_id": result["intent_id"], "verdict": result["verdict"], "tasks": result["tasks"], "report": args.out},
             ensure_ascii=False,
             indent=2,
         )
