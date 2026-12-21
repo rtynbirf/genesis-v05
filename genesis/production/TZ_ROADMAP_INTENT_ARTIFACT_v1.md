@@ -40,7 +40,7 @@
 | Компонент | Путь | Статус |
 |-----------|------|--------|
 | Intent → Artifact runtime | `intent_runtime.py` | Работает |
-| Тесты runtime | `test_intent_runtime.py` | 19 OK |
+| Тесты runtime | `test_intent_runtime.py` | 21 OK |
 | Journal + fsync | append-only JSONL | Работает |
 | Resume + anti-tamper | artifact store + hash | Работает |
 | Parallel frontiers + ThreadPool | in-wave concurrent | Работает |
@@ -49,8 +49,10 @@
 | Binary blobs (media foundation) | `blobs/aa/hash` | Работает |
 | CORE process registry | `genesis/production/process_registry_core.json` | Работает |
 | Plan validation + intent skeleton | `process_registry.py` | Работает |
-| Тесты registry | `test_process_registry.py` | 5 OK |
-| **Итого тестов** | | **24 OK** |
+| Gate decision records (фаза B1–B3) | `process_registry.py` + `gate_capability.py` + `IntentRuntime(gate_registry=...)` | Работает |
+| Полный CORE-контур с воротами | `intent_skeleton_with_gates` (DEV→PRE→POST→QC + G01/G02/G05/G13/G14) | Работает |
+| Тесты gate-контрактов | `test_gate_contract.py` | 14 OK |
+| **Итого тестов** | | **66 OK (локальный прогон подтверждён)** |
 
 Канонический spine: **PR Intent→Artifact Runtime** на ветке `feat/intent-to-artifact-runtime`.  
 Параллельные прототипы runtime (другие PR) — SUPERSEDED относительно этого spine, если не слиты и не перенесены сюда.
@@ -98,18 +100,18 @@ QC.report    → G14 QC Approval
 
 ### Фаза B — Gate decision records
 
-| ID | Задача | Критерий приёмки |
-|----|--------|------------------|
-| B1 | Capability / тип артефакта `gate.decision` | JSON: gate_id, decision, evidence_hashes, at |
-| B2 | Нельзя объявить process ACCEPTED без required gate evidence (опция профиля) | Тест fail-closed |
-| B3 | Rework path: `NEEDS_REVISION` → dependent tasks BLOCKED until re-run | Тест |
+| ID | Задача | Критерий приёмки | Статус |
+|----|--------|------------------|--------|
+| B1 | Capability / тип артефакта `gate.decision` | JSON: gate_id, decision, evidence_hashes, at | **Сделано**: `make_gate_decision` несёт ISO-8601 `at`; `validate_gate_decision` (структурная + registry-aware: gate существует, decision разрешён, APPROVED требует evidence гейта, хеши — 64-hex); `gate_decide` валидирует запись при производстве. Тесты — `test_gate_contract.py` |
+| B2 | Нельзя объявить process ACCEPTED без required gate evidence (опция профиля) | Тест fail-closed | **Сделано**: `IntentRuntime(gate_registry=...)` — процесс реестра не запускается, пока каждый ворота его транзитивного апстрима не имеют валидного APPROVED-артефакта; план без gate-тасков → BLOCKED `required_gate_missing` (PARTIAL); кривая запись → BLOCKED `gate_record_invalid`. Совместные ворота фазы (G05) не дедлочат свои процессы — guard выводится из плана |
+| B3 | Rework path: `NEEDS_REVISION` → dependent tasks BLOCKED until re-run | Тест | **Сделано**: resume не восстанавливает не-APPROVED gate-запись как финальную (событие `TASK_REWORK_REQUIRED`), rework-прогон переисполняет ворота с исправленными evidence и разблокирует зависимых; REJECTED не обходится повторным resume |
 
 ### Фаза C — Реальные CORE capabilities (не placeholder)
 
 | ID | Задача | Критерий приёмки |
 |----|--------|------------------|
-| C1 | `prod.charter.emit` — структурированный charter из intent inputs | acceptance keys |
-| C2 | `prod.story.emit` — outline + screenplay stub (текст/JSON) | acceptance keys |
+| C1 | `prod.charter.emit` — структурированный charter из intent inputs | acceptance keys | **Сделано** (как `core.charter` в `builtin_handlers`, wired в skeleton DEV.charter) |
+| C2 | `prod.story.emit` — outline + screenplay stub (текст/JSON) | acceptance keys | **Сделано** (как `core.story` в `builtin_handlers`, wired в skeleton DEV.story) |
 | C3 | `prod.storyboard.emit` / `prod.animatic.emit` — метаданные пакета + optional blob | hash + meta |
 | C4 | Убрать зависимость skeleton от голого `core.emit` для CORE plan | registry → named capabilities |
 
@@ -186,9 +188,10 @@ QC.report    → G14 QC Approval
 
 ## 10. Ближайший конкретный инкремент (после этого документа)
 
-1. **B1–B2** — gate decision artifact + тест.  
-2. **C1–C2** — charter/story capabilities вместо placeholder.  
-3. Держать CI/локальные тесты зелёными на каждом SHA.
+1. ~~**B1–B2** — gate decision artifact + тест.~~ **Сделано** (B1–B3, `test_gate_contract.py`, 14 тестов).  
+2. ~~**C1–C2** — charter/story capabilities вместо placeholder.~~ **Сделано** (`core.charter`, `core.story` + CORE-контур с воротами e2e PASS).  
+3. Держать CI/локальные тесты зелёными на каждом SHA — выполняется (66 OK локально на рабочем SHA).  
+4. Следующий рубеж — фаза D (QC с числами на blob-пути) и фаза E (медиа-adapter, вне PAUSE).
 
 ---
 

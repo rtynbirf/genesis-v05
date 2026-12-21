@@ -11,6 +11,7 @@ on:
       - 'previs_qc.py'
       - 'test_process_registry.py'
       - 'test_intent_runtime.py'
+      - 'test_gate_contract.py'
       - 'test_previs_qc.py'
       - 'examples/intent_minimal.json'
       - '.github/workflows/intent-runtime.yml'
@@ -38,6 +39,8 @@ jobs:
         run: python3 -m unittest -v test_intent_runtime.py
       - name: CORE process registry and production capability tests
         run: python3 -m unittest -v test_process_registry.py
+      - name: Phase B gate contract tests (schema, required-gate enforcement, rework)
+        run: python3 -m unittest -v test_gate_contract.py
       - name: previs QC and capability hardening tests
         run: python3 -m unittest -v test_previs_qc.py
       - name: end-to-end minimal intent
