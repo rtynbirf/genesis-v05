@@ -3,7 +3,6 @@ from __future__ import annotations
 
 from typing import Any
 
-from intent_runtime import Artifact, ContractError
 from process_registry import (
     GATE_DECISIONS,
     RegistryError,
@@ -12,8 +11,10 @@ from process_registry import (
 )
 
 
-def gate_decide(inputs: dict[str, Any], parents: dict[str, Artifact]) -> Any:
+def gate_decide(inputs: dict[str, Any], parents: dict[str, Any]) -> Any:
     """Record a formal gate decision with optional evidence from parent artifacts."""
+    from intent_runtime import ContractError
+
     gate_id = inputs.get("gate_id")
     decision = inputs.get("decision")
     if not gate_id or not decision:
