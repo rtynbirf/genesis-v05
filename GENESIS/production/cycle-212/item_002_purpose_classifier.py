@@ -3,12 +3,13 @@
 """GEN-PROD-002: identify and validate the primary purpose of a production."""
 from __future__ import annotations
 import argparse, json, sys
+from datetime import datetime
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
 
 ITEM_ID = "GEN-PROD-002"
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 PURPOSES = {
     "EDUCATION", "ENTERTAINMENT", "INFORMATION", "ADVERTISING",
     "PERSUASION", "INSTRUCTION", "AWARENESS", "ARTISTIC_EXPRESSION",
@@ -42,6 +43,15 @@ def _strings(value: Any, field: str) -> list[str]:
         raise ValueError(f"{field} содержит дубликаты")
     return cleaned
 
+def _valid_timestamp(value: Any) -> bool:
+    if not isinstance(value, str) or not value.strip():
+        return False
+    try:
+        parsed = datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
+        return parsed.tzinfo is not None and parsed.utcoffset() is not None
+    except ValueError:
+        return False
+
 def classify(brief: dict[str, Any]) -> PurposeDecision:
     if not isinstance(brief, dict):
         raise ValueError("brief должен быть JSON-объектом")
@@ -65,6 +75,12 @@ def classify(brief: dict[str, Any]) -> PurposeDecision:
     if change is not None and (not isinstance(change, str) or not change.strip()):
         raise ValueError("intended_audience_change должен быть непустой строкой")
     criteria = _strings(brief.get("success_criteria"), "success_criteria")
+    evidence_methods = _strings(brief.get("success_criteria_evidence"), "success_criteria_evidence")
+    threshold = brief.get("secondary_purpose_review_threshold")
+    if threshold is not None and (isinstance(threshold, bool) or not isinstance(threshold, int) or threshold < 1):
+        raise ValueError("secondary_purpose_review_threshold должен быть положительным целым числом или null")
+    if evidence_methods and len(evidence_methods) != len(criteria):
+        raise ValueError("success_criteria_evidence должен содержать один метод проверки на каждый критерий")
     reasons, warnings, followups = [], [], []
     confidence = 1.0 if primary else 0.0
     if primary:
@@ -77,15 +93,21 @@ def classify(brief: dict[str, Any]) -> PurposeDecision:
         followups.append("Определить ожидаемый эффект для зрителя: что он должен узнать, почувствовать или сделать.")
     if not criteria:
         followups.append("Задать наблюдаемые критерии достижения основной цели.")
-    if len(secondary) > 3:
-        warnings.append("Более трёх вторичных целей могут размыть приоритет основной цели.")
+    if criteria and len(evidence_methods) != len(criteria):
+        followups.append("Для каждого критерия указать способ проверки и наблюдаемое свидетельство результата.")
+    if threshold is not None and len(secondary) > threshold:
+        warnings.append(f"Число вторичных целей превышает настраиваемый порог проекта ({threshold}); проверьте, не размывается ли приоритет основной цели.")
     if primary and primary in {"EDUCATION", "INSTRUCTION"} and not change:
         warnings.append("Для образовательной/инструктивной цели не определён ожидаемый результат для зрителя.")
     status = "NEEDS_INPUT" if followups else ("NEEDS_REVIEW" if warnings else "READY_FOR_APPROVAL")
     approval = brief.get("decision")
+    if approval is not None and (not isinstance(approval, dict) or set(approval) - {"status", "approved_by", "approved_at"}):
+        raise ValueError("decision должен содержать только status, approved_by, approved_at")
+    if isinstance(approval, dict) and approval.get("status") not in {"APPROVED", "PENDING", "REJECTED", None}:
+        raise ValueError("decision.status: допустимы APPROVED, PENDING, REJECTED")
     approved = (isinstance(approval, dict) and approval.get("status") == "APPROVED"
                 and isinstance(approval.get("approved_by"), str) and approval["approved_by"].strip()
-                and isinstance(approval.get("approved_at"), str) and approval["approved_at"].strip())
+                and _valid_timestamp(approval.get("approved_at")))
     if approved and status == "READY_FOR_APPROVAL":
         status = "LOCKED"
     elif approved:
