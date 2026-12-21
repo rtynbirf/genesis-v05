@@ -165,6 +165,37 @@ class RuntimeTests(unittest.TestCase):
         self.assertEqual(plan["parallel_frontiers"][0], ["a", "b"])
         self.assertEqual(plan["parallel_frontiers"][1], ["c"])
 
+    def test_concurrent_wave_executes_independent_tasks(self):
+        seen = []
+
+        def tag(inputs, _parents):
+            seen.append(inputs["value"])
+            return inputs["value"]
+
+        handlers = builtin_handlers()
+        handlers["test.tag"] = tag
+        runtime = IntentRuntime(handlers)
+        run = runtime.execute(
+            runtime.from_intent(
+                intent(
+                    [
+                        {"task_id": "a", "capability": "test.tag", "inputs": {"value": "A"}},
+                        {"task_id": "b", "capability": "test.tag", "inputs": {"value": "B"}},
+                        {
+                            "task_id": "c",
+                            "capability": "core.merge",
+                            "depends_on": ["a", "b"],
+                            "acceptance": {"type": "object"},
+                        },
+                    ]
+                )
+            )
+        )
+        self.assertEqual(run.verdict, "PASS")
+        self.assertEqual(set(seen), {"A", "B"})
+        self.assertTrue(any(e["kind"] == "WAVE_STARTED" for e in run.events))
+        self.assertTrue(any(e["kind"] == "WAVE_FINISHED" for e in run.events))
+
 
 class ResumeTests(unittest.TestCase):
     def test_resume_skips_already_accepted_tasks(self):
