@@ -42,6 +42,93 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual(run.verdict, "PASS")
         self.assertEqual(run.artifacts["PRE.animatic"].content["gate"], "G05")
 
+    def test_gate_decide_approved_with_evidence(self):
+        intent = {
+            "schema": "genesis.intent.v1",
+            "intent_id": "gate-1",
+            "objective": "charter then G01",
+            "required_outputs": ["g01"],
+            "tasks": [
+                {
+                    "task_id": "charter",
+                    "capability": "core.emit",
+                    "inputs": {"value": {"title": "Pilot", "kind": "project_charter"}},
+                    "acceptance": {"type": "object", "required_keys": ["title"]},
+                },
+                {
+                    "task_id": "g01",
+                    "capability": "core.gate_decide",
+                    "depends_on": ["charter"],
+                    "inputs": {
+                        "gate_id": "G01",
+                        "decision": "APPROVED",
+                        "evidence_map": {"project_charter": "charter"},
+                        "required_evidence": ["project_charter"],
+                        "decided_by": "qa-agent",
+                    },
+                    "acceptance": {"type": "object", "required_keys": ["kind", "gate_id", "decision"]},
+                },
+            ],
+        }
+        runtime = IntentRuntime(builtin_handlers())
+        run = runtime.execute(runtime.from_intent(intent))
+        self.assertEqual(run.verdict, "PASS")
+        decision = run.artifacts["g01"].content
+        self.assertEqual(decision["decision"], "APPROVED")
+        self.assertIn("project_charter", decision["evidence_hashes"])
+        self.assertEqual(
+            decision["evidence_hashes"]["project_charter"],
+            run.artifacts["charter"].content_hash,
+        )
+
+    def test_gate_decide_approved_without_evidence_fails(self):
+        intent = {
+            "schema": "genesis.intent.v1",
+            "intent_id": "gate-2",
+            "objective": "bad approve",
+            "required_outputs": ["g01"],
+            "tasks": [
+                {
+                    "task_id": "g01",
+                    "capability": "core.gate_decide",
+                    "inputs": {
+                        "gate_id": "G01",
+                        "decision": "APPROVED",
+                        "required_evidence": ["project_charter"],
+                    },
+                    "acceptance": {"type": "object", "required_keys": ["kind"]},
+                },
+            ],
+        }
+        runtime = IntentRuntime(builtin_handlers())
+        run = runtime.execute(runtime.from_intent(intent))
+        self.assertEqual(run.tasks["g01"].status, "FAILED")
+        self.assertEqual(run.verdict, "PARTIAL")
+
+    def test_gate_decide_rejected_ok_without_evidence(self):
+        intent = {
+            "schema": "genesis.intent.v1",
+            "intent_id": "gate-3",
+            "objective": "reject",
+            "required_outputs": ["g01"],
+            "tasks": [
+                {
+                    "task_id": "g01",
+                    "capability": "core.gate_decide",
+                    "inputs": {
+                        "gate_id": "G01",
+                        "decision": "REJECTED",
+                        "notes": "scope unclear",
+                    },
+                    "acceptance": {"type": "object", "required_keys": ["decision"]},
+                },
+            ],
+        }
+        runtime = IntentRuntime(builtin_handlers())
+        run = runtime.execute(runtime.from_intent(intent))
+        self.assertEqual(run.verdict, "PASS")
+        self.assertEqual(run.artifacts["g01"].content["decision"], "REJECTED")
+
 
 if __name__ == "__main__":
     unittest.main()
