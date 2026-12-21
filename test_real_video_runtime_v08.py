@@ -40,7 +40,7 @@ def make_fixture(root: Path, report: dict):
         "master=rel/'ep002_master_16x9_v1.mp4'\n"
         "master.write_bytes(b'fake-mp4')\n"
         "report=json.loads(" + repr(json.dumps(report)) + ")\n"
-        "report['master_sha256']=hashlib.sha256(master.read_bytes()).hexdigest()\n"
+        "report['master_sha256']=report.pop('forced_master_sha256',hashlib.sha256(master.read_bytes()).hexdigest())\n"
         "report['master_size_bytes']=master.stat().st_size\n"
         "(rel/'qc'/'ep002_master_16x9_v1_verify.json').write_text(json.dumps(report))\n",
         encoding="utf-8",
