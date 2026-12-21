@@ -631,7 +631,7 @@ def builtin_handlers() -> dict[str, Handler]:
         }
 
     from gate_capability import gate_decide
-    from production_capabilities import storyboard, animatic
+    from previs_capability import storyboard, animatic
 
     return {
         "core.emit": emit,
