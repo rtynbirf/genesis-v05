@@ -469,10 +469,19 @@ def stage_package(cfg: dict) -> dict:
     if not verify_path.is_file():
         raise RuntimeError("package blocked: final master has no VERIFY evidence")
     verify_report = json.loads(verify_path.read_text(encoding="utf-8"))
-    if (verify_report.get("status") != "PASS"
+    if (not master.is_file()
+            or verify_report.get("status") != "PASS"
             or verify_report.get("master_sha256") != sha256(master)
             or verify_report.get("master_size_bytes") != master.stat().st_size):
         raise RuntimeError("package blocked: final master is not the exact verified PASS artifact")
+    independent_qa_path = rel / "qc" / "runtime_final_master_qa.json"
+    if not independent_qa_path.is_file():
+        raise RuntimeError("package blocked: independent Runtime final-master QA evidence is missing")
+    independent_qa = json.loads(independent_qa_path.read_text(encoding="utf-8"))
+    if (independent_qa.get("status") != "PASS"
+            or independent_qa.get("master_sha256") != sha256(master)
+            or independent_qa.get("master_size_bytes") != master.stat().st_size):
+        raise RuntimeError("package blocked: independent QA does not bind to the exact master bytes")
     made: dict[str, Path] = {}
 
     lines = []
