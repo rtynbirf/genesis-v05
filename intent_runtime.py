@@ -57,6 +57,7 @@ class Run:
     intent_id: str
     objective: str
     tasks: dict[str, Task]
+    required_outputs: tuple[str, ...] = ()
     artifacts: dict[str, Artifact] = field(default_factory=dict)
     events: list[dict[str, Any]] = field(default_factory=list)
     verdict: str = "NOT_RUN"
@@ -103,8 +104,14 @@ class IntentRuntime:
             if task.task_id in tasks:
                 raise ContractError(f"duplicate task_id: {task.task_id}")
             tasks[task.task_id] = task
-        run = Run(str(intent["intent_id"]), str(intent["objective"]), tasks)
-        run.event("INTENT_ACCEPTED", required_outputs=intent["required_outputs"])
+        outputs = intent["required_outputs"]
+        if not isinstance(outputs, list) or not outputs or any(not isinstance(x, str) or not x for x in outputs):
+            raise ContractError("required_outputs must be a non-empty list of task IDs")
+        unknown_outputs = sorted(set(outputs) - set(tasks))
+        if unknown_outputs:
+            raise ContractError(f"required output tasks are not defined: {', '.join(unknown_outputs)}")
+        run = Run(str(intent["intent_id"]), str(intent["objective"]), tasks, tuple(outputs))
+        run.event("INTENT_ACCEPTED", required_outputs=list(run.required_outputs))
         run.event("PLAN_VALIDATED", topological_order=IntentRuntime.topological_order(tasks))
         return run
 
@@ -193,7 +200,11 @@ class IntentRuntime:
                         task.error += f"; fallback failed: {type(recovery_error).__name__}: {recovery_error}"
                 task.status = "FAILED"
                 run.event("TASK_FAILED", task_id=task_id, error=task.error)
-        run.verdict = "PASS" if all(t.status == "ACCEPTED" for t in run.tasks.values()) else "PARTIAL"
+        missing_outputs = [key for key in run.required_outputs
+                           if key not in run.artifacts or run.tasks[key].status != "ACCEPTED"]
+        run.verdict = "PASS" if not missing_outputs else "PARTIAL"
+        run.event("OUTPUTS_VERIFIED" if not missing_outputs else "OUTPUTS_MISSING",
+                  required_outputs=list(run.required_outputs), missing=missing_outputs)
         run.event("RUN_FINISHED", verdict=run.verdict)
         return run
 
@@ -231,6 +242,7 @@ class IntentRuntime:
             "intent_id": run.intent_id,
             "objective": run.objective,
             "verdict": run.verdict,
+            "required_outputs": list(run.required_outputs),
             "tasks": {key: {"status": task.status, "attempts": task.attempts, "error": task.error}
                       for key, task in run.tasks.items()},
             "artifacts": {key: asdict(value) for key, value in run.artifacts.items()},
