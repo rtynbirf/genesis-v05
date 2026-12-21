@@ -257,6 +257,28 @@ class DistributedQueueLeaseTests(unittest.TestCase):
             )
             self.assertEqual(store.verify_integrity(), [])
 
+    def test_worker_version_is_bound_to_derivation(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            store = DistributedStore(tmp)
+            store.enqueue_plan(plan_for(
+                [ProcessSpec("render", (), ("video",), "fixture.render")],
+                ("video",), "worker-version",
+            ))
+            registry = WorkerRegistry()
+            registry.register(
+                "fixture.render", lambda _: {"video": {"frames": 12}},
+                version="renderer-2026.12",
+            )
+            state = DistributedWorker("worker", store, registry).run_until_terminal(
+                timeout=5
+            )
+            self.assertEqual(state["final"], "ACCEPTED", state)
+            derivations = store.get_derivations("video")
+            self.assertEqual(
+                derivations[0]["execution_fingerprint"],
+                "fixture.render@renderer-2026.12",
+            )
+
     def test_derivation_tampering_is_detected(self):
         with tempfile.TemporaryDirectory() as tmp:
             store = DistributedStore(tmp)
