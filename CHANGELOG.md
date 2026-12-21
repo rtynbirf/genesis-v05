@@ -11,7 +11,14 @@
   - `acceptance_contract_v30.py` — Acceptance Contract + Independent Evaluator
     (L1 deterministic / L2 perceptual / L3 narrative event contracts / L4 artistic).
     L4 forbids self-approval by construction.
-  - `test_living_film_model_v30.py`, `test_acceptance_contract_v30.py`.
+  - `editorial_state_v30.py` — Editorial State: OTIO-shaped timeline (clips/tracks/
+    transitions), deterministic retime with automatic shift of later clips, impact
+    report for media artifacts, `to_otio_like()` interchange.
+  - `creative_director_v30.py` — Creative Director Q-function:
+    Q = f(N,E,O,C,V,A,F), hard Pixar storytelling constraints, originality capped
+    vs narrative coherence, Pareto non-dominated shortlist, fail-closed.
+  - Tests: `test_living_film_model_v30.py`, `test_acceptance_contract_v30.py`,
+    `test_editorial_state_v30.py`, `test_creative_director_v30.py`.
 - GENESIS v0.9 — распределённый слой исполнения: `distributed_v09.py` (очередь на SQLite WAL,
   атомарный claim с lease TTL и захватом просроченных аренд, exactly-once завершение,
   ограниченные повторные постановки, fail-closed release gate с пересчётом хэшей),
