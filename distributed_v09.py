@@ -1,0 +1,662 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""GENESIS v0.9 — distributed queues, shared-storage leases and release gate.
+
+Additive layer over GENESIS v0.6/v0.7 contracts. The planning and artifact
+semantics of runtime_v06 are preserved; this module coordinates several OS
+processes that share one storage root:
+
+- A durable queue in SQLite (WAL): tasks of a READY plan become rows.
+- Atomic claim: exactly one claimant wins a task; RUNNING tasks carry a
+  lease with TTL. A dead worker's lease expires and another worker takes
+  the task over (attempt counter grows).
+- Exactly-once completion: only the live lease owner can complete a task;
+  stale or foreign completions are rejected and journalled.
+- Failures are bounded: requeue up to max_attempts, then FAILED.
+- Content-addressed JSON artifacts (same id formula as runtime_v06) and an
+  append-only event journal live in the same store.
+- A fail-closed release gate re-verifies record integrity and QA verdicts
+  before a goal is declared released.
+
+Scope is honest: this coordinates processes on one shared filesystem. A
+networked multi-host store is a later task. stdlib only.
+"""
+from __future__ import annotations
+
+from contextlib import closing
+import json
+import sqlite3
+import sys
+from pathlib import Path
+from time import monotonic, sleep, time
+from typing import Callable
+
+from engine_v0_2 import canonical, digest
+from runtime_v06 import ExecutionEngine, WorkerRegistry
+
+STORE_SCHEMA = "GENESIS-DISTRIBUTED-STORE-1"
+RUN_SCHEMA = "GENESIS-RUNTIME-RUN-0.9"
+RELEASE_SCHEMA = "GENESIS-RELEASE-MANIFEST-1"
+
+BUSY_TIMEOUT_MS = 20000
+
+_SCHEMA_SQL = """
+CREATE TABLE IF NOT EXISTS tasks (
+  process_id   TEXT PRIMARY KEY,
+  capability   TEXT NOT NULL,
+  requires     TEXT NOT NULL,
+  produces     TEXT NOT NULL,
+  resources    TEXT NOT NULL,
+  acceptance   TEXT NOT NULL,
+  status       TEXT NOT NULL,
+  attempt      INTEGER NOT NULL DEFAULT 0,
+  max_attempts INTEGER NOT NULL,
+  claim_owner  TEXT,
+  claim_expires REAL,
+  last_error   TEXT,
+  created_at   REAL NOT NULL,
+  updated_at   REAL NOT NULL
+);
+CREATE TABLE IF NOT EXISTS artifacts (
+  name             TEXT NOT NULL,
+  artifact_id      TEXT NOT NULL,
+  content_sha256   TEXT NOT NULL,
+  producer         TEXT NOT NULL,
+  task_id          TEXT,
+  parent_artifacts TEXT NOT NULL,
+  value            TEXT NOT NULL,
+  record_sha256    TEXT NOT NULL,
+  created_at       REAL NOT NULL,
+  PRIMARY KEY (name, artifact_id)
+);
+CREATE TABLE IF NOT EXISTS latest (
+  name        TEXT PRIMARY KEY,
+  artifact_id TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS events (
+  seq    INTEGER PRIMARY KEY AUTOINCREMENT,
+  at     REAL NOT NULL,
+  event  TEXT NOT NULL,
+  fields TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_tasks_status ON tasks(status, created_at);
+"""
+
+
+def _connect(db_path: Path) -> sqlite3.Connection:
+    conn = sqlite3.connect(str(db_path), timeout=BUSY_TIMEOUT_MS / 1000.0)
+    conn.execute(f"PRAGMA busy_timeout={BUSY_TIMEOUT_MS}")
+    conn.execute("PRAGMA synchronous=FULL")
+    return conn
+
+
+class DistributedStore:
+    """Durable shared queue, artifact registry and journal on one filesystem."""
+
+    def __init__(self, root: str | Path):
+        self.root = Path(root).resolve()
+        self.root.mkdir(parents=True, exist_ok=True)
+        self.db_path = self.root / "state.db"
+        with closing(_connect(self.db_path)) as conn:
+            conn.execute("PRAGMA journal_mode=WAL")
+            conn.executescript(_SCHEMA_SQL)
+            created = conn.execute(
+                "SELECT COUNT(*) FROM events WHERE event='STORE_CREATED'"
+            ).fetchone()[0]
+            if not created:
+                conn.execute(
+                    "INSERT INTO events(at, event, fields) VALUES (?,?,?)",
+                    (time(), "STORE_CREATED",
+                     canonical({"schema": STORE_SCHEMA, "root": str(self.root)})),
+                )
+            conn.commit()
+
+    # ---------------------------------------------------------------- journal
+    @staticmethod
+    def _event(conn: sqlite3.Connection, event: str, **fields) -> None:
+        conn.execute(
+            "INSERT INTO events(at, event, fields) VALUES (?,?,?)",
+            (time(), event, canonical(fields)),
+        )
+
+    def journal(self, limit: int | None = None) -> list[dict]:
+        with closing(_connect(self.db_path)) as conn:
+            rows = conn.execute(
+                "SELECT seq, at, event, fields FROM events ORDER BY seq"
+            ).fetchall()
+        entries = [
+            {"seq": seq, "at": at, "event": event, "fields": json.loads(fields)}
+            for seq, at, event, fields in rows
+        ]
+        return entries[-limit:] if limit else entries
+
+    # ------------------------------------------------------------- enqueueing
+    def enqueue_plan(self, plan: dict, *, max_attempts: int = 2) -> dict:
+        if plan.get("status") != "READY":
+            raise ValueError("only a READY plan can be enqueued")
+        if max_attempts < 1:
+            raise ValueError("max_attempts must be at least 1")
+        acceptance = plan.get("acceptance_criteria", {})
+        if not isinstance(acceptance, dict):
+            raise ValueError("acceptance_criteria must be an object")
+        now = time()
+        staged = []
+        for node in plan["nodes"]:
+            rules = {name: acceptance.get(name, {}) for name in node["produces"]}
+            staged.append((
+                node["process_id"], node["capability"],
+                canonical(list(node["requires"])),
+                canonical(list(node["produces"])),
+                canonical(list(node.get("resources", ()))),
+                canonical(rules), max_attempts, now, now,
+            ))
+        with closing(_connect(self.db_path)) as conn:
+            conn.execute("BEGIN IMMEDIATE")
+            try:
+                for row in staged:
+                    conn.execute(
+                        "INSERT OR IGNORE INTO tasks"
+                        "(process_id, capability, requires, produces, resources,"
+                        " acceptance, status, max_attempts, created_at, updated_at)"
+                        " VALUES (?,?,?,?,?,?,'QUEUED',?,?,?)",
+                        row,
+                    )
+                    self._event(conn, "TASK_ENQUEUED", task_id=row[0],
+                                capability=row[1])
+                conn.commit()
+            except Exception:
+                conn.rollback()
+                raise
+        return {"enqueued": len(staged), "plan_goal": plan.get("goal_id")}
+
+    def seed_artifacts(self, values: dict) -> dict:
+        """Publish externally produced inputs (producer='external')."""
+        with closing(_connect(self.db_path)) as conn:
+            conn.execute("BEGIN IMMEDIATE")
+            try:
+                ids = self._publish_locked(conn, values, producer="external",
+                                           task_id=None, parent_artifacts={})
+                conn.commit()
+            except Exception:
+                conn.rollback()
+                raise
+        return ids
+
+    # ------------------------------------------------------------- artifacts
+    @staticmethod
+    def _publish_locked(conn: sqlite3.Connection, values: dict, producer: str,
+                        task_id: str | None,
+                        parent_artifacts: dict[str, str]) -> dict[str, str]:
+        if not isinstance(values, dict) or not values:
+            raise ValueError("artifact values must be a non-empty object")
+        now = time()
+        published = {}
+        for name, value in values.items():
+            frozen = json.loads(canonical(value))
+            value_sha = digest(frozen)
+            artifact_id = digest({"name": name, "content_sha256": value_sha})
+            record = {
+                "artifact_id": artifact_id, "name": name,
+                "content_sha256": value_sha, "value": frozen,
+                "producer": producer, "task_id": task_id,
+                "parent_artifacts": dict(parent_artifacts), "created_at": now,
+            }
+            record_sha = digest(record)
+            conn.execute(
+                "INSERT OR IGNORE INTO artifacts"
+                "(name, artifact_id, content_sha256, producer, task_id,"
+                " parent_artifacts, value, record_sha256, created_at)"
+                " VALUES (?,?,?,?,?,?,?,?,?)",
+                (name, artifact_id, value_sha, producer, task_id,
+                 canonical(parent_artifacts), canonical(frozen), record_sha, now),
+            )
+            conn.execute(
+                "INSERT INTO latest(name, artifact_id) VALUES (?,?)"
+                " ON CONFLICT(name) DO UPDATE SET artifact_id=excluded.artifact_id",
+                (name, artifact_id),
+            )
+            published[name] = artifact_id
+        DistributedStore._event(conn, "ARTIFACTS_PUBLISHED", producer=producer,
+                                task_id=task_id, artifacts=dict(published))
+        return published
+
+    def latest_artifacts(self) -> dict[str, str]:
+        with closing(_connect(self.db_path)) as conn:
+            return dict(conn.execute("SELECT name, artifact_id FROM latest"))
+
+    def get_value(self, name: str) -> dict:
+        with closing(_connect(self.db_path)) as conn:
+            found = conn.execute(
+                "SELECT artifact_id FROM latest WHERE name=?", (name,)
+            ).fetchone()
+            if found is None:
+                raise KeyError(f"artifact not published: {name}")
+            artifact_id = found[0]
+            row = conn.execute(
+                "SELECT name, artifact_id, content_sha256, producer, task_id,"
+                " parent_artifacts, value, record_sha256, created_at"
+                " FROM artifacts WHERE name=? AND artifact_id=?",
+                (name, artifact_id),
+            ).fetchone()
+        if row is None:
+            raise KeyError(f"latest pointer references missing artifact: {name}")
+        record = {
+            "artifact_id": row[1], "name": row[0], "content_sha256": row[2],
+            "producer": row[3], "task_id": row[4],
+            "parent_artifacts": json.loads(row[5]), "value": json.loads(row[6]),
+            "created_at": row[8],
+        }
+        if digest(record) != row[7]:
+            raise ValueError(f"artifact provenance integrity failure: {name}")
+        return record
+
+    def verify_integrity(self, names: list[str] | None = None) -> list[str]:
+        """Recompute every record/content hash; return failures (empty = clean)."""
+        failures = []
+        with closing(_connect(self.db_path)) as conn:
+            rows = conn.execute(
+                "SELECT name, artifact_id, content_sha256, producer, task_id,"
+                " parent_artifacts, value, record_sha256, created_at"
+                " FROM artifacts"
+            ).fetchall()
+        for (name, artifact_id, content_sha, producer, task_id, parents_json,
+             value_json, record_sha, created_at) in rows:
+            if names is not None and name not in names:
+                continue
+            record = {
+                "artifact_id": artifact_id, "name": name,
+                "content_sha256": content_sha, "producer": producer,
+                "task_id": task_id, "parent_artifacts": json.loads(parents_json),
+                "value": json.loads(value_json), "created_at": created_at,
+            }
+            if digest(record) != record_sha:
+                failures.append(f"record hash mismatch: {name}/{artifact_id[:12]}")
+            elif digest(json.loads(value_json)) != content_sha:
+                failures.append(f"content hash mismatch: {name}/{artifact_id[:12]}")
+        return failures
+
+    # ------------------------------------------------------------- claiming
+    def claim(self, owner: str, ttl_seconds: float = 60.0) -> dict | None:
+        """Atomically claim one runnable task; expired leases are taken over."""
+        if not owner.strip() or ttl_seconds <= 0:
+            raise ValueError("owner and positive ttl_seconds are required")
+        now = time()
+        chosen = None
+        takeover = False
+        attempt = 0
+        with closing(_connect(self.db_path)) as conn:
+            conn.execute("BEGIN IMMEDIATE")
+            try:
+                latest = dict(conn.execute("SELECT name, artifact_id FROM latest"))
+                rows = conn.execute(
+                    "SELECT process_id, capability, requires, produces, status,"
+                    " claim_owner, claim_expires FROM tasks"
+                    " ORDER BY created_at, process_id"
+                ).fetchall()
+                for (pid, cap, req_json, prod_json, status,
+                     lease_owner, claim_expires) in rows:
+                    if status in {"DONE", "FAILED"}:
+                        continue
+                    if status == "RUNNING":
+                        if claim_expires is not None and float(claim_expires) >= now:
+                            continue  # someone else holds a live lease
+                        takeover = True
+                    requires = json.loads(req_json)
+                    if any(name not in latest for name in requires):
+                        continue
+                    chosen = {
+                        "task_id": pid, "capability": cap,
+                        "requires": requires, "produces": json.loads(prod_json),
+                    }
+                    break
+                if chosen is None:
+                    conn.rollback()
+                    return None
+                updated = conn.execute(
+                    "UPDATE tasks SET status='RUNNING', claim_owner=?,"
+                    " claim_expires=?, attempt=attempt+1, updated_at=?"
+                    " WHERE process_id=? AND (status='QUEUED' OR status='RUNNING')"
+                    " AND (claim_owner IS ? OR claim_expires IS NULL"
+                    "      OR claim_expires < ?)",
+                    (owner, now + ttl_seconds, now, chosen["task_id"], owner, now),
+                ).rowcount
+                if updated != 1:
+                    conn.rollback()
+                    return None
+                attempt = conn.execute(
+                    "SELECT attempt FROM tasks WHERE process_id=?",
+                    (chosen["task_id"],),
+                ).fetchone()[0]
+                self._event(conn, "TASK_CLAIMED", task_id=chosen["task_id"],
+                            owner=owner, takeover=takeover, attempt=attempt,
+                            ttl_seconds=ttl_seconds)
+                conn.commit()
+            except Exception:
+                conn.rollback()
+                raise
+        chosen["attempt"] = attempt
+        chosen["takeover"] = takeover
+        chosen["lease_expires_at"] = now + ttl_seconds
+        return chosen
+
+    def heartbeat(self, task_id: str, owner: str, ttl_seconds: float) -> bool:
+        if ttl_seconds <= 0:
+            raise ValueError("ttl_seconds must be positive")
+        with closing(_connect(self.db_path)) as conn:
+            conn.execute("BEGIN IMMEDIATE")
+            try:
+                updated = conn.execute(
+                    "UPDATE tasks SET claim_expires=?, updated_at=?"
+                    " WHERE process_id=? AND claim_owner=? AND status='RUNNING'",
+                    (time() + ttl_seconds, time(), task_id, owner),
+                ).rowcount
+                conn.commit()
+            except Exception:
+                conn.rollback()
+                raise
+        return updated == 1
+
+    def complete(self, task_id: str, owner: str, outputs: dict) -> bool:
+        """Publish outputs and finish the task; only the live lease owner wins."""
+        now = time()
+        with closing(_connect(self.db_path)) as conn:
+            conn.execute("BEGIN IMMEDIATE")
+            try:
+                row = conn.execute(
+                    "SELECT status, claim_owner, claim_expires, requires,"
+                    " produces, acceptance FROM tasks WHERE process_id=?",
+                    (task_id,),
+                ).fetchone()
+                if row is None:
+                    conn.rollback()
+                    return False
+                status, lease_owner, claim_expires = row[0], row[1], row[2]
+                if (status != "RUNNING" or lease_owner != owner
+                        or claim_expires is None or float(claim_expires) < now):
+                    self._event(conn, "TASK_COMPLETION_REJECTED", task_id=task_id,
+                                owner=owner, reason="stale_or_foreign_lease")
+                    conn.commit()
+                    return False
+                produces = json.loads(row[4])
+                if not isinstance(outputs, dict) or set(outputs) != set(produces):
+                    raise ValueError(
+                        "output contract mismatch: expected="
+                        f"{sorted(produces)}, actual={sorted(outputs or ())}"
+                    )
+                acceptance = json.loads(row[5])
+                rules = {name: acceptance.get(name, {}) for name in produces}
+                ExecutionEngine._verify_output_contract(outputs, rules)
+                requires = json.loads(row[3])
+                latest = dict(conn.execute("SELECT name, artifact_id FROM latest"))
+                parents = {name: latest[name] for name in requires
+                           if name in latest}
+                self._publish_locked(conn, outputs, producer=task_id,
+                                     task_id=task_id, parent_artifacts=parents)
+                updated = conn.execute(
+                    "UPDATE tasks SET status='DONE', claim_owner=NULL,"
+                    " claim_expires=NULL, last_error=NULL, updated_at=?"
+                    " WHERE process_id=? AND claim_owner=? AND status='RUNNING'",
+                    (now, task_id, owner),
+                ).rowcount
+                if updated != 1:
+                    conn.rollback()
+                    return False
+                self._event(conn, "TASK_COMPLETED", task_id=task_id, owner=owner)
+                conn.commit()
+            except Exception:
+                conn.rollback()
+                raise
+        return True
+
+    def fail(self, task_id: str, owner: str, error: str) -> bool:
+        """Record a failure: requeue within the attempt budget, else FAILED."""
+        now = time()
+        with closing(_connect(self.db_path)) as conn:
+            conn.execute("BEGIN IMMEDIATE")
+            try:
+                row = conn.execute(
+                    "SELECT status, claim_owner, claim_expires, attempt,"
+                    " max_attempts FROM tasks WHERE process_id=?", (task_id,)
+                ).fetchone()
+                if row is None:
+                    conn.rollback()
+                    return False
+                status, lease_owner, claim_expires, attempt, max_attempts = row
+                if (status != "RUNNING" or lease_owner != owner
+                        or claim_expires is None or float(claim_expires) < now):
+                    self._event(conn, "TASK_FAILURE_REJECTED", task_id=task_id,
+                                owner=owner, reason="stale_or_foreign_lease")
+                    conn.commit()
+                    return False
+                if attempt >= max_attempts:
+                    conn.execute(
+                        "UPDATE tasks SET status='FAILED', claim_owner=NULL,"
+                        " claim_expires=NULL, last_error=?, updated_at=?"
+                        " WHERE process_id=?",
+                        (str(error)[:2000], now, task_id),
+                    )
+                    self._event(conn, "TASK_FAILED_FINAL", task_id=task_id,
+                                owner=owner, attempt=attempt,
+                                error=str(error)[:2000])
+                else:
+                    conn.execute(
+                        "UPDATE tasks SET status='QUEUED', claim_owner=NULL,"
+                        " claim_expires=NULL, last_error=?, updated_at=?"
+                        " WHERE process_id=?",
+                        (str(error)[:2000], now, task_id),
+                    )
+                    self._event(conn, "TASK_REQUEUED", task_id=task_id,
+                                owner=owner, attempt=attempt,
+                                error=str(error)[:2000])
+                conn.commit()
+            except Exception:
+                conn.rollback()
+                raise
+        return True
+
+    def abandon(self, task_id: str, owner: str, reason: str) -> bool:
+        """Release a claim without counting a failure (e.g. missing capability)."""
+        now = time()
+        with closing(_connect(self.db_path)) as conn:
+            conn.execute("BEGIN IMMEDIATE")
+            try:
+                updated = conn.execute(
+                    "UPDATE tasks SET status='QUEUED', claim_owner=NULL,"
+                    " claim_expires=NULL, updated_at=?"
+                    " WHERE process_id=? AND claim_owner=? AND status='RUNNING'",
+                    (now, task_id, owner),
+                ).rowcount
+                if updated:
+                    self._event(conn, "TASK_ABANDONED", task_id=task_id,
+                                owner=owner, reason=str(reason)[:500])
+                conn.commit()
+            except Exception:
+                conn.rollback()
+                raise
+        return updated == 1
+
+    # ------------------------------------------------------------- run state
+    def run_state(self) -> dict:
+        now = time()
+        with closing(_connect(self.db_path)) as conn:
+            rows = conn.execute(
+                "SELECT process_id, status, requires, claim_expires, last_error"
+                " FROM tasks ORDER BY created_at, process_id"
+            ).fetchall()
+            latest = dict(conn.execute("SELECT name, artifact_id FROM latest"))
+        counts = {"DONE": 0, "FAILED": 0, "QUEUED": 0, "RUNNING": 0}
+        stale_running, runnable, errors = [], [], {}
+        for (pid, status, req_json, claim_expires, last_error) in rows:
+            counts[status] = counts.get(status, 0) + 1
+            if last_error:
+                errors[pid] = last_error
+            if status == "RUNNING" and (
+                    claim_expires is None or float(claim_expires) < now):
+                stale_running.append(pid)
+            if status == "QUEUED":
+                requires = json.loads(req_json)
+                if all(name in latest for name in requires):
+                    runnable.append(pid)
+        total = len(rows)
+        active_running = counts["RUNNING"] - len(stale_running)
+        nothing_executable = (not active_running and not stale_running
+                              and not runnable)
+        if total == 0:
+            final, terminal = "EMPTY", True
+        elif counts["DONE"] == total:
+            final, terminal = "ACCEPTED", True
+        elif counts["DONE"] + counts["FAILED"] == total:
+            final, terminal = "FAILED", True
+        elif counts["FAILED"] and nothing_executable:
+            # A terminal failure blocks its dependents: the run failed.
+            final, terminal = "FAILED", True
+        elif nothing_executable:
+            # Nothing failed, yet no task can run (e.g. capability missing).
+            final, terminal = "STUCK", True
+        else:
+            final, terminal = "RUNNING", False
+        return {
+            "schema": RUN_SCHEMA,
+            "final": final,
+            "terminal": terminal,
+            "total": total,
+            "done": counts["DONE"], "failed": counts["FAILED"],
+            "queued": counts["QUEUED"], "running": counts["RUNNING"],
+            "stale_running": stale_running,
+            "runnable_now": runnable,
+            "errors": errors,
+            "published": sorted(latest),
+        }
+
+    def await_terminal(self, timeout: float = 120.0, poll: float = 0.05) -> dict:
+        deadline = monotonic() + timeout
+        state = self.run_state()
+        while not state["terminal"] and monotonic() < deadline:
+            sleep(poll)
+            state = self.run_state()
+        return state
+
+    # ---------------------------------------------------------- release gate
+    def build_release_manifest(self, goal_id: str, required_outputs: list[str],
+                               *, require_qa_pass: bool = True) -> dict:
+        """Fail-closed gate: verify integrity and QA verdicts before release."""
+        failures = list(self.verify_integrity(names=required_outputs))
+        outputs, qa = {}, {}
+        latest = self.latest_artifacts()
+        for name in required_outputs:
+            if name not in latest:
+                failures.append(f"required output not produced: {name}")
+                continue
+            try:
+                record = self.get_value(name)
+            except (KeyError, ValueError) as exc:
+                failures.append(f"output unreadable: {name}: {exc}")
+                continue
+            outputs[name] = {
+                "artifact_id": record["artifact_id"],
+                "content_sha256": record["content_sha256"],
+            }
+            value = record["value"]
+            if isinstance(value, dict) and "status" in value:
+                qa[name] = value.get("status")
+                if require_qa_pass and value.get("status") != "PASS":
+                    failures.append(f"qa verdict for {name}: {value.get('status')}")
+        status = "RELEASED" if not failures else "REJECTED"
+        manifest = {
+            "schema": RELEASE_SCHEMA,
+            "goal_id": goal_id,
+            "status": status,
+            "outputs": outputs,
+            "qa": qa,
+            "failures": failures,
+            "built_at": time(),
+        }
+        manifest["manifest_sha256"] = digest(
+            {k: v for k, v in manifest.items() if k != "manifest_sha256"}
+        )
+        with closing(_connect(self.db_path)) as conn:
+            conn.execute("BEGIN IMMEDIATE")
+            self._event(conn, "RELEASE_DECISION", goal_id=goal_id,
+                        release_status=status, failures=failures)
+            conn.commit()
+        return manifest
+
+
+class DistributedWorker:
+    """One executor process: claim → execute locally → publish → release lease."""
+
+    def __init__(self, owner_id: str, store: DistributedStore,
+                 registry: WorkerRegistry, *, ttl_seconds: float = 60.0,
+                 poll_interval: float = 0.05):
+        if ttl_seconds <= 0 or poll_interval <= 0:
+            raise ValueError("ttl_seconds and poll_interval must be positive")
+        self.owner = owner_id
+        self.store = store
+        self.registry = registry
+        self.ttl = ttl_seconds
+        self.poll = poll_interval
+
+    def run_once(self) -> dict | None:
+        task = self.store.claim(self.owner, ttl_seconds=self.ttl)
+        if task is None:
+            return None
+        task_id, capability = task["task_id"], task["capability"]
+        worker = self.registry.get(capability)
+        if worker is None:
+            self.store.abandon(
+                task_id, self.owner,
+                reason=f"capability not registered locally: {capability}",
+            )
+            return dict(task, result="ABANDONED")
+        inputs = {}
+        for name in task["requires"]:
+            inputs[name] = self.store.get_value(name)["value"]
+        try:
+            outputs = worker(dict(inputs))
+            if not isinstance(outputs, dict):
+                raise TypeError("worker must return a dict of named outputs")
+            accepted = self.store.complete(task_id, self.owner, outputs)
+            return dict(task, result="COMPLETED" if accepted else "LOST_LEASE")
+        except Exception as exc:
+            self.store.fail(task_id, self.owner, f"{type(exc).__name__}: {exc}")
+            return dict(task, result="FAILED")
+
+    def run_until_terminal(self, timeout: float = 120.0) -> dict:
+        deadline = monotonic() + timeout
+        while monotonic() < deadline:
+            self.run_once()
+            state = self.store.run_state()
+            if state["terminal"]:
+                return state
+            sleep(self.poll)
+        return self.store.run_state()
+
+
+def _load_registry_from_module(module_name: str, store_root: str) -> WorkerRegistry:
+    module = __import__(module_name)
+    builder: Callable[[str], WorkerRegistry] = module.build_registry
+    return builder(store_root)
+
+
+def main(argv: list[str] | None = None) -> int:
+    import argparse
+    parser = argparse.ArgumentParser(
+        description="GENESIS v0.9 distributed worker process",
+    )
+    parser.add_argument("--store", required=True, help="shared storage root")
+    parser.add_argument("--owner", required=True, help="unique worker id")
+    parser.add_argument("--module", required=True,
+                        help="module exposing build_registry(store_root)")
+    parser.add_argument("--ttl", type=float, default=60.0)
+    parser.add_argument("--timeout", type=float, default=180.0)
+    args = parser.parse_args(argv)
+    registry = _load_registry_from_module(args.module, args.store)
+    store = DistributedStore(args.store)
+    worker = DistributedWorker(args.owner, store, registry, ttl_seconds=args.ttl)
+    state = worker.run_until_terminal(timeout=args.timeout)
+    print(json.dumps(state, ensure_ascii=False, sort_keys=True))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
