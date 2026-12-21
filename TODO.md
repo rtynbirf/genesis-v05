@@ -18,9 +18,16 @@
       проверка content hash + provenance hash + lineage при загрузке, сохранение
       fingerprint cache, append-only JSONL execution journal с fsync; подтверждение
       восстановления новым экземпляром engine без повторного вызова worker.
-- [ ] **v0.7 — distributed execution и media adapters**: межпроцессные/межхостовые
-      leases и очереди, блокировки общего хранилища, binary media storage, реальные
-      TTS/T2I/video workers, независимый media QA и release adapters.
+- [x] **v0.7 — binary media storage, provider command adapters и runtime bridge**:
+      `media_adapters_v07.py` хранит бинарные файлы по SHA-256, проверяет целостность,
+      разрешает JSON-дескрипторы в проверенные файлы для downstream workers и сохраняет
+      lineage. Capability `media.qa.structural` выполняет отдельную ffprobe-проверку.
+      Сквозной DAG image → video → QA принят в CI; media suites 13/13 PASS.
+      Реализация: PR #243 и #247; production pipeline не запускался и не менялся.
+- [ ] **v0.8 — реальное production execution**: адаптер существующего
+      `GENESIS/production/apo-chemu/scripts/real_video_engine.py` к runtime-контрактам;
+      distributed queues/leases и shared-store locking; подтверждённые production
+      T2I/TTS/video providers; независимый визуальный/aesthetic QA и release adapters.
 - [ ] **Bridges-композит**: категория мостов (12 mixed / 1 content-copy, см.
       KNOWN_ISSUES №2) — отдельный композит bridges+dedup либо пересмотр Budget
       после измерения полезности и стоимости.
