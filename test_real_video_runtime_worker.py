@@ -10,10 +10,12 @@ import unittest
 from unittest.mock import patch
 
 from media_adapters_v07 import BinaryArtifactStore
+from planner_v06 import ProcessCatalog
 from real_video_runtime_worker import (
     FinalMasterQAWorker,
     RealVideoEngineWorker,
     register_real_video_workers,
+    register_real_video_processes,
 )
 
 
@@ -75,6 +77,7 @@ class RealVideoRuntimeWorkerTests(unittest.TestCase):
                 result = worker({"master_video": master, "engine_qa": evidence})
             self.assertEqual(result["media_qa"]["status"], "PASS")
             self.assertEqual(result["media_qa"]["master_sha256"], master["sha256"])
+            self.assertEqual(result["final_artifact"]["artifact_id"], master["artifact_id"])
 
     def test_final_master_qa_fails_if_report_hash_does_not_match(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -91,6 +94,20 @@ class RealVideoRuntimeWorkerTests(unittest.TestCase):
             with patch("real_video_runtime_worker.verify_media", return_value={"status": "PASS", "failures": []}):
                 result = FinalMasterQAWorker(store)({"master_video": master, "engine_qa": evidence})
             self.assertEqual(result["media_qa"]["status"], "FAIL")
+
+    def test_process_ontology_connects_engine_to_qa_and_package(self):
+        catalog = ProcessCatalog()
+        processes = register_real_video_processes(catalog)
+        self.assertEqual(set(processes), {
+            "render_real_video_master",
+            "independent_final_master_qa",
+            "package_verified_video",
+        })
+        self.assertEqual(
+            catalog.processes["independent_final_master_qa"].requires,
+            ("master_video", "engine_qa"),
+        )
+        self.assertIn("final_artifact", catalog.processes["independent_final_master_qa"].produces)
 
     def test_registration_exposes_real_engine_qa_and_package_capabilities(self):
         with tempfile.TemporaryDirectory() as tmp:
