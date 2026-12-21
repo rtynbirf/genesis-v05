@@ -113,6 +113,27 @@ class GenesisPipelineTests(unittest.TestCase):
             self.assertEqual(result["status"], "BLOCKED")
             self.assertEqual(result["stage"], "planning")
 
+    def test_qa_pass_for_different_artifact_never_publishes_release(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            result = run_pipeline(
+                self.manifest(root),
+                worker_overrides={
+                    "media.qa.structural": (
+                        lambda inputs: {"media_qa": {
+                            "status": "PASS",
+                            "artifact_id": "unrelated-artifact",
+                        }},
+                        "forged-qa-fixture-v1",
+                    )
+                },
+            )
+            self.assertEqual(result["status"], "REJECTED")
+            self.assertEqual(result["stage"], "independent_qa")
+            self.assertIn("does not match", result["reason"])
+            self.assertFalse((root / "release" / "release.json").exists())
+            self.assertFalse((root / "release" / "final.mp4").exists())
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
