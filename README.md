@@ -87,7 +87,20 @@ python3 -m unittest -v test_media_adapters_v07 test_media_runtime_bridge_v07
 - T2I использует существующий `z-ai image` CLI; TTS и video подключаются только при явной конфигурации команды.
 - `media.qa.structural` — отдельная capability, использующая ffprobe для проверки потоков, длительности и размеров кадра. Это структурный QC, не эстетическая или редакторская приёмка.
 
-Проверенный CI fixture-граф: image → video → ffprobe QA. Он доказывает интеграцию контрактов и runtime, но не наличие production credentials/CLI или готовность реального выпуска. Адаптер существующего `real_video_engine.py`, distributed queues/leases, независимый visual QA и release automation остаются следующими инженерными задачами.
+Проверенный CI fixture-граф: image → video → ffprobe QA. Он доказывает интеграцию контрактов и runtime, но не наличие production credentials/CLI или готовность реального выпуска. Адаптер существующего `real_video_engine.py`, cross-host distributed queues/leases, эстетический QA и подключение подтверждённых production providers остаются следующими инженерными задачами (см. TODO v0.8b).
+
+## Производственные примитивы v0.8a
+
+`production_runtime_v08.py` — аддитивный слой поверх неизменённых контрактов v0.6/v0.7:
+
+- `LockedBinaryArtifactStore` — публикация одинакового содержимого сериализуется между процессами через flock; подтверждено тестом на 6 параллельных процессах (один артефакт, ноль временных файлов).
+- `LeaseManager` — истекающие task-leases с атомарной выдачей, renew и реклеймом просроченных. Это single-host примитив: cross-host очередь честно НЕ заявлена.
+- `verify_visual` / `VisualMediaQAWorker` (`media.qa.visual`) — независимый визуальный QA по реальным декодированным кадрам: ffprobe + blackdetect + freezedetect, пороги чёрного/застывшего изображения в машинно-читаемом отчёте `GENESIS-VISUAL-QA-1`, fail-closed при любой ошибке бэкенда.
+- `build_release_manifest` / `ReleaseManifestWorker` (`media.release.manifest`) — релиз блокируется, если любой вложенный QA-отчёт не PASS или дескриптор не прошёл проверку хранилища; манифест `GENESIS-RELEASE-MANIFEST-1` несёт SHA-256 тела.
+- `ParameterizedCommandWorker` расширяет `CommandMediaWorker` именованными скалярными параметрами (`{fps}`, `{tone_hz}`, `{duration}`); расширение выхода и разрешение дескрипторов наследуются без изменений.
+- ffmpeg-исполнители (`media.image.frame`, `media.video.animatic`, `media.audio.tone`, `media.assemble.mux`) — реальные офлайн-поставщики: PNG-кадр, zoompan-аниматик H.264, AAC-тон, mux в мастер MP4. Это честные подставки для сквозного прогона, а не подтверждённые production T2I/TTS.
+
+Проверенный сквозной граф на реальном ffmpeg в `test_production_runtime_v08.py` (26 тестов): INTENT → image → video+audio (параллельно) → master → visual QA + structural QA (параллельно) → release manifest. Recovery-replan заменяет упавшую реализацию аниматика другой реализацией той же capability, а не повторным вызовом с теми же параметрами. Производственный контур «А ПОЧЕМУ?» (РШ-027, PAUSED) этими тестами не затрагивается.
 
 ## Основа
 - `engine_v0_2.py` — скопирован без изменений из пакета genesis_limits v0.4

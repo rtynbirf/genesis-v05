@@ -1,0 +1,24 @@
+name: genesis-v08-production
+on:
+  push:
+    paths:
+      - "production_runtime_v08.py"
+      - "test_production_runtime_v08.py"
+      - ".github/workflows/genesis-v08-production.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  production-runtime:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # был v7 — канон М-28
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # был v7 — канон М-28
+        with:
+          python-version: "3.12"
+      - name: Наличие реальных медиа-исполнителей
+        run: |
+          ffmpeg -version | head -1
+          ffprobe -version | head -1
+      - name: Тесты production runtime v0.8 (реальный ffmpeg: кадр → аниматик → звук → мастер → QA → релиз)
+        run: python3 -m unittest -v test_production_runtime_v08

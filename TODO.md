@@ -24,10 +24,31 @@
       lineage. Capability `media.qa.structural` выполняет отдельную ffprobe-проверку.
       Сквозной DAG image → video → QA принят в CI; media suites 13/13 PASS.
       Реализация: PR #243 и #247; production pipeline не запускался и не менялся.
-- [ ] **v0.8 — реальное production execution**: адаптер существующего
-      `GENESIS/production/apo-chemu/scripts/real_video_engine.py` к runtime-контрактам;
-      distributed queues/leases и shared-store locking; подтверждённые production
-      T2I/TTS/video providers; независимый визуальный/aesthetic QA и release adapters.
+- [x] **v0.8a — production execution primitives**: `production_runtime_v08.py`
+      закрывает четыре объявленных пробела v0.8 в проверяемой локальной форме,
+      аддитивно (v0.6/v0.7 не переписывались):
+      (1) `LockedBinaryArtifactStore` — same-content публикация сериализуется
+      между процессами через flock; подтверждено 6 параллельными процессами;
+      (2) `LeaseManager` — истекающие leases с атомарной выдачей, renew,
+      реклеймом просроченных; single-host примитив, cross-host очередь НЕ заявлена;
+      (3) `verify_visual`/`VisualMediaQAWorker` — независимый визуальный QA по
+      реальным декодированным кадрам (ffprobe + blackdetect + freezedetect),
+      fail-closed на ошибку бэкенда; (4) `build_release_manifest`/
+      `ReleaseManifestWorker` — релиз блокируется при FAIL любого QA-отчёта или
+      непрошедшем дескрипторе, манифест с SHA-256 тела. ffmpeg-исполнители
+      (кадр → zoompan-аниматик → тон → mux) — реальные офлайн-поставщики
+      для сквозного прогона, НЕ подтверждённые production T2I/TTS.
+      Сквозной DAG INTENT → image → video+audio → master → visual QA +
+      structural QA → release manifest принят на реальном ffmpeg в тестах;
+      recovery-replan заменяет упавшую реализацию аниматика на рабочую
+      (26 тестов — `test_production_runtime_v08.py`; CI:
+      `.github/workflows/genesis-v08-production.yml` + watch). Production
+      pipeline «А ПОЧЕМУ?» (РШ-027, PAUSED) не запускался и не менялся.
+- [ ] **v0.8b — реальное production execution (остаток)**: подключение
+      подтверждённых production T2I/TTS/video providers к capability-контрактам;
+      адаптер `GENESIS/production/apo-chemu/scripts/real_video_engine.py` к
+      runtime-контрактам; cross-host распределённые очереди/leases;
+      эстетический QA (второй семантический Witness) поверх структурного.
 - [ ] **Bridges-композит**: категория мостов (12 mixed / 1 content-copy, см.
       KNOWN_ISSUES №2) — отдельный композит bridges+dedup либо пересмотр Budget
       после измерения полезности и стоимости.
