@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Any
 
 ITEM_ID = "GEN-PROD-014"
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 
 VIDEO_FIELDS = {
     "width_px", "height_px", "frame_rate", "display_aspect_ratio",
@@ -92,6 +92,16 @@ def _canonical_hash(value: dict[str, Any]) -> str:
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
 
+def _valid_aware_timestamp(value: Any) -> bool:
+    if not isinstance(value, str) or not value.strip():
+        return False
+    try:
+        parsed = datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
+    except ValueError:
+        return False
+    return parsed.tzinfo is not None and parsed.utcoffset() is not None
+
+
 def compile_profile(brief: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(brief, dict):
         raise ValueError("Project Brief должен быть JSON-объектом")
@@ -163,8 +173,8 @@ def compile_profile(brief: dict[str, Any]) -> dict[str, Any]:
     missing = []
     for field in required:
         root, key = FIELD_PATHS[field]
-        present = field in normalized_video if root == "video" else (
-            field in normalized_audio if root == "audio" else bool(normalized_targets)
+        present = key in normalized_video if root == "video" else (
+            key in normalized_audio if root == "audio" else bool(normalized_targets)
         )
         if not present:
             missing.append(field)
@@ -211,8 +221,8 @@ def compile_profile(brief: dict[str, Any]) -> dict[str, Any]:
 
     decision = brief.get("decision")
     if isinstance(decision, dict) and decision.get("status") == "APPROVED":
-        if not all(isinstance(decision.get(k), str) and decision[k].strip()
-                   for k in ("approved_by", "approved_at")):
+        if not (isinstance(decision.get("approved_by"), str) and decision["approved_by"].strip()
+                and _valid_aware_timestamp(decision.get("approved_at"))):
             warnings.append("Аттестация отклонена: нужны approved_by и approved_at.")
             profile["status"] = "NEEDS_REVIEW" if not missing else "NEEDS_INPUT"
             profile["profile_sha256"] = _canonical_hash({
