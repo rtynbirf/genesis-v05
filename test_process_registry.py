@@ -292,5 +292,34 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual(run.artifacts["g02"].content["decision"], "APPROVED")
 
 
+    def test_core_storyboard_is_derived_from_story_beats(self):
+        plan = ["DEV.charter", "DEV.story", "PRE.storyboard"]
+        intent = self.reg.intent_skeleton(plan, intent_id="storyboard-smoke")
+        runtime = IntentRuntime(builtin_handlers())
+        run = runtime.execute(runtime.from_intent(intent))
+        self.assertEqual(run.verdict, "PASS")
+        board = run.artifacts["PRE.storyboard"].content
+        self.assertEqual(board["kind"], "storyboard_package")
+        self.assertEqual(len(board["shots"]), 3)
+        self.assertEqual(board["shots"][0]["beat_id"], "B01")
+        self.assertEqual(board["source_story_hash"], run.artifacts["DEV.story"].content_hash)
+
+    def test_core_animatic_builds_cumulative_timeline(self):
+        plan = ["DEV.charter", "DEV.story", "PRE.storyboard", "PRE.animatic"]
+        intent = self.reg.intent_skeleton(plan, intent_id="animatic-smoke")
+        runtime = IntentRuntime(builtin_handlers())
+        run = runtime.execute(runtime.from_intent(intent))
+        self.assertEqual(run.verdict, "PASS")
+        animatic = run.artifacts["PRE.animatic"].content
+        self.assertEqual(animatic["kind"], "animatic_timeline")
+        self.assertEqual(len(animatic["timeline"]), 3)
+        self.assertEqual(animatic["timeline"][0]["start_frame"], 0)
+        self.assertEqual(
+            animatic["timeline"][-1]["end_frame"],
+            sum(shot["duration_frames"] for shot in animatic["timeline"]),
+        )
+
+
+
 if __name__ == "__main__":
     unittest.main()
