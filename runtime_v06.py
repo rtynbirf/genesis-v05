@@ -24,6 +24,7 @@ from typing import Callable
 from engine_v0_2 import canonical, digest
 from operator_space_v06 import GoalSpec
 from planner_v06 import DAGPlanner, ProcessCatalog, ProcessSpec
+from run_manifest_v1 import write_run_manifest
 
 
 class WorkerRegistry:
@@ -190,11 +191,13 @@ class ArtifactRegistry:
 class ExecutionEngine:
     def __init__(self, catalog: ProcessCatalog, workers: WorkerRegistry,
                  artifacts: ArtifactRegistry | None = None,
-                 journal_path: str | Path | None = None):
+                 journal_path: str | Path | None = None,
+                 manifest_dir: str | Path | None = None):
         self.catalog = catalog
         self.workers = workers
         self.artifacts = artifacts or ArtifactRegistry()
         self.journal_path = Path(journal_path) if journal_path else None
+        self.manifest_dir = Path(manifest_dir) if manifest_dir else None
         self._journal_lock = Lock()
 
     def _event(self, run_id: str, event: str, **fields) -> None:
@@ -211,7 +214,8 @@ class ExecutionEngine:
 
     def execute(self, plan: dict, initial_artifacts: dict[str, object] | None = None,
                 max_retries: int = 1, cancelled_tasks: set[str] | None = None,
-                approval_evidence: set[str] | None = None) -> dict:
+                approval_evidence: set[str] | None = None,
+                manifest_context: dict | None = None) -> dict:
         if max_retries < 0:
             raise ValueError("max_retries must be non-negative")
         if plan.get("status") != "READY":
@@ -312,6 +316,15 @@ class ExecutionEngine:
         self._event(run_id, "RUN_FINISHED", status=status,
                     accepted=sum(t["status"] in {"ACCEPTED", "REUSED"} for t in tasks.values()),
                     total=len(tasks))
+        if self.manifest_dir is not None:
+            versions = {
+                node.get("capability", "unknown"): self.workers.version(node.get("capability", ""))
+                for node in plan.get("nodes", [])
+            }
+            result["run_manifest"] = write_run_manifest(
+                self.manifest_dir, plan=plan, run=result,
+                worker_versions=versions, context=manifest_context,
+            )
         return result
 
     @staticmethod
