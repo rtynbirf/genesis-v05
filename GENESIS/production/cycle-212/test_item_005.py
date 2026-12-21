@@ -30,4 +30,19 @@ class PlatformTests(unittest.TestCase):
   self.assertEqual(M.classify(b).status,"LOCKED")
  def test_platform_is_distinct_from_distribution(self):
   self.assertIn("пункт 6",M.classify(BASE).distinction_from_distribution)
-if __name__=="__main__": unittest.main()
+
+ def test_approval_rejects_malformed_timestamp(self):
+  b={**BASE,"viewing_platform":{**BASE["viewing_platform"],"decision":{"status":"APPROVED","approved_by":"producer","approved_at":"not-a-date"}}}
+  result=M.classify(b)
+  self.assertEqual(result.status,"NEEDS_REVIEW")
+  self.assertIsNone(result.decision)
+ def test_approval_rejects_timezone_naive_timestamp(self):
+  b={**BASE,"viewing_platform":{**BASE["viewing_platform"],"decision":{"status":"APPROVED","approved_by":"producer","approved_at":"2026-12-19T00:00:00"}}}
+  self.assertEqual(M.classify(b).status,"NEEDS_REVIEW")
+ def test_approval_accepts_explicit_utc_offset(self):
+  b={**BASE,"viewing_platform":{**BASE["viewing_platform"],"decision":{"status":"APPROVED","approved_by":"producer","approved_at":"2026-12-19T00:00:00+03:00"}}}
+  self.assertEqual(M.classify(b).status,"LOCKED")
+ def test_approval_rejects_blank_approver(self):
+  b={**BASE,"viewing_platform":{**BASE["viewing_platform"],"decision":{"status":"APPROVED","approved_by":"  ","approved_at":"2026-12-19T00:00:00Z"}}}
+  self.assertEqual(M.classify(b).status,"NEEDS_REVIEW")
+\nif __name__=="__main__": unittest.main()
