@@ -17,6 +17,10 @@ jobs:
           python-version: '3.12'
       - name: Unit tests of the agent PR gate
         run: python3 -m unittest discover -s GENESIS/production/apo-chemu/tests -p 'test_agent_pr_gate.py' -v
+      - name: Unit tests of the agent-system docs validator
+        run: python3 -m unittest discover -s GENESIS/production/apo-chemu/tests -p 'test_validate_agent_docs.py' -v
+      - name: Acceptance criteria of the agent-system documents (C1-C6)
+        run: python3 GENESIS/production/apo-chemu/validate_agent_docs.py
 
   agent-pr-gate:
     # Только для веток agent/* (исполнитель) и review/* (независимый ревьюер).
