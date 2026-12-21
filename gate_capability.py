@@ -28,6 +28,20 @@ def gate_decide(inputs: dict[str, Any], parents: dict[str, Any]) -> Any:
         evidence[str(logical)] = parents[task_id].content_hash
     for logical, digest in dict(inputs.get("evidence_hashes", {})).items():
         evidence[str(logical)] = str(digest)
+    # Optional fail-closed consistency contract: the intent may require that
+    # listed qc_report parents actually carry overall=PASS before this gate
+    # decision is recordable. A contradictory intent fails closed here.
+    for task_id in list(inputs.get("require_qc_pass", [])):
+        art = parents.get(str(task_id))
+        if art is None:
+            raise ContractError(f"require_qc_pass parent missing: {task_id}")
+        content = art.content
+        if not isinstance(content, dict) or content.get("kind") != "qc_report":
+            raise ContractError(f"require_qc_pass parent is not a qc_report: {task_id}")
+        if content.get("overall") != "PASS":
+            raise ContractError(
+                f"gate {gate_id} blocked: qc_report {task_id} overall={content.get('overall')!r}"
+            )
     record = make_gate_decision(
         str(gate_id),
         str(decision),

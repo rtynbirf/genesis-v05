@@ -31,6 +31,15 @@ def _metric_value(content: dict[str, Any], metric: str) -> Any:
         return len(content.get("upstream") or {})
     if metric == "frame_count":
         return int(content.get("frame_count") or len(content.get("frames") or []))
+    if metric == "size_bytes":
+        value = content.get("size_bytes")
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            raise ValueError(f"size_bytes is not a number: {value!r}")
+        return int(value)
+    if metric == "known_signature":
+        return bool(content.get("known_signature"))
+    if metric == "passed":
+        return bool(content.get("passed"))
     raise ValueError(f"unknown metric: {metric}")
 
 
@@ -57,6 +66,18 @@ def evaluate_artifact(content: dict[str, Any], checks: dict[str, Any]) -> list[d
         if check.get("applies_to") != kind:
             continue
         metric = check["metric"]
+        when = check.get("when")
+        if when and not content.get(when):
+            results.append(
+                {
+                    "check_id": cid,
+                    "name": check.get("name", cid),
+                    "metric": metric,
+                    "verdict": "SKIP",
+                    "reason": f"condition '{when}' not satisfied on artifact",
+                }
+            )
+            continue
         try:
             value = _metric_value(content, metric)
             ok = _compare(value, check["op"], check["threshold"])
@@ -121,13 +142,16 @@ def qc_report(inputs: dict[str, Any], parents: dict[str, Any]) -> Any:
             all_results.append(row)
     if not all_results and inputs.get("require_checks", True):
         raise ContractError("qc_report found no applicable checks on parents")
-    failed = [r for r in all_results if r.get("verdict") != "PASS"]
+    failed = [r for r in all_results if r.get("verdict") == "FAIL"]
+    skipped = [r for r in all_results if r.get("verdict") == "SKIP"]
     overall = "PASS" if not failed else "FAIL"
     return {
         "kind": "qc_report",
         "overall": overall,
         "check_count": len(all_results),
         "fail_count": len(failed),
+        "skip_count": len(skipped),
+        "skipped_check_ids": [r["check_id"] for r in skipped],
         "results": all_results,
         "profile": registry.get("profile", "CORE"),
     }

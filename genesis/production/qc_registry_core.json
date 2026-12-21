@@ -46,6 +46,43 @@
       "op": "gte",
       "threshold": 1,
       "on_fail": "FAIL"
+    },
+    "QC-INTG-001": {
+      "id": "QC-INTG-001",
+      "name": "media asset declares non-empty payload",
+      "applies_to": "media_asset",
+      "metric": "size_bytes",
+      "op": "gte",
+      "threshold": 1,
+      "on_fail": "FAIL"
+    },
+    "QC-VERF-001": {
+      "id": "QC-VERF-001",
+      "name": "media blob verified by independent media_qc",
+      "applies_to": "media_qc_report",
+      "metric": "passed",
+      "op": "eq",
+      "threshold": true,
+      "on_fail": "FAIL"
+    },
+    "QC-VERF-002": {
+      "id": "QC-VERF-002",
+      "name": "probed blob has known file signature",
+      "applies_to": "media_qc_report",
+      "metric": "known_signature",
+      "op": "eq",
+      "threshold": true,
+      "on_fail": "FAIL"
+    },
+    "QC-MEDIA-001": {
+      "id": "QC-MEDIA-001",
+      "name": "probed media duration positive (when probed)",
+      "applies_to": "media_qc_report",
+      "metric": "duration_s",
+      "op": "gt",
+      "threshold": 0,
+      "on_fail": "FAIL",
+      "when": "duration_probed"
     }
   }
 }

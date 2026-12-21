@@ -9,24 +9,41 @@ on:
       - 'production_capabilities.py'
       - 'previs_capability.py'
       - 'previs_qc.py'
+      - 'qc_capability.py'
+      - 'media_probe.py'
+      - 'media_synth_capability.py'
+      - 'media_qc_capability.py'
       - 'test_process_registry.py'
       - 'test_intent_runtime.py'
       - 'test_previs_qc.py'
       - 'test_previs_runtime.py'
+      - 'test_qc_capability.py'
+      - 'test_media_vertical.py'
+      - 'genesis/production/qc_registry_core.json'
       - 'examples/intent_minimal.json'
+      - 'examples/intent_media_vertical.json'
       - '.github/workflows/intent-runtime.yml'
   pull_request:
     paths:
       - 'intent_runtime.py'
+      - 'gate_capability.py'
       - 'process_registry.py'
       - 'production_capabilities.py'
       - 'previs_capability.py'
       - 'previs_qc.py'
-      - 'test_intent_runtime.py'
+      - 'qc_capability.py'
+      - 'media_probe.py'
+      - 'media_synth_capability.py'
+      - 'media_qc_capability.py'
       - 'test_process_registry.py'
+      - 'test_intent_runtime.py'
       - 'test_previs_qc.py'
       - 'test_previs_runtime.py'
+      - 'test_qc_capability.py'
+      - 'test_media_vertical.py'
+      - 'genesis/production/qc_registry_core.json'
       - 'examples/intent_minimal.json'
+      - 'examples/intent_media_vertical.json'
       - '.github/workflows/intent-runtime.yml'
   workflow_dispatch:
 permissions:
@@ -44,7 +61,15 @@ jobs:
         run: python3 -m unittest -v test_previs_qc.py
       - name: previs runtime end-to-end
         run: python3 -m unittest -v test_previs_runtime.py
+      - name: QC capability tests (registry thresholds, gates)
+        run: python3 -m unittest -v test_qc_capability.py
+      - name: media probe / synth / QC vertical slice tests
+        run: python3 -m unittest -v test_media_vertical.py
       - name: end-to-end minimal intent
         run: |
           python3 intent_runtime.py examples/intent_minimal.json --out run-report.json --artifacts /tmp/g-arts --journal /tmp/g-arts/journal.jsonl
           python3 -c "import json; r=json.load(open('run-report.json')); assert r['verdict']=='PASS', r; print('e2e PASS', r['intent_id'])"
+      - name: end-to-end fixture media vertical slice (G13/G14)
+        run: |
+          python3 intent_runtime.py examples/intent_media_vertical.json --out run-vertical.json --artifacts /tmp/g-arts-v --journal /tmp/g-arts-v/journal.jsonl
+          python3 -c "import json; r=json.load(open('run-vertical.json')); assert r['verdict']=='PASS', r; q=r['artifacts']['QC.report']['content']; assert q['overall']=='PASS', q; g=r['artifacts']['G14.APPROVE']['content']; assert g['decision']=='APPROVED', g; print('vertical e2e PASS', r['intent_id'])"

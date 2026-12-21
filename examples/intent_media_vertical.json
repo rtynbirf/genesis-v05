@@ -1,0 +1,111 @@
+{
+  "schema": "genesis.intent.v1",
+  "intent_id": "media-vertical-slice-001",
+  "objective": "Fixture vertical slice: CORE plan + synthetic blob + independent media QC + G13/G14 gates",
+  "required_outputs": ["G14.APPROVE"],
+  "constraints": {"execution": "registered_capabilities_only", "media_policy": "fixture_only_while_paused"},
+  "tasks": [
+    {
+      "task_id": "DEV.charter",
+      "capability": "core.charter",
+      "inputs": {
+        "title": "Fixture vertical slice",
+        "objective": "prove Intent to Artifact spine with a blob-backed media path",
+        "audience": "internal",
+        "format": "pipeline",
+        "constraints": ["no production tree writes while PAUSE (RSH-027)", "fixture media only"]
+      },
+      "acceptance": {"type": "object", "required_keys": ["kind", "title"]}
+    },
+    {
+      "task_id": "DEV.story",
+      "capability": "core.story",
+      "depends_on": ["DEV.charter"],
+      "inputs": {
+        "logline": "A spine that proves itself: plan, media blob, independent probe, gates.",
+        "theme": "provable production",
+        "audience": "internal",
+        "beats": ["Charter fixes scope", "Story fixes the spine", "Gates bind evidence"]
+      },
+      "acceptance": {"type": "object", "required_keys": ["kind", "logline", "beats"]}
+    },
+    {
+      "task_id": "PRE.storyboard",
+      "capability": "core.storyboard",
+      "depends_on": ["DEV.story"],
+      "inputs": {},
+      "acceptance": {"type": "object", "required_keys": ["kind", "panels", "panel_count"]}
+    },
+    {
+      "task_id": "PRE.animatic",
+      "capability": "core.animatic",
+      "depends_on": ["PRE.storyboard"],
+      "inputs": {"seconds_per_panel": 1.0},
+      "acceptance": {"type": "object", "required_keys": ["kind", "frames", "duration_s"]}
+    },
+    {
+      "task_id": "QC.previs",
+      "capability": "core.previs_qc",
+      "depends_on": ["PRE.storyboard", "PRE.animatic"],
+      "acceptance": {"type": "object", "required_keys": ["passed"]}
+    },
+    {
+      "task_id": "MEDIA.fixture",
+      "capability": "core.synth_wav",
+      "depends_on": ["PRE.animatic"],
+      "inputs": {"label": "fixture-animatic-take-1", "base_hz": 440.0},
+      "acceptance": {"type": "object", "required_keys": ["kind", "media_type", "size_bytes", "fixture"]}
+    },
+    {
+      "task_id": "QC.media",
+      "capability": "core.media_qc",
+      "depends_on": ["MEDIA.fixture"],
+      "inputs": {"required_media_type": "audio/wav"},
+      "acceptance": {"type": "object", "required_keys": ["kind", "passed", "sha256", "duration_probed"]}
+    },
+    {
+      "task_id": "POST.master",
+      "capability": "core.master",
+      "depends_on": ["PRE.animatic", "QC.previs", "QC.media"],
+      "inputs": {"title": "Fixture vertical master"},
+      "acceptance": {"type": "object", "required_keys": ["kind", "upstream"]}
+    },
+    {
+      "task_id": "QC.report",
+      "capability": "core.qc_report",
+      "depends_on": ["POST.master", "PRE.animatic", "MEDIA.fixture", "QC.media"],
+      "inputs": {},
+      "acceptance": {"type": "object", "required_keys": ["kind", "overall", "results"]}
+    },
+    {
+      "task_id": "G13.APPROVE",
+      "capability": "core.gate_decide",
+      "depends_on": ["POST.master", "QC.report"],
+      "inputs": {
+        "gate_id": "G13",
+        "decision": "APPROVED",
+        "evidence_map": {"final_master": "POST.master", "qc_report": "QC.report"},
+        "required_evidence": ["final_master"],
+        "require_qc_pass": ["QC.report"],
+        "decided_by": "core-spine",
+        "notes": "fixture slice; no production tree writes"
+      },
+      "acceptance": {"type": "object", "required_keys": ["kind", "gate_id", "decision"]}
+    },
+    {
+      "task_id": "G14.APPROVE",
+      "capability": "core.gate_decide",
+      "depends_on": ["G13.APPROVE", "QC.report"],
+      "inputs": {
+        "gate_id": "G14",
+        "decision": "APPROVED",
+        "evidence_map": {"qc_report": "QC.report"},
+        "required_evidence": ["qc_report"],
+        "require_qc_pass": ["QC.report"],
+        "decided_by": "core-spine",
+        "notes": "QC approval bound to qc_report evidence hash"
+      },
+      "acceptance": {"type": "object", "required_keys": ["kind", "gate_id", "decision"]}
+    }
+  ]
+}
