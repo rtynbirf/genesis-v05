@@ -476,7 +476,7 @@ def stage_package(cfg: dict) -> dict:
     sub = APO / "assets/subtitles" / cfg["episode_dir"]
     sub.mkdir(parents=True, exist_ok=True)
     master = rel / master_filename(cfg)
-    verify_path = rel / "qc" / "ep002_master_16x9_v1_verify.json"
+    verify_path = rel / "qc" / f"{master.stem}_verify.json"
     if not verify_path.is_file():
         raise RuntimeError("package blocked: final master has no VERIFY evidence")
     verify_report = json.loads(verify_path.read_text(encoding="utf-8"))
