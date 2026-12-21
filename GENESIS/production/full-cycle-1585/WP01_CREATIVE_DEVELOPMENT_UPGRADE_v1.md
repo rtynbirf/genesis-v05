@@ -310,3 +310,126 @@ WP02 выбирает и проверяет:
 - GENESIS/production/cycle-212/ — существующие модули и тесты; проверить фактическое покрытие до любых изменений.
 - AAPS/research/NAR-022_narrative_intelligence_story_architecture.md — существующее исследовательское досье; интегрировать, не дублировать.
 - GENESIS/production/apo-chemu/ — реальные сценарии, раскадровки, тайминги, production gates и evidence.
+
+
+---
+
+## 13. Research update — current evidence and design corrections (2026-12-21)
+
+This section extends v1.0; it does not replace existing GENESIS IDs or create a new subsystem.
+
+### 13.1 Current research on long-form narrative consistency
+
+**ConStory-Bench / ConStory-Checker (Findings of ACL 2026).** The study introduces 2,000 prompts, five error categories and 19 subtypes for long-form narrative consistency. It reports recurring factual and temporal errors, often with explicit textual evidence. Its authors also state important limits: the benchmark is English- and Western-fiction-oriented; binary contradiction judgments can misclassify intentional ambiguity; it does not cover every screenplay convention.
+
+GENESIS application:
+- checks must cite the exact canon statements/events they compare;
+- classify findings as contradiction, unresolved uncertainty, intentional mystery, retcon, or approved exception;
+- separate event-time from presentation-time;
+- include multilingual and culturally varied internal test cases;
+- never auto-rewrite a creative ambiguity merely because a checker flags it.
+
+Source: https://aclanthology.org/2026.findings-acl.410/
+
+**ConWriter (Findings of EMNLP 2026).** This research studies scene-by-scene generation using static requirements, dynamic narrative memory, symbolic state reasoning, uncertainty-aware validation and localized repair. It supports a stateful, incremental workflow rather than one-shot long-form generation. Its benchmark results are promising but do not prove superior artistic quality or universal suitability for animation.
+
+GENESIS application:
+- after each accepted scene, update a compact, versioned narrative state;
+- check required transitions and invariants before downstream scenes depend on it;
+- use uncertainty/risk signals to prioritize human review;
+- repair only the affected scene and descendants where safe;
+- retain the prior accepted version and record why the repair was made.
+
+Source: https://aclanthology.org/2026.findings-emnlp.359/
+
+**Narrative state tracking and dynamic story simulation (2026).** Recent work distinguishes sustained generation, canonical consistency and meaningful development as separate capabilities. Added structure can improve some forms of consistency while restricting richness or branching in others. GENESIS must therefore measure coherence and creative development separately, and avoid optimizing a single weighted score that hides trade-offs.
+
+Source: https://www.alphaxiv.org/abs/2609.35759
+
+### 13.2 Current evidence on audience comprehension
+
+Research on audiovisual discourse comprehension identifies time, space, protagonist, causality and intentionality as important dimensions of viewers' situation models. A dual verbal/visual representation can explain recall better than a single verbal representation in the studied clips.
+
+GENESIS application:
+- animatic review checks what is communicated by image, sound, dialogue and their combination;
+- test whether viewers can infer who acts, where/when the action occurs, why it happens and what changes;
+- record what viewers actually infer, not only what the author intended them to infer;
+- do not assume that dialogue repairs unclear visual action; test both channels and their interaction.
+
+Source: https://onlinelibrary.wiley.com/doi/10.1111/hcre.12107
+
+### 13.3 Refined production principle: two speeds of work
+
+Blender Studio's Project Gold account describes rough boards as intentionally disposable and notes that heavy tracking at the earliest thumbnail stage can slow creative exploration. More formal tracking is introduced when sequences/shots are approved and become real production commitments.
+
+GENESIS should explicitly separate:
+
+- **Exploration lane:** cheap, reversible drafts; lightweight naming/versioning; rapid alternatives; no premature pipeline bureaucracy.
+- **Committed lane:** stable IDs, dependency links, review evidence, asset/shot tracking, change requests, and downstream acceptance once a choice is approved for production.
+
+Promotion from exploration to committed work is an explicit state transition, not an informal folder move. A human approval gate is required where the decision is creative or irreversible.
+
+Source: https://studio.blender.org/blog/project-gold-storyboarding-in-blender/
+
+### 13.4 Refined layout and editorial principles
+
+Disney's public process descriptions show that story artists collaborate with writers, editors and other departments; editorial and sound are involved from early development through final post; layout may depart from boards to improve beats, camera, staging, clarity and emotional expression.
+
+GENESIS application:
+- editorial/sound feedback is a first-class input to story development, not a final-stage service;
+- a board is a hypothesis about the film, not a locked shot list;
+- layout may propose a better visual solution, but must preserve or explicitly renegotiate the dramatic function;
+- shot additions, removals and combinations must trigger impact analysis for timing, continuity, dialogue, sound, assets and downstream tasks.
+
+Sources:
+- https://www.disneyanimation.com/process/story/
+- https://www.disneyanimation.com/process/editorial--sound/
+- https://www.disneyanimation.com/process/layout/
+
+### 13.5 Updated evidence model for creative decisions
+
+Every experiment or review should record:
+
+- hypothesis and the uncertainty it addresses;
+- version of the artifact under review;
+- audience/role/context of the review;
+- method (read, table read, board pass, animatic, sound pass, layout, comprehension test);
+- observations and direct evidence;
+- alternative explanations and limitations;
+- decision owner and decision scope;
+- accepted/rejected/parked alternatives and rationale;
+- cost/time spent and what was learned;
+- affected dependencies and next validation.
+
+Do not turn informal peer feedback into objective truth. Do not equate popularity, engagement or completion rate with artistic merit unless those measures are explicitly relevant to the project's stated purpose.
+
+### 13.6 Immediate audit findings for GEN-PROD-001 and GEN-PROD-002
+
+The source catalogue confirms the original titles and IDs. The registry maps both to existing Python modules, specs and unit tests, with status `IMPLEMENTED_TESTS_PENDING`.
+
+**GEN-PROD-001 — Work Type**
+- Existing implementation and tests are present.
+- The spec says an explicit author-supplied type must not be overwritten; the implementation follows this rule.
+- The algorithm also uses purpose, episodic indicators, duration and medium as explicit signals when the type is absent.
+- Review items before acceptance: blank-string type handling; validation of malformed decision records and timestamps; contradictory combinations of explicit type/episode metadata; distinction between a classification proposal and an approved author decision.
+- Do not use duration cutoffs as universal definitions of feature/short form. Treat them as configurable project-profile heuristics with warnings and human review.
+
+**GEN-PROD-002 — Primary Purpose**
+- Existing implementation and tests are present.
+- The spec and code correctly separate one primary purpose from secondary purposes and require an audience effect and success criteria.
+- Review items before acceptance: the warning threshold of more than three secondary purposes is a heuristic, not a universal rule; make it configurable or justify it empirically. Validate that success criteria are observable and linked to the primary purpose, not merely non-empty strings. Keep audience outcomes distinct from platform metrics.
+- Do not infer the author's primary purpose from genre, platform or production method.
+
+These are audit findings, not claims that the modules have passed their test suites. Their registry status remains unchanged until the tests are actually run and evidence is committed.
+
+### 13.7 Updated implementation order
+
+1. Reconcile all 30 item specs, modules, tests, registry entries and dependency declarations against the exact source titles.
+2. Execute the current test suite and capture actual results; fix failing or missing tests before adding features.
+3. For each item, classify gaps as correctness, missing behavior, weak validation, ungrounded heuristic, missing provenance, missing human gate, or duplicate ownership.
+4. Implement only evidence-backed changes in the existing modules; update tests and registry/evidence through the designated owners.
+5. Run a vertical pilot from project brief through outline/script/board/animatic; compare at least two valid creative alternatives.
+6. Measure iteration latency, rework, continuity defects, audience comprehension and preservation of approved intent separately.
+7. Promote only verified improvements to accepted production policy; keep context-dependent methods as selectable strategies.
+
+**No item status is changed by this research addendum.**
