@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0.0",
+  "example_kind": "synthetic_contract_fixture_not_project_decision",
+  "project_id": "example-platform-001",
+  "viewing_platform": {
+    "primary": {
+      "name": "Connected television",
+      "category": "television",
+      "notes": "Synthetic target playback environment."
+    },
+    "secondary": [
+      {
+        "name": "Web video",
+        "category": "web_video"
+      }
+    ],
+    "playback_context": {
+      "device": "smart TV",
+      "screen": "large screen",
+      "audio": "stereo",
+      "connectivity": "broadband",
+      "viewing_environment": "home",
+      "accessibility_requirements": "captions available"
+    },
+    "platform_constraints": [
+      "No platform-specific technical requirements asserted by this fixture."
+    ],
+    "rationale": "Synthetic fixture demonstrating an explicit primary platform and playback context.",
+    "decision": null
+  }
+}
