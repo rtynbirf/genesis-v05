@@ -2,7 +2,8 @@
 # -*- coding: utf-8 -*-
 """GEN-PROD-001: deterministic, explainable work-type classification."""
 from __future__ import annotations
-import argparse, json, sys
+import argparse, json, math, sys
+from datetime import datetime
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
@@ -32,12 +33,22 @@ class Result:
 
 def number(v,name,integer=False):
  if v is None:return None
- if isinstance(v,bool) or not isinstance(v,(int,float)) or v<0 or (integer and int(v)!=v):raise ValueError(f"{name}: недопустимое число")
+ if isinstance(v,bool) or not isinstance(v,(int,float)) or not math.isfinite(v) or v<0 or (integer and int(v)!=v):raise ValueError(f"{name}: недопустимое число")
  return int(v) if integer else float(v)
+
+def valid_approval_timestamp(value):
+ if not isinstance(value,str) or not value.strip(): return False
+ try:
+  parsed=datetime.fromisoformat(value.strip().replace("Z","+00:00"))
+  return parsed.tzinfo is not None and parsed.utcoffset() is not None
+ except ValueError:
+  return False
 
 def classify(b:dict[str,Any])->Result:
  if not isinstance(b,dict):raise ValueError("brief должен быть JSON-объектом")
- t=b.get("work_type"); t=str(t).upper() if t is not None else None
+ raw_type=b.get("work_type")
+ if raw_type is not None and not isinstance(raw_type,str):raise ValueError("work_type должен быть строкой")
+ t=raw_type.strip().upper() if isinstance(raw_type,str) and raw_type.strip() else None
  if t is not None and t not in TYPES:raise ValueError(f"Неизвестный work_type: {t}")
  m=str(b.get("production_medium","UNDECIDED")).upper()
  if m not in MEDIUMS:raise ValueError(f"Неизвестный production_medium: {m}")
@@ -46,6 +57,8 @@ def classify(b:dict[str,Any])->Result:
  d=sorted(set(x.upper() for x in d))
  if set(d)-DISTRIBUTIONS:raise ValueError(f"Неизвестные distribution: {sorted(set(d)-DISTRIBUTIONS)}")
  duration=number(b.get("duration_minutes"),"duration_minutes")
+ feature_min=number(b.get("feature_animation_min_minutes",40),"feature_animation_min_minutes")
+ if feature_min is None or feature_min<=0:raise ValueError("feature_animation_min_minutes должен быть больше нуля")
  episodes=number(b.get("episode_count"),"episode_count",True); seasons=number(b.get("season_count"),"season_count",True)
  if duration==0 or episodes==0 or seasons==0:raise ValueError("длительность/количество должны быть больше нуля")
  reasons=[]; warnings=[]; follow=[]
@@ -58,12 +71,14 @@ def classify(b:dict[str,Any])->Result:
   else:
    mapping={"EDUCATION":"EDUCATIONAL_VIDEO","ADVERTISING":"COMMERCIAL","MUSIC":"MUSIC_VIDEO","EXPLANATION":"EXPLAINER","SOCIAL":"SOCIAL_VIDEO"}
    if purpose in mapping:t,confidence=mapping[purpose],.88; reasons.append(f"Тип выведен из основной цели {purpose}.")
-   elif duration is not None and duration>=40 and m in {"ANIMATION_2D","ANIMATION_3D","STOP_MOTION","HYBRID"}:t,confidence="FEATURE_ANIMATION",.78; reasons.append("Длительность и метод указывают на полнометражную анимацию.")
-   elif duration is not None and duration<40 and m in {"ANIMATION_2D","ANIMATION_3D","STOP_MOTION","HYBRID"}:t,confidence="SHORT_ANIMATION",.72; reasons.append("Длительность и метод указывают на короткометражную анимацию.")
+   elif duration is not None and duration>=feature_min and m in {"ANIMATION_2D","ANIMATION_3D","STOP_MOTION","HYBRID"}:t,confidence="FEATURE_ANIMATION",.78; reasons.append("Длительность и метод указывают на полнометражную анимацию.")
+   elif duration is not None and duration<feature_min and m in {"ANIMATION_2D","ANIMATION_3D","STOP_MOTION","HYBRID"}:t,confidence="SHORT_ANIMATION",.72; reasons.append("Длительность и метод указывают на короткометражную анимацию.")
    else:t,confidence="OTHER",.25; reasons.append("Явных признаков для точной классификации недостаточно.")
  label,episodic=TYPES[t]
- if t=="FEATURE_ANIMATION" and duration is not None and duration<40:warnings.append("Длительность ниже ориентира полнометражного формата.")
- if t=="SHORT_ANIMATION" and duration is not None and duration>=40:warnings.append("Длительность достигает ориентира полнометражного формата.")
+ if t=="FEATURE_ANIMATION" and duration is not None and duration<feature_min:warnings.append(f"Длительность ниже настроенного проектного ориентира полнометражного формата ({feature_min:g} мин.).")
+ if t=="SHORT_ANIMATION" and duration is not None and duration>=feature_min:warnings.append(f"Длительность достигает настроенного проектного ориентира полнометражного формата ({feature_min:g} мин.).")
+ if t not in {"ANIMATED_SERIES","SERIES_EPISODE"} and (b.get("is_episode") is True or b.get("episodic") is True or episodes is not None or seasons is not None):
+  warnings.append("Явный тип произведения противоречит признакам эпизодической структуры; требуется сверка Project Brief.")
  if t=="ANIMATED_SERIES" and episodes is None:follow.append("Указать число эпизодов или зафиксировать TBD.")
  if t=="SERIES_EPISODE" and not b.get("series_id"):follow.append("Указать series_id родительского сериала.")
  if t=="OTHER" and not b.get("work_type_description"):follow.append("Описать иной формат.")
@@ -73,7 +88,9 @@ def classify(b:dict[str,Any])->Result:
  hybrid=bool(b.get("hybrid",False) or m in {"HYBRID","MIXED_MEDIA"})
  status="NEEDS_INPUT" if follow else ("NEEDS_REVIEW" if warnings or confidence<.8 else "READY_FOR_APPROVAL")
  decision=b.get("decision")
- approved=isinstance(decision,dict) and decision.get("status")=="APPROVED" and decision.get("approved_by") and decision.get("approved_at")
+ approved=(isinstance(decision,dict) and decision.get("status")=="APPROVED"
+           and isinstance(decision.get("approved_by"),str) and decision["approved_by"].strip()
+           and valid_approval_timestamp(decision.get("approved_at")))
  if approved and status=="READY_FOR_APPROVAL":status="LOCKED"
  elif approved:warnings.append("Утверждение не принято: остаются вопросы или предупреждения.")
  return Result(ITEM_ID,VERSION,status,t,label,m,d,episodic,duration,episodes,seasons,hybrid,round(confidence,2),reasons,warnings,follow,True,decision if status=="LOCKED" else None)
