@@ -23,6 +23,7 @@ from media_adapters_v07 import (
 )
 from planner_v06 import DAGPlanner, IntentSpec, ProcessCatalog, ProcessSpec
 from runtime_v06 import ArtifactRegistry, ExecutionEngine, WorkerRegistry
+from judge_v01 import verify_release
 
 
 def _sha256_file(path: Path) -> str:
@@ -378,9 +379,42 @@ def run_pipeline(manifest, *, worker_overrides=None) -> dict:
         run=run, journal_path=paths["journal"], release=release,
     )
     manifest_path = _write_run_manifest(release_dir, manifest)
+
+    # The independent judge re-opens persisted bytes. It does not trust the
+    # runtime verdict or the in-memory release objects used by this function.
+    judge_report = verify_release(release_dir, journal_path=paths["journal"])
+    judge_report_path = release_dir / "judge_report.json"
+    judge_report_path.write_text(
+        json.dumps(judge_report, ensure_ascii=False, sort_keys=True, indent=2) + "\\n",
+        encoding="utf-8",
+    )
+    if judge_report["verdict"] != "PASS":
+        # Fail closed: withdraw every public release pointer and the copied master.
+        for published in (release_path, final_video):
+            try:
+                published.unlink()
+            except FileNotFoundError:
+                pass
+        rejected = _assemble_manifest(
+            deterministic, verdict="REJECTED", stage="independent_judge",
+            reason="independent release verification failed: "
+                   + ", ".join(judge_report["failed_checks"]),
+            run=run, journal_path=paths["journal"],
+        )
+        manifest_path = _write_run_manifest(release_dir, rejected)
+        return {
+            "status": "REJECTED", "stage": "independent_judge",
+            "judge_report": judge_report,
+            "judge_report_path": str(judge_report_path),
+            "run_manifest_path": str(manifest_path), "plan": plan, "run": run,
+        }
+
     return {"status": "RELEASE_CANDIDATE", "release": release,
             "release_path": str(release_path), "video_path": str(final_video),
-            "run_manifest_path": str(manifest_path), "plan": plan, "run": run}
+            "run_manifest_path": str(manifest_path),
+            "judge_report": judge_report,
+            "judge_report_path": str(judge_report_path),
+            "plan": plan, "run": run}
 
 
 def main() -> int:
