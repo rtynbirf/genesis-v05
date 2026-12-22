@@ -80,7 +80,7 @@ class GenesisPipelineTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             result = run_pipeline(self.manifest(root))
-            self.assertEqual(result["status"], "RELEASE_CANDIDATE")
+            self.assertEqual(result["status"], "RELEASE_CANDIDATE", result.get("judge_report"))
             self.assertEqual(result["release"]["independent_qa"]["status"], "PASS")
             self.assertEqual(
                 result["release"]["task_statuses"],
