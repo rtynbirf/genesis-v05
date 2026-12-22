@@ -1,0 +1,159 @@
+name: GENESIS verification-run attestation
+
+on:
+  workflow_run:
+    workflows: ["genesis-v05-watch"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+  actions: read
+  id-token: write
+  attestations: write
+  artifact-metadata: write
+
+jobs:
+  attest-successful-main-verification:
+    if: >-
+      ${{ github.event.workflow_run.conclusion == 'success' &&
+          github.event.workflow_run.event == 'push' &&
+          github.event.workflow_run.head_branch == 'main' &&
+          github.event.workflow_run.repository.full_name == github.repository }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Independently validate the completed source workflow run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_RUN_ID: ${{ github.event.workflow_run.id }}
+          EXPECTED_SHA: ${{ github.event.workflow_run.head_sha }}
+          EXPECTED_BRANCH: ${{ github.event.workflow_run.head_branch }}
+        run: |
+          set -euo pipefail
+          gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${SOURCE_RUN_ID}" > source-run.json
+          gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${SOURCE_RUN_ID}/jobs?per_page=100" > source-jobs.json
+          python3 - <<'PY'
+          import json
+          import os
+          import re
+          from pathlib import Path
+
+          run = json.loads(Path("source-run.json").read_text(encoding="utf-8"))
+          jobs_doc = json.loads(Path("source-jobs.json").read_text(encoding="utf-8"))
+          jobs = jobs_doc.get("jobs")
+          if not isinstance(jobs, list) or not jobs:
+              raise SystemExit("FAIL: source workflow has no observable jobs")
+          if jobs_doc.get("total_count") != len(jobs):
+              raise SystemExit("FAIL: job listing is incomplete; refusing attestation")
+          required = {
+              "id": int(os.environ["SOURCE_RUN_ID"]),
+              "head_sha": os.environ["EXPECTED_SHA"],
+              "head_branch": os.environ["EXPECTED_BRANCH"],
+              "event": "push",
+              "status": "completed",
+              "conclusion": "success",
+              "path": ".github/workflows/genesis-v05-watch.yml",
+          }
+          for key, expected in required.items():
+              if run.get(key) != expected:
+                  raise SystemExit(f"FAIL: source run {key} mismatch: {run.get(key)!r}")
+          if run.get("repository", {}).get("full_name") != os.environ["GITHUB_REPOSITORY"]:
+              raise SystemExit("FAIL: source run repository mismatch")
+          if run.get("head_repository", {}).get("full_name") != os.environ["GITHUB_REPOSITORY"]:
+              raise SystemExit("FAIL: source run head repository mismatch")
+          if not re.fullmatch(r"[0-9a-f]{40}", run.get("head_sha", "")):
+              raise SystemExit("FAIL: malformed source commit SHA")
+          failed = [
+              {"name": job.get("name"), "conclusion": job.get("conclusion")}
+              for job in jobs
+              if job.get("status") != "completed" or job.get("conclusion") != "success"
+          ]
+          if failed:
+              raise SystemExit("FAIL: one or more source jobs did not succeed: " + json.dumps(failed))
+          normalized_jobs = sorted(
+              ({"id": job["id"], "name": job["name"], "conclusion": job["conclusion"]}
+               for job in jobs),
+              key=lambda item: (item["name"], item["id"]),
+          )
+          source = {
+              "repository": run["repository"]["full_name"],
+              "workflow_id": run["workflow_id"],
+              "workflow_path": run["path"],
+              "run_id": run["id"],
+              "run_attempt": run["run_attempt"],
+              "event": run["event"],
+              "branch": run["head_branch"],
+              "commit_sha": run["head_sha"],
+              "conclusion": run["conclusion"],
+              "run_url": run["html_url"],
+              "created_at": run["created_at"],
+              "updated_at": run["updated_at"],
+          }
+          report = {
+              "schema": "genesis.verification-run-attestation-subject.v1",
+              "source_run": source,
+              "jobs": normalized_jobs,
+              "verdict": "PASS",
+              "scope": "The named GitHub Actions workflow run completed successfully and every listed job concluded success.",
+              "limitations": [
+                  "This attests the observed CI run and its source commit identity, not universal semantic correctness.",
+                  "It does not establish human acceptance, production release authorization, or absence of defects outside the executed checks.",
+                  "Trust in the signer depends on repository governance and GitHub Actions OIDC identity controls."
+              ]
+          }
+          predicate = {
+              "sourceRun": source,
+              "jobs": normalized_jobs,
+              "policy": {
+                  "requiredRepository": os.environ["GITHUB_REPOSITORY"],
+                  "requiredWorkflowPath": ".github/workflows/genesis-v05-watch.yml",
+                  "requiredBranch": "main",
+                  "requiredEvent": "push",
+                  "requireRunConclusion": "success",
+                  "requireEveryListedJobConclusion": "success",
+                  "attestationMeaning": "CI_EXECUTION_OBSERVED",
+                  "excludedClaims": [
+                      "semantic correctness",
+                      "human approval",
+                      "release authorization",
+                      "unexecuted test coverage"
+                  ]
+              }
+          }
+          Path("verification-run.json").write_text(
+              json.dumps(report, ensure_ascii=False, sort_keys=True, indent=2) + "\\n",
+              encoding="utf-8",
+          )
+          Path("verification-run-predicate.json").write_text(
+              json.dumps(predicate, ensure_ascii=False, sort_keys=True, indent=2) + "\\n",
+              encoding="utf-8",
+          )
+          print("Validated source run", run["id"], "at", run["head_sha"])
+          PY
+
+      - name: Create signed attestation for the verification record
+        uses: actions/attest@508db95dd578ae2727ebd6217d5ba78e4fbda05d
+        with:
+          subject-path: verification-run.json
+          predicate-type: https://github.com/rtynbirf/genesis-v05/attestations/verification-run/v1
+          predicate-path: verification-run-predicate.json
+
+      - name: Verify the generated attestation and signer identity
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh attestation verify verification-run.json \
+            --repo "${GITHUB_REPOSITORY}" \
+            --predicate-type "https://github.com/rtynbirf/genesis-v05/attestations/verification-run/v1" \
+            --signer-workflow "${GITHUB_REPOSITORY}/.github/workflows/genesis-verification-attestation.yml"
+
+      - name: Retain the verification record
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: genesis-verification-run-${{ github.event.workflow_run.id }}
+          path: |
+            verification-run.json
+            verification-run-predicate.json
+          if-no-files-found: error
+          retention-days: 90
