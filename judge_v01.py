@@ -155,15 +155,24 @@ def verify_release(release_dir: str | Path, *,
                and release.get("objective") == intent_record.get("objective"),
                "release intent identity and objective match the source intent")
         artifact_graph = deterministic.get("artifact_graph")
-        graph_binds_master = (
-            isinstance(artifact_graph, list)
-            and any(isinstance(item, dict)
-                    and item.get("artifact_id") == video.get("artifact_id")
-                    for item in artifact_graph)
+        full_records = provenance.get("artifacts_full", {}).get("artifacts", [])
+        master_records = [
+            record for record in full_records
+            if isinstance(record, dict)
+            and isinstance(record.get("value"), dict)
+            and record["value"].get("artifact_id") == video.get("artifact_id")
+            and record["value"].get("sha256") == video.get("sha256")
+        ] if isinstance(full_records, list) else []
+        graph_ids = {
+            item.get("artifact_id") for item in artifact_graph
+            if isinstance(item, dict)
+        } if isinstance(artifact_graph, list) else set()
+        graph_binds_master = any(
+            record.get("artifact_id") in graph_ids for record in master_records
         )
         _check(checks, "artifact_lineage",
                graph_binds_master,
-               "runtime artifact graph contains the exact published master")
+               "runtime artifact graph and full provenance identify the published master")
         _check(checks, "human_approval_binding",
                release.get("human_approvals_required") == deterministic.get("required_approvals")
                and release.get("human_approvals_supplied") == deterministic.get("approval_evidence"),
