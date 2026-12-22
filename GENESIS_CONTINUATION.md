@@ -201,8 +201,8 @@ This refresh corrects the earlier handoff snapshot using live GitHub repository/
 ### Live PR and exact-head CI correction
 
 - PR #281 remains OPEN, not merged; branch docs/genesis-capability-evolution-roadmap-v1; HEAD 00b46808916350d2aa202eecfef7ad5d4839d686; base main at fa064e74d168beecfed1614256a07dd1f926143d.
-- Exact-head run 51048837738 on #281 is now SUCCESS, workflow А ПОЧЕМУ? — agent PR gate. This supersedes the older QUEUED wording in the PR body.
-- No genesis-v05-watch application workflow run was returned for that exact #281 HEAD in this refresh. Application CI remains UNKNOWN / NOT RUN, not PASS.
+- Exact-head run 51049804619 on #281 HEAD 3702800fb68772b65eade30878a052c50cd6eb15 is SUCCESS, workflow А ПОЧЕМУ? — agent PR gate.
+- No genesis-v05-watch application workflow run was returned for that exact #281 HEAD in this refresh. Application CI remains UNKNOWN / NOT RUN, not PASS. The prior run 51048837738 belongs to the previous HEAD and is not carried forward.
 - PR #279 remains OPEN · DRAFT; PR #280 remains OPEN · DRAFT; PR #269 remains OPEN and is stacked on agent/wp01-full-production, not a direct main-based integration candidate. None of these is merged by this refresh.
 - The #242 exact-head run evidence recorded in its live PR description is genesis-v05-watch SUCCESS run 50676620444 and agent PR gate SUCCESS run 50676623992 on b5e55bce117768daab60f09021f7b549c8381c9c. Do not reuse those results as evidence for later SHAs.
 
