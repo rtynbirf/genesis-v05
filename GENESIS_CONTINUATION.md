@@ -109,3 +109,13 @@ Every agent must:
 - Application tests: NOT RUN (documentation-only).
 - GitHub metadata/file reads: performed on 2026-12-22.
 - CI on this branch: UNKNOWN until a workflow run on its exact final SHA.
+
+
+## Documentation handoff PR
+
+- PR: https://github.com/rtynbirf/genesis-v05/pull/281
+- Purpose: documentation-only roadmap and continuation checkpoint.
+- State at creation: OPEN · DRAFT; base main; no merge.
+- Initial PR HEAD at creation: 526bba37ddbfcfa55970a9b8e20afebfdfcab971. Refresh the live PR head after this checkpoint update.
+- Important numbering note: PR #281 is now this documentation PR. The previously discussed isolated-verifier engineering task must use the next available PR number after checking GitHub, not assume #281 remains available.
+- Application tests were not run; CI must be checked on the final PR HEAD.
