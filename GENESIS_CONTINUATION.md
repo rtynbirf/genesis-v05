@@ -119,3 +119,60 @@ Every agent must:
 - Initial PR HEAD at creation: 526bba37ddbfcfa55970a9b8e20afebfdfcab971. Refresh the live PR head after this checkpoint update.
 - Important numbering note: PR #281 is now this documentation PR. The previously discussed isolated-verifier engineering task must use the next available PR number after checking GitHub, not assume #281 remains available.
 - Application tests were not run; CI must be checked on the final PR HEAD.
+
+
+## M0 live refresh — 2026-12-22 (observed)
+
+This appendix supersedes older PR-status snapshots above where they differ. It records only GitHub API observations from this refresh.
+
+### Branch and PR state
+
+- `main` ref: `fa064e74d168beecfed1614256a07dd1f926143d` (unchanged during this inspection).
+- `agent/wp01-full-production`: `52eaf9da18911c72bae44f9f126adee0d8a95aad`.
+- PR #242: CLOSED + MERGED; head `b5e55bce117768daab60f09021f7b549c8381c9c`. The current `main` contains `runtime_v06.py`; inspect its current implementation rather than assuming the PR branch is still the source of truth.
+- PR #269: OPEN, not draft; head `db4e21a1461d565319a832a3dc8f77db4f77d38c`, base `agent/wp01-full-production` at `52eaf9da18911c72bae44f9f126adee0d8a95aad`. It is stacked and must not be merged as a normal main-based PR.
+- PR #268: OPEN; head `f6285fe5feeede2b8f1dce249d3dcf3e257fcfc8`, base main.
+- PR #270: OPEN · DRAFT; head `525a2dd9483dfe8a0bc46a439f2c1a4630896524`, base main.
+- PR #272: OPEN; head `0dbc81fa01e5b7870a519d84022ad2ee293a048c`, base main.
+- PR #275: OPEN; head `d179cc7188bc7ae039225159ae4e569dffe3aecd`, base main.
+- PR #277: OPEN · DRAFT; head `86623098bbb5be2da927be8d61adea47a6cddf14`, base main.
+- PR #279: OPEN · DRAFT; head `147f1e62d0128bb701cbf58779dbfb6334f8968a`, base main.
+- PR #280: OPEN · DRAFT; head `7235173359c2958df4ce7fa3bfb9a4f136812232`, base main.
+- PR #281 (this handoff): OPEN, not draft; head before this appendix `cdb08a9ed9741324b5a5a0009e15524ac4744fc6`, base main. Not merged.
+
+### Exact-head workflow evidence
+
+The GitHub workflow-runs API returned only the workflow `А ПОЧЕМУ? — agent PR gate` for the following PR heads in this refresh:
+
+| PR | Exact head | Observed run | Result |
+|---|---|---:|---|
+| #268 | `f6285fe5feeede2b8f1dce249d3dcf3e257fcfc8` | 50828788287 | SUCCESS |
+| #270 | `525a2dd9483dfe8a0bc46a439f2c1a4630896524` | 50837045787 | SUCCESS |
+| #272 | `0dbc81fa01e5b7870a519d84022ad2ee293a048c` | 50848282450 | SUCCESS |
+| #275 | `d179cc7188bc7ae039225159ae4e569dffe3aecd` | 50885213655 | SUCCESS |
+| #277 | `86623098bbb5be2da927be8d61adea47a6cddf14` | 50886608399 | SUCCESS |
+| #279 | `147f1e62d0128bb701cbf58779dbfb6334f8968a` | 51013905508 | SUCCESS |
+| #280 | `7235173359c2958df4ce7fa3bfb9a4f136812232` | 51015878388 | SUCCESS |
+
+These are agent PR-gate runs, **not** evidence that `.github/workflows/genesis-v05-watch.yml` or the full application test suite passed on those heads. Do not relabel them as GENESIS full-workflow PASS.
+
+For PR #281, the observed exact-head run was `51047274055` (`А ПОЧЕМУ? — agent PR gate`, SUCCESS). The application tests were not run and a `genesis-v05-watch` run on this exact PR head was not observed. Therefore full application CI = UNKNOWN, not PASS.
+
+### M1 evidence refinement
+
+- Current `main/runtime_v06.py` is present and includes a persistent artifact registry with content identity, immutable records, a `latest` pointer and parent artifact references. This is the base to extend; do not create another registry.
+- PR #275 snapshots claimed task inputs as logical artifact name → artifact ID (`claim_inputs`) and checks that the current artifact IDs still match at completion. Its current diff does not itself bind a derivation ID or a monotonically increasing claim-generation fencing token.
+- PR #277 adds derivation records/identity, but its integration with #275, authoritative selected-derivation pointer, stale-worker fencing and derivation-aware invalidation remain review items. Do not treat either PR alone as closing M1.
+- PR #279 imports and invokes `verify_release` from `genesis_pipeline_v07.py`; the Judge re-reads release bytes but is still invoked inside the Producer process. It is not an isolated trust domain.
+- PR #280's predicate explicitly describes `CI_EXECUTION_OBSERVED`; it does not attest semantic correctness or a verified release Candidate. No successful signed attestation was observed in this refresh.
+
+### Scope and authorization gate
+
+The account-level INIT-GEN-001 entry currently records the “А ПОЧЕМУ?” production freeze and says not to open new work packages outside the main product queue. It identifies the post-#242 engineering sequence as review/integration of real media capability adapters, binary artifact storage and independent media QA. The self-evolution roadmap remains the target architecture, but an independent M1 work package must not silently displace that canonical queue. Reconcile/update the initiative mandate before starting a new cross-cutting M1 PR. Do not alter production assets or bypass the project-wide freeze.
+
+### M0 disposition and next action
+
+- M0: **PARTIAL / IN PROGRESS**. Live PR/ref state and selected diffs/check runs were refreshed. Full review-thread inventory, #278 issue/PR resolution, complete component→tests→evidence mapping and all changed-file audits remain outstanding.
+- M1 implementation: **BLOCKED pending scope reconciliation** with the account-level INIT-GEN-001 queue; technical design is sufficiently specific, but no code change is authorized by this inventory alone.
+- Next action: reconcile the canonical initiative queue and then continue the first authorized engineering slice. If M1 is explicitly retained as the next slice, implement it as one focused PR based on the then-current `main`, integrating #275/#277 semantics into the existing SQLite runtime and adding combined stale-input, same-content re-derivation, stale-worker and recovery tests.
+
