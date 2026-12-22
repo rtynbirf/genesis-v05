@@ -47,6 +47,11 @@
   через `hashlib` с фиксированным провенансом входа.
 
 <!-- PRODUCT-COMPLETION-LAW:BEGIN -->
+
+## GENESIS continuity / обязательное продолжение
+
+Для работы по INIT-GEN-001 после общего реестра инициатив открой [GENESIS_CONTINUATION.md](GENESIS_CONTINUATION.md) и [GENESIS_ENGINE_ARCHITECTURE_TARGET_v1.md](GENESIS_ENGINE_ARCHITECTURE_TARGET_v1.md). Первый файл содержит актуализируемый handoff: базовый SHA, PR-зависимости, фактические ограничения и один следующий шаг. Перед использованием снимка обнови live GitHub refs/checks; не начинай инвентаризацию заново, если она уже подтверждена. В конце сессии обнови handoff и следуй требованию выше об append-only записи в аккаунтный реестр и журнал.
+
 ## Обязательный закон завершённого результата
 
 Канонический закон аккаунта: https://github.com/rtynbirf/.github/blob/main/REPOSITORY_LAW.md
