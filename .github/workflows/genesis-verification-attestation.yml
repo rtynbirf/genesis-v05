@@ -53,6 +53,7 @@ jobs:
               "status": "completed",
               "conclusion": "success",
               "path": ".github/workflows/genesis-v05-watch.yml",
+              "workflow_id": 433979737,
           }
           for key, expected in required.items():
               if run.get(key) != expected:
