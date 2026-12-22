@@ -176,3 +176,54 @@ The account-level INIT-GEN-001 entry currently records the “А ПОЧЕМУ?�
 - M1 implementation: **BLOCKED pending scope reconciliation** with the account-level INIT-GEN-001 queue; technical design is sufficiently specific, but no code change is authorized by this inventory alone.
 - Next action: reconcile the canonical initiative queue and then continue the first authorized engineering slice. If M1 is explicitly retained as the next slice, implement it as one focused PR based on the then-current `main`, integrating #275/#277 semantics into the existing SQLite runtime and adding combined stale-input, same-content re-derivation, stale-worker and recovery tests.
 
+
+## M0 live refresh — 2026-12-22 (second pass; supersedes stale queue statements)
+
+This refresh corrects the earlier handoff snapshot using live GitHub repository/PR search, current default-branch files, exact workflow-run lookup, and the account initiative registry. It does not change main.
+
+### Current base and merged foundations
+
+- Latest commit search for the repository's default branch returned fa064e74d168beecfed1614256a07dd1f926143d (2026-12-22 07:32Z). Treat this as the observed main baseline for this refresh; re-read main before implementation.
+- PR #242 is CLOSED · MERGED: 2e929a9461debf585ece0b73f21826cf81145c21. It provides structured Intent planning, durable content-addressed JSON artifacts, provenance/lineage validation, append-only execution history, and restart/resume.
+- PR #243 is CLOSED · MERGED: f27efb4055c1d16188aba70fe31a1ddc96ebb11c. It adds immutable binary media storage, configured command adapters, and ffprobe structural QA.
+- PR #247 is CLOSED · MERGED: c9424132490eae79f8b0128e019b043a6f4a5fdf. It adds binary descriptor resolution, parent lineage, and the structural QA capability.
+- PR #248 is CLOSED · MERGED (observed by live PR search). It reconciles README/TODO/WORK_REPORT with #242/#243/#247.
+- Therefore, the earlier initiative-registry wording that #242 remains open and that binary storage/provider adapters are still wholly pending is stale and must be reconciled in the account SSOT. Do not redo these merged increments.
+
+### Current code reality and remaining media gaps
+
+- Main contains real_video_runtime_v08.py; TODO marks the v0.8 adapter implemented. README describes the existing-engine ART → ASSEMBLE → VERIFY worker, exact-master hash/size binding, separate ffprobe final-master QA, package-after-QA, and a single manifest/DAG built on genesis_pipeline_v07.py. This is an existing implementation, not a future proposal.
+- Main contains distributed_v09.py and test_distributed_v09.py. Tests exercise process contention, multiprocess workers, lease expiry/takeover, stale-owner rejection, retry bounds, integrity and release gating. The implementation explicitly coordinates processes sharing one filesystem/SQLite WAL; it does not establish a networked multi-host store or a production multi-host deployment.
+- Main contains visual_qa_v09.py. It re-reads the final media bytes, binds pixel-statistical evidence to SHA-256, checks black/flat frames and motion using ffmpeg/PPM. It explicitly does not establish aesthetic, editorial, narrative, character-continuity or human creative acceptance.
+- The current real_video_runtime_v08.build_real_video_manifest() DAG is render → independent final-master ffprobe QA → package. The visual QA capability exists separately; the next useful integration test is to bind visual-liveness QA to the exact same immutable master in this existing DAG and prove that FAIL/UNKNOWN blocks package/release. Do not rename pixel statistics to aesthetic QA.
+- The main README and TODO are not perfectly synchronized: README still contains older prose saying the adapter/visual QA are future work, while its later v0.8 section documents the adapter as implemented; TODO marks the adapter complete and lists distributed deployment, visual/aesthetic QA and release adapters as follow-ups. Resolve these contradictions with evidence, not by assuming the broadest statement is current.
+
+### Live PR and exact-head CI correction
+
+- PR #281 remains OPEN, not merged; branch docs/genesis-capability-evolution-roadmap-v1; HEAD 00b46808916350d2aa202eecfef7ad5d4839d686; base main at fa064e74d168beecfed1614256a07dd1f926143d.
+- Exact-head run 51048837738 on #281 is now SUCCESS, workflow А ПОЧЕМУ? — agent PR gate. This supersedes the older QUEUED wording in the PR body.
+- No genesis-v05-watch application workflow run was returned for that exact #281 HEAD in this refresh. Application CI remains UNKNOWN / NOT RUN, not PASS.
+- PR #279 remains OPEN · DRAFT; PR #280 remains OPEN · DRAFT; PR #269 remains OPEN and is stacked on agent/wp01-full-production, not a direct main-based integration candidate. None of these is merged by this refresh.
+- The #242 exact-head run evidence recorded in its live PR description is genesis-v05-watch SUCCESS run 50676620444 and agent PR gate SUCCESS run 50676623992 on b5e55bce117768daab60f09021f7b549c8381c9c. Do not reuse those results as evidence for later SHAs.
+
+### Current external engineering orientation (not templates or authority)
+
+- SLSA v1.2 Build Requirements: provenance must identify the output by digest; trusted control-plane generation, signer/builder identity, separation of signing material from user-controlled build steps, ephemeral isolated environments and cache-poisoning resistance are relevant controls. GENESIS should map each control to its actual trust boundary rather than claim a SLSA level by analogy: https://slsa.dev/spec/v1.2/build-requirements
+- TUF specification: threshold roles, version monotonicity, expiry, snapshot consistency and timestamp metadata defend against rollback, freeze and mix-and-match attacks. Apply these only if GENESIS defines a durable capability/release metadata update protocol: https://github.com/theupdateframework/specification/blob/master/tuf-spec.md
+- NIST AI RMF / Generative AI Profile: use Govern–Map–Measure–Manage as a risk lifecycle lens, with risk-specific evaluation and monitoring; it is voluntary risk guidance, not a software architecture mandate: https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence
+- OpenTelemetry GenAI agent conventions: capture invocation duration, inference-call count, tool-call count and exceptions as observable evidence for agent runs; keep sensitive prompt/content fields out of telemetry unless explicitly governed: https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/invoke-agent.md
+
+### Updated next action and scope boundary
+
+1. Reconcile INIT-GEN-001 in the account registry: #242/#243/#247/#248 are merged; #242 is not an open blocker.
+2. Continue the existing media/runtime queue with a focused, main-based increment: integrate the existing media.qa.visual worker into the existing real-video manifest/release DAG, binding its verdict to the exact master digest and requiring both structural and visual-liveness PASS before package. Add real ffmpeg fixture tests for black, flat, frozen, valid-motion, tampered-master and missing-evidence cases. Preserve human creative/editorial acceptance as a separate gate.
+3. In a separate follow-up, assess actual multi-host storage/lease semantics. SQLite WAL on a shared filesystem is not a demonstrated distributed database; do not claim multi-host correctness from multiprocess local tests.
+4. Only after the product/runtime queue's evidence-backed increments, return to M1 identity/derivation/fencing integration and the higher M2–M8 capability-evolution work. The roadmap remains the target; initiative scope and production freeze still govern execution.
+
+### Research-derived acceptance rules
+
+- Every claimed capability has a typed contract, version, declared limits, deterministic test fixtures, adversarial cases, telemetry and provenance.
+- Separate structural media validity, pixel liveness, aesthetic/editorial judgement, rights review and human approval; none substitutes for another.
+- A capability candidate is not admitted because its tests pass on its own generated examples. Require held-out cases, mutation/negative tests, regression preservation and independent evidence.
+- A signature authenticates a statement and signer; it does not establish semantic truth.
+- Any unknown search coverage, unavailable provider, missing credential or unexecuted check remains UNKNOWN/BLOCKED, never PASS.
