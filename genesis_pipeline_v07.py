@@ -385,7 +385,7 @@ def run_pipeline(manifest, *, worker_overrides=None) -> dict:
     judge_report = verify_release(release_dir, journal_path=paths["journal"])
     judge_report_path = release_dir / "judge_report.json"
     judge_report_path.write_text(
-        json.dumps(judge_report, ensure_ascii=False, sort_keys=True, indent=2) + "\\n",
+        json.dumps(judge_report, ensure_ascii=False, sort_keys=True, indent=2) + "\n",
         encoding="utf-8",
     )
     if judge_report["verdict"] != "PASS":
