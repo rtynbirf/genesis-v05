@@ -121,11 +121,11 @@ jobs:
               }
           }
           Path("verification-run.json").write_text(
-              json.dumps(report, ensure_ascii=False, sort_keys=True, indent=2) + "\\n",
+              json.dumps(report, ensure_ascii=False, sort_keys=True, indent=2) ,
               encoding="utf-8",
           )
           Path("verification-run-predicate.json").write_text(
-              json.dumps(predicate, ensure_ascii=False, sort_keys=True, indent=2) + "\\n",
+              json.dumps(predicate, ensure_ascii=False, sort_keys=True, indent=2) ,
               encoding="utf-8",
           )
           print("Validated source run", run["id"], "at", run["head_sha"])
