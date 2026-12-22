@@ -148,6 +148,26 @@ def verify_release(release_dir: str | Path, *,
                release.get("intent_sha256") == deterministic.get("intent_sha256")
                and release.get("plan_sha256") == deterministic.get("plan_sha256"),
                "release intent and plan hashes match deterministic manifest")
+        intent_record = deterministic.get("intent")
+        _check(checks, "intent_identity",
+               isinstance(intent_record, dict)
+               and release.get("intent_id") == intent_record.get("intent_id")
+               and release.get("objective") == intent_record.get("objective"),
+               "release intent identity and objective match the source intent")
+        artifact_graph = deterministic.get("artifact_graph")
+        graph_binds_master = (
+            isinstance(artifact_graph, list)
+            and any(isinstance(item, dict)
+                    and item.get("artifact_id") == video.get("artifact_id")
+                    for item in artifact_graph)
+        )
+        _check(checks, "artifact_lineage",
+               graph_binds_master,
+               "runtime artifact graph contains the exact published master")
+        _check(checks, "human_approval_binding",
+               release.get("human_approvals_required") == deterministic.get("required_approvals")
+               and release.get("human_approvals_supplied") == deterministic.get("approval_evidence"),
+               "release approval record matches the deterministic intent evidence")
         _check(checks, "run_binding",
                release.get("run_id") == provenance.get("run_id")
                and bool(release.get("run_id")),
