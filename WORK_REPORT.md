@@ -347,3 +347,33 @@ This section is an append-only audit record. It does not modify `main`, source m
 Рекомендуемое исправление отдельным PR после проверки полного исходного каталога: добавить запись GEN-PROD-070 с точными module/entrypoint/specification/tests/example/evidence_manifest/dependencies/status; расширить workflow так, чтобы проверялось наличие 001..070, связь 069→070 и существование каждого объявленного module/spec/test/example/evidence файла. Статус `IMPLEMENTED_TESTS_PENDING` у 061..069 следует отдельно определить: тестовые файлы существуют и workflow запускает `unittest discover`, но семантика этого статуса не должна угадываться и автоматически заменяться на PASS.
 
 **Scope correction:** это выявлено статической сверкой; workflow `production-cycle-212` на точном SHA `bec4039c83e6db54bf4708cfebc3404a9313abeb` отдельно не наблюдался. Не заявлять, что текущий main прошёл этот registry gate на данном SHA.
+
+
+### 11. Проверка мандата, локального закона и текущего PR · 2026-12-23 20:20+03
+
+**Дополнительно прочитаны обязательные источники до продолжения работы:**
+- аккаунтный `rtynbirf/rtynbirf/INITIATIVES.md`;
+- `rtynbirf/.github/REPOSITORY_LAW.md`;
+- `rtynbirf/.github/AGENT_EXECUTION_PROTOCOL.md`;
+- локальный `AGENTS.md` GENESIS и связанные локальные инструкции хаба/журнала.
+
+**Мандат подтверждён:** INIT-GEN-001 прямо называет `rtynbirf/genesis-v05` основной орбитой и поручает техническое исполнение, интеграцию, тестирование и аудит. Человеческие sign-off, права правообладателя и публикация с канала владельца остаются отдельными человеческими воротами. Роль данного репозитория в локальном AGENTS — Operator Genesis, lattice and fixed-point experiments; это профиль ответственности, а не запрет на ограниченную работу по прямой активной инициативе INIT-GEN-001.
+
+**Требования к работе T2/T3:** протокол аккаунта требует ориентирование по локальным правилам и SSOT, evidence labels, минимальный change, проверку diff и негативных сценариев, REAP, а также постоянный STATE.md для T2/T3/много-сессионной работы. В этой ветке добавляется STATE.md с baseline, доказательствами, UNKNOWN и одним следующим шагом. Это не меняет main.
+
+**Текущий PR #283 (OBSERVED через GitHub API):**
+- state=open, draft=true, mergeable=true;
+- base `main` SHA `bec4039c83e6db54bf4708cfebc3404a9313abeb`;
+- head `c8002ca1b1d8e698b3601a88ba1a01cb04d45104`;
+- compare: ahead_by=2, behind_by=0; изменён только `WORK_REPORT.md` (+139, 0 удалений);
+- PR workflow run **51388574401**, workflow «А ПОЧЕМУ? — agent PR gate»: job `selftest` SUCCESS; шаги unit tests agent PR gate, docs validator и acceptance criteria C1–C6 — SUCCESS; job `agent-pr-gate` SKIPPED, поскольку PR остаётся draft.
+- Следовательно, это не полный PR acceptance PASS: тестовая часть selftest зелёная, основной agent-pr-gate ещё не исполнялся. Не переводить PR в Ready и не сливать его только на основании selftest.
+
+**Новые точечные замечания к предыдущей редакции отчёта:**
+1. INITIATIVES.md всё ещё содержит устаревшее утверждение, что PR #242 открыт/Ready for review. Фактическое состояние PR #242 — MERGED, merge commit `2e929a9461debf585ece0b73f21826cf81145c21`. Это отдельный реестровый drift, который нужно исправить append-only способом в аккаунтном реестре и журнале, не переписывая старые свидетельства.
+2. README паспортный блок показывает 343 файла / 29 папок / 188 коммитов / 2026-12-16. Это наблюдаемая устаревшая витрина; по локальному закону числа должны иметь воспроизводимый источник. Не исправлять её ручной подстановкой 1,013/68: определить источник счётчиков, способ генерации и границу между Git blobs/tree и реальными файлами/каталогами, затем обновить штатным механизмом.
+3. `.github/workflows/production-cycle-212.yml` содержит tag references checkout@v4 и setup-python@v5 и integrity-check 001..069. Однако локальный AGENTS содержит дополнительные ограничения на изменения `.github/**`; текущая работа их не меняет. Исправление workflow — отдельное согласованное действие владельца/уполномоченного исполнителя, с SHA pinning и расширением проверок до 070.
+4. Рекомендация о CONTRIBUTING/CODE_OF_CONDUCT/шаблонах остаётся условной: добавлять только если проект реально принимает внешние вклады и после проверки account-level default community files. Отсутствие локального файла само по себе не означает отсутствие наследуемого community guidance.
+5. Наличие `SECURITY.md`, `CITATION.cff`, LICENSE и CODEOWNERS — не доказательство, что настройки секрет-сканирования, Dependabot alerts, push protection, code scanning и branch rulesets включены. Эти live settings остаются UNKNOWN до чтения соответствующих GitHub settings API.
+
+**Неизменные границы:** не изменять `engine_v0_2.py`, Witness/fail-closed assertions, append-only execution history, production assets/content, pipeline gate statuses, human sign-offs или release authorization; не ослаблять tests; не изменять `.github/**` в рамках этой волны. Текущая правка — только документация/передача состояния в отдельной ветке.
