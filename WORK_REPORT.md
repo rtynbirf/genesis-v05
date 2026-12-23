@@ -377,3 +377,11 @@ This section is an append-only audit record. It does not modify `main`, source m
 5. Наличие `SECURITY.md`, `CITATION.cff`, LICENSE и CODEOWNERS — не доказательство, что настройки секрет-сканирования, Dependabot alerts, push protection, code scanning и branch rulesets включены. Эти live settings остаются UNKNOWN до чтения соответствующих GitHub settings API.
 
 **Неизменные границы:** не изменять `engine_v0_2.py`, Witness/fail-closed assertions, append-only execution history, production assets/content, pipeline gate statuses, human sign-offs или release authorization; не ослаблять tests; не изменять `.github/**` в рамках этой волны. Текущая правка — только документация/передача состояния в отдельной ветке.
+
+
+### 12. Повторная проверка после добавления STATE.md
+
+- Новый PR head: `4319c53e940655091bd851b571431a3295e1d7b9`.
+- Compare с main: ahead_by=4, behind_by=0; changed files ровно `WORK_REPORT.md` и `STATE.md`.
+- PR workflow run **51393281087** завершён SUCCESS. Job `selftest` и все его шаги SUCCESS (unit tests agent PR gate, docs validator, acceptance criteria C1–C6). Job `agent-pr-gate` SKIPPED, потому что PR остаётся draft.
+- Итог проверки: документационный selftest PASS на указанном head; полный agent-pr-gate и независимое review — UNKNOWN/NOT RUN. PR #283 оставлен draft и не слит.
