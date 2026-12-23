@@ -1,0 +1,66 @@
+{
+  "project_id": "EXAMPLE-GENESIS-MOTION",
+  "review_completed": true,
+  "team_member_ids": [
+    "animator-01",
+    "research-lead"
+  ],
+  "scope": {
+    "work_format": "Stylized 3D animated short",
+    "subjects_of_interest": [
+      "fox",
+      "mechanical props"
+    ],
+    "animation_style": "Expressive stylized realism",
+    "intended_application": "Gait, secondary motion and prop interaction reference"
+  },
+  "sources": [
+    {
+      "source_id": "SRC-FICTIONAL-001",
+      "title": "Illustrative field observation record",
+      "creator": "Fictional research unit",
+      "source_url": "https://example.org/fictional-motion-reference",
+      "source_type": "Field observation notes",
+      "published_at": "2026-01-10",
+      "accessed_at": "2026-02-01",
+      "subject": "Fictional fox gait study",
+      "rights_status": "cleared",
+      "permitted_use": "internal_reference",
+      "reviewer_id": "research-lead",
+      "limitations": [
+        "Synthetic example; not a biological claim"
+      ]
+    }
+  ],
+  "studies": [
+    {
+      "study_id": "STUDY-FICTIONAL-001",
+      "source_id": "SRC-FICTIONAL-001",
+      "subject_kind": "animal",
+      "subject_name": "Fictional fox",
+      "motion_types": [
+        "locomotion",
+        "secondary_motion"
+      ],
+      "context": "Illustrative level-ground walk",
+      "observation": "Alternating limb support with visible weight transfer",
+      "biomechanics": "Illustrative center-of-mass shift and tail counterbalance",
+      "timing_profile": "Qualitative; no measured frame count supplied",
+      "evidence_type": "observed",
+      "confidence": "medium",
+      "observed_conditions": [
+        "fictional example"
+      ],
+      "production_implications": [
+        "Stage readable weight transfer",
+        "Offset secondary tail motion"
+      ],
+      "do_not_assume": [
+        "Do not treat synthetic example as zoological evidence"
+      ]
+    }
+  ],
+  "open_questions": [
+    "Replace synthetic data with verified project observations."
+  ]
+}

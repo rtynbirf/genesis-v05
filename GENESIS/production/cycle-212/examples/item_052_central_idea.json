@@ -1,0 +1,35 @@
+{
+  "idea_package": {
+    "item_id": "GEN-PROD-051",
+    "project_id": "GENESIS-CENTRAL-IDEA-EXAMPLE",
+    "approval_status": "NOT_APPROVED",
+    "ideas": [
+      {
+        "idea_id": "IDEA-001",
+        "premise": "A brave character protects a fragile world",
+        "objective_anchor": "Explore courage",
+        "generation_mode": "character_driven",
+        "development_status": "UNSELECTED_IDEA_SEED",
+        "research_basis": null
+      },
+      {
+        "idea_id": "IDEA-002",
+        "premise": "A fragile world tests a brave character",
+        "objective_anchor": "Explore courage",
+        "generation_mode": "world_driven",
+        "development_status": "UNSELECTED_IDEA_SEED",
+        "research_basis": null
+      },
+      {
+        "idea_id": "IDEA-003",
+        "premise": "A brave choice changes a fragile world",
+        "objective_anchor": "Explore courage",
+        "generation_mode": "conflict_driven",
+        "development_status": "UNSELECTED_IDEA_SEED",
+        "research_basis": null
+      }
+    ],
+    "ideas_sha256": "example-upstream-hash"
+  },
+  "author": "WP01"
+}

@@ -1,0 +1,18 @@
+{
+  "item_id": "GEN-PROD-065",
+  "source_title": "Проверка возможности создания выразительных анимационных сцен.",
+  "artifacts": [
+    "item_065_animatic_expressiveness.py",
+    "ITEM_065_SPEC.md",
+    "test_item_065.py",
+    "examples/item_065_animatic_expressiveness.json"
+  ],
+  "test_cases": 17,
+  "execution_status": "PENDING_CI",
+  "acceptance_status": "IMPLEMENTED_NOT_ACCEPTED",
+  "limitations": [
+    "Модуль валидирует записанные доказательства, но не рисует раскадровку и не придумывает сцены.",
+    "Детерминированный компилятор: не выдумывает данные и не подписывает вердикты за людей."
+  ],
+  "next_item": 66
+}

@@ -1,0 +1,22 @@
+{
+  "item_id": "GEN-PROD-024",
+  "source_item": 24,
+  "work_package": "WP01",
+  "artifacts": [
+    "GENESIS/production/cycle-212/ITEM_024_SPEC.md",
+    "GENESIS/production/cycle-212/item_024_task_management.py",
+    "GENESIS/production/cycle-212/test_item_024.py",
+    "GENESIS/production/cycle-212/examples/item_024_task_brief.json"
+  ],
+  "entrypoint": "compile_task_system",
+  "test_command": "python GENESIS/production/cycle-212/test_item_024.py",
+  "test_cases": 18,
+  "execution_status": "PENDING_CI",
+  "acceptance_status": "IMPLEMENTED_NOT_ACCEPTED",
+  "notes": [
+    "Task statuses and dependency completion gates are explicit.",
+    "Retry policy is bounded to 1-10 attempts and requires a condition.",
+    "The compiler does not create external tracker tasks or execute work.",
+    "No test PASS is claimed by this manifest."
+  ]
+}

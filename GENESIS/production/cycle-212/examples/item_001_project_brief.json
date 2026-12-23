@@ -1,0 +1,14 @@
+{
+  "project_id": "GENESIS-PROJECT",
+  "work_type": "EDUCATIONAL_VIDEO",
+  "production_medium": "ANIMATION_2D",
+  "distribution": ["YOUTUBE"],
+  "primary_purpose": "EDUCATION",
+  "duration_minutes": 4.33,
+  "episode_count": 1,
+  "season_count": 1,
+  "is_episode": false,
+  "hybrid": false,
+  "work_type_description": "Детское образовательное анимационное видео",
+  "decision": null
+}

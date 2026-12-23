@@ -1,0 +1,22 @@
+{
+  "main_theme_package": {
+    "item_id": "GEN-PROD-054",
+    "project_id": "GENESIS-THOUGHT-EXAMPLE",
+    "main_theme_sha256": "example-theme-hash",
+    "main_theme": "Responsibility requires sharing power",
+    "theme_status": "DRAFT_FOR_THEME_REVIEW",
+    "approval_status": "NOT_APPROVED"
+  },
+  "thought_inputs": {
+    "principal_thought": "Care without trust becomes control",
+    "because_clause": "Protection that denies agency eventually harms those it intends to protect",
+    "dramatic_demonstration": "The guardian's restrictions isolate the island",
+    "protagonist_choice": "The cartographer shares the only map",
+    "consequence": "The community can navigate together and accepts shared risk",
+    "counterexample_or_limit": "In immediate danger temporary restrictions may prevent harm",
+    "audience_takeaway": "Care must make room for agency",
+    "one_sentence_logline": "A young cartographer must share a living map to save an island from a guardian who fears change"
+  },
+  "author": "WP01",
+  "reviewer": "QA"
+}

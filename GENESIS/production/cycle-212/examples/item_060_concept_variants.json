@@ -1,0 +1,82 @@
+{
+  "synopsis_package": {
+    "item_id": "GEN-PROD-059",
+    "project_id": "GENESIS-CONCEPT-EXAMPLE",
+    "synopsis_sha256": "example-synopsis-hash",
+    "working_title": "The Last Gate",
+    "approval_status": "NOT_APPROVED"
+  },
+  "variant_brief": {
+    "creative_goal": "Explore three ways to dramatize a flood crisis",
+    "non_negotiable_elements": "Divided river town and ethical choice",
+    "permitted_change_space": "Genre, protagonist, setting and ending",
+    "target_audience": "Adult audience",
+    "format": "Feature film",
+    "constraints": "No unsupported technical claims",
+    "variant_count_rationale": "Three distinct dramatic engines"
+  },
+  "variants": [
+    {
+      "variant_id": "V1",
+      "working_title": "Concept 1",
+      "core_premise": "A novice engineer unites rival families to open a floodgate.",
+      "central_idea": "Idea 1",
+      "theme_expression": "Theme 1",
+      "protagonist": "Hero 1",
+      "protagonist_goal": "Goal 1",
+      "opposing_force": "Opposition 1",
+      "central_conflict": "Conflict 1",
+      "world_and_setting": "World 1",
+      "distinctive_mechanism": "Mechanism 1",
+      "emotional_promise": "Emotion 1",
+      "visual_promise": "Visual 1",
+      "logline": "Logline 1",
+      "story_direction": "Direction 1",
+      "ending_direction": "Ending 1",
+      "tradeoffs": "Tradeoffs 1",
+      "departure_from_source": "Departure 1"
+    },
+    {
+      "variant_id": "V2",
+      "working_title": "Concept 2",
+      "core_premise": "A radio host discovers the town flood warning system is silenced.",
+      "central_idea": "Idea 2",
+      "theme_expression": "Theme 2",
+      "protagonist": "Hero 2",
+      "protagonist_goal": "Goal 2",
+      "opposing_force": "Opposition 2",
+      "central_conflict": "Conflict 2",
+      "world_and_setting": "World 2",
+      "distinctive_mechanism": "Mechanism 2",
+      "emotional_promise": "Emotion 2",
+      "visual_promise": "Visual 2",
+      "logline": "Logline 2",
+      "story_direction": "Direction 2",
+      "ending_direction": "Ending 2",
+      "tradeoffs": "Tradeoffs 2",
+      "departure_from_source": "Departure 2"
+    },
+    {
+      "variant_id": "V3",
+      "working_title": "Concept 3",
+      "core_premise": "Two estranged siblings evacuate a floating market before a river changes course.",
+      "central_idea": "Idea 3",
+      "theme_expression": "Theme 3",
+      "protagonist": "Hero 3",
+      "protagonist_goal": "Goal 3",
+      "opposing_force": "Opposition 3",
+      "central_conflict": "Conflict 3",
+      "world_and_setting": "World 3",
+      "distinctive_mechanism": "Mechanism 3",
+      "emotional_promise": "Emotion 3",
+      "visual_promise": "Visual 3",
+      "logline": "Logline 3",
+      "story_direction": "Direction 3",
+      "ending_direction": "Ending 3",
+      "tradeoffs": "Tradeoffs 3",
+      "departure_from_source": "Departure 3"
+    }
+  ],
+  "author": "WP01",
+  "reviewer": "QA"
+}

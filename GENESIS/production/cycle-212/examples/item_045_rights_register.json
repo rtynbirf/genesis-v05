@@ -1,0 +1,44 @@
+{
+  "project_id": "EXAMPLE-RIGHTS-REGISTER",
+  "team_member_ids": [
+    "legal",
+    "producer"
+  ],
+  "review_completed": true,
+  "assets": [
+    {
+      "asset_id": "ASSET-SYNTHETIC-001",
+      "asset_type": "image",
+      "title": "Synthetic reference artwork",
+      "creator": "Example Creator",
+      "rights_holder": "Example Studio",
+      "origin_uri": "https://example.org/asset",
+      "rights_basis": "permission_pending",
+      "license_identifier": "PENDING",
+      "license_uri": null,
+      "evidence_type": "none",
+      "evidence_uri": null,
+      "evidence_sha256": null,
+      "permitted_uses": [
+        "internal_review"
+      ],
+      "prohibited_uses": [
+        "commercial_distribution",
+        "adaptation"
+      ],
+      "territory_scope": "unknown",
+      "territories": [],
+      "valid_from": null,
+      "valid_until": null,
+      "attribution_text": "",
+      "modification_allowed": false,
+      "commercial_use_allowed": false,
+      "reviewed_by": "legal",
+      "reviewed_at": "2026-12-20",
+      "notes": "Synthetic fixture; no real permission is represented."
+    }
+  ],
+  "open_questions": [
+    "Synthetic fixture only; replace with verified asset and license evidence before production."
+  ]
+}

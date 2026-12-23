@@ -1,0 +1,22 @@
+{
+  "item_id": "GEN-PROD-023",
+  "source_item": 23,
+  "work_package": "WP01",
+  "artifacts": [
+    "GENESIS/production/cycle-212/ITEM_023_SPEC.md",
+    "GENESIS/production/cycle-212/item_023_project_structure.py",
+    "GENESIS/production/cycle-212/test_item_023.py",
+    "GENESIS/production/cycle-212/examples/item_023_structure_brief.json"
+  ],
+  "entrypoint": "compile_project_structure",
+  "test_command": "python GENESIS/production/cycle-212/test_item_023.py",
+  "test_cases": 18,
+  "execution_status": "PENDING_CI",
+  "acceptance_status": "IMPLEMENTED_NOT_ACCEPTED",
+  "notes": [
+    "The directory tree is declarative; no remote directories are created.",
+    "Generated entity IDs are independent of mutable display names.",
+    "Project local IDs are unique case-insensitively for cross-platform safety.",
+    "No test PASS is claimed by this manifest."
+  ]
+}

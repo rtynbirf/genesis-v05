@@ -1,0 +1,29 @@
+{
+  "item_id": "GEN-PROD-004",
+  "source_item": 4,
+  "source_title": "Определение возрастной группы зрителей",
+  "work_package": "WP01",
+  "depends_on": [
+    "GEN-PROD-001",
+    "GEN-PROD-002",
+    "GEN-PROD-003"
+  ],
+  "artifacts": [
+    "GENESIS/production/cycle-212/ITEM_004_SPEC.md",
+    "GENESIS/production/cycle-212/item_004_age_classifier.py",
+    "GENESIS/production/cycle-212/test_item_004.py",
+    "GENESIS/production/cycle-212/examples/item_004_project_brief.json"
+  ],
+  "test_command": "python -m unittest discover -s GENESIS/production/cycle-212 -p 'test_item_004.py' -v",
+  "test_cases": 20,
+  "execution_status": "PENDING_CI",
+  "acceptance_status": "IMPLEMENTED_NOT_ACCEPTED",
+  "limitations": [
+    "Fixture is synthetic and is not an age-rating decision for «А ПОЧЕМУ?»",
+    "Age suitability does not replace statutory classification or expert child-safety review.",
+    "NOT_ASSESSED is treated as missing evidence, never as NONE.",
+    "Evidence references are not independently authenticated by this classifier.",
+    "Reviewer and approver identity are not authenticated; human approval remains required."
+  ],
+  "next_item": 5
+}

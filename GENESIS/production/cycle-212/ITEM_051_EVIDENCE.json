@@ -1,0 +1,18 @@
+{
+  "item_id": "GEN-PROD-051",
+  "source_title": "Генерация первоначальных идей.",
+  "artifacts": [
+    "item_051_initial_ideas.py",
+    "ITEM_051_SPEC.md",
+    "test_item_051.py",
+    "examples/item_051_initial_ideas.json"
+  ],
+  "test_cases": 20,
+  "execution_status": "PENDING_CI",
+  "acceptance_status": "IMPLEMENTED_NOT_ACCEPTED",
+  "limitations": [
+    "Deterministic template-based ideation, not an LLM creative engine",
+    "Human selection and originality review required"
+  ],
+  "next_item": 52
+}

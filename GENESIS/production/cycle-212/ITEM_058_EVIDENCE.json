@@ -1,0 +1,18 @@
+{
+  "item_id": "GEN-PROD-058",
+  "source_title": "Формирование логлайна.",
+  "artifacts": [
+    "item_058_logline.py",
+    "ITEM_058_SPEC.md",
+    "test_item_058.py",
+    "examples/item_058_logline.json"
+  ],
+  "test_cases": 20,
+  "execution_status": "PENDING_CI",
+  "acceptance_status": "IMPLEMENTED_NOT_ACCEPTED",
+  "limitations": [
+    "Compiles author-written logline; does not generate or rank prose automatically",
+    "Human editorial review and explicit author approval required"
+  ],
+  "next_item": 59
+}

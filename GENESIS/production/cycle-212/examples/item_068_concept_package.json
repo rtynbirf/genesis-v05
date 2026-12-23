@@ -1,0 +1,388 @@
+{
+ "selection_record": {
+  "item_id": "GEN-PROD-067",
+  "source_title": "Выбор основной концепции.",
+  "algorithm_version": "1.0.0",
+  "project_id": "P-61",
+  "upstream_synopsis_sha256": "synopsis-hash",
+  "upstream_variants_sha256": "bc6e1b97e5f5c70b351280167b3dd07dc60f3cbfa3b6ff9afc9f46c4d41a1465",
+  "comparison_sha256": "353b0bd5a1820c46ca65f18f6343c083583bfe64415c2445392bc3fa01c4f82a",
+  "pareto_front": [
+   "V1",
+   "V2"
+  ],
+  "selected_variant_id": "V1",
+  "selected_variant": {
+   "variant_id": "V1",
+   "working_title": "Concept 1",
+   "core_premise": "Premise 1",
+   "central_idea": "Idea 1",
+   "theme_expression": "Theme 1",
+   "protagonist": "Hero 1",
+   "protagonist_goal": "Goal 1",
+   "opposing_force": "Opposition 1",
+   "central_conflict": "Conflict 1",
+   "world_and_setting": "World 1",
+   "distinctive_mechanism": "Mechanism 1",
+   "emotional_promise": "Emotion 1",
+   "visual_promise": "Visual 1",
+   "logline": "Logline 1",
+   "story_direction": "Direction 1",
+   "ending_direction": "Ending 1",
+   "tradeoffs": "Tradeoffs 1",
+   "departure_from_source": "Departure 1"
+  },
+  "not_selected_front_candidates": [
+   "V2"
+  ],
+  "gate_binding": {
+   "GEN-PROD-062": "75fa63c15b0fc528e6355720dbbcad74c380209041fcc4683c1a33ec3ffec849",
+   "GEN-PROD-063": "9194fab78f313bf0d631676c671b8aadc28470cf45c0d03e4181dd1e9bd18efb",
+   "GEN-PROD-064": "1148602183d81fed54ef7528893116d0d5e2286f348c46b02f7b6e540c806da2",
+   "GEN-PROD-065": "fa158bcf9b0bc25c5a50073698cfb12c42d5a221bb17dfa0a115d2e29cbff119",
+   "GEN-PROD-066": {
+    "gate_sha256": "cbad1db5891cce8c0d582ff191625a5d6a654dc2f6c14577fcf607daecf4c9f4",
+    "disposition": "PASSED"
+   }
+  },
+  "decision": {
+   "decided_by": "Studio Head",
+   "authority_role": "Studio Head",
+   "decided_on": "2026-12-22",
+   "decision_rationale": "V1 balances originality and feasibility for the pilot"
+  },
+  "selection_status": "SELECTED_PENDING_APPROVAL",
+  "approval_status": "NOT_APPROVED",
+  "guardrails": [
+   "The module never chooses between non-dominated alternatives; the named human decides.",
+   "A dominated variant can never be selected, even by an authority.",
+   "Mandatory gates 062-065 must be PASS; 066 must be PASS or consciously WAIVED.",
+   "All upstream SHA-256 bindings are verified before the record is issued.",
+   "Approval of the selection is a separate human gate (GEN-PROD-069)."
+  ],
+  "selection_sha256": "04f98ab5c1b34b02035ee455a2c80d373bd5c6478bb2cf379e87750ed4ada85b"
+ },
+ "selection_sha256": "04f98ab5c1b34b02035ee455a2c80d373bd5c6478bb2cf379e87750ed4ada85b",
+ "gate_results": {
+  "GEN-PROD-062": {
+   "item_id": "GEN-PROD-062",
+   "source_title": "Проверка соответствия аудитории.",
+   "algorithm_version": "1.0.0",
+   "gate_type": "AUDIENCE_FIT",
+   "applicable": true,
+   "project_id": "P-61",
+   "upstream_variants_sha256": "bc6e1b97e5f5c70b351280167b3dd07dc60f3cbfa3b6ff9afc9f46c4d41a1465",
+   "declared_audience": "Family audience",
+   "checked_by": "Audience Reviewer",
+   "checks": [
+    {
+     "variant_id": "V1",
+     "verdict": "PASS",
+     "declared_audience": "Family audience",
+     "evidence_refs": [
+      "AUD-EVID-V1"
+     ],
+     "audience_alignment_notes": "V1 matches declared audience"
+    },
+    {
+     "variant_id": "V2",
+     "verdict": "PASS",
+     "declared_audience": "Family audience",
+     "evidence_refs": [
+      "AUD-EVID-V2"
+     ],
+     "audience_alignment_notes": "V2 matches declared audience"
+    },
+    {
+     "variant_id": "V3",
+     "verdict": "PASS",
+     "declared_audience": "Family audience",
+     "evidence_refs": [
+      "AUD-EVID-V3"
+     ],
+     "audience_alignment_notes": "V3 matches declared audience"
+    }
+   ],
+   "per_variant": {
+    "V1": "PASS",
+    "V2": "PASS",
+    "V3": "PASS"
+   },
+   "gate_status": "PASS",
+   "guardrails": [
+    "Mandatory gate: WAIVED is not an allowed verdict for audience fit.",
+    "The checker must be independent of the package author; producer self-judgment is forbidden.",
+    "The declared audience is restated verbatim in every check for traceability.",
+    "PASS records alignment notes; FAIL records concrete findings; neither invents audience research."
+   ],
+   "gate_sha256": "75fa63c15b0fc528e6355720dbbcad74c380209041fcc4683c1a33ec3ffec849"
+  },
+  "GEN-PROD-063": {
+   "item_id": "GEN-PROD-063",
+   "source_title": "Проверка драматургического потенциала.",
+   "algorithm_version": "1.0.0",
+   "gate_type": "DRAMATIC_POTENTIAL",
+   "applicable": true,
+   "project_id": "P-61",
+   "upstream_variants_sha256": "bc6e1b97e5f5c70b351280167b3dd07dc60f3cbfa3b6ff9afc9f46c4d41a1465",
+   "checked_by": "Dramaturg",
+   "checks": [
+    {
+     "variant_id": "V1",
+     "verdict": "PASS",
+     "conflict_grounding": "necessity",
+     "stakes": "V1 stakes the town's future",
+     "evidence_refs": [
+      "DRAMA-EVID-V1"
+     ]
+    },
+    {
+     "variant_id": "V2",
+     "verdict": "PASS",
+     "conflict_grounding": "necessity",
+     "stakes": "V2 stakes the town's future",
+     "evidence_refs": [
+      "DRAMA-EVID-V2"
+     ]
+    },
+    {
+     "variant_id": "V3",
+     "verdict": "PASS",
+     "conflict_grounding": "necessity",
+     "stakes": "V3 stakes the town's future",
+     "evidence_refs": [
+      "DRAMA-EVID-V3"
+     ]
+    }
+   ],
+   "per_variant": {
+    "V1": "PASS",
+    "V2": "PASS",
+    "V3": "PASS"
+   },
+   "gate_status": "PASS",
+   "guardrails": [
+    "Mandatory gate: WAIVED is not an allowed verdict for dramatic potential.",
+    "PASS must declare the causal grounding: necessity or probability; unsupported conflict cannot pass.",
+    "The checker must be independent of the package author.",
+    "The module validates recorded review evidence; it does not grade drama or rewrite concepts."
+   ],
+   "gate_sha256": "9194fab78f313bf0d631676c671b8aadc28470cf45c0d03e4181dd1e9bd18efb"
+  },
+  "GEN-PROD-064": {
+   "item_id": "GEN-PROD-064",
+   "source_title": "Проверка визуального потенциала.",
+   "algorithm_version": "1.0.0",
+   "gate_type": "VISUAL_POTENTIAL",
+   "applicable": true,
+   "project_id": "P-61",
+   "upstream_variants_sha256": "bc6e1b97e5f5c70b351280167b3dd07dc60f3cbfa3b6ff9afc9f46c4d41a1465",
+   "checked_by": "Art Director",
+   "checks": [
+    {
+     "variant_id": "V1",
+     "verdict": "PASS",
+     "visual_promise_addressed": true,
+     "distinctive_mechanism_addressed": true,
+     "visual_notes": "V1 visual identity is coherent",
+     "evidence_refs": [
+      "VIS-EVID-V1"
+     ]
+    },
+    {
+     "variant_id": "V2",
+     "verdict": "PASS",
+     "visual_promise_addressed": true,
+     "distinctive_mechanism_addressed": true,
+     "visual_notes": "V2 visual identity is coherent",
+     "evidence_refs": [
+      "VIS-EVID-V2"
+     ]
+    },
+    {
+     "variant_id": "V3",
+     "verdict": "PASS",
+     "visual_promise_addressed": true,
+     "distinctive_mechanism_addressed": true,
+     "visual_notes": "V3 visual identity is coherent",
+     "evidence_refs": [
+      "VIS-EVID-V3"
+     ]
+    }
+   ],
+   "per_variant": {
+    "V1": "PASS",
+    "V2": "PASS",
+    "V3": "PASS"
+   },
+   "gate_status": "PASS",
+   "guardrails": [
+    "Mandatory gate: WAIVED is not an allowed verdict for visual potential.",
+    "PASS requires explicit confirmation that the visual promise and the distinctive mechanism were addressed.",
+    "The checker must be independent of the package author.",
+    "The module validates recorded review evidence; it does not judge taste or draw designs."
+   ],
+   "gate_sha256": "1148602183d81fed54ef7528893116d0d5e2286f348c46b02f7b6e540c806da2"
+  },
+  "GEN-PROD-065": {
+   "item_id": "GEN-PROD-065",
+   "source_title": "Проверка возможности создания выразительных анимационных сцен.",
+   "algorithm_version": "1.0.0",
+   "gate_type": "ANIMATIC_SCENE_EXPRESSIVENESS",
+   "applicable": true,
+   "project_id": "P-61",
+   "upstream_variants_sha256": "bc6e1b97e5f5c70b351280167b3dd07dc60f3cbfa3b6ff9afc9f46c4d41a1465",
+   "checked_by": "Animation Lead",
+   "checks": [
+    {
+     "variant_id": "V1",
+     "verdict": "PASS",
+     "scene_candidates": [
+      {
+       "scene_ref": "V1-S1",
+       "expressive_action": "Ant lifts ten times its own weight",
+       "animation_techniques": [
+        "squash-and-stretch",
+        "exaggeration"
+       ]
+      },
+      {
+       "scene_ref": "V1-S2",
+       "expressive_action": "Pairing chains snap into a pattern",
+       "animation_techniques": [
+        "secondary motion",
+        "rhythm"
+       ]
+      }
+     ],
+     "evidence_refs": [
+      "ANIM-EVID-V1"
+     ]
+    },
+    {
+     "variant_id": "V2",
+     "verdict": "PASS",
+     "scene_candidates": [
+      {
+       "scene_ref": "V2-S1",
+       "expressive_action": "Ant lifts ten times its own weight",
+       "animation_techniques": [
+        "squash-and-stretch",
+        "exaggeration"
+       ]
+      },
+      {
+       "scene_ref": "V2-S2",
+       "expressive_action": "Pairing chains snap into a pattern",
+       "animation_techniques": [
+        "secondary motion",
+        "rhythm"
+       ]
+      }
+     ],
+     "evidence_refs": [
+      "ANIM-EVID-V2"
+     ]
+    },
+    {
+     "variant_id": "V3",
+     "verdict": "PASS",
+     "scene_candidates": [
+      {
+       "scene_ref": "V3-S1",
+       "expressive_action": "Ant lifts ten times its own weight",
+       "animation_techniques": [
+        "squash-and-stretch",
+        "exaggeration"
+       ]
+      },
+      {
+       "scene_ref": "V3-S2",
+       "expressive_action": "Pairing chains snap into a pattern",
+       "animation_techniques": [
+        "secondary motion",
+        "rhythm"
+       ]
+      }
+     ],
+     "evidence_refs": [
+      "ANIM-EVID-V3"
+     ]
+    }
+   ],
+   "per_variant": {
+    "V1": "PASS",
+    "V2": "PASS",
+    "V3": "PASS"
+   },
+   "gate_status": "PASS",
+   "guardrails": [
+    "Mandatory gate: WAIVED is not an allowed verdict for animation expressiveness.",
+    "PASS requires at least two concrete scene candidates with named animation techniques.",
+    "The checker must be independent of the package author.",
+    "The module validates recorded evidence; it does not storyboard or invent scenes."
+   ],
+   "gate_sha256": "fa158bcf9b0bc25c5a50073698cfb12c42d5a221bb17dfa0a115d2e29cbff119"
+  },
+  "GEN-PROD-066": {
+   "item_id": "GEN-PROD-066",
+   "source_title": "Проверка возможности развития идеи в серию или франшизу, если это предусмотрено.",
+   "algorithm_version": "1.0.0",
+   "gate_type": "SERIES_FRANCHISE_POTENTIAL",
+   "applicable": true,
+   "series_planned": true,
+   "project_id": "P-61",
+   "upstream_variants_sha256": "bc6e1b97e5f5c70b351280167b3dd07dc60f3cbfa3b6ff9afc9f46c4d41a1465",
+   "checked_by": "Development Producer",
+   "checks": [
+    {
+     "variant_id": "V1",
+     "verdict": "PASS",
+     "serial_engine": "V1 regenerates its pairing puzzle per episode",
+     "evidence_refs": [
+      "SERIES-EVID-V1"
+     ]
+    },
+    {
+     "variant_id": "V2",
+     "verdict": "PASS",
+     "serial_engine": "V2 regenerates its pairing puzzle per episode",
+     "evidence_refs": [
+      "SERIES-EVID-V2"
+     ]
+    },
+    {
+     "variant_id": "V3",
+     "verdict": "PASS",
+     "serial_engine": "V3 regenerates its pairing puzzle per episode",
+     "evidence_refs": [
+      "SERIES-EVID-V3"
+     ]
+    }
+   ],
+   "per_variant": {
+    "V1": "PASS",
+    "V2": "PASS",
+    "V3": "PASS"
+   },
+   "gate_status": "PASS",
+   "guardrails": [
+    "When a series is planned, every variant needs a recorded verdict.",
+    "PASS requires an explicitly described serial dramatic engine.",
+    "The checker must be independent of the package author."
+   ],
+   "gate_sha256": "cbad1db5891cce8c0d582ff191625a5d6a654dc2f6c14577fcf607daecf4c9f4"
+  }
+ },
+ "packaged_by": "Integration Engineer",
+ "packaged_on": "2026-12-22",
+ "acceptance_contract": {
+  "duration_range_seconds": [
+   60.0,
+   120.0
+  ],
+  "resolution": "3840x2160",
+  "rights_clean": true,
+  "max_retry_budget_per_shot": 3
+ }
+}

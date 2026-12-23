@@ -1,0 +1,41 @@
+{
+  "project_id": "GENESIS-PILOT-001",
+  "versioning_reviewed": true,
+  "artifacts": [
+    {
+      "artifact_id": "CHAR-MIRA-MODEL",
+      "artifact_type": "character-model",
+      "name": "Mira character model",
+      "versions": [
+        {
+          "version_id": "MIRA-MODEL-V001",
+          "version": "1.0.0",
+          "parent_version_id": null,
+          "change_type": "initial",
+          "summary": "Initial approved topology and proportions",
+          "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "created_by": "artist-01",
+          "created_at": "2026-12-20T10:00:00Z",
+          "status": "draft",
+          "evidence": [
+            "model-source:v1"
+          ]
+        },
+        {
+          "version_id": "MIRA-MODEL-V002",
+          "version": "1.0.1",
+          "parent_version_id": "MIRA-MODEL-V001",
+          "change_type": "patch",
+          "summary": "Corrected minor mesh defects",
+          "content_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "created_by": "artist-01",
+          "created_at": "2026-12-20T11:00:00Z",
+          "status": "review",
+          "evidence": [
+            "review-note:17"
+          ]
+        }
+      ]
+    }
+  ]
+}\n

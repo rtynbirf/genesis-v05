@@ -1,0 +1,44 @@
+name: production-cycle-212 # validates numbered production algorithms
+on:
+  pull_request:
+    paths:
+      - "GENESIS/production/cycle-212/**"
+      - ".github/workflows/production-cycle-212.yml"
+  push:
+    branches: [main, agent/wp01-full-production]
+    paths:
+      - "GENESIS/production/cycle-212/**"
+      - ".github/workflows/production-cycle-212.yml"
+jobs:
+  contract-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Syntax check (all production modules)
+        # Glob over the whole directory: no hand-maintained item list to drift
+        # (the previous inline list duplicated item_041 and missed new items).
+        run: python -m py_compile GENESIS/production/cycle-212/*.py
+      - name: Registry integrity check
+        run: |
+          python - <<'PY'
+          import json
+          reg = json.load(open("GENESIS/production/cycle-212/ALGORITHM_REGISTRY.json"))
+          alg = reg["algorithms"]
+          numeric = sorted(int(k) for k in alg if str(k).isdigit())
+          missing = [i for i in range(1, 70) if i not in numeric]
+          assert not missing, f"registry missing items: {missing}"
+          for i in range(60, 69):
+              assert alg[str(i)]["next_item"] == i + 1, f"broken next_item chain at {i}"
+          assert alg["69"]["next_item"] == 70, "69 must unlock GEN-PROD-070"
+          for i in range(61, 70):
+              entry = alg[str(i)]
+              assert entry["status"] == "IMPLEMENTED_TESTS_PENDING", f"item {i} status"
+              assert entry["evidence_manifest"] and entry["example"] and entry["tests"]
+          assert "NAR-022" in alg, "NAR-022 narrative ledger must stay registered"
+          print(f"registry OK: {len(numeric)} numeric items 001-069, chain intact, NAR-022 registered")
+          PY
+      - name: Contract tests
+        run: python -m unittest discover -s GENESIS/production/cycle-212 -p 'test_*.py' -v

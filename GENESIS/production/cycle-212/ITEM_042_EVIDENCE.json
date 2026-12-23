@@ -1,0 +1,23 @@
+{
+  "item_id": "GEN-PROD-042",
+  "source_item": "42. Изучение анатомии и биомеханики, если необходимо.",
+  "artifacts": [
+    "item_042_anatomy_biomechanics.py",
+    "ITEM_042_SPEC.md",
+    "test_item_042.py",
+    "examples/item_042_anatomy_biomechanics.json"
+  ],
+  "validation": [
+    "source provenance and rights/use restrictions",
+    "profile-to-source integrity",
+    "subject taxonomy and evidence confidence",
+    "separate human approval",
+    "deterministic SHA-256"
+  ],
+  "limitations": [
+    "example is fictional",
+    "no medical/veterinary/engineering certification",
+    "no external source authentication"
+  ],
+  "status": "IMPLEMENTED_TESTS_PENDING"
+}

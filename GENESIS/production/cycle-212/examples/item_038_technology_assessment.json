@@ -1,0 +1,69 @@
+{
+  "project_id": "EXAMPLE-TECH-001",
+  "review_completed": true,
+  "team_member_ids": [
+    "td",
+    "producer"
+  ],
+  "production_context": {
+    "format": "Hybrid animated short",
+    "target_resolution": "4K master",
+    "frame_rate": "24 fps",
+    "delivery_platforms": [
+      "festival",
+      "web"
+    ],
+    "pipeline_constraints": [
+      "OpenEXR interchange"
+    ],
+    "budget_band": "medium",
+    "schedule_constraints": [
+      "12-month schedule"
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "SAMPLE-01",
+      "title": "Illustrative internal pilot report",
+      "source_type": "internal_test",
+      "reference": "https://example.invalid/pilot",
+      "published_at": "2026-01",
+      "access_status": "available",
+      "limitations": [
+        "Fictional placeholder; not a real vendor evaluation"
+      ],
+      "reviewed_by": "td"
+    }
+  ],
+  "technologies": [
+    {
+      "technology_id": "TECH-01",
+      "name": "Real-time rendering",
+      "category": "rendering",
+      "maturity": "production_ready",
+      "use_case": "Previsualization and look development",
+      "capabilities": [
+        "Interactive iteration"
+      ],
+      "requirements": [
+        "GPU workstations",
+        "Pipeline validation"
+      ],
+      "integration_effort": "medium",
+      "cost_band": "medium",
+      "performance_impact": "high",
+      "quality_impact": "medium",
+      "risks": [
+        "Hardware variability"
+      ],
+      "limitations": [
+        "Final shots require validation"
+      ],
+      "evidence_ids": [
+        "SAMPLE-01"
+      ],
+      "owner_id": "td",
+      "recommendation": "Run a representative pilot before adoption"
+    }
+  ]
+}

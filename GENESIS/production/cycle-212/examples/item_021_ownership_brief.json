@@ -1,0 +1,34 @@
+{
+  "project_id": "GENESIS-PILOT-001",
+  "team_member_ids": [
+    "HUMAN-PRODUCER-001",
+    "HUMAN-DIRECTOR-001",
+    "AGENT-ASSET-001"
+  ],
+  "decisions_reviewed": true,
+  "decisions": [
+    {
+      "decision_id": "DEC-CREATIVE-001",
+      "domain": "creative",
+      "description": "Approve the visual direction and narrative tone",
+      "accountable": "HUMAN-DIRECTOR-001",
+      "responsible": ["HUMAN-PRODUCER-001"],
+      "consulted": ["AGENT-ASSET-001"],
+      "informed": [],
+      "evidence": ["creative-governance:v1"]
+    },
+    {
+      "decision_id": "DEC-TECH-001",
+      "domain": "technical",
+      "description": "Approve pipeline architecture and technical delivery constraints",
+      "accountable": "HUMAN-PRODUCER-001",
+      "responsible": ["AGENT-ASSET-001"],
+      "consulted": ["HUMAN-DIRECTOR-001"],
+      "informed": [],
+      "evidence": ["technical-decision-policy:v1"]
+    }
+  ],
+  "decision": {
+    "status": "PENDING"
+  }
+}

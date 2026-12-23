@@ -1,0 +1,19 @@
+{
+  "item_id": "GEN-PROD-060",
+  "source_title": "Разработка нескольких вариантов концепции.",
+  "artifacts": [
+    "item_060_concept_variants.py",
+    "ITEM_060_SPEC.md",
+    "test_item_060.py",
+    "examples/item_060_concept_variants.json"
+  ],
+  "test_cases": 21,
+  "execution_status": "PENDING_CI",
+  "acceptance_status": "IMPLEMENTED_NOT_ACCEPTED",
+  "limitations": [
+    "Compiles author-supplied alternatives; does not autonomously invent concepts",
+    "Textually distinct premises do not prove semantic originality",
+    "No automatic winner selection or approval"
+  ],
+  "next_item": 61
+}

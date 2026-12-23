@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "example_kind": "synthetic_contract_fixture_not_project_decision",
+  "project_id": "example-audience-001",
+  "primary_audience": {
+    "name": "Curious families",
+    "needs": [
+      "Shared learning"
+    ],
+    "interests": [
+      "Nature"
+    ],
+    "viewing_context": [
+      "Family viewing"
+    ],
+    "accessibility_needs": [
+      "Reviewed; none identified"
+    ],
+    "prior_knowledge": [
+      "Basic everyday knowledge"
+    ]
+  },
+  "secondary_audiences": [],
+  "excluded_audiences": [],
+  "audience_rationale": "Synthetic example: segment profile is internally complete and linked to an explicitly stated educational purpose.",
+  "decision": null
+}

@@ -1,0 +1,24 @@
+{
+  "item_id": "GEN-PROD-032",
+  "source_item": 32,
+  "work_package": "WP01",
+  "artifacts": [
+    "GENESIS/production/cycle-212/ITEM_032_SPEC.md",
+    "GENESIS/production/cycle-212/item_032_context_study.py",
+    "GENESIS/production/cycle-212/test_item_032.py",
+    "GENESIS/production/cycle-212/examples/item_032_context_study_brief.json"
+  ],
+  "entrypoint": "compile_context_study",
+  "test_command": "python GENESIS/production/cycle-212/test_item_032.py",
+  "test_cases": 25,
+  "execution_status": "PENDING_CI",
+  "acceptance_status": "IMPLEMENTED_NOT_ACCEPTED",
+  "notes": [
+    "Context nodes and directed relationships carry their own source references.",
+    "Temporal proximity is not treated as proof of causation.",
+    "Uncertain and approximate chronology remains explicit.",
+    "Source metadata and contextual claims are not independently verified.",
+    "Example source metadata is illustrative, not verified evidence.",
+    "No test PASS is claimed by this manifest."
+  ]
+}

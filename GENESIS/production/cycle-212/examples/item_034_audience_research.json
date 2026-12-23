@@ -1,0 +1,134 @@
+{
+  "project_id": "GENESIS-PILOT-001",
+  "research_brief_reviewed": true,
+  "team_member_ids": [
+    "researcher-01",
+    "producer-01"
+  ],
+  "research_methodology": {
+    "methods": [
+      "interview",
+      "literature"
+    ],
+    "sample_description": "Illustrative exploratory sample; replace with actual study details",
+    "sampling_limitations": [
+      "Small non-representative sample; no population-level inference"
+    ],
+    "collection_period": "2026-Q4"
+  },
+  "segments": [
+    {
+      "segment_id": "SEG-01",
+      "label": "Primary intended viewers",
+      "role": "primary",
+      "description": "Core audience defined by the project brief",
+      "needs": [
+        "Understand the central premise",
+        "Follow character motivations"
+      ],
+      "viewing_context": "Personal viewing on mobile or home screen",
+      "inclusion_rationale": "Directly aligned with the stated project purpose"
+    },
+    {
+      "segment_id": "SEG-02",
+      "label": "Adjacent curious viewers",
+      "role": "secondary",
+      "description": "Viewers with adjacent interests but less prior topic knowledge",
+      "needs": [
+        "Accessible context",
+        "Clear terminology"
+      ],
+      "viewing_context": "Shared or recommendation-driven viewing",
+      "inclusion_rationale": "May expand reach if entry barriers are addressed"
+    }
+  ],
+  "perception_profiles": [
+    {
+      "profile_id": "P-001",
+      "segment_id": "SEG-01",
+      "dimension": "comprehension",
+      "finding": "The premise may require explicit early framing",
+      "confidence": "medium",
+      "evidence_ids": [
+        "EV-001"
+      ],
+      "implication": "Test a concise opening orientation",
+      "limitations": [
+        "Illustrative record; not a measured audience finding"
+      ]
+    },
+    {
+      "profile_id": "P-002",
+      "segment_id": "SEG-02",
+      "dimension": "prior_knowledge",
+      "finding": "Prior topic knowledge is unknown",
+      "confidence": "unknown",
+      "evidence_ids": [
+        "EV-002"
+      ],
+      "implication": "Avoid unexplained specialist terms until tested",
+      "limitations": [
+        "No representative knowledge assessment"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "EV-001",
+      "evidence_type": "interview",
+      "description": "Illustrative interview note about premise comprehension",
+      "source_reference": "Replace with approved interview record",
+      "collected_by": "researcher-01",
+      "collected_at": "2026-12-10",
+      "segment_ids": [
+        "SEG-01"
+      ],
+      "limitations": [
+        "Synthetic example; not actual participant data"
+      ]
+    },
+    {
+      "evidence_id": "EV-002",
+      "evidence_type": "hypothesis",
+      "description": "Prior knowledge in the adjacent audience has not yet been measured",
+      "source_reference": null,
+      "collected_by": "researcher-01",
+      "collected_at": null,
+      "segment_ids": [
+        "SEG-02"
+      ],
+      "limitations": [
+        "Hypothesis only; requires validation"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "hypothesis_id": "H-001",
+      "statement": "An opening orientation improves recall of the premise",
+      "segment_ids": [
+        "SEG-01",
+        "SEG-02"
+      ],
+      "test_method": "Moderated concept test with structured recall questions",
+      "success_signal": "Improved accurate premise recall against a baseline",
+      "status": "untested",
+      "owner_id": "producer-01"
+    }
+  ],
+  "synthesis": {
+    "key_insights": [
+      "Current records are exploratory and incomplete"
+    ],
+    "design_implications": [
+      "Make the premise legible early, then test comprehension"
+    ],
+    "unanswered_questions": [
+      "How do platform and viewing context affect attention?"
+    ],
+    "risks": [
+      "Sampling bias",
+      "Treating illustrative notes as population facts"
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "item_id": "GEN-PROD-044",
+  "source_item": "44. Формирование исследовательской базы.",
+  "artifacts": [
+    "item_044_research_base.py",
+    "ITEM_044_SPEC.md",
+    "test_item_044.py",
+    "examples/item_044_research_base.json"
+  ],
+  "test_cases": 24,
+  "validation": [
+    "research item range and package identity",
+    "repository-relative artifact path safety",
+    "SHA-256 format and dossier/artifact digest declarations",
+    "upstream dossier status gate",
+    "reviewer membership",
+    "rights and permitted-use gates",
+    "source/evidence catalogue aggregation",
+    "human approval gate",
+    "deterministic output hash"
+  ],
+  "execution_status": "PENDING_CI",
+  "acceptance_status": "IMPLEMENTED_NOT_ACCEPTED",
+  "limitations": [
+    "Declared digests are not recalculated against artifact bytes",
+    "Upstream status is not independently re-certified",
+    "Synthetic example uses placeholder digests"
+  ],
+  "next_item": 45
+}

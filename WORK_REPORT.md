@@ -117,3 +117,94 @@ INV_LEDGER.jsonl, .github/dependabot.yml (github-actions only — stdlib-only),
   availability/credentials are not claimed; CI uses fixtures.
 - Remaining engineering gap: adapter for existing real_video_engine.py, distributed
   queues/leases/shared-store locking, independent visual QA and release adapters.
+
+## Волна 2026-12-22 · цикл концепции 061-069 + NAR-022 (ТЗ GENESIS 3.1, фиксированный порядок)
+- Исполнен фиксированный порядок этапа «Идея и концепция»: 061 → 062-066 → 067 →
+  068 → 069 → NAR-022; 070 (story structure) уже существовал и стал консументом.
+- GEN-PROD-061 `item_061_concept_comparison.py`: Парето-доминирование по четырём
+  измерениям (originality, expressiveness, feasibility, potential; порядок 0-5).
+  Скалярная агрегация отсутствует по построению (запрет ТЗ 3.1 §6.1.3);
+  сравнение не выбирает победителя.
+- GEN-PROD-062..066 — пять врат: аудитория (дословное повторение
+  declared_audience для трассируемости), драматургия (conflict_grounding =
+  necessity|probability — аристотелевская причинность, h_Causality ТЗ), визуал
+  (обязательная адресация visual promise и distinctive mechanism), выразительность
+  анимации (минимум две сцены-кандидата с техниками анимации), серия/франшиза
+  (единственное условное врато: WAIVED требует reason + authority и никогда не
+  равен PASS). Врата 062-065 не waiveable. Проверяющий обязан быть независимым
+  от автора пакета (запрет самооценки генератора).
+- GEN-PROD-067 `item_067_concept_selection.py`: человек решает, механизм
+  проверяет — выбранная концепция обязана лежать на фронте Парето (доминируемая
+  не выбирается даже человеком), все обязательные врата PASS, привязка к хешам
+  upstream-доказательств, решение независимого полномочного лица.
+- GEN-PROD-068 `item_068_concept_package.py`: Concept Package = выбранный
+  вариант + полная SHA-256 lineage (059→060→061→врата→067) + замороженный
+  Acceptance Contract (frozen_before_production=true): 60-120 с, 3840x2160,
+  rights_clean, ретраи шота ≤3; врата L0-L3; судейская коллегия
+  min_distinct_model_families=3, self_preference_bias_elimination=true.
+- GEN-PROD-069 `item_069_concept_approval.py`: HUMAN_GATE — пять фиксированных
+  вопросов приёмки, APPROVED требует всех true (любой false силой переводит в
+  REJECTED с причиной), решение привязано к точному хешу пакета, повторное
+  утверждение запрещено, APPROVED открывает 070.
+- NAR-022 `nar_022_narrative_event_graph.py`: Narrative Event Ledger —
+  PRECONDITION(s_k) ∧ ACTION(u_k) ⟹ POSTCONDITION(s_{k+1}) на каждом событии;
+  причинные связи (causes, enables, prevents, pays_off, depends_on) требуют
+  evidence; причинно-порядковый граф обязан быть ациклическим; до подписи
+  человека статус HUMAN_APPROVAL_REQUIRED. Мост 069 → 070.
+- Реестр ALGORITHM_REGISTRY.json: 69 числовых позиций 001-069 с целой
+  next_item-цепочкой 60→70 + NAR-022. CI `production-cycle-212`: py_compile
+  glob-ом (устранён дубль item_041 и дрейф списка), integrity-check реестра.
+- Локальные доказательства (не CI): cycle-212 discover — 1418 тестов OK
+  (было 1231; +187 новых); корневой набор watch-workflow — 13 модулей unittest
+  OK (v05, v06, planner, runtime, media v07 ×2, pipeline, final gate,
+  real media ffmpeg, real_video_runtime v08, intent runtime v08, distributed
+  v09, creative discovery v10) + lattice/run_operator_genesis/reconcile/
+  witness/meta — OK; py_compile всех модулей cycle-212 — OK.
+- Границы честности: все модули — детерминированные компиляторы и валидаторы
+  записанных людьми доказательств; ни один не выдумывает художественные факты
+  и не подписывает решения за человека. CI-прогон GitHub на момент волны не
+  наблюдался (push-канал недоступен в сессии); статусы в реестре остаются
+  IMPLEMENTED_TESTS_PENDING до зелёного CI на точном HEAD.
+
+## Волна 2 — 2026-12-22: мировая практика проверена в вебе и встроена
+
+- RESEARCH_BEST_PRACTICES_2026-12-22.md — реестр проверенных источников
+  (10 позиций с URL) и карта «практика → модуль → тест».
+- GEN-PROD-061: outranking-вето (ELECTRE discordance) — критический провал
+  одного измерения исключает вариант с фронта Парето; пороги фиксируются
+  до сравнения (AS-RV-8, AS-RV-9).
+- GEN-PROD-067: измеримое разнообразие перед выбором — >=2 конфликтов,
+  >=2 протагонистов, Жаккар логлайнов <= 0.8 (Doshi & Hauser 2024:
+  генеративный ИИ снижает коллективное разнообразие — разнообразие
+  проверяется, а не декларируется).
+- GEN-PROD-069: согласован с РШ-028/РШ-029 (AS-RV-7) — мандатное решение
+  полимат-агента с mandate_ref и доказательствами по каждому вопросу;
+  signoff-строка фиксируется в записи; сценарий и снятие РШ-027 остаются
+  у пользователя.
+- NAR-022: GOAP-непрерывность (Orkin 2005, F.E.A.R.) — пред-условия
+  обязаны иметь производителя (начальное состояние или пост-условие
+  связанного более раннего события); автоматический аналог канарейки
+  «потеря предмета» (AS-RV-6).
+- GEN-PROD-063 SPEC: критерии классической драматургии (Аристотель:
+  единство действия, перипетия, узнавание; Story Spine; Harmon Circle;
+  кишотэнку как альтернативное семейство).
+- Исключение AS-SEC-2 (зафиксировано): коммит 6235baf8 изменил
+  `.github/workflows/production-cycle-212.yml` ДО введения правила
+  «агентам запрещено менять .github/**»; изменение — объективный дефект
+  CI (повреждённый `branches:` не давал workflow запускаться на push в
+  main; восстановление триггеров не касается секретов и выбора судьи —
+  назначение правила AS-SEC-2 не затронуто). Новых правок .github/**
+  волна 2 не вносит.
+- Локальные доказательства: 1418 + волна 2 = cycle-212 discover OK;
+  спецификации и реестр согласованы; статусы 061-069 остаются
+  IMPLEMENTED_TESTS_PENDING до зелёного CI на точном HEAD.
+
+- Подтверждение CI (наблюдаемо, 2026-12-22): push 5df0cdf7 -> main; на точном
+  HEAD зелёные прогоны GitHub Actions: production-cycle-212 #417 (py_compile
+  glob + integrity-check реестра 001-069 + NAR-022 + контрактные тесты),
+  genesis-v05-watch #3796, pentad #3104. Триггер-фикс подтверждён: workflow
+  реально исполняется на push в main (до исправления `branches:` workflow
+  пропускал пуш в main). Статусы 061-069 в реестре остаются
+  IMPLEMENTED_TESTS_PENDING: это статус ПРИЁМКИ (ворота 062-069 по
+  доказательствам), а не CI; CI зелёный - необходимое, но недостаточное
+  условие (ТЗ v2: PR и зелёный CI не равны приёмке).

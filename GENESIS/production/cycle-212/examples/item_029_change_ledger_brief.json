@@ -1,0 +1,60 @@
+{
+  "project_id": "GENESIS-PILOT-001",
+  "change_log_reviewed": true,
+  "team_member_ids": ["producer-01", "director-01", "artist-01"],
+  "events": [
+    {
+      "event_id": "EV-001",
+      "sequence": 1,
+      "event_type": "change_request",
+      "subject_type": "asset",
+      "subject_id": "CHAR-MIRA-MODEL",
+      "summary": "Request texture revision",
+      "rationale": "The approved reference contains a seam not represented in the current texture.",
+      "actor_id": "artist-01",
+      "occurred_at": "2027-01-08T09:00:00Z",
+      "impact_areas": ["quality", "schedule"],
+      "state": "proposed",
+      "causal_parent_ids": [],
+      "supersedes_event_id": null,
+      "evidence": ["texture-review:issue-14"]
+    },
+    {
+      "event_id": "EV-002",
+      "sequence": 2,
+      "event_type": "decision",
+      "subject_type": "asset",
+      "subject_id": "CHAR-MIRA-MODEL",
+      "summary": "Approve texture revision",
+      "rationale": "The revision is required to meet the approved visual criterion.",
+      "actor_id": "director-01",
+      "occurred_at": "2027-01-08T11:00:00Z",
+      "impact_areas": ["quality", "creative"],
+      "state": "approved",
+      "causal_parent_ids": ["EV-001"],
+      "supersedes_event_id": null,
+      "evidence": ["decision-record:DR-014"],
+      "approved_by": "director-01",
+      "approved_at": "2027-01-08T11:00:00Z"
+    },
+    {
+      "event_id": "EV-003",
+      "sequence": 3,
+      "event_type": "implementation",
+      "subject_type": "asset",
+      "subject_id": "CHAR-MIRA-MODEL",
+      "summary": "Publish revised texture version",
+      "rationale": "Implement the approved change request.",
+      "actor_id": "artist-01",
+      "occurred_at": "2027-01-09T14:00:00Z",
+      "impact_areas": ["quality", "delivery"],
+      "state": "implemented",
+      "causal_parent_ids": ["EV-002"],
+      "supersedes_event_id": null,
+      "evidence": ["version-record:VER-MIRA-003"]
+    }
+  ],
+  "decision": {
+    "status": "PENDING"
+  }
+}

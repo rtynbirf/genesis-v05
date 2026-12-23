@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""GENESIS v0.10 — one-call Intent -> verified artifact execution with adaptive recovery.
+"""GENESIS v0.11 — one-call Intent -> verified artifact execution with adaptive recovery.
 
 Integration boundary over the existing v0.6 planner/runtime. It does not invent
 media providers: callers register real workers explicitly.
 
-Recovery semantics (additive, GENESIS v0.10): when a task fails, the failed
+Recovery semantics (additive, GENESIS v0.11): when a task fails, the failed
 process implementation is EXCLUDED and the intent is recompiled into a new plan
 through plan_intent — recovery replaces the implementation, it does not blind-retry
 the same call. Acceptance criteria (including the independent QA verdict gate)
@@ -25,7 +25,7 @@ from typing import Any
 from planner_v06 import DAGPlanner, IntentSpec, ProcessCatalog
 from runtime_v06 import ArtifactRegistry, ExecutionEngine, WorkerRegistry
 
-SCHEMA = "GENESIS-INTENT-RUN-0.10"
+SCHEMA = "GENESIS-INTENT-RUN-0.11"
 
 
 def execute_intent(

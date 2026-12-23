@@ -1,0 +1,29 @@
+{
+  "item_id": "GEN-PROD-002",
+  "source_item": 2,
+  "source_title": "Определение основной цели произведения",
+  "work_package": "WP01",
+  "artifacts": [
+    "GENESIS/production/cycle-212/ITEM_002_SPEC.md",
+    "GENESIS/production/cycle-212/item_002_purpose_classifier.py",
+    "GENESIS/production/cycle-212/test_item_002.py",
+    "GENESIS/production/cycle-212/examples/item_002_project_brief.json"
+  ],
+  "test_command": "python -m unittest discover -s GENESIS/production/cycle-212 -p 'test_item_002.py' -v",
+  "test_cases": 24,
+  "execution_status": "PENDING_CI",
+  "acceptance_status": "IMPLEMENTED_NOT_ACCEPTED",
+  "limitations": [
+    "The example is synthetic and does not assert the actual primary purpose of «А ПОЧЕМУ?»",
+    "The classifier validates an author-supplied purpose; it does not invent or approve intent.",
+    "An APPROVED decision payload is an attestation record, not a cryptographic signature or identity verification.",
+    "Each success criterion has a corresponding method of observation/evidence; the compiler checks pairing but does not judge artistic merit."
+  ],
+  "next_item": 3,
+  "notes": [
+    "Purpose is kept orthogonal to genre, audience, platform, distribution and production medium.",
+    "No purpose is inferred from YouTube, education-oriented content, format or technology.",
+    "A missing primary purpose or any required outcome field remains NEEDS_INPUT.",
+    "The committed test suite is not proof of a passing run; exact-head CI is required."
+  ]
+}

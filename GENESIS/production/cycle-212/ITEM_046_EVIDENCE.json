@@ -1,0 +1,19 @@
+{
+  "item_id": "GEN-PROD-046",
+  "source_item": "46. Проверка лицензий на изображения, музыку, шрифты, модели и другие ресурсы.",
+  "artifacts": [
+    "item_046_license_matrix.py",
+    "ITEM_046_SPEC.md",
+    "test_item_046.py",
+    "examples/item_046_license_matrix.json"
+  ],
+  "test_cases": 24,
+  "execution_status": "PENDING_CI",
+  "acceptance_status": "IMPLEMENTED_NOT_ACCEPTED",
+  "limitations": [
+    "License semantics are declarations; no legal interpretation",
+    "Evidence bytes are not fetched or re-hashed",
+    "Cross-reference to GEN-PROD-045 is a declared identifier, not an independently verified join"
+  ],
+  "next_item": 47
+}

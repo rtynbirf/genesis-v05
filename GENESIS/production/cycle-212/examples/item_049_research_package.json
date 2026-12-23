@@ -1,0 +1,30 @@
+{
+  "project_id": "GENESIS-RESEARCH-EXAMPLE",
+  "research_brief": "Prepare research on a proposed animation production workflow.",
+  "objectives": [
+    "Identify evidence needed to evaluate the workflow"
+  ],
+  "research_questions": [
+    "Which workflow stages require validation?",
+    "What primary sources and benchmarks are missing?"
+  ],
+  "constraints": [
+    "Do not treat assumptions as facts",
+    "Use licensed sources"
+  ],
+  "deliverables": [
+    "Research memo",
+    "Evidence gap list"
+  ],
+  "owner": "WP01",
+  "reviewer": "QA",
+  "due_date": "2027-01-15",
+  "reference_library": {
+    "project_id": "GENESIS-RESEARCH-EXAMPLE",
+    "references": []
+  },
+  "claim_ledger": {
+    "project_id": "GENESIS-RESEARCH-EXAMPLE",
+    "claims": []
+  }
+}
