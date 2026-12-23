@@ -385,3 +385,49 @@ This section is an append-only audit record. It does not modify `main`, source m
 - Compare с main: ahead_by=4, behind_by=0; changed files ровно `WORK_REPORT.md` и `STATE.md`.
 - PR workflow run **51393281087** завершён SUCCESS. Job `selftest` и все его шаги SUCCESS (unit tests agent PR gate, docs validator, acceptance criteria C1–C6). Job `agent-pr-gate` SKIPPED, потому что PR остаётся draft.
 - Итог проверки: документационный selftest PASS на указанном head; полный agent-pr-gate и независимое review — UNKNOWN/NOT RUN. PR #283 оставлен draft и не слит.
+
+### 13. Повторный аудит GitHub hygiene и production-cycle contract · 2026-12-23 20:25+03
+
+Проверка выполнена непосредственно по GitHub API и содержимому main SHA bec4039c83e6db54bf4708cfebc3404a9313abeb. Это статическая проверка; локальный запуск тестов из GitHub API не выполнялся.
+
+**Подтверждённая структура:**
+- Recursive Git tree: 1,081 entries, truncated=false.
+- 11 workflow files.
+- README.md, LICENSE, SECURITY.md, root CODEOWNERS и .github/CODEOWNERS присутствуют.
+- CONTRIBUTING.md и CODE_OF_CONDUCT.md отсутствуют в корне. Это замечание к discoverability, но добавление условно — сначала определить, принимает ли проект внешние вклады и нет ли account/org community defaults.
+- 17 tracked blobs имеют размер >5 MiB (аудио/видео). Это не автоматический дефект GitHub: проверить историю роста, clone/checkout cost, необходимость версионирования исходников и готовых media assets; при подтверждённой нагрузке вынести тяжёлые бинарные исходники/версии в Git LFS или внешнее artifact storage, оставив в Git manifests, hashes и ссылки. Не переносить без проверки production freeze.
+- .gitattributes и pyproject.toml отсутствуют. Отсутствие pyproject не является багом для stdlib/multi-script layout; рекомендуется добавить только если проекту нужен единый packaging/lint/type/test toolchain. Проверить наличие других lockfiles/requirements отдельно.
+
+**GitHub rulesets (прочитаны live):**
+- Активный ruleset main-protection: PR required, минимум 1 approval, dismiss stale approvals, resolution of review threads, required status context agent-pr-gate, strict checks, запрет deletion/non-fast-forward.
+- require_code_owner_review=false, несмотря на существующие CODEOWNERS. Рекомендация: включить owner approval для критических областей (engine, Witness, production pipeline, workflow, security policy) либо задокументировать сознательное исключение.
+- У ruleset есть bypass actor типа RepositoryRole с bypass_mode=always; оценить необходимость и сузить до минимального break-glass круга, с журналированием причин.
+- Второй активный ruleset запрещает deletion/force-push для default branch; tag ruleset защищает v*.
+- Прямое чтение classic branch-protection endpoint вернуло HTTP 403 (integration lacks permission). Не интерпретировать это как отсутствие защиты: rulesets доступны и прочитаны.
+
+**Workflow review (11 файлов, статический):**
+- 5 AAPS/domain workflows и apo-chemu production validation имеют path filters. Они выглядят как специализированные domain gates, а не глобальный always-on gate; сохранять их узкую область допустимо, если общий PR gate всегда проверяет инварианты независимо от путей.
+- apo-chemu-agent-pr-gate.yml запускает selftest job на PR без path filters; второй agent-pr-gate job условно запускается только для веток agent/* и review/*. Ruleset требует именно контекст agent-pr-gate. Нужно проверить поведение required check для обычных PR и draft PR: не допустить ложного зелёного статуса из-за SKIPPED и не заблокировать легитимные human PR. Рекомендуется единый always-run required job, который агрегирует selftest + conditional agent review, с явными результатами PASS/NOT_APPLICABLE/FAIL; required context должен быть always-run.
+- production-cycle-212.yml использует mutable major tags actions/checkout@v4 и actions/setup-python@v5; в отличие от ряда других workflows, шаги не закреплены на полные commit SHA. Также workflow не задаёт явный top-level permissions. Рекомендация: после разрешения локального ограничения на .github/** закрепить actions на проверенные full SHA с комментариями версий и задать минимальный contents: read.
+- Остальные просмотренные workflow используют read-only permissions, кроме pentad.yml (contents: write) для append-only журнала на main. Это привилегия повышенного риска: проверить, что job-level scope минимален, токен не доступен недоверенным PR, и write-step выполняется только на защищённом main. Сейчас workflow имеет условие github.ref == refs/heads/main; сохранять и тестировать его.
+- Все 11 workflow просмотрены по заголовкам, trigger filters, permissions и action references; это не полный семантический security review каждого shell/script step.
+
+**Production-cycle 212: уточнение GEN-PROD-070:**
+- На main файл item_070_story_structure.py существует; test_item_070_story_structure.py также существует.
+- ALGORITHM_REGISTRY.json не содержит числовую запись 070; запись 069 ссылается на GEN-PROD-070 как следующий consumer.
+- Workflow проверяет диапазон 001–069, указатель 069→070 и наличие метаданных 061–069, но не требует записи 070 и её файлов. Это подтверждённый разрыв между фактическим кодом и coverage contract, а не доказательство неработоспособности самого модуля 070.
+- Рекомендуемое исправление: зарегистрировать 070 со статусом, который соответствует реальным evidence/test state; расширить integrity check на 070; проверить импорт/путь запуска unittest и negative tests. Не объявлять item DONE до независимого выполнения тестов и подтверждения evidence manifest.
+- Не внесено: изменения .github/**, registry, production assets, gate statuses или sign-offs. Требуется отдельное разрешённое изменение после снятия/уточнения локального ограничения.
+
+**Документационные исправления/улучшения:**
+- README и SECURITY существуют; LICENSE присутствует.
+- CODEOWNERS дублируется в root и .github/; GitHub использует приоритетный .github/CODEOWNERS. Сверить, чтобы два файла не расходились и владельцы имели write access.
+- README содержит паспортные счётчики, которые прежний отчёт определил как устаревшие. Не подменять вручную: генерировать из воспроизводимого скрипта с явно определённой семантикой Git tree blobs/trees.
+- Добавить/обновить CONTRIBUTING и Code of Conduct только при подтверждённой модели внешних контрибьюторов; добавить issue/PR templates, если проект принимает такие обращения.
+- Проверить CITATION.cff, Dependabot, secret scanning/push protection, code scanning, artifact retention, release signing и private vulnerability reporting через соответствующие доступные settings endpoints. Пока эти настройки не прочитаны — UNKNOWN.
+
+**Статус доказательств:**
+- OBSERVED: tree inventory, file presence/content, 11 workflow definitions, active rulesets, PR #283 open/draft, PR #242 merged, PR #40 and H-PE11-PHOENIX #23 open/draft, recorded workflow-run metadata.
+- STATIC FINDING: missing registry record 070; action pinning/permissions gap in production-cycle-212; ruleset lacks required code-owner approval; 17 tracked media blobs >5 MiB.
+- UNKNOWN: actual test execution for item 070 on current main; all security settings; full branch protection (403); full workflow threat model; live provider-backed creative/media chain.
+- No overall project completion percentage is asserted. Component percentages require an explicit denominator and repeatable acceptance suite.
