@@ -208,3 +208,128 @@ INV_LEDGER.jsonl, .github/dependabot.yml (github-actions only — stdlib-only),
   IMPLEMENTED_TESTS_PENDING: это статус ПРИЁМКИ (ворота 062-069 по
   доказательствам), а не CI; CI зелёный - необходимое, но недостаточное
   условие (ТЗ v2: PR и зелёный CI не равны приёмке).
+
+
+---
+
+## Аудит GENESIS и GitHub hygiene · 2026-12-23 · read-only snapshot
+
+**Scope and evidence.** Reviewed the complete, non-truncated recursive Git tree of `main` at `bec4039c83e6db54bf4708cfebc3404a9313abeb`, repository-local `AGENTS.md`, `README.md`, `TODO.md`, `KNOWN_ISSUES.md`, `GENESIS_ENGINE_ARCHITECTURE_TARGET_v1.md`, the production pipeline and freeze clause, selected runtime/creative modules, workflows, and PR #242. This is a static repository audit plus inspection of GitHub Actions run metadata; it is not a full security audit, complete runtime test campaign, or proof of aesthetic quality.
+
+### 1. Current repository inventory
+
+- Recursive tree: **1,081 entries = 1,013 blobs + 68 trees**, `truncated=false`.
+- Python: **211 files**, including **102 files named as tests** (filename classification, not coverage).
+- GitHub Actions: **11 workflow files**.
+- Large tracked media: **17 files >5 MiB**, including WAV/MP4 release masters, stems and animatics.
+- Top-level repository already contains README, LICENSE, SECURITY.md, CITATION.cff, AGENTS.md, CHANGELOG.md, CODEOWNERS, TODO.md, KNOWN_ISSUES.md and WORK_REPORT.md.
+
+### 2. Confirmed engine capability map
+
+The current codebase is materially beyond the earlier v0.6-only snapshot:
+
+- **v0.5**: lattice/fixed-point experiments, operator composition, reconciliation, typed capabilities and Witness.
+- **v0.6**: versioned operation/process catalog, DAG planning, parallel frontiers, resource locks, retries/cancellation, content-addressed artifacts, durable JSON snapshot, append-only execution journal and restart/resume.
+- **v0.7**: binary media store, descriptor resolution, command adapters and structural ffprobe QA.
+- **v0.8**: adapter to the existing production video engine, master-level technical checks and publication into the content-addressed store.
+- **v0.9**: distributed execution and visual Witness modules are present; the main CI workflow runs `test_distributed_v09.py`.
+- **v0.10**: Creative Discovery produces/filters structured artistic hypotheses and compiles a candidate IntentSpec. Its own module explicitly states it is **not a text generator or aesthetic judge**; hypothesis axes and weights are supplied as data.
+- **GEN-PROD-061..069**: concept comparison/selection, audience/dramaturgy/visual/animation/series gates, package assembly and approval records.
+- **NAR-022**: evidence-bound narrative event/state graph, typed dramatic relations, acyclicity and state-continuity checks.
+- **GEN-PROD-070**: deterministic story-structure compiler. It validates a human-authored four-phase spine and ordered beats; it explicitly does **not** invent story content or approve creative decisions.
+
+Therefore: there is already meaningful machinery for concept variation, comparison, gate checking, causal story-state validation and story-structure compilation. A fully autonomous writer/director that generates complete scenes/dialogue, proposes visual blocking/camera/sound/editing, evaluates expressive quality independently and iteratively rewrites a finished work is **not established by these modules**. Do not describe the validators/compilers as a complete dramaturgy engine.
+
+### 3. Exact current CI evidence
+
+At the audited main SHA `bec4039c83e6db54bf4708cfebc3404a9313abeb`:
+
+- `genesis-v05-watch`: run **51370414377**, SUCCESS; its 21 recorded steps include v0.5, v0.6 planner/runtime, v0.7 media, v0.8 production adapter, v0.9 distributed/Witness, v0.10 Creative Discovery, lattice and Witness checks.
+- `pentad`: run **51370414455**, SUCCESS.
+- PR #242 is **MERGED**, merge commit `2e929a9461debf585ece0b73f21826cf81145c21`; the initiative registry text saying it is open/Ready for review is stale and should be corrected through its append-only/account coordination procedure, not treated as current state.
+
+These are two successful workflows on the exact audited main SHA. They do not prove external media provider availability, aesthetic quality, human approval, or production authorization.
+
+### 4. Production freeze — hard boundary
+
+The current `PRODUCTION_PIPELINE.json` is v1.9 (updated 2026-12-21). It records:
+- EP001: G0–G7 PASS (8/8);
+- EP002: G0–G7 PASS (8/8);
+- EP003: G0–G3 PASS; G4–G7 NOT_STARTED (4/8);
+- EP004: all gates NOT_STARTED (0/8).
+
+Thus the arithmetic count is **20/32 gate records marked PASS = 62.5%**. This is only a gate-record count, not a production-completion percentage. Every product currently has `production_status=BLOCKED` and `release_authorization=SUSPENDED`.
+
+The production TZ freeze explicitly prohibits content development/editing, asset generation, voice, animatic, editing, production QC, release-pack preparation and publication until the relevant complete screenplay is explicitly approved and the project is separately resumed. It allows read-only audit, preservation of existing artifacts and technical changes necessary to maintain the freeze. This audit made no production-content, asset, pipeline-state, sign-off or release changes.
+
+### 5. Confirmed GitHub repository hygiene findings
+
+GitHub's official repository guidance is used as a **benchmark**, not as an ideal or a universal mandatory checklist.
+
+**Present**
+- README.md, LICENSE, SECURITY.md and CITATION.cff.
+- `.github/CODEOWNERS` exists and covers `*` plus `.github/`.
+- Dependabot configuration exists for GitHub Actions.
+- Protected-workflow checks exist; the main watch workflow grants `contents: read` and pins checkout/setup-python/upload-artifact actions to full commit SHAs.
+
+**Needs attention**
+1. **Stale README passport:** README still displays 343 files / 29 folders / 188 commits / 2026-12-16. The audited tree has 1,013 blobs and 68 tree objects (68 directories in this tree representation). Replace manually maintained counts with a deterministic generator or remove volatile counts. Do not infer commit count from tree entries.
+2. **Missing contributor/community files:** no root `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, issue templates or PR template were found. Add only if the project intends to accept external contributions; keep instructions concise and aligned with AGENTS.md.
+3. **Duplicate CODEOWNERS:** both root `CODEOWNERS` and `.github/CODEOWNERS` exist. GitHub searches `.github/` before root, so the former is the effective file; retain one canonical file after checking branch ownership/review policy.
+4. **Single-owner routing:** current effective CODEOWNERS routes all paths to one account. Consider subsystem ownership only where real maintainers with write access exist; do not invent teams or owners.
+5. **Mutable action tags:** `.github/workflows/production-cycle-212.yml` uses `actions/checkout@v4` and `actions/setup-python@v5`, unlike the SHA-pinned main watch workflow. Pin third-party actions to reviewed full commit SHAs and automate update PRs through Dependabot.
+6. **Binary repository weight:** 17 tracked files exceed 5 MiB. These are existing media masters/stems/animatics, not disposable build junk. Inventory retention, provenance and consumer requirements first; then consider Git LFS or an external content-addressed object store. Do not rewrite Git history or delete release evidence as a cleanup shortcut.
+7. **Workflow boundary clarity:** keep production workflows validation-only while project pause is active. Add/retain a fail-closed guard so scheduled/dispatch jobs cannot render or publish episode deliverables when project status is PAUSED. Current main watch CI is a test/evidence workflow; its SUCCESS must not be interpreted as production authorization.
+8. **Packaging:** no root `pyproject.toml` was identified in the top-level tree. Because the repository explicitly requires stdlib-only execution, do not add packaging dependencies merely for convention. First document supported Python version, canonical test commands and import/CLI entry points; add minimal metadata only if distribution/install use cases require it.
+9. **Ruleset settings:** this pass did not establish the live ruleset/required-review/required-status-check configuration from repository Settings. Mark those settings UNKNOWN until fetched from the authorized rulesets/branch-protection endpoint; do not claim full governance compliance from workflow YAML alone.
+10. **Cycle-212 CI freshness:** the main watch workflow has exact-SHA SUCCESS above. The separate `production-cycle-212.yml` is path-triggered; no exact-HEAD run for that workflow is asserted in this report. Confirm its latest run and whether its registry status contract is current before relying on it as a required gate.
+
+### 6. Bounded progress metrics — denominator explicit
+
+- Recursive tree inventory: **1,081/1,081 entries inspected = 100%**.
+- Workflow inventory: **11/11 workflow files inventoried = 100%**.
+- Python inventory: **211/211 Python files classified; 102/211 match test filename conventions = 48.3%**. This is not test coverage.
+- Selected community files: **4/6 present = 66.7%** (README, LICENSE, SECURITY, CITATION; CONTRIBUTING and CODE_OF_CONDUCT absent). This is a chosen documentation checklist, not a GitHub compliance score.
+- Issue/PR templates: **0 found**.
+- Large media inventory: **17/17 files >5 MiB identified = 100% of that size class**.
+- Full security review, complete dependency/call graph, all 11 workflow behavioral review, all PR dependency graph review, and live branch-protection/ruleset settings: **not completed**.
+- Production authorization: **suspended by the current project freeze**, independent of technical CI status.
+
+Do not publish a single overall “GENESIS completion %”: the engine, product episodes, governance and runtime providers have different denominators and acceptance criteria.
+
+### 7. Prioritized follow-up
+
+**P0 — preserve truth and freeze**
+- Keep all production/release execution blocked while the freeze is active.
+- Ensure all workflow entry points (push, PR, schedule, workflow_dispatch) obey the same pause guard where they could launch production side effects.
+- Correct the stale INIT-GEN-001 PR #242 status through the registry's append-only process.
+
+**P1 — engineering reliability**
+- Inspect distributed leases, fencing, shared-store concurrency, crash recovery and duplicate worker execution with adversarial tests.
+- Integrate the existing real media provider adapters only behind explicit capabilities and non-production fixtures while frozen.
+- Add independent visual/audio quality evaluation; structural ffprobe checks are not artistic QA.
+- Test the complete creative path with fixed inputs: hypothesis set → concept comparison → gates → concept package → approval record → story spine → event graph. Separate human screenplay approval from concept approval.
+- Add negative tests for missing evidence, stale hashes, replay, duplicated approval, conflicting provenance and pause bypass.
+
+**P1 — repository hygiene**
+- Generate README passport data from the Git tree/metadata.
+- Consolidate CODEOWNERS after confirming actual ownership.
+- Pin remaining third-party Actions by SHA.
+- Add CONTRIBUTING / CODE_OF_CONDUCT / templates if external collaboration is intended.
+- Document test discovery, supported Python and reproducible local CI commands.
+
+**P2 — storage and maintainability**
+- Decide LFS/object storage only after classifying the 17 large media files.
+- Map imports, process catalog dependencies and test-to-workflow gates before moving directories or introducing package structure.
+- Preserve stdlib-only runtime and immutable historical evidence unless a measured requirement justifies change.
+
+### 8. Change boundary
+
+This section is an append-only audit record. It does not modify `main`, source modules, production content, episode assets, pipeline gate statuses, human sign-offs, releases, or the freeze. Recommendations are proposals until reviewed and accepted through the repository's normal branch/PR protections.
+
+### 9. External benchmark references
+
+- GitHub repository best practices: https://docs.github.com/en/repositories/creating-and-managing-repositories/best-practices-for-repositories
+- Standardizing pull requests, code owners, protected branches and rulesets: https://docs.github.com/en/pull-requests/reference/managing-and-standardizing-pull-requests
+- CODEOWNERS location and review behavior: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+- Repository contributor guidelines: https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/setting-guidelines-for-repository-contributors
