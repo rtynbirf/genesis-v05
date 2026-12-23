@@ -13,6 +13,9 @@ processes that share one storage root:
 - Exactly-once completion: only the live lease owner can complete a task;
   stale or foreign completions are rejected and journalled.
 - Failures are bounded: requeue up to max_attempts, then FAILED.
+- Replacement recovery (v0.11): a finally-FAILED implementation is SUPERSEDED and
+  a replacement process row (spawned_by provenance) takes over its output contract —
+  recovery replaces the implementation, it does not blind-retry the same call.
 - Content-addressed JSON artifacts (same id formula as runtime_v06) and an
   append-only event journal live in the same store.
 - A fail-closed release gate re-verifies record integrity and QA verdicts
@@ -54,6 +57,7 @@ CREATE TABLE IF NOT EXISTS tasks (
   claim_owner  TEXT,
   claim_expires REAL,
   last_error   TEXT,
+  spawned_by   TEXT,
   created_at   REAL NOT NULL,
   updated_at   REAL NOT NULL
 );
@@ -100,6 +104,9 @@ class DistributedStore:
         with closing(_connect(self.db_path)) as conn:
             conn.execute("PRAGMA journal_mode=WAL")
             conn.executescript(_SCHEMA_SQL)
+            columns = {row[1] for row in conn.execute("PRAGMA table_info(tasks)").fetchall()}
+            if "spawned_by" not in columns:
+                conn.execute("ALTER TABLE tasks ADD COLUMN spawned_by TEXT")
             created = conn.execute(
                 "SELECT COUNT(*) FROM events WHERE event='STORE_CREATED'"
             ).fetchone()[0]
@@ -295,7 +302,7 @@ class DistributedStore:
                 ).fetchall()
                 for (pid, cap, req_json, prod_json, status,
                      lease_owner, claim_expires) in rows:
-                    if status in {"DONE", "FAILED"}:
+                    if status in {"DONE", "FAILED", "SUPERSEDED"}:
                         continue
                     if status == "RUNNING":
                         if claim_expires is not None and float(claim_expires) >= now:
@@ -475,6 +482,126 @@ class DistributedStore:
                 raise
         return updated == 1
 
+    # --------------------------------------------------- replacement recovery
+    def failed_tasks(self) -> list[dict]:
+        """Finally-failed tasks an orchestrator may consider replacing."""
+        with closing(_connect(self.db_path)) as conn:
+            rows = conn.execute(
+                "SELECT process_id, capability, requires, produces, last_error"
+                " FROM tasks WHERE status='FAILED'"
+                " ORDER BY created_at, process_id"
+            ).fetchall()
+        return [
+            {"task_id": pid, "capability": cap, "requires": json.loads(req),
+             "produces": json.loads(prod), "last_error": err}
+            for (pid, cap, req, prod, err) in rows
+        ]
+
+    def spawn_replacement(self, task_id: str, process: dict,
+                          *, spawned_by: str) -> dict:
+        """Replace a finally-FAILED task with a new process row (v0.11).
+
+        Recovery is replacement, not blind retry: the failed implementation is
+        marked SUPERSEDED and a new task carries on its output contract, with
+        spawned_by provenance in the row and in the event journal. Fail-closed
+        validations (each refusal is an explicit outcome, nothing overwritten):
+        - only a FAILED task can be replaced;
+        - the replacement must COVER every output of the failed task (otherwise
+          downstream dependencies could never resolve);
+        - every replacement requirement must be producible inside the current
+          run (published already, or produced by a task that is not dead);
+        - the replacement process_id must be new (no silent re-execution of the
+          same implementation).
+        """
+        if not isinstance(spawned_by, str) or not spawned_by.strip():
+            raise ValueError("spawned_by must be a non-empty string")
+        if not isinstance(process, dict):
+            return {"accepted": False, "reason": "process must be an object"}
+        for field in ("process_id", "capability", "requires", "produces"):
+            if not isinstance(process.get(field), (str, list)) or (
+                    field in ("capability", "process_id")
+                    and not str(process.get(field)).strip()):
+                return {"accepted": False,
+                        "reason": f"process field missing or empty: {field}"}
+        pid = str(process["process_id"])
+        capability = str(process["capability"])
+        requires = [str(x) for x in process["requires"]]
+        produces = [str(x) for x in process["produces"]]
+        resources = [str(x) for x in process.get("resources", ())]
+        acceptance = process.get("acceptance", {})
+        if not isinstance(acceptance, dict):
+            return {"accepted": False, "reason": "acceptance must be an object"}
+        now = time()
+        with closing(_connect(self.db_path)) as conn:
+            conn.execute("BEGIN IMMEDIATE")
+            try:
+                failed = conn.execute(
+                    "SELECT status, produces, max_attempts FROM tasks"
+                    " WHERE process_id=?", (task_id,)
+                ).fetchone()
+                if failed is None:
+                    conn.rollback()
+                    return {"accepted": False,
+                            "reason": f"unknown task: {task_id}"}
+                status, failed_produces_json, failed_max_attempts = failed
+                if status != "FAILED":
+                    conn.rollback()
+                    return {"accepted": False,
+                            "reason": "replacement applies to FAILED tasks only,"
+                                      f" got {status}"}
+                failed_produces = set(json.loads(failed_produces_json))
+                uncovered = sorted(failed_produces - set(produces))
+                if uncovered:
+                    conn.rollback()
+                    return {"accepted": False,
+                            "reason": "replacement must cover failed outputs: "
+                                      f"{uncovered}"}
+                if conn.execute(
+                    "SELECT 1 FROM tasks WHERE process_id=?", (pid,)
+                ).fetchone():
+                    conn.rollback()
+                    return {"accepted": False,
+                            "reason": f"process already enqueued: {pid}"}
+                producible = set(conn.execute(
+                    "SELECT name FROM latest").fetchall())
+                for (prod_json,) in conn.execute(
+                    "SELECT produces FROM tasks"
+                    " WHERE status NOT IN ('FAILED','SUPERSEDED')"
+                ).fetchall():
+                    producible |= set(json.loads(prod_json))
+                unmet = sorted(name for name in requires
+                               if name not in producible)
+                if unmet:
+                    conn.rollback()
+                    return {"accepted": False,
+                            "reason": f"unsatisfiable requirements: {unmet}"}
+                conn.execute(
+                    "INSERT INTO tasks(process_id, capability, requires, produces,"
+                    " resources, acceptance, status, attempt, max_attempts,"
+                    " claim_owner, claim_expires, last_error, spawned_by,"
+                    " created_at, updated_at)"
+                    " VALUES (?,?,?,?,?,?,'QUEUED',0,?,NULL,NULL,NULL,?,?,?)",
+                    (pid, capability, canonical(requires), canonical(produces),
+                     canonical(resources), canonical(acceptance),
+                     int(failed_max_attempts), task_id, now, now),
+                )
+                conn.execute(
+                    "UPDATE tasks SET status='SUPERSEDED', claim_owner=NULL,"
+                    " claim_expires=NULL, updated_at=? WHERE process_id=?",
+                    (now, task_id),
+                )
+                self._event(conn, "REPLACEMENT_SPAWNED", task_id=pid,
+                            spawned_by=task_id, authority=spawned_by,
+                            capability=capability)
+                self._event(conn, "TASK_SUPERSEDED", task_id=task_id,
+                            replacement=pid, authority=spawned_by)
+                conn.commit()
+            except Exception:
+                conn.rollback()
+                raise
+        return {"accepted": True, "task_id": pid, "spawned_by": task_id,
+                "authority": spawned_by}
+
     # ------------------------------------------------------------- run state
     def run_state(self) -> dict:
         now = time()
@@ -484,7 +611,8 @@ class DistributedStore:
                 " FROM tasks ORDER BY created_at, process_id"
             ).fetchall()
             latest = dict(conn.execute("SELECT name, artifact_id FROM latest"))
-        counts = {"DONE": 0, "FAILED": 0, "QUEUED": 0, "RUNNING": 0}
+        counts = {"DONE": 0, "FAILED": 0, "QUEUED": 0, "RUNNING": 0,
+                  "SUPERSEDED": 0}
         stale_running, runnable, errors = [], [], {}
         for (pid, status, req_json, claim_expires, last_error) in rows:
             counts[status] = counts.get(status, 0) + 1
@@ -501,12 +629,11 @@ class DistributedStore:
         active_running = counts["RUNNING"] - len(stale_running)
         nothing_executable = (not active_running and not stale_running
                               and not runnable)
+        resolved = counts["DONE"] + counts["SUPERSEDED"]
         if total == 0:
             final, terminal = "EMPTY", True
-        elif counts["DONE"] == total:
-            final, terminal = "ACCEPTED", True
-        elif counts["DONE"] + counts["FAILED"] == total:
-            final, terminal = "FAILED", True
+        elif resolved + counts["FAILED"] == total:
+            final, terminal = ("ACCEPTED" if counts["FAILED"] == 0 else "FAILED"), True
         elif counts["FAILED"] and nothing_executable:
             # A terminal failure blocks its dependents: the run failed.
             final, terminal = "FAILED", True
@@ -522,6 +649,7 @@ class DistributedStore:
             "total": total,
             "done": counts["DONE"], "failed": counts["FAILED"],
             "queued": counts["QUEUED"], "running": counts["RUNNING"],
+            "superseded": counts["SUPERSEDED"],
             "stale_running": stale_running,
             "runnable_now": runnable,
             "errors": errors,
