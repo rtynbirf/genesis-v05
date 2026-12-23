@@ -47,3 +47,15 @@ Produce an evidence-bounded review of GENESIS implementation, production readine
 
 ## Next action
 Inspect and follow the append-only procedures for the account initiative registry and H-PE11-PHOENIX journal; record the corrected PR #242 state and this audit's exact evidence, then return to GENESIS for the next highest-value bounded technical inspection.
+
+## Evidence update · 2026-12-23 20:25+03
+- Current main SHA checked: bec4039c83e6db54bf4708cfebc3404a9313abeb.
+- Recursive tree is complete (1,081 entries; not truncated), 11 workflows.
+- README/LICENSE/SECURITY/root CODEOWNERS/.github/CODEOWNERS exist; CONTRIBUTING.md and CODE_OF_CONDUCT.md absent.
+- Active main ruleset requires PR + 1 approval + strict agent-pr-gate; code-owner approval is not required; RepositoryRole bypass actor is configured with always bypass. A second active ruleset blocks deletion/non-fast-forward; tag ruleset protects v*.
+- Classic branch-protection read returned 403 due integration permissions; ruleset data is available, so branch protection is not described as absent.
+- GEN-PROD-070 module and test exist on main; registry lacks numeric record 070; workflow validates 001–069 and pointer 069→070 only.
+- production-cycle-212.yml uses mutable checkout@v4/setup-python@v5 and has no explicit permissions block. No .gitattributes or pyproject.toml; 17 tracked media blobs >5 MiB.
+- 5 domain workflows use path filters; keep scoped filters only if the global always-on PR gate independently covers shared invariants. Agent gate has an always-on selftest job and a second conditional agent-pr-gate job; verify required-check semantics for ordinary and draft PRs.
+- Findings appended to WORK_REPORT.md in this branch. No tests were run from the GitHub API inspection; do not claim GEN-PROD-070 runtime PASS.
+- All production freeze boundaries and .github/** restrictions remain respected.
