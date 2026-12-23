@@ -333,3 +333,17 @@ This section is an append-only audit record. It does not modify `main`, source m
 - Standardizing pull requests, code owners, protected branches and rulesets: https://docs.github.com/en/pull-requests/reference/managing-and-standardizing-pull-requests
 - CODEOWNERS location and review behavior: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
 - Repository contributor guidelines: https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/setting-guidelines-for-repository-contributors
+
+
+### 10. Дополнительная находка cycle-212 registry
+
+Повторная сверка `ALGORITHM_REGISTRY.json`, дерева и `production-cycle-212.yml` выявила конкретный разрыв контракта:
+
+- В дереве существуют `item_070_story_structure.py` и `test_item_070_story_structure.py`.
+- В `ALGORITHM_REGISTRY.json` числовые записи заканчиваются на **69**; отдельной записи `70` нет.
+- Запись 69 указывает `next_item: 70`, однако workflow проверяет полноту только диапазона **1..69**, а затем проверяет, что 69 указывает на 70. Он не проверяет наличие/контракт самого 70 и его теста.
+- Следствие: registry integrity gate может быть зелёным при незарегистрированном consumer GEN-PROD-070. Это подтверждённый пробел полноты реестра, а не утверждение, что модуль 070 не существует.
+
+Рекомендуемое исправление отдельным PR после проверки полного исходного каталога: добавить запись GEN-PROD-070 с точными module/entrypoint/specification/tests/example/evidence_manifest/dependencies/status; расширить workflow так, чтобы проверялось наличие 001..070, связь 069→070 и существование каждого объявленного module/spec/test/example/evidence файла. Статус `IMPLEMENTED_TESTS_PENDING` у 061..069 следует отдельно определить: тестовые файлы существуют и workflow запускает `unittest discover`, но семантика этого статуса не должна угадываться и автоматически заменяться на PASS.
+
+**Scope correction:** это выявлено статической сверкой; workflow `production-cycle-212` на точном SHA `bec4039c83e6db54bf4708cfebc3404a9313abeb` отдельно не наблюдался. Не заявлять, что текущий main прошёл этот registry gate на данном SHA.
