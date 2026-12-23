@@ -431,3 +431,51 @@ This section is an append-only audit record. It does not modify `main`, source m
 - STATIC FINDING: missing registry record 070; action pinning/permissions gap in production-cycle-212; ruleset lacks required code-owner approval; 17 tracked media blobs >5 MiB.
 - UNKNOWN: actual test execution for item 070 on current main; all security settings; full branch protection (403); full workflow threat model; live provider-backed creative/media chain.
 - No overall project completion percentage is asserted. Component percentages require an explicit denominator and repeatable acceptance suite.
+
+
+## 14. Full-cycle coverage, live PR portfolio and product-control findings · 2026-12-23 20:28+03
+
+### Full production cycle — authoritative registry snapshot
+Source: `GENESIS/production/full-cycle-1585/full_cycle_registry_1585.json`, blob SHA `371f18fcd198a5d805d5625e9251b0eef9f35db7`.
+- Registry declares 1,585 source items and 71 production stages plus 25 cross-cutting systems.
+- Actual `item_registry` contains 1,585 entries; all 1,585 currently have status `NOT_STARTED`; ACCEPTED=0, TESTED=0, IMPLEMENTED=0, SPECIFIED=0.
+- Therefore, by the registry's own completion contract (only ACCEPTED counts as done), the full 1,585-item production cycle is 0% accepted / 100% not yet accepted. This is a registry status, not a claim that no code exists: TODO.md and live PRs show implemented subsystems outside or ahead of this master registry. Reconcile implementation evidence into the registry; do not bulk-mark items complete.
+- The registry has 72 distinct stage labels because 71 numbered stages are joined by the cross-cutting bucket; its declared stage_count=71 applies to the sequential production stages. Keep cross-cutting systems separately reported.
+
+### Current implementation portfolio (PR state observed live)
+- PR #283 audit report: OPEN, DRAFT, 2 files, 284 additions, mergeable; latest observed head `aa2d2321cddc0cedb9f4c70a674a4fd8632ffc07`. Workflow run `51394257534`: selftest SUCCESS; separate `agent-pr-gate` job SKIPPED. Do not equate this with a fully passed required gate.
+- PR #282 Intent Envelope v1: OPEN, non-draft, 3 files, +936, mergeable.
+- PR #268 adaptive recovery / fail-closed VERIFY: OPEN, non-draft, 8 files, +749/-34, mergeable.
+- PR #254 fixture media + independent QC: OPEN, non-draft, 14 files, +1,334/-9, currently reported mergeable=false.
+- PR #246 deterministic production DAG dispatcher: OPEN, non-draft, 4 files, +380, mergeable.
+- These PRs represent substantial implementation work but remain unmerged. They must be assessed as separate evidence-bearing increments; no PR existence counts as accepted production capability.
+- Issue #179 requests independent verification of all 1,585 IDs and 71 stages. Issue #160 separately tracks independent verification of the initial 212-item tranche. Both remain OPEN. WP01–WP17 work packages and master integration #178 remain OPEN.
+
+### Confirmed or strongly evidenced product risks
+1. **Artifact lineage collision / stale derivation acceptance (R0):** open issues #276 and #278 describe a concrete identity gap: content identity is currently reused where derivation identity is needed; identical bytes from different producers/parents can collapse into one artifact record, and downstream invalidation may miss a changed derivation if it compares only content IDs. Priority P0/R0. Preserve legacy content IDs; add immutable derivation IDs, atomically capture input revision pairs, and test idempotent same-derivation vs same-bytes/different-derivation.
+2. **Pentad feature-branch contamination:** open issue #60 documents that pentad's write workflow can append shared journal/state to feature branches and push branch commits after checks, invalidating exact-HEAD CI evidence. Decide whether journal is main-only SSOT or branch-local lineage; constrain writes and ensure checks bind to the final exact HEAD. Do not rewrite append-only history.
+3. **Conflicting production gate authority:** open issue #57 records two competing v1.1 TZ documents with different G0/G1 meanings. Establish one canonical document in append-only DECISIONS_LOG, align README/pipeline/validator, add pointer and semantic regression tests. Do not change gate states as part of this fix.
+4. **Child-safety contradiction:** open issue #61 reports a safety card allowing a “short look” at the sunset disk while elsewhere forbidding direct solar viewing. Remove the allowance consistently and require specialist review; no release/sign-off until verified.
+5. **Audio acceptance evidence mismatch:** open issue #62 reports G6 documentation citing pre-limiter input values as final output measurements. Measure the exact final master after limiting, persist integrated LUFS/true peak/LRA/sample rate/channels and bind report to master SHA; require sound-director sign-off.
+6. **Creative system limitations:** TODO/KNOWN_ISSUES state that Creative Discovery v0.10 and NAR-022 exist, but fully independent Witness semantics, universal self-invention/compilation of new executable operations, and a theorem-level Banach guarantee are not complete. Treat those as explicit boundaries, not bugs hidden by marketing language.
+
+### Production pause and authority boundary
+The live `GENESIS/production/apo-chemu/PRODUCTION_PIPELINE.json` declares project-wide `PAUSED` and release authorization `SUSPENDED`. This is a hard boundary: no production/release execution or status/sign-off mutation. Fixture-only engineering, static audit, documentation and tests are permitted where they do not touch protected production outputs.
+
+### Repository hygiene correction
+- README passport reports 343 files / 29 folders / 188 commits / updated 2026-12-16. The current recursive Git tree inventory previously observed 1,081 entries (mixed blobs and trees); this is not directly comparable to “files”, but the passport date is stale and the counts require a deterministic generator with explicit blob/tree semantics.
+- Root README documents many manual test commands and feature claims. Convert them into one canonical test matrix that maps capability → test command → latest exact-SHA workflow evidence → known boundary.
+- AGENTS.md is a strong local contract and explicitly protects `engine_v0_2.py`, Witness semantics, append-only journal and stdlib-only runtime. These are repository-specific constraints and must be preserved during cleanup.
+- The full-cycle contract says each item requires purpose, trigger, applicability, priority, owner/reviewer, typed inputs, dependencies, algorithm, adapters, idempotency, outputs/lineage, QC, failure/recovery, human approval and evidence. Statuses are NOT_STARTED/SPECIFIED/IMPLEMENTED/TESTED/ACCEPTED/HUMAN_APPROVAL_REQUIRED/BLOCKED_WITH_EVIDENCE/NOT_APPLICABLE_WITH_REASON; only ACCEPTED is complete. This is the denominator to use for future progress.
+- `CONTRIBUTING.md` and `CODE_OF_CONDUCT.md` are absent. Decide the external-contribution policy first; add them if outside contributions are accepted, with an enforceable conduct process rather than boilerplate.
+
+### CI evidence
+- Main commit `bec4039c83e6db54bf4708cfebc3404a9313abeb`: `genesis-v05-watch` run `51388445997` SUCCESS.
+- Same main SHA: `pentad` run `51370414455` SUCCESS; separate `genesis-v05-watch` run `51370414377` SUCCESS.
+- PR #283 head: selftest SUCCESS, agent-pr-gate SKIPPED (run `51394257534`). Treat the latter as not yet a demonstrated pass of the required check.
+- No local test execution was performed by this API audit. The successful Actions runs are commit-specific evidence only.
+
+### Progress measurement policy
+Use two independent dashboards:
+A. **Full-cycle production coverage:** denominator = 1,585 registry items; numerator = ACCEPTED only. Current snapshot: 0/1,585 = 0% accepted.
+B. **Engineering capability coverage:** denominator = explicitly enumerated capability contracts (runtime, DAG, intent envelope, creative discovery, story structure, media adapters, independent QC, release, distributed execution, security, etc.); numerator = capabilities with implementation + positive/negative tests + exact-SHA CI + independent acceptance. Do not calculate B until the capability inventory and evidence links are reconciled. A single overall GENESIS percentage is therefore UNKNOWN, not 0%.
