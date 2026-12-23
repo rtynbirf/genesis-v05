@@ -1,0 +1,310 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Tests for GENESIS Intent Envelope v1: durable dispatch, dedupe and crash-window recovery.
+
+The integration test reproduces the real crash window: a child process makes
+DISPATCH_INTENT durable and is then hard-killed (os._exit) BEFORE recording
+STARTED.  Recovery must report UNKNOWN_WINDOW and must not allow re-dispatch
+without independent NOT_EXECUTED evidence.
+"""
+from __future__ import annotations
+
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+import intent_envelope_v01 as ie
+
+_ROOT = Path(ie.__file__).resolve().parent
+
+
+def base_payload():
+    ac = ie._load_asset_contract()
+    return ac.make_asset(
+        asset_id="A-1", asset_type="story", intent_ref="INTENT-001",
+        producer={"name": "worker-x", "version": "1.2"},
+        content={"beats": ["setup", "turn", "resolution"]},
+        inputs=["charter"], dependencies=["charter"],
+        creative_requirements=["tone: warm"],
+        evidence=[{"evidence_id": "E-1", "kind": "file", "sha256": "a" * 64, "reference": "story.json"}],
+    )
+
+
+_CHILD_SCRIPT = """
+import json, os, sys
+sys.path.insert(0, sys.argv[3])
+import intent_envelope_v01 as env
+payload = json.loads(sys.argv[2])
+e = env.make_envelope(payload, executor={"pid": str(os.getpid()), "worker": "child-worker", "host": "test-host"})
+res = env.dispatch_durable(sys.argv[1], e)
+assert res["action"] == "DISPATCHED", res
+# hard death inside the crash window: DISPATCH_INTENT is durable, STARTED is not
+os._exit(137)
+"""
+
+
+class EnvelopeUnitTests(unittest.TestCase):
+    def setUp(self):
+        self.payload = base_payload()
+
+    def test_valid_envelope_passes(self):
+        e = ie.make_envelope(self.payload)
+        self.assertEqual(e["schema_version"], "1.0")
+        self.assertEqual(e["dispatch"]["status"], "DISPATCH_INTENT")
+        self.assertEqual(len(e["idempotency_key"]), 64)
+        self.assertTrue(e["envelope_id"].startswith("ENV-"))
+
+    def test_idempotency_key_stable_across_envelopes(self):
+        self.assertEqual(
+            ie.make_envelope(self.payload)["idempotency_key"],
+            ie.make_envelope(self.payload)["idempotency_key"],
+        )
+
+    def test_idempotency_key_sensitive_to_params_and_inputs(self):
+        p2 = json.loads(json.dumps(self.payload))
+        p2["producer"]["params"] = {"seed": 7}
+        p2["content_digest"] = ie.compute_digest(p2["content"])
+        self.assertNotEqual(ie.idempotency_key(self.payload), ie.idempotency_key(p2))
+        p3 = json.loads(json.dumps(self.payload))
+        p3["inputs"] = ["charter", "bible"]
+        self.assertNotEqual(ie.idempotency_key(self.payload), ie.idempotency_key(p3))
+
+    def test_tampered_key_rejected(self):
+        e = ie.make_envelope(self.payload)
+        e["idempotency_key"] = "0" * 64
+        with self.assertRaises(ValueError):
+            ie.validate_envelope(e)
+
+    def test_unknown_field_rejected(self):
+        e = ie.make_envelope(self.payload)
+        e["extra_field"] = 1
+        with self.assertRaises(ValueError):
+            ie.validate_envelope(e)
+
+    def test_invalid_payload_rejected(self):
+        bad = dict(self.payload)
+        del bad["content_digest"]
+        with self.assertRaises(ValueError):
+            ie.make_envelope(bad)
+
+    def test_lifecycle_transitions(self):
+        e = ie.make_envelope(self.payload)
+        with self.assertRaises(ValueError):
+            ie.mark_finished(e, "SUCCEEDED")  # DISPATCH_INTENT -> SUCCEEDED forbidden
+        ie.mark_started(e, now_utc="2026-12-23T10:00:00Z", lease_seconds=600)
+        self.assertEqual(e["dispatch"]["status"], "STARTED")
+        self.assertEqual(e["dispatch"]["lease_deadline_utc"], "2026-12-23T10:10:00Z")
+        with self.assertRaises(ValueError):
+            ie.mark_started(e)  # double START forbidden
+        ie.mark_finished(e, "SUCCEEDED", now_utc="2026-12-23T10:05:00Z")
+        self.assertEqual(e["dispatch"]["status"], "SUCCEEDED")
+        with self.assertRaises(ValueError):
+            ie.mark_started(e)  # terminal state
+
+
+class JournalTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.journal = os.path.join(self.tmp.name, "dispatch.jsonl")
+        self.payload = base_payload()
+        self.addCleanup(self.tmp.cleanup)
+
+    def test_append_load_roundtrip(self):
+        e = ie.make_envelope(self.payload)
+        ie.dispatch_durable(self.journal, e)
+        ie.started_durable(self.journal, e)
+        ie.finished_durable(self.journal, e, "SUCCEEDED")
+        events, torn = ie.load_events(self.journal)
+        self.assertFalse(torn)
+        self.assertEqual([ev["event"] for ev in events], ["DISPATCH_INTENT", "STARTED", "FINISHED"])
+        self.assertEqual(events[-1]["outcome"], "SUCCEEDED")
+
+    def test_torn_tail_dropped(self):
+        e = ie.make_envelope(self.payload)
+        ie.dispatch_durable(self.journal, e)
+        with open(self.journal, "ab") as f:  # hard-kill style torn tail, no fsync
+            f.write(b'{"event": "START"')
+        events, torn = ie.load_events(self.journal)
+        self.assertTrue(torn)
+        self.assertEqual(len(events), 1)
+
+    def test_midfile_corruption_is_hard_error(self):
+        ie.dispatch_durable(self.journal, ie.make_envelope(self.payload))
+        raw = Path(self.journal).read_bytes()
+        corrupt = raw + b"not-json-at-all\n" + raw
+        Path(self.journal).write_bytes(corrupt)
+        with self.assertRaises(ValueError):
+            ie.load_events(self.journal)
+
+    def test_dispatch_dedup_no_double_execution(self):
+        e1 = ie.make_envelope(self.payload)
+        e2 = ie.make_envelope(self.payload)  # different envelope_id, same logical operation
+        self.assertEqual(ie.dispatch_durable(self.journal, e1)["action"], "DISPATCHED")
+        res = ie.dispatch_durable(self.journal, e2)
+        self.assertEqual(res["action"], "DEDUP")
+        events, _ = ie.load_events(self.journal)
+        self.assertEqual(len([ev for ev in events if ev["event"] == "DISPATCH_INTENT"]), 1)
+
+    def test_noop_after_success(self):
+        e = ie.make_envelope(self.payload)
+        ie.dispatch_durable(self.journal, e)
+        ie.started_durable(self.journal, e)
+        ie.finished_durable(self.journal, e, "SUCCEEDED")
+        e2 = ie.make_envelope(self.payload, attempt=2)
+        self.assertEqual(ie.dispatch_durable(self.journal, e2)["action"], "NOOP_ALREADY_SUCCEEDED")
+
+    def test_started_requires_durable_intent(self):
+        e = ie.make_envelope(self.payload)
+        with self.assertRaises(ValueError):
+            ie.started_durable(self.journal, e)
+        ie.dispatch_durable(self.journal, e)
+        ie.started_durable(self.journal, e)
+        with self.assertRaises(ValueError):  # double STARTED in journal
+            ie.started_durable(self.journal, e)
+
+    def test_finished_requires_durable_started(self):
+        e = ie.make_envelope(self.payload)
+        ie.dispatch_durable(self.journal, e)
+        with self.assertRaises(ValueError):
+            ie.finished_durable(self.journal, e, "SUCCEEDED")
+
+
+class RecoveryTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.journal = os.path.join(self.tmp.name, "dispatch.jsonl")
+        self.payload = base_payload()
+        self.addCleanup(self.tmp.cleanup)
+
+    def _dispatch_only(self):
+        e = ie.make_envelope(self.payload)
+        ie.dispatch_durable(self.journal, e)
+        return e
+
+    def _dispatch_started(self, lease_seconds=600, start="2026-12-23T10:00:00Z"):
+        e = ie.make_envelope(self.payload)
+        ie.dispatch_durable(self.journal, e)
+        # deterministic clock: lease deadline = start + lease_seconds
+        ie.started_durable(self.journal, e, lease_seconds=lease_seconds, now_utc=start)
+        return e
+
+    def test_crash_before_start_blocks(self):
+        self._dispatch_only()
+        [d] = ie.recover(self.journal, now_utc="2026-12-23T11:00:00Z")
+        self.assertEqual(d["state"], "UNKNOWN_WINDOW")
+        self.assertEqual(d["action"], "BLOCK_REDISPATCH")
+
+    def test_live_lease_blocks_even_with_evidence(self):
+        self._dispatch_started()
+        ev = ie.make_not_executed_evidence(
+            self.payload, evidence_id="EV-1", producer="qa-probe",
+            method="registry_scan", observed="no artifact produced")
+        [d] = ie.recover(self.journal, now_utc="2026-12-23T10:01:00Z", evidence=[ev])
+        self.assertEqual(d["state"], "IN_FLIGHT")
+        self.assertEqual(d["action"], "BLOCK_REDISPATCH")
+
+    def test_expired_lease_is_unknown_window_and_blocks_without_evidence(self):
+        self._dispatch_started()
+        [d] = ie.recover(self.journal, now_utc="2026-12-23T11:00:00Z")
+        self.assertEqual(d["state"], "UNKNOWN_WINDOW")
+        self.assertEqual(d["action"], "BLOCK_REDISPATCH")
+
+    def test_evidence_allows_redispatch_and_marks_unknown_once(self):
+        self._dispatch_started()
+        ev = ie.make_not_executed_evidence(
+            self.payload, evidence_id="EV-1", producer="qa-probe",
+            method="registry_scan", observed="no artifact produced")
+        [d1] = ie.recover(self.journal, now_utc="2026-12-23T11:00:00Z", evidence=[ev])
+        self.assertEqual(d1["action"], "ALLOW_REDISPATCH")
+        events, _ = ie.load_events(self.journal)
+        self.assertEqual(len([x for x in events if x["event"] == "UNKNOWN_MARKED"]), 1)
+        [d2] = ie.recover(self.journal, now_utc="2026-12-23T11:05:00Z", evidence=[ev])
+        self.assertEqual(d2["action"], "ALLOW_REDISPATCH")
+        events, _ = ie.load_events(self.journal)
+        self.assertEqual(len([x for x in events if x["event"] == "UNKNOWN_MARKED"]), 1)
+
+    def test_failed_outcome_allows_redispatch(self):
+        e = ie.make_envelope(self.payload)
+        ie.dispatch_durable(self.journal, e)
+        ie.started_durable(self.journal, e)
+        ie.finished_durable(self.journal, e, "FAILED")
+        [d] = ie.recover(self.journal)
+        self.assertEqual(d["state"], "FAILED")
+        self.assertEqual(d["action"], "ALLOW_REDISPATCH")
+
+    def test_succeeded_is_noop(self):
+        e = ie.make_envelope(self.payload)
+        ie.dispatch_durable(self.journal, e)
+        ie.started_durable(self.journal, e)
+        ie.finished_durable(self.journal, e, "SUCCEEDED")
+        [d] = ie.recover(self.journal)
+        self.assertEqual(d["action"], "NOOP")
+
+    def test_non_independent_evidence_rejected(self):
+        self._dispatch_started()
+        ev = ie.make_not_executed_evidence(
+            self.payload, evidence_id="EV-SELF", producer="qa-probe",
+            method="self_check", observed="trust me")
+        ev["producer"] = "worker-x"  # forged: same as payload producer (constructor refuses this)
+        [d] = ie.recover(self.journal, now_utc="2026-12-23T11:00:00Z", evidence=[ev])
+        self.assertEqual(d["action"], "BLOCK_REDISPATCH")
+
+    def test_tampered_evidence_rejected(self):
+        self._dispatch_started()
+        ev = ie.make_not_executed_evidence(
+            self.payload, evidence_id="EV-1", producer="qa-probe",
+            method="registry_scan", observed="no artifact produced")
+        ev["probe"]["observed"] = "actually the artifact exists"  # digest no longer matches
+        [d] = ie.recover(self.journal, now_utc="2026-12-23T11:00:00Z", evidence=[ev])
+        self.assertEqual(d["action"], "BLOCK_REDISPATCH")
+
+    def test_redispatch_after_evidence_is_allowed_by_dispatch_durable(self):
+        self._dispatch_started()
+        ev = ie.make_not_executed_evidence(
+            self.payload, evidence_id="EV-1", producer="qa-probe",
+            method="registry_scan", observed="no artifact produced")
+        ie.recover(self.journal, now_utc="2026-12-23T11:00:00Z", evidence=[ev])
+        e2 = ie.make_envelope(self.payload, attempt=2)
+        self.assertEqual(ie.dispatch_durable(self.journal, e2)["action"], "DISPATCHED")
+
+
+class CrashWindowIntegrationTest(unittest.TestCase):
+    """Real subprocess: DISPATCH_INTENT durable -> hard kill -> recovery is fail-closed."""
+
+    def test_hard_kill_between_dispatch_and_start(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            journal = os.path.join(tmp, "dispatch.jsonl")
+            payload = base_payload()
+            payload_json = json.dumps(payload, ensure_ascii=False, sort_keys=True)
+            proc = subprocess.run(
+                [sys.executable, "-c", _CHILD_SCRIPT, journal, payload_json, str(_ROOT)],
+                capture_output=True, text=True, timeout=60, cwd=str(_ROOT),
+            )
+            self.assertEqual(proc.returncode, 137, f"child did not die hard: {proc.stderr}")
+            # durability: the DISPATCH_INTENT survived the hard kill
+            events, torn = ie.load_events(journal)
+            self.assertFalse(torn)
+            self.assertEqual([ev["event"] for ev in events], ["DISPATCH_INTENT"])
+            self.assertEqual(events[0]["executor"]["worker"], "child-worker")
+            # recovery: UNKNOWN_WINDOW, blocked, and recovery itself writes nothing
+            [d] = ie.recover(journal, now_utc="2030-01-01T00:00:00Z")
+            self.assertEqual(d["state"], "UNKNOWN_WINDOW")
+            self.assertEqual(d["action"], "BLOCK_REDISPATCH")
+            events_after, _ = ie.load_events(journal)
+            self.assertEqual(len(events_after), 1, "recovery must be read-only without evidence")
+            # independent NOT_EXECUTED evidence unlocks re-dispatch
+            ev = ie.make_not_executed_evidence(
+                payload, evidence_id="EV-PROBE", producer="qa-probe",
+                method="registry_scan", observed="no artifact for INTENT-001")
+            [d2] = ie.recover(journal, now_utc="2030-01-01T00:05:00Z", evidence=[ev])
+            self.assertEqual(d2["action"], "ALLOW_REDISPATCH")
+            e2 = ie.make_envelope(payload, attempt=2)
+            self.assertEqual(ie.dispatch_durable(journal, e2)["action"], "DISPATCHED")
+
+
+if __name__ == "__main__":
+    unittest.main()
