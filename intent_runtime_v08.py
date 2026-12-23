@@ -13,6 +13,12 @@ re-apply on every revision. The loop is bounded by max_replans; when no viable
 alternative implementation remains, the run stays FAILED/BLOCKED — nothing is
 promoted on the strength of absence.
 
+Independent checks (additive, GENESIS v0.11): the caller may attach witness
+checkers that re-read the FINAL artifact evidence after the run is accepted.
+A check verdict that is not PASS (including an exception or an unreadable
+verdict) REJECTS the envelope — the creator of a result is never the only
+judge of its quality.
+
 A run is successful only when the runtime accepts a complete revision and every
 requested output has a content-addressed artifact record in the registry.
 """
@@ -20,12 +26,19 @@ from __future__ import annotations
 
 from dataclasses import replace
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable, Sequence
 
 from planner_v06 import DAGPlanner, IntentSpec, ProcessCatalog
 from runtime_v06 import ArtifactRegistry, ExecutionEngine, WorkerRegistry
 
 SCHEMA = "GENESIS-INTENT-RUN-0.11"
+
+
+def _check_name(check: Callable[[dict], dict], index: int) -> str:
+    name = getattr(check, "check_name", None)
+    if name:
+        return str(name)
+    return getattr(check, "__name__", type(check).__name__)
 
 
 def execute_intent(
@@ -39,6 +52,7 @@ def execute_intent(
     approval_evidence: set[str] | None = None,
     max_retries: int = 1,
     max_replans: int = 1,
+    independent_checks: Sequence[Callable[[dict], dict]] | None = None,
 ) -> dict:
     """Compile and execute an intent; return a reproducible evidence envelope.
 
@@ -142,6 +156,34 @@ def execute_intent(
     accepted = run.get("status") == "ACCEPTED" and not missing
     status = "ACCEPTED" if accepted else run.get("status", "UNKNOWN")
     blockers = []
+    check_failures: list[dict] = []
+    if accepted and independent_checks:
+        evidence = {
+            "run_id": run.get("run_id"),
+            "intent_id": spec.intent_id,
+            "final_artifacts": final_artifacts,
+        }
+        for index, check in enumerate(independent_checks):
+            try:
+                verdict = check(dict(evidence))
+            except Exception as exc:  # noqa: BLE001 — a broken witness is a failed witness
+                check_failures.append({
+                    "check": _check_name(check, index),
+                    "error": f"{type(exc).__name__}: {exc}",
+                })
+                continue
+            if not isinstance(verdict, dict) or verdict.get("status") != "PASS":
+                check_failures.append({
+                    "check": _check_name(check, index),
+                    "verdict": verdict,
+                })
+        if check_failures:
+            accepted = False
+            status = "REJECTED"
+            blockers.append({
+                "kind": "independent_check_failed",
+                "failures": check_failures,
+            })
     if missing:
         blockers.append({"kind": "missing_final_artifacts", "outputs": missing})
     if run.get("missing_approvals"):
