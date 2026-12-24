@@ -36,9 +36,9 @@ from typing import Callable
 from engine_v0_2 import canonical, digest
 from runtime_v06 import ExecutionEngine, WorkerRegistry
 
-STORE_SCHEMA = "GENESIS-DISTRIBUTED-STORE-1"
-RUN_SCHEMA = "GENESIS-RUNTIME-RUN-0.9"
-RELEASE_SCHEMA = "GENESIS-RELEASE-MANIFEST-1"
+STORE_SCHEMA = "GENESIS-DISTRIBUTED-STORE-2"
+RUN_SCHEMA = "GENESIS-RUNTIME-RUN-0.9.1"
+RELEASE_SCHEMA = "GENESIS-RELEASE-MANIFEST-2"
 DERIVATION_SCHEMA = "GENESIS-DERIVATION-1"
 EXECUTION_DESCRIPTOR_SCHEMA = "GENESIS-EXECUTION-DESCRIPTOR-1"
 INVALIDATION_SCHEMA = "GENESIS-DERIVATION-INVALIDATION-1"
@@ -154,6 +154,34 @@ class DistributedStore:
                     (time(), "STORE_CREATED",
                      canonical({"schema": STORE_SCHEMA, "root": str(self.root)})),
                 )
+            else:
+                created_fields = conn.execute(
+                    "SELECT fields FROM events WHERE event='STORE_CREATED' ORDER BY seq LIMIT 1"
+                ).fetchone()
+                initial_schema = (
+                    json.loads(created_fields[0]).get("schema", "UNKNOWN_LEGACY_SCHEMA")
+                    if created_fields else "UNKNOWN_LEGACY_SCHEMA"
+                )
+                upgrades = [
+                    json.loads(row[0]).get("to_schema")
+                    for row in conn.execute(
+                        "SELECT fields FROM events WHERE event='STORE_SCHEMA_UPGRADED'"
+                    )
+                ]
+                if initial_schema != STORE_SCHEMA and STORE_SCHEMA not in upgrades:
+                    self._event(
+                        conn, "STORE_SCHEMA_UPGRADED",
+                        from_schema=initial_schema,
+                        to_schema=STORE_SCHEMA,
+                        migrations=[
+                            "tasks.claim_inputs",
+                            "tasks.claim_generation",
+                            "tasks.execution_descriptor",
+                            "latest.derivation_id",
+                            "derivations",
+                            "derivation_invalidations",
+                        ],
+                    )
             conn.commit()
 
     @staticmethod
