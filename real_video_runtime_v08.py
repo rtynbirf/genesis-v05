@@ -6,6 +6,11 @@ The existing genesis_pipeline_v07 owns the durable Run Manifest and Final
 Artifact Gate. This module contributes real production render, independent
 final-master QA and package workers; it does not create a second manifest
 format or a parallel runtime.
+
+Fail-closed evidence binding (GENESIS v0.11): a check opens the gate only when
+it carries BOTH a PASS verdict and its measured values. A verdict without a
+measurement is missing evidence — and missing evidence can never become an
+accepted artifact (same principle as the v0.7.2 forged-QA fix).
 """
 from __future__ import annotations
 
@@ -35,7 +40,7 @@ class ProductionRejected(RuntimeError):
 class RealVideoEngineWorker:
     """Execute ART -> ASSEMBLE -> VERIFY; publish only the verified master."""
 
-    VERSION = "real-video-engine-runtime-v08.2"
+    VERSION = "real-video-engine-runtime-v08.3"
 
     def __init__(
         self,
@@ -71,6 +76,17 @@ class RealVideoEngineWorker:
         return resolved
 
     @staticmethod
+    def _measured(value) -> bool:
+        """True only for a real measurement: booleans and unparseable strings are not evidence."""
+        if isinstance(value, bool):
+            return False
+        try:
+            float(value)
+        except (TypeError, ValueError):
+            return False
+        return True
+
+    @staticmethod
     def _verify_pass(report: dict) -> tuple[bool, list[str]]:
         checks = report.get("checks")
         if not isinstance(checks, dict):
@@ -79,6 +95,9 @@ class RealVideoEngineWorker:
         duration = checks.get("duration")
         if not isinstance(duration, dict) or duration.get("ok") is not True:
             failures.append("duration check did not PASS")
+        elif not (RealVideoEngineWorker._measured(duration.get("duration_s"))
+                  and RealVideoEngineWorker._measured(duration.get("target_s"))):
+            failures.append("duration check carries no measured evidence")
         frames = checks.get("frames")
         if not isinstance(frames, dict):
             failures.append("frame QC evidence is missing")
@@ -89,11 +108,18 @@ class RealVideoEngineWorker:
                 failures.append("blank-frame check did not PASS")
             if frames.get("ok_flash") is not True:
                 failures.append("luma/flash check did not PASS")
+            if not RealVideoEngineWorker._measured(frames.get("blank_pct")):
+                failures.append("blank-frame check carries no measured evidence")
+            sampled = frames.get("sampled")
+            if not isinstance(sampled, int) or isinstance(sampled, bool) or sampled < 1:
+                failures.append("frame QC sampled no frames")
         if checks.get("audio_stream") is not True:
             failures.append("audio stream check did not PASS")
         loudness = checks.get("loudness")
         if not isinstance(loudness, dict) or loudness.get("ok") is not True:
             failures.append("loudness check did not PASS")
+        elif not RealVideoEngineWorker._measured(loudness.get("input_i")):
+            failures.append("loudness check carries no measured evidence")
         if report.get("status") != "PASS":
             failures.append("engine verdict is not PASS")
         return not failures, failures
