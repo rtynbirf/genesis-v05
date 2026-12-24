@@ -20,19 +20,23 @@ idempotency key, executor lease, durable journal events and the recovery
 decision matrix.
 
 Journal is an append-only JSONL file.  Every append is a single write() call
-followed by fsync of the file and of the directory entry.  A torn tail line
-(possible after a hard kill) is discarded on load; a corrupt middle line is a
-hard error.  Recovery reads the journal and returns decisions — it never
-executes, retries or writes anything by itself.
+followed by fsync of the file and of the directory entry.  Cross-process locks
+serialize every read/modify/write lifecycle transition, including dedupe,
+STARTED, FINISHED and recovery evidence recording.  A torn tail line (possible
+after a hard kill) is discarded on load; a corrupt middle line is a hard error.
+Recovery never executes or retries work; it only evaluates and records its
+fail-closed recovery decision in this journal.
 
 This module has no external dependencies.
 """
 from __future__ import annotations
 
+import fcntl
 import importlib.util
 import json
 import os
 import sys
+from functools import wraps
 import uuid
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -341,6 +345,23 @@ def mark_finished(envelope: dict, outcome: str, *, now_utc: str | None = None) -
 # Durable append-only journal
 # --------------------------------------------------------------------------
 
+def _journal_locked(function):
+    """Serialize journal read/modify/write transitions across processes."""
+    @wraps(function)
+    def wrapped(journal_path, *args, **kwargs):
+        path = Path(journal_path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        lock_path = path.with_name(path.name + ".lock")
+        fd = os.open(lock_path, os.O_CREAT | os.O_RDWR, 0o600)
+        try:
+            fcntl.flock(fd, fcntl.LOCK_EX)
+            return function(journal_path, *args, **kwargs)
+        finally:
+            fcntl.flock(fd, fcntl.LOCK_UN)
+            os.close(fd)
+    return wrapped
+
+
 def append_event(journal_path: str | Path, event: dict) -> None:
     """Single durable append: one write() call, fsync of file and directory."""
     if not isinstance(event, dict) or event.get("event") not in JOURNAL_EVENT_NAMES:
@@ -421,6 +442,7 @@ def _envelope_state_from_events(events: list, envelope_id: str) -> str | None:
     return state
 
 
+@_journal_locked
 def dispatch_durable(journal_path: str | Path, envelope: dict) -> dict:
     """Durably record the intent to dispatch (BEFORE spawning any executor).
 
@@ -455,6 +477,7 @@ def dispatch_durable(journal_path: str | Path, envelope: dict) -> dict:
     return {"action": "DISPATCHED", "idempotency_key": key, "envelope_id": envelope["envelope_id"]}
 
 
+@_journal_locked
 def started_durable(journal_path: str | Path, envelope: dict, *, lease_seconds: int = DEFAULT_LEASE_SECONDS,
                     now_utc: str | None = None) -> None:
     """Durably record STARTED (executor claimed the work; lease deadline set)."""
@@ -475,6 +498,7 @@ def started_durable(journal_path: str | Path, envelope: dict, *, lease_seconds: 
     })
 
 
+@_journal_locked
 def finished_durable(journal_path: str | Path, envelope: dict, outcome: str) -> None:
     """Durably record terminal outcome SUCCEEDED / FAILED."""
     if outcome not in {"SUCCEEDED", "FAILED"}:
@@ -498,6 +522,7 @@ def finished_durable(journal_path: str | Path, envelope: dict, outcome: str) -> 
 # Recovery: read-only replay + decision matrix (never executes anything)
 # --------------------------------------------------------------------------
 
+@_journal_locked
 def recover(
     journal_path: str | Path,
     *,
