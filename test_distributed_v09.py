@@ -232,6 +232,150 @@ class DistributedQueueLeaseTests(unittest.TestCase):
             self.assertFalse(store.heartbeat("missing-task", "w1", 30))
 
 
+class ReplacementRecoveryTests(unittest.TestCase):
+    """v0.11 — recovery is replacement: a finally-FAILED implementation is
+    SUPERSEDED and a different implementation carries on the contract."""
+
+    QA_RULE = {"qa_report": {"field_equals": {"status": "PASS"}}}
+
+    def _system(self):
+        """render -> (qa-bad | qa-good) -> package; planner picks qa-bad (cheaper)."""
+        nodes = [
+            ProcessSpec("render", (), ("master_video",), "test.render"),
+            ProcessSpec("qa-bad", ("master_video",), ("qa_report",),
+                        "test.qa.bad", cost=1.0),
+            ProcessSpec("qa-good", ("master_video",), ("qa_report",),
+                        "test.qa.good", cost=2.0),
+            ProcessSpec("package", ("master_video", "qa_report"),
+                        ("final_movie",), "test.package"),
+        ]
+        plan = plan_for(nodes, ("final_movie",), "replacement",
+                        acceptance=self.QA_RULE)
+        catalog = ProcessCatalog()
+        for node in nodes:
+            catalog.upsert(node, "replacement fixture")
+        registry = WorkerRegistry()
+        registry.register("test.render",
+                          lambda _: {"master_video": {"sha": "v1"}},
+                          version="render-1")
+        registry.register("test.qa.bad",
+                          lambda _: (_ for _ in ()).throw(RuntimeError("bad QA down")),
+                          version="qa-bad-1")
+        registry.register("test.qa.good",
+                          lambda _: {"qa_report": {"status": "PASS"}},
+                          version="qa-good-1")
+        registry.register("test.package",
+                          lambda v: {"final_movie": {"video": v["master_video"],
+                                                     "qa": v["qa_report"]}},
+                          version="package-1")
+        return plan, catalog, registry
+
+    def test_failed_implementation_is_replaced_and_run_completes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            plan, catalog, registry = self._system()
+            store = DistributedStore(tmp)
+            store.enqueue_plan(plan, max_attempts=2)
+            worker = DistributedWorker("w1", store, registry)
+            state = worker.run_until_terminal(timeout=60)
+            self.assertEqual(state["final"], "FAILED", state)
+            failed = store.failed_tasks()
+            self.assertEqual([t["task_id"] for t in failed], ["qa-bad"])
+
+            replacement = {
+                "process_id": "qa-good", "capability": "test.qa.good",
+                "requires": ["master_video"], "produces": ["qa_report"],
+                "resources": [], "acceptance": self.QA_RULE,
+            }
+            result = store.spawn_replacement("qa-bad", replacement,
+                                             spawned_by="orchestrator-1")
+            self.assertEqual(result, {"accepted": True, "task_id": "qa-good",
+                                      "spawned_by": "qa-bad",
+                                      "authority": "orchestrator-1"})
+
+            state = worker.run_until_terminal(timeout=60)
+            self.assertEqual(state["final"], "ACCEPTED", state)
+            self.assertEqual(state["superseded"], 1)
+            self.assertEqual(state["done"], 3)
+            self.assertEqual(store.get_value("qa_report")["producer"], "qa-good")
+            self.assertEqual(store.get_value("qa_report")["value"]["status"], "PASS")
+            spawned = events_of(store, "REPLACEMENT_SPAWNED")
+            self.assertEqual(len(spawned), 1)
+            self.assertEqual(spawned[0]["fields"]["spawned_by"], "qa-bad")
+            self.assertEqual(len(events_of(store, "TASK_SUPERSEDED")), 1)
+            manifest = store.build_release_manifest("replacement", ["final_movie"])
+            self.assertEqual(manifest["status"], "RELEASED", manifest)
+
+    def test_replacement_validations_fail_closed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            plan, catalog, registry = self._system()
+            store = DistributedStore(tmp)
+            store.enqueue_plan(plan, max_attempts=1)
+            worker = DistributedWorker("w1", store, registry)
+            state = worker.run_until_terminal(timeout=60)
+            self.assertEqual(state["final"], "FAILED", state)
+
+            # Refusal 1: replacement does not cover the failed outputs.
+            narrow = {"process_id": "qa-alt", "capability": "test.qa.good",
+                      "requires": ["master_video"], "produces": ["other"],
+                      "resources": [], "acceptance": {}}
+            result = store.spawn_replacement("qa-bad", narrow,
+                                             spawned_by="orchestrator-1")
+            self.assertFalse(result["accepted"])
+            self.assertIn("must cover failed outputs", result["reason"])
+
+            # Refusal 2: unresolvable requirement inside the current run.
+            ghost = {"process_id": "qa-alt", "capability": "test.qa.good",
+                     "requires": ["ghost"], "produces": ["qa_report"],
+                     "resources": [], "acceptance": {}}
+            result = store.spawn_replacement("qa-bad", ghost,
+                                             spawned_by="orchestrator-1")
+            self.assertFalse(result["accepted"])
+            self.assertIn("unsatisfiable", result["reason"])
+
+            # Refusal 3: replacing a DONE task is not replacement.
+            done = {"process_id": "qa-alt", "capability": "test.qa.good",
+                    "requires": ["master_video"], "produces": ["qa_report"],
+                    "resources": [], "acceptance": {}}
+            result = store.spawn_replacement("render", done,
+                                             spawned_by="orchestrator-1")
+            self.assertFalse(result["accepted"])
+            self.assertIn("FAILED tasks only", result["reason"])
+
+            # Refusal 4: silent re-execution of an existing implementation.
+            dup = {"process_id": "package", "capability": "test.package",
+                   "requires": ["master_video"], "produces": ["qa_report"],
+                   "resources": [], "acceptance": {}}
+            result = store.spawn_replacement("qa-bad", dup,
+                                             spawned_by="orchestrator-1")
+            self.assertFalse(result["accepted"])
+            self.assertIn("already enqueued", result["reason"])
+
+            # Nothing changed: the run is still honestly FAILED.
+            state = store.run_state()
+            self.assertEqual(state["final"], "FAILED")
+            self.assertEqual(state["superseded"], 0)
+            self.assertEqual(store.failed_tasks()[0]["task_id"], "qa-bad")
+
+    def test_superseded_tasks_are_never_claimed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            plan, catalog, registry = self._system()
+            store = DistributedStore(tmp)
+            store.enqueue_plan(plan, max_attempts=1)
+            worker = DistributedWorker("w1", store, registry)
+            worker.run_until_terminal(timeout=60)
+            replacement = {"process_id": "qa-good", "capability": "test.qa.good",
+                           "requires": ["master_video"], "produces": ["qa_report"],
+                           "resources": [], "acceptance": self.QA_RULE}
+            self.assertTrue(store.spawn_replacement(
+                "qa-bad", replacement, spawned_by="orchestrator-1")["accepted"])
+            for _ in range(4):
+                task = store.claim("w2", ttl_seconds=60)
+                if task is None:
+                    break
+                self.assertNotEqual(task["task_id"], "qa-bad")
+                store.abandon(task["task_id"], "w2", reason="drain")
+
+
 @unittest.skipUnless(FFMPEG_AVAILABLE, "ffmpeg is not installed")
 class VisualQAAndMediaPipelineTests(unittest.TestCase):
     def _render(self, tmp: Path, source: str) -> Path:
