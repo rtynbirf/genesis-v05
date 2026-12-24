@@ -124,6 +124,9 @@ def pipeline_is_paused(pipeline_path: Path) -> tuple[bool, str]:
     status = pipeline.get("project_status")
     if status != "ACTIVE":
         return True, f"project_status={status!r}; ACTIVE required"
+    freeze = pipeline.get("operational_freeze")
+    if not isinstance(freeze, dict) or freeze.get("status") != "INACTIVE":
+        return True, "operational_freeze is not explicitly INACTIVE"
     products = pipeline.get("products")
     if not isinstance(products, dict) or not products:
         return True, "products registry missing or empty"
