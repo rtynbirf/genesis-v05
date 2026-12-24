@@ -733,6 +733,11 @@ class DistributedStore:
                 ) != derivation_id or digest(record) != record_sha):
                 failures.append(f"derivation record hash mismatch: {name}/{derivation_id[:12]}")
             witnessed.add((name, artifact_id))
+        for (name, derivation_id, artifact_id, producer, task_id, parents_json,
+             descriptor_json, record_sha, created_at) in derivation_rows:
+            if names is not None and name not in names:
+                continue
+            parents = json.loads(parents_json)
             for parent_name, parent_revision in parents.items():
                 if parent_revision.get("derivation_id") is None:
                     continue  # explicit legacy content-only ancestry
@@ -1175,21 +1180,22 @@ class DistributedStore:
     # ---------------------------------------------------------- release gate
     def build_release_manifest(self, goal_id: str, required_outputs: list[str],
                                *, require_qa_pass: bool = True) -> dict:
-        """Fail-closed gate: verify integrity and QA verdicts before release."""
+        """Fail-closed release gate bound to exact selected content and derivation IDs."""
         failures = list(self.verify_integrity(names=required_outputs))
         outputs, qa = {}, {}
-        latest = self.latest_artifacts()
+        latest = self.latest_revisions()
         for name in required_outputs:
             if name not in latest:
-                failures.append(f"required output not produced: {name}")
+                failures.append(f"required output has no selected valid revision: {name}")
                 continue
             try:
-                record = self.get_value(name)
+                record = self.get_value(name, revision=latest[name])
             except (KeyError, ValueError) as exc:
                 failures.append(f"output unreadable: {name}: {exc}")
                 continue
             outputs[name] = {
                 "artifact_id": record["artifact_id"],
+                "derivation_id": record["derivation_id"],
                 "content_sha256": record["content_sha256"],
             }
             value = record["value"]
@@ -1212,10 +1218,20 @@ class DistributedStore:
         )
         with closing(_connect(self.db_path)) as conn:
             conn.execute("BEGIN IMMEDIATE")
-            self._event(conn, "RELEASE_DECISION", goal_id=goal_id,
-                        release_status=status, failures=failures)
+            self._event(
+                conn, "RELEASE_DECISION", goal_id=goal_id,
+                release_status=status, failures=failures,
+                accepted_revisions={
+                    name: {
+                        "artifact_id": item["artifact_id"],
+                        "derivation_id": item["derivation_id"],
+                    }
+                    for name, item in outputs.items()
+                },
+            )
             conn.commit()
         return manifest
+
 
 
 class DistributedWorker:
