@@ -1115,7 +1115,11 @@ class DistributedStore:
                 "SELECT process_id, status, requires, claim_expires, last_error"
                 " FROM tasks ORDER BY created_at, process_id"
             ).fetchall()
-            latest = dict(conn.execute("SELECT name, artifact_id FROM latest"))
+            latest = {
+                name: artifact_id for name, artifact_id in conn.execute(
+                    "SELECT name, artifact_id FROM latest WHERE derivation_id IS NOT NULL"
+                )
+            }
         counts = {"DONE": 0, "FAILED": 0, "QUEUED": 0, "RUNNING": 0}
         stale_running, runnable, errors = [], [], {}
         for (pid, status, req_json, claim_expires, last_error) in rows:
@@ -1233,24 +1237,55 @@ class DistributedWorker:
         if task is None:
             return None
         task_id, capability = task["task_id"], task["capability"]
+        generation = task["claim_generation"]
         worker = self.registry.get(capability)
         if worker is None:
             self.store.abandon(
-                task_id, self.owner,
+                task_id, self.owner, generation,
                 reason=f"capability not registered locally: {capability}",
             )
             return dict(task, result="ABANDONED")
-        inputs = {}
-        for name in task["requires"]:
-            inputs[name] = self.store.get_value(name)["value"]
+
         try:
+            inputs = {
+                name: self.store.get_value(
+                    name, revision=task["input_revisions"][name]
+                )["value"]
+                for name in task["requires"]
+            }
+            descriptor = {
+                "schema": EXECUTION_DESCRIPTOR_SCHEMA,
+                "runtime": {
+                    "module": "distributed_v09",
+                    "schema": RUN_SCHEMA,
+                    "python_implementation": sys.implementation.name,
+                    "python_version": ".".join(str(part) for part in sys.version_info[:3]),
+                },
+                "worker": {
+                    "capability": capability,
+                    "version": self.registry.version(capability),
+                },
+                "task_contract": {
+                    "process_id": task_id,
+                    "requires": task["requires"],
+                    "produces": task["produces"],
+                    "acceptance": task["acceptance"],
+                },
+                "declared": task["declared_execution_descriptor"],
+            }
             outputs = worker(dict(inputs))
             if not isinstance(outputs, dict):
                 raise TypeError("worker must return a dict of named outputs")
-            accepted = self.store.complete(task_id, self.owner, outputs)
-            return dict(task, result="COMPLETED" if accepted else "LOST_LEASE")
+            accepted = self.store.complete(
+                task_id, self.owner, outputs,
+                claim_generation=generation,
+                claimed_inputs=task["input_revisions"],
+                execution_descriptor=descriptor,
+            )
+            return dict(task, result="COMPLETED" if accepted else "REJECTED")
         except Exception as exc:
-            self.store.fail(task_id, self.owner, f"{type(exc).__name__}: {exc}")
+            self.store.fail(task_id, self.owner, generation,
+                            f"{type(exc).__name__}: {exc}")
             return dict(task, result="FAILED")
 
     def run_until_terminal(self, timeout: float = 120.0) -> dict:
