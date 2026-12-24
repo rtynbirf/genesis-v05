@@ -59,7 +59,18 @@ class OrchestratorFreezeTests(unittest.TestCase):
             path = Path(tmp) / "pipeline.json"
             path.write_text(json.dumps({
                 "project_status": "ACTIVE",
+                "operational_freeze": {"status": "INACTIVE"},
                 "products": {"ep001": {"release_authorization": "SUSPENDED"}},
+            }), encoding="utf-8")
+            self.assertTrue(pipeline_is_paused(path)[0])
+
+    def test_active_project_with_active_operational_freeze_still_blocks(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "pipeline.json"
+            path.write_text(json.dumps({
+                "project_status": "ACTIVE",
+                "operational_freeze": {"status": "ACTIVE"},
+                "products": {"ep001": {"release_authorization": "AUTHORIZED"}},
             }), encoding="utf-8")
             self.assertTrue(pipeline_is_paused(path)[0])
 
@@ -168,6 +179,7 @@ class OrchestratorExecutionTests(unittest.TestCase):
             pipeline_path = root / "pipeline.json"
             pipeline_path.write_text(json.dumps({
                 "project_status": "ACTIVE",
+                "operational_freeze": {"status": "INACTIVE"},
                 "products": {"fixture": {"release_authorization": "AUTHORIZED"}},
             }), encoding="utf-8")
             command = [
