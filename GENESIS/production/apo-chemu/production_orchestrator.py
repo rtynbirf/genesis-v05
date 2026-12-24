@@ -298,6 +298,56 @@ class Dispatcher:
         if changed:
             self.persist()
 
+    def _reconcile_succeeded_nodes(self) -> None:
+        """Re-hash accepted outputs before reuse; invalidate dependants on drift."""
+        changed = False
+        for task_id in self.order:
+            node = self.state["nodes"].get(task_id)
+            if not isinstance(node, dict) or node.get("status") != "SUCCEEDED":
+                continue
+
+            failed_dependencies = [
+                dep for dep in self.tasks[task_id].get("depends_on", [])
+                if self.state["nodes"].get(dep, {}).get("status") != "SUCCEEDED"
+            ]
+            reason = None
+            event_name = "UNKNOWN_DEPENDENCY_RECONCILIATION"
+            if failed_dependencies:
+                reason = "upstream task result is not verified: " + ", ".join(failed_dependencies)
+            else:
+                event_name = "UNKNOWN_ARTIFACT_RECONCILIATION"
+                try:
+                    expected = node.get("artifacts")
+                    observed = self._outputs(self.tasks[task_id])
+                    if not isinstance(expected, list):
+                        reason = "artifact evidence missing or size changed"
+                    else:
+                        expected_by_path = {
+                            item.get("path"): item for item in expected if isinstance(item, dict)
+                        }
+                        observed_by_path = {item["path"]: item for item in observed}
+                        if set(expected_by_path) != set(observed_by_path):
+                            reason = "artifact missing or size changed"
+                        else:
+                            for path, current in observed_by_path.items():
+                                prior = expected_by_path[path]
+                                if prior.get("bytes") != current["bytes"]:
+                                    reason = f"artifact missing or size changed: {path}"
+                                    break
+                                if prior.get("sha256") != current["sha256"]:
+                                    reason = f"artifact hash changed: {path}"
+                                    break
+                except Exception as exc:
+                    reason = f"artifact missing or size changed: {exc}"
+
+            if reason:
+                node.update(status="UNKNOWN", reason=reason)
+                self.event(event_name, task_id, reason=reason)
+                changed = True
+
+        if changed:
+            self.persist()
+
     def run(self) -> RunResult:
         """Serialize controllers and reload state only after acquiring the lock."""
         self.state_path.parent.mkdir(parents=True, exist_ok=True)
@@ -314,6 +364,7 @@ class Dispatcher:
 
     def _run_locked(self) -> RunResult:
         self._recover_interrupted_nodes()
+        self._reconcile_succeeded_nodes()
         for task_id in self.order:
             task = self.tasks[task_id]
             node = self.state["nodes"].setdefault(task_id, {"status": "PENDING", "attempts": 0})
