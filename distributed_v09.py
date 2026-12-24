@@ -1192,20 +1192,26 @@ class DistributedStore:
 
     def fail(self, task_id: str, owner: str, claim_generation: int,
              error: str) -> bool:
-        """Record a failure only for the exact live claim generation."""
+        """Record a bounded failure code only for the exact live claim generation."""
         now = time()
+        error_code = str(error).strip()
+        if not error_code.isidentifier():
+            error_code = "WORKER_FAILURE"
+        error_code = error_code[:120]
         with closing(_connect(self.db_path)) as conn:
             conn.execute("BEGIN IMMEDIATE")
             try:
                 row = conn.execute(
                     "SELECT status, claim_owner, claim_expires, attempt, "
-                    "max_attempts, claim_generation FROM tasks WHERE process_id=?",
+                    "max_attempts, claim_generation, requires, claim_inputs "
+                    "FROM tasks WHERE process_id=?",
                     (task_id,),
                 ).fetchone()
                 if row is None:
                     conn.rollback()
                     return False
-                status, lease_owner, claim_expires, attempt, max_attempts, generation = row
+                (status, lease_owner, claim_expires, attempt, max_attempts,
+                 generation, requires_json, claim_inputs_json) = row
                 if (status != "RUNNING" or lease_owner != owner
                         or claim_expires is None or float(claim_expires) < now
                         or generation != claim_generation):
@@ -1217,6 +1223,46 @@ class DistributedStore:
                     )
                     conn.commit()
                     return False
+
+                claimed_inputs = json.loads(claim_inputs_json) if claim_inputs_json else None
+                requires = json.loads(requires_json)
+                current_inputs = {}
+                for name in requires:
+                    found = conn.execute(
+                        "SELECT l.artifact_id, l.derivation_id FROM latest l "
+                        "JOIN derivations d ON d.name=l.name AND d.artifact_id=l.artifact_id "
+                        "AND d.derivation_id=l.derivation_id "
+                        "WHERE l.name=? AND l.derivation_id IS NOT NULL "
+                        "AND NOT EXISTS (SELECT 1 FROM derivation_invalidations i "
+                        "WHERE i.name=l.name AND i.derivation_id=l.derivation_id)",
+                        (name,),
+                    ).fetchone()
+                    if found is None:
+                        current_inputs = None
+                        break
+                    current_inputs[name] = {
+                        "artifact_id": found[0],
+                        "derivation_id": found[1],
+                    }
+                if current_inputs != claimed_inputs:
+                    conn.execute(
+                        "UPDATE tasks SET status='QUEUED', claim_owner=NULL, "
+                        "claim_expires=NULL, claim_inputs=NULL, attempt=0, "
+                        "last_error='STALE_INPUT_REVISION', updated_at=? "
+                        "WHERE process_id=? AND status='RUNNING' AND claim_generation=?",
+                        (now, task_id, claim_generation),
+                    )
+                    self._event(
+                        conn, "TASK_REQUEUED_STALE_INPUTS_AFTER_FAILURE",
+                        task_id=task_id, owner=owner,
+                        claim_generation=claim_generation,
+                        claimed_inputs=claimed_inputs,
+                        current_inputs=current_inputs,
+                        error_code=error_code,
+                    )
+                    conn.commit()
+                    return True
+
                 if attempt >= max_attempts:
                     next_status, event_name = "FAILED", "TASK_FAILED_FINAL"
                 else:
@@ -1226,12 +1272,12 @@ class DistributedStore:
                     "claim_expires=NULL, claim_inputs=NULL, last_error=?, updated_at=? "
                     "WHERE process_id=? AND claim_owner=? AND status='RUNNING' "
                     "AND claim_generation=?",
-                    (next_status, str(error)[:2000], now, task_id, owner, claim_generation),
+                    (next_status, error_code, now, task_id, owner, claim_generation),
                 )
                 self._event(
                     conn, event_name, task_id=task_id, owner=owner,
                     attempt=attempt, claim_generation=claim_generation,
-                    error=str(error)[:2000],
+                    error_code=error_code,
                 )
                 conn.commit()
             except Exception:
@@ -1241,14 +1287,18 @@ class DistributedStore:
 
     def abandon(self, task_id: str, owner: str, claim_generation: int,
                 reason: str) -> bool:
-        """Release only the exact live claim; a stale worker cannot abandon a successor."""
+        """Release a live claim without consuming a worker-failure attempt."""
         now = time()
+        reason_code = str(reason).strip().split(":", 1)[0].replace(" ", "_")
+        if not reason_code.isidentifier():
+            reason_code = "WORKER_UNAVAILABLE"
         with closing(_connect(self.db_path)) as conn:
             conn.execute("BEGIN IMMEDIATE")
             try:
                 updated = conn.execute(
                     "UPDATE tasks SET status='QUEUED', claim_owner=NULL, "
-                    "claim_expires=NULL, claim_inputs=NULL, updated_at=? "
+                    "claim_expires=NULL, claim_inputs=NULL, "
+                    "attempt=CASE WHEN attempt>0 THEN attempt-1 ELSE 0 END, updated_at=? "
                     "WHERE process_id=? AND claim_owner=? AND status='RUNNING' "
                     "AND claim_generation=? AND claim_expires>=?",
                     (now, task_id, owner, claim_generation, now),
@@ -1257,7 +1307,7 @@ class DistributedStore:
                     self._event(
                         conn, "TASK_ABANDONED", task_id=task_id,
                         owner=owner, claim_generation=claim_generation,
-                        reason=str(reason)[:500],
+                        reason_code=reason_code,
                     )
                 conn.commit()
             except Exception:
@@ -1415,7 +1465,7 @@ class DistributedWorker:
         if worker is None:
             self.store.abandon(
                 task_id, self.owner, generation,
-                reason=f"capability not registered locally: {capability}",
+                reason="CAPABILITY_NOT_REGISTERED",
             )
             return dict(task, result="ABANDONED")
 
@@ -1460,7 +1510,7 @@ class DistributedWorker:
             return dict(task, result="COMPLETED" if accepted else "REJECTED")
         except Exception as exc:
             self.store.fail(task_id, self.owner, generation,
-                            f"{type(exc).__name__}: {exc}")
+                            type(exc).__name__)
             return dict(task, result="FAILED")
 
     def run_until_terminal(self, timeout: float = 120.0) -> dict:
