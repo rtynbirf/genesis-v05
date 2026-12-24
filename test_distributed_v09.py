@@ -565,12 +565,25 @@ class DistributedQueueLeaseTests(unittest.TestCase):
             with sqlite3.connect(str(Path(tmp) / "state.db")) as db:
                 db.execute("DELETE FROM derivations")
                 db.execute("UPDATE latest SET derivation_id=NULL WHERE name='legacy'")
+                fields = json.loads(db.execute(
+                    "SELECT fields FROM events WHERE event='STORE_CREATED' ORDER BY seq LIMIT 1"
+                ).fetchone()[0])
+                fields["schema"] = "GENESIS-DISTRIBUTED-STORE-1"
+                db.execute(
+                    "UPDATE events SET fields=? WHERE event='STORE_CREATED'",
+                    (json.dumps(fields, sort_keys=True, separators=(",", ":")),),
+                )
                 db.commit()
             reopened = DistributedStore(tmp)
             selected = reopened.latest_revisions()["legacy"]
             value = reopened.get_value("legacy", revision=selected)
             self.assertEqual(value["value"], {"value": 7})
             self.assertTrue(value["execution_descriptor"]["legacy"])
+            self.assertEqual(reopened.run_state()["schema"], RUN_SCHEMA)
+            upgrades = events_of(reopened, "STORE_SCHEMA_UPGRADED")
+            self.assertEqual(len(upgrades), 1)
+            self.assertEqual(upgrades[0]["fields"]["from_schema"], "GENESIS-DISTRIBUTED-STORE-1")
+            self.assertEqual(upgrades[0]["fields"]["to_schema"], "GENESIS-DISTRIBUTED-STORE-2")
             self.assertEqual(reopened.verify_integrity(), [])
 
     def test_heartbeat_extends_only_own_live_lease(self):
