@@ -334,6 +334,47 @@ class DistributedQueueLeaseTests(unittest.TestCase):
             self.assertTrue(complete_claim(store, new_claim, "reused-owner", {"out": {"new": True}}))
             self.assertEqual(store.get_value("out")["value"], {"new": True})
 
+    def test_execution_descriptor_binds_worker_version_and_declared_parameters(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            store = DistributedStore(tmp)
+            plan = plan_for(
+                [ProcessSpec("render", (), ("video",), "fixture.render")],
+                ("video",), "execution-descriptor",
+            )
+            plan["nodes"][0]["execution_descriptor"] = {
+                "provider": {"id": "fixture-provider", "version": "2026.12"},
+                "model": {"id": "fixture-model", "version": "3"},
+                "parameters": {"fps": 24, "width": 1920, "height": 1080},
+            }
+            store.enqueue_plan(plan)
+            registry = WorkerRegistry()
+            registry.register(
+                "fixture.render", lambda _: {"video": {"frames": 24}},
+                version="renderer-build-7",
+            )
+            result = DistributedWorker("worker", store, registry).run_until_terminal(timeout=5)
+            self.assertEqual(result["final"], "ACCEPTED", result)
+            descriptor = store.get_value("video")["execution_descriptor"]
+            self.assertEqual(descriptor["worker"]["version"], "renderer-build-7")
+            self.assertEqual(descriptor["declared"]["provider"]["id"], "fixture-provider")
+            self.assertEqual(descriptor["declared"]["parameters"]["fps"], 24)
+            self.assertEqual(store.verify_integrity(), [])
+
+    def test_task_id_cannot_be_reused_with_changed_contract(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            store = DistributedStore(tmp)
+            original = plan_for(
+                [ProcessSpec("same-id", (), ("out",), "fixture.v1")],
+                ("out",), "contract-v1",
+            )
+            changed = plan_for(
+                [ProcessSpec("same-id", (), ("out",), "fixture.v2")],
+                ("out",), "contract-v2",
+            )
+            store.enqueue_plan(original)
+            with self.assertRaisesRegex(ValueError, "task identity collision"):
+                store.enqueue_plan(changed)
+
     def test_derivation_change_invalidates_only_affected_descendants(self):
         with tempfile.TemporaryDirectory() as tmp:
             store = DistributedStore(tmp)
