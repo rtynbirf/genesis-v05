@@ -32,10 +32,12 @@ This module has no external dependencies.
 from __future__ import annotations
 
 import fcntl
+import hashlib
 import importlib.util
 import json
 import os
 import sys
+import tempfile
 from functools import wraps
 import uuid
 from datetime import datetime, timedelta, timezone
@@ -351,7 +353,8 @@ def _journal_locked(function):
     def wrapped(journal_path, *args, **kwargs):
         path = Path(journal_path)
         path.parent.mkdir(parents=True, exist_ok=True)
-        lock_path = path.with_name(path.name + ".lock")
+        lock_key = hashlib.sha256(os.fsencode(str(path.resolve()))).hexdigest()
+        lock_path = Path(tempfile.gettempdir()) / f"genesis-intent-envelope-{lock_key}.lock"
         fd = os.open(lock_path, os.O_CREAT | os.O_RDWR, 0o600)
         try:
             fcntl.flock(fd, fcntl.LOCK_EX)
