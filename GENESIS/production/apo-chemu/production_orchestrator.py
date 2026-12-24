@@ -228,12 +228,16 @@ class Dispatcher:
             found.append({"path": relative, "sha256": sha256_file(path), "bytes": path.stat().st_size})
         return found
 
-    def _run_command(self, task: dict[str, Any]) -> tuple[int, str]:
+    def _run_command(self, task: dict[str, Any]) -> int:
+        # Worker output is deliberately not persisted: stdout/stderr may contain
+        # credentials or other sensitive material. Workers should emit evidence
+        # files with their own redaction/provenance contract.
         result = subprocess.run(
-            task["command"], cwd=self.workspace, capture_output=True, text=True,
+            task["command"], cwd=self.workspace,
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
             timeout=task.get("timeout_sec", 3600), shell=False, env=os.environ.copy(),
         )
-        return result.returncode, (result.stdout + "\n" + result.stderr)[-12000:]
+        return result.returncode
 
     def _recover_interrupted_nodes(self) -> None:
         changed = False
@@ -352,8 +356,7 @@ class Dispatcher:
             self.persist()
 
             try:
-                code, log = self._run_command(task)
-                node["log_tail"] = log
+                code = self._run_command(task)
                 if code != 0:
                     node.update(status="FAILED", reason=f"command exited {code}", exit_code=code)
                     self.event("FAILED", task_id, exit_code=code)
@@ -369,7 +372,6 @@ class Dispatcher:
                 node.update(
                     status="UNKNOWN",
                     reason=f"command timed out after {task.get('timeout_sec', 3600)}s; side effects may have occurred",
-                    log_tail=str(exc)[-12000:],
                 )
                 self.event("UNKNOWN_TIMEOUT", task_id, reason=node["reason"])
             except Exception as exc:
