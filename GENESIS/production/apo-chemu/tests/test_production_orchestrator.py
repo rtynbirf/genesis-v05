@@ -105,6 +105,51 @@ class OrchestratorExecutionTests(unittest.TestCase):
             self.assertEqual(second.exit_code, 0)
             self.assertEqual(marker.read_text(), "x")
 
+    def test_modified_success_artifact_becomes_unknown_and_is_not_reused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            marker = root / "calls.txt"
+            output = root / "artifact.txt"
+            code = (
+                "from pathlib import Path; "
+                f"p=Path({str(marker)!r}); p.write_text(p.read_text()+'x' if p.exists() else 'x'); "
+                f"Path({str(output)!r}).write_text('original')"
+            )
+            value = plan([task("produce", code, outputs=["artifact.txt"])])
+            state_path = root / "state.json"
+
+            first = Dispatcher(value, root, state_path).run()
+            output.write_text("tampered", encoding="utf-8")
+            second = Dispatcher(value, root, state_path).run()
+
+            self.assertEqual(first.state["nodes"]["produce"]["status"], "SUCCEEDED")
+            self.assertEqual(second.state["nodes"]["produce"]["status"], "UNKNOWN")
+            self.assertIn("hash changed", second.state["nodes"]["produce"]["reason"])
+            self.assertEqual(marker.read_text(encoding="utf-8"), "x")
+            self.assertEqual(second.state["nodes"]["produce"]["attempts"], 1)
+            self.assertEqual(
+                [event["event"] for event in second.state["events"]].count("UNKNOWN_ARTIFACT_RECONCILIATION"),
+                1,
+            )
+
+    def test_missing_success_artifact_becomes_unknown(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            output = root / "artifact.txt"
+            value = plan([task(
+                "produce",
+                f"from pathlib import Path; Path({str(output)!r}).write_text('present')",
+                outputs=["artifact.txt"],
+            )])
+            state_path = root / "state.json"
+            Dispatcher(value, root, state_path).run()
+            output.unlink()
+
+            result = Dispatcher(value, root, state_path).run()
+
+            self.assertEqual(result.state["nodes"]["produce"]["status"], "UNKNOWN")
+            self.assertIn("missing or size changed", result.state["nodes"]["produce"]["reason"])
+
     def test_interrupted_running_task_becomes_unknown_and_is_not_retried(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
