@@ -320,6 +320,75 @@ class DistributedQueueLeaseTests(unittest.TestCase):
             next_claim = store.claim("worker-2", ttl_seconds=30)
             self.assertEqual(next_claim["input_revisions"]["source"], second)
 
+    def test_worker_reads_claimed_revision_even_if_latest_changes_before_read(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            store = DistributedStore(tmp)
+            store.seed_artifacts({"root_a": {"v": "a"}, "root_b": {"v": "b"}})
+            roots = store.latest_revisions()
+            first = publish_revision(
+                store, "source", {"payload": "old"},
+                producer="source-builder", task_id="source-v1",
+                parent_revisions={"root": roots["root_a"]},
+            )
+            store.enqueue_plan(plan_for(
+                [ProcessSpec("consume", ("source",), ("result",), "fixture.consume")],
+                ("result",), "pinned-read", initial_artifacts=("source",),
+            ))
+
+            class SwitchAfterClaimStore(DistributedStore):
+                switched = False
+
+                def claim(self, owner, ttl_seconds=60.0):
+                    claim = super().claim(owner, ttl_seconds)
+                    if claim is not None and not self.switched:
+                        self.switched = True
+                        publish_revision(
+                            self, "source", {"payload": "new"},
+                            producer="source-builder", task_id="source-v2",
+                            parent_revisions={"root": roots["root_b"]},
+                        )
+                    return claim
+
+            switched_store = SwitchAfterClaimStore(tmp)
+            observed = []
+            registry = WorkerRegistry()
+            registry.register(
+                "fixture.consume",
+                lambda inputs: (
+                    observed.append(inputs["source"]["payload"])
+                    or {"result": {"observed": inputs["source"]["payload"]}}
+                ),
+                version="consumer-1",
+            )
+            worker = DistributedWorker("worker", switched_store, registry)
+            first_run = worker.run_once()
+            self.assertEqual(first_run["result"], "REJECTED")
+            self.assertEqual(observed, ["old"])
+            second_run = worker.run_once()
+            self.assertEqual(second_run["result"], "COMPLETED")
+            self.assertEqual(observed, ["old", "new"])
+            self.assertEqual(switched_store.get_value("result")["value"], {"observed": "new"})
+            self.assertEqual(switched_store.get_value("result")["parent_revisions"]["source"],
+                             switched_store.latest_revisions()["source"])
+            self.assertEqual(switched_store.verify_integrity(), [])
+
+    def test_derivation_record_tampering_is_detected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            store = DistributedStore(tmp)
+            artifact_id = store.seed_artifacts({"source": {"fact": "verified"}})["source"]
+            with sqlite3.connect(str(Path(tmp) / "state.db")) as db:
+                db.execute(
+                    "UPDATE derivations SET parent_revisions=? "
+                    "WHERE name='source' AND artifact_id=?",
+                    ('{"forged":{"artifact_id":"x","derivation_id":"y"}}', artifact_id),
+                )
+                db.commit()
+            failures = store.verify_integrity()
+            self.assertTrue(any("derivation record hash mismatch" in item
+                                for item in failures), failures)
+            with self.assertRaisesRegex(ValueError, "derivation provenance integrity"):
+                store.get_derivations("source", artifact_id)
+
     def test_claim_generation_fences_reused_owner_after_lease_takeover(self):
         with tempfile.TemporaryDirectory() as tmp:
             store = DistributedStore(tmp)
