@@ -153,6 +153,40 @@ class OrchestratorExecutionTests(unittest.TestCase):
             with self.assertRaisesRegex(PlanError, "fingerprint mismatch"):
                 Dispatcher(changed, root, state_path)
 
+    def test_concurrent_controllers_execute_task_once(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            marker = root / "exclusive.txt"
+            code = (
+                "import time; from pathlib import Path; "
+                f"Path({str(marker)!r}).open('x').write('once'); time.sleep(0.3)"
+            )
+            value = plan([task("once", code)])
+            plan_path = root / "plan.json"
+            plan_path.write_text(json.dumps(value), encoding="utf-8")
+            pipeline_path = root / "pipeline.json"
+            pipeline_path.write_text(json.dumps({
+                "project_status": "ACTIVE",
+                "products": {"fixture": {"release_authorization": "AUTHORIZED"}},
+            }), encoding="utf-8")
+            command = [
+                sys.executable,
+                str(Path(__file__).resolve().parents[1] / "production_orchestrator.py"),
+                str(plan_path),
+                "--workspace", str(root),
+                "--pipeline", str(pipeline_path),
+                "--state", "state.json",
+            ]
+            first = __import__("subprocess").Popen(command, cwd=root, stdout=__import__("subprocess").PIPE, stderr=__import__("subprocess").PIPE, text=True)
+            second = __import__("subprocess").Popen(command, cwd=root, stdout=__import__("subprocess").PIPE, stderr=__import__("subprocess").PIPE, text=True)
+            first_out, first_err = first.communicate(timeout=10)
+            second_out, second_err = second.communicate(timeout=10)
+            self.assertEqual(first.returncode, 0, first_out + first_err)
+            self.assertEqual(second.returncode, 0, second_out + second_err)
+            self.assertEqual(marker.read_text(encoding="utf-8"), "once")
+            state = json.loads((root / "state.json").read_text(encoding="utf-8"))
+            self.assertEqual(state["nodes"]["once"]["attempts"], 1)
+
     def test_workspace_escape_is_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp) / "workspace"
