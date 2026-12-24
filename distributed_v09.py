@@ -348,7 +348,7 @@ class DistributedStore:
                     if task_id:
                         conn.execute(
                             "UPDATE tasks SET status='QUEUED', claim_owner=NULL, "
-                            "claim_expires=NULL, claim_inputs=NULL, last_error=?, updated_at=? "
+                            "claim_expires=NULL, claim_inputs=NULL, attempt=0, last_error=?, updated_at=? "
                             "WHERE process_id=? AND status='DONE'",
                             ("selected output derivation invalidated by upstream revision change",
                              now, task_id),
