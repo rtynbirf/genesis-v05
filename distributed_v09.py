@@ -37,6 +37,9 @@ from runtime_v06 import ExecutionEngine, WorkerRegistry
 STORE_SCHEMA = "GENESIS-DISTRIBUTED-STORE-1"
 RUN_SCHEMA = "GENESIS-RUNTIME-RUN-0.9"
 RELEASE_SCHEMA = "GENESIS-RELEASE-MANIFEST-1"
+DERIVATION_SCHEMA = "GENESIS-DERIVATION-1"
+EXECUTION_DESCRIPTOR_SCHEMA = "GENESIS-EXECUTION-DESCRIPTOR-1"
+INVALIDATION_SCHEMA = "GENESIS-DERIVATION-INVALIDATION-1"
 
 BUSY_TIMEOUT_MS = 20000
 
@@ -53,6 +56,9 @@ CREATE TABLE IF NOT EXISTS tasks (
   max_attempts INTEGER NOT NULL,
   claim_owner  TEXT,
   claim_expires REAL,
+  claim_inputs TEXT,
+  claim_generation INTEGER NOT NULL DEFAULT 0,
+  execution_descriptor TEXT NOT NULL DEFAULT '{}',
   last_error   TEXT,
   created_at   REAL NOT NULL,
   updated_at   REAL NOT NULL
@@ -69,9 +75,33 @@ CREATE TABLE IF NOT EXISTS artifacts (
   created_at       REAL NOT NULL,
   PRIMARY KEY (name, artifact_id)
 );
+CREATE TABLE IF NOT EXISTS derivations (
+  name TEXT NOT NULL,
+  derivation_id TEXT NOT NULL,
+  artifact_id TEXT NOT NULL,
+  producer TEXT NOT NULL,
+  task_id TEXT,
+  parent_revisions TEXT NOT NULL,
+  execution_descriptor TEXT NOT NULL,
+  derivation_sha256 TEXT NOT NULL,
+  created_at REAL NOT NULL,
+  PRIMARY KEY (name, derivation_id)
+);
+CREATE INDEX IF NOT EXISTS idx_derivations_artifact
+  ON derivations(name, artifact_id);
+CREATE TABLE IF NOT EXISTS derivation_invalidations (
+  invalidation_id TEXT PRIMARY KEY,
+  name TEXT NOT NULL,
+  derivation_id TEXT NOT NULL,
+  cause_name TEXT NOT NULL,
+  cause_derivation_id TEXT NOT NULL,
+  created_at REAL NOT NULL,
+  record_sha256 TEXT NOT NULL
+);
 CREATE TABLE IF NOT EXISTS latest (
   name        TEXT PRIMARY KEY,
-  artifact_id TEXT NOT NULL
+  artifact_id TEXT NOT NULL,
+  derivation_id TEXT
 );
 CREATE TABLE IF NOT EXISTS events (
   seq    INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -100,6 +130,19 @@ class DistributedStore:
         with closing(_connect(self.db_path)) as conn:
             conn.execute("PRAGMA journal_mode=WAL")
             conn.executescript(_SCHEMA_SQL)
+            # Additive migrations preserve existing content IDs and manifests.
+            task_columns = {row[1] for row in conn.execute("PRAGMA table_info(tasks)")}
+            for column, declaration in (
+                ("claim_inputs", "TEXT"),
+                ("claim_generation", "INTEGER NOT NULL DEFAULT 0"),
+                ("execution_descriptor", "TEXT NOT NULL DEFAULT '{}'"),
+            ):
+                if column not in task_columns:
+                    conn.execute(f"ALTER TABLE tasks ADD COLUMN {column} {declaration}")
+            latest_columns = {row[1] for row in conn.execute("PRAGMA table_info(latest)")}
+            if "derivation_id" not in latest_columns:
+                conn.execute("ALTER TABLE latest ADD COLUMN derivation_id TEXT")
+            self._backfill_derivations(conn)
             created = conn.execute(
                 "SELECT COUNT(*) FROM events WHERE event='STORE_CREATED'"
             ).fetchone()[0]
