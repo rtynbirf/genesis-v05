@@ -598,8 +598,33 @@ class DistributedStore:
             }
         return result
 
+    def _verify_lineage_chain(self, name: str, revision: dict) -> None:
+        """Iteratively verify every exact ancestor without Python recursion limits."""
+        stack = [(name, self._normalize_revision(revision), False)]
+        active: set[tuple[str, str]] = set()
+        visited: set[tuple[str, str]] = set()
+        while stack:
+            current_name, current_revision, exiting = stack.pop()
+            key = (current_name, current_revision["derivation_id"])
+            if exiting:
+                active.discard(key)
+                visited.add(key)
+                continue
+            if key in active:
+                raise ValueError(f"derivation lineage cycle detected: {current_name}")
+            if key in visited:
+                continue
+            active.add(key)
+            record = self.get_value(
+                current_name, revision=current_revision, _verify_lineage=False,
+            )
+            stack.append((current_name, current_revision, True))
+            for parent_name, parent_revision in record["parent_revisions"].items():
+                if parent_revision.get("derivation_id") is not None:
+                    stack.append((parent_name, parent_revision, False))
+
     def get_value(self, name: str, *, revision: dict | None = None,
-                  _lineage_stack: set[tuple[str, str]] | None = None) -> dict:
+                  _verify_lineage: bool = True) -> dict:
         """Read and recursively verify the selected revision's exact provenance chain."""
         if revision is None:
             with closing(_connect(self.db_path)) as conn:
@@ -613,11 +638,8 @@ class DistributedStore:
         else:
             selected = self._normalize_revision(revision)
 
-        lineage_stack = set(_lineage_stack or ())
-        lineage_key = (name, selected["derivation_id"])
-        if lineage_key in lineage_stack:
-            raise ValueError(f"derivation lineage cycle detected: {name}")
-        lineage_stack.add(lineage_key)
+        if _verify_lineage:
+            self._verify_lineage_chain(name, selected)
 
         with closing(_connect(self.db_path)) as conn:
             artifact = conn.execute(
@@ -643,14 +665,6 @@ class DistributedStore:
             raise KeyError(f"artifact derivation not found: {name}")
         if invalidated:
             raise ValueError(f"artifact derivation is invalidated: {name}")
-        for parent_name, parent_revision in json.loads(derivation[2]).items():
-            if parent_revision.get("derivation_id") is None:
-                continue  # explicit legacy content-only ancestry
-            self.get_value(
-                parent_name, revision=parent_revision,
-                _lineage_stack=lineage_stack,
-            )
-
         value = json.loads(artifact[6])
         legacy_record = {
             "artifact_id": artifact[1], "name": artifact[0],
