@@ -220,3 +220,12 @@ INV_LEDGER.jsonl, .github/dependabot.yml (github-actions only — stdlib-only),
 - Release manifests bind exact `derivation_id`; integrity checks cover content records, derivation records, invalidation records, parent links, and selected pointers.
 - Regression coverage added for same-bytes/different-derivation, stale same-content revision, reused-owner fencing, targeted descendant invalidation, restart persistence, legacy backfill, provider descriptor binding, task contract collision, and exact release derivation.
 - **Status:** implementation is on an isolated branch; CI and independent review are pending. No production episode content, G0–G7, release authorization, or production pause was changed. Do not mark ACCEPTED until exact-HEAD checks and independent review pass.
+
+
+### R0 implementation follow-up · 2026-12-24 · PR #289
+
+- Exact current candidate HEAD: `fef52336fb7780d9bf7c2f8b8a43eb24b7aeeac3`; PR [#289](https://github.com/rtynbirf/genesis-v05/pull/289).
+- Regression suite now has 19 test methods, including a real `DistributedWorker` race proving it reads the claimed revision even after the latest pointer changes, derivation-record tamper detection, and the rule that invalidation does not resurrect an older unselected derivation on reopen.
+- Re-evaluated descendants reset their retry budget for the new input revision; unrelated tasks retain their previous state.
+- Clarified the guarantee: publication is fenced by exact claim generation; external side effects are not called exactly-once unless the external provider implements its own idempotency/fencing.
+- Exact-HEAD `genesis-v05-watch` run 51665577690 was observed QUEUED. No PASS or ACCEPTED is claimed. Independent review remains absent.
