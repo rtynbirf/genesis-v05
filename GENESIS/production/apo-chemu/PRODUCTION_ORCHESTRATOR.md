@@ -1,0 +1,34 @@
+# Production DAG dispatcher — fail-closed recovery
+
+This mechanism validates and executes a declared DAG. It does not create episode
+content, call media providers, change G0–G7, create human sign-off, or authorize
+a release. The project-wide production pause remains authoritative.
+
+## Execution contract
+
+- Tasks use explicit argv arrays; shell interpretation is disabled.
+- The DAG is validated before execution and scheduled with deterministic
+  topological ordering.
+- Every declared output must be a non-empty file inside the workspace. Its
+  SHA-256 and byte size are recorded.
+- The run ledger binds to the exact canonical plan SHA-256. A changed plan
+  cannot silently reuse the prior ledger.
+- State replacement is atomic and fsyncs both the state file and parent
+  directory.
+- A task persisted as RUNNING when the controller restarts becomes UNKNOWN.
+  UNKNOWN is terminal and blocks dependants; it is never automatically retried.
+- A timed-out task is also UNKNOWN because it may have performed side effects
+  before termination.
+- FAILED, BLOCKED, and UNKNOWN are terminal in the existing run ledger.
+  A new attempt requires a separately reviewed recovery decision and a new
+  run identity; this dispatcher does not infer that retry is safe.
+- Execution requires an explicitly ACTIVE project and every product to have
+  release_authorization=AUTHORIZED. Missing or unknown state fails closed.
+  Plan-only validation remains available while paused.
+
+## Commands
+
+    python3 GENESIS/production/apo-chemu/production_orchestrator.py PLAN.json --plan-only
+    python3 GENESIS/production/apo-chemu/production_orchestrator.py PLAN.json
+
+The default run ledger is .genesis/run.json under the selected workspace.
