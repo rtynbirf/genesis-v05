@@ -527,7 +527,6 @@ def finished_durable(journal_path: str | Path, envelope: dict, outcome: str) -> 
 # --------------------------------------------------------------------------
 
 @_journal_locked
-@_journal_locked
 def recover(
     journal_path: str | Path,
     *,
