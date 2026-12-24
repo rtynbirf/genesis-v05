@@ -154,6 +154,193 @@ class DistributedStore:
                 )
             conn.commit()
 
+    @staticmethod
+    def _derivation_id(name: str, artifact_id: str, producer: str,
+                       task_id: str | None, parent_revisions: dict,
+                       execution_descriptor: dict) -> str:
+        return digest({
+            "schema": DERIVATION_SCHEMA,
+            "name": name,
+            "artifact_id": artifact_id,
+            "producer": producer,
+            "task_id": task_id,
+            "parent_revisions": parent_revisions,
+            "execution_descriptor": execution_descriptor,
+        })
+
+    @staticmethod
+    def _derivation_record(name: str, derivation_id: str, artifact_id: str,
+                           producer: str, task_id: str | None,
+                           parent_revisions: dict, execution_descriptor: dict,
+                           created_at: float) -> dict:
+        return {
+            "derivation_id": derivation_id,
+            "name": name,
+            "artifact_id": artifact_id,
+            "producer": producer,
+            "task_id": task_id,
+            "parent_revisions": parent_revisions,
+            "execution_descriptor": execution_descriptor,
+            "created_at": created_at,
+        }
+
+    @classmethod
+    def _backfill_derivations(cls, conn: sqlite3.Connection) -> None:
+        """Give each legacy content record an explicit, honestly incomplete witness."""
+        rows = conn.execute(
+            "SELECT name, artifact_id, producer, task_id, parent_artifacts, created_at "
+            "FROM artifacts ORDER BY created_at, name, artifact_id"
+        ).fetchall()
+        for name, artifact_id, producer, task_id, parents_json, created_at in rows:
+            parents = json.loads(parents_json)
+            parent_revisions = {
+                parent_name: {"artifact_id": parent_id, "derivation_id": None}
+                for parent_name, parent_id in parents.items()
+            }
+            descriptor = {
+                "schema": EXECUTION_DESCRIPTOR_SCHEMA,
+                "completeness": "LEGACY_UNDECLARED",
+                "legacy": True,
+            }
+            derivation_id = cls._derivation_id(
+                name, artifact_id, producer, task_id,
+                parent_revisions, descriptor,
+            )
+            record = cls._derivation_record(
+                name, derivation_id, artifact_id, producer, task_id,
+                parent_revisions, descriptor, created_at,
+            )
+            conn.execute(
+                "INSERT OR IGNORE INTO derivations "
+                "(name, derivation_id, artifact_id, producer, task_id, "
+                " parent_revisions, execution_descriptor, derivation_sha256, created_at) "
+                "VALUES (?,?,?,?,?,?,?,?,?)",
+                (name, derivation_id, artifact_id, producer, task_id,
+                 canonical(parent_revisions), canonical(descriptor),
+                 digest(record), created_at),
+            )
+
+        latest_rows = conn.execute(
+            "SELECT name, artifact_id, derivation_id FROM latest"
+        ).fetchall()
+        for name, artifact_id, derivation_id in latest_rows:
+            if derivation_id:
+                continue
+            witness = conn.execute(
+                "SELECT derivation_id FROM derivations "
+                "WHERE name=? AND artifact_id=? ORDER BY created_at, derivation_id LIMIT 1",
+                (name, artifact_id),
+            ).fetchone()
+            if witness is not None:
+                conn.execute(
+                    "UPDATE latest SET derivation_id=? WHERE name=? AND artifact_id=?",
+                    (witness[0], name, artifact_id),
+                )
+
+    @staticmethod
+    def _normalize_revision(revision: dict) -> dict:
+        if not isinstance(revision, dict):
+            raise ValueError("artifact revision must be an object")
+        artifact_id = revision.get("artifact_id")
+        derivation_id = revision.get("derivation_id")
+        if not isinstance(artifact_id, str) or not artifact_id:
+            raise ValueError("artifact revision requires artifact_id")
+        if not isinstance(derivation_id, str) or not derivation_id:
+            raise ValueError("artifact revision requires derivation_id")
+        return {"artifact_id": artifact_id, "derivation_id": derivation_id}
+
+    def _invalidate_descendants_locked(
+        self, conn: sqlite3.Connection, cause_name: str, cause_revision: dict
+    ) -> list[dict]:
+        """Append invalidations and unselect only derivations descended from a revision."""
+        queue = [(cause_name, self._normalize_revision(cause_revision))]
+        visited: set[tuple[str, str]] = set()
+        invalidated: list[dict] = []
+        while queue:
+            parent_name, parent_revision = queue.pop(0)
+            parent_key = (parent_name, parent_revision["derivation_id"])
+            if parent_key in visited:
+                continue
+            visited.add(parent_key)
+            rows = conn.execute(
+                "SELECT name, derivation_id, artifact_id, producer, task_id, "
+                "parent_revisions, execution_descriptor, derivation_sha256, created_at "
+                "FROM derivations"
+            ).fetchall()
+            for (child_name, child_id, child_artifact_id, producer, task_id,
+                 parents_json, descriptor_json, record_sha, created_at) in rows:
+                parents = json.loads(parents_json)
+                if parents.get(parent_name) != parent_revision:
+                    continue
+                child_key = (child_name, child_id)
+                if child_key in visited:
+                    continue
+                descriptor = json.loads(descriptor_json)
+                record = self._derivation_record(
+                    child_name, child_id, child_artifact_id, producer, task_id,
+                    parents, descriptor, created_at,
+                )
+                if (self._derivation_id(
+                        child_name, child_artifact_id, producer, task_id,
+                        parents, descriptor,
+                    ) != child_id or digest(record) != record_sha):
+                    raise ValueError(
+                        f"cannot invalidate unverifiable derivation: {child_name}/{child_id[:12]}"
+                    )
+                invalidation_body = {
+                    "schema": INVALIDATION_SCHEMA,
+                    "name": child_name,
+                    "derivation_id": child_id,
+                    "cause_name": parent_name,
+                    "cause_derivation_id": parent_revision["derivation_id"],
+                }
+                invalidation_id = digest(invalidation_body)
+                now = time()
+                invalidation_record = {**invalidation_body, "created_at": now}
+                inserted = conn.execute(
+                    "INSERT OR IGNORE INTO derivation_invalidations "
+                    "(invalidation_id, name, derivation_id, cause_name, "
+                    " cause_derivation_id, created_at, record_sha256) "
+                    "VALUES (?,?,?,?,?,?,?)",
+                    (invalidation_id, child_name, child_id, parent_name,
+                     parent_revision["derivation_id"], now, digest(invalidation_record)),
+                ).rowcount
+                if inserted:
+                    self._event(
+                        conn, "DERIVATION_INVALIDATED",
+                        name=child_name, derivation_id=child_id,
+                        cause_name=parent_name,
+                        cause_derivation_id=parent_revision["derivation_id"],
+                    )
+                    invalidated.append({
+                        "name": child_name,
+                        "artifact_id": child_artifact_id,
+                        "derivation_id": child_id,
+                    })
+                selected = conn.execute(
+                    "SELECT artifact_id, derivation_id FROM latest WHERE name=?",
+                    (child_name,),
+                ).fetchone()
+                if selected and selected[0] == child_artifact_id and selected[1] == child_id:
+                    conn.execute(
+                        "UPDATE latest SET derivation_id=NULL "
+                        "WHERE name=? AND derivation_id=?",
+                        (child_name, child_id),
+                    )
+                    if task_id:
+                        conn.execute(
+                            "UPDATE tasks SET status='QUEUED', claim_owner=NULL, "
+                            "claim_expires=NULL, claim_inputs=NULL, last_error=?, updated_at=? "
+                            "WHERE process_id=? AND status='DONE'",
+                            ("selected output derivation invalidated by upstream revision change",
+                             now, task_id),
+                        )
+                queue.append((child_name, {
+                    "artifact_id": child_artifact_id,
+                    "derivation_id": child_id,
+                }))
+        return invalidated
+
     # ---------------------------------------------------------------- journal
     @staticmethod
     def _event(conn: sqlite3.Connection, event: str, **fields) -> None:
