@@ -388,6 +388,24 @@ class DistributedQueueLeaseTests(unittest.TestCase):
                              switched_store.latest_revisions()["source"])
             self.assertEqual(switched_store.verify_integrity(), [])
 
+    def test_read_rejects_tampered_ancestor_content(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            store = DistributedStore(tmp)
+            store.seed_artifacts({"root": {"value": "original"}})
+            root_revision = store.latest_revisions()["root"]
+            publish_revision(
+                store, "child", {"derived": True}, producer="child-builder",
+                task_id="child-task", parent_revisions={"root": root_revision},
+            )
+            with sqlite3.connect(str(Path(tmp) / "state.db")) as db:
+                db.execute(
+                    "UPDATE artifacts SET value=? WHERE name='root'",
+                    ('{"value":"tampered"}',),
+                )
+                db.commit()
+            with self.assertRaisesRegex(ValueError, "artifact content/provenance integrity failure: root"):
+                store.get_value("child")
+
     def test_derivation_record_tampering_is_detected(self):
         with tempfile.TemporaryDirectory() as tmp:
             store = DistributedStore(tmp)
