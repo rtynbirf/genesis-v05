@@ -187,6 +187,7 @@ class JournalTests(unittest.TestCase):
         events, _ = ie.load_events(self.journal)
         intents = [event for event in events if event["event"] == "DISPATCH_INTENT"]
         self.assertEqual(len(intents), 1)
+        self.assertFalse(Path(str(self.journal) + ".lock").exists())
 
     def test_dispatch_dedup_no_double_execution(self):
         e1 = ie.make_envelope(self.payload)
