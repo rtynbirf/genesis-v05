@@ -192,6 +192,12 @@ class DistributedStore:
             "FROM artifacts ORDER BY created_at, name, artifact_id"
         ).fetchall()
         for name, artifact_id, producer, task_id, parents_json, created_at in rows:
+            existing = conn.execute(
+                "SELECT 1 FROM derivations WHERE name=? AND artifact_id=? LIMIT 1",
+                (name, artifact_id),
+            ).fetchone()
+            if existing is not None:
+                continue
             parents = json.loads(parents_json)
             parent_revisions = {
                 parent_name: {"artifact_id": parent_id, "derivation_id": None}
