@@ -783,48 +783,83 @@ class DistributedStore:
 
     # ------------------------------------------------------------- claiming
     def claim(self, owner: str, ttl_seconds: float = 60.0) -> dict | None:
-        """Atomically claim one runnable task; expired leases are taken over."""
-        if not owner.strip() or ttl_seconds <= 0:
+        """Atomically claim a task with exact input revisions and a fencing generation."""
+        if not isinstance(owner, str) or not owner.strip() or ttl_seconds <= 0:
             raise ValueError("owner and positive ttl_seconds are required")
         now = time()
         chosen = None
         takeover = False
-        attempt = 0
         with closing(_connect(self.db_path)) as conn:
             conn.execute("BEGIN IMMEDIATE")
             try:
-                latest = dict(conn.execute("SELECT name, artifact_id FROM latest"))
+                latest = {
+                    name: {"artifact_id": artifact_id, "derivation_id": derivation_id}
+                    for name, artifact_id, derivation_id in conn.execute(
+                        "SELECT l.name, l.artifact_id, l.derivation_id FROM latest l "
+                        "JOIN derivations d ON d.name=l.name "
+                        "AND d.artifact_id=l.artifact_id AND d.derivation_id=l.derivation_id "
+                        "WHERE l.derivation_id IS NOT NULL "
+                        "AND NOT EXISTS (SELECT 1 FROM derivation_invalidations i "
+                        "WHERE i.name=l.name AND i.derivation_id=l.derivation_id)"
+                    )
+                }
                 rows = conn.execute(
-                    "SELECT process_id, capability, requires, produces, status,"
-                    " claim_owner, claim_expires FROM tasks"
-                    " ORDER BY created_at, process_id"
+                    "SELECT process_id, capability, requires, produces, status, "
+                    "claim_owner, claim_expires, acceptance, execution_descriptor, "
+                    "attempt, max_attempts, claim_generation "
+                    "FROM tasks ORDER BY created_at, process_id"
                 ).fetchall()
-                for (pid, cap, req_json, prod_json, status,
-                     lease_owner, claim_expires) in rows:
+                for (pid, cap, req_json, prod_json, status, lease_owner,
+                     claim_expires, acceptance_json, descriptor_json,
+                     attempt, max_attempts, generation) in rows:
                     if status in {"DONE", "FAILED"}:
                         continue
                     if status == "RUNNING":
                         if claim_expires is not None and float(claim_expires) >= now:
-                            continue  # someone else holds a live lease
+                            continue
                         takeover = True
                     requires = json.loads(req_json)
                     if any(name not in latest for name in requires):
                         continue
+                    if status == "RUNNING" and attempt >= max_attempts:
+                        conn.execute(
+                            "UPDATE tasks SET status='FAILED', claim_owner=NULL, "
+                            "claim_expires=NULL, claim_inputs=NULL, last_error=?, updated_at=? "
+                            "WHERE process_id=? AND status='RUNNING' AND claim_generation=?",
+                            ("lease expired after maximum claim attempts", now, pid, generation),
+                        )
+                        self._event(conn, "TASK_FAILED_EXPIRED_MAX_ATTEMPTS",
+                                    task_id=pid, attempt=attempt, generation=generation)
+                        continue
                     chosen = {
-                        "task_id": pid, "capability": cap,
-                        "requires": requires, "produces": json.loads(prod_json),
+                        "task_id": pid,
+                        "capability": cap,
+                        "requires": requires,
+                        "produces": json.loads(prod_json),
+                        "acceptance": json.loads(acceptance_json),
+                        "declared_execution_descriptor": json.loads(descriptor_json),
+                        "input_revisions": {
+                            name: latest[name] for name in requires
+                        },
+                        "previous_generation": generation,
+                        "attempt": attempt,
                     }
                     break
                 if chosen is None:
-                    conn.rollback()
+                    conn.commit()
                     return None
+
+                next_generation = chosen["previous_generation"] + 1
                 updated = conn.execute(
-                    "UPDATE tasks SET status='RUNNING', claim_owner=?,"
-                    " claim_expires=?, attempt=attempt+1, updated_at=?"
-                    " WHERE process_id=? AND (status='QUEUED' OR status='RUNNING')"
-                    " AND (claim_owner IS ? OR claim_expires IS NULL"
-                    "      OR claim_expires < ?)",
-                    (owner, now + ttl_seconds, now, chosen["task_id"], owner, now),
+                    "UPDATE tasks SET status='RUNNING', claim_owner=?, "
+                    "claim_expires=?, claim_inputs=?, claim_generation=?, "
+                    "attempt=attempt+1, updated_at=? "
+                    "WHERE process_id=? AND claim_generation=? "
+                    "AND (status='QUEUED' OR status='RUNNING') "
+                    "AND (claim_owner IS ? OR claim_expires IS NULL OR claim_expires < ?)",
+                    (owner, now + ttl_seconds, canonical(chosen["input_revisions"]),
+                     next_generation, now, chosen["task_id"],
+                     chosen["previous_generation"], owner, now),
                 ).rowcount
                 if updated != 1:
                     conn.rollback()
@@ -833,15 +868,22 @@ class DistributedStore:
                     "SELECT attempt FROM tasks WHERE process_id=?",
                     (chosen["task_id"],),
                 ).fetchone()[0]
-                self._event(conn, "TASK_CLAIMED", task_id=chosen["task_id"],
-                            owner=owner, takeover=takeover, attempt=attempt,
-                            ttl_seconds=ttl_seconds)
+                self._event(
+                    conn, "TASK_CLAIMED",
+                    task_id=chosen["task_id"], owner=owner,
+                    takeover=takeover, attempt=attempt,
+                    claim_generation=next_generation,
+                    input_revisions=chosen["input_revisions"],
+                    ttl_seconds=ttl_seconds,
+                )
                 conn.commit()
             except Exception:
                 conn.rollback()
                 raise
+        chosen.pop("previous_generation", None)
         chosen["attempt"] = attempt
         chosen["takeover"] = takeover
+        chosen["claim_generation"] = next_generation
         chosen["lease_expires_at"] = now + ttl_seconds
         return chosen
 
