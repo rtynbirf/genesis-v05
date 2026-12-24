@@ -284,6 +284,8 @@ class DistributedQueueLeaseTests(unittest.TestCase):
             self.assertNotEqual(first["derivation_id"], second["derivation_id"])
             derivations = store.get_derivations("same_output", first["artifact_id"])
             self.assertEqual(len(derivations), 2)
+            reopened = DistributedStore(tmp)
+            self.assertEqual(len(reopened.get_derivations("same_output", first["artifact_id"])), 2)
             self.assertEqual(store.verify_integrity(), [])
 
     def test_same_content_new_derivation_rejects_stale_claim(self):
@@ -436,6 +438,7 @@ class DistributedQueueLeaseTests(unittest.TestCase):
             self.assertNotIn("child_out", reopened_selected)
             self.assertNotIn("grandchild_out", reopened_selected)
             self.assertEqual(reopened_selected["unrelated_out"], unrelated_revision)
+            self.assertEqual(len(reopened.get_derivations("unrelated_out")), 1)
             self.assertEqual(reopened.verify_integrity(), [])
 
     def test_legacy_derivations_are_backfilled_on_reopen(self):
