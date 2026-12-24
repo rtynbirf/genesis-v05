@@ -24,8 +24,9 @@ a release. The project-wide production pause remains authoritative.
 - FAILED, BLOCKED, and UNKNOWN are terminal in the existing run ledger.
   A new attempt requires a separately reviewed recovery decision and a new
   run identity; this dispatcher does not infer that retry is safe.
-- Execution requires an explicitly ACTIVE project and every product to have
-  release_authorization=AUTHORIZED. Missing or unknown state fails closed.
+- Execution requires project_status=ACTIVE, operational_freeze.status=INACTIVE,
+  and every product to have release_authorization=AUTHORIZED. Missing or unknown
+  state fails closed; changing only one flag cannot lift the project-wide pause.
   Plan-only validation remains available while paused.
 
 ## Commands
