@@ -165,13 +165,14 @@ class DistributedStore:
                 upgrades = [
                     json.loads(row[0]).get("to_schema")
                     for row in conn.execute(
-                        "SELECT fields FROM events WHERE event='STORE_SCHEMA_UPGRADED'"
+                        "SELECT fields FROM events WHERE event='STORE_SCHEMA_UPGRADED' ORDER BY seq"
                     )
                 ]
-                if initial_schema != STORE_SCHEMA and STORE_SCHEMA not in upgrades:
+                previous_schema = upgrades[-1] if upgrades else initial_schema
+                if previous_schema != STORE_SCHEMA:
                     self._event(
                         conn, "STORE_SCHEMA_UPGRADED",
-                        from_schema=initial_schema,
+                        from_schema=previous_schema,
                         to_schema=STORE_SCHEMA,
                         migrations=[
                             "tasks.claim_inputs",
@@ -1133,8 +1134,8 @@ class DistributedStore:
                         "derivation_id": found[1],
                     }
                 if current_inputs != normalized_inputs:
-                    attempt, max_attempts = row[8], row[9]
-                    next_status = "FAILED" if attempt >= max_attempts else "QUEUED"
+                    attempt = row[8]
+                    next_status = "QUEUED"
                     reason = "stale input revision pair at completion"
                     conn.execute(
                         "UPDATE tasks SET status=?, claim_owner=NULL, "
@@ -1144,8 +1145,7 @@ class DistributedStore:
                     )
                     self._event(
                         conn,
-                        "TASK_FAILED_STALE_INPUTS" if next_status == "FAILED"
-                        else "TASK_REQUEUED_STALE_INPUTS",
+                        "TASK_REQUEUED_STALE_INPUTS",
                         task_id=task_id, owner=owner,
                         claim_generation=claim_generation,
                         claimed_inputs=normalized_inputs,
