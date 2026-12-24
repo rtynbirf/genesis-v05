@@ -235,6 +235,10 @@ class DistributedQueueLeaseTests(unittest.TestCase):
             self.assertTrue(complete_claim(store, task, "w1", {"x1": {"kind": "layout"}}))
             manifest = store.build_release_manifest("gate", ["x1"])
             self.assertEqual(manifest["status"], "RELEASED", manifest)
+            self.assertEqual(
+                manifest["outputs"]["x1"]["derivation_id"],
+                store.latest_revisions()["x1"]["derivation_id"],
+            )
             body = {k: v for k, v in manifest.items() if k != "manifest_sha256"}
             self.assertEqual(manifest["manifest_sha256"], digest(body))
 
@@ -383,6 +387,12 @@ class DistributedQueueLeaseTests(unittest.TestCase):
             self.assertTrue(any(x["derivation_id"] == grandchild_revision["derivation_id"]
                                 for x in store.get_derivations("grandchild_out")))
             self.assertEqual(store.verify_integrity(), [])
+            reopened = DistributedStore(tmp)
+            reopened_selected = reopened.latest_revisions()
+            self.assertNotIn("child_out", reopened_selected)
+            self.assertNotIn("grandchild_out", reopened_selected)
+            self.assertEqual(reopened_selected["unrelated_out"], unrelated_revision)
+            self.assertEqual(reopened.verify_integrity(), [])
 
     def test_legacy_derivations_are_backfilled_on_reopen(self):
         with tempfile.TemporaryDirectory() as tmp:
