@@ -544,9 +544,16 @@ class DistributedStore:
         return published
 
     def latest_artifacts(self) -> dict[str, str]:
-        """Legacy content-only view; use latest_revisions for execution decisions."""
+        """Legacy content-only view of currently selected, valid revisions."""
         with closing(_connect(self.db_path)) as conn:
-            return dict(conn.execute("SELECT name, artifact_id FROM latest"))
+            return dict(conn.execute(
+                "SELECT l.name, l.artifact_id FROM latest l "
+                "JOIN derivations d ON d.name=l.name AND d.artifact_id=l.artifact_id "
+                "AND d.derivation_id=l.derivation_id "
+                "WHERE l.derivation_id IS NOT NULL "
+                "AND NOT EXISTS (SELECT 1 FROM derivation_invalidations i "
+                "WHERE i.name=l.name AND i.derivation_id=l.derivation_id)"
+            ))
 
     def latest_revisions(self) -> dict[str, dict]:
         """Authoritative selected revision map: content ID plus derivation ID."""
@@ -784,7 +791,20 @@ class DistributedStore:
                 failures.append(f"invalidation record hash mismatch: {name}/{derivation_id[:12]}")
             if (name, derivation_id) not in derivation_keys:
                 failures.append(f"invalidation references missing derivation: {name}/{derivation_id[:12]}")
+            if (cause_name, cause_derivation_id) not in derivation_keys:
+                failures.append(f"invalidation cause missing: {cause_name}/{cause_derivation_id[:12]}")
             invalidated_keys.add((name, derivation_id))
+
+        for name, derivation_id, artifact_id, producer, task_id, parents_json, descriptor_json, record_sha, created_at in derivation_rows:
+            if names is not None and name not in names:
+                continue
+            for parent_name, parent_revision in json.loads(parents_json).items():
+                parent_id = parent_revision.get("derivation_id")
+                if parent_id and (parent_name, parent_id) in invalidated_keys:
+                    if (name, derivation_id) not in invalidated_keys:
+                        failures.append(
+                            f"derivation depends on invalidated parent: {name}/{derivation_id[:12]}"
+                        )
 
         for name, artifact_id, derivation_id in latest_rows:
             if names is not None and name not in names:
