@@ -1191,13 +1191,10 @@ class DistributedStore:
         return True
 
     def fail(self, task_id: str, owner: str, claim_generation: int,
-             error: str) -> bool:
-        """Record a bounded failure code only for the exact live claim generation."""
+             error: BaseException) -> bool:
+        """Record only an exception class, never its message or payload."""
         now = time()
-        error_code = str(error).strip()
-        if not error_code.isidentifier():
-            error_code = "WORKER_FAILURE"
-        error_code = error_code[:120]
+        error_code = type(error).__name__ if isinstance(error, BaseException) else "WORKER_FAILURE"
         with closing(_connect(self.db_path)) as conn:
             conn.execute("BEGIN IMMEDIATE")
             try:
@@ -1289,9 +1286,11 @@ class DistributedStore:
                 reason: str) -> bool:
         """Release a live claim without consuming a worker-failure attempt."""
         now = time()
-        reason_code = str(reason).strip().split(":", 1)[0].replace(" ", "_")
-        if not reason_code.isidentifier():
-            reason_code = "WORKER_UNAVAILABLE"
+        reason_code = (
+            "CAPABILITY_NOT_REGISTERED"
+            if reason == "CAPABILITY_NOT_REGISTERED"
+            else "WORKER_UNAVAILABLE"
+        )
         with closing(_connect(self.db_path)) as conn:
             conn.execute("BEGIN IMMEDIATE")
             try:
@@ -1509,8 +1508,7 @@ class DistributedWorker:
             )
             return dict(task, result="COMPLETED" if accepted else "REJECTED")
         except Exception as exc:
-            self.store.fail(task_id, self.owner, generation,
-                            type(exc).__name__)
+            self.store.fail(task_id, self.owner, generation, exc)
             return dict(task, result="FAILED")
 
     def run_until_terminal(self, timeout: float = 120.0) -> dict:
