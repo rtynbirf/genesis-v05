@@ -249,11 +249,12 @@ class DistributedStore:
             raise ValueError("artifact revision requires derivation_id")
         return {"artifact_id": artifact_id, "derivation_id": derivation_id}
 
+    @staticmethod
     def _invalidate_descendants_locked(
-        self, conn: sqlite3.Connection, cause_name: str, cause_revision: dict
+        conn: sqlite3.Connection, cause_name: str, cause_revision: dict
     ) -> list[dict]:
         """Append invalidations and unselect only derivations descended from a revision."""
-        queue = [(cause_name, self._normalize_revision(cause_revision))]
+        queue = [(cause_name, DistributedStore._normalize_revision(cause_revision))]
         visited: set[tuple[str, str]] = set()
         invalidated: list[dict] = []
         while queue:
@@ -276,11 +277,11 @@ class DistributedStore:
                 if child_key in visited:
                     continue
                 descriptor = json.loads(descriptor_json)
-                record = self._derivation_record(
+                record = DistributedStore._derivation_record(
                     child_name, child_id, child_artifact_id, producer, task_id,
                     parents, descriptor, created_at,
                 )
-                if (self._derivation_id(
+                if (DistributedStore._derivation_id(
                         child_name, child_artifact_id, producer, task_id,
                         parents, descriptor,
                     ) != child_id or digest(record) != record_sha):
@@ -500,9 +501,7 @@ class DistributedStore:
             published[name] = artifact_id
             if previous and previous[1] and previous != (artifact_id, derivation_id):
                 invalidated = DistributedStore._invalidate_descendants_locked(
-                    # The helper only uses the instance-independent schema and
-                    # methods; construct no second store or database.
-                    _InvalidationStoreView(), conn, name,
+                    conn, name,
                     {"artifact_id": previous[0], "derivation_id": previous[1]},
                 )
                 if invalidated:
