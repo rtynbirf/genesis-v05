@@ -833,11 +833,18 @@ class DistributedStore:
                             f"derivation depends on invalidated parent: {name}/{derivation_id[:12]}"
                         )
 
+        invalidated_artifacts = {
+            (name, artifact_id)
+            for (name, derivation_id, artifact_id, *_rest) in derivation_rows
+            if (name, derivation_id) in invalidated_keys
+        }
         for name, artifact_id, derivation_id in latest_rows:
             if names is not None and name not in names:
                 continue
             if derivation_id is None:
-                continue  # no selected revision while descendants are being recomputed
+                if (name, artifact_id) not in invalidated_artifacts:
+                    failures.append(f"latest pointer has no selected derivation: {name}")
+                continue  # intentionally unselected while descendants are being recomputed
             if (name, derivation_id) not in derivation_keys:
                 failures.append(f"latest pointer references missing derivation: {name}/{derivation_id[:12]}")
             elif (name, derivation_id) in invalidated_keys:
