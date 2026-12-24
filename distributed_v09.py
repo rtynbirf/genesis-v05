@@ -227,8 +227,11 @@ class DistributedStore:
             if derivation_id:
                 continue
             witness = conn.execute(
-                "SELECT derivation_id FROM derivations "
-                "WHERE name=? AND artifact_id=? ORDER BY created_at, derivation_id LIMIT 1",
+                "SELECT d.derivation_id FROM derivations d "
+                "WHERE d.name=? AND d.artifact_id=? "
+                "AND NOT EXISTS (SELECT 1 FROM derivation_invalidations i "
+                "WHERE i.name=d.name AND i.derivation_id=d.derivation_id) "
+                "ORDER BY d.created_at, d.derivation_id LIMIT 1",
                 (name, artifact_id),
             ).fetchone()
             if witness is not None:
@@ -969,7 +972,10 @@ class DistributedStore:
                 current_inputs = {}
                 for name in requires:
                     found = conn.execute(
-                        "SELECT artifact_id, derivation_id FROM latest WHERE name=?",
+                        "SELECT l.artifact_id, l.derivation_id FROM latest l "
+                        "WHERE l.name=? AND l.derivation_id IS NOT NULL "
+                        "AND NOT EXISTS (SELECT 1 FROM derivation_invalidations i "
+                        "WHERE i.name=l.name AND i.derivation_id=l.derivation_id)",
                         (name,),
                     ).fetchone()
                     if found is None or not found[1]:
@@ -1122,7 +1128,9 @@ class DistributedStore:
             ).fetchall()
             latest = {
                 name: artifact_id for name, artifact_id in conn.execute(
-                    "SELECT name, artifact_id FROM latest WHERE derivation_id IS NOT NULL"
+                    "SELECT name, artifact_id FROM latest l WHERE derivation_id IS NOT NULL "
+                    "AND NOT EXISTS (SELECT 1 FROM derivation_invalidations i "
+                    "WHERE i.name=l.name AND i.derivation_id=l.derivation_id)"
                 )
             }
         counts = {"DONE": 0, "FAILED": 0, "QUEUED": 0, "RUNNING": 0}
