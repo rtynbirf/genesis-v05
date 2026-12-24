@@ -13,6 +13,8 @@ a release. The project-wide production pause remains authoritative.
   SHA-256 and byte size are recorded.
 - The run ledger binds to the exact canonical plan SHA-256. A changed plan
   cannot silently reuse the prior ledger.
+- A POSIX advisory lock serializes controllers sharing one local state file;
+  state is reloaded only after the lock is acquired.
 - State replacement is atomic and fsyncs both the state file and parent
   directory.
 - A task persisted as RUNNING when the controller restarts becomes UNKNOWN.
