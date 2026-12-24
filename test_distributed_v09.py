@@ -443,6 +443,10 @@ class DistributedQueueLeaseTests(unittest.TestCase):
             self.assertEqual(result["final"], "ACCEPTED", result)
             descriptor = store.get_value("video")["execution_descriptor"]
             self.assertEqual(descriptor["worker"]["version"], "renderer-build-7")
+            self.assertEqual(
+                descriptor["runtime"]["source_sha256"],
+                hashlib.sha256(Path(__file__).with_name("distributed_v09.py").read_bytes()).hexdigest(),
+            )
             self.assertEqual(descriptor["declared"]["provider"]["id"], "fixture-provider")
             self.assertEqual(descriptor["declared"]["parameters"]["fps"], 24)
             self.assertEqual(store.verify_integrity(), [])
