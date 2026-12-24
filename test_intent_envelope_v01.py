@@ -51,6 +51,22 @@ class EnvelopeUnitTests(unittest.TestCase):
     def setUp(self):
         self.payload = base_payload()
 
+    def test_envelope_import_is_transport_only(self):
+        script = (
+            "import sys; import intent_envelope_v01; "
+            "forbidden={'intent_runtime_v08','runtime_v06','planner_v06','distributed_v09'}; "
+            "loaded=forbidden.intersection(sys.modules); "
+            "assert not loaded, f'envelope imported execution authority: {sorted(loaded)}'"
+        )
+        result = subprocess.run(
+            [sys.executable, "-c", script],
+            cwd=str(_ROOT),
+            capture_output=True,
+            text=True,
+            timeout=10,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+
     def test_valid_envelope_passes(self):
         e = ie.make_envelope(self.payload)
         self.assertEqual(e["schema_version"], "1.0")
