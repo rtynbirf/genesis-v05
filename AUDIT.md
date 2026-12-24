@@ -152,3 +152,5 @@ KNOWN_ISSUES.md дополнительно фиксирует эвристичн
 ## 10. Журнал обновлений (append-only)
 
 - 2026-12-24: создан единый аудит; зафиксированы снимок main, backlog 10/17, GitHub baseline 8/11, состояние Rulesets, workflow hardening и production BLOCKED/SUSPENDED.
+
+- 2026-12-24: PR [#284](https://github.com/rtynbirf/genesis-v05/pull/284), проверочный HEAD `d47b77c136429141d002e5e718b20eff9b0f5b2a`: `genesis-v05-watch` run `51592303043` SUCCESS; `production-cycle-212` run `51592307478` SUCCESS; agent PR gate run `51592307474` SUCCESS, при этом job `agent-pr-gate` был skipped, а `selftest` SUCCESS. PR не слит: требуется независимое approval по Ruleset.
