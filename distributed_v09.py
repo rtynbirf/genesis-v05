@@ -552,8 +552,12 @@ class DistributedStore:
         """Authoritative selected revision map: content ID plus derivation ID."""
         with closing(_connect(self.db_path)) as conn:
             rows = conn.execute(
-                "SELECT name, artifact_id, derivation_id FROM latest "
-                "WHERE derivation_id IS NOT NULL"
+                "SELECT l.name, l.artifact_id, l.derivation_id FROM latest l "
+                "JOIN derivations d ON d.name=l.name AND d.artifact_id=l.artifact_id "
+                "AND d.derivation_id=l.derivation_id "
+                "WHERE l.derivation_id IS NOT NULL "
+                "AND NOT EXISTS (SELECT 1 FROM derivation_invalidations i "
+                "WHERE i.name=l.name AND i.derivation_id=l.derivation_id)"
             ).fetchall()
             invalid = {
                 (name, derivation_id)
@@ -983,6 +987,8 @@ class DistributedStore:
                 for name in requires:
                     found = conn.execute(
                         "SELECT l.artifact_id, l.derivation_id FROM latest l "
+                        "JOIN derivations d ON d.name=l.name AND d.artifact_id=l.artifact_id "
+                        "AND d.derivation_id=l.derivation_id "
                         "WHERE l.name=? AND l.derivation_id IS NOT NULL "
                         "AND NOT EXISTS (SELECT 1 FROM derivation_invalidations i "
                         "WHERE i.name=l.name AND i.derivation_id=l.derivation_id)",
@@ -1138,7 +1144,9 @@ class DistributedStore:
             ).fetchall()
             latest = {
                 name: artifact_id for name, artifact_id in conn.execute(
-                    "SELECT name, artifact_id FROM latest l WHERE derivation_id IS NOT NULL "
+                    "SELECT l.name, l.artifact_id FROM latest l "
+                    "JOIN derivations d ON d.name=l.name AND d.artifact_id=l.artifact_id "
+                    "AND d.derivation_id=l.derivation_id WHERE l.derivation_id IS NOT NULL "
                     "AND NOT EXISTS (SELECT 1 FROM derivation_invalidations i "
                     "WHERE i.name=l.name AND i.derivation_id=l.derivation_id)"
                 )
