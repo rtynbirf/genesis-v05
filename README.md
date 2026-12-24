@@ -119,6 +119,7 @@ python3 -m unittest -v test_distributed_v09           # распределённ
 - `latest` хранит выбранную пару `(artifact_id, derivation_id)`; claim атомарно закрепляет входные пары и монотонный `claim_generation`. Completion, heartbeat, fail и abandon принимаются только для точного поколения.
 - Смена выбранной derivation каскадно инвалидирует только её потомков; не затронутые ветви остаются выбранными. Release Manifest включает точный `derivation_id`.
 - Миграция аддитивна: старые content IDs и manifests читаются; старые lineage явно маркируются `LEGACY_UNDECLARED`, а не выдаются за точную историю. CI/review для R0-инкремента ожидаются; это описание реализации на отдельной ветке, не заявление о приёмке.
+- Версии контракта R0: Store Schema `GENESIS-DISTRIBUTED-STORE-2`, Run Schema `GENESIS-RUNTIME-RUN-0.9.1`, Release Manifest `GENESIS-RELEASE-MANIFEST-2`; переход v1→v2 записывается отдельным событием журнала.
 
 `visual_qa_v09.py` — независимый визуальный Witness поверх структурного QA v0.7. ffprobe доказывает корректность контейнера, но не живость картинки, поэтому пиксельный слой отдельно перечитывает итоговые байты артефакта:
 
