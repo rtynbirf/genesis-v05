@@ -93,6 +93,21 @@ class OrchestratorExecutionTests(unittest.TestCase):
             self.assertEqual(artifact["bytes"], 2)
             self.assertEqual(len(artifact["sha256"]), 64)
 
+    def test_worker_stdout_and_stderr_are_not_persisted(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            value = plan([task(
+                "quiet",
+                "import sys; print('sensitive-out'); print('sensitive-err', file=sys.stderr)",
+            )])
+            state_path = root / "state.json"
+            result = Dispatcher(value, root, state_path).run()
+            serialized = state_path.read_text(encoding="utf-8")
+            self.assertEqual(result.exit_code, 0)
+            self.assertNotIn("sensitive-out", serialized)
+            self.assertNotIn("sensitive-err", serialized)
+            self.assertNotIn("log_tail", result.state["nodes"]["quiet"])
+
     def test_successful_task_is_not_reexecuted(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
