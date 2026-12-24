@@ -373,12 +373,16 @@ class DistributedStore:
         staged = []
         for node in plan["nodes"]:
             rules = {name: acceptance.get(name, {}) for name in node["produces"]}
+            declared_descriptor = node.get("execution_descriptor", {})
+            if not isinstance(declared_descriptor, dict):
+                raise ValueError(f"{node['process_id']}: execution_descriptor must be an object")
             staged.append((
                 node["process_id"], node["capability"],
                 canonical(list(node["requires"])),
                 canonical(list(node["produces"])),
                 canonical(list(node.get("resources", ()))),
-                canonical(rules), max_attempts, now, now,
+                canonical(rules), canonical(declared_descriptor),
+                max_attempts, now, now,
             ))
         with closing(_connect(self.db_path)) as conn:
             conn.execute("BEGIN IMMEDIATE")
@@ -387,8 +391,8 @@ class DistributedStore:
                     conn.execute(
                         "INSERT OR IGNORE INTO tasks"
                         "(process_id, capability, requires, produces, resources,"
-                        " acceptance, status, max_attempts, created_at, updated_at)"
-                        " VALUES (?,?,?,?,?,?,'QUEUED',?,?,?)",
+                        " acceptance, execution_descriptor, status, max_attempts, created_at, updated_at)"
+                        " VALUES (?,?,?,?,?,?,?,'QUEUED',?,?,?)",
                         row,
                     )
                     self._event(conn, "TASK_ENQUEUED", task_id=row[0],
@@ -404,8 +408,15 @@ class DistributedStore:
         with closing(_connect(self.db_path)) as conn:
             conn.execute("BEGIN IMMEDIATE")
             try:
-                ids = self._publish_locked(conn, values, producer="external",
-                                           task_id=None, parent_artifacts={})
+                ids = self._publish_locked(
+                    conn, values, producer="external", task_id=None,
+                    parent_revisions={},
+                    execution_descriptor={
+                        "schema": EXECUTION_DESCRIPTOR_SCHEMA,
+                        "kind": "external_seed",
+                        "completeness": "DECLARED_EXTERNAL_INPUT",
+                    },
+                )
                 conn.commit()
             except Exception:
                 conn.rollback()
@@ -416,22 +427,38 @@ class DistributedStore:
     @staticmethod
     def _publish_locked(conn: sqlite3.Connection, values: dict, producer: str,
                         task_id: str | None,
-                        parent_artifacts: dict[str, str]) -> dict[str, str]:
+                        parent_revisions: dict | None = None,
+                        execution_descriptor: dict | None = None) -> dict[str, str]:
         if not isinstance(values, dict) or not values:
             raise ValueError("artifact values must be a non-empty object")
+        parent_revisions = dict(parent_revisions or {})
+        descriptor = dict(execution_descriptor or {
+            "schema": EXECUTION_DESCRIPTOR_SCHEMA,
+            "completeness": "UNDECLARED",
+        })
+        if descriptor.get("schema") != EXECUTION_DESCRIPTOR_SCHEMA:
+            raise ValueError("execution descriptor schema mismatch")
+        for parent_name, revision in parent_revisions.items():
+            parent_revisions[parent_name] = DistributedStore._normalize_revision(revision)
+
         now = time()
         published = {}
         for name, value in values.items():
             frozen = json.loads(canonical(value))
             value_sha = digest(frozen)
+            # Preserve the legacy content identity formula for all consumers.
             artifact_id = digest({"name": name, "content_sha256": value_sha})
-            record = {
+            parent_artifacts = {
+                parent_name: revision["artifact_id"]
+                for parent_name, revision in parent_revisions.items()
+            }
+            legacy_record = {
                 "artifact_id": artifact_id, "name": name,
                 "content_sha256": value_sha, "value": frozen,
                 "producer": producer, "task_id": task_id,
-                "parent_artifacts": dict(parent_artifacts), "created_at": now,
+                "parent_artifacts": parent_artifacts, "created_at": now,
             }
-            record_sha = digest(record)
+            record_sha = digest(legacy_record)
             conn.execute(
                 "INSERT OR IGNORE INTO artifacts"
                 "(name, artifact_id, content_sha256, producer, task_id,"
@@ -440,14 +467,68 @@ class DistributedStore:
                 (name, artifact_id, value_sha, producer, task_id,
                  canonical(parent_artifacts), canonical(frozen), record_sha, now),
             )
+
+            derivation_id = DistributedStore._derivation_id(
+                name, artifact_id, producer, task_id,
+                parent_revisions, descriptor,
+            )
+            derivation_record = DistributedStore._derivation_record(
+                name, derivation_id, artifact_id, producer, task_id,
+                parent_revisions, descriptor, now,
+            )
             conn.execute(
-                "INSERT INTO latest(name, artifact_id) VALUES (?,?)"
-                " ON CONFLICT(name) DO UPDATE SET artifact_id=excluded.artifact_id",
-                (name, artifact_id),
+                "INSERT OR IGNORE INTO derivations"
+                "(name, derivation_id, artifact_id, producer, task_id,"
+                " parent_revisions, execution_descriptor, derivation_sha256, created_at)"
+                " VALUES (?,?,?,?,?,?,?,?,?)",
+                (name, derivation_id, artifact_id, producer, task_id,
+                 canonical(parent_revisions), canonical(descriptor),
+                 digest(derivation_record), now),
+            )
+
+            previous = conn.execute(
+                "SELECT artifact_id, derivation_id FROM latest WHERE name=?",
+                (name,),
+            ).fetchone()
+            conn.execute(
+                "INSERT INTO latest(name, artifact_id, derivation_id) VALUES (?,?,?)"
+                " ON CONFLICT(name) DO UPDATE SET"
+                " artifact_id=excluded.artifact_id,"
+                " derivation_id=excluded.derivation_id",
+                (name, artifact_id, derivation_id),
             )
             published[name] = artifact_id
-        DistributedStore._event(conn, "ARTIFACTS_PUBLISHED", producer=producer,
-                                task_id=task_id, artifacts=dict(published))
+            if previous and previous[1] and previous != (artifact_id, derivation_id):
+                invalidated = DistributedStore._invalidate_descendants_locked(
+                    # The helper only uses the instance-independent schema and
+                    # methods; construct no second store or database.
+                    _InvalidationStoreView(), conn, name,
+                    {"artifact_id": previous[0], "derivation_id": previous[1]},
+                )
+                if invalidated:
+                    DistributedStore._event(
+                        conn, "DESCENDANTS_INVALIDATED",
+                        changed_name=name,
+                        previous_revision={
+                            "artifact_id": previous[0],
+                            "derivation_id": previous[1],
+                        },
+                        new_revision={
+                            "artifact_id": artifact_id,
+                            "derivation_id": derivation_id,
+                        },
+                        invalidated=invalidated,
+                    )
+        DistributedStore._event(
+            conn, "ARTIFACTS_PUBLISHED", producer=producer,
+            task_id=task_id, artifacts=dict(published),
+            derivations={
+                name: conn.execute(
+                    "SELECT derivation_id FROM latest WHERE name=?", (name,)
+                ).fetchone()[0]
+                for name in published
+            },
+        )
         return published
 
     def latest_artifacts(self) -> dict[str, str]:
