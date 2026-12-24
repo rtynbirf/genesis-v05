@@ -229,3 +229,13 @@ INV_LEDGER.jsonl, .github/dependabot.yml (github-actions only — stdlib-only),
 - Re-evaluated descendants reset their retry budget for the new input revision; unrelated tasks retain their previous state.
 - Clarified the guarantee: publication is fenced by exact claim generation; external side effects are not called exactly-once unless the external provider implements its own idempotency/fencing.
 - Exact-HEAD `genesis-v05-watch` run 51665577690 was observed QUEUED. No PASS or ACCEPTED is claimed. Independent review remains absent.
+
+### R0 implementation follow-up 2 · 2026-12-24 · PR #289
+
+- Exact candidate HEAD: `4eb9c8c5f37375dd85a635cbb6d2a252fd6a4a4e`.
+- Regression suite expanded to 20 test methods.
+- Added an actual worker race: the latest pointer changes after claim but before the worker reads; the worker reads the pinned old revision and completion rejects/requeues it, then the next generation succeeds on the new revision.
+- Execution descriptors now bind the declared provider/model/parameters, exact task contract, worker version, Python identity, and SHA-256 of the runtime source; completion verifies the descriptor against the stored task and executing runtime.
+- Artifact reads verify the full derivation ancestry iteratively (no Python recursion-depth limit); a tampered ancestor content record blocks a derived read.
+- Invalidation remains targeted; historical derivations are retained, stale selected descendants are unselected, re-evaluation resets only their retry budget, and unrelated branches remain selected.
+- Exact-HEAD CI and independent review remain pending. No production content or release state changed.
