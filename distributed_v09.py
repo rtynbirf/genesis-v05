@@ -399,6 +399,16 @@ class DistributedStore:
                         " VALUES (?,?,?,?,?,?,?,'QUEUED',?,?,?)",
                         row,
                     )
+                    existing = conn.execute(
+                        "SELECT capability, requires, produces, resources, acceptance, "
+                        "execution_descriptor, max_attempts FROM tasks WHERE process_id=?",
+                        (row[0],),
+                    ).fetchone()
+                    expected = tuple(row[1:8])
+                    if existing != expected:
+                        raise ValueError(
+                            f"task identity collision with a different execution contract: {row[0]}"
+                        )
                     self._event(conn, "TASK_ENQUEUED", task_id=row[0],
                                 capability=row[1])
                 conn.commit()
