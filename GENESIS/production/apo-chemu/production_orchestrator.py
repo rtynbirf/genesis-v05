@@ -249,51 +249,63 @@ class Dispatcher:
             self.persist()
 
     def _reconcile_succeeded_artifacts(self) -> None:
-        """Recheck persisted output evidence before trusting a prior success."""
+        """Recheck prior outputs and cascade invalidation through the DAG."""
         changed = False
-        for task_id, node in self.state["nodes"].items():
-            if node.get("status") != "SUCCEEDED":
+        for task_id in self.order:
+            node = self.state["nodes"].get(task_id)
+            if not isinstance(node, dict) or node.get("status") != "SUCCEEDED":
                 continue
-            declared = self.tasks[task_id].get("outputs", [])
-            artifacts = node.get("artifacts")
+
+            failed_dependencies = [
+                dep for dep in self.tasks[task_id].get("depends_on", [])
+                if self.state["nodes"].get(dep, {}).get("status") != "SUCCEEDED"
+            ]
             reason = None
-            if not isinstance(artifacts, list):
-                reason = "persisted success has no valid artifact evidence list"
-            elif [item.get("path") for item in artifacts if isinstance(item, dict)] != declared:
-                reason = "persisted artifact paths do not match the plan outputs"
+            event_name = "UNKNOWN_DEPENDENCY_RECONCILIATION"
+            if failed_dependencies:
+                reason = "upstream task result is not verified: " + ", ".join(failed_dependencies)
             else:
-                for artifact in artifacts:
-                    if not isinstance(artifact, dict):
-                        reason = "persisted artifact evidence entry is malformed"
-                        break
-                    relative = artifact.get("path")
-                    digest = artifact.get("sha256")
-                    size = artifact.get("bytes")
-                    if (
-                        not isinstance(relative, str)
-                        or not isinstance(digest, str)
-                        or len(digest) != 64
-                        or any(char not in "0123456789abcdef" for char in digest)
-                        or not isinstance(size, int)
-                        or isinstance(size, bool)
-                        or size <= 0
-                    ):
-                        reason = "persisted artifact evidence fields are malformed"
-                        break
-                    try:
-                        path = self._safe_path(relative)
-                        if not path.is_file() or path.stat().st_size != size:
-                            reason = f"artifact missing or size changed: {relative}"
+                event_name = "UNKNOWN_ARTIFACT_RECONCILIATION"
+                declared = self.tasks[task_id].get("outputs", [])
+                artifacts = node.get("artifacts")
+                if not isinstance(artifacts, list):
+                    reason = "persisted success has no valid artifact evidence list"
+                elif [item.get("path") for item in artifacts if isinstance(item, dict)] != declared:
+                    reason = "persisted artifact paths do not match the plan outputs"
+                else:
+                    for artifact in artifacts:
+                        if not isinstance(artifact, dict):
+                            reason = "persisted artifact evidence entry is malformed"
                             break
-                        if sha256_file(path) != digest:
-                            reason = f"artifact hash changed: {relative}"
+                        relative = artifact.get("path")
+                        digest = artifact.get("sha256")
+                        size = artifact.get("bytes")
+                        if (
+                            not isinstance(relative, str)
+                            or not isinstance(digest, str)
+                            or len(digest) != 64
+                            or any(char not in "0123456789abcdef" for char in digest)
+                            or not isinstance(size, int)
+                            or isinstance(size, bool)
+                            or size <= 0
+                        ):
+                            reason = "persisted artifact evidence fields are malformed"
                             break
-                    except (OSError, PlanError) as exc:
-                        reason = f"artifact path cannot be verified: {relative}: {exc}"
-                        break
+                        try:
+                            path = self._safe_path(relative)
+                            if not path.is_file() or path.stat().st_size != size:
+                                reason = f"artifact missing or size changed: {relative}"
+                                break
+                            if sha256_file(path) != digest:
+                                reason = f"artifact hash changed: {relative}"
+                                break
+                        except (OSError, PlanError) as exc:
+                            reason = f"artifact path cannot be verified: {relative}: {exc}"
+                            break
+
             if reason:
                 node.update(status="UNKNOWN", reason=reason)
-                self.event("UNKNOWN_ARTIFACT_RECONCILIATION", task_id, reason=reason)
+                self.event(event_name, task_id, reason=reason)
                 changed = True
         if changed:
             self.persist()
@@ -314,6 +326,7 @@ class Dispatcher:
 
     def _run_locked(self) -> RunResult:
         self._recover_interrupted_nodes()
+        self._reconcile_succeeded_artifacts()
         for task_id in self.order:
             task = self.tasks[task_id]
             node = self.state["nodes"].setdefault(task_id, {"status": "PENDING", "attempts": 0})
