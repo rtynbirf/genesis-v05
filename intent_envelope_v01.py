@@ -527,6 +527,7 @@ def finished_durable(journal_path: str | Path, envelope: dict, outcome: str) -> 
 # --------------------------------------------------------------------------
 
 @_journal_locked
+@_journal_locked
 def recover(
     journal_path: str | Path,
     *,
@@ -535,88 +536,103 @@ def recover(
 ) -> list[dict]:
     """Replay the journal and return one decision per idempotency_key.
 
-    Decision matrix (fail-closed):
-    - terminal SUCCEEDED                    -> NOOP;
-    - STARTED with live lease               -> BLOCK_REDISPATCH (lease_active:
-        another executor may still be running);
-    - DISPATCH_INTENT without STARTED, or
-      STARTED with expired lease            -> UNKNOWN_WINDOW;
-        + independent NOT_EXECUTED evidence -> ALLOW_REDISPATCH;
-        + without evidence                  -> BLOCK_REDISPATCH;
-    - terminal FAILED                       -> ALLOW_REDISPATCH (effect known,
-        artifact not produced).
-
-    Evidence is verified before use (kind, key binding, probe digest,
-    producer independence).  Invalid evidence is rejected, never trusted.
+    Earlier UNKNOWN attempts remain in the audit history, but once independent
+    evidence authorizes a later DISPATCH_INTENT, recovery evaluates that latest
+    attempt. A known FAILED latest attempt is retryable; an unresolved latest
+    attempt still requires independent NOT_EXECUTED evidence.
     """
     now = _parse_utc(now_utc or utc_now_iso())
     events, _ = load_events(journal_path)
     per_env: dict[str, dict] = {}
+    latest_by_key: dict[str, str] = {}
     for ev in events:
         eid = ev["envelope_id"]
-        per_env.setdefault(eid, {"key": ev.get("idempotency_key"), "state": None,
+        key = ev.get("idempotency_key") or "?"
+        per_env.setdefault(eid, {"key": key, "state": None,
                                  "lease_deadline": None, "attempt": 1})
         if ev.get("attempt"):
             per_env[eid]["attempt"] = ev["attempt"]
         if ev["event"] == "STARTED":
             per_env[eid]["lease_deadline"] = ev.get("lease_deadline_utc")
+        if ev["event"] == "DISPATCH_INTENT":
+            latest_by_key[key] = eid
         per_env[eid]["state"] = _envelope_state_from_events(events, eid)
 
     by_key: dict[str, list[str]] = {}
     for eid, info in per_env.items():
-        by_key.setdefault(info["key"] or "?", []).append(eid)
+        by_key.setdefault(info["key"], []).append(eid)
 
     decisions = []
     for key, env_ids in sorted(by_key.items()):
         states = {per_env[e]["state"] for e in env_ids}
+        latest_id = latest_by_key.get(key, env_ids[-1])
+        latest_state = per_env[latest_id]["state"]
         if "SUCCEEDED" in states:
-            decisions.append({"idempotency_key": key, "state": "SUCCEEDED", "action": "NOOP",
-                              "reason": "operation already succeeded", "envelope_ids": env_ids})
+            decisions.append({
+                "idempotency_key": key, "state": "SUCCEEDED", "action": "NOOP",
+                "reason": "operation already succeeded", "envelope_ids": env_ids,
+            })
             continue
-        if "CANCELLED" in states and states <= {"CANCELLED"}:
-            decisions.append({"idempotency_key": key, "state": "CANCELLED", "action": "BLOCK_REDISPATCH",
-                              "reason": "explicitly cancelled", "envelope_ids": env_ids})
-            continue
-        # live lease check: any STARTED envelope whose lease is still valid
-        lease_live = False
-        for eid in env_ids:
-            deadline = per_env[eid]["lease_deadline"]
-            if per_env[eid]["state"] == "STARTED" and deadline:
-                if _parse_utc(deadline) > now:
-                    lease_live = True
+
+        # A live lease on any attempt is authoritative even if history is odd.
+        lease_live = any(
+            per_env[eid]["state"] == "STARTED"
+            and per_env[eid]["lease_deadline"]
+            and _parse_utc(per_env[eid]["lease_deadline"]) > now
+            for eid in env_ids
+        )
         if lease_live:
-            decisions.append({"idempotency_key": key, "state": "IN_FLIGHT", "action": "BLOCK_REDISPATCH",
-                              "reason": "lease_active: executor may still be running", "envelope_ids": env_ids})
+            decisions.append({
+                "idempotency_key": key, "state": "IN_FLIGHT",
+                "action": "BLOCK_REDISPATCH",
+                "reason": "lease_active: executor may still be running",
+                "envelope_ids": env_ids,
+            })
             continue
-        if "FAILED" in states and states <= {"FAILED"}:
-            decisions.append({"idempotency_key": key, "state": "FAILED", "action": "ALLOW_REDISPATCH",
-                              "reason": "failure recorded, effect known: artifact not produced",
-                              "envelope_ids": env_ids})
+
+        if latest_state == "CANCELLED":
+            decisions.append({
+                "idempotency_key": key, "state": "CANCELLED",
+                "action": "BLOCK_REDISPATCH", "reason": "latest attempt was explicitly cancelled",
+                "envelope_ids": env_ids,
+            })
             continue
-        # everything unresolved is an unknown window: DISPATCH_INTENT without
-        # STARTED, expired lease, or UNKNOWN_MARKED
-        decision = {"idempotency_key": key, "state": "UNKNOWN_WINDOW", "action": "BLOCK_REDISPATCH",
-                    "reason": "unknown effect: independent NOT_EXECUTED evidence required",
-                    "envelope_ids": env_ids}
+        if latest_state == "FAILED":
+            decisions.append({
+                "idempotency_key": key, "state": "FAILED",
+                "action": "ALLOW_REDISPATCH",
+                "reason": "latest attempt failed; effect is known and no artifact was accepted",
+                "envelope_ids": env_ids,
+            })
+            continue
+
+        # The latest attempt is unresolved: DISPATCH_INTENT without STARTED,
+        # STARTED with an expired lease, or UNKNOWN_MARKED.
+        decision = {
+            "idempotency_key": key, "state": "UNKNOWN_WINDOW",
+            "action": "BLOCK_REDISPATCH",
+            "reason": "unknown effect: independent NOT_EXECUTED evidence required",
+            "envelope_ids": env_ids,
+        }
         producer_name = _payload_producer(events, key)
         accepted = None
         for item in evidence or []:
             try:
                 _evidence_selfcheck(item, key, producer_name)
             except ValueError:
-                continue  # invalid evidence is rejected, never trusted
+                continue
             accepted = item
             break
         if accepted is not None:
             decision["action"] = "ALLOW_REDISPATCH"
             decision["reason"] = "independent NOT_EXECUTED evidence accepted"
             decision["evidence_id"] = accepted.get("evidence_id")
-            if "UNKNOWN" not in states:
+            if latest_state != "UNKNOWN":
                 append_event(journal_path, {
                     "event": "UNKNOWN_MARKED",
                     "idempotency_key": key,
-                    "envelope_id": env_ids[0],
-                    "attempt": max(per_env[e]["attempt"] for e in env_ids),
+                    "envelope_id": latest_id,
+                    "attempt": per_env[latest_id]["attempt"],
                     "at_utc": utc_now_iso(),
                     "evidence_id": accepted.get("evidence_id"),
                 })
