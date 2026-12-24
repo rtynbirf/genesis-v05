@@ -3,6 +3,7 @@
 """GENESIS v0.9 — distributed queue, lease, visual QA and release gate tests."""
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import shutil
@@ -14,7 +15,7 @@ import threading
 import unittest
 from pathlib import Path
 
-from distributed_v09 import (\n    EXECUTION_DESCRIPTOR_SCHEMA, DistributedStore, DistributedWorker,\n)
+from distributed_v09 import (\n    EXECUTION_DESCRIPTOR_SCHEMA, RUN_SCHEMA, DistributedStore, DistributedWorker,\n)
 from engine_v0_2 import digest
 from operator_space_v06 import GoalSpec
 from planner_v06 import DAGPlanner, ProcessCatalog, ProcessSpec
@@ -76,8 +77,23 @@ def complete_claim(store: DistributedStore, claim: dict, owner: str, outputs: di
         claimed_inputs=claim["input_revisions"],
         execution_descriptor={
             "schema": EXECUTION_DESCRIPTOR_SCHEMA,
-            "runtime": {"module": "test_distributed_v09"},
+            "runtime": {
+                "module": "distributed_v09",
+                "schema": RUN_SCHEMA,
+                "python_implementation": sys.implementation.name,
+                "python_version": ".".join(str(part) for part in sys.version_info[:3]),
+                "source_sha256": hashlib.sha256(
+                    Path(__file__).with_name("distributed_v09.py").read_bytes()
+                ).hexdigest(),
+            },
             "worker": {"capability": claim["capability"], "version": "fixture-1"},
+            "task_contract": {
+                "process_id": claim["task_id"],
+                "requires": claim["requires"],
+                "produces": claim["produces"],
+                "resources": claim["resources"],
+                "acceptance": claim["acceptance"],
+            },
             "declared": claim["declared_execution_descriptor"],
         },
     )
