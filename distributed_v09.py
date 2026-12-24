@@ -620,6 +620,19 @@ class DistributedStore:
             raise KeyError(f"artifact derivation not found: {name}")
         if invalidated:
             raise ValueError(f"artifact derivation is invalidated: {name}")
+        for parent_name, parent_revision in json.loads(derivation[2]).items():
+            parent_id = parent_revision.get("derivation_id")
+            if parent_id is None:
+                continue  # explicit legacy content-only ancestry
+            with closing(_connect(self.db_path)) as conn:
+                parent = conn.execute(
+                    "SELECT 1 FROM derivations d WHERE d.name=? AND d.artifact_id=? "
+                    "AND d.derivation_id=? AND NOT EXISTS (SELECT 1 FROM derivation_invalidations i "
+                    "WHERE i.name=d.name AND i.derivation_id=d.derivation_id)",
+                    (parent_name, parent_revision["artifact_id"], parent_id),
+                ).fetchone()
+            if parent is None:
+                raise ValueError(f"artifact parent revision is unavailable or invalidated: {parent_name}")
 
         value = json.loads(artifact[6])
         legacy_record = {
@@ -856,21 +869,23 @@ class DistributedStore:
                      attempt, max_attempts, generation) in rows:
                     if status in {"DONE", "FAILED"}:
                         continue
+                    candidate_takeover = False
                     if status == "RUNNING":
                         if claim_expires is not None and float(claim_expires) >= now:
                             continue
-                        takeover = True
+                        candidate_takeover = True
                     requires = json.loads(req_json)
                     if any(name not in latest for name in requires):
                         continue
-                    if status == "RUNNING" and attempt >= max_attempts:
+                    if attempt >= max_attempts:
                         conn.execute(
                             "UPDATE tasks SET status='FAILED', claim_owner=NULL, "
                             "claim_expires=NULL, claim_inputs=NULL, last_error=?, updated_at=? "
-                            "WHERE process_id=? AND status='RUNNING' AND claim_generation=?",
-                            ("lease expired after maximum claim attempts", now, pid, generation),
+                            "WHERE process_id=? AND status IN ('QUEUED','RUNNING') "
+                            "AND claim_generation=?",
+                            ("maximum claim attempts exhausted", now, pid, generation),
                         )
-                        self._event(conn, "TASK_FAILED_EXPIRED_MAX_ATTEMPTS",
+                        self._event(conn, "TASK_FAILED_MAX_ATTEMPTS",
                                     task_id=pid, attempt=attempt, generation=generation)
                         continue
                     chosen = {
@@ -885,6 +900,7 @@ class DistributedStore:
                         },
                         "previous_generation": generation,
                         "attempt": attempt,
+                        "takeover": candidate_takeover,
                     }
                     break
                 if chosen is None:
@@ -924,7 +940,7 @@ class DistributedStore:
                 raise
         chosen.pop("previous_generation", None)
         chosen["attempt"] = attempt
-        chosen["takeover"] = takeover
+        chosen["takeover"] = chosen.pop("takeover")
         chosen["claim_generation"] = next_generation
         chosen["lease_expires_at"] = now + ttl_seconds
         return chosen
@@ -1227,7 +1243,7 @@ class DistributedStore:
     def build_release_manifest(self, goal_id: str, required_outputs: list[str],
                                *, require_qa_pass: bool = True) -> dict:
         """Fail-closed release gate bound to exact selected content and derivation IDs."""
-        failures = list(self.verify_integrity(names=required_outputs))
+        failures = list(self.verify_integrity())
         outputs, qa = {}, {}
         latest = self.latest_revisions()
         for name in required_outputs:
