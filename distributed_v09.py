@@ -531,58 +531,254 @@ class DistributedStore:
         return published
 
     def latest_artifacts(self) -> dict[str, str]:
+        """Legacy content-only view; use latest_revisions for execution decisions."""
         with closing(_connect(self.db_path)) as conn:
             return dict(conn.execute("SELECT name, artifact_id FROM latest"))
 
-    def get_value(self, name: str) -> dict:
-        with closing(_connect(self.db_path)) as conn:
-            found = conn.execute(
-                "SELECT artifact_id FROM latest WHERE name=?", (name,)
-            ).fetchone()
-            if found is None:
-                raise KeyError(f"artifact not published: {name}")
-            artifact_id = found[0]
-            row = conn.execute(
-                "SELECT name, artifact_id, content_sha256, producer, task_id,"
-                " parent_artifacts, value, record_sha256, created_at"
-                " FROM artifacts WHERE name=? AND artifact_id=?",
-                (name, artifact_id),
-            ).fetchone()
-        if row is None:
-            raise KeyError(f"latest pointer references missing artifact: {name}")
-        record = {
-            "artifact_id": row[1], "name": row[0], "content_sha256": row[2],
-            "producer": row[3], "task_id": row[4],
-            "parent_artifacts": json.loads(row[5]), "value": json.loads(row[6]),
-            "created_at": row[8],
-        }
-        if digest(record) != row[7]:
-            raise ValueError(f"artifact provenance integrity failure: {name}")
-        return record
-
-    def verify_integrity(self, names: list[str] | None = None) -> list[str]:
-        """Recompute every record/content hash; return failures (empty = clean)."""
-        failures = []
+    def latest_revisions(self) -> dict[str, dict]:
+        """Authoritative selected revision map: content ID plus derivation ID."""
         with closing(_connect(self.db_path)) as conn:
             rows = conn.execute(
-                "SELECT name, artifact_id, content_sha256, producer, task_id,"
-                " parent_artifacts, value, record_sha256, created_at"
-                " FROM artifacts"
+                "SELECT name, artifact_id, derivation_id FROM latest "
+                "WHERE derivation_id IS NOT NULL"
             ).fetchall()
+            invalid = {
+                (name, derivation_id)
+                for name, derivation_id in conn.execute(
+                    "SELECT name, derivation_id FROM derivation_invalidations"
+                )
+            }
+        result = {}
+        for name, artifact_id, derivation_id in rows:
+            if (name, derivation_id) in invalid:
+                raise ValueError(f"latest pointer selects invalidated derivation: {name}")
+            result[name] = {
+                "artifact_id": artifact_id,
+                "derivation_id": derivation_id,
+            }
+        return result
+
+    def get_value(self, name: str, *, revision: dict | None = None) -> dict:
+        """Read the selected revision, or the exact immutable revision supplied."""
+        if revision is None:
+            with closing(_connect(self.db_path)) as conn:
+                found = conn.execute(
+                    "SELECT artifact_id, derivation_id FROM latest WHERE name=?",
+                    (name,),
+                ).fetchone()
+            if found is None or not found[1]:
+                raise KeyError(f"no selected current revision for artifact: {name}")
+            selected = {"artifact_id": found[0], "derivation_id": found[1]}
+        else:
+            selected = self._normalize_revision(revision)
+
+        with closing(_connect(self.db_path)) as conn:
+            artifact = conn.execute(
+                "SELECT name, artifact_id, content_sha256, producer, task_id, "
+                "parent_artifacts, value, record_sha256, created_at "
+                "FROM artifacts WHERE name=? AND artifact_id=?",
+                (name, selected["artifact_id"]),
+            ).fetchone()
+            derivation = conn.execute(
+                "SELECT producer, task_id, parent_revisions, execution_descriptor, "
+                "derivation_sha256, created_at FROM derivations "
+                "WHERE name=? AND derivation_id=? AND artifact_id=?",
+                (name, selected["derivation_id"], selected["artifact_id"]),
+            ).fetchone()
+            invalidated = conn.execute(
+                "SELECT 1 FROM derivation_invalidations "
+                "WHERE name=? AND derivation_id=? LIMIT 1",
+                (name, selected["derivation_id"]),
+            ).fetchone()
+        if artifact is None:
+            raise KeyError(f"artifact content not found: {name}")
+        if derivation is None:
+            raise KeyError(f"artifact derivation not found: {name}")
+        if invalidated:
+            raise ValueError(f"artifact derivation is invalidated: {name}")
+
+        value = json.loads(artifact[6])
+        legacy_record = {
+            "artifact_id": artifact[1], "name": artifact[0],
+            "content_sha256": artifact[2], "producer": artifact[3],
+            "task_id": artifact[4], "parent_artifacts": json.loads(artifact[5]),
+            "value": value, "created_at": artifact[8],
+        }
+        if digest(legacy_record) != artifact[7] or digest(value) != artifact[2]:
+            raise ValueError(f"artifact content/provenance integrity failure: {name}")
+
+        parents = json.loads(derivation[2])
+        descriptor = json.loads(derivation[3])
+        derivation_record = self._derivation_record(
+            name, selected["derivation_id"], selected["artifact_id"],
+            derivation[0], derivation[1], parents, descriptor, derivation[5],
+        )
+        if (self._derivation_id(
+                name, selected["artifact_id"], derivation[0], derivation[1],
+                parents, descriptor,
+            ) != selected["derivation_id"]
+                or digest(derivation_record) != derivation[4]):
+            raise ValueError(f"artifact derivation integrity failure: {name}")
+        return {
+            "name": name,
+            "artifact_id": selected["artifact_id"],
+            "derivation_id": selected["derivation_id"],
+            "revision": selected,
+            "content_sha256": artifact[2],
+            "value": value,
+            "producer": derivation[0],
+            "task_id": derivation[1],
+            "parent_revisions": parents,
+            "execution_descriptor": descriptor,
+            "created_at": derivation[5],
+        }
+
+    def get_derivations(self, name: str,
+                        artifact_id: str | None = None) -> list[dict]:
+        query = (
+            "SELECT derivation_id, artifact_id, producer, task_id, "
+            "parent_revisions, execution_descriptor, derivation_sha256, created_at "
+            "FROM derivations WHERE name=?"
+        )
+        args: tuple = (name,)
+        if artifact_id is not None:
+            query += " AND artifact_id=?"
+            args = (name, artifact_id)
+        query += " ORDER BY created_at, derivation_id"
+        with closing(_connect(self.db_path)) as conn:
+            rows = conn.execute(query, args).fetchall()
+            invalidated = {
+                row[0] for row in conn.execute(
+                    "SELECT derivation_id FROM derivation_invalidations WHERE name=?",
+                    (name,),
+                )
+            }
+        result = []
+        for derivation_id, artifact_id_value, producer, task_id, parents_json, descriptor_json, record_sha, created_at in rows:
+            parents = json.loads(parents_json)
+            descriptor = json.loads(descriptor_json)
+            record = self._derivation_record(
+                name, derivation_id, artifact_id_value, producer, task_id,
+                parents, descriptor, created_at,
+            )
+            if (self._derivation_id(
+                    name, artifact_id_value, producer, task_id, parents, descriptor,
+                ) != derivation_id or digest(record) != record_sha):
+                raise ValueError(
+                    f"derivation provenance integrity failure: {name}/{derivation_id[:12]}"
+                )
+            result.append({
+                **record,
+                "invalidated": derivation_id in invalidated,
+            })
+        return result
+
+    def verify_integrity(self, names: list[str] | None = None) -> list[str]:
+        """Verify content, derivation witnesses, invalidations and selected pointers."""
+        failures = []
+        with closing(_connect(self.db_path)) as conn:
+            artifact_rows = conn.execute(
+                "SELECT name, artifact_id, content_sha256, producer, task_id, "
+                "parent_artifacts, value, record_sha256, created_at FROM artifacts"
+            ).fetchall()
+            derivation_rows = conn.execute(
+                "SELECT name, derivation_id, artifact_id, producer, task_id, "
+                "parent_revisions, execution_descriptor, derivation_sha256, created_at "
+                "FROM derivations"
+            ).fetchall()
+            invalidation_rows = conn.execute(
+                "SELECT invalidation_id, name, derivation_id, cause_name, "
+                "cause_derivation_id, created_at, record_sha256 "
+                "FROM derivation_invalidations"
+            ).fetchall()
+            latest_rows = conn.execute(
+                "SELECT name, artifact_id, derivation_id FROM latest"
+            ).fetchall()
+
+        artifact_keys = set()
         for (name, artifact_id, content_sha, producer, task_id, parents_json,
-             value_json, record_sha, created_at) in rows:
+             value_json, record_sha, created_at) in artifact_rows:
+            artifact_keys.add((name, artifact_id))
             if names is not None and name not in names:
                 continue
+            value = json.loads(value_json)
             record = {
                 "artifact_id": artifact_id, "name": name,
                 "content_sha256": content_sha, "producer": producer,
                 "task_id": task_id, "parent_artifacts": json.loads(parents_json),
-                "value": json.loads(value_json), "created_at": created_at,
+                "value": value, "created_at": created_at,
             }
             if digest(record) != record_sha:
                 failures.append(f"record hash mismatch: {name}/{artifact_id[:12]}")
-            elif digest(json.loads(value_json)) != content_sha:
+            elif digest(value) != content_sha:
                 failures.append(f"content hash mismatch: {name}/{artifact_id[:12]}")
+
+        derivation_keys = set()
+        witnessed = set()
+        for (name, derivation_id, artifact_id, producer, task_id, parents_json,
+             descriptor_json, record_sha, created_at) in derivation_rows:
+            derivation_keys.add((name, derivation_id))
+            if names is not None and name not in names:
+                continue
+            parents = json.loads(parents_json)
+            descriptor = json.loads(descriptor_json)
+            record = self._derivation_record(
+                name, derivation_id, artifact_id, producer, task_id,
+                parents, descriptor, created_at,
+            )
+            if (name, artifact_id) not in artifact_keys:
+                failures.append(f"orphan derivation: {name}/{derivation_id[:12]}")
+            elif (self._derivation_id(
+                    name, artifact_id, producer, task_id, parents, descriptor,
+                ) != derivation_id or digest(record) != record_sha):
+                failures.append(f"derivation record hash mismatch: {name}/{derivation_id[:12]}")
+            witnessed.add((name, artifact_id))
+            for parent_name, parent_revision in parents.items():
+                if parent_revision.get("derivation_id") is None:
+                    continue  # explicit legacy content-only ancestry
+                if (parent_name, parent_revision["derivation_id"]) not in derivation_keys:
+                    failures.append(
+                        f"missing parent derivation: {name}/{derivation_id[:12]} -> {parent_name}"
+                    )
+
+        for key in artifact_keys:
+            if (names is None or key[0] in names) and key not in witnessed:
+                failures.append(f"missing derivation witness: {key[0]}/{key[1][:12]}")
+
+        invalidated_keys = set()
+        for (invalidation_id, name, derivation_id, cause_name,
+             cause_derivation_id, created_at, record_sha) in invalidation_rows:
+            if names is not None and name not in names:
+                continue
+            body = {
+                "schema": INVALIDATION_SCHEMA,
+                "name": name,
+                "derivation_id": derivation_id,
+                "cause_name": cause_name,
+                "cause_derivation_id": cause_derivation_id,
+            }
+            record = {**body, "created_at": created_at}
+            if digest(body) != invalidation_id or digest(record) != record_sha:
+                failures.append(f"invalidation record hash mismatch: {name}/{derivation_id[:12]}")
+            if (name, derivation_id) not in derivation_keys:
+                failures.append(f"invalidation references missing derivation: {name}/{derivation_id[:12]}")
+            invalidated_keys.add((name, derivation_id))
+
+        for name, artifact_id, derivation_id in latest_rows:
+            if names is not None and name not in names:
+                continue
+            if derivation_id is None:
+                continue  # no selected revision while descendants are being recomputed
+            if (name, derivation_id) not in derivation_keys:
+                failures.append(f"latest pointer references missing derivation: {name}/{derivation_id[:12]}")
+            elif (name, derivation_id) in invalidated_keys:
+                failures.append(f"latest pointer selects invalidated derivation: {name}/{derivation_id[:12]}")
+            else:
+                found = next((row for row in derivation_rows
+                              if row[0] == name and row[1] == derivation_id), None)
+                if found and found[2] != artifact_id:
+                    failures.append(f"latest pointer content/derivation mismatch: {name}")
+
         return failures
 
     # ------------------------------------------------------------- claiming
