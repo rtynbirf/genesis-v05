@@ -307,7 +307,7 @@ class DistributedStore:
                      parent_revision["derivation_id"], now, digest(invalidation_record)),
                 ).rowcount
                 if inserted:
-                    self._event(
+                    DistributedStore._event(
                         conn, "DERIVATION_INVALIDATED",
                         name=child_name, derivation_id=child_id,
                         cause_name=parent_name,
