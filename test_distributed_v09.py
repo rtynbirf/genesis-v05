@@ -439,6 +439,47 @@ class DistributedQueueLeaseTests(unittest.TestCase):
             self.assertTrue(complete_claim(store, new_claim, "reused-owner", {"out": {"new": True}}))
             self.assertEqual(store.get_value("out")["value"], {"new": True})
 
+    def test_abandon_does_not_consume_failure_budget(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            store = DistributedStore(tmp)
+            store.enqueue_plan(plan_for(
+                [ProcessSpec("solo", (), ("out",), "fixture.missing")],
+                ("out",), "abandon-budget",
+            ), max_attempts=1)
+            first = store.claim("worker-a", ttl_seconds=30)
+            self.assertEqual(first["attempt"], 1)
+            self.assertTrue(store.abandon(
+                "solo", "worker-a", first["claim_generation"],
+                "CAPABILITY_NOT_REGISTERED",
+            ))
+            with sqlite3.connect(str(store.db_path)) as db:
+                status, attempt = db.execute(
+                    "SELECT status, attempt FROM tasks WHERE process_id='solo'"
+                ).fetchone()
+            self.assertEqual((status, attempt), ("QUEUED", 0))
+            second = store.claim("worker-b", ttl_seconds=30)
+            self.assertIsNotNone(second)
+            self.assertEqual(second["attempt"], 1)
+
+    def test_worker_exception_messages_are_not_persisted(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            store = DistributedStore(tmp)
+            store.enqueue_plan(plan_for(
+                [ProcessSpec("solo", (), ("out",), "fixture.explode")],
+                ("out",), "error-redaction",
+            ))
+            registry = WorkerRegistry()
+
+            def explode(_):
+                raise RuntimeError("SECRET_SENTINEL_DO_NOT_PERSIST")
+
+            registry.register("fixture.explode", explode, version="1")
+            result = DistributedWorker("worker", store, registry).run_once()
+            self.assertEqual(result["result"], "FAILED")
+            serialized = json.dumps(store.journal(), sort_keys=True)
+            self.assertNotIn("SECRET_SENTINEL_DO_NOT_PERSIST", serialized)
+            self.assertEqual(store.run_state()["errors"]["solo"], "RuntimeError")
+
     def test_execution_descriptor_binds_worker_version_and_declared_parameters(self):
         with tempfile.TemporaryDirectory() as tmp:
             store = DistributedStore(tmp)
