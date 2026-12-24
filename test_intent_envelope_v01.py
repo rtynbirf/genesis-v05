@@ -195,7 +195,9 @@ class JournalTests(unittest.TestCase):
         res = ie.dispatch_durable(self.journal, e2)
         self.assertEqual(res["action"], "DEDUP")
         events, _ = ie.load_events(self.journal)
-        self.assertEqual(len([ev for ev in events if ev["event"] == "DISPATCH_INTENT"]), 1)
+        intents = [ev for ev in events if ev["event"] == "DISPATCH_INTENT"]
+        self.assertEqual(len(intents), 1)
+        self.assertEqual(intents[0]["intent_ref"], self.payload["intent_ref"])
 
     def test_noop_after_success(self):
         e = ie.make_envelope(self.payload)
