@@ -299,6 +299,7 @@ class DistributedQueueLeaseTests(unittest.TestCase):
             store.enqueue_plan(plan_for(
                 [ProcessSpec("consume", ("source",), ("result",), "fixture.a")],
                 ("result",), "same-bytes-new-derivation",
+                initial_artifacts=("source",),
             ))
             claim = store.claim("worker", ttl_seconds=30)
             self.assertEqual(claim["input_revisions"]["source"], first)
