@@ -2,6 +2,7 @@
 # -*- coding: utf-8 -*-
 """Offline regressions for fail-closed production dispatch and crash recovery."""
 import json
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -177,8 +178,8 @@ class OrchestratorExecutionTests(unittest.TestCase):
                 "--pipeline", str(pipeline_path),
                 "--state", "state.json",
             ]
-            first = __import__("subprocess").Popen(command, cwd=root, stdout=__import__("subprocess").PIPE, stderr=__import__("subprocess").PIPE, text=True)
-            second = __import__("subprocess").Popen(command, cwd=root, stdout=__import__("subprocess").PIPE, stderr=__import__("subprocess").PIPE, text=True)
+            first = subprocess.Popen(command, cwd=root, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+            second = subprocess.Popen(command, cwd=root, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
             first_out, first_err = first.communicate(timeout=10)
             second_out, second_err = second.communicate(timeout=10)
             self.assertEqual(first.returncode, 0, first_out + first_err)
