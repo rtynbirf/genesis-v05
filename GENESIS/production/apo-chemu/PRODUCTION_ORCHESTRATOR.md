@@ -10,7 +10,10 @@ a release. The project-wide production pause remains authoritative.
 - The DAG is validated before execution and scheduled with deterministic
   topological ordering.
 - Every declared output must be a non-empty file inside the workspace. Its
-  SHA-256 and byte size are recorded.
+  SHA-256 and byte size are recorded, then re-checked before any successful
+  node is reused on resume.
+- If a successful output is missing, resized, or hash-changed, its node becomes
+  UNKNOWN; successful downstream nodes are also invalidated. No stale result is reused.
 - The run ledger binds to the exact canonical plan SHA-256. A changed plan
   cannot silently reuse the prior ledger.
 - A POSIX advisory lock serializes controllers sharing one local state file;
