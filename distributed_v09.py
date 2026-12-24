@@ -232,6 +232,14 @@ class DistributedStore:
         for name, artifact_id, derivation_id in latest_rows:
             if derivation_id:
                 continue
+            invalidated_history = conn.execute(
+                "SELECT 1 FROM derivation_invalidations i "
+                "JOIN derivations d ON d.name=i.name AND d.derivation_id=i.derivation_id "
+                "WHERE d.name=? AND d.artifact_id=? LIMIT 1",
+                (name, artifact_id),
+            ).fetchone()
+            if invalidated_history is not None:
+                continue  # null is an intentional unselection, not a migration gap
             witness = conn.execute(
                 "SELECT d.derivation_id FROM derivations d "
                 "WHERE d.name=? AND d.artifact_id=? "
