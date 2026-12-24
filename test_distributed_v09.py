@@ -393,10 +393,16 @@ class DistributedQueueLeaseTests(unittest.TestCase):
                 ProcessSpec("unrelated_task", ("other_source",), ("unrelated_out",), "fixture.other"),
             ], ("grandchild_out", "unrelated_out"), "targeted-invalidation",
                 initial_artifacts=("source", "other_source")))
+            child_alternative = publish_revision(
+                store, "child_out", {"v": "child"}, producer="child_task",
+                task_id="child_task", parent_revisions={"other_source": initial["other_source"]},
+            )
             child_revision = publish_revision(
                 store, "child_out", {"v": "child"}, producer="child_task",
                 task_id="child_task", parent_revisions={"source": initial["source"]},
             )
+            self.assertEqual(child_alternative["artifact_id"], child_revision["artifact_id"])
+            self.assertNotEqual(child_alternative["derivation_id"], child_revision["derivation_id"])
             grandchild_revision = publish_revision(
                 store, "grandchild_out", {"v": "grandchild"}, producer="grandchild_task",
                 task_id="grandchild_task", parent_revisions={"child_out": child_revision},
@@ -428,8 +434,11 @@ class DistributedQueueLeaseTests(unittest.TestCase):
             self.assertEqual(statuses["child_task"], "QUEUED")
             self.assertEqual(statuses["grandchild_task"], "QUEUED")
             self.assertEqual(statuses["unrelated_task"], "DONE")
+            child_derivations = store.get_derivations("child_out")
             self.assertTrue(any(x["derivation_id"] == child_revision["derivation_id"]
-                                for x in store.get_derivations("child_out")))
+                                and x["invalidated"] for x in child_derivations))
+            self.assertTrue(any(x["derivation_id"] == child_alternative["derivation_id"]
+                                and not x["invalidated"] for x in child_derivations))
             self.assertTrue(any(x["derivation_id"] == grandchild_revision["derivation_id"]
                                 for x in store.get_derivations("grandchild_out")))
             self.assertEqual(store.verify_integrity(), [])
