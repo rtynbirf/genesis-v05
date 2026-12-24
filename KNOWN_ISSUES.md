@@ -30,3 +30,6 @@
 Проверка живости: CI `genesis-v05-watch` — [Actions](https://github.com/rtynbirf/genesis-v05/actions).
 Успех означает, что тесты v0.5/v0.6, DAG-планировщик, runtime, свидетель и проверка
 точки сошлись на конкретном SHA; это не подтверждает выпуск мультфильма.
+
+
+8. **R0 exact derivation revision integrity — implementation pending acceptance**: current branch candidate `agent/int-r0-derivation-revision-v1` separates content identity from derivation identity, pins exact input revision pairs, fences claims by generation, and invalidates affected descendants. Exact-HEAD CI and independent review are not yet observed; until then the issue remains open and no ACCEPTED claim is made.
