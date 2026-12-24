@@ -239,3 +239,11 @@ INV_LEDGER.jsonl, .github/dependabot.yml (github-actions only — stdlib-only),
 - Artifact reads verify the full derivation ancestry iteratively (no Python recursion-depth limit); a tampered ancestor content record blocks a derived read.
 - Invalidation remains targeted; historical derivations are retained, stale selected descendants are unselected, re-evaluation resets only their retry budget, and unrelated branches remain selected.
 - Exact-HEAD CI and independent review remain pending. No production content or release state changed.
+
+
+### R0 implementation follow-up 3 · 2026-12-24 · schema migration
+
+- Exact candidate checkpoint before this report append: `30195f39f73697d87b94a050e979cbe35027d36e`; PR #289.
+- Contract versions are now explicit: Store Schema v2, Run Schema v0.9.1, Release Manifest v2. Additive migration emits one append-only `STORE_SCHEMA_UPGRADED` event.
+- The migration regression now simulates an actual v1 database by removing the new columns/tables, then reopens it and verifies derivation backfill, selected-pointer restoration, schema-upgrade evidence and idempotent second reopen.
+- Regression suite remains 20 test methods. Exact-HEAD CI and independent review remain pending; no acceptance or production release is claimed.
