@@ -247,3 +247,10 @@ INV_LEDGER.jsonl, .github/dependabot.yml (github-actions only — stdlib-only),
 - Contract versions are now explicit: Store Schema v2, Run Schema v0.9.1, Release Manifest v2. Additive migration emits one append-only `STORE_SCHEMA_UPGRADED` event.
 - The migration regression now simulates an actual v1 database by removing the new columns/tables, then reopens it and verifies derivation backfill, selected-pointer restoration, schema-upgrade evidence and idempotent second reopen.
 - Regression suite remains 20 test methods. Exact-HEAD CI and independent review remain pending; no acceptance or production release is claimed.
+
+
+### R0 implementation follow-up 4 · 2026-12-24 · bounded failure evidence
+
+- Added regression coverage for two remaining lease semantics: `abandon` returns the claim attempt budget instead of consuming it; worker exception messages are not persisted (only the exception class is recorded).
+- A failure observed after its input revision has changed now requeues the task against the new snapshot instead of counting as a failure of the new input.
+- Current branch checkpoint before this report append: `b4ecfb73ab3791c199a5544b82eb05a3bb54a22c`; test suite is now 22 methods. CI and independent review remain pending.
