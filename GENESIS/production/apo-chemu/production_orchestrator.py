@@ -248,6 +248,56 @@ class Dispatcher:
         if changed:
             self.persist()
 
+    def _reconcile_succeeded_artifacts(self) -> None:
+        """Recheck persisted output evidence before trusting a prior success."""
+        changed = False
+        for task_id, node in self.state["nodes"].items():
+            if node.get("status") != "SUCCEEDED":
+                continue
+            declared = self.tasks[task_id].get("outputs", [])
+            artifacts = node.get("artifacts")
+            reason = None
+            if not isinstance(artifacts, list):
+                reason = "persisted success has no valid artifact evidence list"
+            elif [item.get("path") for item in artifacts if isinstance(item, dict)] != declared:
+                reason = "persisted artifact paths do not match the plan outputs"
+            else:
+                for artifact in artifacts:
+                    if not isinstance(artifact, dict):
+                        reason = "persisted artifact evidence entry is malformed"
+                        break
+                    relative = artifact.get("path")
+                    digest = artifact.get("sha256")
+                    size = artifact.get("bytes")
+                    if (
+                        not isinstance(relative, str)
+                        or not isinstance(digest, str)
+                        or len(digest) != 64
+                        or any(char not in "0123456789abcdef" for char in digest)
+                        or not isinstance(size, int)
+                        or isinstance(size, bool)
+                        or size <= 0
+                    ):
+                        reason = "persisted artifact evidence fields are malformed"
+                        break
+                    try:
+                        path = self._safe_path(relative)
+                        if not path.is_file() or path.stat().st_size != size:
+                            reason = f"artifact missing or size changed: {relative}"
+                            break
+                        if sha256_file(path) != digest:
+                            reason = f"artifact hash changed: {relative}"
+                            break
+                    except (OSError, PlanError) as exc:
+                        reason = f"artifact path cannot be verified: {relative}: {exc}"
+                        break
+            if reason:
+                node.update(status="UNKNOWN", reason=reason)
+                self.event("UNKNOWN_ARTIFACT_RECONCILIATION", task_id, reason=reason)
+                changed = True
+        if changed:
+            self.persist()
+
     def run(self) -> RunResult:
         """Serialize controllers and reload state only after acquiring the lock."""
         self.state_path.parent.mkdir(parents=True, exist_ok=True)
