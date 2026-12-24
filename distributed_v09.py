@@ -887,16 +887,19 @@ class DistributedStore:
         chosen["lease_expires_at"] = now + ttl_seconds
         return chosen
 
-    def heartbeat(self, task_id: str, owner: str, ttl_seconds: float) -> bool:
-        if ttl_seconds <= 0:
-            raise ValueError("ttl_seconds must be positive")
+    def heartbeat(self, task_id: str, owner: str, ttl_seconds: float,
+                  claim_generation: int) -> bool:
+        if ttl_seconds <= 0 or not isinstance(claim_generation, int) or claim_generation < 1:
+            raise ValueError("positive ttl_seconds and claim_generation are required")
+        now = time()
         with closing(_connect(self.db_path)) as conn:
             conn.execute("BEGIN IMMEDIATE")
             try:
                 updated = conn.execute(
-                    "UPDATE tasks SET claim_expires=?, updated_at=?"
-                    " WHERE process_id=? AND claim_owner=? AND status='RUNNING'",
-                    (time() + ttl_seconds, time(), task_id, owner),
+                    "UPDATE tasks SET claim_expires=?, updated_at=? "
+                    "WHERE process_id=? AND claim_owner=? AND status='RUNNING' "
+                    "AND claim_generation=? AND claim_expires>=?",
+                    (now + ttl_seconds, now, task_id, owner, claim_generation, now),
                 ).rowcount
                 conn.commit()
             except Exception:
@@ -904,15 +907,29 @@ class DistributedStore:
                 raise
         return updated == 1
 
-    def complete(self, task_id: str, owner: str, outputs: dict) -> bool:
-        """Publish outputs and finish the task; only the live lease owner wins."""
+    def complete(self, task_id: str, owner: str, outputs: dict, *,
+                 claim_generation: int, claimed_inputs: dict,
+                 execution_descriptor: dict) -> bool:
+        """Publish only if the exact claim generation and input revisions remain current."""
+        if not isinstance(claim_generation, int) or claim_generation < 1:
+            raise ValueError("claim_generation must be a positive integer")
+        if not isinstance(claimed_inputs, dict):
+            raise ValueError("claimed_inputs must be an object")
+        if (not isinstance(execution_descriptor, dict)
+                or execution_descriptor.get("schema") != EXECUTION_DESCRIPTOR_SCHEMA):
+            raise ValueError("a versioned execution descriptor is required")
+        normalized_inputs = {
+            name: self._normalize_revision(revision)
+            for name, revision in claimed_inputs.items()
+        }
         now = time()
         with closing(_connect(self.db_path)) as conn:
             conn.execute("BEGIN IMMEDIATE")
             try:
                 row = conn.execute(
-                    "SELECT status, claim_owner, claim_expires, requires,"
-                    " produces, acceptance FROM tasks WHERE process_id=?",
+                    "SELECT status, claim_owner, claim_expires, requires, "
+                    "produces, acceptance, claim_inputs, claim_generation, "
+                    "attempt, max_attempts FROM tasks WHERE process_id=?",
                     (task_id,),
                 ).fetchone()
                 if row is None:
@@ -920,11 +937,66 @@ class DistributedStore:
                     return False
                 status, lease_owner, claim_expires = row[0], row[1], row[2]
                 if (status != "RUNNING" or lease_owner != owner
-                        or claim_expires is None or float(claim_expires) < now):
-                    self._event(conn, "TASK_COMPLETION_REJECTED", task_id=task_id,
-                                owner=owner, reason="stale_or_foreign_lease")
+                        or claim_expires is None or float(claim_expires) < now
+                        or row[7] != claim_generation):
+                    self._event(
+                        conn, "TASK_COMPLETION_REJECTED",
+                        task_id=task_id, owner=owner,
+                        claim_generation=claim_generation,
+                        current_generation=row[7],
+                        reason="stale_or_foreign_claim_generation",
+                    )
                     conn.commit()
                     return False
+
+                stored_inputs = json.loads(row[6]) if row[6] else None
+                if stored_inputs != normalized_inputs:
+                    self._event(
+                        conn, "TASK_COMPLETION_REJECTED",
+                        task_id=task_id, owner=owner,
+                        claim_generation=claim_generation,
+                        reason="claimed_input_snapshot_mismatch",
+                    )
+                    conn.commit()
+                    return False
+
+                requires = json.loads(row[3])
+                current_inputs = {}
+                for name in requires:
+                    found = conn.execute(
+                        "SELECT artifact_id, derivation_id FROM latest WHERE name=?",
+                        (name,),
+                    ).fetchone()
+                    if found is None or not found[1]:
+                        current_inputs = None
+                        break
+                    current_inputs[name] = {
+                        "artifact_id": found[0],
+                        "derivation_id": found[1],
+                    }
+                if current_inputs != normalized_inputs:
+                    attempt, max_attempts = row[8], row[9]
+                    next_status = "FAILED" if attempt >= max_attempts else "QUEUED"
+                    reason = "stale input revision pair at completion"
+                    conn.execute(
+                        "UPDATE tasks SET status=?, claim_owner=NULL, "
+                        "claim_expires=NULL, claim_inputs=NULL, last_error=?, updated_at=? "
+                        "WHERE process_id=? AND status='RUNNING' AND claim_generation=?",
+                        (next_status, reason, now, task_id, claim_generation),
+                    )
+                    self._event(
+                        conn,
+                        "TASK_FAILED_STALE_INPUTS" if next_status == "FAILED"
+                        else "TASK_REQUEUED_STALE_INPUTS",
+                        task_id=task_id, owner=owner,
+                        claim_generation=claim_generation,
+                        claimed_inputs=normalized_inputs,
+                        current_inputs=current_inputs,
+                        attempt=attempt,
+                    )
+                    conn.commit()
+                    return False
+
                 produces = json.loads(row[4])
                 if not isinstance(outputs, dict) or set(outputs) != set(produces):
                     raise ValueError(
@@ -934,89 +1006,101 @@ class DistributedStore:
                 acceptance = json.loads(row[5])
                 rules = {name: acceptance.get(name, {}) for name in produces}
                 ExecutionEngine._verify_output_contract(outputs, rules)
-                requires = json.loads(row[3])
-                latest = dict(conn.execute("SELECT name, artifact_id FROM latest"))
-                parents = {name: latest[name] for name in requires
-                           if name in latest}
-                self._publish_locked(conn, outputs, producer=task_id,
-                                     task_id=task_id, parent_artifacts=parents)
+                self._publish_locked(
+                    conn, outputs, producer=task_id, task_id=task_id,
+                    parent_revisions=normalized_inputs,
+                    execution_descriptor=execution_descriptor,
+                )
                 updated = conn.execute(
-                    "UPDATE tasks SET status='DONE', claim_owner=NULL,"
-                    " claim_expires=NULL, last_error=NULL, updated_at=?"
-                    " WHERE process_id=? AND claim_owner=? AND status='RUNNING'",
-                    (now, task_id, owner),
+                    "UPDATE tasks SET status='DONE', claim_owner=NULL, "
+                    "claim_expires=NULL, claim_inputs=NULL, last_error=NULL, updated_at=? "
+                    "WHERE process_id=? AND claim_owner=? AND status='RUNNING' "
+                    "AND claim_generation=?",
+                    (now, task_id, owner, claim_generation),
                 ).rowcount
                 if updated != 1:
                     conn.rollback()
                     return False
-                self._event(conn, "TASK_COMPLETED", task_id=task_id, owner=owner)
+                self._event(
+                    conn, "TASK_COMPLETED", task_id=task_id, owner=owner,
+                    claim_generation=claim_generation,
+                    input_revisions=normalized_inputs,
+                )
                 conn.commit()
             except Exception:
                 conn.rollback()
                 raise
         return True
 
-    def fail(self, task_id: str, owner: str, error: str) -> bool:
-        """Record a failure: requeue within the attempt budget, else FAILED."""
+    def fail(self, task_id: str, owner: str, claim_generation: int,
+             error: str) -> bool:
+        """Record a failure only for the exact live claim generation."""
         now = time()
         with closing(_connect(self.db_path)) as conn:
             conn.execute("BEGIN IMMEDIATE")
             try:
                 row = conn.execute(
-                    "SELECT status, claim_owner, claim_expires, attempt,"
-                    " max_attempts FROM tasks WHERE process_id=?", (task_id,)
+                    "SELECT status, claim_owner, claim_expires, attempt, "
+                    "max_attempts, claim_generation FROM tasks WHERE process_id=?",
+                    (task_id,),
                 ).fetchone()
                 if row is None:
                     conn.rollback()
                     return False
-                status, lease_owner, claim_expires, attempt, max_attempts = row
+                status, lease_owner, claim_expires, attempt, max_attempts, generation = row
                 if (status != "RUNNING" or lease_owner != owner
-                        or claim_expires is None or float(claim_expires) < now):
-                    self._event(conn, "TASK_FAILURE_REJECTED", task_id=task_id,
-                                owner=owner, reason="stale_or_foreign_lease")
+                        or claim_expires is None or float(claim_expires) < now
+                        or generation != claim_generation):
+                    self._event(
+                        conn, "TASK_FAILURE_REJECTED", task_id=task_id,
+                        owner=owner, claim_generation=claim_generation,
+                        current_generation=generation,
+                        reason="stale_or_foreign_claim_generation",
+                    )
                     conn.commit()
                     return False
                 if attempt >= max_attempts:
-                    conn.execute(
-                        "UPDATE tasks SET status='FAILED', claim_owner=NULL,"
-                        " claim_expires=NULL, last_error=?, updated_at=?"
-                        " WHERE process_id=?",
-                        (str(error)[:2000], now, task_id),
-                    )
-                    self._event(conn, "TASK_FAILED_FINAL", task_id=task_id,
-                                owner=owner, attempt=attempt,
-                                error=str(error)[:2000])
+                    next_status, event_name = "FAILED", "TASK_FAILED_FINAL"
                 else:
-                    conn.execute(
-                        "UPDATE tasks SET status='QUEUED', claim_owner=NULL,"
-                        " claim_expires=NULL, last_error=?, updated_at=?"
-                        " WHERE process_id=?",
-                        (str(error)[:2000], now, task_id),
-                    )
-                    self._event(conn, "TASK_REQUEUED", task_id=task_id,
-                                owner=owner, attempt=attempt,
-                                error=str(error)[:2000])
+                    next_status, event_name = "QUEUED", "TASK_REQUEUED"
+                conn.execute(
+                    "UPDATE tasks SET status=?, claim_owner=NULL, "
+                    "claim_expires=NULL, claim_inputs=NULL, last_error=?, updated_at=? "
+                    "WHERE process_id=? AND claim_owner=? AND status='RUNNING' "
+                    "AND claim_generation=?",
+                    (next_status, str(error)[:2000], now, task_id, owner, claim_generation),
+                )
+                self._event(
+                    conn, event_name, task_id=task_id, owner=owner,
+                    attempt=attempt, claim_generation=claim_generation,
+                    error=str(error)[:2000],
+                )
                 conn.commit()
             except Exception:
                 conn.rollback()
                 raise
         return True
 
-    def abandon(self, task_id: str, owner: str, reason: str) -> bool:
-        """Release a claim without counting a failure (e.g. missing capability)."""
+    def abandon(self, task_id: str, owner: str, claim_generation: int,
+                reason: str) -> bool:
+        """Release only the exact live claim; a stale worker cannot abandon a successor."""
         now = time()
         with closing(_connect(self.db_path)) as conn:
             conn.execute("BEGIN IMMEDIATE")
             try:
                 updated = conn.execute(
-                    "UPDATE tasks SET status='QUEUED', claim_owner=NULL,"
-                    " claim_expires=NULL, updated_at=?"
-                    " WHERE process_id=? AND claim_owner=? AND status='RUNNING'",
-                    (now, task_id, owner),
+                    "UPDATE tasks SET status='QUEUED', claim_owner=NULL, "
+                    "claim_expires=NULL, claim_inputs=NULL, updated_at=? "
+                    "WHERE process_id=? AND claim_owner=? AND status='RUNNING' "
+                    "AND claim_generation=? AND claim_expires>=?",
+                    (now, task_id, owner, claim_generation, now),
                 ).rowcount
                 if updated:
-                    self._event(conn, "TASK_ABANDONED", task_id=task_id,
-                                owner=owner, reason=str(reason)[:500])
+                    self._event(
+                        conn, "TASK_ABANDONED", task_id=task_id,
+                        owner=owner, claim_generation=claim_generation,
+                        reason=str(reason)[:500],
+                    )
                 conn.commit()
             except Exception:
                 conn.rollback()
