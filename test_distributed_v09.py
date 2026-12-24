@@ -14,7 +14,7 @@ import threading
 import unittest
 from pathlib import Path
 
-from distributed_v09 import DistributedStore, DistributedWorker
+from distributed_v09 import (\n    EXECUTION_DESCRIPTOR_SCHEMA, DistributedStore, DistributedWorker,\n)
 from engine_v0_2 import digest
 from operator_space_v06 import GoalSpec
 from planner_v06 import DAGPlanner, ProcessCatalog, ProcessSpec
@@ -66,6 +66,20 @@ def run_subprocess_workers(store_root: Path, count: int, *, timeout: float = 90.
 
 def events_of(store: DistributedStore, name: str) -> list[dict]:
     return [e for e in store.journal() if e["event"] == name]
+
+
+def complete_claim(store: DistributedStore, claim: dict, owner: str, outputs: dict) -> bool:
+    return store.complete(
+        claim["task_id"], owner, outputs,
+        claim_generation=claim["claim_generation"],
+        claimed_inputs=claim["input_revisions"],
+        execution_descriptor={
+            "schema": EXECUTION_DESCRIPTOR_SCHEMA,
+            "runtime": {"module": "test_distributed_v09"},
+            "worker": {"capability": claim["capability"], "version": "fixture-1"},
+            "declared": claim["declared_execution_descriptor"],
+        },
+    )
 
 
 class DistributedQueueLeaseTests(unittest.TestCase):
@@ -140,8 +154,8 @@ class DistributedQueueLeaseTests(unittest.TestCase):
             self.assertIsNotNone(second)
             self.assertEqual(second["task_id"], "solo")
             self.assertTrue(second["takeover"])
-            self.assertTrue(store.complete("solo", "w2", {"x1": {"kind": "layout"}}))
-            self.assertFalse(store.complete("solo", "ghost", {"x1": {}}))
+            self.assertTrue(complete_claim(store, second, "w2", {"x1": {"kind": "layout"}}))
+            self.assertFalse(complete_claim(store, ghost, "ghost", {"x1": {}}))
             self.assertEqual(
                 [e for e in events_of(store, "TASK_COMPLETION_REJECTED")][0]
                 ["fields"]["owner"], "ghost",
@@ -154,10 +168,11 @@ class DistributedQueueLeaseTests(unittest.TestCase):
             store.enqueue_plan(plan_for(
                 [ProcessSpec("solo", (), ("x1",), "fixture.a")], ("x1",), "guard",
             ))
-            self.assertIsNotNone(store.claim("w1", ttl_seconds=60))
-            self.assertFalse(store.complete("solo", "w2", {"x1": {"kind": "x"}}))
-            self.assertFalse(store.fail("solo", "w2", "intrusion"))
-            self.assertTrue(store.complete("solo", "w1", {"x1": {"kind": "x"}}))
+            claim = store.claim("w1", ttl_seconds=60)
+            self.assertIsNotNone(claim)
+            self.assertFalse(complete_claim(store, claim, "w2", {"x1": {"kind": "x"}}))
+            self.assertFalse(store.fail("solo", "w2", claim["claim_generation"], "intrusion"))
+            self.assertTrue(complete_claim(store, claim, "w1", {"x1": {"kind": "x"}}))
             self.assertEqual(store.run_state()["final"], "ACCEPTED")
 
     def test_bounded_failure_blocks_dependents_and_is_recorded(self):
@@ -194,9 +209,7 @@ class DistributedQueueLeaseTests(unittest.TestCase):
                 [ProcessSpec("solo", (), ("x1",), "fixture.a")], ("x1",), "gate",
             ))
             task = store.claim("w1", ttl_seconds=60)
-            self.assertTrue(store.complete(
-                task["task_id"], "w1", {"x1": {"kind": "layout"}},
-            ))
+            self.assertTrue(complete_claim(store, task, "w1", {"x1": {"kind": "layout"}}))
             manifest = store.build_release_manifest("gate", ["x1"])
             self.assertEqual(manifest["status"], "RELEASED", manifest)
             body = {k: v for k, v in manifest.items() if k != "manifest_sha256"}
@@ -226,10 +239,11 @@ class DistributedQueueLeaseTests(unittest.TestCase):
             store.enqueue_plan(plan_for(
                 [ProcessSpec("solo", (), ("x1",), "fixture.a")], ("x1",), "beat",
             ))
-            self.assertIsNotNone(store.claim("w1", ttl_seconds=30))
-            self.assertTrue(store.heartbeat("solo", "w1", 30))
-            self.assertFalse(store.heartbeat("solo", "intruder", 30))
-            self.assertFalse(store.heartbeat("missing-task", "w1", 30))
+            claim = store.claim("w1", ttl_seconds=30)
+            self.assertIsNotNone(claim)
+            self.assertTrue(store.heartbeat("solo", "w1", 30, claim["claim_generation"]))
+            self.assertFalse(store.heartbeat("solo", "intruder", 30, claim["claim_generation"]))
+            self.assertFalse(store.heartbeat("missing-task", "w1", 30, claim["claim_generation"]))
 
 
 @unittest.skipUnless(FFMPEG_AVAILABLE, "ffmpeg is not installed")
