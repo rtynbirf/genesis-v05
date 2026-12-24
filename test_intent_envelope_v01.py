@@ -140,6 +140,38 @@ class JournalTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             ie.load_events(self.journal)
 
+    def test_concurrent_dispatch_is_serialized_across_processes(self):
+        payload_json = json.dumps(self.payload)
+        child = (
+            "import json,sys; "
+            "from pathlib import Path; "
+            "import intent_envelope_v01 as ie; "
+            "p=json.loads(sys.argv[2]); "
+            "e=ie.make_envelope(p); "
+            "print(ie.dispatch_durable(sys.argv[1],e)['action'])"
+        )
+        processes = [
+            subprocess.Popen(
+                [sys.executable, "-c", child, str(self.journal), payload_json],
+                cwd=str(_ROOT),
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                text=True,
+            )
+            for _ in range(8)
+        ]
+        results = []
+        for process in processes:
+            stdout, stderr = process.communicate(timeout=15)
+            self.assertEqual(process.returncode, 0, stderr)
+            results.append(stdout.strip())
+
+        self.assertEqual(results.count("DISPATCHED"), 1)
+        self.assertEqual(results.count("DEDUP"), 7)
+        events, _ = ie.load_events(self.journal)
+        intents = [event for event in events if event["event"] == "DISPATCH_INTENT"]
+        self.assertEqual(len(intents), 1)
+
     def test_dispatch_dedup_no_double_execution(self):
         e1 = ie.make_envelope(self.payload)
         e2 = ie.make_envelope(self.payload)  # different envelope_id, same logical operation
