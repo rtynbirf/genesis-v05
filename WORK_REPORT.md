@@ -208,3 +208,15 @@ INV_LEDGER.jsonl, .github/dependabot.yml (github-actions only — stdlib-only),
   IMPLEMENTED_TESTS_PENDING: это статус ПРИЁМКИ (ворота 062-069 по
   доказательствам), а не CI; CI зелёный - необходимое, но недостаточное
   условие (ТЗ v2: PR и зелёный CI не равны приёмке).
+
+
+## R0 · exact derivation revisions and claim fencing · 2026-12-24
+
+- Branch: `agent/int-r0-derivation-revision-v1` (based on main `704d99883aa5b268333e055cbeca2eb4474a707b`).
+- Combined replacement for stale PRs #275/#277, implementing issue #278 in the existing `distributed_v09.py` store; no second registry/database.
+- Preserved legacy content `artifact_id`; added immutable derivation witnesses with exact parent revision pairs and versioned execution descriptors.
+- Added authoritative selected revision pointers, additive backfill for legacy stores, exact input snapshots at claim, monotonic per-task `claim_generation`, and fencing at complete/heartbeat/fail/abandon.
+- Added targeted recursive invalidation: only derivations descended from the changed revision are invalidated; selected descendants are unselected and their completed producer tasks are queued for re-evaluation; unrelated branches remain valid.
+- Release manifests bind exact `derivation_id`; integrity checks cover content records, derivation records, invalidation records, parent links, and selected pointers.
+- Regression coverage added for same-bytes/different-derivation, stale same-content revision, reused-owner fencing, targeted descendant invalidation, restart persistence, legacy backfill, provider descriptor binding, task contract collision, and exact release derivation.
+- **Status:** implementation is on an isolated branch; CI and independent review are pending. No production episode content, G0–G7, release authorization, or production pause was changed. Do not mark ACCEPTED until exact-HEAD checks and independent review pass.
