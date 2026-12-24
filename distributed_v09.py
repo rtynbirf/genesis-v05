@@ -843,7 +843,6 @@ class DistributedStore:
             raise ValueError("owner and positive ttl_seconds are required")
         now = time()
         chosen = None
-        takeover = False
         with closing(_connect(self.db_path)) as conn:
             conn.execute("BEGIN IMMEDIATE")
             try:
@@ -929,7 +928,7 @@ class DistributedStore:
                 self._event(
                     conn, "TASK_CLAIMED",
                     task_id=chosen["task_id"], owner=owner,
-                    takeover=takeover, attempt=attempt,
+                    takeover=chosen["takeover"], attempt=attempt,
                     claim_generation=next_generation,
                     input_revisions=chosen["input_revisions"],
                     ttl_seconds=ttl_seconds,
@@ -940,7 +939,6 @@ class DistributedStore:
                 raise
         chosen.pop("previous_generation", None)
         chosen["attempt"] = attempt
-        chosen["takeover"] = chosen.pop("takeover")
         chosen["claim_generation"] = next_generation
         chosen["lease_expires_at"] = now + ttl_seconds
         return chosen
