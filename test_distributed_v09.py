@@ -482,7 +482,7 @@ class DistributedQueueLeaseTests(unittest.TestCase):
             )
             db = sqlite3.connect(str(store.db_path))
             try:
-                db.execute("UPDATE tasks SET status='DONE' WHERE process_id IN "
+                db.execute("UPDATE tasks SET status='DONE', attempt=2 WHERE process_id IN "
                            "('child_task','grandchild_task','unrelated_task')")
                 db.commit()
             finally:
@@ -497,12 +497,13 @@ class DistributedQueueLeaseTests(unittest.TestCase):
             self.assertNotIn("grandchild_out", selected)
             self.assertEqual(selected["unrelated_out"], unrelated_revision)
             with sqlite3.connect(str(store.db_path)) as db:
-                statuses = dict(db.execute(
-                    "SELECT process_id, status FROM tasks"
-                ).fetchall())
-            self.assertEqual(statuses["child_task"], "QUEUED")
-            self.assertEqual(statuses["grandchild_task"], "QUEUED")
-            self.assertEqual(statuses["unrelated_task"], "DONE")
+                rows = db.execute(
+                    "SELECT process_id, status, attempt FROM tasks"
+                ).fetchall()
+                statuses = {row[0]: (row[1], row[2]) for row in rows}
+            self.assertEqual(statuses["child_task"], ("QUEUED", 0))
+            self.assertEqual(statuses["grandchild_task"], ("QUEUED", 0))
+            self.assertEqual(statuses["unrelated_task"], ("DONE", 2))
             child_derivations = store.get_derivations("child_out")
             self.assertTrue(any(x["derivation_id"] == child_revision["derivation_id"]
                                 and x["invalidated"] for x in child_derivations))
