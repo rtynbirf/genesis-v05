@@ -82,6 +82,29 @@ def complete_claim(store: DistributedStore, claim: dict, owner: str, outputs: di
     )
 
 
+def publish_revision(store: DistributedStore, name: str, value: dict, *,
+                    producer: str, task_id: str | None,
+                    parent_revisions: dict) -> dict:
+    descriptor = {
+        "schema": EXECUTION_DESCRIPTOR_SCHEMA,
+        "runtime": {"module": "test_distributed_v09"},
+        "worker": {"capability": "fixture.publish", "version": "1"},
+        "declared": {"fixture": True},
+    }
+    conn = sqlite3.connect(str(store.db_path))
+    try:
+        conn.execute("BEGIN IMMEDIATE")
+        store._publish_locked(
+            conn, {name: value}, producer=producer, task_id=task_id,
+            parent_revisions=parent_revisions,
+            execution_descriptor=descriptor,
+        )
+        conn.commit()
+    finally:
+        conn.close()
+    return store.latest_revisions()[name]
+
+
 class DistributedQueueLeaseTests(unittest.TestCase):
     def test_claim_contention_has_exactly_one_winner(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -232,6 +255,149 @@ class DistributedQueueLeaseTests(unittest.TestCase):
             self.assertTrue(any(
                 "hash mismatch" in item for item in tampered["failures"]
             ))
+
+    def test_content_identity_and_derivation_identity_are_separate(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            store = DistributedStore(tmp)
+            roots = store.seed_artifacts({"root_a": {"v": 1}, "root_b": {"v": 2}})
+            revisions = store.latest_revisions()
+            value = {"frames": [1, 2, 3]}
+            first = publish_revision(
+                store, "same_output", value, producer="renderer",
+                task_id="render-a", parent_revisions={"root": revisions["root_a"]},
+            )
+            repeated = publish_revision(
+                store, "same_output", value, producer="renderer",
+                task_id="render-a", parent_revisions={"root": revisions["root_a"]},
+            )
+            second = publish_revision(
+                store, "same_output", value, producer="renderer",
+                task_id="render-b", parent_revisions={"root": revisions["root_b"]},
+            )
+            self.assertEqual(first["artifact_id"], second["artifact_id"])
+            self.assertEqual(first["derivation_id"], repeated["derivation_id"])
+            self.assertNotEqual(first["derivation_id"], second["derivation_id"])
+            derivations = store.get_derivations("same_output", first["artifact_id"])
+            self.assertEqual(len(derivations), 2)
+            self.assertEqual(store.verify_integrity(), [])
+
+    def test_same_content_new_derivation_rejects_stale_claim(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            store = DistributedStore(tmp)
+            store.seed_artifacts({"root_a": {"v": 1}, "root_b": {"v": 2}})
+            roots = store.latest_revisions()
+            first = publish_revision(
+                store, "source", {"payload": "identical"},
+                producer="source-builder", task_id="source-a",
+                parent_revisions={"root": roots["root_a"]},
+            )
+            store.enqueue_plan(plan_for(
+                [ProcessSpec("consume", ("source",), ("result",), "fixture.a")],
+                ("result",), "same-bytes-new-derivation",
+            ))
+            claim = store.claim("worker", ttl_seconds=30)
+            self.assertEqual(claim["input_revisions"]["source"], first)
+            second = publish_revision(
+                store, "source", {"payload": "identical"},
+                producer="source-builder", task_id="source-b",
+                parent_revisions={"root": roots["root_b"]},
+            )
+            self.assertEqual(first["artifact_id"], second["artifact_id"])
+            self.assertNotEqual(first["derivation_id"], second["derivation_id"])
+            self.assertFalse(complete_claim(store, claim, "worker", {"result": {"ok": True}}))
+            state = store.run_state()
+            self.assertEqual(state["queued"], 1)
+            events = events_of(store, "TASK_REQUEUED_STALE_INPUTS")
+            self.assertEqual(len(events), 1)
+            next_claim = store.claim("worker-2", ttl_seconds=30)
+            self.assertEqual(next_claim["input_revisions"]["source"], second)
+
+    def test_claim_generation_fences_reused_owner_after_lease_takeover(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            store = DistributedStore(tmp)
+            store.enqueue_plan(plan_for(
+                [ProcessSpec("solo", (), ("out",), "fixture.a")],
+                ("out",), "fencing-generation",
+            ))
+            old_claim = store.claim("reused-owner", ttl_seconds=0.1)
+            time_module = __import__("time")
+            time_module.sleep(0.2)
+            new_claim = store.claim("reused-owner", ttl_seconds=30)
+            self.assertGreater(new_claim["claim_generation"], old_claim["claim_generation"])
+            self.assertFalse(complete_claim(store, old_claim, "reused-owner", {"out": {"old": True}}))
+            self.assertTrue(complete_claim(store, new_claim, "reused-owner", {"out": {"new": True}}))
+            self.assertEqual(store.get_value("out")["value"], {"new": True})
+
+    def test_derivation_change_invalidates_only_affected_descendants(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            store = DistributedStore(tmp)
+            store.seed_artifacts({
+                "root_a": {"v": "a"},
+                "root_b": {"v": "b"},
+                "source": {"v": "source"},
+                "other_source": {"v": "other"},
+            })
+            initial = store.latest_revisions()
+            store.enqueue_plan(plan_for([
+                ProcessSpec("child_task", ("source",), ("child_out",), "fixture.child"),
+                ProcessSpec("grandchild_task", ("child_out",), ("grandchild_out",), "fixture.grandchild"),
+                ProcessSpec("unrelated_task", ("other_source",), ("unrelated_out",), "fixture.other"),
+            ], ("grandchild_out", "unrelated_out"), "targeted-invalidation"))
+            child_revision = publish_revision(
+                store, "child_out", {"v": "child"}, producer="child_task",
+                task_id="child_task", parent_revisions={"source": initial["source"]},
+            )
+            grandchild_revision = publish_revision(
+                store, "grandchild_out", {"v": "grandchild"}, producer="grandchild_task",
+                task_id="grandchild_task", parent_revisions={"child_out": child_revision},
+            )
+            unrelated_revision = publish_revision(
+                store, "unrelated_out", {"v": "unrelated"}, producer="unrelated_task",
+                task_id="unrelated_task", parent_revisions={"other_source": initial["other_source"]},
+            )
+            db = sqlite3.connect(str(store.db_path))
+            try:
+                db.execute("UPDATE tasks SET status='DONE' WHERE process_id IN "
+                           "('child_task','grandchild_task','unrelated_task')")
+                db.commit()
+            finally:
+                db.close()
+
+            new_source = publish_revision(
+                store, "source", {"v": "source"}, producer="source-builder-v2",
+                task_id="source-v2", parent_revisions={"root": initial["root_b"]},
+            )
+            selected = store.latest_revisions()
+            self.assertNotIn("child_out", selected)
+            self.assertNotIn("grandchild_out", selected)
+            self.assertEqual(selected["unrelated_out"], unrelated_revision)
+            with sqlite3.connect(str(store.db_path)) as db:
+                statuses = dict(db.execute(
+                    "SELECT process_id, status FROM tasks"
+                ).fetchall())
+            self.assertEqual(statuses["child_task"], "QUEUED")
+            self.assertEqual(statuses["grandchild_task"], "QUEUED")
+            self.assertEqual(statuses["unrelated_task"], "DONE")
+            self.assertTrue(any(x["derivation_id"] == child_revision["derivation_id"]
+                                for x in store.get_derivations("child_out")))
+            self.assertTrue(any(x["derivation_id"] == grandchild_revision["derivation_id"]
+                                for x in store.get_derivations("grandchild_out")))
+            self.assertEqual(store.verify_integrity(), [])
+
+    def test_legacy_derivations_are_backfilled_on_reopen(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            store = DistributedStore(tmp)
+            store.seed_artifacts({"legacy": {"value": 7}})
+            with sqlite3.connect(str(Path(tmp) / "state.db")) as db:
+                db.execute("DELETE FROM derivations")
+                db.execute("UPDATE latest SET derivation_id=NULL WHERE name='legacy'")
+                db.commit()
+            reopened = DistributedStore(tmp)
+            selected = reopened.latest_revisions()["legacy"]
+            value = reopened.get_value("legacy", revision=selected)
+            self.assertEqual(value["value"], {"value": 7})
+            self.assertTrue(value["execution_descriptor"]["legacy"])
+            self.assertEqual(reopened.verify_integrity(), [])
 
     def test_heartbeat_extends_only_own_live_lease(self):
         with tempfile.TemporaryDirectory() as tmp:
