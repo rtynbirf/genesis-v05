@@ -117,6 +117,7 @@ python3 -m unittest -v test_distributed_v09           # распределённ
 - `build_release_manifest` — fail-closed gate выпуска: пересчитывает SHA-256 записей артефактов, требует все целевые выходы и PASS у QA-вердиктов; без этого RELEASE отклонён с перечнем причин.
 - Content identity остаётся совместимой с v0.6/v0.9; отдельный `derivation_id` фиксирует producer/task, точные родительские пары revision и версионированный execution descriptor.
 - `latest` хранит выбранную пару `(artifact_id, derivation_id)`; claim атомарно закрепляет входные пары и монотонный `claim_generation`. Completion, heartbeat, fail и abandon принимаются только для точного поколения.
+- Worker stdout/stderr и тексты исключений не попадают в журнал; сохраняется только класс исключения. `abandon` не расходует бюджет отказов, а изменение входной revision переводит задачу на новую попытку с новым snapshot.
 - Смена выбранной derivation каскадно инвалидирует только её потомков; не затронутые ветви остаются выбранными. Release Manifest включает точный `derivation_id`.
 - Миграция аддитивна: старые content IDs и manifests читаются; старые lineage явно маркируются `LEGACY_UNDECLARED`, а не выдаются за точную историю. CI/review для R0-инкремента ожидаются; это описание реализации на отдельной ветке, не заявление о приёмке.
 - Версии контракта R0: Store Schema `GENESIS-DISTRIBUTED-STORE-2`, Run Schema `GENESIS-RUNTIME-RUN-0.9.1`, Release Manifest `GENESIS-RELEASE-MANIFEST-2`; переход v1→v2 записывается отдельным событием журнала.
