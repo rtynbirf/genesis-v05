@@ -563,8 +563,12 @@ class DistributedQueueLeaseTests(unittest.TestCase):
             store = DistributedStore(tmp)
             store.seed_artifacts({"legacy": {"value": 7}})
             with sqlite3.connect(str(Path(tmp) / "state.db")) as db:
-                db.execute("DELETE FROM derivations")
-                db.execute("UPDATE latest SET derivation_id=NULL WHERE name='legacy'")
+                db.execute("DROP TABLE derivation_invalidations")
+                db.execute("DROP TABLE derivations")
+                db.execute("ALTER TABLE latest DROP COLUMN derivation_id")
+                db.execute("ALTER TABLE tasks DROP COLUMN claim_inputs")
+                db.execute("ALTER TABLE tasks DROP COLUMN claim_generation")
+                db.execute("ALTER TABLE tasks DROP COLUMN execution_descriptor")
                 fields = json.loads(db.execute(
                     "SELECT fields FROM events WHERE event='STORE_CREATED' ORDER BY seq LIMIT 1"
                 ).fetchone()[0])
@@ -585,6 +589,9 @@ class DistributedQueueLeaseTests(unittest.TestCase):
             self.assertEqual(upgrades[0]["fields"]["from_schema"], "GENESIS-DISTRIBUTED-STORE-1")
             self.assertEqual(upgrades[0]["fields"]["to_schema"], "GENESIS-DISTRIBUTED-STORE-2")
             self.assertEqual(reopened.verify_integrity(), [])
+            reopened_again = DistributedStore(tmp)
+            self.assertEqual(len(events_of(reopened_again, "STORE_SCHEMA_UPGRADED")), 1)
+            self.assertEqual(len(reopened_again.get_derivations("legacy")), 1)
 
     def test_heartbeat_extends_only_own_live_lease(self):
         with tempfile.TemporaryDirectory() as tmp:
