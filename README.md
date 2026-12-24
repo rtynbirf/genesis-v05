@@ -16,6 +16,9 @@
 | 343 | 29 | 188 | 2026-12-16 | 1 |
 <!--ФОРЖ:ПАСПОРТ:КОНЕЦ-->
 
+> **Единый консолидированный аудит GENESIS:** [AUDIT.md](AUDIT.md) — подтверждённое состояние, проценты со знаменателями, баги, GitHub-гигиена и план работ. Это единственная точка аудита для всех сессий.
+
+
 # GENESIS v0.5 — Operator Genesis + неподвижная точка
 
 <p align="center"><img src="https://cdn.jsdelivr.net/gh/rtynbirf/genesis-v05@main/.github/social-preview.png" alt="genesis-v05" width="100%"></p>
