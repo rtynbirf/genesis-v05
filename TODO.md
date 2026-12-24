@@ -49,9 +49,10 @@
       PRECONDITION ∧ ACTION ⟹ POSTCONDITION, доказательная причинность (связь без
       evidence запрещена), ацикличность причинности/порядка, человек-подпись.
       19 тестов; мост между утверждённым концепт-пакетом (069) и story structure (070).
-- [ ] **v0.8 follow-up — distributed execution**: durable межпроцессные/межхостовые
-      leases, очереди и shared-store locking; реальный multi-worker deployment,
-      независимый visual/aesthetic QA и release adapters.
+- [ ] **v0.9 follow-up — networked execution and external realization**: межпроцессные
+      очереди/leases на общем файловом хранилище уже реализованы в `distributed_v09.py`;
+      остаются сетевой multi-host store/fencing, реальные внешние provider adapters,
+      независимая эстетическая/редакторская QA и release adapters.
 - [ ] **R0 — exact derivation revisions + claim fencing**: кодовый кандидат
       `agent/int-r0-derivation-revision-v1` добавляет content/derivation separation,
       input revision snapshots, generation fencing, targeted descendant invalidation,
