@@ -157,6 +157,11 @@ class EnvelopeRuntimeSpineIntegrationTests(unittest.TestCase):
             self.assertEqual(result["final_artifacts"], {})
 
             envelope.finished_durable(dispatch_journal, second, "FAILED")
+            [after_failure] = envelope.recover(
+                dispatch_journal, now_utc="2026-12-24T12:04:00Z"
+            )
+            self.assertEqual(after_failure["state"], "FAILED")
+            self.assertEqual(after_failure["action"], "ALLOW_REDISPATCH")
             dispatch_events, _ = envelope.load_events(dispatch_journal)
             runtime_events = [
                 json.loads(line)
