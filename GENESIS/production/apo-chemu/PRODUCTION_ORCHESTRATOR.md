@@ -21,6 +21,7 @@ a release. The project-wide production pause remains authoritative.
   UNKNOWN is terminal and blocks dependants; it is never automatically retried.
 - A timed-out task is also UNKNOWN because it may have performed side effects
   before termination.
+- On resume, every previously SUCCEEDED task's persisted output list, path confinement, byte size and SHA-256 are revalidated. Missing, changed, malformed or plan-mismatched artifact evidence moves the task to UNKNOWN; dependants cannot consume stale success.
 - FAILED, BLOCKED, and UNKNOWN are terminal in the existing run ledger.
   A new attempt requires a separately reviewed recovery decision and a new
   run identity; this dispatcher does not infer that retry is safe.
