@@ -150,6 +150,35 @@ class OrchestratorExecutionTests(unittest.TestCase):
             self.assertEqual(result.state["nodes"]["produce"]["status"], "UNKNOWN")
             self.assertIn("missing or size changed", result.state["nodes"]["produce"]["reason"])
 
+    def test_tampered_upstream_invalidates_successful_dependants(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            base = root / "base.txt"
+            calls = root / "downstream-calls.txt"
+            base_task = task(
+                "base",
+                f"from pathlib import Path; Path({str(base)!r}).write_text('original')",
+                outputs=["base.txt"],
+            )
+            downstream_code = (
+                "from pathlib import Path; "
+                f"p=Path({str(calls)!r}); p.write_text(p.read_text()+'x' if p.exists() else 'x'); "
+                "Path('derived.txt').write_text(Path('base.txt').read_text())"
+            )
+            downstream_task = task("derived", downstream_code, depends_on=["base"], outputs=["derived.txt"])
+            value = plan([base_task, downstream_task])
+            state_path = root / "state.json"
+
+            first = Dispatcher(value, root, state_path).run()
+            base.write_text("tampered", encoding="utf-8")
+            second = Dispatcher(value, root, state_path).run()
+
+            self.assertEqual(first.exit_code, 0)
+            self.assertEqual(second.state["nodes"]["base"]["status"], "UNKNOWN")
+            self.assertEqual(second.state["nodes"]["derived"]["status"], "UNKNOWN")
+            self.assertIn("upstream task result is not verified", second.state["nodes"]["derived"]["reason"])
+            self.assertEqual(calls.read_text(encoding="utf-8"), "x")
+
     def test_interrupted_running_task_becomes_unknown_and_is_not_retried(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
