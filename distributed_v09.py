@@ -872,12 +872,12 @@ class DistributedStore:
                     )
                 }
                 rows = conn.execute(
-                    "SELECT process_id, capability, requires, produces, status, "
+                    "SELECT process_id, capability, requires, produces, resources, status, "
                     "claim_owner, claim_expires, acceptance, execution_descriptor, "
                     "attempt, max_attempts, claim_generation "
                     "FROM tasks ORDER BY created_at, process_id"
                 ).fetchall()
-                for (pid, cap, req_json, prod_json, status, lease_owner,
+                for (pid, cap, req_json, prod_json, resources_json, status, lease_owner,
                      claim_expires, acceptance_json, descriptor_json,
                      attempt, max_attempts, generation) in rows:
                     if status in {"DONE", "FAILED"}:
@@ -906,6 +906,7 @@ class DistributedStore:
                         "capability": cap,
                         "requires": requires,
                         "produces": json.loads(prod_json),
+                        "resources": json.loads(resources_json),
                         "acceptance": json.loads(acceptance_json),
                         "declared_execution_descriptor": json.loads(descriptor_json),
                         "input_revisions": {
@@ -1359,6 +1360,7 @@ class DistributedWorker:
                     "process_id": task_id,
                     "requires": task["requires"],
                     "produces": task["produces"],
+                    "resources": task["resources"],
                     "acceptance": task["acceptance"],
                 },
                 "declared": task["declared_execution_descriptor"],
