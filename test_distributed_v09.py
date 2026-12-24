@@ -26,11 +26,12 @@ EVENT_LOG = None  # set by helpers
 
 
 def plan_for(nodes: list[ProcessSpec], outputs: tuple[str, ...],
-             goal_id: str, *, acceptance: dict | None = None) -> dict:
+             goal_id: str, *, acceptance: dict | None = None,
+             initial_artifacts: tuple[str, ...] = ()) -> dict:
     catalog = ProcessCatalog()
     for node in nodes:
         catalog.upsert(node, "test fixture")
-    goal = GoalSpec(goal_id, outputs)
+    goal = GoalSpec(goal_id, outputs, initial_artifacts=initial_artifacts)
     plan = DAGPlanner(catalog).plan(goal, {node.capability for node in nodes})
     plan["acceptance_criteria"] = dict(acceptance or {})
     return plan
@@ -346,7 +347,8 @@ class DistributedQueueLeaseTests(unittest.TestCase):
                 ProcessSpec("child_task", ("source",), ("child_out",), "fixture.child"),
                 ProcessSpec("grandchild_task", ("child_out",), ("grandchild_out",), "fixture.grandchild"),
                 ProcessSpec("unrelated_task", ("other_source",), ("unrelated_out",), "fixture.other"),
-            ], ("grandchild_out", "unrelated_out"), "targeted-invalidation"))
+            ], ("grandchild_out", "unrelated_out"), "targeted-invalidation",
+                initial_artifacts=("source", "other_source")))
             child_revision = publish_revision(
                 store, "child_out", {"v": "child"}, producer="child_task",
                 task_id="child_task", parent_revisions={"source": initial["source"]},
