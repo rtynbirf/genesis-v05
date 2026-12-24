@@ -7,6 +7,9 @@ a release. The project-wide production pause remains authoritative.
 ## Execution contract
 
 - Tasks use explicit argv arrays; shell interpretation is disabled.
+- Worker stdout/stderr are discarded, not copied into the run ledger; do not put
+  credentials in plan arguments. Workers receive credentials only through the
+  inherited process environment and must write redacted evidence artifacts.
 - The DAG is validated before execution and scheduled with deterministic
   topological ordering.
 - Every declared output must be a non-empty file inside the workspace. Its
