@@ -598,8 +598,9 @@ class DistributedStore:
             }
         return result
 
-    def get_value(self, name: str, *, revision: dict | None = None) -> dict:
-        """Read the selected revision, or the exact immutable revision supplied."""
+    def get_value(self, name: str, *, revision: dict | None = None,
+                  _lineage_stack: set[tuple[str, str]] | None = None) -> dict:
+        """Read and recursively verify the selected revision's exact provenance chain."""
         if revision is None:
             with closing(_connect(self.db_path)) as conn:
                 found = conn.execute(
@@ -611,6 +612,12 @@ class DistributedStore:
             selected = {"artifact_id": found[0], "derivation_id": found[1]}
         else:
             selected = self._normalize_revision(revision)
+
+        lineage_stack = set(_lineage_stack or ())
+        lineage_key = (name, selected["derivation_id"])
+        if lineage_key in lineage_stack:
+            raise ValueError(f"derivation lineage cycle detected: {name}")
+        lineage_stack.add(lineage_key)
 
         with closing(_connect(self.db_path)) as conn:
             artifact = conn.execute(
@@ -637,18 +644,12 @@ class DistributedStore:
         if invalidated:
             raise ValueError(f"artifact derivation is invalidated: {name}")
         for parent_name, parent_revision in json.loads(derivation[2]).items():
-            parent_id = parent_revision.get("derivation_id")
-            if parent_id is None:
+            if parent_revision.get("derivation_id") is None:
                 continue  # explicit legacy content-only ancestry
-            with closing(_connect(self.db_path)) as conn:
-                parent = conn.execute(
-                    "SELECT 1 FROM derivations d WHERE d.name=? AND d.artifact_id=? "
-                    "AND d.derivation_id=? AND NOT EXISTS (SELECT 1 FROM derivation_invalidations i "
-                    "WHERE i.name=d.name AND i.derivation_id=d.derivation_id)",
-                    (parent_name, parent_revision["artifact_id"], parent_id),
-                ).fetchone()
-            if parent is None:
-                raise ValueError(f"artifact parent revision is unavailable or invalidated: {parent_name}")
+            self.get_value(
+                parent_name, revision=parent_revision,
+                _lineage_stack=lineage_stack,
+            )
 
         value = json.loads(artifact[6])
         legacy_record = {
