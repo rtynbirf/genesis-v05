@@ -470,6 +470,7 @@ def dispatch_durable(journal_path: str | Path, envelope: dict) -> dict:
         "envelope_id": envelope["envelope_id"],
         "attempt": envelope["attempt"],
         "at_utc": utc_now_iso(),
+        "intent_ref": envelope["payload"]["intent_ref"],
         "payload_digest": envelope["payload"]["content_digest"],
         "payload_producer": envelope["payload"]["producer"]["name"],
         "executor": envelope["dispatch"]["executor"],
