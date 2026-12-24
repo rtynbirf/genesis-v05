@@ -1050,8 +1050,14 @@ class DistributedStore:
                         or execution_descriptor.get("declared") != json.loads(row[12])
                         or worker.get("capability") != row[10]):
                     raise ValueError("execution descriptor does not match the claimed task contract")
-                if not isinstance(runtime.get("source_sha256"), str) or len(runtime["source_sha256"]) != 64:
-                    raise ValueError("execution descriptor runtime source hash is required")
+                current_runtime_sha = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+                if (
+                    runtime.get("module") != "distributed_v09"
+                    or runtime.get("source_sha256") != current_runtime_sha
+                    or runtime.get("python_implementation") != sys.implementation.name
+                    or runtime.get("python_version") != ".".join(str(part) for part in sys.version_info[:3])
+                ):
+                    raise ValueError("execution descriptor runtime identity does not match this executor")
 
                 stored_inputs = json.loads(row[6]) if row[6] else None
                 if stored_inputs != normalized_inputs:
