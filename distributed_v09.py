@@ -25,6 +25,7 @@ networked multi-host store is a later task. stdlib only.
 from __future__ import annotations
 
 from contextlib import closing
+import hashlib
 import json
 import sqlite3
 import sys
@@ -997,6 +998,15 @@ class DistributedStore:
         if (not isinstance(execution_descriptor, dict)
                 or execution_descriptor.get("schema") != EXECUTION_DESCRIPTOR_SCHEMA):
             raise ValueError("a versioned execution descriptor is required")
+        runtime = execution_descriptor.get("runtime")
+        worker = execution_descriptor.get("worker")
+        task_contract = execution_descriptor.get("task_contract")
+        if not isinstance(runtime, dict) or runtime.get("schema") != RUN_SCHEMA:
+            raise ValueError("execution descriptor runtime identity is missing or incompatible")
+        if not isinstance(worker, dict) or not isinstance(worker.get("version"), str) or not worker["version"]:
+            raise ValueError("execution descriptor worker version is required")
+        if not isinstance(task_contract, dict):
+            raise ValueError("execution descriptor task contract is required")
         normalized_inputs = {
             name: self._normalize_revision(revision)
             for name, revision in claimed_inputs.items()
@@ -1008,7 +1018,8 @@ class DistributedStore:
                 row = conn.execute(
                     "SELECT status, claim_owner, claim_expires, requires, "
                     "produces, acceptance, claim_inputs, claim_generation, "
-                    "attempt, max_attempts FROM tasks WHERE process_id=?",
+                    "attempt, max_attempts, capability, resources, execution_descriptor "
+                    "FROM tasks WHERE process_id=?",
                     (task_id,),
                 ).fetchone()
                 if row is None:
@@ -1027,6 +1038,20 @@ class DistributedStore:
                     )
                     conn.commit()
                     return False
+
+                expected_contract = {
+                    "process_id": task_id,
+                    "requires": json.loads(row[3]),
+                    "produces": json.loads(row[4]),
+                    "resources": json.loads(row[11]),
+                    "acceptance": json.loads(row[5]),
+                }
+                if (task_contract != expected_contract
+                        or execution_descriptor.get("declared") != json.loads(row[12])
+                        or worker.get("capability") != row[10]):
+                    raise ValueError("execution descriptor does not match the claimed task contract")
+                if not isinstance(runtime.get("source_sha256"), str) or len(runtime["source_sha256"]) != 64:
+                    raise ValueError("execution descriptor runtime source hash is required")
 
                 stored_inputs = json.loads(row[6]) if row[6] else None
                 if stored_inputs != normalized_inputs:
@@ -1064,7 +1089,7 @@ class DistributedStore:
                     reason = "stale input revision pair at completion"
                     conn.execute(
                         "UPDATE tasks SET status=?, claim_owner=NULL, "
-                        "claim_expires=NULL, claim_inputs=NULL, last_error=?, updated_at=? "
+                        "claim_expires=NULL, claim_inputs=NULL, attempt=0, last_error=?, updated_at=? "
                         "WHERE process_id=? AND status='RUNNING' AND claim_generation=?",
                         (next_status, reason, now, task_id, claim_generation),
                     )
@@ -1359,6 +1384,7 @@ class DistributedWorker:
                     "schema": RUN_SCHEMA,
                     "python_implementation": sys.implementation.name,
                     "python_version": ".".join(str(part) for part in sys.version_info[:3]),
+                    "source_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
                 },
                 "worker": {
                     "capability": capability,
