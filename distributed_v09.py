@@ -10,8 +10,9 @@ processes that share one storage root:
 - Atomic claim: exactly one claimant wins a task; RUNNING tasks carry a
   lease with TTL. A dead worker's lease expires and another worker takes
   the task over (attempt counter grows).
-- Exactly-once completion: only the live lease owner can complete a task;
-  stale or foreign completions are rejected and journalled.
+- Fenced completion: only the live lease owner with the exact monotonic claim
+  generation can publish; stale or foreign generations are rejected and journalled.
+  External side effects still require provider-side idempotency/fencing.
 - Failures are bounded: requeue up to max_attempts, then FAILED.
 - Content-addressed JSON artifacts (same id formula as runtime_v06) and an
   append-only event journal live in the same store.
