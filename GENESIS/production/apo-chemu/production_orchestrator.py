@@ -9,6 +9,7 @@ The exact canonical plan fingerprint is bound to the state file.
 from __future__ import annotations
 
 import argparse
+import fcntl
 import hashlib
 import json
 import os
@@ -245,6 +246,20 @@ class Dispatcher:
             self.persist()
 
     def run(self) -> RunResult:
+        """Serialize controllers and reload state only after acquiring the lock."""
+        self.state_path.parent.mkdir(parents=True, exist_ok=True)
+        lock_path = self.state_path.with_name(self.state_path.name + ".lock")
+        lock_fd = os.open(lock_path, os.O_CREAT | os.O_RDWR, 0o600)
+        try:
+            fcntl.flock(lock_fd, fcntl.LOCK_EX)
+            # Another controller may have completed while this instance waited.
+            self.state = self._load_or_initialize_state()
+            return self._run_locked()
+        finally:
+            fcntl.flock(lock_fd, fcntl.LOCK_UN)
+            os.close(lock_fd)
+
+    def _run_locked(self) -> RunResult:
         self._recover_interrupted_nodes()
         for task_id in self.order:
             task = self.tasks[task_id]
