@@ -1081,7 +1081,7 @@
     "status": "ACTIVE",
     "unit": "capability",
     "objective": "Complete the existing GENESIS system by implementation, integration, reliability, security, observability and independent acceptance evidence; do not count modules or PRs as completed capabilities.",
-    "next_step": "Reconcile WP-001 against current main; execute WP-002 and WP-008 in parallel.",
+    "next_step": "WP-001 remains active and diverged; WP-002 implementation PR #298 is CI-green and awaiting review; WP-008 remains ready for parallel execution.",
     "authority": "read_only_inventory_and_work_package_selection",
     "execution_authorized": false,
     "production_mutation_authorized": false,
@@ -1185,15 +1185,17 @@
       "owner": "ENGINEER",
       "independent_verifier": "TESTER",
       "priority": 1,
-      "status": "READY",
+      "status": "IN_PROGRESS",
       "parallel_group": "P0",
-      "blocker": "Current witness imports producer-side canonicalization and semantic helpers; separate trust-domain independence is not established.",
-      "next_step": "Implement independent canonicalization, hash-chain and artifact verification; add tamper, replay, forged-success and distinct producer/verifier tests.",
+      "blocker": "Independent verifier implementation is in PR #298. Its independent-witness, genesis, selftest and agent-pr-gate checks are green; required human review/merge is pending. Main-baseline acceptance remains pending.",
+      "next_step": "Complete required independent review and merge PR #298 under branch protection; after merge, run the witness workflow on exact main SHA and update pinned evidence.",
       "allowed_paths": [
         "witness_v05.py",
         "test_v05.py",
         "independent_witness_v01.py",
-        "test_independent_witness_v01.py"
+        "test_independent_witness_v01.py",
+        "run_operator_genesis.py",
+        ".github/workflows/independent-witness.yml"
       ],
       "acceptance": {
         "required_evidence": [
@@ -1206,7 +1208,16 @@
         "human_gate": false,
         "production_side_effects": false
       },
-      "rollback": "Keep witness_v05 unchanged; the new verifier is read-only and can be disabled without changing production execution."
+      "rollback": "Keep witness_v05 unchanged; the new verifier is read-only and can be disabled without changing production execution.",
+      "candidate": {
+        "pull_request": 298,
+        "branch": "agent/independent-witness-v01",
+        "head_sha": "7590fd61226a77274ad9c62cbdc52cd4e355a48e",
+        "base_sha": "e9c4631e28f67fb95ee6add66428249c9ffdaaf7",
+        "status": "CI_GREEN_REVIEW_PENDING",
+        "ahead_by": 5,
+        "behind_by": 0
+      }
     },
     {
       "id": "WP-003",
