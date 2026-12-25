@@ -59,6 +59,7 @@
   next_item-цепочки 60→70, регистрация NAR-022.
 
 ### Fixed
+- Creative Discovery: fail closed when the declared Cartesian search space exceeds `max_candidates`; report the full search-space size and explored count instead of silently selecting from a biased prefix. Exact-budget runs still enumerate all combinations; regression tests added.
 
 <!--
 Шаблон записи:
