@@ -39,6 +39,28 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
+def _fsync_directory(path: Path) -> None:
+    """Persist directory-entry changes where the platform supports directory fsync."""
+    flags = os.O_RDONLY | getattr(os, "O_DIRECTORY", 0)
+    try:
+        fd = os.open(path, flags)
+    except OSError:
+        return
+    try:
+        os.fsync(fd)
+    except OSError:
+        # Some filesystems/platforms do not implement directory fsync.
+        pass
+    finally:
+        os.close(fd)
+
+
+def _fsync_file(path: Path) -> None:
+    """Flush file contents before publishing its directory entry."""
+    with path.open("rb") as stream:
+        os.fsync(stream.fileno())
+
+
 class BinaryArtifactStore:
     """Immutable content-addressed file store with atomic publication."""
 
@@ -70,7 +92,9 @@ class BinaryArtifactStore:
                 shutil.copyfile(src, temp)
                 if sha256_file(temp) != checksum:
                     raise IOError("artifact changed while being copied")
+                _fsync_file(temp)
                 os.replace(temp, target)
+                _fsync_directory(target.parent)
             finally:
                 if temp.exists():
                     temp.unlink()
@@ -99,9 +123,23 @@ class BinaryArtifactStore:
             if sidecar.read_text(encoding="utf-8") != encoded:
                 raise ValueError("immutable artifact metadata conflict")
         else:
-            temp_sidecar = sidecar.with_suffix(sidecar.suffix + ".tmp")
-            temp_sidecar.write_text(encoded, encoding="utf-8")
-            os.replace(temp_sidecar, sidecar)
+            # A fixed ".tmp" name races when independent workers publish the same
+            # content concurrently. Use a unique sibling, flush it, then atomically
+            # replace the sidecar; the stable bytes are identical for this digest.
+            fd, temp_name = tempfile.mkstemp(
+                prefix=".artifact-metadata-", dir=str(sidecar.parent)
+            )
+            temp_sidecar = Path(temp_name)
+            try:
+                with os.fdopen(fd, "w", encoding="utf-8") as stream:
+                    stream.write(encoded)
+                    stream.flush()
+                    os.fsync(stream.fileno())
+                os.replace(temp_sidecar, sidecar)
+                _fsync_directory(sidecar.parent)
+            finally:
+                if temp_sidecar.exists():
+                    temp_sidecar.unlink()
         return descriptor
 
     def resolve(self, descriptor: dict) -> Path:
