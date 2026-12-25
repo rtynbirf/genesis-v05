@@ -36,7 +36,7 @@ from typing import Callable
 from engine_v0_2 import canonical, digest
 from runtime_v06 import ExecutionEngine, WorkerRegistry
 
-STORE_SCHEMA = "GENESIS-DISTRIBUTED-STORE-2"
+STORE_SCHEMA = "GENESIS-DISTRIBUTED-STORE-3"
 RUN_SCHEMA = "GENESIS-RUNTIME-RUN-0.9.1"
 RELEASE_SCHEMA = "GENESIS-RELEASE-MANIFEST-2"
 DERIVATION_SCHEMA = "GENESIS-DERIVATION-1"
@@ -183,6 +183,7 @@ class DistributedStore:
                             "latest.derivation_id",
                             "derivations",
                             "derivation_invalidations",
+                            "tasks.spawned_by",
                         ],
                     )
             conn.commit()
