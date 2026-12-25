@@ -53,11 +53,15 @@
       очереди/leases на общем файловом хранилище уже реализованы в `distributed_v09.py`;
       остаются сетевой multi-host store/fencing, реальные внешние provider adapters,
       независимая эстетическая/редакторская QA и release adapters.
-- [ ] **R0 — exact derivation revisions + claim fencing**: кодовый кандидат
-      `agent/int-r0-derivation-revision-v1` добавляет content/derivation separation,
-      input revision snapshots, generation fencing, targeted descendant invalidation,
-      execution descriptors и exact derivation IDs в release manifests. Статус:
-      IMPLEMENTED ON BRANCH / exact-HEAD CI + independent review PENDING; не ACCEPTED.
+- [ ] **R0 — exact derivation revisions + claim fencing**: интегрирован в PR #291
+      `agent/genesis-r0-intent-spine-v11`; включает content/derivation separation,
+      exact input revision snapshots, generation fencing, targeted descendant
+      invalidation, execution descriptors и exact derivation IDs в release manifests.
+      Scoped integrity checks retain invalidated-ancestor context outside the requested
+      name subset. Distributed suite: 28 methods. Exact HEAD
+      `265992b24816c33abf3061cc205017a6bb4e8e18`: full CI PASS
+      (push `51736575645`, PR gate `51736581258`). Independent review PENDING;
+      not ACCEPTED.
 - [ ] **Bridges-композит**: категория мостов (12 mixed / 1 content-copy, см.
       KNOWN_ISSUES №2) — отдельный композит bridges+dedup либо пересмотр Budget
       после измерения полезности и стоимости.
@@ -86,8 +90,11 @@
       independent witnesses, exact derivation revisions, claim-generation fencing,
       and fail-closed distributed replacement recovery. Replacement inherits the
       failed task's acceptance contract; external seed inputs are checked by name.
-      Cross-version regression and exact-HEAD CI are pending; no ACCEPTED claim.
+      Cross-version regression and full exact-HEAD CI PASS at
+      `265992b24816c33abf3061cc205017a6bb4e8e18`; independent review pending,
+      so no ACCEPTED claim.
 
 - [ ] **Distributed Store Schema v3**: additive `tasks.spawned_by` migration records
       replacement provenance. v1→v3 and v2→v3 upgrades are append-only and idempotent;
-      regression included in the unified runtime candidate.
+      regression included in the unified runtime candidate; v1→v3 and v2→v3
+      migration tests pass on exact HEAD `265992b24816c33abf3061cc205017a6bb4e8e18`.
