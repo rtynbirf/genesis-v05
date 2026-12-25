@@ -87,3 +87,7 @@
       and fail-closed distributed replacement recovery. Replacement inherits the
       failed task's acceptance contract; external seed inputs are checked by name.
       Cross-version regression and exact-HEAD CI are pending; no ACCEPTED claim.
+
+- [ ] **Distributed Store Schema v3**: additive `tasks.spawned_by` migration records
+      replacement provenance. v1→v3 and v2→v3 upgrades are append-only and idempotent;
+      regression included in the unified runtime candidate.
