@@ -187,6 +187,20 @@ class JournalTests(unittest.TestCase):
             ie.append_event(self.journal, {"event": "STARTED", "envelope_id": "ENV-X"})
         self.assertEqual(Path(self.journal).read_bytes(), before)
 
+    def test_lifecycle_and_recovery_block_on_torn_tail_even_when_prefix_is_terminal(self):
+        ie.dispatch_durable(self.journal, ie.make_envelope(self.payload))
+        started_env = ie.make_envelope(self.payload)
+        ie.started_durable(self.journal, started_env, now_utc="2026-01-01T00:00:00Z")
+        ie.finished_durable(self.journal, started_env, "SUCCEEDED")
+        with open(self.journal, "ab") as f:
+            f.write(b'{"event":"FIN')
+        before = Path(self.journal).read_bytes()
+        with self.assertRaisesRegex(ValueError, "lifecycle operations are blocked"):
+            ie.dispatch_durable(self.journal, ie.make_envelope(self.payload))
+        with self.assertRaisesRegex(ValueError, "lifecycle operations are blocked"):
+            ie.recover(self.journal, now_utc="2026-01-01T00:01:00Z")
+        self.assertEqual(Path(self.journal).read_bytes(), before)
+
     def test_midfile_corruption_is_hard_error(self):
         ie.dispatch_durable(self.journal, ie.make_envelope(self.payload))
         raw = Path(self.journal).read_bytes()
