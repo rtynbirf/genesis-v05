@@ -65,6 +65,12 @@ def _positive_int(value: Any) -> bool:
     return isinstance(value, int) and not isinstance(value, bool) and value > 0
 
 
+def valid_scope_pattern(value: Any) -> bool:
+    if not _nonempty(value) or "\\" in value or value.startswith("/") or re.match(r"^[A-Za-z]:", value):
+        return False
+    return all(part not in ("", ".", "..") for part in value.split("/"))
+
+
 def verify_refs(value: Any, label: str, root: Path, errors: list[str]) -> list[dict]:
     if not isinstance(value, list):
         errors.append(f"{label}: expected an array")
@@ -191,6 +197,12 @@ def validate_registry(
         errors.append("schema must be genesis.capability-registry")
     if document.get("version") != "0.2.0":
         errors.append("version must be 0.2.0")
+    semantics = document.get("semantics")
+    if not isinstance(semantics, dict) or semantics.get("dimensions") != list(DIMENSIONS):
+        errors.append("semantics.dimensions must exactly match the six completion dimensions")
+    inventory_scope = document.get("inventory_scope")
+    if not isinstance(inventory_scope, dict) or inventory_scope.get("not_exhaustive") is not True:
+        errors.append("inventory_scope must explicitly preserve UNKNOWN for uninventoried capabilities")
 
     program = document.get("program")
     if not isinstance(program, dict):
@@ -201,6 +213,8 @@ def validate_registry(
             errors.append(f"program.{field} must be non-empty")
     if program.get("status") != "ACTIVE" or program.get("unit") != "capability":
         errors.append("program must be ACTIVE and use capability as its unit")
+    if program.get("authority") != "read_only_inventory_and_work_package_selection":
+        errors.append("program authority must remain read-only inventory and work-package selection")
     for field in ("execution_authorized", "production_mutation_authorized", "human_signoff_inferred"):
         if program.get(field) is not False:
             errors.append(f"program.{field} must remain false")
@@ -475,11 +489,15 @@ def validate_registry(
             if cap_id not in items:
                 errors.append(f"{package_id}: unknown capability {cap_id}")
         allowed_paths = package.get("allowed_paths")
-        if not isinstance(allowed_paths, list) or not allowed_paths or any(not _nonempty(x) for x in allowed_paths):
-            errors.append(f"{package_id}: allowed_paths must be a non-empty array of strings")
+        if not isinstance(allowed_paths, list) or not allowed_paths or any(not valid_scope_pattern(x) for x in allowed_paths):
+            errors.append(f"{package_id}: allowed_paths must be safe non-empty repository path patterns")
         acceptance = package.get("acceptance")
-        if not isinstance(acceptance, dict) or not isinstance(acceptance.get("required_evidence"), list) or not acceptance["required_evidence"]:
-            errors.append(f"{package_id}: acceptance.required_evidence must be a non-empty array")
+        if not isinstance(acceptance, dict) or not isinstance(acceptance.get("required_evidence"), list) or not acceptance["required_evidence"] or any(not _nonempty(x) for x in acceptance["required_evidence"]):
+            errors.append(f"{package_id}: acceptance.required_evidence must be a non-empty array of strings")
+        elif not isinstance(acceptance.get("human_gate"), bool) or not isinstance(acceptance.get("production_side_effects"), bool):
+            errors.append(f"{package_id}: acceptance human_gate and production_side_effects must be booleans")
+        elif acceptance["production_side_effects"] and (not acceptance["human_gate"] or package.get("status") != "PAUSED"):
+            errors.append(f"{package_id}: production side effects require a human gate and PAUSED status")
         candidate = package.get("candidate")
         if candidate is not None:
             if not isinstance(candidate, dict):
@@ -487,6 +505,8 @@ def validate_registry(
             else:
                 if not _positive_int(candidate.get("pull_request")):
                     errors.append(f"{package_id}: candidate.pull_request must be positive")
+                if not _nonempty(candidate.get("branch")) or not _nonempty(candidate.get("status")):
+                    errors.append(f"{package_id}: candidate.branch and candidate.status must be non-empty")
                 if not isinstance(candidate.get("head_sha"), str) or not HEX40.fullmatch(candidate["head_sha"]):
                     errors.append(f"{package_id}: candidate.head_sha must be a full SHA")
                 if not isinstance(candidate.get("base_sha"), str) or not HEX40.fullmatch(candidate["base_sha"]):
