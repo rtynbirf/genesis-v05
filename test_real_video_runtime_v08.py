@@ -328,5 +328,63 @@ class RealVideoRuntimeTests(unittest.TestCase):
                 worker({"config_path": str(config)})
 
 
+    def test_episode_config_mutation_between_engine_stages_aborts_before_next_stage(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            script, config = make_fixture(root, PASS)
+            source = script.read_text(encoding="utf-8")
+            source = source.replace(
+                "stage=sys.argv[sys.argv.index('--stage')+1]\n",
+                "stage=sys.argv[sys.argv.index('--stage')+1]\n"
+                "if stage == 'art': pathlib.Path(sys.argv[1]).write_text(json.dumps({'episode_dir':'tampered'}))\n",
+            )
+            script.write_text(source, encoding="utf-8")
+            worker = RealVideoEngineWorker(
+                script, root, BinaryArtifactStore(root / "binary")
+            )
+            with self.assertRaisesRegex(ProductionRejected, "episode config changed"):
+                worker({"config_path": str(config)})
+            self.assertEqual((root / "stages.txt").read_text().splitlines(), ["art"])
+            self.assertFalse((root / "binary").exists())
+
+    def test_engine_script_mutation_during_stage_aborts_before_publication(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            script, config = make_fixture(root, PASS)
+            source = script.read_text(encoding="utf-8")
+            source = source.replace(
+                "stage=sys.argv[sys.argv.index('--stage')+1]\n",
+                "stage=sys.argv[sys.argv.index('--stage')+1]\n"
+                "if stage == 'art': pathlib.Path(__file__).write_text(pathlib.Path(__file__).read_text() + '\\n# mutated')\n",
+            )
+            script.write_text(source, encoding="utf-8")
+            worker = RealVideoEngineWorker(
+                script, root, BinaryArtifactStore(root / "binary")
+            )
+            with self.assertRaisesRegex(ProductionRejected, "engine script changed"):
+                worker({"config_path": str(config)})
+            self.assertFalse((root / "binary").exists())
+
+    def test_package_worker_rejects_source_changes_since_construction(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            script, config = make_fixture(root, PASS)
+            store = BinaryArtifactStore(root / "binary")
+            master = root / "assets/release/episode-001/ep002_master_16x9_v1.mp4"
+            master.parent.mkdir(parents=True)
+            master.write_bytes(b"verified-master")
+            video = store.put_file(master, artifact_type="video/master", producer="test")
+            qa = {
+                "status": "PASS",
+                "sha256": video["sha256"],
+                "artifact_id": video["artifact_id"],
+                "size_bytes": video["size_bytes"],
+            }
+            worker = RealVideoPackageWorker(script, root, config)
+            config.write_text(json.dumps({"episode_dir": "changed"}), encoding="utf-8")
+            with self.assertRaisesRegex(ProductionRejected, "episode config changed"):
+                worker({"video": video, "media_qa": qa})
+            self.assertFalse((master.parent / "qc/runtime_final_master_qa.json").exists())
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
