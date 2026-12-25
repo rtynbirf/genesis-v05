@@ -122,6 +122,12 @@ python3 -m unittest -v test_distributed_v09           # распределённ
 - Миграция аддитивна: старые content IDs и manifests читаются; старые lineage явно маркируются `LEGACY_UNDECLARED`, а не выдаются за точную историю. CI/review для R0-инкремента ожидаются; это описание реализации на отдельной ветке, не заявление о приёмке.
 - Версии контракта R0: Store Schema `GENESIS-DISTRIBUTED-STORE-2`, Run Schema `GENESIS-RUNTIME-RUN-0.9.1`, Release Manifest `GENESIS-RELEASE-MANIFEST-2`; переход v1→v2 записывается отдельным событием журнала.
 
+- **Replacement recovery v0.11 (integration candidate):** окончательно FAILED-задача
+  может быть заменена новым `process_id` с явным `spawned_by` в строке и журнале;
+  старая реализация получает `SUPERSEDED` и больше не claim-ится. Замена обязана
+  покрыть прежние выходы, удовлетворять входы по выбранным revision, сохранять
+  исходные acceptance rules и не повторять старый process_id. Это не blind retry.
+
 `visual_qa_v09.py` — независимый визуальный Witness поверх структурного QA v0.7. ffprobe доказывает корректность контейнера, но не живость картинки, поэтому пиксельный слой отдельно перечитывает итоговые байты артефакта:
 
 - ffmpeg извлекает кадры в PPM (P6); парсер и вся статистика — только stdlib, без image-библиотек;
