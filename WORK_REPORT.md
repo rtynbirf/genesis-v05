@@ -208,3 +208,12 @@ INV_LEDGER.jsonl, .github/dependabot.yml (github-actions only — stdlib-only),
   IMPLEMENTED_TESTS_PENDING: это статус ПРИЁМКИ (ворота 062-069 по
   доказательствам), а не CI; CI зелёный - необходимое, но недостаточное
   условие (ТЗ v2: PR и зелёный CI не равны приёмке).
+
+
+## Волна 2026-12-25 · WP-002 Independent Witness implementation
+
+- `run_operator_genesis.py` теперь экспортирует commit, operator-version chain, serialized event ledger, control cases, parent/child rules, emergence claim и финальное состояние с digest — без изменения поведения producer runtime.
+- Добавлен отдельный stdlib-only `independent_witness_v01.py`: собственная canonical JSON/SHA-256 реализация, проверка event chain, operator lineage, независимый replay правил, emergence claim и final-state binding. Модуль не импортирует `engine_v0_2`, `meta_operator`, `witness_v05` или producer runner.
+- Добавлены adversarial tests на подмену payload, sequence gap, previous hash, operator hash, lineage, forged emergence, final-state digest и identity separation.
+- Добавлен отдельный workflow `.github/workflows/independent-witness.yml`: producer run → независимая проверка → witness manifest с SHA-256 обоих артефактов → upload artifact.
+- Статус на момент записи: exact-HEAD CI PENDING; независимая приёмка и promotion capability не заявляются до успешного workflow на точном SHA.
