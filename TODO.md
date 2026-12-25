@@ -53,11 +53,15 @@
       очереди/leases на общем файловом хранилище уже реализованы в `distributed_v09.py`;
       остаются сетевой multi-host store/fencing, реальные внешние provider adapters,
       независимая эстетическая/редакторская QA и release adapters.
-- [ ] **R0 — exact derivation revisions + claim fencing**: кодовый кандидат
-      `agent/int-r0-derivation-revision-v1` добавляет content/derivation separation,
-      input revision snapshots, generation fencing, targeted descendant invalidation,
-      execution descriptors и exact derivation IDs в release manifests. Статус:
-      IMPLEMENTED ON BRANCH / exact-HEAD CI PASS (2026-12-25) / independent review PENDING; не ACCEPTED.
+- [ ] **R0 — exact derivation revisions + claim fencing**: PR #289 implements
+      content/derivation separation, exact input revision snapshots, generation
+      fencing, targeted descendant invalidation, execution descriptors and exact
+      derivation IDs in release manifests. Scoped integrity checks also retain
+      invalidated-ancestor context outside the requested verification subset.
+      Regression suite: 23 test methods. Exact HEAD
+      `abd400143d9496b667b77efbb2a9802b608bb12f`: full CI PASS
+      (push run `51736089093`, PR gate `51736099737`). Independent review PENDING;
+      not ACCEPTED.
 - [ ] **Bridges-композит**: категория мостов (12 mixed / 1 content-copy, см.
       KNOWN_ISSUES №2) — отдельный композит bridges+dedup либо пересмотр Budget
       после измерения полезности и стоимости.
