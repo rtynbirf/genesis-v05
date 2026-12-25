@@ -98,6 +98,15 @@ class IndependentWitnessTests(unittest.TestCase):
         errors,_=self.verify(doc)
         self.assertTrue(any("previous event hash mismatch" in e for e in errors))
 
+    def test_state_transition_discontinuity_is_detected_even_with_valid_event_hash(self):
+        doc=copy.deepcopy(self.document)
+        event=doc["event_ledger"][1]
+        event["before_hash"]="f"*64
+        body={k:event[k] for k in ("seq","kind","before_hash","after_hash","operator_hash","payload","previous_event_hash")}
+        event["event_hash"]=digest(body)
+        errors,_=self.verify(doc)
+        self.assertTrue(any("state transition is discontinuous" in e for e in errors))
+
     def test_operator_hash_tampering_is_detected(self):
         doc=copy.deepcopy(self.document); doc["operator_versions"][2]["operator_hash"]="f"*64
         errors,_=self.verify(doc)
