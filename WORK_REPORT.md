@@ -265,3 +265,13 @@ INV_LEDGER.jsonl, .github/dependabot.yml (github-actions only — stdlib-only),
 - PR #289 remains OPEN and unmerged. No independent review submission is present; therefore R0 is CI-verified but **not ACCEPTED**.
 - PR #290 remains a dependent integration candidate because it modifies the same distributed runtime/test files; do not merge it independently. Reconcile it onto the reviewed R0 result and rerun full CI after R0 acceptance.
 - Production pause, episode assets, G0–G7, human sign-offs and release authorization remain unchanged.
+
+
+### R0 scoped-integrity audit follow-up · 2026-12-25
+
+- Code review found that `verify_integrity(names=...)` scoped the invalidation ledger itself, dropping invalidated-ancestor context outside the requested name set. A damaged selected descendant could therefore escape this scoped check even though a full-store check and `get_value` ancestry read would detect the condition.
+- Fixed scoped verification to retain the complete invalidation-key context while limiting record-level auditing to the requested names.
+- Added a regression that simulates a lost descendant invalidation and reselected stale pointer, then verifies that scoped integrity checking still detects the invalidated ancestor.
+- Distributed runtime suite expanded from 22 to 23 test methods.
+- Exact HEAD: `abd400143d9496b667b77efbb2a9802b608bb12f`; full `genesis-v05-watch` push run `51736089093`: **SUCCESS**, all 43 steps; distributed suite **23/23 PASS**. `agent-pr-gate` run `51736099737`: **SUCCESS**, both jobs.
+- PR #289 remains OPEN / unmerged pending independent review; this is CI verification, not ACCEPTED. Production pause and all production authorization boundaries remain unchanged.
