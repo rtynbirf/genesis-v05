@@ -9,6 +9,7 @@ stdlib only.
 """
 from __future__ import annotations
 
+import errno
 import hashlib
 import json
 import mimetypes
@@ -40,17 +41,26 @@ def sha256_file(path: Path) -> str:
 
 
 def _fsync_directory(path: Path) -> None:
-    """Persist directory-entry changes where the platform supports directory fsync."""
+    """Persist directory-entry changes; ignore only explicit unsupported cases."""
+    unsupported = {
+        errno.EINVAL,
+        getattr(errno, "ENOTSUP", errno.EINVAL),
+        getattr(errno, "EOPNOTSUPP", errno.EINVAL),
+        getattr(errno, "ENOSYS", errno.EINVAL),
+    }
     flags = os.O_RDONLY | getattr(os, "O_DIRECTORY", 0)
     try:
         fd = os.open(path, flags)
-    except OSError:
-        return
+    except OSError as exc:
+        if exc.errno in unsupported:
+            return
+        raise
     try:
-        os.fsync(fd)
-    except OSError:
-        # Some filesystems/platforms do not implement directory fsync.
-        pass
+        try:
+            os.fsync(fd)
+        except OSError as exc:
+            if exc.errno not in unsupported:
+                raise
     finally:
         os.close(fd)
 
