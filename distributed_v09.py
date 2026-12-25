@@ -62,6 +62,7 @@ CREATE TABLE IF NOT EXISTS tasks (
   claim_generation INTEGER NOT NULL DEFAULT 0,
   execution_descriptor TEXT NOT NULL DEFAULT '{}',
   last_error   TEXT,
+  spawned_by   TEXT,
   created_at   REAL NOT NULL,
   updated_at   REAL NOT NULL
 );
@@ -138,6 +139,7 @@ class DistributedStore:
                 ("claim_inputs", "TEXT"),
                 ("claim_generation", "INTEGER NOT NULL DEFAULT 0"),
                 ("execution_descriptor", "TEXT NOT NULL DEFAULT '{}'"),
+                ("spawned_by", "TEXT"),
             ):
                 if column not in task_columns:
                     conn.execute(f"ALTER TABLE tasks ADD COLUMN {column} {declaration}")
@@ -933,7 +935,7 @@ class DistributedStore:
                 for (pid, cap, req_json, prod_json, resources_json, status, lease_owner,
                      claim_expires, acceptance_json, descriptor_json,
                      attempt, max_attempts, generation) in rows:
-                    if status in {"DONE", "FAILED"}:
+                    if status in {"DONE", "FAILED", "SUPERSEDED"}:
                         continue
                     candidate_takeover = False
                     if status == "RUNNING":
@@ -1314,6 +1316,134 @@ class DistributedStore:
                 raise
         return updated == 1
 
+    # --------------------------------------------------- replacement recovery
+    def failed_tasks(self) -> list[dict]:
+        """Return finally failed implementations eligible for replacement."""
+        with closing(_connect(self.db_path)) as conn:
+            rows = conn.execute(
+                "SELECT process_id, capability, requires, produces, last_error "
+                "FROM tasks WHERE status='FAILED' ORDER BY created_at, process_id"
+            ).fetchall()
+        return [
+            {"task_id": pid, "capability": capability,
+             "requires": json.loads(requires), "produces": json.loads(produces),
+             "last_error": error}
+            for pid, capability, requires, produces, error in rows
+        ]
+
+    def spawn_replacement(self, task_id: str, process: dict, *, spawned_by: str) -> dict:
+        """Replace a FAILED task without weakening its acceptance contract."""
+        if not isinstance(spawned_by, str) or not spawned_by.strip():
+            raise ValueError("spawned_by must be a non-empty string")
+        if not isinstance(process, dict):
+            return {"accepted": False, "reason": "process must be an object"}
+        pid, capability = process.get("process_id"), process.get("capability")
+        requires, produces = process.get("requires"), process.get("produces")
+        resources = process.get("resources", [])
+        requested_acceptance = process.get("acceptance", {})
+        descriptor = process.get("execution_descriptor", {})
+        if not isinstance(pid, str) or not pid.strip():
+            return {"accepted": False, "reason": "process_id must be a non-empty string"}
+        if not isinstance(capability, str) or not capability.strip():
+            return {"accepted": False, "reason": "capability must be a non-empty string"}
+        for field, value in (("requires", requires), ("produces", produces),
+                             ("resources", resources)):
+            if (not isinstance(value, list)
+                    or any(not isinstance(item, str) or not item.strip() for item in value)
+                    or len(value) != len(set(value))):
+                return {"accepted": False, "reason": f"{field} must be a unique list of non-empty strings"}
+        if not produces:
+            return {"accepted": False, "reason": "replacement must produce at least one output"}
+        if not isinstance(requested_acceptance, dict) or not isinstance(descriptor, dict):
+            return {"accepted": False, "reason": "acceptance and execution_descriptor must be objects"}
+
+        now = time()
+        with closing(_connect(self.db_path)) as conn:
+            conn.execute("BEGIN IMMEDIATE")
+            try:
+                failed = conn.execute(
+                    "SELECT status, produces, max_attempts, acceptance FROM tasks "
+                    "WHERE process_id=?", (task_id,)
+                ).fetchone()
+                if failed is None:
+                    conn.rollback()
+                    return {"accepted": False, "reason": f"unknown task: {task_id}"}
+                status, failed_outputs_json, max_attempts, failed_acceptance_json = failed
+                if status != "FAILED":
+                    conn.rollback()
+                    return {"accepted": False,
+                            "reason": f"replacement applies to FAILED tasks only, got {status}"}
+                failed_outputs = set(json.loads(failed_outputs_json))
+                uncovered = sorted(failed_outputs - set(produces))
+                if uncovered:
+                    conn.rollback()
+                    return {"accepted": False, "reason": f"replacement must cover failed outputs: {uncovered}"}
+                if conn.execute(
+                    "SELECT 1 FROM tasks WHERE process_id=?", (pid,)
+                ).fetchone():
+                    conn.rollback()
+                    return {"accepted": False, "reason": f"process already enqueued: {pid}"}
+
+                original_acceptance = json.loads(failed_acceptance_json)
+                for name, rule in original_acceptance.items():
+                    if name in requested_acceptance and requested_acceptance[name] != rule:
+                        conn.rollback()
+                        return {"accepted": False,
+                                "reason": f"replacement cannot weaken or change acceptance for {name}"}
+                acceptance = dict(original_acceptance)
+                for name in produces:
+                    if name not in acceptance:
+                        acceptance[name] = requested_acceptance.get(name, {})
+
+                # Only selected, valid revisions and outputs of non-dead tasks
+                # can satisfy a replacement's inputs.
+                producible = {
+                    row[0] for row in conn.execute(
+                        "SELECT l.name FROM latest l "
+                        "JOIN derivations d ON d.name=l.name AND d.artifact_id=l.artifact_id "
+                        "AND d.derivation_id=l.derivation_id "
+                        "WHERE l.derivation_id IS NOT NULL "
+                        "AND NOT EXISTS (SELECT 1 FROM derivation_invalidations i "
+                        "WHERE i.name=l.name AND i.derivation_id=l.derivation_id)"
+                    ).fetchall()
+                }
+                for (produces_json,) in conn.execute(
+                    "SELECT produces FROM tasks WHERE status NOT IN ('FAILED','SUPERSEDED')"
+                ).fetchall():
+                    producible.update(json.loads(produces_json))
+                unmet = sorted(name for name in requires if name not in producible)
+                if unmet:
+                    conn.rollback()
+                    return {"accepted": False, "reason": f"unsatisfiable requirements: {unmet}"}
+
+                conn.execute(
+                    "INSERT INTO tasks(process_id, capability, requires, produces, resources, "
+                    "acceptance, execution_descriptor, status, attempt, max_attempts, "
+                    "claim_owner, claim_expires, claim_inputs, claim_generation, last_error, "
+                    "spawned_by, created_at, updated_at) "
+                    "VALUES (?,?,?,?,?,?,?,'QUEUED',0,?,NULL,NULL,NULL,0,NULL,?,?,?)",
+                    (pid, capability, canonical(requires), canonical(produces),
+                     canonical(resources), canonical(acceptance), canonical(descriptor),
+                     int(max_attempts), task_id, now, now),
+                )
+                conn.execute(
+                    "UPDATE tasks SET status='SUPERSEDED', claim_owner=NULL, "
+                    "claim_expires=NULL, claim_inputs=NULL, updated_at=? "
+                    "WHERE process_id=? AND status='FAILED'",
+                    (now, task_id),
+                )
+                self._event(conn, "REPLACEMENT_SPAWNED", task_id=pid,
+                            spawned_by=task_id, authority=spawned_by,
+                            capability=capability, outputs=produces)
+                self._event(conn, "TASK_SUPERSEDED", task_id=task_id,
+                            replacement=pid, authority=spawned_by)
+                conn.commit()
+            except Exception:
+                conn.rollback()
+                raise
+        return {"accepted": True, "task_id": pid, "spawned_by": task_id,
+                "authority": spawned_by}
+
     # ------------------------------------------------------------- run state
     def run_state(self) -> dict:
         now = time()
@@ -1331,7 +1461,8 @@ class DistributedStore:
                     "WHERE i.name=l.name AND i.derivation_id=l.derivation_id)"
                 )
             }
-        counts = {"DONE": 0, "FAILED": 0, "QUEUED": 0, "RUNNING": 0}
+        counts = {"DONE": 0, "FAILED": 0, "QUEUED": 0, "RUNNING": 0,
+                  "SUPERSEDED": 0}
         stale_running, runnable, errors = [], [], {}
         for (pid, status, req_json, claim_expires, last_error) in rows:
             counts[status] = counts.get(status, 0) + 1
@@ -1348,12 +1479,11 @@ class DistributedStore:
         active_running = counts["RUNNING"] - len(stale_running)
         nothing_executable = (not active_running and not stale_running
                               and not runnable)
+        resolved = counts["DONE"] + counts["SUPERSEDED"]
         if total == 0:
             final, terminal = "EMPTY", True
-        elif counts["DONE"] == total:
-            final, terminal = "ACCEPTED", True
-        elif counts["DONE"] + counts["FAILED"] == total:
-            final, terminal = "FAILED", True
+        elif resolved + counts["FAILED"] == total:
+            final, terminal = ("ACCEPTED" if counts["FAILED"] == 0 else "FAILED"), True
         elif counts["FAILED"] and nothing_executable:
             # A terminal failure blocks its dependents: the run failed.
             final, terminal = "FAILED", True
@@ -1369,6 +1499,7 @@ class DistributedStore:
             "total": total,
             "done": counts["DONE"], "failed": counts["FAILED"],
             "queued": counts["QUEUED"], "running": counts["RUNNING"],
+            "superseded": counts["SUPERSEDED"],
             "stale_running": stale_running,
             "runnable_now": runnable,
             "errors": errors,
