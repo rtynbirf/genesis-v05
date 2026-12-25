@@ -15,7 +15,7 @@ import threading
 import unittest
 from pathlib import Path
 
-from distributed_v09 import (\n    EXECUTION_DESCRIPTOR_SCHEMA, RUN_SCHEMA, DistributedStore, DistributedWorker,\n)
+from distributed_v09 import EXECUTION_DESCRIPTOR_SCHEMA, RUN_SCHEMA, DistributedStore, DistributedWorker
 from engine_v0_2 import digest
 from operator_space_v06 import GoalSpec
 from planner_v06 import DAGPlanner, ProcessCatalog, ProcessSpec
