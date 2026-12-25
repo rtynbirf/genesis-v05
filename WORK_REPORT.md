@@ -265,3 +265,12 @@ INV_LEDGER.jsonl, .github/dependabot.yml (github-actions only — stdlib-only),
 - Added Store Schema v3 for the new `tasks.spawned_by` column, including v2→v3 append-only/idempotent migration evidence; existing v1→v3 derivation migration remains covered.
 - Added four distributed replacement tests and one v2→v3 migration test. Distributed suite now has 27 test methods; exact full CI for the integrated branch is pending.
 - No production episode assets, G0–G7, human approvals, release authorization, or production pause state changed. No production execution occurred.
+
+
+### Unified runtime spine R0 scoped-integrity follow-up · 2026-12-25
+
+- Ported the scoped-integrity ancestry fix from the superseded R0 branch into the consolidated PR #291 branch.
+- `verify_integrity(names=...)` now retains the complete invalidation-key context while limiting record-level auditing to the requested names; this prevents a selected descendant from escaping detection when its invalidated parent lies outside the requested subset.
+- Added regression coverage for a lost descendant invalidation plus a stale reselected pointer. Distributed runtime suite expanded from 27 to 28 test methods.
+- Exact code/test HEAD: `265992b24816c33abf3061cc205017a6bb4e8e18`; full `genesis-v05-watch` push run `51736575645`: **SUCCESS** (all 46 steps; distributed suite 28/28 PASS). `agent-pr-gate` run `51736581258`: **SUCCESS** (both jobs).
+- PR #291 remains OPEN / unmerged pending independent review. This is exact-HEAD CI verification, not ACCEPTED. Production pause and all production authorization boundaries remain unchanged.
