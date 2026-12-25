@@ -530,6 +530,39 @@ class DistributedQueueLeaseTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "task identity collision"):
                 store.enqueue_plan(changed)
 
+    def test_scoped_integrity_keeps_invalidated_ancestor_context(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            store = DistributedStore(tmp)
+            store.seed_artifacts({"root": {"version": 1}})
+            root = store.latest_revisions()["root"]
+            child = publish_revision(
+                store, "child", {"value": "child"}, producer="child-builder",
+                task_id="child-task", parent_revisions={"root": root},
+            )
+            grandchild = publish_revision(
+                store, "grandchild", {"value": "grandchild"},
+                producer="grandchild-builder", task_id="grandchild-task",
+                parent_revisions={"child": child},
+            )
+
+            # Changing the root invalidates both descendants. Simulate a damaged
+            # ledger that lost the grandchild invalidation and reselected it.
+            store.seed_artifacts({"root": {"version": 2}})
+            with sqlite3.connect(str(store.db_path)) as db:
+                db.execute(
+                    "DELETE FROM derivation_invalidations WHERE name='grandchild'"
+                )
+                db.execute(
+                    "UPDATE latest SET derivation_id=? WHERE name='grandchild'",
+                    (grandchild["derivation_id"],),
+                )
+
+            failures = store.verify_integrity(names=["grandchild"])
+            self.assertTrue(any(
+                "derivation depends on invalidated parent" in item
+                for item in failures
+            ), failures)
+
     def test_derivation_change_invalidates_only_affected_descendants(self):
         with tempfile.TemporaryDirectory() as tmp:
             store = DistributedStore(tmp)
