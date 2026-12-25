@@ -366,12 +366,33 @@ def _journal_locked(function):
 
 
 def append_event(journal_path: str | Path, event: dict) -> None:
-    """Single durable append: one write() call, fsync of file and directory."""
+    """Append durably without turning a torn tail into middle-file corruption.
+
+    A complete JSON tail without its final newline is terminated safely.
+    An incomplete tail is preserved byte-for-byte and blocks further writes.
+    """
     if not isinstance(event, dict) or event.get("event") not in JOURNAL_EVENT_NAMES:
         raise ValueError(f"journal event: unknown or missing event name ({JOURNAL_EVENT_NAMES})")
     line = canonical_bytes(event) + b"\n"
     path = Path(journal_path)
     path.parent.mkdir(parents=True, exist_ok=True)
+    if path.exists():
+        existing = path.read_bytes()
+        if existing and not existing.endswith(b"\n"):
+            tail = existing.rsplit(b"\n", 1)[-1]
+            try:
+                json.loads(tail.decode("utf-8"))
+            except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+                raise ValueError(
+                    "journal has an incomplete torn tail; append refused to preserve evidence"
+                ) from exc
+            fd = os.open(path, os.O_WRONLY | os.O_APPEND)
+            try:
+                if os.write(fd, b"\n") != 1:
+                    raise OSError("short write while terminating complete journal record")
+                os.fsync(fd)
+            finally:
+                os.close(fd)
     fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o644)
     try:
         os.write(fd, line)
