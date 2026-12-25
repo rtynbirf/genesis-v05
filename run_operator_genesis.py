@@ -112,7 +112,7 @@ def main(out: str = "operator_genesis_run.json") -> dict:
         "producer_id": "run_operator_genesis.py",
         "commit": run_commit,
         "operator_versions": [asdict(version) for version in c.versions],
-        "events": [asdict(event) for event in c.events],
+        "event_ledger": [asdict(event) for event in c.events],
         "control_cases": [init],
         "child_rules": [asdict(rule) for rule in child_rules],
         "parent_rules": [[asdict(rule) for rule in parent] for parent in parents],

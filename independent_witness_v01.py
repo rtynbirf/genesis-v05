@@ -203,7 +203,7 @@ def verify_final_state(document: dict) -> list[str]:
     versions = document.get("operator_versions", [])
     if versions and document.get("final_operator_hash") != versions[-1].get("operator_hash"):
         errors.append("final_operator_hash differs from final operator version")
-    events = document.get("events", [])
+    events = document.get("event_ledger", [])
     if events and events[-1].get("after_hash") != digest(state):
         errors.append("final event after_hash does not bind final_state")
     return errors
@@ -232,7 +232,7 @@ def verify_run_document(
 
     version_errors, operator_hashes = verify_operator_versions(document.get("operator_versions"))
     errors.extend(version_errors)
-    event_errors = verify_event_chain(document.get("events"), operator_hashes)
+    event_errors = verify_event_chain(document.get("event_ledger"), operator_hashes)
     errors.extend(event_errors)
     emergence_errors, replay = verify_emergence(document)
     errors.extend(emergence_errors)

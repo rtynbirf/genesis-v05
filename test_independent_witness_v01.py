@@ -53,7 +53,7 @@ def fixture():
     return {
         "schema":"GENESIS-OPERATOR-GENESIS-0.5",
         "producer_id":"run_operator_genesis.py","commit":"a"*40,
-        "operator_versions":versions,"events":events,"control_cases":[initial],
+        "operator_versions":versions,"event_ledger":events,"control_cases":[initial],
         "child_rules":child,"parent_rules":[[],producer,counter],
         "emergence_claim":{"emergent_keys":emergent,"born_from_version":3},
         "final_state":final,"final_state_sha256":digest(final),
