@@ -119,6 +119,7 @@ def verify_event_chain(events: Any, operator_hashes: set[str]) -> list[str]:
     if not isinstance(events, list) or not events:
         return ["events must be a non-empty array"]
     previous = None
+    previous_state_hash = None
     required = ("seq", "kind", "before_hash", "after_hash", "operator_hash", "payload", "previous_event_hash")
     for index, event in enumerate(events):
         label = f"events[{index}]"
@@ -133,6 +134,8 @@ def verify_event_chain(events: Any, operator_hashes: set[str]) -> list[str]:
             errors.append(f"{label}: sequence number mismatch")
         if event.get("previous_event_hash") != previous:
             errors.append(f"{label}: previous event hash mismatch")
+        if index > 0 and event.get("before_hash") != previous_state_hash:
+            errors.append(f"{label}: state transition is discontinuous")
         for field in ("before_hash", "after_hash", "operator_hash", "event_hash"):
             value = event.get(field)
             if not isinstance(value, str) or not HEX64.fullmatch(value):
@@ -143,6 +146,7 @@ def verify_event_chain(events: Any, operator_hashes: set[str]) -> list[str]:
         if digest(body) != event.get("event_hash"):
             errors.append(f"{label}: event hash mismatch")
         previous = event.get("event_hash")
+        previous_state_hash = event.get("after_hash")
     return errors
 
 
