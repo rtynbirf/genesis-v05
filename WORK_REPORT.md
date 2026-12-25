@@ -296,3 +296,21 @@ Integrated it into `AGENTS.md` as governing instruction and into `README.md` as 
 The law distinguishes actual actors from account identifiers; assigns the producer responsibility for decisions, execution and primary verification; defines competence, mandate and criteria as cumulative limits; treats instructions/protocols as tools rather than responsible actors; keeps independent review risk-based without transferring authorship or responsibility; and requires traceable actions and evidence.
 
 No CI/Witness assertion, branch protection, required check, secret boundary, authorization or production release gate was weakened or bypassed. CODEOWNERS remains explanatory only. Exact documentation HEAD: `e6a3a2d4e604ced895d4afc4209d7b9cfe5e6a04`. Full `genesis-v05-watch` run `51743094418` and `agent-pr-gate` run `51743102657` were queued/in progress when recorded; no PASS is claimed until both complete on this exact SHA. PR #291 remains OPEN / unmerged pending its actual review and applicable checks.
+
+
+## Intent Envelope semantic journal integrity · 2026-12-25
+
+Audited the durable dispatch/recovery journal beyond JSON syntax. Found that the old strict loader rejected torn tails and unknown event names but did not prove that records formed a legal execution history. A forged `FINISHED/SUCCEEDED` could be syntactically valid without a prior `DISPATCH_INTENT → STARTED` chain.
+
+Implemented in `intent_envelope_v01.py`:
+- strict replay validates event fields, UTC timestamps, SHA-256 payload digest shape, executor object type, stable envelope/idempotency/attempt identity, and allowed transitions;
+- `FINISHED` requires `STARTED`; duplicate dispatch records, orphan lifecycle records and changed attempt identity are rejected;
+- retry attempt numbers must increment exactly once and only follow known FAILED or evidence-marked UNKNOWN attempts;
+- CANCELLED blocks direct redispatch;
+- lifecycle entry points verify the supplied envelope against the exact durable DISPATCH_INTENT before appending, and new dispatch validates the expected attempt number before writing.
+
+Added regression coverage for forged SUCCESS/STARTED, duplicate DISPATCH_INTENT, changed envelope identity, illegal terminal ordering, retry gaps and cancellation bypass. The suite contains 37 Intent Envelope tests.
+
+Validation iteration: initial run `51748065046` exposed an overly strict empty-executor check (15 errors / 4 failures); after correcting the contract check, run `51748235437` exposed two write-boundary gaps (2 failures). Both findings were fixed; no tests were removed or weakened. Final exact code/test HEAD `400d39e9af97912027aa91f48445f3b18613bb90`: `genesis-v05-watch` run `51748397931` SUCCESS, all 47 steps; `agent-pr-gate` run `51748408802` SUCCESS. Real ffmpeg one-run, production video runtime, Intent Envelope, cross-version VERIFY, distributed runtime, Creative Discovery and Witness all passed in that run.
+
+PR #291 remains OPEN / unmerged pending independent review. This is CI verification, not acceptance or production release authorization. No production assets, G0–G7, human sign-offs, release authorization or production pause state changed.
