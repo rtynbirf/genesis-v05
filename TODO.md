@@ -57,7 +57,7 @@
       `agent/int-r0-derivation-revision-v1` добавляет content/derivation separation,
       input revision snapshots, generation fencing, targeted descendant invalidation,
       execution descriptors и exact derivation IDs в release manifests. Статус:
-      IMPLEMENTED ON BRANCH / exact-HEAD CI + independent review PENDING; не ACCEPTED.
+      IMPLEMENTED ON BRANCH / exact-HEAD CI PASS (2026-12-25) / independent review PENDING; не ACCEPTED.
 - [ ] **Bridges-композит**: категория мостов (12 mixed / 1 content-copy, см.
       KNOWN_ISSUES №2) — отдельный композит bridges+dedup либо пересмотр Budget
       после измерения полезности и стоимости.
