@@ -254,3 +254,14 @@ INV_LEDGER.jsonl, .github/dependabot.yml (github-actions only — stdlib-only),
 - Added regression coverage for two remaining lease semantics: `abandon` returns the claim attempt budget instead of consuming it; worker exception messages are not persisted (only the exception class is recorded).
 - A failure observed after its input revision has changed now requeues the task against the new snapshot instead of counting as a failure of the new input.
 - Current branch checkpoint before this report append: `b4ecfb73ab3791c199a5544b82eb05a3bb54a22c`; test suite is now 22 methods. CI and independent review remain pending.
+
+
+## GENESIS runtime spine integration · 2026-12-25
+
+- Reconciled R0 exact derivation revisions / claim-generation fencing with Intent Envelope v1, adaptive one-call replanning, measured real-video VERIFY, independent witnesses, and distributed replacement recovery in one stacked integration branch: `agent/genesis-r0-intent-spine-v11`.
+- Kept the existing Intent→Artifact runtime as the sole artifact execution/acceptance authority; the envelope remains transport-only; the existing SQLite DistributedStore remains the task/artifact store.
+- Replacement recovery is fail-closed: only FAILED tasks; new process ID; complete output coverage; satisfiable inputs; stored acceptance rules are inherited and cannot be weakened; old task becomes SUPERSEDED; spawned_by is journalled.
+- Fixed external seed detection to compare artifact-name strings, not SQLite one-element tuples.
+- Added Store Schema v3 for the new `tasks.spawned_by` column, including v2→v3 append-only/idempotent migration evidence; existing v1→v3 derivation migration remains covered.
+- Added four distributed replacement tests and one v2→v3 migration test. Distributed suite now has 27 test methods; exact full CI for the integrated branch is pending.
+- No production episode assets, G0–G7, human approvals, release authorization, or production pause state changed. No production execution occurred.
