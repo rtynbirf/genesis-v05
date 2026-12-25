@@ -853,6 +853,9 @@ class DistributedStore:
         invalidated_keys = set()
         for (invalidation_id, name, derivation_id, cause_name,
              cause_derivation_id, created_at, record_sha) in invalidation_rows:
+            # Scope limits which records are fully audited, not the ancestry
+            # context needed to verify selected derivations.
+            invalidated_keys.add((name, derivation_id))
             if names is not None and name not in names:
                 continue
             body = {
@@ -869,7 +872,6 @@ class DistributedStore:
                 failures.append(f"invalidation references missing derivation: {name}/{derivation_id[:12]}")
             if (cause_name, cause_derivation_id) not in derivation_keys:
                 failures.append(f"invalidation cause missing: {cause_name}/{cause_derivation_id[:12]}")
-            invalidated_keys.add((name, derivation_id))
 
         for name, derivation_id, artifact_id, producer, task_id, parents_json, descriptor_json, record_sha, created_at in derivation_rows:
             if names is not None and name not in names:
