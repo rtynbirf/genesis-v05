@@ -93,10 +93,14 @@
       and fail-closed distributed replacement recovery. Replacement inherits the
       failed task's acceptance contract; external seed inputs are checked by name.
       Cross-version regression and full exact-HEAD CI PASS at
-      `e45cfd78a11a2716252b94d5b7b96b2ea2593a60`; independent review pending,
-      so no ACCEPTED claim.
+      `400d39e9af97912027aa91f48445f3b18613bb90`; Intent Envelope journal now
+      validates event schema, immutable attempt identity, lifecycle transitions,
+      retry sequence and cancellation before trusting or appending events.
+      Envelope suite: 37 tests; full workflow run `51748397931` SUCCESS (47 steps),
+      agent PR gate run `51748408802` SUCCESS. Independent review pending;
+      implementation is CI-verified, not ACCEPTED.
 
 - [ ] **Distributed Store Schema v3**: additive `tasks.spawned_by` migration records
       replacement provenance. v1→v3 and v2→v3 upgrades are append-only and idempotent;
       regression included in the unified runtime candidate; v1→v3 and v2→v3
-      migration tests pass on exact HEAD `e45cfd78a11a2716252b94d5b7b96b2ea2593a60`.
+      migration tests pass on exact HEAD `400d39e9af97912027aa91f48445f3b18613bb90`.
