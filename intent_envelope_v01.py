@@ -381,11 +381,15 @@ def append_event(journal_path: str | Path, event: dict) -> None:
         if existing and not existing.endswith(b"\n"):
             tail = existing.rsplit(b"\n", 1)[-1]
             try:
-                json.loads(tail.decode("utf-8"))
+                tail_event = json.loads(tail.decode("utf-8"))
             except (UnicodeDecodeError, json.JSONDecodeError) as exc:
                 raise ValueError(
                     "journal has an incomplete torn tail; append refused to preserve evidence"
                 ) from exc
+            if not isinstance(tail_event, dict) or tail_event.get("event") not in JOURNAL_EVENT_NAMES:
+                raise ValueError(
+                    "journal has an invalid unterminated record; append refused to preserve evidence"
+                )
             fd = os.open(path, os.O_WRONLY | os.O_APPEND)
             try:
                 if os.write(fd, b"\n") != 1:
@@ -395,7 +399,12 @@ def append_event(journal_path: str | Path, event: dict) -> None:
                 os.close(fd)
     fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o644)
     try:
-        os.write(fd, line)
+        remaining = memoryview(line)
+        while remaining:
+            written = os.write(fd, remaining)
+            if written <= 0:
+                raise OSError("journal append made no forward progress")
+            remaining = remaining[written:]
         os.fsync(fd)
     finally:
         os.close(fd)
