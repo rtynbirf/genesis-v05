@@ -452,11 +452,88 @@ def load_events(journal_path: str | Path) -> tuple[list, bool]:
         events.append(event)
     return events, torn_tail
 
+def _validate_event_stream(events: list) -> None:
+    """Validate event schemas, immutable attempt identity, and lifecycle transitions.
+
+    Syntactically valid JSONL is not proof of a valid execution history.
+    State-changing and recovery paths reject forged, reordered, duplicated,
+    or cross-attempt lifecycle records before trusting any terminal outcome.
+    """
+    states: dict[str, str] = {}
+    identities: dict[str, tuple[str, int]] = {}
+
+    def required_text(event: dict, field: str, index: int) -> str:
+        value = event.get(field)
+        if not isinstance(value, str) or not value.strip():
+            raise ValueError(f"journal event {index}: {field} must be a non-empty string")
+        return value
+
+    for index, event in enumerate(events, 1):
+        name = event["event"]
+        eid = required_text(event, "envelope_id", index)
+        key = required_text(event, "idempotency_key", index)
+        attempt = event.get("attempt")
+        if isinstance(attempt, bool) or not isinstance(attempt, int) or attempt < 1:
+            raise ValueError(f"journal event {index}: attempt must be a positive integer")
+        try:
+            _parse_utc(required_text(event, "at_utc", index))
+        except (TypeError, ValueError) as exc:
+            raise ValueError(f"journal event {index}: at_utc must be valid UTC ISO-8601") from exc
+
+        identity = (key, attempt)
+        if eid in identities and identities[eid] != identity:
+            raise ValueError(f"journal event {index}: envelope identity changed across events")
+        identities[eid] = identity
+        state = states.get(eid)
+
+        if name == "DISPATCH_INTENT":
+            if state is not None:
+                raise ValueError(f"journal event {index}: duplicate DISPATCH_INTENT for envelope")
+            required_text(event, "intent_ref", index)
+            digest = required_text(event, "payload_digest", index)
+            if len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest):
+                raise ValueError(f"journal event {index}: payload_digest must be lowercase SHA-256")
+            required_text(event, "payload_producer", index)
+            executor = event.get("executor")
+            if not isinstance(executor, dict) or not executor:
+                raise ValueError(f"journal event {index}: executor must be a non-empty object")
+            states[eid] = "DISPATCH_INTENT"
+            continue
+
+        if state is None:
+            raise ValueError(f"journal event {index}: {name} has no preceding DISPATCH_INTENT")
+
+        if name == "STARTED":
+            if state != "DISPATCH_INTENT":
+                raise ValueError(f"journal event {index}: STARTED is invalid after {state}")
+            try:
+                _parse_utc(required_text(event, "lease_deadline_utc", index))
+            except (TypeError, ValueError) as exc:
+                raise ValueError(f"journal event {index}: invalid lease_deadline_utc") from exc
+            states[eid] = "STARTED"
+        elif name == "FINISHED":
+            if state != "STARTED":
+                raise ValueError(f"journal event {index}: FINISHED is invalid after {state}")
+            if event.get("outcome") not in {"SUCCEEDED", "FAILED"}:
+                raise ValueError(f"journal event {index}: FINISHED outcome must be SUCCEEDED or FAILED")
+            states[eid] = event["outcome"]
+        elif name == "UNKNOWN_MARKED":
+            if state not in {"DISPATCH_INTENT", "STARTED"}:
+                raise ValueError(f"journal event {index}: UNKNOWN_MARKED is invalid after {state}")
+            required_text(event, "evidence_id", index)
+            states[eid] = "UNKNOWN"
+        elif name == "CANCELLED":
+            if state not in {"DISPATCH_INTENT", "STARTED"}:
+                raise ValueError(f"journal event {index}: CANCELLED is invalid after {state}")
+            states[eid] = "CANCELLED"
+
+
 def _load_events_strict(journal_path: str | Path) -> list:
-    """Load a journal for state-changing/recovery decisions; torn tails block use."""
+    """Load and validate a journal before state-changing or recovery decisions."""
     events, torn_tail = load_events(journal_path)
     if torn_tail:
         raise ValueError("journal has an incomplete torn tail; recovery and lifecycle operations are blocked")
+    _validate_event_stream(events)
     return events
 
 
