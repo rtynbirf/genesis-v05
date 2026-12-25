@@ -20,16 +20,18 @@
 6. **DAG v0.6 — эвристический планировщик**: выбор процессов детерминированный,
    жадный по стоимости и риску; глобальный оптимум не доказывается. Неисполняемые
    capabilities и циклы возвращаются как явные блокеры.
-7. **Runtime v0.6 — in-memory прототип исполнения**: есть параллельный запуск
-   независимых задач, повторы, отмена, проверка имен выходов, SHA-256 provenance,
-   idempotency cache и recovery-replan. Реестр артефактов и task cache живут только
-   в памяти; нет durable queues, leases, восстановления после рестарта, бинарного
-   хранилища медиа и подключённых TTS/T2I/видеорендереров. Worker version необходимо
-   увеличивать при смене реализации, чтобы инвалидировать кэш.
+7. **Runtime v0.6 — исходный in-memory прототип; граница уже расширена**: базовый
+   параллельный исполнитель и recovery-replan остаются историческим основанием.
+   Durable local artifact registry/resume и binary media store/provider adapters
+   добавлены в v0.6/v0.7; production video adapter и independent pixel-statistical
+   visual QA добавлены в v0.8/v0.9; межпроцессные SQLite queues/leases — в v0.9.
+   Текущие незакрытые границы: networked multi-host coordination, external provider
+   availability, независимая эстетическая/редакторская QA и release adapters.
+   Worker version остаётся частью execution fingerprint.
 
 Проверка живости: CI `genesis-v05-watch` — [Actions](https://github.com/rtynbirf/genesis-v05/actions).
 Успех означает, что тесты v0.5/v0.6, DAG-планировщик, runtime, свидетель и проверка
 точки сошлись на конкретном SHA; это не подтверждает выпуск мультфильма.
 
 
-8. **R0 exact derivation revision integrity — implementation pending acceptance**: current branch candidate `agent/int-r0-derivation-revision-v1` separates content identity from derivation identity, pins exact input revision pairs, fences claims by generation, and invalidates affected descendants. Exact-HEAD CI and independent review are not yet observed; until then the issue remains open and no ACCEPTED claim is made.
+8. **R0 exact derivation revision integrity — CI verified, review pending**: PR #289 at `6ea9f558aca2bd7e1bf8c665bda96343e5b6a72e` separates content identity from derivation identity, pins exact input revision pairs, fences claims by generation, and invalidates affected descendants. Full `genesis-v05-watch` run `51735620281` and PR gate `51735627074` both passed on that exact HEAD. No independent review is recorded; therefore the issue remains open and is not ACCEPTED.
