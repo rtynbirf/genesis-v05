@@ -77,9 +77,24 @@ class RealVideoEngineWorker:
         return resolved
 
     def _assert_sources_unchanged(self, config_path: Path, config_sha256: str) -> None:
-        if _sha256(self.script_path) != self.engine_sha256:
+        # A source disappearing between stages is an integrity failure too. Keep
+        # filesystem errors inside the production rejection contract so callers
+        # cannot mistake a vanished source for an ordinary worker crash.
+        try:
+            engine_digest = _sha256(self.script_path)
+        except OSError as exc:
+            raise ProductionRejected(
+                "production engine script became unavailable during execution"
+            ) from exc
+        if engine_digest != self.engine_sha256:
             raise ProductionRejected("production engine script changed during execution")
-        if _sha256(config_path) != config_sha256:
+        try:
+            config_digest = _sha256(config_path)
+        except OSError as exc:
+            raise ProductionRejected(
+                "episode config became unavailable during execution"
+            ) from exc
+        if config_digest != config_sha256:
             raise ProductionRejected("episode config changed during execution")
 
     @staticmethod
@@ -297,8 +312,12 @@ class RealVideoPackageWorker:
             raise ProductionRejected("episode config changed during packaging")
 
     def __call__(self, inputs: dict) -> dict:
+        if not isinstance(inputs, dict):
+            raise TypeError("package worker inputs must be an object")
         video = inputs.get("video")
         qa = inputs.get("media_qa")
+        if not isinstance(video, dict):
+            raise ProductionRejected("package blocked: verified master descriptor is missing")
         if not isinstance(qa, dict) or qa.get("status") != "PASS":
             raise ProductionRejected("package blocked: independent final-master QA must be PASS")
         config_sha256 = self.config_sha256
