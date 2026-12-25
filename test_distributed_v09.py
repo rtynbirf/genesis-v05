@@ -621,11 +621,8 @@ class DistributedQueueLeaseTests(unittest.TestCase):
                 db.commit()
 
             migrated = DistributedStore(tmp)
-            columns = {
-                row[1] for row in sqlite3.connect(str(Path(tmp) / "state.db")).execute(
-                    "PRAGMA table_info(tasks)"
-                )
-            }
+            with sqlite3.connect(str(Path(tmp) / "state.db")) as db:
+                columns = {row[1] for row in db.execute("PRAGMA table_info(tasks)")}
             self.assertIn("spawned_by", columns)
             upgrades = events_of(migrated, "STORE_SCHEMA_UPGRADED")
             self.assertEqual(len(upgrades), 1)
