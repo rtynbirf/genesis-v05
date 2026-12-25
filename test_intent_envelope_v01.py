@@ -209,6 +209,63 @@ class JournalTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             ie.load_events(self.journal)
 
+    def test_semantically_forged_success_without_dispatch_is_rejected(self):
+        event = {
+            "event": "FINISHED", "idempotency_key": "k", "envelope_id": "env",
+            "attempt": 1, "at_utc": "2026-01-01T00:00:00Z", "outcome": "SUCCEEDED",
+        }
+        Path(self.journal).write_bytes(ie.canonical_bytes(event) + b"\n")
+        with self.assertRaisesRegex(ValueError, "no preceding DISPATCH_INTENT"):
+            ie.recover(self.journal, now_utc="2026-01-01T00:01:00Z")
+
+    def test_semantically_forged_started_without_dispatch_is_rejected(self):
+        event = {
+            "event": "STARTED", "idempotency_key": "k", "envelope_id": "env",
+            "attempt": 1, "at_utc": "2026-01-01T00:00:00Z",
+            "lease_deadline_utc": "2026-01-01T00:10:00Z",
+        }
+        Path(self.journal).write_bytes(ie.canonical_bytes(event) + b"\n")
+        with self.assertRaisesRegex(ValueError, "no preceding DISPATCH_INTENT"):
+            ie.dispatch_durable(self.journal, ie.make_envelope(self.payload))
+
+    def test_lifecycle_cannot_change_idempotency_key_or_attempt(self):
+        env = ie.make_envelope(self.payload)
+        ie.dispatch_durable(self.journal, env)
+        forged = dict(env)
+        forged["attempt"] = 2
+        with self.assertRaisesRegex(ValueError, "identity changed"):
+            ie.started_durable(self.journal, forged)
+
+    def test_duplicate_dispatch_intent_for_same_envelope_is_rejected(self):
+        env = ie.make_envelope(self.payload)
+        ie.dispatch_durable(self.journal, env)
+        event = {
+            "event": "DISPATCH_INTENT", "idempotency_key": env["idempotency_key"],
+            "envelope_id": env["envelope_id"], "attempt": env["attempt"],
+            "at_utc": "2026-01-01T00:00:00Z", "intent_ref": env["payload"]["intent_ref"],
+            "payload_digest": env["payload"]["content_digest"],
+            "payload_producer": env["payload"]["producer"]["name"],
+            "executor": env["dispatch"]["executor"],
+        }
+        with open(self.journal, "ab") as f:
+            f.write(ie.canonical_bytes(event) + b"\n")
+        with self.assertRaisesRegex(ValueError, "duplicate DISPATCH_INTENT"):
+            ie.recover(self.journal, now_utc="2026-01-01T00:01:00Z")
+
+    def test_terminal_success_is_not_accepted_after_dispatch_without_start(self):
+        env = ie.make_envelope(self.payload)
+        ie.dispatch_durable(self.journal, env)
+        event = {
+            "event": "FINISHED", "idempotency_key": env["idempotency_key"],
+            "envelope_id": env["envelope_id"], "attempt": env["attempt"],
+            "at_utc": "2026-01-01T00:00:00Z", "outcome": "SUCCEEDED",
+        }
+        with open(self.journal, "ab") as f:
+            f.write(ie.canonical_bytes(event) + b"\n")
+        with self.assertRaisesRegex(ValueError, "FINISHED is invalid"):
+            ie.recover(self.journal, now_utc="2026-01-01T00:01:00Z")
+
+
     def test_concurrent_dispatch_is_serialized_across_processes(self):
         payload_json = json.dumps(self.payload)
         child = (
