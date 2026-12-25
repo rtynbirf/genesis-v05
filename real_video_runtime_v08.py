@@ -76,6 +76,12 @@ class RealVideoEngineWorker:
             raise ValueError(f"{label} must remain inside project_root")
         return resolved
 
+    def _assert_sources_unchanged(self, config_path: Path, config_sha256: str) -> None:
+        if _sha256(self.script_path) != self.engine_sha256:
+            raise ProductionRejected("production engine script changed during execution")
+        if _sha256(config_path) != config_sha256:
+            raise ProductionRejected("episode config changed during execution")
+
     @staticmethod
     def _measurement(value) -> float | None:
         """Return a finite numeric measurement; bools, strings, NaN and infinity are not evidence."""
@@ -154,6 +160,8 @@ class RealVideoEngineWorker:
         config_path = self._inside(Path(raw_config), "episode config")
         if not config_path.is_file():
             raise FileNotFoundError(f"episode config not found: {config_path}")
+        config_sha256 = _sha256(config_path)
+        self._assert_sources_unchanged(config_path, config_sha256)
         config = json.loads(config_path.read_text(encoding="utf-8"))
         episode_dir = config.get("episode_dir")
         if not isinstance(episode_dir, str) or not episode_dir or Path(episode_dir).name != episode_dir:
@@ -161,7 +169,9 @@ class RealVideoEngineWorker:
 
         # Do not call --stage all: independent Runtime QA must pass before PACKAGE.
         for stage in ("art", "assemble", "verify"):
+            self._assert_sources_unchanged(config_path, config_sha256)
             self._run_stage(config_path, stage)
+            self._assert_sources_unchanged(config_path, config_sha256)
 
         episode_no = config.get("episode_no", 2)
         if not isinstance(episode_no, int) or isinstance(episode_no, bool) or episode_no < 1:
@@ -192,7 +202,7 @@ class RealVideoEngineWorker:
             master, artifact_type="video/master",
             producer=f"{self.VERSION}+{self.engine_sha256[:16]}",
             inputs={
-                "episode_config_sha256": hashlib.sha256(config_path.read_bytes()).hexdigest(),
+                "episode_config_sha256": config_sha256,
                 "engine_script_sha256": self.engine_sha256,
             },
             media_type="video/mp4",
@@ -274,12 +284,24 @@ class RealVideoPackageWorker:
         for path, label in ((self.script_path, "engine script"), (self.config_path, "episode config")):
             if path != self.project_root and self.project_root not in path.parents:
                 raise ValueError(f"{label} must remain inside project_root")
+        if self.engine_sha256 is None:
+            raise FileNotFoundError(f"engine script not found: {self.script_path}")
+        if not self.config_path.is_file():
+            raise FileNotFoundError(f"episode config not found: {self.config_path}")
+
+    def _assert_sources_unchanged(self, config_sha256: str) -> None:
+        if _sha256(self.script_path) != self.engine_sha256:
+            raise ProductionRejected("production engine script changed during packaging")
+        if _sha256(self.config_path) != config_sha256:
+            raise ProductionRejected("episode config changed during packaging")
 
     def __call__(self, inputs: dict) -> dict:
         video = inputs.get("video")
         qa = inputs.get("media_qa")
         if not isinstance(qa, dict) or qa.get("status") != "PASS":
             raise ProductionRejected("package blocked: independent final-master QA must be PASS")
+        config_sha256 = _sha256(self.config_path)
+        self._assert_sources_unchanged(config_sha256)
         video_path = Path(self.project_root / "assets/release")
         config = json.loads(self.config_path.read_text(encoding="utf-8"))
         episode_dir = config.get("episode_dir")
@@ -312,10 +334,12 @@ class RealVideoPackageWorker:
             *self.command_prefix, self.python, str(self.script_path), str(self.config_path),
             "--stage", "package", "--mode", "master",
         ]
+        self._assert_sources_unchanged(config_sha256)
         completed = subprocess.run(
             command, cwd=str(self.project_root), capture_output=True, text=True,
             timeout=self.timeout_seconds, check=False,
         )
+        self._assert_sources_unchanged(config_sha256)
         if completed.returncode:
             raise RuntimeError(
                 f"real_video_engine package failed ({completed.returncode}): "
