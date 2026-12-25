@@ -119,7 +119,9 @@ python3 -m unittest -v test_distributed_v09           # распределённ
 - `latest` хранит выбранную пару `(artifact_id, derivation_id)`; claim атомарно закрепляет входные пары и монотонный `claim_generation`. Completion, heartbeat, fail и abandon принимаются только для точного поколения.
 - Worker stdout/stderr и тексты исключений не попадают в журнал; сохраняется только класс исключения. `abandon` не расходует бюджет отказов, а изменение входной revision переводит задачу на новую попытку с новым snapshot.
 - Смена выбранной derivation каскадно инвалидирует только её потомков; не затронутые ветви остаются выбранными. Release Manifest включает точный `derivation_id`.
-- Миграция аддитивна: старые content IDs и manifests читаются; старые lineage явно маркируются `LEGACY_UNDECLARED`, а не выдаются за точную историю. Полный exact-HEAD CI PASS на `6ea9f558aca2bd7e1bf8c665bda96343e5b6a72e` (push run `51735620281`; PR gate `51735627074`). Независимое review ещё не записано; реализация проверена CI, но не ACCEPTED.
+- Миграция аддитивна: старые content IDs и manifests читаются; старые lineage явно маркируются `LEGACY_UNDECLARED`, а не выдаются за точную историю.
+- `verify_integrity(names=...)` ограничивает проверяемые записи, но сохраняет полный контекст invalidation ancestry; выборочная проверка не может пропустить инвалидированного предка за пределами выбранного набора. Регрессия покрывает повреждённый ledger и повторно выбранный stale pointer.
+- R0 exact HEAD `abd400143d9496b667b77efbb2a9802b608bb12f`: полный `genesis-v05-watch` PASS (run `51736089093`, все 43 шага; distributed suite 23/23) и `agent-pr-gate` PASS (run `51736099737`). Независимое review ещё не записано; реализация проверена CI, но не ACCEPTED.
 - Версии контракта R0: Store Schema `GENESIS-DISTRIBUTED-STORE-2`, Run Schema `GENESIS-RUNTIME-RUN-0.9.1`, Release Manifest `GENESIS-RELEASE-MANIFEST-2`; переход v1→v2 записывается отдельным событием журнала.
 
 `visual_qa_v09.py` — независимый визуальный Witness поверх структурного QA v0.7. ffprobe доказывает корректность контейнера, но не живость картинки, поэтому пиксельный слой отдельно перечитывает итоговые байты артефакта:
