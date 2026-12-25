@@ -233,7 +233,7 @@ class JournalTests(unittest.TestCase):
         ie.dispatch_durable(self.journal, env)
         forged = dict(env)
         forged["attempt"] = 2
-        with self.assertRaisesRegex(ValueError, "identity changed"):
+        with self.assertRaisesRegex(ValueError, "envelope identity differs"):
             ie.started_durable(self.journal, forged)
 
     def test_duplicate_dispatch_intent_for_same_envelope_is_rejected(self):
