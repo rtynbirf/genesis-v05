@@ -188,8 +188,8 @@ class JournalTests(unittest.TestCase):
         self.assertEqual(Path(self.journal).read_bytes(), before)
 
     def test_lifecycle_and_recovery_block_on_torn_tail_even_when_prefix_is_terminal(self):
-        ie.dispatch_durable(self.journal, ie.make_envelope(self.payload))
         started_env = ie.make_envelope(self.payload)
+        ie.dispatch_durable(self.journal, started_env)
         ie.started_durable(self.journal, started_env, now_utc="2026-01-01T00:00:00Z")
         ie.finished_durable(self.journal, started_env, "SUCCEEDED")
         with open(self.journal, "ab") as f:
