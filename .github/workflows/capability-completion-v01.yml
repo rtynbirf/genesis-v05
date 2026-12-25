@@ -2,13 +2,14 @@ name: GENESIS capability completion audit
 
 on:
   push:
-    branches: [main, "work/**"]
+    branches: [main, "work/**", "agent/**"]
   pull_request:
     branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   capability-completion:
@@ -19,6 +20,8 @@ jobs:
         with:
           python-version: "3.12"
       - name: Validate evidence-bound capability registry
-        run: python3 capability_completion_v01.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 capability_completion_v01.py --require-live-run-verification
       - name: Test capability completion auditor
         run: python3 -m unittest -v test_capability_completion_v01
