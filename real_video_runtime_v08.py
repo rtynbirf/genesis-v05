@@ -306,9 +306,21 @@ class RealVideoPackageWorker:
         self.config_sha256 = _sha256(self.config_path)
 
     def _assert_sources_unchanged(self, config_sha256: str) -> None:
-        if _sha256(self.script_path) != self.engine_sha256:
+        try:
+            engine_digest = _sha256(self.script_path)
+        except OSError as exc:
+            raise ProductionRejected(
+                "production engine script became unavailable during packaging"
+            ) from exc
+        if engine_digest != self.engine_sha256:
             raise ProductionRejected("production engine script changed during packaging")
-        if _sha256(self.config_path) != config_sha256:
+        try:
+            config_digest = _sha256(self.config_path)
+        except OSError as exc:
+            raise ProductionRejected(
+                "episode config became unavailable during packaging"
+            ) from exc
+        if config_digest != config_sha256:
             raise ProductionRejected("episode config changed during packaging")
 
     def __call__(self, inputs: dict) -> dict:
