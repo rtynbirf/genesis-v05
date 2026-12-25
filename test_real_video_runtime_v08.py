@@ -275,6 +275,35 @@ class RealVideoRuntimeTests(unittest.TestCase):
                 worker({"config_path": str(config)})
             self.assertFalse(list((root / "binary").rglob("*.mp4")))
 
+    def test_non_finite_and_out_of_range_master_measurements_never_pass(self):
+        cases = [
+            ("duration", "duration_s", float("nan"),
+             "duration check carries no measured evidence"),
+            ("duration", "target_s", float("inf"),
+             "duration check carries no measured evidence"),
+            ("duration", "duration_s", -1.0,
+             "duration measurements must be positive"),
+            ("frames", "blank_pct", 101.0,
+             "blank-frame percentage is outside 0..100"),
+            ("loudness", "input_i", float("-inf"),
+             "loudness check carries no measured evidence"),
+        ]
+        for section, key, value, expected_failure in cases:
+            with self.subTest(section=section, key=key, value=value):
+                report = {
+                    "status": "PASS",
+                    "checks": {
+                        "duration": dict(PASS["checks"]["duration"]),
+                        "frames": dict(PASS["checks"]["frames"]),
+                        "audio_stream": PASS["checks"]["audio_stream"],
+                        "loudness": dict(PASS["checks"]["loudness"]),
+                    },
+                }
+                report["checks"][section][key] = value
+                accepted, failures = RealVideoEngineWorker._verify_pass(report)
+                self.assertFalse(accepted)
+                self.assertIn(expected_failure, failures)
+
     def test_rejects_config_outside_approved_project_root(self):
         with tempfile.TemporaryDirectory() as tmp, tempfile.TemporaryDirectory() as outside:
             root, other = Path(tmp), Path(outside)
