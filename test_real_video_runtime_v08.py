@@ -365,6 +365,36 @@ class RealVideoRuntimeTests(unittest.TestCase):
                 worker({"config_path": str(config)})
             self.assertFalse((root / "binary").exists())
 
+    def test_engine_rejects_source_deletion_between_stages(self):
+        for source_name in ("engine", "config"):
+            with self.subTest(source=source_name), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                script, config = make_fixture(root, PASS)
+                target = script if source_name == "engine" else config
+                source = script.read_text(encoding="utf-8")
+                deletion = (
+                    "pathlib.Path(__file__).unlink()"
+                    if source_name == "engine"
+                    else "pathlib.Path(sys.argv[1]).unlink()"
+                )
+                source = source.replace(
+                    "stage=sys.argv[sys.argv.index('--stage')+1]\\n",
+                    "stage=sys.argv[sys.argv.index('--stage')+1]\\n"
+                    + f"if stage == 'art': {deletion}\\n",
+                )
+                script.write_text(source, encoding="utf-8")
+                worker = RealVideoEngineWorker(
+                    script, root, BinaryArtifactStore(root / "binary")
+                )
+                expected = (
+                    "engine script became unavailable"
+                    if source_name == "engine"
+                    else "episode config became unavailable"
+                )
+                with self.assertRaisesRegex(ProductionRejected, expected):
+                    worker({"config_path": str(config)})
+                self.assertFalse((root / "binary").exists())
+
     def test_package_worker_rejects_source_changes_since_construction(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
