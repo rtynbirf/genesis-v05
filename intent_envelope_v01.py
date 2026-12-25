@@ -452,6 +452,13 @@ def load_events(journal_path: str | Path) -> tuple[list, bool]:
         events.append(event)
     return events, torn_tail
 
+def _load_events_strict(journal_path: str | Path) -> list:
+    """Load a journal for state-changing/recovery decisions; torn tails block use."""
+    events, torn_tail = load_events(journal_path)
+    if torn_tail:
+        raise ValueError("journal has an incomplete torn tail; recovery and lifecycle operations are blocked")
+    return events
+
 
 # --------------------------------------------------------------------------
 # Durable dispatch operations
@@ -485,7 +492,7 @@ def dispatch_durable(journal_path: str | Path, envelope: dict) -> dict:
     - otherwise                             -> DISPATCHED (durable append).
     """
     validate_envelope(envelope)
-    events, _ = load_events(journal_path)
+    events = _load_events_strict(journal_path)
     key = envelope["idempotency_key"]
     per_env = {}
     for ev in events:
@@ -516,7 +523,7 @@ def started_durable(journal_path: str | Path, envelope: dict, *, lease_seconds: 
                     now_utc: str | None = None) -> None:
     """Durably record STARTED (executor claimed the work; lease deadline set)."""
     validate_envelope(envelope)
-    events, _ = load_events(journal_path)
+    events = _load_events_strict(journal_path)
     state = _envelope_state_from_events(events, envelope["envelope_id"])
     if state != "DISPATCH_INTENT":
         raise ValueError(f"STARTED event requires durable DISPATCH_INTENT, journal state is {state!r}")
@@ -538,7 +545,7 @@ def finished_durable(journal_path: str | Path, envelope: dict, outcome: str) -> 
     if outcome not in {"SUCCEEDED", "FAILED"}:
         raise ValueError("outcome: SUCCEEDED or FAILED required")
     validate_envelope(envelope)
-    events, _ = load_events(journal_path)
+    events = _load_events_strict(journal_path)
     state = _envelope_state_from_events(events, envelope["envelope_id"])
     if state != "STARTED":
         raise ValueError(f"FINISHED event requires durable STARTED, journal state is {state!r}")
@@ -571,7 +578,7 @@ def recover(
     attempt still requires independent NOT_EXECUTED evidence.
     """
     now = _parse_utc(now_utc or utc_now_iso())
-    events, _ = load_events(journal_path)
+    events = _load_events_strict(journal_path)
     per_env: dict[str, dict] = {}
     latest_by_key: dict[str, str] = {}
     for ev in events:
