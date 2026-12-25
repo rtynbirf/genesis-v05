@@ -429,6 +429,7 @@ def validate_registry(
 
     for item in items.values():
         item["complete"] = is_complete(item["id"])
+    for item in items.values():
         blockers = []
         for field, expected in (
             ("implementation","PRESENT"),("tests","PRESENT"),("integration","INTEGRATED"),
