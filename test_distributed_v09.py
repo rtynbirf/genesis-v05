@@ -32,8 +32,12 @@ def plan_for(nodes: list[ProcessSpec], outputs: tuple[str, ...],
     catalog = ProcessCatalog()
     for node in nodes:
         catalog.upsert(node, "test fixture")
-    goal = GoalSpec(goal_id, outputs, initial_artifacts=initial_artifacts)
-    plan = DAGPlanner(catalog).plan(goal, {node.capability for node in nodes})
+    goal = GoalSpec(goal_id, outputs)
+    plan = DAGPlanner(catalog).plan(
+        goal,
+        {node.capability for node in nodes},
+        initial_artifacts=initial_artifacts,
+    )
     plan["acceptance_criteria"] = dict(acceptance or {})
     return plan
 
@@ -285,15 +289,15 @@ class DistributedQueueLeaseTests(unittest.TestCase):
             value = {"frames": [1, 2, 3]}
             first = publish_revision(
                 store, "same_output", value, producer="renderer",
-                task_id="render-a", parent_revisions={"root": revisions["root_a"]},
+                task_id="render-a", parent_revisions={"root_a": revisions["root_a"]},
             )
             repeated = publish_revision(
                 store, "same_output", value, producer="renderer",
-                task_id="render-a", parent_revisions={"root": revisions["root_a"]},
+                task_id="render-a", parent_revisions={"root_a": revisions["root_a"]},
             )
             second = publish_revision(
                 store, "same_output", value, producer="renderer",
-                task_id="render-b", parent_revisions={"root": revisions["root_b"]},
+                task_id="render-b", parent_revisions={"root_b": revisions["root_b"]},
             )
             self.assertEqual(first["artifact_id"], second["artifact_id"])
             self.assertEqual(first["derivation_id"], repeated["derivation_id"])
@@ -312,7 +316,7 @@ class DistributedQueueLeaseTests(unittest.TestCase):
             first = publish_revision(
                 store, "source", {"payload": "identical"},
                 producer="source-builder", task_id="source-a",
-                parent_revisions={"root": roots["root_a"]},
+                parent_revisions={"root_a": roots["root_a"]},
             )
             store.enqueue_plan(plan_for(
                 [ProcessSpec("consume", ("source",), ("result",), "fixture.a")],
@@ -324,7 +328,7 @@ class DistributedQueueLeaseTests(unittest.TestCase):
             second = publish_revision(
                 store, "source", {"payload": "identical"},
                 producer="source-builder", task_id="source-b",
-                parent_revisions={"root": roots["root_b"]},
+                parent_revisions={"root_b": roots["root_b"]},
             )
             self.assertEqual(first["artifact_id"], second["artifact_id"])
             self.assertNotEqual(first["derivation_id"], second["derivation_id"])
@@ -344,7 +348,7 @@ class DistributedQueueLeaseTests(unittest.TestCase):
             first = publish_revision(
                 store, "source", {"payload": "old"},
                 producer="source-builder", task_id="source-v1",
-                parent_revisions={"root": roots["root_a"]},
+                parent_revisions={"root_a": roots["root_a"]},
             )
             store.enqueue_plan(plan_for(
                 [ProcessSpec("consume", ("source",), ("result",), "fixture.consume")],
@@ -361,7 +365,7 @@ class DistributedQueueLeaseTests(unittest.TestCase):
                         publish_revision(
                             self, "source", {"payload": "new"},
                             producer="source-builder", task_id="source-v2",
-                            parent_revisions={"root": roots["root_b"]},
+                            parent_revisions={"root_b": roots["root_b"]},
                         )
                     return claim
 
@@ -569,7 +573,7 @@ class DistributedQueueLeaseTests(unittest.TestCase):
 
             new_source = publish_revision(
                 store, "source", {"v": "source"}, producer="source-builder-v2",
-                task_id="source-v2", parent_revisions={"root": initial["root_b"]},
+                task_id="source-v2", parent_revisions={"root_b": initial["root_b"]},
             )
             selected = store.latest_revisions()
             self.assertNotIn("child_out", selected)
