@@ -288,6 +288,7 @@ class RealVideoPackageWorker:
             raise FileNotFoundError(f"engine script not found: {self.script_path}")
         if not self.config_path.is_file():
             raise FileNotFoundError(f"episode config not found: {self.config_path}")
+        self.config_sha256 = _sha256(self.config_path)
 
     def _assert_sources_unchanged(self, config_sha256: str) -> None:
         if _sha256(self.script_path) != self.engine_sha256:
@@ -300,7 +301,7 @@ class RealVideoPackageWorker:
         qa = inputs.get("media_qa")
         if not isinstance(qa, dict) or qa.get("status") != "PASS":
             raise ProductionRejected("package blocked: independent final-master QA must be PASS")
-        config_sha256 = _sha256(self.config_path)
+        config_sha256 = self.config_sha256
         self._assert_sources_unchanged(config_sha256)
         video_path = Path(self.project_root / "assets/release")
         config = json.loads(self.config_path.read_text(encoding="utf-8"))
