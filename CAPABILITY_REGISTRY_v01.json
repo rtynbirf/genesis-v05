@@ -1,6 +1,6 @@
 {
   "schema": "genesis.capability-registry",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "baseline": {
     "repository": "rtynbirf/genesis-v05",
     "ref": "main",
@@ -12,9 +12,21 @@
   },
   "semantics": {
     "unit": "capability",
-    "completion_rule": "implementation=PRESENT AND tests=PRESENT AND integration=INTEGRATED AND verification=PASS AND all dependencies complete",
-    "evidence_rule": "Every source/test/integration reference is pinned to the Git blob SHA observed in baseline.commit. PASS requires a successful workflow run on that exact commit.",
-    "authority": "read_only_inventory; this registry cannot execute tasks, change production gates, create human sign-off, or authorize release",
+    "completion_rule": "implementation=PRESENT AND tests=PRESENT AND integration=INTEGRATED AND reliability=PASS AND security=PASS AND observability=PASS AND acceptance=PASS AND verification=PASS on the exact baseline commit AND all dependencies complete",
+    "dimensions": [
+      "implementation",
+      "integration",
+      "reliability",
+      "security",
+      "observability",
+      "acceptance"
+    ],
+    "supporting_evidence": [
+      "tests",
+      "verification"
+    ],
+    "evidence_rule": "Every repository evidence reference is pinned to the Git blob SHA observed at baseline.commit. PASS verification requires a live GitHub Actions run lookup confirming repository, workflow, run ID, completed success, main branch and exact head SHA. PASS acceptance additionally requires an independent witness run and a SHA-256-pinned artifact.",
+    "authority": "read_only_inventory_and_work_package_selection; this registry cannot execute tasks, change production gates, create human sign-off, or authorize release",
     "status_vocabulary": {
       "implementation": [
         "PRESENT",
@@ -34,6 +46,38 @@
         "NOT_INTEGRATED",
         "UNKNOWN"
       ],
+      "reliability": [
+        "PASS",
+        "PARTIAL",
+        "FAIL",
+        "NOT_RUN",
+        "UNKNOWN",
+        "BLOCKED"
+      ],
+      "security": [
+        "PASS",
+        "PARTIAL",
+        "FAIL",
+        "NOT_RUN",
+        "UNKNOWN",
+        "BLOCKED"
+      ],
+      "observability": [
+        "PASS",
+        "PARTIAL",
+        "FAIL",
+        "NOT_RUN",
+        "UNKNOWN",
+        "BLOCKED"
+      ],
+      "acceptance": [
+        "PASS",
+        "PARTIAL",
+        "FAIL",
+        "NOT_RUN",
+        "UNKNOWN",
+        "BLOCKED"
+      ],
       "verification": [
         "PASS",
         "FAIL",
@@ -44,24 +88,93 @@
   },
   "capabilities": [
     {
-      "id": "operator_meta_core",
-      "name": "Operator / lattice / reconciliation / Witness",
-      "depends_on": [],
+      "id": "distributed_runtime",
+      "name": "Distributed v0.9 runtime (current shared-store scope)",
+      "depends_on": [
+        "intent_to_artifact"
+      ],
       "implementation": {
         "status": "PRESENT",
         "evidence": [
           {
-            "path": "lattice.py",
-            "git_blob_sha": "c5da2ed417d743e773085a27654fb5a0dd9c6862"
-          },
+            "path": "distributed_v09.py",
+            "git_blob_sha": "d94d1b2be9aa75e860372e44e7e50c8a3eed41f1"
+          }
+        ]
+      },
+      "tests": {
+        "status": "PRESENT",
+        "evidence": [
           {
-            "path": "meta_operator.py",
-            "git_blob_sha": "ce309256928821415f04e665f3612468288dc128"
-          },
+            "path": "test_distributed_v09.py",
+            "git_blob_sha": "61d5a9ef344aaa7a64bb72fdeae0686906aceadf"
+          }
+        ]
+      },
+      "integration": {
+        "status": "NOT_INTEGRATED",
+        "evidence": []
+      },
+      "verification": {
+        "status": "PASS",
+        "workflow": "genesis-v05-watch",
+        "run_id": 51751999966,
+        "run_head_sha": "e9c4631e28f67fb95ee6add66428249c9ffdaaf7",
+        "conclusion": "success"
+      },
+      "note": "The distributed suite passes, but main Intent runtime does not import distributed_v09.py; unified Intent dispatch/recovery remains a separate integration candidate.",
+      "owner": "ENGINEER",
+      "independent_verifier": "INDEPENDENT_WITNESS",
+      "priority": 1,
+      "blocker": "Distributed v0.9 is tested but not integrated into the main Intent dispatch path; current evidence is shared-store scope, not networked multi-host execution.",
+      "next_step": "Reconcile PR #291 against current main, integrate one durable Intent/Distributed lifecycle, then prove crash recovery, lease expiry, fencing and no duplicate side effects.",
+      "reliability": {
+        "status": "PARTIAL",
+        "evidence": [
           {
-            "path": "reconcile.py",
-            "git_blob_sha": "10c8b1a936e335377db0e780e58494f18d9d6bc3"
-          },
+            "path": "test_distributed_v09.py",
+            "git_blob_sha": "61d5a9ef344aaa7a64bb72fdeae0686906aceadf"
+          }
+        ]
+      },
+      "security": {
+        "status": "PARTIAL",
+        "evidence": [
+          {
+            "path": "distributed_v09.py",
+            "git_blob_sha": "d94d1b2be9aa75e860372e44e7e50c8a3eed41f1"
+          }
+        ]
+      },
+      "observability": {
+        "status": "PARTIAL",
+        "evidence": [
+          {
+            "path": "distributed_v09.py",
+            "git_blob_sha": "d94d1b2be9aa75e860372e44e7e50c8a3eed41f1"
+          }
+        ]
+      },
+      "acceptance": {
+        "status": "UNKNOWN",
+        "evidence": []
+      }
+    },
+    {
+      "id": "independent_witness",
+      "name": "Independent Witness / evidence verifier",
+      "depends_on": [
+        "operator_meta_core",
+        "intent_to_artifact"
+      ],
+      "owner": "ENGINEER",
+      "independent_verifier": "TESTER",
+      "priority": 1,
+      "blocker": "witness_v05.py independently replays parts of the ledger but imports producer-side canonicalization and semantic helpers; separate trust-domain independence is not established.",
+      "next_step": "Implement an independently coded verifier path with its own canonicalization and artifact binding; test tampering, replay, forged success and distinct producer/verifier identities.",
+      "implementation": {
+        "status": "PRESENT",
+        "evidence": [
           {
             "path": "witness_v05.py",
             "git_blob_sha": "6394d7e7556e1d7861202d06e56caa5c513b2d2f"
@@ -83,6 +196,58 @@
           {
             "path": "run_operator_genesis.py",
             "git_blob_sha": "ee0dbca5a6e92cb3206ed11ab3d2b21c0d8e8d0d"
+          },
+          {
+            "path": ".github/workflows/invariant-witness.yml",
+            "git_blob_sha": "5779f6f630781f75d72a94039e629f778568ad4e"
+          }
+        ]
+      },
+      "reliability": {
+        "status": "PARTIAL",
+        "evidence": [
+          {
+            "path": "test_v05.py",
+            "git_blob_sha": "c45959244cc0f52391b2ef19a114140395a98f9d"
+          }
+        ]
+      },
+      "security": {
+        "status": "PARTIAL",
+        "evidence": [
+          {
+            "path": "witness_v05.py",
+            "git_blob_sha": "6394d7e7556e1d7861202d06e56caa5c513b2d2f"
+          },
+          {
+            "path": "test_v05.py",
+            "git_blob_sha": "c45959244cc0f52391b2ef19a114140395a98f9d"
+          }
+        ]
+      },
+      "observability": {
+        "status": "PARTIAL",
+        "evidence": [
+          {
+            "path": "run_operator_genesis.py",
+            "git_blob_sha": "ee0dbca5a6e92cb3206ed11ab3d2b21c0d8e8d0d"
+          },
+          {
+            "path": ".github/workflows/invariant-witness.yml",
+            "git_blob_sha": "5779f6f630781f75d72a94039e629f778568ad4e"
+          }
+        ]
+      },
+      "acceptance": {
+        "status": "PARTIAL",
+        "evidence": [
+          {
+            "path": "witness_v05.py",
+            "git_blob_sha": "6394d7e7556e1d7861202d06e56caa5c513b2d2f"
+          },
+          {
+            "path": "test_v05.py",
+            "git_blob_sha": "c45959244cc0f52391b2ef19a114140395a98f9d"
           }
         ]
       },
@@ -93,7 +258,7 @@
         "run_head_sha": "e9c4631e28f67fb95ee6add66428249c9ffdaaf7",
         "conclusion": "success"
       },
-      "note": "Baseline workflow runs the v0.5 suite, operator run and Witness assertions."
+      "note": "Witness exists and is exercised by the baseline workflow; code reuse prevents claiming fully independent acceptance."
     },
     {
       "id": "intent_to_artifact",
@@ -161,62 +326,103 @@
         "run_head_sha": "e9c4631e28f67fb95ee6add66428249c9ffdaaf7",
         "conclusion": "success"
       },
-      "note": "Exact-baseline full workflow executes planner, runtime, Intent and end-to-end release suites."
-    },
-    {
-      "id": "creative_discovery",
-      "name": "Creative Discovery → IntentSpec",
-      "depends_on": [
-        "intent_to_artifact"
-      ],
-      "implementation": {
-        "status": "PRESENT",
+      "note": "Exact-baseline full workflow executes planner, runtime, Intent and end-to-end release suites.",
+      "owner": "INTEGRATOR",
+      "independent_verifier": "INDEPENDENT_WITNESS",
+      "priority": 1,
+      "blocker": "The local Intent-to-artifact path is present, but Distributed v0.9 is not integrated and independent release acceptance is partial.",
+      "next_step": "Connect Intent dispatch to the durable Distributed runtime with generation fencing, restart recovery and an independent artifact witness.",
+      "reliability": {
+        "status": "PARTIAL",
         "evidence": [
           {
-            "path": "creative_discovery_v10.py",
-            "git_blob_sha": "ff8ffe310ec559b85d6b8462cfa56ec6d6c31dc5"
+            "path": "test_planner_v06.py",
+            "git_blob_sha": "44c019deb73598b42a913205884682c3b99eab5a"
+          },
+          {
+            "path": "test_runtime_v06.py",
+            "git_blob_sha": "3b4140ba76acb35d0d30f787001a1660594ac306"
+          },
+          {
+            "path": "test_intent_runtime_v08.py",
+            "git_blob_sha": "cfd391df0ccf85ebd748e66ecc6130a1f0ad0981"
+          },
+          {
+            "path": "test_genesis_pipeline_v07.py",
+            "git_blob_sha": "09800272a53ea4178428a48ea0c7c67d2eed61f6"
           }
         ]
       },
-      "tests": {
-        "status": "PRESENT",
+      "security": {
+        "status": "PARTIAL",
         "evidence": [
           {
-            "path": "test_creative_discovery_v10.py",
-            "git_blob_sha": "426adf3807f43ae43411d00f83a7a7fd46e896e6"
+            "path": "planner_v06.py",
+            "git_blob_sha": "2420207e7670040e98ea71f691268bc2f18c4f6d"
+          },
+          {
+            "path": "runtime_v06.py",
+            "git_blob_sha": "524be9fee1f4787c6e825228967e06af04ef12a6"
+          },
+          {
+            "path": "intent_runtime_v08.py",
+            "git_blob_sha": "d0f7a0992bdad182a9ef1a0c9dc834ba5ceff67d"
+          },
+          {
+            "path": "genesis_pipeline_v07.py",
+            "git_blob_sha": "cd97f8034fe109d0c26b6ce7e75473ea5919c240"
           }
         ]
       },
-      "integration": {
+      "observability": {
         "status": "PARTIAL",
         "evidence": [
           {
             "path": "intent_runtime_v08.py",
             "git_blob_sha": "d0f7a0992bdad182a9ef1a0c9dc834ba5ceff67d"
+          },
+          {
+            "path": "genesis_pipeline_v07.py",
+            "git_blob_sha": "cd97f8034fe109d0c26b6ce7e75473ea5919c240"
           }
         ]
       },
-      "verification": {
-        "status": "PASS",
-        "workflow": "genesis-v05-watch",
-        "run_id": 51751999966,
-        "run_head_sha": "e9c4631e28f67fb95ee6add66428249c9ffdaaf7",
-        "conclusion": "success"
-      },
-      "note": "Discovery compiles a candidate to IntentSpec; full autonomous selection and production realization are not claimed."
+      "acceptance": {
+        "status": "PARTIAL",
+        "evidence": [
+          {
+            "path": "witness_v05.py",
+            "git_blob_sha": "6394d7e7556e1d7861202d06e56caa5c513b2d2f"
+          },
+          {
+            "path": "test_v05.py",
+            "git_blob_sha": "c45959244cc0f52391b2ef19a114140395a98f9d"
+          }
+        ]
+      }
     },
     {
-      "id": "distributed_runtime",
-      "name": "Distributed v0.9 runtime (current shared-store scope)",
-      "depends_on": [
-        "intent_to_artifact"
-      ],
+      "id": "operator_meta_core",
+      "name": "Operator / lattice / reconciliation / Witness",
+      "depends_on": [],
       "implementation": {
         "status": "PRESENT",
         "evidence": [
           {
-            "path": "distributed_v09.py",
-            "git_blob_sha": "d94d1b2be9aa75e860372e44e7e50c8a3eed41f1"
+            "path": "lattice.py",
+            "git_blob_sha": "c5da2ed417d743e773085a27654fb5a0dd9c6862"
+          },
+          {
+            "path": "meta_operator.py",
+            "git_blob_sha": "ce309256928821415f04e665f3612468288dc128"
+          },
+          {
+            "path": "reconcile.py",
+            "git_blob_sha": "10c8b1a936e335377db0e780e58494f18d9d6bc3"
+          },
+          {
+            "path": "witness_v05.py",
+            "git_blob_sha": "6394d7e7556e1d7861202d06e56caa5c513b2d2f"
           }
         ]
       },
@@ -224,14 +430,19 @@
         "status": "PRESENT",
         "evidence": [
           {
-            "path": "test_distributed_v09.py",
-            "git_blob_sha": "61d5a9ef344aaa7a64bb72fdeae0686906aceadf"
+            "path": "test_v05.py",
+            "git_blob_sha": "c45959244cc0f52391b2ef19a114140395a98f9d"
           }
         ]
       },
       "integration": {
-        "status": "NOT_INTEGRATED",
-        "evidence": []
+        "status": "INTEGRATED",
+        "evidence": [
+          {
+            "path": "run_operator_genesis.py",
+            "git_blob_sha": "ee0dbca5a6e92cb3206ed11ab3d2b21c0d8e8d0d"
+          }
+        ]
       },
       "verification": {
         "status": "PASS",
@@ -240,7 +451,64 @@
         "run_head_sha": "e9c4631e28f67fb95ee6add66428249c9ffdaaf7",
         "conclusion": "success"
       },
-      "note": "The distributed suite passes, but main Intent runtime does not import distributed_v09.py; unified Intent dispatch/recovery remains a separate integration candidate."
+      "note": "Baseline workflow runs the v0.5 suite, operator run and Witness assertions.",
+      "owner": "ARCHITECT",
+      "independent_verifier": "INDEPENDENT_WITNESS",
+      "priority": 1,
+      "blocker": "The Witness shares canonicalization and semantic helpers with the producer path; a separate trust-domain acceptance implementation is not established.",
+      "next_step": "Build a second independently implemented verifier for state, ledger and artifact acceptance; prove it with tamper, replay and producer/verifier separation tests.",
+      "reliability": {
+        "status": "PARTIAL",
+        "evidence": [
+          {
+            "path": "test_v05.py",
+            "git_blob_sha": "c45959244cc0f52391b2ef19a114140395a98f9d"
+          }
+        ]
+      },
+      "security": {
+        "status": "PARTIAL",
+        "evidence": [
+          {
+            "path": "lattice.py",
+            "git_blob_sha": "c5da2ed417d743e773085a27654fb5a0dd9c6862"
+          },
+          {
+            "path": "meta_operator.py",
+            "git_blob_sha": "ce309256928821415f04e665f3612468288dc128"
+          },
+          {
+            "path": "reconcile.py",
+            "git_blob_sha": "10c8b1a936e335377db0e780e58494f18d9d6bc3"
+          },
+          {
+            "path": "witness_v05.py",
+            "git_blob_sha": "6394d7e7556e1d7861202d06e56caa5c513b2d2f"
+          }
+        ]
+      },
+      "observability": {
+        "status": "PARTIAL",
+        "evidence": [
+          {
+            "path": "run_operator_genesis.py",
+            "git_blob_sha": "ee0dbca5a6e92cb3206ed11ab3d2b21c0d8e8d0d"
+          }
+        ]
+      },
+      "acceptance": {
+        "status": "PARTIAL",
+        "evidence": [
+          {
+            "path": "witness_v05.py",
+            "git_blob_sha": "6394d7e7556e1d7861202d06e56caa5c513b2d2f"
+          },
+          {
+            "path": "test_v05.py",
+            "git_blob_sha": "c45959244cc0f52391b2ef19a114140395a98f9d"
+          }
+        ]
+      }
     },
     {
       "id": "real_video_master_verify",
@@ -282,53 +550,307 @@
         "run_head_sha": "e9c4631e28f67fb95ee6add66428249c9ffdaaf7",
         "conclusion": "success"
       },
-      "note": "Adapter and tests exist; it is not demonstrated as part of the full autonomous creative-to-master path."
+      "note": "Adapter and tests exist; it is not demonstrated as part of the full autonomous creative-to-master path.",
+      "owner": "INTEGRATOR",
+      "independent_verifier": "INDEPENDENT_WITNESS",
+      "priority": 1,
+      "blocker": "Real media providers and independent aesthetic/editorial QA are not established; production pause RШ-027 remains active.",
+      "next_step": "Remain paused. After explicit human unpause, integrate real media providers and binary artifact storage, then run independent media QA and G0-G7 acceptance.",
+      "reliability": {
+        "status": "PARTIAL",
+        "evidence": [
+          {
+            "path": "test_real_video_runtime_v08.py",
+            "git_blob_sha": "6772fc18919fd04f5b286c13d330b06cdf017535"
+          }
+        ]
+      },
+      "security": {
+        "status": "PARTIAL",
+        "evidence": [
+          {
+            "path": "media_adapters_v07.py",
+            "git_blob_sha": "c580e4acb15dbcc899caf3811f6610055ec48dd9"
+          }
+        ]
+      },
+      "observability": {
+        "status": "PARTIAL",
+        "evidence": [
+          {
+            "path": "real_video_runtime_v08.py",
+            "git_blob_sha": "c6fe50f08bf41ffffddd0f121c2d63ecc0e03919"
+          }
+        ]
+      },
+      "acceptance": {
+        "status": "PARTIAL",
+        "evidence": [
+          {
+            "path": "witness_v05.py",
+            "git_blob_sha": "6394d7e7556e1d7861202d06e56caa5c513b2d2f"
+          },
+          {
+            "path": "test_v05.py",
+            "git_blob_sha": "c45959244cc0f52391b2ef19a114140395a98f9d"
+          }
+        ]
+      }
     },
     {
-      "id": "learning_engine",
-      "name": "Evidence-driven Learning Engine",
+      "id": "aaps_orchestrator",
+      "name": "AAPS bounded autonomous orchestration",
       "depends_on": [
-        "intent_to_artifact"
+        "aaps_read_only_observation",
+        "distributed_runtime",
+        "independent_witness"
       ],
+      "owner": "AAPS_ORCHESTRATOR",
+      "independent_verifier": "INDEPENDENT_WITNESS",
+      "priority": 2,
+      "blocker": "AAPS is currently an architecture and read-only observation layer; no integrated worker dispatcher or execution authority is present in this repository.",
+      "next_step": "Build a bounded adapter over the existing planner and Distributed runtime only after WP-001/WP-002 are accepted; preserve human gates and do not create a parallel scheduler.",
       "implementation": {
-        "status": "ABSENT",
-        "evidence": []
+        "status": "UNKNOWN",
+        "evidence": [
+          {
+            "path": "AAPS/README.md",
+            "git_blob_sha": "4320d79f77c91ed8fadf4da9a89e5721665094e6"
+          },
+          {
+            "path": "AAPS/research/PROD-024_production_intelligence_autonomous_pipeline_orchestration.md",
+            "git_blob_sha": "8f8a581c936fdec12a29d38a8270aaa61a96c5c6"
+          },
+          {
+            "path": "AAPS/architecture/ecosystem_capability_reuse_map.v0.1.0.json",
+            "git_blob_sha": "320badc749e1eb608edbe89eda78806ec3ad9a78"
+          }
+        ]
       },
       "tests": {
-        "status": "ABSENT",
+        "status": "UNKNOWN",
         "evidence": []
       },
       "integration": {
         "status": "NOT_INTEGRATED",
         "evidence": []
       },
+      "reliability": {
+        "status": "UNKNOWN",
+        "evidence": []
+      },
+      "security": {
+        "status": "UNKNOWN",
+        "evidence": []
+      },
+      "observability": {
+        "status": "UNKNOWN",
+        "evidence": []
+      },
+      "acceptance": {
+        "status": "UNKNOWN",
+        "evidence": []
+      },
       "verification": {
         "status": "NOT_RUN"
       },
-      "note": "No dedicated Learning Engine implementation and acceptance suite were identified in this baseline inventory."
+      "note": "The architecture proposal is not evidence of an implemented orchestrator."
     },
     {
-      "id": "llm_provider_layer",
-      "name": "LLM provider abstraction and model router",
+      "id": "aaps_read_only_observation",
+      "name": "AAPS read-only GENESIS observation and evidence snapshot",
+      "depends_on": [
+        "intent_to_artifact"
+      ],
+      "owner": "AAPS_ORCHESTRATOR",
+      "independent_verifier": "TESTER",
+      "priority": 2,
+      "blocker": "The snapshot adapter is read-only and has no exact-baseline AAPS workflow run recorded; it does not dispatch work or control production.",
+      "next_step": "Verify the read-only snapshot on an exact baseline run, then use it as an input to bounded planning without granting execution authority.",
+      "implementation": {
+        "status": "PRESENT",
+        "evidence": [
+          {
+            "path": "AAPS/integrations/genesis/build_aaps_snapshot.py",
+            "git_blob_sha": "5424f9959f6a4dd951da43047297799a057715ae"
+          },
+          {
+            "path": "AAPS/integrations/genesis/read_only_adapter.py",
+            "git_blob_sha": "28b5a6bdd729fdecf1f32715a9c29f8e64bdc070"
+          },
+          {
+            "path": "AAPS/integrations/genesis/verify_manifest_evidence.py",
+            "git_blob_sha": "8b0500189dc7b5b4247ec52778be820147b36b95"
+          },
+          {
+            "path": "AAPS/README.md",
+            "git_blob_sha": "4320d79f77c91ed8fadf4da9a89e5721665094e6"
+          }
+        ]
+      },
+      "tests": {
+        "status": "PRESENT",
+        "evidence": [
+          {
+            "path": "AAPS/integrations/genesis/test_build_aaps_snapshot.py",
+            "git_blob_sha": "286ab54e5d029077e3d6107e712c7ee2056b35c8"
+          },
+          {
+            "path": "AAPS/integrations/genesis/test_read_only_adapter.py",
+            "git_blob_sha": "2216de40bfa254c9b0b97d5b7551e416c7c1848e"
+          },
+          {
+            "path": "AAPS/integrations/genesis/test_verify_manifest_evidence.py",
+            "git_blob_sha": "0f367e881f76e09b9b1b805dbbc1de6e7020271f"
+          }
+        ]
+      },
+      "integration": {
+        "status": "INTEGRATED",
+        "evidence": [
+          {
+            "path": "AAPS/integrations/genesis/aaps-genesis-integration-snapshot.schema.json",
+            "git_blob_sha": "1f95372f1965727927ab61a1e3f99656faa7121c"
+          },
+          {
+            "path": ".github/workflows/aaps-genesis-integration.yml",
+            "git_blob_sha": "ed86f76672f61676c6cf72b1a135de9c8e5a7bd5"
+          },
+          {
+            "path": "AAPS/README.md",
+            "git_blob_sha": "4320d79f77c91ed8fadf4da9a89e5721665094e6"
+          }
+        ]
+      },
+      "reliability": {
+        "status": "PARTIAL",
+        "evidence": [
+          {
+            "path": "AAPS/integrations/genesis/test_build_aaps_snapshot.py",
+            "git_blob_sha": "286ab54e5d029077e3d6107e712c7ee2056b35c8"
+          },
+          {
+            "path": "AAPS/integrations/genesis/test_read_only_adapter.py",
+            "git_blob_sha": "2216de40bfa254c9b0b97d5b7551e416c7c1848e"
+          }
+        ]
+      },
+      "security": {
+        "status": "PARTIAL",
+        "evidence": [
+          {
+            "path": "AAPS/integrations/genesis/read_only_adapter.py",
+            "git_blob_sha": "28b5a6bdd729fdecf1f32715a9c29f8e64bdc070"
+          },
+          {
+            "path": "AAPS/integrations/genesis/verify_manifest_evidence.py",
+            "git_blob_sha": "8b0500189dc7b5b4247ec52778be820147b36b95"
+          },
+          {
+            "path": "AAPS/README.md",
+            "git_blob_sha": "4320d79f77c91ed8fadf4da9a89e5721665094e6"
+          }
+        ]
+      },
+      "observability": {
+        "status": "PARTIAL",
+        "evidence": [
+          {
+            "path": "AAPS/integrations/genesis/build_aaps_snapshot.py",
+            "git_blob_sha": "5424f9959f6a4dd951da43047297799a057715ae"
+          },
+          {
+            "path": "AAPS/integrations/genesis/aaps-genesis-integration-snapshot.schema.json",
+            "git_blob_sha": "1f95372f1965727927ab61a1e3f99656faa7121c"
+          }
+        ]
+      },
+      "acceptance": {
+        "status": "UNKNOWN",
+        "evidence": []
+      },
+      "verification": {
+        "status": "NOT_RUN"
+      },
+      "note": "AAPS currently builds and validates a read-only joined snapshot; no autonomous dispatch or production mutation is claimed."
+    },
+    {
+      "id": "creative_discovery",
+      "name": "Creative Discovery → IntentSpec",
       "depends_on": [
         "intent_to_artifact"
       ],
       "implementation": {
-        "status": "ABSENT",
-        "evidence": []
+        "status": "PRESENT",
+        "evidence": [
+          {
+            "path": "creative_discovery_v10.py",
+            "git_blob_sha": "ff8ffe310ec559b85d6b8462cfa56ec6d6c31dc5"
+          }
+        ]
       },
       "tests": {
-        "status": "ABSENT",
-        "evidence": []
+        "status": "PRESENT",
+        "evidence": [
+          {
+            "path": "test_creative_discovery_v10.py",
+            "git_blob_sha": "426adf3807f43ae43411d00f83a7a7fd46e896e6"
+          }
+        ]
       },
       "integration": {
-        "status": "NOT_INTEGRATED",
-        "evidence": []
+        "status": "PARTIAL",
+        "evidence": [
+          {
+            "path": "intent_runtime_v08.py",
+            "git_blob_sha": "d0f7a0992bdad182a9ef1a0c9dc834ba5ceff67d"
+          }
+        ]
       },
       "verification": {
-        "status": "NOT_RUN"
+        "status": "PASS",
+        "workflow": "genesis-v05-watch",
+        "run_id": 51751999966,
+        "run_head_sha": "e9c4631e28f67fb95ee6add66428249c9ffdaaf7",
+        "conclusion": "success"
       },
-      "note": "No provider abstraction and model-router capability were identified in this baseline inventory."
+      "note": "Discovery compiles a candidate to IntentSpec; full autonomous selection and production realization are not claimed.",
+      "owner": "RESEARCHER",
+      "independent_verifier": "TESTER",
+      "priority": 2,
+      "blocker": "Creative Discovery produces candidate IntentSpec, but autonomous selection and full production realization are not demonstrated.",
+      "next_step": "Connect discovery output to the existing Intent runtime with source provenance, dependency planning and acceptance evidence.",
+      "reliability": {
+        "status": "PARTIAL",
+        "evidence": [
+          {
+            "path": "test_creative_discovery_v10.py",
+            "git_blob_sha": "426adf3807f43ae43411d00f83a7a7fd46e896e6"
+          }
+        ]
+      },
+      "security": {
+        "status": "PARTIAL",
+        "evidence": [
+          {
+            "path": "creative_discovery_v10.py",
+            "git_blob_sha": "ff8ffe310ec559b85d6b8462cfa56ec6d6c31dc5"
+          }
+        ]
+      },
+      "observability": {
+        "status": "PARTIAL",
+        "evidence": [
+          {
+            "path": "intent_runtime_v08.py",
+            "git_blob_sha": "d0f7a0992bdad182a9ef1a0c9dc834ba5ceff67d"
+          }
+        ]
+      },
+      "acceptance": {
+        "status": "UNKNOWN",
+        "evidence": []
+      }
     },
     {
       "id": "networked_multi_host",
@@ -361,18 +883,579 @@
       "verification": {
         "status": "NOT_RUN"
       },
-      "note": "Shared-filesystem coordination is not evidence of networked multi-host execution; that deployment remains unproven."
+      "note": "Shared-filesystem coordination is not evidence of networked multi-host execution; that deployment remains unproven.",
+      "owner": "ENGINEER",
+      "independent_verifier": "INDEPENDENT_WITNESS",
+      "priority": 2,
+      "blocker": "Shared-filesystem coordination does not prove networked multi-host leases, fencing or crash takeover.",
+      "next_step": "Add a networked lease authority and prove two-host crash takeover, generation fencing, observability and no duplicate effects.",
+      "reliability": {
+        "status": "PARTIAL",
+        "evidence": [
+          {
+            "path": "test_distributed_v09.py",
+            "git_blob_sha": "61d5a9ef344aaa7a64bb72fdeae0686906aceadf"
+          }
+        ]
+      },
+      "security": {
+        "status": "PARTIAL",
+        "evidence": [
+          {
+            "path": "distributed_v09.py",
+            "git_blob_sha": "d94d1b2be9aa75e860372e44e7e50c8a3eed41f1"
+          }
+        ]
+      },
+      "observability": {
+        "status": "PARTIAL",
+        "evidence": [
+          {
+            "path": "distributed_v09.py",
+            "git_blob_sha": "d94d1b2be9aa75e860372e44e7e50c8a3eed41f1"
+          }
+        ]
+      },
+      "acceptance": {
+        "status": "UNKNOWN",
+        "evidence": []
+      }
+    },
+    {
+      "id": "llm_provider_layer",
+      "name": "LLM provider abstraction and model router",
+      "depends_on": [
+        "intent_to_artifact"
+      ],
+      "implementation": {
+        "status": "ABSENT",
+        "evidence": []
+      },
+      "tests": {
+        "status": "ABSENT",
+        "evidence": []
+      },
+      "integration": {
+        "status": "NOT_INTEGRATED",
+        "evidence": []
+      },
+      "verification": {
+        "status": "NOT_RUN"
+      },
+      "note": "No provider abstraction and model-router capability were identified in this baseline inventory.",
+      "owner": "ENGINEER",
+      "independent_verifier": "TESTER",
+      "priority": 3,
+      "blocker": "No production provider abstraction or model router is integrated into the canonical GENESIS runtime.",
+      "next_step": "Implement a provider interface with deterministic offline tests, budget enforcement, secret isolation and source/model provenance.",
+      "reliability": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "security": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "observability": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "acceptance": {
+        "status": "NOT_RUN",
+        "evidence": []
+      }
+    },
+    {
+      "id": "multi_agent_execution",
+      "name": "Role-bounded multi-agent worker execution",
+      "depends_on": [
+        "aaps_orchestrator",
+        "distributed_runtime"
+      ],
+      "owner": "INTEGRATOR",
+      "independent_verifier": "INDEPENDENT_WITNESS",
+      "priority": 3,
+      "blocker": "No in-repository worker dispatcher with bounded role assignments, budgets, artifact handoff and independent admission is integrated; Pentad is an epistemic ledger, not a worker runtime.",
+      "next_step": "Select and integrate an existing worker runtime or implement a bounded adapter on the existing planner/Distributed path; enforce role scope, budget, provenance and independent admission.",
+      "implementation": {
+        "status": "UNKNOWN",
+        "evidence": [
+          {
+            "path": "pentad/pentad.py",
+            "git_blob_sha": "1de9ad095ba142ea54eff2c849da3e5d34fc08bd"
+          },
+          {
+            "path": "AAPS/README.md",
+            "git_blob_sha": "4320d79f77c91ed8fadf4da9a89e5721665094e6"
+          }
+        ]
+      },
+      "tests": {
+        "status": "UNKNOWN",
+        "evidence": []
+      },
+      "integration": {
+        "status": "NOT_INTEGRATED",
+        "evidence": []
+      },
+      "reliability": {
+        "status": "UNKNOWN",
+        "evidence": []
+      },
+      "security": {
+        "status": "UNKNOWN",
+        "evidence": []
+      },
+      "observability": {
+        "status": "UNKNOWN",
+        "evidence": []
+      },
+      "acceptance": {
+        "status": "UNKNOWN",
+        "evidence": []
+      },
+      "verification": {
+        "status": "NOT_RUN"
+      },
+      "note": "External Polymat OS is a candidate integration, not evidence of a GENESIS-v05 worker runtime."
+    },
+    {
+      "id": "learning_engine",
+      "name": "Evidence-driven Learning Engine",
+      "depends_on": [
+        "intent_to_artifact"
+      ],
+      "implementation": {
+        "status": "ABSENT",
+        "evidence": []
+      },
+      "tests": {
+        "status": "ABSENT",
+        "evidence": []
+      },
+      "integration": {
+        "status": "NOT_INTEGRATED",
+        "evidence": []
+      },
+      "verification": {
+        "status": "NOT_RUN"
+      },
+      "note": "No dedicated Learning Engine implementation and acceptance suite were identified in this baseline inventory.",
+      "owner": "EVOLUTION",
+      "independent_verifier": "INDEPENDENT_WITNESS",
+      "priority": 4,
+      "blocker": "No dedicated evidence-driven Learning Engine implementation or acceptance suite was identified in the canonical repository baseline.",
+      "next_step": "After provider/runtime integration, implement evidence ingestion, evaluation and bounded learning with independent admission; do not mutate production policies autonomously.",
+      "reliability": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "security": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "observability": {
+        "status": "NOT_RUN",
+        "evidence": []
+      },
+      "acceptance": {
+        "status": "NOT_RUN",
+        "evidence": []
+      }
     }
   ],
   "inventory_scope": {
-    "type": "initial_core_slice",
-    "coverage": "Core meta-operator, Intent-to-Artifact, Creative Discovery, distributed runtime and real-video verification, plus explicit Learning/LLM/networked-multi-host gaps.",
+    "type": "system_level_first_pass",
+    "coverage": "System-level capabilities in canonical genesis-v05: operator/meta core, Intent-to-Artifact, Creative Discovery, Distributed runtime, real-video verification, Independent Witness, AAPS observation/orchestration, multi-agent execution, LLM provider, Learning Engine and networked multi-host.",
     "not_exhaustive": true,
     "exclusions": [
       "full 71-stage / 1,585-operation production catalog",
       "all episode-specific production capabilities",
       "all repositories in the account ecosystem"
     ],
-    "rule": "Uninventoried capabilities remain UNKNOWN; absence from this first slice is not evidence of absence."
-  }
+    "rule": "Uninventoried capabilities remain UNKNOWN; absence from this first-pass system inventory is not evidence of absence."
+  },
+  "program": {
+    "id": "GENESIS-PRODUCT-COMPLETION",
+    "name": "GENESIS Product Completion Program",
+    "status": "ACTIVE",
+    "unit": "capability",
+    "objective": "Complete the existing GENESIS system by implementation, integration, reliability, security, observability and independent acceptance evidence; do not count modules or PRs as completed capabilities.",
+    "next_step": "Reconcile WP-001 against current main; execute WP-002 and WP-008 in parallel.",
+    "authority": "read_only_inventory_and_work_package_selection",
+    "execution_authorized": false,
+    "production_mutation_authorized": false,
+    "human_signoff_inferred": false,
+    "production_pause": {
+      "id": "RШ-027",
+      "status": "ACTIVE",
+      "source": "GENESIS production control"
+    }
+  },
+  "roles": [
+    {
+      "id": "ARCHITECT",
+      "responsibility": "Own capability boundaries, contracts, dependency graph and architecture decisions."
+    },
+    {
+      "id": "ENGINEER",
+      "responsibility": "Implement bounded code changes, reliability and security controls."
+    },
+    {
+      "id": "INTEGRATOR",
+      "responsibility": "Connect existing components into one runtime and own end-to-end integration."
+    },
+    {
+      "id": "TESTER",
+      "responsibility": "Design adversarial, regression, recovery and acceptance tests; independently verify evidence."
+    },
+    {
+      "id": "RESEARCHER",
+      "responsibility": "Produce evidence-backed discovery, source provenance and candidate IntentSpecs."
+    },
+    {
+      "id": "EVOLUTION",
+      "responsibility": "Own safe learning and worker-evolution mechanisms; no autonomous policy promotion."
+    },
+    {
+      "id": "INDEPENDENT_WITNESS",
+      "responsibility": "Verify exact commits, artifacts, provenance and acceptance independently of the producer."
+    },
+    {
+      "id": "AAPS_ORCHESTRATOR",
+      "responsibility": "Coordinate bounded work packages over existing GENESIS runtime only after authority gates."
+    }
+  ],
+  "work_packages": [
+    {
+      "id": "WP-001",
+      "title": "Unify Intent/Core with durable Distributed runtime and recovery",
+      "capability_ids": [
+        "intent_to_artifact",
+        "distributed_runtime",
+        "networked_multi_host"
+      ],
+      "depends_on": [],
+      "owner": "INTEGRATOR",
+      "independent_verifier": "INDEPENDENT_WITNESS",
+      "priority": 1,
+      "status": "IN_PROGRESS",
+      "parallel_group": "P0",
+      "blocker": "PR #291 is based on 252373989ae9cdf4ca69592f14e48d91176ba9b5 and diverges from current main: 135 commits ahead, 6 behind. It must be reconciled before merge.",
+      "next_step": "Create a current-main integration branch containing only the validated R0/Intent deltas; preserve one runtime, then rerun exact-HEAD full CI, crash/restart, lease expiry, fencing and duplicate-effect tests.",
+      "allowed_paths": [
+        "distributed_v09.py",
+        "intent_runtime_v08.py",
+        "genesis_pipeline_v07.py",
+        "test_distributed_v09.py",
+        "test_intent_runtime_v08.py",
+        "test_genesis_pipeline_v07.py"
+      ],
+      "acceptance": {
+        "required_evidence": [
+          "exact-head full CI",
+          "process-kill recovery",
+          "lease expiry and generation fencing",
+          "no duplicate side effects",
+          "independent witness record"
+        ],
+        "human_gate": false,
+        "production_side_effects": false
+      },
+      "rollback": "Keep the current Intent runtime and DistributedStore separately; revert only the integration bridge if recovery or fencing regressions appear.",
+      "candidate": {
+        "pull_request": 291,
+        "branch": "agent/genesis-r0-intent-spine-v11",
+        "head_sha": "f75ee3bb4e8b3a6224be8e63fbe0d65025bda3f5",
+        "base_sha": "252373989ae9cdf4ca69592f14e48d91176ba9b5",
+        "status": "DIVERGED",
+        "ahead_by": 135,
+        "behind_by": 6
+      }
+    },
+    {
+      "id": "WP-002",
+      "title": "Strengthen Independent Witness as a separate verifier path",
+      "capability_ids": [
+        "independent_witness",
+        "operator_meta_core",
+        "intent_to_artifact"
+      ],
+      "depends_on": [],
+      "owner": "ENGINEER",
+      "independent_verifier": "TESTER",
+      "priority": 1,
+      "status": "READY",
+      "parallel_group": "P0",
+      "blocker": "Current witness imports producer-side canonicalization and semantic helpers; separate trust-domain independence is not established.",
+      "next_step": "Implement independent canonicalization, hash-chain and artifact verification; add tamper, replay, forged-success and distinct producer/verifier tests.",
+      "allowed_paths": [
+        "witness_v05.py",
+        "test_v05.py",
+        "independent_witness_v01.py",
+        "test_independent_witness_v01.py"
+      ],
+      "acceptance": {
+        "required_evidence": [
+          "no producer-module imports in independent verifier",
+          "tamper and replay regression suite",
+          "exact commit and artifact digest binding",
+          "distinct producer/verifier identities",
+          "exact-head CI"
+        ],
+        "human_gate": false,
+        "production_side_effects": false
+      },
+      "rollback": "Keep witness_v05 unchanged; the new verifier is read-only and can be disabled without changing production execution."
+    },
+    {
+      "id": "WP-003",
+      "title": "Promote AAPS from read-only observation to bounded orchestration",
+      "capability_ids": [
+        "aaps_read_only_observation",
+        "aaps_orchestrator",
+        "multi_agent_execution"
+      ],
+      "depends_on": [
+        "WP-001",
+        "WP-002"
+      ],
+      "owner": "AAPS_ORCHESTRATOR",
+      "independent_verifier": "INDEPENDENT_WITNESS",
+      "priority": 2,
+      "status": "BLOCKED",
+      "parallel_group": "P1",
+      "blocker": "AAPS currently joins a read-only snapshot; there is no integrated dispatcher or execution authority.",
+      "next_step": "Build a bounded adapter over the existing planner and Distributed runtime after WP-001 and WP-002 are accepted; preserve human approval gates and do not create a parallel scheduler.",
+      "allowed_paths": [
+        "AAPS/**",
+        "operator_space_v06.py",
+        "distributed_v09.py",
+        "intent_runtime_v08.py"
+      ],
+      "acceptance": {
+        "required_evidence": [
+          "role-scoped task contract",
+          "permission and budget enforcement",
+          "durable dispatch and recovery",
+          "independent witness",
+          "human gates preserved"
+        ],
+        "human_gate": true,
+        "production_side_effects": false
+      },
+      "rollback": "Disable the AAPS dispatch adapter and retain read-only snapshot mode."
+    },
+    {
+      "id": "WP-004",
+      "title": "Prove networked multi-host execution and recovery",
+      "capability_ids": [
+        "distributed_runtime",
+        "networked_multi_host"
+      ],
+      "depends_on": [
+        "WP-001"
+      ],
+      "owner": "ENGINEER",
+      "independent_verifier": "INDEPENDENT_WITNESS",
+      "priority": 2,
+      "status": "NOT_STARTED",
+      "parallel_group": "P1",
+      "blocker": "Shared-filesystem coordination is not proof of networked multi-host execution.",
+      "next_step": "Implement remote lease authority and two-host crash takeover with generation fencing, observability and no duplicate side effects.",
+      "allowed_paths": [
+        "distributed_v09.py",
+        "test_distributed_v09.py",
+        "tests/**"
+      ],
+      "acceptance": {
+        "required_evidence": [
+          "two-host execution",
+          "lease expiry",
+          "generation fencing",
+          "crash takeover",
+          "no duplicate effects",
+          "independent witness"
+        ],
+        "human_gate": false,
+        "production_side_effects": false
+      },
+      "rollback": "Retain shared-store mode and disable remote execution until all recovery tests pass."
+    },
+    {
+      "id": "WP-005",
+      "title": "Implement the LLM provider abstraction and model router",
+      "capability_ids": [
+        "llm_provider_layer"
+      ],
+      "depends_on": [
+        "WP-001",
+        "WP-003"
+      ],
+      "owner": "ENGINEER",
+      "independent_verifier": "TESTER",
+      "priority": 3,
+      "status": "NOT_STARTED",
+      "parallel_group": "P2",
+      "blocker": "No production provider abstraction or model router is integrated into the canonical runtime.",
+      "next_step": "Implement a provider interface with deterministic offline tests, budget enforcement, secret isolation, retries and provenance.",
+      "allowed_paths": [
+        "llm_provider_v01.py",
+        "test_llm_provider_v01.py",
+        "intent_runtime_v08.py"
+      ],
+      "acceptance": {
+        "required_evidence": [
+          "offline deterministic tests",
+          "budget limits",
+          "secret isolation",
+          "provider provenance",
+          "failure and retry behavior"
+        ],
+        "human_gate": false,
+        "production_side_effects": false
+      },
+      "rollback": "Disable provider routing and retain deterministic local behavior."
+    },
+    {
+      "id": "WP-006",
+      "title": "Build evidence-driven Learning Engine and safe worker evolution",
+      "capability_ids": [
+        "learning_engine",
+        "multi_agent_execution"
+      ],
+      "depends_on": [
+        "WP-005"
+      ],
+      "owner": "EVOLUTION",
+      "independent_verifier": "INDEPENDENT_WITNESS",
+      "priority": 4,
+      "status": "NOT_STARTED",
+      "parallel_group": "P3",
+      "blocker": "No evidence-driven learning subsystem or independently admitted worker-evolution cycle is present.",
+      "next_step": "Implement evidence ingestion and evaluation, then one sandboxed worker-evolution cycle with independent admission; never auto-promote policy.",
+      "allowed_paths": [
+        "learning_engine_v01.py",
+        "test_learning_engine_v01.py",
+        "worker_evolution_v01.py",
+        "test_worker_evolution_v01.py"
+      ],
+      "acceptance": {
+        "required_evidence": [
+          "evidence lineage",
+          "counterexample suite",
+          "sandbox isolation",
+          "independent admission",
+          "rollback path"
+        ],
+        "human_gate": true,
+        "production_side_effects": false
+      },
+      "rollback": "Disable learning/evolution writes and retain read-only evidence ingestion."
+    },
+    {
+      "id": "WP-007",
+      "title": "Integrate real media providers, binary storage and independent media QA",
+      "capability_ids": [
+        "real_video_master_verify"
+      ],
+      "depends_on": [
+        "WP-001",
+        "WP-002"
+      ],
+      "owner": "INTEGRATOR",
+      "independent_verifier": "INDEPENDENT_WITNESS",
+      "priority": 1,
+      "status": "PAUSED",
+      "parallel_group": "PRODUCTION-PAUSE",
+      "blocker": "Production pause RШ-027 is ACTIVE; real production and release are not authorized.",
+      "next_step": "Remain PAUSED. Only after explicit human unpause, integrate real media providers and binary artifact storage, then independent media QA and G0-G7 evidence.",
+      "allowed_paths": [
+        "media_adapters_v07.py",
+        "real_video_runtime_v08.py",
+        "test_real_video_runtime_v08.py",
+        "GENESIS/production/apo-chemu/**"
+      ],
+      "acceptance": {
+        "required_evidence": [
+          "real media provider artifacts",
+          "binary artifact storage",
+          "independent media QA",
+          "G0-G7 PASS",
+          "human sign-off",
+          "release record"
+        ],
+        "human_gate": true,
+        "production_side_effects": true
+      },
+      "rollback": "Do not start while pause is active; after authorized start, retain prior masters and revert only the provider adapter."
+    },
+    {
+      "id": "WP-008",
+      "title": "Integrate Creative Discovery into the Intent runtime",
+      "capability_ids": [
+        "creative_discovery",
+        "intent_to_artifact"
+      ],
+      "depends_on": [],
+      "owner": "RESEARCHER",
+      "independent_verifier": "TESTER",
+      "priority": 2,
+      "status": "READY",
+      "parallel_group": "P1",
+      "blocker": "Creative Discovery produces candidate IntentSpec, but the complete source-provenance-to-runtime path is not demonstrated.",
+      "next_step": "Connect discovery output to the existing Intent runtime with source provenance, dependency planning and acceptance evidence.",
+      "allowed_paths": [
+        "creative_discovery_v10.py",
+        "intent_runtime_v08.py",
+        "test_creative_discovery_v10.py",
+        "test_intent_runtime_v08.py"
+      ],
+      "acceptance": {
+        "required_evidence": [
+          "source provenance",
+          "valid IntentSpec",
+          "dependency graph",
+          "runtime integration",
+          "independent acceptance"
+        ],
+        "human_gate": false,
+        "production_side_effects": false
+      },
+      "rollback": "Disable the discovery adapter and preserve existing manual IntentSpec entry."
+    },
+    {
+      "id": "WP-009",
+      "title": "Complete EP003 production gates G4-G7",
+      "capability_ids": [
+        "real_video_master_verify"
+      ],
+      "depends_on": [
+        "WP-007"
+      ],
+      "owner": "INTEGRATOR",
+      "independent_verifier": "INDEPENDENT_WITNESS",
+      "priority": 1,
+      "status": "PAUSED",
+      "parallel_group": "PRODUCTION-PAUSE",
+      "blocker": "EP003 G4-G7 are not started; production pause and human sign-off remain active.",
+      "next_step": "Remain PAUSED. After explicit human unpause, complete dialogues/voices, SFX/stems/premix, science review, QC, external sign-off and G5-G7 release evidence.",
+      "allowed_paths": [
+        "GENESIS/production/apo-chemu/**"
+      ],
+      "acceptance": {
+        "required_evidence": [
+          "EP003 G4-G7 PASS",
+          "real audio/video masters",
+          "QC",
+          "science review",
+          "external human sign-off",
+          "release record"
+        ],
+        "human_gate": true,
+        "production_side_effects": true
+      },
+      "rollback": "No production changes while paused; retain all existing episode artifacts and release state."
+    }
+  ]
 }
