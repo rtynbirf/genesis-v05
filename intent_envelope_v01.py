@@ -574,6 +574,23 @@ def _envelope_state_from_events(events: list, envelope_id: str) -> str | None:
             state = "UNKNOWN" if name == "UNKNOWN_MARKED" else "CANCELLED"
     return state
 
+def _assert_envelope_matches_dispatch(events: list, envelope: dict) -> None:
+    """Reject lifecycle calls whose envelope identity differs from durable intent."""
+    matches = [
+        ev for ev in events
+        if ev.get("event") == "DISPATCH_INTENT"
+        and ev.get("envelope_id") == envelope["envelope_id"]
+    ]
+    if len(matches) != 1:
+        raise ValueError("envelope must have exactly one durable DISPATCH_INTENT")
+    intent = matches[0]
+    if (intent.get("idempotency_key"), intent.get("attempt")) != (
+        envelope["idempotency_key"], envelope["attempt"]
+    ):
+        raise ValueError("envelope identity differs from durable DISPATCH_INTENT")
+
+
+
 
 @_journal_locked
 def dispatch_durable(journal_path: str | Path, envelope: dict) -> dict:
@@ -588,9 +605,12 @@ def dispatch_durable(journal_path: str | Path, envelope: dict) -> dict:
     events = _load_events_strict(journal_path)
     key = envelope["idempotency_key"]
     per_env = {}
+    prior_attempts = []
     for ev in events:
         if ev.get("idempotency_key") != key:
             continue
+        if ev.get("event") == "DISPATCH_INTENT":
+            prior_attempts.append(ev["attempt"])
         per_env[ev["envelope_id"]] = _envelope_state_from_events(events, ev["envelope_id"])
     states = set(per_env.values())
     if "DISPATCH_INTENT" in states or "STARTED" in states:
@@ -602,6 +622,9 @@ def dispatch_durable(journal_path: str | Path, envelope: dict) -> dict:
             "action": "BLOCK_REDISPATCH", "idempotency_key": key,
             "reason": "latest attempt was explicitly cancelled; recovery authorization is required",
         }
+    expected_attempt = (max(prior_attempts) + 1) if prior_attempts else 1
+    if envelope["attempt"] != expected_attempt:
+        raise ValueError(f"attempt must increment exactly once; expected {expected_attempt}")
     append_event(journal_path, {
         "event": "DISPATCH_INTENT",
         "idempotency_key": key,
@@ -622,6 +645,7 @@ def started_durable(journal_path: str | Path, envelope: dict, *, lease_seconds: 
     """Durably record STARTED (executor claimed the work; lease deadline set)."""
     validate_envelope(envelope)
     events = _load_events_strict(journal_path)
+    _assert_envelope_matches_dispatch(events, envelope)
     state = _envelope_state_from_events(events, envelope["envelope_id"])
     if state != "DISPATCH_INTENT":
         raise ValueError(f"STARTED event requires durable DISPATCH_INTENT, journal state is {state!r}")
@@ -644,6 +668,7 @@ def finished_durable(journal_path: str | Path, envelope: dict, outcome: str) -> 
         raise ValueError("outcome: SUCCEEDED or FAILED required")
     validate_envelope(envelope)
     events = _load_events_strict(journal_path)
+    _assert_envelope_matches_dispatch(events, envelope)
     state = _envelope_state_from_events(events, envelope["envelope_id"])
     if state != "STARTED":
         raise ValueError(f"FINISHED event requires durable STARTED, journal state is {state!r}")
