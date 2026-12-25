@@ -78,3 +78,12 @@
 - [ ] **Разнообразные креативные персоны + альтернативные семейства структур
       (кишотэнку) в GEN-PROD-060** — смягчение гомогенизации вверх по потоку
       (Wan et al. 2026).
+
+
+- [ ] **v0.11 — единый Intent / Artifact / Distributed runtime spine**:
+      integration candidate `agent/genesis-r0-intent-spine-v11` combines durable
+      Intent dispatch, adaptive one-call replanning, measured real-video VERIFY,
+      independent witnesses, exact derivation revisions, claim-generation fencing,
+      and fail-closed distributed replacement recovery. Replacement inherits the
+      failed task's acceptance contract; external seed inputs are checked by name.
+      Cross-version regression and exact-HEAD CI are pending; no ACCEPTED claim.
