@@ -286,7 +286,11 @@ class RealVideoRuntimeTests(unittest.TestCase):
             ("frames", "blank_pct", 101.0,
              "blank-frame percentage is outside 0..100"),
             ("loudness", "input_i", float("-inf"),
-             "loudness check carries no measured evidence"),
+             "loudness check carries incomplete or non-finite measured evidence"),
+            ("loudness", "input_tp", float("nan"),
+             "loudness check carries incomplete or non-finite measured evidence"),
+            ("loudness", "input_tp", None,
+             "loudness check carries incomplete or non-finite measured evidence"),
         ]
         for section, key, value, expected_failure in cases:
             with self.subTest(section=section, key=key, value=value):
