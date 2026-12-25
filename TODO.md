@@ -59,8 +59,10 @@
       invalidation, execution descriptors и exact derivation IDs в release manifests.
       Scoped integrity checks retain invalidated-ancestor context outside the requested
       name subset. Distributed suite: 28 methods. Exact HEAD
-      `265992b24816c33abf3061cc205017a6bb4e8e18`: full CI PASS
-      (push `51736575645`, PR gate `51736581258`). Independent review PENDING;
+      `e45cfd78a11a2716252b94d5b7b96b2ea2593a60`: full CI PASS
+      (push `51737226122`, PR gate `51737232265`); distributed suite 28/28,
+      production video runtime 17/17, including finite/range-checked master
+      measurements. Independent review PENDING;
       not ACCEPTED.
 - [ ] **Bridges-композит**: категория мостов (12 mixed / 1 content-copy, см.
       KNOWN_ISSUES №2) — отдельный композит bridges+dedup либо пересмотр Budget
@@ -91,10 +93,10 @@
       and fail-closed distributed replacement recovery. Replacement inherits the
       failed task's acceptance contract; external seed inputs are checked by name.
       Cross-version regression and full exact-HEAD CI PASS at
-      `265992b24816c33abf3061cc205017a6bb4e8e18`; independent review pending,
+      `e45cfd78a11a2716252b94d5b7b96b2ea2593a60`; independent review pending,
       so no ACCEPTED claim.
 
 - [ ] **Distributed Store Schema v3**: additive `tasks.spawned_by` migration records
       replacement provenance. v1→v3 and v2→v3 upgrades are append-only and idempotent;
       regression included in the unified runtime candidate; v1→v3 and v2→v3
-      migration tests pass on exact HEAD `265992b24816c33abf3061cc205017a6bb4e8e18`.
+      migration tests pass on exact HEAD `e45cfd78a11a2716252b94d5b7b96b2ea2593a60`.
