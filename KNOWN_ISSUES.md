@@ -34,4 +34,4 @@
 точки сошлись на конкретном SHA; это не подтверждает выпуск мультфильма.
 
 
-8. **R0 exact derivation revision integrity — CI verified, review pending**: PR #289 at `6ea9f558aca2bd7e1bf8c665bda96343e5b6a72e` separates content identity from derivation identity, pins exact input revision pairs, fences claims by generation, and invalidates affected descendants. Full `genesis-v05-watch` run `51735620281` and PR gate `51735627074` both passed on that exact HEAD. No independent review is recorded; therefore the issue remains open and is not ACCEPTED.
+8. **R0 exact derivation revision integrity — CI verified, review pending**: PR #289 at `abd400143d9496b667b77efbb2a9802b608bb12f` separates content identity from derivation identity, pins exact input revision pairs, fences claims by generation, invalidates affected descendants, and verifies invalidated-ancestor context even during scoped integrity checks. Full `genesis-v05-watch` run `51736089093` and PR gate `51736099737` both passed on that exact HEAD; distributed runtime suite is 23/23. No independent review is recorded; therefore the issue remains open and is not ACCEPTED.
