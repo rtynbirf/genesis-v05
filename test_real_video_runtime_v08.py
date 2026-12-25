@@ -394,6 +394,31 @@ class RealVideoRuntimeTests(unittest.TestCase):
                     worker({"config_path": str(config)})
                 self.assertFalse((root / "binary").exists())
 
+    def test_package_worker_rejects_deleted_sources_since_construction(self):
+        for source_name in ("engine", "config"):
+            with self.subTest(source=source_name), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                script, config = make_fixture(root, PASS)
+                master = root / "assets/release/episode-001/ep002_master_16x9_v1.mp4"
+                master.parent.mkdir(parents=True)
+                master.write_bytes(b"verified-master")
+                digest = hashlib.sha256(master.read_bytes()).hexdigest()
+                video = {"artifact_id": "video-1", "sha256": digest}
+                qa = {
+                    "status": "PASS", "artifact_id": "video-1",
+                    "sha256": digest, "size_bytes": master.stat().st_size,
+                }
+                worker = RealVideoPackageWorker(script, root, config)
+                (script if source_name == "engine" else config).unlink()
+                expected = (
+                    "engine script became unavailable"
+                    if source_name == "engine"
+                    else "episode config became unavailable"
+                )
+                with self.assertRaisesRegex(ProductionRejected, expected):
+                    worker({"video": video, "media_qa": qa})
+                self.assertFalse((master.parent / "qc/runtime_final_master_qa.json").exists())
+
     def test_package_worker_rejects_source_changes_since_construction(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
