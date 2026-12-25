@@ -165,7 +165,7 @@ class JournalTests(unittest.TestCase):
         e1 = ie.make_envelope(self.payload)
         ie.dispatch_durable(self.journal, e1)
         raw = Path(self.journal).read_bytes()
-        Path(self.journal).write_bytes(raw.rstrip(b"\\n"))
+        Path(self.journal).write_bytes(raw.rstrip(b"\n"))
         p2 = json.loads(json.dumps(self.payload))
         p2["producer"]["params"] = {"attempt": 2}
         p2["content_digest"] = ie.compute_digest(p2["content"])
