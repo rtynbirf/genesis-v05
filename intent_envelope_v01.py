@@ -506,7 +506,7 @@ def _validate_event_stream(events: list) -> None:
                 raise ValueError(f"journal event {index}: payload_digest must be lowercase SHA-256")
             required_text(event, "payload_producer", index)
             executor = event.get("executor")
-            if not isinstance(executor, dict) or not executor:
+            if not isinstance(executor, dict):
                 raise ValueError(f"journal event {index}: executor must be a non-empty object")
             states[eid] = "DISPATCH_INTENT"
             latest_by_key[key] = (attempt, "DISPATCH_INTENT")
