@@ -120,7 +120,7 @@ python3 -m unittest -v test_distributed_v09           # распределённ
 - Worker stdout/stderr и тексты исключений не попадают в журнал; сохраняется только класс исключения. `abandon` не расходует бюджет отказов, а изменение входной revision переводит задачу на новую попытку с новым snapshot.
 - Смена выбранной derivation каскадно инвалидирует только её потомков; не затронутые ветви остаются выбранными. Release Manifest включает точный `derivation_id`.
 - Миграция аддитивна: старые content IDs и manifests читаются; старые lineage явно маркируются `LEGACY_UNDECLARED`, а не выдаются за точную историю. CI/review для R0-инкремента ожидаются; это описание реализации на отдельной ветке, не заявление о приёмке.
-- Версии контракта R0: Store Schema `GENESIS-DISTRIBUTED-STORE-2`, Run Schema `GENESIS-RUNTIME-RUN-0.9.1`, Release Manifest `GENESIS-RELEASE-MANIFEST-2`; переход v1→v2 записывается отдельным событием журнала.
+- Версии контракта R0: Store Schema `GENESIS-DISTRIBUTED-STORE-3`, Run Schema `GENESIS-RUNTIME-RUN-0.9.1`, Release Manifest `GENESIS-RELEASE-MANIFEST-2`; переход v1→v2 записывается отдельным событием журнала.
 
 - **Replacement recovery v0.11 (integration candidate):** окончательно FAILED-задача
   может быть заменена новым `process_id` с явным `spawned_by` в строке и журнале;
