@@ -1,0 +1,367 @@
+{
+  "schema": "genesis.capability-registry",
+  "version": "0.1.0",
+  "baseline": {
+    "repository": "rtynbirf/genesis-v05",
+    "ref": "main",
+    "commit": "e9c4631e28f67fb95ee6add66428249c9ffdaaf7",
+    "tree_sha": "5475f97b022dfc36abb7c01ab3d8c2e900118d3f",
+    "workflow": "genesis-v05-watch",
+    "workflow_run_id": 51751999966,
+    "workflow_conclusion": "success"
+  },
+  "semantics": {
+    "unit": "capability",
+    "completion_rule": "implementation=PRESENT AND tests=PRESENT AND integration=INTEGRATED AND verification=PASS AND all dependencies complete",
+    "evidence_rule": "Every source/test/integration reference is pinned to the Git blob SHA observed in baseline.commit. PASS requires a successful workflow run on that exact commit.",
+    "authority": "read_only_inventory; this registry cannot execute tasks, change production gates, create human sign-off, or authorize release",
+    "status_vocabulary": {
+      "implementation": [
+        "PRESENT",
+        "PARTIAL",
+        "ABSENT",
+        "UNKNOWN"
+      ],
+      "tests": [
+        "PRESENT",
+        "PARTIAL",
+        "ABSENT",
+        "UNKNOWN"
+      ],
+      "integration": [
+        "INTEGRATED",
+        "PARTIAL",
+        "NOT_INTEGRATED",
+        "UNKNOWN"
+      ],
+      "verification": [
+        "PASS",
+        "FAIL",
+        "NOT_RUN",
+        "UNKNOWN"
+      ]
+    }
+  },
+  "capabilities": [
+    {
+      "id": "operator_meta_core",
+      "name": "Operator / lattice / reconciliation / Witness",
+      "depends_on": [],
+      "implementation": {
+        "status": "PRESENT",
+        "evidence": [
+          {
+            "path": "lattice.py",
+            "git_blob_sha": "c5da2ed417d743e773085a27654fb5a0dd9c6862"
+          },
+          {
+            "path": "meta_operator.py",
+            "git_blob_sha": "ce309256928821415f04e665f3612468288dc128"
+          },
+          {
+            "path": "reconcile.py",
+            "git_blob_sha": "10c8b1a936e335377db0e780e58494f18d9d6bc3"
+          },
+          {
+            "path": "witness_v05.py",
+            "git_blob_sha": "6394d7e7556e1d7861202d06e56caa5c513b2d2f"
+          }
+        ]
+      },
+      "tests": {
+        "status": "PRESENT",
+        "evidence": [
+          {
+            "path": "test_v05.py",
+            "git_blob_sha": "c45959244cc0f52391b2ef19a114140395a98f9d"
+          }
+        ]
+      },
+      "integration": {
+        "status": "INTEGRATED",
+        "evidence": [
+          {
+            "path": "run_operator_genesis.py",
+            "git_blob_sha": "ee0dbca5a6e92cb3206ed11ab3d2b21c0d8e8d0d"
+          }
+        ]
+      },
+      "verification": {
+        "status": "PASS",
+        "workflow": "genesis-v05-watch",
+        "run_id": 51751999966,
+        "run_head_sha": "e9c4631e28f67fb95ee6add66428249c9ffdaaf7",
+        "conclusion": "success"
+      },
+      "note": "Baseline workflow runs the v0.5 suite, operator run and Witness assertions."
+    },
+    {
+      "id": "intent_to_artifact",
+      "name": "Intent → DAG → Runtime → verified artifact",
+      "depends_on": [],
+      "implementation": {
+        "status": "PRESENT",
+        "evidence": [
+          {
+            "path": "planner_v06.py",
+            "git_blob_sha": "2420207e7670040e98ea71f691268bc2f18c4f6d"
+          },
+          {
+            "path": "runtime_v06.py",
+            "git_blob_sha": "524be9fee1f4787c6e825228967e06af04ef12a6"
+          },
+          {
+            "path": "intent_runtime_v08.py",
+            "git_blob_sha": "d0f7a0992bdad182a9ef1a0c9dc834ba5ceff67d"
+          },
+          {
+            "path": "genesis_pipeline_v07.py",
+            "git_blob_sha": "cd97f8034fe109d0c26b6ce7e75473ea5919c240"
+          }
+        ]
+      },
+      "tests": {
+        "status": "PRESENT",
+        "evidence": [
+          {
+            "path": "test_planner_v06.py",
+            "git_blob_sha": "44c019deb73598b42a913205884682c3b99eab5a"
+          },
+          {
+            "path": "test_runtime_v06.py",
+            "git_blob_sha": "3b4140ba76acb35d0d30f787001a1660594ac306"
+          },
+          {
+            "path": "test_intent_runtime_v08.py",
+            "git_blob_sha": "cfd391df0ccf85ebd748e66ecc6130a1f0ad0981"
+          },
+          {
+            "path": "test_genesis_pipeline_v07.py",
+            "git_blob_sha": "09800272a53ea4178428a48ea0c7c67d2eed61f6"
+          }
+        ]
+      },
+      "integration": {
+        "status": "INTEGRATED",
+        "evidence": [
+          {
+            "path": "intent_runtime_v08.py",
+            "git_blob_sha": "d0f7a0992bdad182a9ef1a0c9dc834ba5ceff67d"
+          },
+          {
+            "path": "genesis_pipeline_v07.py",
+            "git_blob_sha": "cd97f8034fe109d0c26b6ce7e75473ea5919c240"
+          }
+        ]
+      },
+      "verification": {
+        "status": "PASS",
+        "workflow": "genesis-v05-watch",
+        "run_id": 51751999966,
+        "run_head_sha": "e9c4631e28f67fb95ee6add66428249c9ffdaaf7",
+        "conclusion": "success"
+      },
+      "note": "Exact-baseline full workflow executes planner, runtime, Intent and end-to-end release suites."
+    },
+    {
+      "id": "creative_discovery",
+      "name": "Creative Discovery → IntentSpec",
+      "depends_on": [
+        "intent_to_artifact"
+      ],
+      "implementation": {
+        "status": "PRESENT",
+        "evidence": [
+          {
+            "path": "creative_discovery_v10.py",
+            "git_blob_sha": "ff8ffe310ec559b85d6b8462cfa56ec6d6c31dc5"
+          }
+        ]
+      },
+      "tests": {
+        "status": "PRESENT",
+        "evidence": [
+          {
+            "path": "test_creative_discovery_v10.py",
+            "git_blob_sha": "426adf3807f43ae43411d00f83a7a7fd46e896e6"
+          }
+        ]
+      },
+      "integration": {
+        "status": "PARTIAL",
+        "evidence": [
+          {
+            "path": "intent_runtime_v08.py",
+            "git_blob_sha": "d0f7a0992bdad182a9ef1a0c9dc834ba5ceff67d"
+          }
+        ]
+      },
+      "verification": {
+        "status": "PASS",
+        "workflow": "genesis-v05-watch",
+        "run_id": 51751999966,
+        "run_head_sha": "e9c4631e28f67fb95ee6add66428249c9ffdaaf7",
+        "conclusion": "success"
+      },
+      "note": "Discovery compiles a candidate to IntentSpec; full autonomous selection and production realization are not claimed."
+    },
+    {
+      "id": "distributed_runtime",
+      "name": "Distributed v0.9 runtime (current shared-store scope)",
+      "depends_on": [
+        "intent_to_artifact"
+      ],
+      "implementation": {
+        "status": "PRESENT",
+        "evidence": [
+          {
+            "path": "distributed_v09.py",
+            "git_blob_sha": "d94d1b2be9aa75e860372e44e7e50c8a3eed41f1"
+          }
+        ]
+      },
+      "tests": {
+        "status": "PRESENT",
+        "evidence": [
+          {
+            "path": "test_distributed_v09.py",
+            "git_blob_sha": "61d5a9ef344aaa7a64bb72fdeae0686906aceadf"
+          }
+        ]
+      },
+      "integration": {
+        "status": "NOT_INTEGRATED",
+        "evidence": []
+      },
+      "verification": {
+        "status": "PASS",
+        "workflow": "genesis-v05-watch",
+        "run_id": 51751999966,
+        "run_head_sha": "e9c4631e28f67fb95ee6add66428249c9ffdaaf7",
+        "conclusion": "success"
+      },
+      "note": "The distributed suite passes, but main Intent runtime does not import distributed_v09.py; unified Intent dispatch/recovery remains a separate integration candidate."
+    },
+    {
+      "id": "real_video_master_verify",
+      "name": "Real video engine adapter and master VERIFY",
+      "depends_on": [
+        "intent_to_artifact"
+      ],
+      "implementation": {
+        "status": "PRESENT",
+        "evidence": [
+          {
+            "path": "real_video_runtime_v08.py",
+            "git_blob_sha": "c6fe50f08bf41ffffddd0f121c2d63ecc0e03919"
+          }
+        ]
+      },
+      "tests": {
+        "status": "PRESENT",
+        "evidence": [
+          {
+            "path": "test_real_video_runtime_v08.py",
+            "git_blob_sha": "6772fc18919fd04f5b286c13d330b06cdf017535"
+          }
+        ]
+      },
+      "integration": {
+        "status": "PARTIAL",
+        "evidence": [
+          {
+            "path": "media_adapters_v07.py",
+            "git_blob_sha": "c580e4acb15dbcc899caf3811f6610055ec48dd9"
+          }
+        ]
+      },
+      "verification": {
+        "status": "PASS",
+        "workflow": "genesis-v05-watch",
+        "run_id": 51751999966,
+        "run_head_sha": "e9c4631e28f67fb95ee6add66428249c9ffdaaf7",
+        "conclusion": "success"
+      },
+      "note": "Adapter and tests exist; it is not demonstrated as part of the full autonomous creative-to-master path."
+    },
+    {
+      "id": "learning_engine",
+      "name": "Evidence-driven Learning Engine",
+      "depends_on": [
+        "intent_to_artifact"
+      ],
+      "implementation": {
+        "status": "ABSENT",
+        "evidence": []
+      },
+      "tests": {
+        "status": "ABSENT",
+        "evidence": []
+      },
+      "integration": {
+        "status": "NOT_INTEGRATED",
+        "evidence": []
+      },
+      "verification": {
+        "status": "NOT_RUN"
+      },
+      "note": "No dedicated Learning Engine implementation and acceptance suite were identified in this baseline inventory."
+    },
+    {
+      "id": "llm_provider_layer",
+      "name": "LLM provider abstraction and model router",
+      "depends_on": [
+        "intent_to_artifact"
+      ],
+      "implementation": {
+        "status": "ABSENT",
+        "evidence": []
+      },
+      "tests": {
+        "status": "ABSENT",
+        "evidence": []
+      },
+      "integration": {
+        "status": "NOT_INTEGRATED",
+        "evidence": []
+      },
+      "verification": {
+        "status": "NOT_RUN"
+      },
+      "note": "No provider abstraction and model-router capability were identified in this baseline inventory."
+    },
+    {
+      "id": "networked_multi_host",
+      "name": "Networked multi-host execution",
+      "depends_on": [
+        "distributed_runtime"
+      ],
+      "implementation": {
+        "status": "PARTIAL",
+        "evidence": [
+          {
+            "path": "distributed_v09.py",
+            "git_blob_sha": "d94d1b2be9aa75e860372e44e7e50c8a3eed41f1"
+          }
+        ]
+      },
+      "tests": {
+        "status": "PARTIAL",
+        "evidence": [
+          {
+            "path": "test_distributed_v09.py",
+            "git_blob_sha": "61d5a9ef344aaa7a64bb72fdeae0686906aceadf"
+          }
+        ]
+      },
+      "integration": {
+        "status": "NOT_INTEGRATED",
+        "evidence": []
+      },
+      "verification": {
+        "status": "NOT_RUN"
+      },
+      "note": "Shared-filesystem coordination is not evidence of networked multi-host execution; that deployment remains unproven."
+    }
+  ]
+}
