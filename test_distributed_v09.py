@@ -604,6 +604,37 @@ class DistributedQueueLeaseTests(unittest.TestCase):
             self.assertEqual(len(reopened.get_derivations("unrelated_out")), 1)
             self.assertEqual(reopened.verify_integrity(), [])
 
+    def test_store_v2_migrates_spawned_by_with_one_upgrade_event(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            store = DistributedStore(tmp)
+            store.seed_artifacts({"legacy": {"value": 1}})
+            with sqlite3.connect(str(Path(tmp) / "state.db")) as db:
+                db.execute("ALTER TABLE tasks DROP COLUMN spawned_by")
+                fields = json.loads(db.execute(
+                    "SELECT fields FROM events WHERE event='STORE_CREATED' ORDER BY seq LIMIT 1"
+                ).fetchone()[0])
+                fields["schema"] = "GENESIS-DISTRIBUTED-STORE-2"
+                db.execute(
+                    "UPDATE events SET fields=? WHERE event='STORE_CREATED'",
+                    (json.dumps(fields, sort_keys=True, separators=(",", ":")),),
+                )
+                db.commit()
+
+            migrated = DistributedStore(tmp)
+            columns = {
+                row[1] for row in sqlite3.connect(str(Path(tmp) / "state.db")).execute(
+                    "PRAGMA table_info(tasks)"
+                )
+            }
+            self.assertIn("spawned_by", columns)
+            upgrades = events_of(migrated, "STORE_SCHEMA_UPGRADED")
+            self.assertEqual(len(upgrades), 1)
+            self.assertEqual(upgrades[0]["fields"]["from_schema"], "GENESIS-DISTRIBUTED-STORE-2")
+            self.assertEqual(upgrades[0]["fields"]["to_schema"], "GENESIS-DISTRIBUTED-STORE-3")
+            self.assertIn("tasks.spawned_by", upgrades[0]["fields"]["migrations"])
+            reopened = DistributedStore(tmp)
+            self.assertEqual(len(events_of(reopened, "STORE_SCHEMA_UPGRADED")), 1)
+
     def test_legacy_derivations_are_backfilled_on_reopen(self):
         with tempfile.TemporaryDirectory() as tmp:
             store = DistributedStore(tmp)
@@ -633,7 +664,7 @@ class DistributedQueueLeaseTests(unittest.TestCase):
             upgrades = events_of(reopened, "STORE_SCHEMA_UPGRADED")
             self.assertEqual(len(upgrades), 1)
             self.assertEqual(upgrades[0]["fields"]["from_schema"], "GENESIS-DISTRIBUTED-STORE-1")
-            self.assertEqual(upgrades[0]["fields"]["to_schema"], "GENESIS-DISTRIBUTED-STORE-2")
+            self.assertEqual(upgrades[0]["fields"]["to_schema"], "GENESIS-DISTRIBUTED-STORE-3")
             self.assertEqual(reopened.verify_integrity(), [])
             reopened_again = DistributedStore(tmp)
             self.assertEqual(len(events_of(reopened_again, "STORE_SCHEMA_UPGRADED")), 1)
