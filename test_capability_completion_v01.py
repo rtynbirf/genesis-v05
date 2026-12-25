@@ -47,7 +47,7 @@ class CapabilityCompletionTests(unittest.TestCase):
             "program":{
                 "id":"GENESIS-PRODUCT-COMPLETION","name":"GENESIS Product Completion Program",
                 "status":"ACTIVE","unit":"capability","objective":"complete capabilities",
-                "next_step":"execute WP-001","authority":"read_only_inventory",
+                "next_step":"execute WP-001","authority":"read_only_inventory_and_work_package_selection",
                 "execution_authorized":False,"production_mutation_authorized":False,
                 "human_signoff_inferred":False,"production_pause":{"status":"ACTIVE"},
             },
@@ -57,6 +57,7 @@ class CapabilityCompletionTests(unittest.TestCase):
             },
             "roles":roles,
             "semantics":{"dimensions":["implementation","integration","reliability","security","observability","acceptance"]},
+            "inventory_scope":{"not_exhaustive":True,"coverage":"fixture"},
             "capabilities":[{
                 "id":"sample","name":"Sample capability","depends_on":[],
                 "owner":"ENGINEER","independent_verifier":"TESTER","priority":1,
@@ -212,6 +213,27 @@ class CapabilityCompletionTests(unittest.TestCase):
         doc=copy.deepcopy(self.document); doc["work_packages"][0]["capability_ids"]=["missing"]
         errors,_=self.validate(doc)
         self.assertTrue(any("unknown capability missing" in error for error in errors))
+
+    def test_work_package_scope_rejects_parent_paths(self):
+        doc=copy.deepcopy(self.document); doc["work_packages"][0]["allowed_paths"]=["../outside/**"]
+        errors,_=self.validate(doc)
+        self.assertTrue(any("safe non-empty repository path patterns" in error for error in errors))
+
+    def test_production_side_effects_require_human_gate_and_pause(self):
+        doc=copy.deepcopy(self.document)
+        doc["work_packages"][0]["acceptance"]["production_side_effects"]=True
+        errors,_=self.validate(doc)
+        self.assertTrue(any("production side effects require a human gate and PAUSED status" in error for error in errors))
+
+    def test_program_cannot_authorize_execution(self):
+        doc=copy.deepcopy(self.document); doc["program"]["execution_authorized"]=True
+        errors,_=self.validate(doc)
+        self.assertTrue(any("program.execution_authorized must remain false" in error for error in errors))
+
+    def test_semantics_dimensions_must_match_completion_policy(self):
+        doc=copy.deepcopy(self.document); doc["semantics"]["dimensions"]=["implementation","tests"]
+        errors,_=self.validate(doc)
+        self.assertTrue(any("semantics.dimensions must exactly match" in error for error in errors))
 
 
 if __name__=="__main__":
