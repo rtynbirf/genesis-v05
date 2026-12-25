@@ -83,18 +83,18 @@ class IndependentWitnessTests(unittest.TestCase):
         self.assertEqual(report["independent_replay"]["emergent_keys"],["observation_count"])
 
     def test_event_payload_tampering_is_detected(self):
-        doc=copy.deepcopy(self.document); doc["events"][1]["payload"]["input"]["source"]="forged"
+        doc=copy.deepcopy(self.document); doc["event_ledger"][1]["payload"]["input"]["source"]="forged"
         errors,report=self.verify(doc)
         self.assertEqual(report["verdict"],"INVALID")
         self.assertTrue(any("event hash mismatch" in e for e in errors))
 
     def test_event_sequence_gap_is_detected(self):
-        doc=copy.deepcopy(self.document); doc["events"][1]["seq"]=7
+        doc=copy.deepcopy(self.document); doc["event_ledger"][1]["seq"]=7
         errors,_=self.verify(doc)
         self.assertTrue(any("sequence number mismatch" in e for e in errors))
 
     def test_previous_event_hash_tampering_is_detected(self):
-        doc=copy.deepcopy(self.document); doc["events"][1]["previous_event_hash"]="f"*64
+        doc=copy.deepcopy(self.document); doc["event_ledger"][1]["previous_event_hash"]="f"*64
         errors,_=self.verify(doc)
         self.assertTrue(any("previous event hash mismatch" in e for e in errors))
 
@@ -124,9 +124,9 @@ class IndependentWitnessTests(unittest.TestCase):
         self.assertTrue(any("final_state_sha256 mismatch" in e for e in errors))
 
     def test_last_event_must_bind_final_state(self):
-        doc=copy.deepcopy(self.document); doc["events"][-1]["after_hash"]="e"*64
+        doc=copy.deepcopy(self.document); doc["event_ledger"][-1]["after_hash"]="e"*64
         # Recompute the event hash so the chain itself remains internally consistent.
-        event=doc["events"][-1]
+        event=doc["event_ledger"][-1]
         body={k:event[k] for k in ("seq","kind","before_hash","after_hash","operator_hash","payload","previous_event_hash")}
         event["event_hash"]=digest(body)
         errors,_=self.verify(doc)
