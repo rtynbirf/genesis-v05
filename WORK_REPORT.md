@@ -254,3 +254,14 @@ INV_LEDGER.jsonl, .github/dependabot.yml (github-actions only — stdlib-only),
 - Added regression coverage for two remaining lease semantics: `abandon` returns the claim attempt budget instead of consuming it; worker exception messages are not persisted (only the exception class is recorded).
 - A failure observed after its input revision has changed now requeues the task against the new snapshot instead of counting as a failure of the new input.
 - Current branch checkpoint before this report append: `b4ecfb73ab3791c199a5544b82eb05a3bb54a22c`; test suite is now 22 methods. CI and independent review remain pending.
+
+
+### R0 exact-HEAD verification · 2026-12-25
+
+- Exact PR HEAD: `6ea9f558aca2bd7e1bf8c665bda96343e5b6a72e`.
+- Full `genesis-v05-watch` push run `51735620281`: **SUCCESS**; all 43 job steps completed, including the 22-test distributed runtime/Witness suite and final witness step.
+- `agent-pr-gate` pull_request run `51735627074`: **SUCCESS**; both `selftest` and `agent-pr-gate` jobs completed.
+- Earlier exact-HEAD failures were corrected on-branch: escaped-newline import, incorrect initial-artifact planner fixture, mismatched parent artifact names, and a stale release-gate assertion.
+- PR #289 remains OPEN and unmerged. No independent review submission is present; therefore R0 is CI-verified but **not ACCEPTED**.
+- PR #290 remains a dependent integration candidate because it modifies the same distributed runtime/test files; do not merge it independently. Reconcile it onto the reviewed R0 result and rerun full CI after R0 acceptance.
+- Production pause, episode assets, G0–G7, human sign-offs and release authorization remain unchanged.
