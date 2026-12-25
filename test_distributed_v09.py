@@ -242,7 +242,8 @@ class DistributedQueueLeaseTests(unittest.TestCase):
             manifest = store.build_release_manifest("failure", ["out"])
             self.assertEqual(manifest["status"], "REJECTED")
             self.assertTrue(any(
-                "not produced" in item for item in manifest["failures"]
+                "no selected valid revision: out" in item
+                for item in manifest["failures"]
             ))
 
     def test_release_gate_is_fail_closed_and_verifies_hashes(self):
