@@ -119,7 +119,9 @@ python3 -m unittest -v test_distributed_v09           # распределённ
 - `latest` хранит выбранную пару `(artifact_id, derivation_id)`; claim атомарно закрепляет входные пары и монотонный `claim_generation`. Completion, heartbeat, fail и abandon принимаются только для точного поколения.
 - Worker stdout/stderr и тексты исключений не попадают в журнал; сохраняется только класс исключения. `abandon` не расходует бюджет отказов, а изменение входной revision переводит задачу на новую попытку с новым snapshot.
 - Смена выбранной derivation каскадно инвалидирует только её потомков; не затронутые ветви остаются выбранными. Release Manifest включает точный `derivation_id`.
-- Миграция аддитивна: старые content IDs и manifests читаются; старые lineage явно маркируются `LEGACY_UNDECLARED`, а не выдаются за точную историю. CI/review для R0-инкремента ожидаются; это описание реализации на отдельной ветке, не заявление о приёмке.
+- Миграция аддитивна: старые content IDs и manifests читаются; старые lineage явно маркируются `LEGACY_UNDECLARED`, а не выдаются за точную историю. v1→v3 и v2→v3 upgrades append-only и idempotent.
+- `verify_integrity(names=...)` сохраняет полный контекст invalidation ancestry даже за пределами выбранного набора имён; scoped verification не пропускает инвалидированного предка. Регрессия покрывает повреждённый ledger и повторно выбранный stale pointer.
+- Unified spine exact code/test HEAD `265992b24816c33abf3061cc205017a6bb4e8e18`: full `genesis-v05-watch` PASS (run `51736575645`, 46 шагов; distributed suite 28/28) и `agent-pr-gate` PASS (run `51736581258`). Независимое review ещё не записано; implementation CI-verified, но не ACCEPTED.
 - Версии контракта R0: Store Schema `GENESIS-DISTRIBUTED-STORE-3`, Run Schema `GENESIS-RUNTIME-RUN-0.9.1`, Release Manifest `GENESIS-RELEASE-MANIFEST-2`; переход v1→v2 записывается отдельным событием журнала.
 
 - **Replacement recovery v0.11 (integration candidate):** окончательно FAILED-задача
