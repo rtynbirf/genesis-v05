@@ -154,8 +154,11 @@ class JournalTests(unittest.TestCase):
         with open(self.journal, "ab") as f:
             f.write(b'{"event": "START"')
         before = Path(self.journal).read_bytes()
+        p2 = json.loads(json.dumps(self.payload))
+        p2["producer"]["params"] = {"different_operation": True}
+        p2["content_digest"] = ie.compute_digest(p2["content"])
         with self.assertRaisesRegex(ValueError, "incomplete torn tail"):
-            ie.dispatch_durable(self.journal, ie.make_envelope(self.payload, attempt=2))
+            ie.dispatch_durable(self.journal, ie.make_envelope(p2, attempt=2))
         self.assertEqual(Path(self.journal).read_bytes(), before)
         events, torn = ie.load_events(self.journal)
         self.assertTrue(torn)
