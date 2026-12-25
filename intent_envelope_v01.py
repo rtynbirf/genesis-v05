@@ -461,6 +461,7 @@ def _validate_event_stream(events: list) -> None:
     """
     states: dict[str, str] = {}
     identities: dict[str, tuple[str, int]] = {}
+    latest_by_key: dict[str, tuple[int, str]] = {}
 
     def required_text(event: dict, field: str, index: int) -> str:
         value = event.get(field)
@@ -489,6 +490,16 @@ def _validate_event_stream(events: list) -> None:
         if name == "DISPATCH_INTENT":
             if state is not None:
                 raise ValueError(f"journal event {index}: duplicate DISPATCH_INTENT for envelope")
+            previous = latest_by_key.get(key)
+            if previous is None:
+                if attempt != 1:
+                    raise ValueError(f"journal event {index}: first attempt for an idempotency key must be 1")
+            else:
+                previous_attempt, previous_state = previous
+                if previous_state not in {"FAILED", "UNKNOWN"}:
+                    raise ValueError(f"journal event {index}: retry is invalid after {previous_state}")
+                if attempt != previous_attempt + 1:
+                    raise ValueError(f"journal event {index}: attempt must increment exactly once")
             required_text(event, "intent_ref", index)
             digest = required_text(event, "payload_digest", index)
             if len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest):
@@ -498,6 +509,7 @@ def _validate_event_stream(events: list) -> None:
             if not isinstance(executor, dict) or not executor:
                 raise ValueError(f"journal event {index}: executor must be a non-empty object")
             states[eid] = "DISPATCH_INTENT"
+            latest_by_key[key] = (attempt, "DISPATCH_INTENT")
             continue
 
         if state is None:
@@ -511,21 +523,25 @@ def _validate_event_stream(events: list) -> None:
             except (TypeError, ValueError) as exc:
                 raise ValueError(f"journal event {index}: invalid lease_deadline_utc") from exc
             states[eid] = "STARTED"
+            latest_by_key[key] = (attempt, "STARTED")
         elif name == "FINISHED":
             if state != "STARTED":
                 raise ValueError(f"journal event {index}: FINISHED is invalid after {state}")
             if event.get("outcome") not in {"SUCCEEDED", "FAILED"}:
                 raise ValueError(f"journal event {index}: FINISHED outcome must be SUCCEEDED or FAILED")
             states[eid] = event["outcome"]
+            latest_by_key[key] = (attempt, event["outcome"])
         elif name == "UNKNOWN_MARKED":
             if state not in {"DISPATCH_INTENT", "STARTED"}:
                 raise ValueError(f"journal event {index}: UNKNOWN_MARKED is invalid after {state}")
             required_text(event, "evidence_id", index)
             states[eid] = "UNKNOWN"
+            latest_by_key[key] = (attempt, "UNKNOWN")
         elif name == "CANCELLED":
             if state not in {"DISPATCH_INTENT", "STARTED"}:
                 raise ValueError(f"journal event {index}: CANCELLED is invalid after {state}")
             states[eid] = "CANCELLED"
+            latest_by_key[key] = (attempt, "CANCELLED")
 
 
 def _load_events_strict(journal_path: str | Path) -> list:
@@ -581,6 +597,11 @@ def dispatch_durable(journal_path: str | Path, envelope: dict) -> dict:
         return {"action": "DEDUP", "idempotency_key": key, "active_envelope_ids": sorted(per_env)}
     if "SUCCEEDED" in states:
         return {"action": "NOOP_ALREADY_SUCCEEDED", "idempotency_key": key}
+    if "CANCELLED" in states:
+        return {
+            "action": "BLOCK_REDISPATCH", "idempotency_key": key,
+            "reason": "latest attempt was explicitly cancelled; recovery authorization is required",
+        }
     append_event(journal_path, {
         "event": "DISPATCH_INTENT",
         "idempotency_key": key,
