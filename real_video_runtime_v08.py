@@ -115,7 +115,7 @@ class RealVideoEngineWorker:
                 failures.append("blank-frame percentage is outside 0..100")
             sampled = frames.get("sampled")
             if not isinstance(sampled, int) or isinstance(sampled, bool) or sampled < 1:
-                failures.append("frame QC sampled no frames")
+                failures.append("no frames were sampled")
         if checks.get("audio_stream") is not True:
             failures.append("audio stream check did not PASS")
         loudness = checks.get("loudness")
