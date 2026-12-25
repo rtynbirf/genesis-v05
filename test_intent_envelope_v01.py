@@ -178,6 +178,15 @@ class JournalTests(unittest.TestCase):
         self.assertFalse(torn)
         self.assertEqual(len(events), 2)
 
+    def test_invalid_json_object_tail_is_not_accepted_before_append(self):
+        ie.dispatch_durable(self.journal, ie.make_envelope(self.payload))
+        raw = Path(self.journal).read_bytes()
+        Path(self.journal).write_bytes(raw + b'{"event":"NOT_A_GENESIS_EVENT"}')
+        before = Path(self.journal).read_bytes()
+        with self.assertRaisesRegex(ValueError, "invalid unterminated record"):
+            ie.append_event(self.journal, {"event": "STARTED", "envelope_id": "ENV-X"})
+        self.assertEqual(Path(self.journal).read_bytes(), before)
+
     def test_midfile_corruption_is_hard_error(self):
         ie.dispatch_durable(self.journal, ie.make_envelope(self.payload))
         raw = Path(self.journal).read_bytes()
