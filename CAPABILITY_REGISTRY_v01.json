@@ -363,5 +363,16 @@
       },
       "note": "Shared-filesystem coordination is not evidence of networked multi-host execution; that deployment remains unproven."
     }
-  ]
+  ],
+  "inventory_scope": {
+    "type": "initial_core_slice",
+    "coverage": "Core meta-operator, Intent-to-Artifact, Creative Discovery, distributed runtime and real-video verification, plus explicit Learning/LLM/networked-multi-host gaps.",
+    "not_exhaustive": true,
+    "exclusions": [
+      "full 71-stage / 1,585-operation production catalog",
+      "all episode-specific production capabilities",
+      "all repositories in the account ecosystem"
+    ],
+    "rule": "Uninventoried capabilities remain UNKNOWN; absence from this first slice is not evidence of absence."
+  }
 }
