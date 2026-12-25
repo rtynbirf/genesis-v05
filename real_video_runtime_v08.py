@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import os
 import subprocess
 import sys
@@ -76,15 +77,12 @@ class RealVideoEngineWorker:
         return resolved
 
     @staticmethod
-    def _measured(value) -> bool:
-        """True only for a real measurement: booleans and unparseable strings are not evidence."""
-        if isinstance(value, bool):
-            return False
-        try:
-            float(value)
-        except (TypeError, ValueError):
-            return False
-        return True
+    def _measurement(value) -> float | None:
+        """Return a finite numeric measurement; bools, strings, NaN and infinity are not evidence."""
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            return None
+        measured = float(value)
+        return measured if math.isfinite(measured) else None
 
     @staticmethod
     def _verify_pass(report: dict) -> tuple[bool, list[str]]:
@@ -95,21 +93,26 @@ class RealVideoEngineWorker:
         duration = checks.get("duration")
         if not isinstance(duration, dict) or duration.get("ok") is not True:
             failures.append("duration check did not PASS")
-        elif not (RealVideoEngineWorker._measured(duration.get("duration_s"))
-                  and RealVideoEngineWorker._measured(duration.get("target_s"))):
-            failures.append("duration check carries no measured evidence")
+        else:
+            duration_s = RealVideoEngineWorker._measurement(duration.get("duration_s"))
+            target_s = RealVideoEngineWorker._measurement(duration.get("target_s"))
+            if duration_s is None or target_s is None:
+                failures.append("duration check carries no measured evidence")
+            elif duration_s <= 0 or target_s <= 0:
+                failures.append("duration measurements must be positive")
         frames = checks.get("frames")
         if not isinstance(frames, dict):
             failures.append("frame QC evidence is missing")
         else:
-            if frames.get("sampled", 0) <= 0:
-                failures.append("no frames were sampled")
             if frames.get("ok_blank") is not True:
                 failures.append("blank-frame check did not PASS")
             if frames.get("ok_flash") is not True:
                 failures.append("luma/flash check did not PASS")
-            if not RealVideoEngineWorker._measured(frames.get("blank_pct")):
+            blank_pct = RealVideoEngineWorker._measurement(frames.get("blank_pct"))
+            if blank_pct is None:
                 failures.append("blank-frame check carries no measured evidence")
+            elif not 0.0 <= blank_pct <= 100.0:
+                failures.append("blank-frame percentage is outside 0..100")
             sampled = frames.get("sampled")
             if not isinstance(sampled, int) or isinstance(sampled, bool) or sampled < 1:
                 failures.append("frame QC sampled no frames")
@@ -118,7 +121,7 @@ class RealVideoEngineWorker:
         loudness = checks.get("loudness")
         if not isinstance(loudness, dict) or loudness.get("ok") is not True:
             failures.append("loudness check did not PASS")
-        elif not RealVideoEngineWorker._measured(loudness.get("input_i")):
+        elif RealVideoEngineWorker._measurement(loudness.get("input_i")) is None:
             failures.append("loudness check carries no measured evidence")
         if report.get("status") != "PASS":
             failures.append("engine verdict is not PASS")
