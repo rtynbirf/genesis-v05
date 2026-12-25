@@ -274,3 +274,12 @@ INV_LEDGER.jsonl, .github/dependabot.yml (github-actions only — stdlib-only),
 - Added regression coverage for a lost descendant invalidation plus a stale reselected pointer. Distributed runtime suite expanded from 27 to 28 test methods.
 - Exact code/test HEAD: `265992b24816c33abf3061cc205017a6bb4e8e18`; full `genesis-v05-watch` push run `51736575645`: **SUCCESS** (all 46 steps; distributed suite 28/28 PASS). `agent-pr-gate` run `51736581258`: **SUCCESS** (both jobs).
 - PR #291 remains OPEN / unmerged pending independent review. This is exact-HEAD CI verification, not ACCEPTED. Production pause and all production authorization boundaries remain unchanged.
+
+
+### Unified runtime spine master-VERIFY measurement hardening · 2026-12-25
+
+- Audited the production engine adapter's measured-evidence gate. Python float parsing alone treated NaN and infinities as measurements; negative duration and out-of-range blank-frame percentages were also not rejected by the adapter.
+- Replaced the boolean parser with finite numeric measurement validation. Duration and target duration must be positive; blank-frame percentage must be within 0..100; loudness integrated measurement must be finite. Frame sample validation remains fail-closed and preserves its rejection contract.
+- Added regression coverage for NaN, positive/negative infinity, negative duration and blank percentage above 100. Production video runtime suite: 17 methods.
+- Exact HEAD: `e45cfd78a11a2716252b94d5b7b96b2ea2593a60`; full `genesis-v05-watch` push run `51737226122`: **SUCCESS** (all 46 steps; distributed suite 28/28; production video runtime 17/17). `agent-pr-gate` run `51737232265`: **SUCCESS** (both jobs).
+- PR #291 remains OPEN / unmerged pending independent review. Exact-HEAD CI is green; this is not ACCEPTED. Production pause and all production authorization boundaries remain unchanged.
