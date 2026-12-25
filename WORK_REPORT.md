@@ -283,3 +283,16 @@ INV_LEDGER.jsonl, .github/dependabot.yml (github-actions only — stdlib-only),
 - Added regression coverage for NaN, positive/negative infinity, negative duration and blank percentage above 100. Production video runtime suite: 17 methods.
 - Exact HEAD: `e45cfd78a11a2716252b94d5b7b96b2ea2593a60`; full `genesis-v05-watch` push run `51737226122`: **SUCCESS** (all 46 steps; distributed suite 28/28; production video runtime 17/17). `agent-pr-gate` run `51737232265`: **SUCCESS** (both jobs).
 - PR #291 remains OPEN / unmerged pending independent review. Exact-HEAD CI is green; this is not ACCEPTED. Production pause and all production authorization boundaries remain unchanged.
+
+
+## GENESIS foundation law — responsibility follows action · 2026-12-25
+
+Established a canonical cross-system foundation law in `docs/FOUNDATION/ACCOUNTABILITY_LAW.md`:
+
+> КТО ДЕЙСТВУЕТ — ТОТ ОТВЕЧАЕТ. КТО СОЗДАЁТ — ТОТ ПРИНИМАЕТ ОТВЕТСТВЕННОСТЬ ЗА СОЗДАННОЕ. ПОЛНОМОЧИЯ ОГРАНИЧЕНЫ КОМПЕТЕНЦИЕЙ, МАНДАТОМ И КРИТЕРИЯМИ.
+
+Integrated it into `AGENTS.md` as governing instruction and into `README.md` as the project's visible foundation. Replaced the earlier abbreviated accountability note with the canonical law. Removed remaining owner-command language in AGENTS: changes to style canon require a recorded mandate, impact assessment and verification criteria; Budget expansion requires a justified mandate/criteria change.
+
+The law distinguishes actual actors from account identifiers; assigns the producer responsibility for decisions, execution and primary verification; defines competence, mandate and criteria as cumulative limits; treats instructions/protocols as tools rather than responsible actors; keeps independent review risk-based without transferring authorship or responsibility; and requires traceable actions and evidence.
+
+No CI/Witness assertion, branch protection, required check, secret boundary, authorization or production release gate was weakened or bypassed. CODEOWNERS remains explanatory only. Exact documentation HEAD: `e6a3a2d4e604ced895d4afc4209d7b9cfe5e6a04`. Full `genesis-v05-watch` run `51743094418` and `agent-pr-gate` run `51743102657` were queued/in progress when recorded; no PASS is claimed until both complete on this exact SHA. PR #291 remains OPEN / unmerged pending its actual review and applicable checks.
