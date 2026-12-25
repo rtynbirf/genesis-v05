@@ -265,6 +265,32 @@ class JournalTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "FINISHED is invalid"):
             ie.recover(self.journal, now_utc="2026-01-01T00:01:00Z")
 
+    def test_retry_attempt_must_increment_after_known_failure(self):
+        env = ie.make_envelope(self.payload)
+        ie.dispatch_durable(self.journal, env)
+        ie.started_durable(self.journal, env)
+        ie.finished_durable(self.journal, env, "FAILED")
+        skipped = ie.make_envelope(self.payload, attempt=3)
+        with self.assertRaisesRegex(ValueError, "attempt must increment exactly once"):
+            ie.dispatch_durable(self.journal, skipped)
+        retry = ie.make_envelope(self.payload, attempt=2)
+        self.assertEqual(ie.dispatch_durable(self.journal, retry)["action"], "DISPATCHED")
+
+    def test_cancelled_operation_cannot_be_directly_redispatched(self):
+        env = ie.make_envelope(self.payload)
+        ie.dispatch_durable(self.journal, env)
+        event = {
+            "event": "CANCELLED", "idempotency_key": env["idempotency_key"],
+            "envelope_id": env["envelope_id"], "attempt": env["attempt"],
+            "at_utc": "2026-01-01T00:00:00Z",
+        }
+        with open(self.journal, "ab") as f:
+            f.write(ie.canonical_bytes(event) + b"\n")
+        retry = ie.make_envelope(self.payload, attempt=2)
+        self.assertEqual(
+            ie.dispatch_durable(self.journal, retry)["action"], "BLOCK_REDISPATCH"
+        )
+
 
     def test_concurrent_dispatch_is_serialized_across_processes(self):
         payload_json = json.dumps(self.payload)
