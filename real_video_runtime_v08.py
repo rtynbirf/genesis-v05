@@ -121,8 +121,11 @@ class RealVideoEngineWorker:
         loudness = checks.get("loudness")
         if not isinstance(loudness, dict) or loudness.get("ok") is not True:
             failures.append("loudness check did not PASS")
-        elif RealVideoEngineWorker._measurement(loudness.get("input_i")) is None:
-            failures.append("loudness check carries no measured evidence")
+        elif (
+            RealVideoEngineWorker._measurement(loudness.get("input_i")) is None
+            or RealVideoEngineWorker._measurement(loudness.get("input_tp")) is None
+        ):
+            failures.append("loudness check carries incomplete or non-finite measured evidence")
         if report.get("status") != "PASS":
             failures.append("engine verdict is not PASS")
         return not failures, failures
