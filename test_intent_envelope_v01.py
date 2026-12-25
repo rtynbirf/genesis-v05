@@ -148,6 +148,33 @@ class JournalTests(unittest.TestCase):
         self.assertTrue(torn)
         self.assertEqual(len(events), 1)
 
+    def test_dispatch_refuses_to_append_after_torn_tail(self):
+        e = ie.make_envelope(self.payload)
+        ie.dispatch_durable(self.journal, e)
+        with open(self.journal, "ab") as f:
+            f.write(b'{"event": "START"')
+        before = Path(self.journal).read_bytes()
+        with self.assertRaisesRegex(ValueError, "incomplete torn tail"):
+            ie.dispatch_durable(self.journal, ie.make_envelope(self.payload, attempt=2))
+        self.assertEqual(Path(self.journal).read_bytes(), before)
+        events, torn = ie.load_events(self.journal)
+        self.assertTrue(torn)
+        self.assertEqual(len(events), 1)
+
+    def test_complete_record_without_newline_is_terminated_before_append(self):
+        e1 = ie.make_envelope(self.payload)
+        ie.dispatch_durable(self.journal, e1)
+        raw = Path(self.journal).read_bytes()
+        Path(self.journal).write_bytes(raw.rstrip(b"\\n"))
+        p2 = json.loads(json.dumps(self.payload))
+        p2["producer"]["params"] = {"attempt": 2}
+        p2["content_digest"] = ie.compute_digest(p2["content"])
+        e2 = ie.make_envelope(p2)
+        self.assertEqual(ie.dispatch_durable(self.journal, e2)["action"], "DISPATCHED")
+        events, torn = ie.load_events(self.journal)
+        self.assertFalse(torn)
+        self.assertEqual(len(events), 2)
+
     def test_midfile_corruption_is_hard_error(self):
         ie.dispatch_durable(self.journal, ie.make_envelope(self.payload))
         raw = Path(self.journal).read_bytes()
