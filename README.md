@@ -18,6 +18,13 @@
 
 # GENESIS v0.5 — Operator Genesis + неподвижная точка
 
+## Фундамент GENESIS
+
+**КТО ДЕЙСТВУЕТ — ТОТ ОТВЕЧАЕТ. КТО СОЗДАЁТ — ТОТ ПРИНИМАЕТ ОТВЕТСТВЕННОСТЬ ЗА СОЗДАННОЕ. ПОЛНОМОЧИЯ ОГРАНИЧЕНЫ КОМПЕТЕНЦИЕЙ, МАНДАТОМ И КРИТЕРИЯМИ.**
+
+Канонический закон: [Ответственность, действие и мандат](docs/FOUNDATION/ACCOUNTABILITY_LAW.md). Он распространяется на все роли, агентов, процессы и производственные контуры GENESIS.
+
+
 <p align="center"><img src="https://cdn.jsdelivr.net/gh/rtynbirf/genesis-v05@main/.github/social-preview.png" alt="genesis-v05" width="100%"></p>
 
 Продолжение линии GENESIS: поверх engine v0.2 (Budget, spawn, load_state) и находок
