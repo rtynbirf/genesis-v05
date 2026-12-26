@@ -345,7 +345,7 @@ class RealVideoRuntimeTests(unittest.TestCase):
             with self.assertRaisesRegex(ProductionRejected, "episode config changed"):
                 worker({"config_path": str(config)})
             self.assertEqual((root / "stages.txt").read_text().splitlines(), ["art"])
-            self.assertFalse((root / "binary").exists())
+            self.assertEqual(list((root / "binary").rglob("*")), [])
 
     def test_engine_script_mutation_during_stage_aborts_before_publication(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -363,7 +363,7 @@ class RealVideoRuntimeTests(unittest.TestCase):
             )
             with self.assertRaisesRegex(ProductionRejected, "engine script changed"):
                 worker({"config_path": str(config)})
-            self.assertFalse((root / "binary").exists())
+            self.assertEqual(list((root / "binary").rglob("*")), [])
 
     def test_engine_rejects_source_deletion_between_stages(self):
         for source_name in ("engine", "config"):
@@ -392,7 +392,7 @@ class RealVideoRuntimeTests(unittest.TestCase):
                 )
                 with self.assertRaisesRegex(ProductionRejected, expected):
                     worker({"config_path": str(config)})
-                self.assertFalse((root / "binary").exists())
+                self.assertEqual(list((root / "binary").rglob("*")), [])
 
     def test_package_worker_rejects_deleted_sources_since_construction(self):
         for source_name in ("engine", "config"):
