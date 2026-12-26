@@ -208,3 +208,23 @@ INV_LEDGER.jsonl, .github/dependabot.yml (github-actions only — stdlib-only),
   IMPLEMENTED_TESTS_PENDING: это статус ПРИЁМКИ (ворота 062-069 по
   доказательствам), а не CI; CI зелёный - необходимое, но недостаточное
   условие (ТЗ v2: PR и зелёный CI не равны приёмке).
+
+
+## Волна 2026-12-25 · GENESIS Product Completion Program v0.2
+
+- Расширен существующий `CAPABILITY_REGISTRY_v01.json` (без параллельного реестра) до шести измерений завершённости: implementation, integration, reliability, security, observability, acceptance; tests и exact-SHA verification остаются обязательными supporting evidence.
+- Для 12 системных возможностей назначены accountable role owner, independent verifier role, priority, blocker и следующий исполнимый шаг. Две возможности, ранее считавшиеся complete по четырём воротам, теперь честно остаются incomplete: reliability/security/observability/independent acceptance не подтверждены полностью.
+- Добавлены AAPS read-only observation, AAPS orchestration и multi-agent execution как отдельные состояния. AAPS observation подтверждён; автономный диспетчер и worker execution не объявляются существующими.
+- Добавлены 9 work packages с зависимостями, владельцами, независимыми проверяющими, параллельными группами, allowed paths, acceptance evidence и rollback. WP-001 указывает на PR #291 как на diverged candidate (135 ahead / 6 behind); WP-002 и WP-008 подготовлены к параллельному исполнению.
+- Валидатор теперь проверяет live GitHub Actions run по repository/workflow/run ID/status/conclusion/main/head SHA; PASS acceptance требует отдельный witness run, отличные producer/verifier IDs и SHA-256-проверку artifact.
+- Граница полномочий сохранена: registry и selector read-only; execution_authorized=false; production pause RШ-027 остаётся ACTIVE; G0-G7 и human sign-off не менялись.
+- Статус этой ветки на момент записи: exact-HEAD CI PENDING; ни одна новая capability не объявлена complete.
+
+
+## Волна 2026-12-25 · WP-002 exact-HEAD verification checkpoint
+
+- Открыт [genesis-v05#298](https://github.com/rtynbirf/genesis-v05/pull/298), branch `agent/independent-witness-v01`, PR head `7590fd61226a77274ad9c62cbdc52cd4e355a48e`, base main `e9c4631e28f67fb95ee6add66428249c9ffdaaf7` (5 ahead / 0 behind).
+- Exact-HEAD workflows: independent-witness run `51766633685` SUCCESS; genesis run `51766627234` SUCCESS; selftest and agent-pr-gate jobs in run `51766633577` SUCCESS.
+- Independent witness: verdict CONFIRMED; 13 adversarial tests PASS; event chain, operator-version chain, independent rule replay and final-state binding all true.
+- Producer artifact SHA-256: `83f3b64a3b56f46a9c92cfbbb038d27c13a8e2edb163870df1d801bfba516577`; witness report SHA-256: `23fa3f7d9f5e9e6650ed6dd6310897859f4a28e13c625f428773bd68c67cad99`.
+- PR #298 is not merged; required human approval remains. The workflow ran on the PR merge ref, not main baseline, so capability acceptance remains PARTIAL and no complete claim is made.
