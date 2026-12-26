@@ -18,10 +18,10 @@ from real_video_runtime_v08 import (
 PASS = {
     "status": "PASS",
     "checks": {
-        "duration": {"ok": True},
-        "frames": {"sampled": 3, "ok_blank": True, "ok_flash": True},
+        "duration": {"ok": True, "duration_s": 12.4, "target_s": 12.0},
+        "frames": {"sampled": 3, "ok_blank": True, "ok_flash": True, "blank_pct": 0.0},
         "audio_stream": True,
-        "loudness": {"ok": True},
+        "loudness": {"ok": True, "input_i": -17.8, "input_tp": -6.2},
     },
 }
 
@@ -247,6 +247,67 @@ class RealVideoRuntimeTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             py_compile.compile(str(engine), cfile=str(Path(tmp) / "engine.pyc"), doraise=True)
 
+    def test_loudnorm_parse_fail_never_opens_the_gate(self):
+        """The engine's fail-open note (\"loudnorm parse fail\", ok=True) is missing
+        evidence: the adapter must reject it, not trust the verdict flag."""
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            unmeasured = json.loads(json.dumps(PASS))
+            unmeasured["checks"]["loudness"] = {"note": "loudnorm parse fail", "ok": True}
+            script, config = make_fixture(root, unmeasured)
+            store = BinaryArtifactStore(root / "binary")
+            worker = RealVideoEngineWorker(script, root, store)
+            with self.assertRaisesRegex(ProductionRejected, "loudness"):
+                worker({"config_path": str(config)})
+            self.assertFalse(list((root / "binary").rglob("*.mp4")))
+
+    def test_verdicts_without_measurements_are_missing_evidence(self):
+        """A bare ok=True verdict (no duration_s, no blank_pct) proves nothing."""
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            bare = json.loads(json.dumps(PASS))
+            bare["checks"]["duration"] = {"ok": True}
+            bare["checks"]["frames"] = {"sampled": 3, "ok_blank": True, "ok_flash": True}
+            script, config = make_fixture(root, bare)
+            store = BinaryArtifactStore(root / "binary")
+            worker = RealVideoEngineWorker(script, root, store)
+            with self.assertRaisesRegex(ProductionRejected, "measured evidence"):
+                worker({"config_path": str(config)})
+            self.assertFalse(list((root / "binary").rglob("*.mp4")))
+
+    def test_non_finite_and_out_of_range_master_measurements_never_pass(self):
+        cases = [
+            ("duration", "duration_s", float("nan"),
+             "duration check carries no measured evidence"),
+            ("duration", "target_s", float("inf"),
+             "duration check carries no measured evidence"),
+            ("duration", "duration_s", -1.0,
+             "duration measurements must be positive"),
+            ("frames", "blank_pct", 101.0,
+             "blank-frame percentage is outside 0..100"),
+            ("loudness", "input_i", float("-inf"),
+             "loudness check carries incomplete or non-finite measured evidence"),
+            ("loudness", "input_tp", float("nan"),
+             "loudness check carries incomplete or non-finite measured evidence"),
+            ("loudness", "input_tp", None,
+             "loudness check carries incomplete or non-finite measured evidence"),
+        ]
+        for section, key, value, expected_failure in cases:
+            with self.subTest(section=section, key=key, value=value):
+                report = {
+                    "status": "PASS",
+                    "checks": {
+                        "duration": dict(PASS["checks"]["duration"]),
+                        "frames": dict(PASS["checks"]["frames"]),
+                        "audio_stream": PASS["checks"]["audio_stream"],
+                        "loudness": dict(PASS["checks"]["loudness"]),
+                    },
+                }
+                report["checks"][section][key] = value
+                accepted, failures = RealVideoEngineWorker._verify_pass(report)
+                self.assertFalse(accepted)
+                self.assertIn(expected_failure, failures)
+
     def test_rejects_config_outside_approved_project_root(self):
         with tempfile.TemporaryDirectory() as tmp, tempfile.TemporaryDirectory() as outside:
             root, other = Path(tmp), Path(outside)
@@ -266,6 +327,118 @@ class RealVideoRuntimeTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "safe single"):
                 worker({"config_path": str(config)})
 
+
+    def test_episode_config_mutation_between_engine_stages_aborts_before_next_stage(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            script, config = make_fixture(root, PASS)
+            source = script.read_text(encoding="utf-8")
+            source = source.replace(
+                "stage=sys.argv[sys.argv.index('--stage')+1]\n",
+                "stage=sys.argv[sys.argv.index('--stage')+1]\n"
+                "if stage == 'art': pathlib.Path(sys.argv[1]).write_text(json.dumps({'episode_dir':'tampered'}))\n",
+            )
+            script.write_text(source, encoding="utf-8")
+            worker = RealVideoEngineWorker(
+                script, root, BinaryArtifactStore(root / "binary")
+            )
+            with self.assertRaisesRegex(ProductionRejected, "episode config changed"):
+                worker({"config_path": str(config)})
+            self.assertEqual((root / "stages.txt").read_text().splitlines(), ["art"])
+            self.assertEqual(list((root / "binary").rglob("*")), [])
+
+    def test_engine_script_mutation_during_stage_aborts_before_publication(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            script, config = make_fixture(root, PASS)
+            source = script.read_text(encoding="utf-8")
+            source = source.replace(
+                "stage=sys.argv[sys.argv.index('--stage')+1]\n",
+                "stage=sys.argv[sys.argv.index('--stage')+1]\n"
+                "if stage == 'art': pathlib.Path(__file__).write_text(pathlib.Path(__file__).read_text() + '\\n# mutated')\n",
+            )
+            script.write_text(source, encoding="utf-8")
+            worker = RealVideoEngineWorker(
+                script, root, BinaryArtifactStore(root / "binary")
+            )
+            with self.assertRaisesRegex(ProductionRejected, "engine script changed"):
+                worker({"config_path": str(config)})
+            self.assertEqual(list((root / "binary").rglob("*")), [])
+
+    def test_engine_rejects_source_deletion_between_stages(self):
+        for source_name in ("engine", "config"):
+            with self.subTest(source=source_name), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                script, config = make_fixture(root, PASS)
+                source = script.read_text(encoding="utf-8")
+                deletion = (
+                    "pathlib.Path(__file__).unlink()"
+                    if source_name == "engine"
+                    else "pathlib.Path(sys.argv[1]).unlink()"
+                )
+                source = source.replace(
+                    "stage=sys.argv[sys.argv.index('--stage')+1]\n",
+                    "stage=sys.argv[sys.argv.index('--stage')+1]\n"
+                    + f"if stage == 'art': {deletion}\n",
+                )
+                script.write_text(source, encoding="utf-8")
+                worker = RealVideoEngineWorker(
+                    script, root, BinaryArtifactStore(root / "binary")
+                )
+                expected = (
+                    "engine script became unavailable"
+                    if source_name == "engine"
+                    else "episode config became unavailable"
+                )
+                with self.assertRaisesRegex(ProductionRejected, expected):
+                    worker({"config_path": str(config)})
+                self.assertEqual(list((root / "binary").rglob("*")), [])
+
+    def test_package_worker_rejects_deleted_sources_since_construction(self):
+        for source_name in ("engine", "config"):
+            with self.subTest(source=source_name), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                script, config = make_fixture(root, PASS)
+                master = root / "assets/release/episode-001/ep002_master_16x9_v1.mp4"
+                master.parent.mkdir(parents=True)
+                master.write_bytes(b"verified-master")
+                digest = hashlib.sha256(master.read_bytes()).hexdigest()
+                video = {"artifact_id": "video-1", "sha256": digest}
+                qa = {
+                    "status": "PASS", "artifact_id": "video-1",
+                    "sha256": digest, "size_bytes": master.stat().st_size,
+                }
+                worker = RealVideoPackageWorker(script, root, config)
+                (script if source_name == "engine" else config).unlink()
+                expected = (
+                    "engine script became unavailable"
+                    if source_name == "engine"
+                    else "episode config became unavailable"
+                )
+                with self.assertRaisesRegex(ProductionRejected, expected):
+                    worker({"video": video, "media_qa": qa})
+                self.assertFalse((master.parent / "qc/runtime_final_master_qa.json").exists())
+
+    def test_package_worker_rejects_source_changes_since_construction(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            script, config = make_fixture(root, PASS)
+            store = BinaryArtifactStore(root / "binary")
+            master = root / "assets/release/episode-001/ep002_master_16x9_v1.mp4"
+            master.parent.mkdir(parents=True)
+            master.write_bytes(b"verified-master")
+            video = store.put_file(master, artifact_type="video/master", producer="test")
+            qa = {
+                "status": "PASS",
+                "sha256": video["sha256"],
+                "artifact_id": video["artifact_id"],
+                "size_bytes": video["size_bytes"],
+            }
+            worker = RealVideoPackageWorker(script, root, config)
+            config.write_text(json.dumps({"episode_dir": "changed"}), encoding="utf-8")
+            with self.assertRaisesRegex(ProductionRejected, "episode config changed"):
+                worker({"video": video, "media_qa": qa})
+            self.assertFalse((master.parent / "qc/runtime_final_master_qa.json").exists())
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

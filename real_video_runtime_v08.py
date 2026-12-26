@@ -6,11 +6,17 @@ The existing genesis_pipeline_v07 owns the durable Run Manifest and Final
 Artifact Gate. This module contributes real production render, independent
 final-master QA and package workers; it does not create a second manifest
 format or a parallel runtime.
+
+Fail-closed evidence binding (GENESIS v0.11): a check opens the gate only when
+it carries BOTH a PASS verdict and its measured values. A verdict without a
+measurement is missing evidence — and missing evidence can never become an
+accepted artifact (same principle as the v0.7.2 forged-QA fix).
 """
 from __future__ import annotations
 
 import hashlib
 import json
+import math
 import os
 import subprocess
 import sys
@@ -35,7 +41,7 @@ class ProductionRejected(RuntimeError):
 class RealVideoEngineWorker:
     """Execute ART -> ASSEMBLE -> VERIFY; publish only the verified master."""
 
-    VERSION = "real-video-engine-runtime-v08.2"
+    VERSION = "real-video-engine-runtime-v08.3"
 
     def __init__(
         self,
@@ -70,6 +76,35 @@ class RealVideoEngineWorker:
             raise ValueError(f"{label} must remain inside project_root")
         return resolved
 
+    def _assert_sources_unchanged(self, config_path: Path, config_sha256: str) -> None:
+        # A source disappearing between stages is an integrity failure too. Keep
+        # filesystem errors inside the production rejection contract so callers
+        # cannot mistake a vanished source for an ordinary worker crash.
+        try:
+            engine_digest = _sha256(self.script_path)
+        except OSError as exc:
+            raise ProductionRejected(
+                "production engine script became unavailable during execution"
+            ) from exc
+        if engine_digest != self.engine_sha256:
+            raise ProductionRejected("production engine script changed during execution")
+        try:
+            config_digest = _sha256(config_path)
+        except OSError as exc:
+            raise ProductionRejected(
+                "episode config became unavailable during execution"
+            ) from exc
+        if config_digest != config_sha256:
+            raise ProductionRejected("episode config changed during execution")
+
+    @staticmethod
+    def _measurement(value) -> float | None:
+        """Return a finite numeric measurement; bools, strings, NaN and infinity are not evidence."""
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            return None
+        measured = float(value)
+        return measured if math.isfinite(measured) else None
+
     @staticmethod
     def _verify_pass(report: dict) -> tuple[bool, list[str]]:
         checks = report.get("checks")
@@ -79,21 +114,39 @@ class RealVideoEngineWorker:
         duration = checks.get("duration")
         if not isinstance(duration, dict) or duration.get("ok") is not True:
             failures.append("duration check did not PASS")
+        else:
+            duration_s = RealVideoEngineWorker._measurement(duration.get("duration_s"))
+            target_s = RealVideoEngineWorker._measurement(duration.get("target_s"))
+            if duration_s is None or target_s is None:
+                failures.append("duration check carries no measured evidence")
+            elif duration_s <= 0 or target_s <= 0:
+                failures.append("duration measurements must be positive")
         frames = checks.get("frames")
         if not isinstance(frames, dict):
             failures.append("frame QC evidence is missing")
         else:
-            if frames.get("sampled", 0) <= 0:
-                failures.append("no frames were sampled")
             if frames.get("ok_blank") is not True:
                 failures.append("blank-frame check did not PASS")
             if frames.get("ok_flash") is not True:
                 failures.append("luma/flash check did not PASS")
+            blank_pct = RealVideoEngineWorker._measurement(frames.get("blank_pct"))
+            if blank_pct is None:
+                failures.append("blank-frame check carries no measured evidence")
+            elif not 0.0 <= blank_pct <= 100.0:
+                failures.append("blank-frame percentage is outside 0..100")
+            sampled = frames.get("sampled")
+            if not isinstance(sampled, int) or isinstance(sampled, bool) or sampled < 1:
+                failures.append("no frames were sampled")
         if checks.get("audio_stream") is not True:
             failures.append("audio stream check did not PASS")
         loudness = checks.get("loudness")
         if not isinstance(loudness, dict) or loudness.get("ok") is not True:
             failures.append("loudness check did not PASS")
+        elif (
+            RealVideoEngineWorker._measurement(loudness.get("input_i")) is None
+            or RealVideoEngineWorker._measurement(loudness.get("input_tp")) is None
+        ):
+            failures.append("loudness check carries incomplete or non-finite measured evidence")
         if report.get("status") != "PASS":
             failures.append("engine verdict is not PASS")
         return not failures, failures
@@ -122,6 +175,8 @@ class RealVideoEngineWorker:
         config_path = self._inside(Path(raw_config), "episode config")
         if not config_path.is_file():
             raise FileNotFoundError(f"episode config not found: {config_path}")
+        config_sha256 = _sha256(config_path)
+        self._assert_sources_unchanged(config_path, config_sha256)
         config = json.loads(config_path.read_text(encoding="utf-8"))
         episode_dir = config.get("episode_dir")
         if not isinstance(episode_dir, str) or not episode_dir or Path(episode_dir).name != episode_dir:
@@ -129,7 +184,9 @@ class RealVideoEngineWorker:
 
         # Do not call --stage all: independent Runtime QA must pass before PACKAGE.
         for stage in ("art", "assemble", "verify"):
+            self._assert_sources_unchanged(config_path, config_sha256)
             self._run_stage(config_path, stage)
+            self._assert_sources_unchanged(config_path, config_sha256)
 
         episode_no = config.get("episode_no", 2)
         if not isinstance(episode_no, int) or isinstance(episode_no, bool) or episode_no < 1:
@@ -160,7 +217,7 @@ class RealVideoEngineWorker:
             master, artifact_type="video/master",
             producer=f"{self.VERSION}+{self.engine_sha256[:16]}",
             inputs={
-                "episode_config_sha256": hashlib.sha256(config_path.read_bytes()).hexdigest(),
+                "episode_config_sha256": config_sha256,
                 "engine_script_sha256": self.engine_sha256,
             },
             media_type="video/mp4",
@@ -242,12 +299,41 @@ class RealVideoPackageWorker:
         for path, label in ((self.script_path, "engine script"), (self.config_path, "episode config")):
             if path != self.project_root and self.project_root not in path.parents:
                 raise ValueError(f"{label} must remain inside project_root")
+        if self.engine_sha256 is None:
+            raise FileNotFoundError(f"engine script not found: {self.script_path}")
+        if not self.config_path.is_file():
+            raise FileNotFoundError(f"episode config not found: {self.config_path}")
+        self.config_sha256 = _sha256(self.config_path)
+
+    def _assert_sources_unchanged(self, config_sha256: str) -> None:
+        try:
+            engine_digest = _sha256(self.script_path)
+        except OSError as exc:
+            raise ProductionRejected(
+                "production engine script became unavailable during packaging"
+            ) from exc
+        if engine_digest != self.engine_sha256:
+            raise ProductionRejected("production engine script changed during packaging")
+        try:
+            config_digest = _sha256(self.config_path)
+        except OSError as exc:
+            raise ProductionRejected(
+                "episode config became unavailable during packaging"
+            ) from exc
+        if config_digest != config_sha256:
+            raise ProductionRejected("episode config changed during packaging")
 
     def __call__(self, inputs: dict) -> dict:
+        if not isinstance(inputs, dict):
+            raise TypeError("package worker inputs must be an object")
         video = inputs.get("video")
         qa = inputs.get("media_qa")
+        if not isinstance(video, dict):
+            raise ProductionRejected("package blocked: verified master descriptor is missing")
         if not isinstance(qa, dict) or qa.get("status") != "PASS":
             raise ProductionRejected("package blocked: independent final-master QA must be PASS")
+        config_sha256 = self.config_sha256
+        self._assert_sources_unchanged(config_sha256)
         video_path = Path(self.project_root / "assets/release")
         config = json.loads(self.config_path.read_text(encoding="utf-8"))
         episode_dir = config.get("episode_dir")
@@ -280,10 +366,12 @@ class RealVideoPackageWorker:
             *self.command_prefix, self.python, str(self.script_path), str(self.config_path),
             "--stage", "package", "--mode", "master",
         ]
+        self._assert_sources_unchanged(config_sha256)
         completed = subprocess.run(
             command, cwd=str(self.project_root), capture_output=True, text=True,
             timeout=self.timeout_seconds, check=False,
         )
+        self._assert_sources_unchanged(config_sha256)
         if completed.returncode:
             raise RuntimeError(
                 f"real_video_engine package failed ({completed.returncode}): "
