@@ -221,3 +221,60 @@ A demo is not enough. The engine is minimally demonstrated when:
 - Do not erase provenance, failed attempts, or conflicting evidence.
 - Do not learn canonical rules from unverified results.
 - Prefer small executable increments over large declarative architecture documents.
+
+
+## 9. Autonomous capability creation and evolution
+
+The universal engine target includes a further requirement: GENESIS must produce not only an intended artifact but also a verified new capability when its current capability space is insufficient.
+
+### 9.1 Capability lifecycle
+
+OBSERVED → GAP_CONFIRMED → CANDIDATE_DERIVED → SANDBOXED → TESTED → INDEPENDENTLY_VERIFIED → ATTESTED → ADMITTED → AVAILABLE.
+
+A candidate may be executed in a sandbox without being available to trusted planning. Every transition requires explicit preconditions and evidence. UNKNOWN, FAIL, or BLOCKED cannot advance a mandatory gate. Discovery must record coverage, exclusions, budget, and truncation; an incomplete search cannot be represented as complete.
+
+### 9.2 Reuse-first capability synthesis
+
+For each Intent, resolve required capabilities against existing process definitions, Planner operations, MetaOperator compositions, workers, tools, artifacts, and prior verified mechanisms. Choose in this order unless evidence justifies otherwise:
+1. reuse an admitted compatible capability;
+2. adapt a compatible capability;
+3. compose existing capabilities;
+4. derive a new implementation only for a confirmed gap.
+
+Every candidate records source capability identities/versions, contracts, evidence, transformation rationale, dependencies, permissions, resource budgets, and failure cases. Do not create a parallel registry: capability graph is initially a logical projection over existing authoritative records.
+
+### 9.3 Identity model
+
+Keep separate identities for intent, capability, mechanism, content, derivation, execution, evidence, and attestation. In particular, content identity is not derivation identity. Strict input snapshots bind exact (artifact_id, derivation_id) parent pairs. A signature binds a signer to a statement and subject digest; it does not prove the statement true.
+
+### 9.4 Candidate and proof boundary
+
+Freeze one deterministic Candidate Package before independent verification. Bind source revision, dependencies, worker/tool/model configuration, exact inputs and derivations, outputs, tests, manifest and evidence. The verifier must run in a separate trust domain, use code pinned to a trusted revision, and treat candidate content as hostile input. Candidate code must never execute with signing credentials. Attestation authority signs only after verifier PASS and signs the exact candidate digest.
+
+### 9.5 Generation admission
+
+A new generation is accepted only when:
+- all prior accepted capability contracts remain available or have an explicit approved migration/deprecation;
+- prior-generation regression tests pass on the exact candidate revision;
+- held-out tasks prove at least one new capability unavailable to the prior generation;
+- no mandatory safety, security, integrity, quality, recovery, or reproducibility dimension regresses;
+- verifier or trust-root changes pass bootstrap verification by the previous trusted verifier plus independent checks and explicit authority;
+- rollback, quarantine, and revocation preserve the complete history.
+
+### 9.6 Implementation work packages
+
+- **M0 — Reconcile:** refresh live PR/branch/check/review state and build a code/test/evidence/dependency map.
+- **M1 — Identity/lineage:** exact artifact+derivation snapshots, selected derivation pointer, fencing token, atomic publication, derivation-aware invalidation.
+- **M2 — Capability graph:** typed capability descriptors and explicit FOUND/REUSE/ADAPT/COMPOSE/GAP outcomes over existing components.
+- **M3 — Derivation:** create one missing capability from verified foundations in a sandbox.
+- **M4 — Candidate freeze:** reproducible candidate package bound to exact source, dependencies, inputs and lineage.
+- **M5 — Isolated proof:** verifier in a separate trust domain with mutation/adversarial tests.
+- **M6 — Attestation/admission:** sign exact independently verified candidate; enforce identity and anti-replay policy.
+- **M7 — Failure knowledge:** reproducible counterexamples become reviewed regression cases.
+- **M8 — Evolution:** held-out new-task gain, prior capability preservation, bootstrap verification.
+
+These are dependency-aware work packages, not a fixed execution conveyor. The first implementation action is M0; the critical code slice after inventory is M1. Full details and the live checkpoint are in GENESIS_CONTINUATION.md.
+
+### 9.7 Universal-engine completion test
+
+A fresh run must accept one Intent, discover a real capability gap, derive a candidate from existing verified foundations, execute it on a real test workload, freeze it, independently verify it, attest and admit it, then use it to solve a held-out task the prior generation could not solve while passing prior-generation regression tests. The entire run must be replayable from durable history. Negative cases must include tampering, stale derivation, stale worker, failed QA, verifier mutation, signer substitution, interruption, and regression.
