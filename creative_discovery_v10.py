@@ -330,6 +330,43 @@ def run_discovery(request: dict) -> dict:
     selection_cfg = request.get("selection", {})
     max_candidates = int(selection_cfg.get("max_candidates", 12))
     min_distance = int(selection_cfg.get("min_pairwise_distance", 1))
+    search_space_size = math.prod(len(axis["variants"]) for axis in axes)
+
+    # Never inspect only the first N Cartesian combinations: that makes the
+    # result depend on axis/variant ordering and silently hides unexplored space.
+    if search_space_size > max_candidates:
+        return {
+            "schema": SCHEMA,
+            "discovery_id": request["discovery_id"],
+            "intent_ref": {
+                "intent_id": intent["intent_id"],
+                "objective": intent["objective"],
+                "required_outputs": list(intent["required_outputs"]),
+            },
+            "status": "BLOCKED",
+            "blockers": [{
+                "kind": "search_space_exceeds_budget",
+                "search_space_size": search_space_size,
+                "max_candidates": max_candidates,
+                "policy": "BLOCK_IF_SPACE_EXCEEDS_BUDGET",
+            }],
+            "candidates": [],
+            "counts": {"generated": 0, "eligible": 0, "rejected": 0,
+                       "excluded_rephrase": 0, "shortlisted": 0},
+            "search": {
+                "search_space_size": search_space_size,
+                "explored_count": 0,
+                "truncation_policy": "BLOCK_IF_SPACE_EXCEEDS_BUDGET",
+            },
+            "provenance": {
+                "engine": ENGINE,
+                "request_sha256": _sha256(request),
+                "criteria": [
+                    {"id": crit["id"], "kind": crit["kind"], "weight": crit["weight"]}
+                    for crit in criteria
+                ],
+            },
+        }
 
     subject = intent["subject"]
     required_beats = intent["required_beats"]
@@ -435,6 +472,11 @@ def run_discovery(request: dict) -> dict:
         },
         "status": "SELECTED" if shortlist else "BLOCKED",
         "candidates": candidates,
+        "search": {
+            "search_space_size": search_space_size,
+            "explored_count": generated,
+            "truncation_policy": "BLOCK_IF_SPACE_EXCEEDS_BUDGET",
+        },
         "counts": {
             "generated": generated,
             "eligible": len(eligible),
