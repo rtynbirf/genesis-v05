@@ -208,3 +208,109 @@ INV_LEDGER.jsonl, .github/dependabot.yml (github-actions only — stdlib-only),
   IMPLEMENTED_TESTS_PENDING: это статус ПРИЁМКИ (ворота 062-069 по
   доказательствам), а не CI; CI зелёный - необходимое, но недостаточное
   условие (ТЗ v2: PR и зелёный CI не равны приёмке).
+
+
+## R0 · exact derivation revisions and claim fencing · 2026-12-24
+
+- Branch: `agent/int-r0-derivation-revision-v1` (based on main `704d99883aa5b268333e055cbeca2eb4474a707b`).
+- Combined replacement for stale PRs #275/#277, implementing issue #278 in the existing `distributed_v09.py` store; no second registry/database.
+- Preserved legacy content `artifact_id`; added immutable derivation witnesses with exact parent revision pairs and versioned execution descriptors.
+- Added authoritative selected revision pointers, additive backfill for legacy stores, exact input snapshots at claim, monotonic per-task `claim_generation`, and fencing at complete/heartbeat/fail/abandon.
+- Added targeted recursive invalidation: only derivations descended from the changed revision are invalidated; selected descendants are unselected and their completed producer tasks are queued for re-evaluation; unrelated branches remain valid.
+- Release manifests bind exact `derivation_id`; integrity checks cover content records, derivation records, invalidation records, parent links, and selected pointers.
+- Regression coverage added for same-bytes/different-derivation, stale same-content revision, reused-owner fencing, targeted descendant invalidation, restart persistence, legacy backfill, provider descriptor binding, task contract collision, and exact release derivation.
+- **Status:** implementation is on an isolated branch; CI and independent review are pending. No production episode content, G0–G7, release authorization, or production pause was changed. Do not mark ACCEPTED until exact-HEAD checks and independent review pass.
+
+
+### R0 implementation follow-up · 2026-12-24 · PR #289
+
+- Exact current candidate HEAD: `fef52336fb7780d9bf7c2f8b8a43eb24b7aeeac3`; PR [#289](https://github.com/rtynbirf/genesis-v05/pull/289).
+- Regression suite now has 19 test methods, including a real `DistributedWorker` race proving it reads the claimed revision even after the latest pointer changes, derivation-record tamper detection, and the rule that invalidation does not resurrect an older unselected derivation on reopen.
+- Re-evaluated descendants reset their retry budget for the new input revision; unrelated tasks retain their previous state.
+- Clarified the guarantee: publication is fenced by exact claim generation; external side effects are not called exactly-once unless the external provider implements its own idempotency/fencing.
+- Exact-HEAD `genesis-v05-watch` run 51665577690 was observed QUEUED. No PASS or ACCEPTED is claimed. Independent review remains absent.
+
+### R0 implementation follow-up 2 · 2026-12-24 · PR #289
+
+- Exact candidate HEAD: `4eb9c8c5f37375dd85a635cbb6d2a252fd6a4a4e`.
+- Regression suite expanded to 20 test methods.
+- Added an actual worker race: the latest pointer changes after claim but before the worker reads; the worker reads the pinned old revision and completion rejects/requeues it, then the next generation succeeds on the new revision.
+- Execution descriptors now bind the declared provider/model/parameters, exact task contract, worker version, Python identity, and SHA-256 of the runtime source; completion verifies the descriptor against the stored task and executing runtime.
+- Artifact reads verify the full derivation ancestry iteratively (no Python recursion-depth limit); a tampered ancestor content record blocks a derived read.
+- Invalidation remains targeted; historical derivations are retained, stale selected descendants are unselected, re-evaluation resets only their retry budget, and unrelated branches remain selected.
+- Exact-HEAD CI and independent review remain pending. No production content or release state changed.
+
+
+### R0 implementation follow-up 3 · 2026-12-24 · schema migration
+
+- Exact candidate checkpoint before this report append: `30195f39f73697d87b94a050e979cbe35027d36e`; PR #289.
+- Contract versions are now explicit: Store Schema v2, Run Schema v0.9.1, Release Manifest v2. Additive migration emits one append-only `STORE_SCHEMA_UPGRADED` event.
+- The migration regression now simulates an actual v1 database by removing the new columns/tables, then reopens it and verifies derivation backfill, selected-pointer restoration, schema-upgrade evidence and idempotent second reopen.
+- Regression suite remains 20 test methods. Exact-HEAD CI and independent review remain pending; no acceptance or production release is claimed.
+
+
+### R0 implementation follow-up 4 · 2026-12-24 · bounded failure evidence
+
+- Added regression coverage for two remaining lease semantics: `abandon` returns the claim attempt budget instead of consuming it; worker exception messages are not persisted (only the exception class is recorded).
+- A failure observed after its input revision has changed now requeues the task against the new snapshot instead of counting as a failure of the new input.
+- Current branch checkpoint before this report append: `b4ecfb73ab3791c199a5544b82eb05a3bb54a22c`; test suite is now 22 methods. CI and independent review remain pending.
+
+
+## GENESIS runtime spine integration · 2026-12-25
+
+- Reconciled R0 exact derivation revisions / claim-generation fencing with Intent Envelope v1, adaptive one-call replanning, measured real-video VERIFY, independent witnesses, and distributed replacement recovery in one stacked integration branch: `agent/genesis-r0-intent-spine-v11`.
+- Kept the existing Intent→Artifact runtime as the sole artifact execution/acceptance authority; the envelope remains transport-only; the existing SQLite DistributedStore remains the task/artifact store.
+- Replacement recovery is fail-closed: only FAILED tasks; new process ID; complete output coverage; satisfiable inputs; stored acceptance rules are inherited and cannot be weakened; old task becomes SUPERSEDED; spawned_by is journalled.
+- Fixed external seed detection to compare artifact-name strings, not SQLite one-element tuples.
+- Added Store Schema v3 for the new `tasks.spawned_by` column, including v2→v3 append-only/idempotent migration evidence; existing v1→v3 derivation migration remains covered.
+- Added four distributed replacement tests and one v2→v3 migration test. Distributed suite now has 27 test methods; exact full CI for the integrated branch is pending.
+- No production episode assets, G0–G7, human approvals, release authorization, or production pause state changed. No production execution occurred.
+
+
+### Unified runtime spine R0 scoped-integrity follow-up · 2026-12-25
+
+- Ported the scoped-integrity ancestry fix from the superseded R0 branch into the consolidated PR #291 branch.
+- `verify_integrity(names=...)` now retains the complete invalidation-key context while limiting record-level auditing to the requested names; this prevents a selected descendant from escaping detection when its invalidated parent lies outside the requested subset.
+- Added regression coverage for a lost descendant invalidation plus a stale reselected pointer. Distributed runtime suite expanded from 27 to 28 test methods.
+- Exact code/test HEAD: `265992b24816c33abf3061cc205017a6bb4e8e18`; full `genesis-v05-watch` push run `51736575645`: **SUCCESS** (all 46 steps; distributed suite 28/28 PASS). `agent-pr-gate` run `51736581258`: **SUCCESS** (both jobs).
+- PR #291 remains OPEN / unmerged pending independent review. This is exact-HEAD CI verification, not ACCEPTED. Production pause and all production authorization boundaries remain unchanged.
+
+
+### Unified runtime spine master-VERIFY measurement hardening · 2026-12-25
+
+- Audited the production engine adapter's measured-evidence gate. Python float parsing alone treated NaN and infinities as measurements; negative duration and out-of-range blank-frame percentages were also not rejected by the adapter.
+- Replaced the boolean parser with finite numeric measurement validation. Duration and target duration must be positive; blank-frame percentage must be within 0..100; loudness integrated measurement must be finite. Frame sample validation remains fail-closed and preserves its rejection contract.
+- Added regression coverage for NaN, positive/negative infinity, negative duration and blank percentage above 100. Production video runtime suite: 17 methods.
+- Exact HEAD: `e45cfd78a11a2716252b94d5b7b96b2ea2593a60`; full `genesis-v05-watch` push run `51737226122`: **SUCCESS** (all 46 steps; distributed suite 28/28; production video runtime 17/17). `agent-pr-gate` run `51737232265`: **SUCCESS** (both jobs).
+- PR #291 remains OPEN / unmerged pending independent review. Exact-HEAD CI is green; this is not ACCEPTED. Production pause and all production authorization boundaries remain unchanged.
+
+
+## GENESIS foundation law — responsibility follows action · 2026-12-25
+
+Established a canonical cross-system foundation law in `docs/FOUNDATION/ACCOUNTABILITY_LAW.md`:
+
+> КТО ДЕЙСТВУЕТ — ТОТ ОТВЕЧАЕТ. КТО СОЗДАЁТ — ТОТ ПРИНИМАЕТ ОТВЕТСТВЕННОСТЬ ЗА СОЗДАННОЕ. ПОЛНОМОЧИЯ ОГРАНИЧЕНЫ КОМПЕТЕНЦИЕЙ, МАНДАТОМ И КРИТЕРИЯМИ.
+
+Integrated it into `AGENTS.md` as governing instruction and into `README.md` as the project's visible foundation. Replaced the earlier abbreviated accountability note with the canonical law. Removed remaining owner-command language in AGENTS: changes to style canon require a recorded mandate, impact assessment and verification criteria; Budget expansion requires a justified mandate/criteria change.
+
+The law distinguishes actual actors from account identifiers; assigns the producer responsibility for decisions, execution and primary verification; defines competence, mandate and criteria as cumulative limits; treats instructions/protocols as tools rather than responsible actors; keeps independent review risk-based without transferring authorship or responsibility; and requires traceable actions and evidence.
+
+No CI/Witness assertion, branch protection, required check, secret boundary, authorization or production release gate was weakened or bypassed. CODEOWNERS remains explanatory only. Exact documentation HEAD: `e6a3a2d4e604ced895d4afc4209d7b9cfe5e6a04`. Full `genesis-v05-watch` run `51743094418` and `agent-pr-gate` run `51743102657` were queued/in progress when recorded; no PASS is claimed until both complete on this exact SHA. PR #291 remains OPEN / unmerged pending its actual review and applicable checks.
+
+
+## Intent Envelope semantic journal integrity · 2026-12-25
+
+Audited the durable dispatch/recovery journal beyond JSON syntax. Found that the old strict loader rejected torn tails and unknown event names but did not prove that records formed a legal execution history. A forged `FINISHED/SUCCEEDED` could be syntactically valid without a prior `DISPATCH_INTENT → STARTED` chain.
+
+Implemented in `intent_envelope_v01.py`:
+- strict replay validates event fields, UTC timestamps, SHA-256 payload digest shape, executor object type, stable envelope/idempotency/attempt identity, and allowed transitions;
+- `FINISHED` requires `STARTED`; duplicate dispatch records, orphan lifecycle records and changed attempt identity are rejected;
+- retry attempt numbers must increment exactly once and only follow known FAILED or evidence-marked UNKNOWN attempts;
+- CANCELLED blocks direct redispatch;
+- lifecycle entry points verify the supplied envelope against the exact durable DISPATCH_INTENT before appending, and new dispatch validates the expected attempt number before writing.
+
+Added regression coverage for forged SUCCESS/STARTED, duplicate DISPATCH_INTENT, changed envelope identity, illegal terminal ordering, retry gaps and cancellation bypass. The suite contains 37 Intent Envelope tests.
+
+Validation iteration: initial run `51748065046` exposed an overly strict empty-executor check (15 errors / 4 failures); after correcting the contract check, run `51748235437` exposed two write-boundary gaps (2 failures). Both findings were fixed; no tests were removed or weakened. Final exact code/test HEAD `400d39e9af97912027aa91f48445f3b18613bb90`: `genesis-v05-watch` run `51748397931` SUCCESS, all 47 steps; `agent-pr-gate` run `51748408802` SUCCESS. Real ffmpeg one-run, production video runtime, Intent Envelope, cross-version VERIFY, distributed runtime, Creative Discovery and Witness all passed in that run.
+
+PR #291 remains OPEN / unmerged pending independent review. This is CI verification, not acceptance or production release authorization. No production assets, G0–G7, human sign-offs, release authorization or production pause state changed.

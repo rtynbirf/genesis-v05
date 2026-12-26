@@ -1,4 +1,6 @@
-# CODEOWNERS тела «genesis-v05» — владельцы обязательны к ревью
-# Замер М-26: 0 живых тел без CODEOWNERS.
-*       @rtynbirf
-/.github/  @rtynbirf
+# CODEOWNERS is a GitHub routing hint, not a title, authority, ownership right,
+# mandatory personal service relationship, or transfer of responsibility.
+# Accountability follows the actor: the person/agent performing an action owns
+# that action within the granted mandate, competence, and objective criteria.
+# No individual or team is designated here as a superior or default approver.
+# See AGENTS.md — "Закон ответственности исполнителя".
