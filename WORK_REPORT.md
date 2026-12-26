@@ -208,3 +208,274 @@ INV_LEDGER.jsonl, .github/dependabot.yml (github-actions only — stdlib-only),
   IMPLEMENTED_TESTS_PENDING: это статус ПРИЁМКИ (ворота 062-069 по
   доказательствам), а не CI; CI зелёный - необходимое, но недостаточное
   условие (ТЗ v2: PR и зелёный CI не равны приёмке).
+
+
+---
+
+## Аудит GENESIS и GitHub hygiene · 2026-12-23 · read-only snapshot
+
+**Scope and evidence.** Reviewed the complete, non-truncated recursive Git tree of `main` at `bec4039c83e6db54bf4708cfebc3404a9313abeb`, repository-local `AGENTS.md`, `README.md`, `TODO.md`, `KNOWN_ISSUES.md`, `GENESIS_ENGINE_ARCHITECTURE_TARGET_v1.md`, the production pipeline and freeze clause, selected runtime/creative modules, workflows, and PR #242. This is a static repository audit plus inspection of GitHub Actions run metadata; it is not a full security audit, complete runtime test campaign, or proof of aesthetic quality.
+
+### 1. Current repository inventory
+
+- Recursive tree: **1,081 entries = 1,013 blobs + 68 trees**, `truncated=false`.
+- Python: **211 files**, including **102 files named as tests** (filename classification, not coverage).
+- GitHub Actions: **11 workflow files**.
+- Large tracked media: **17 files >5 MiB**, including WAV/MP4 release masters, stems and animatics.
+- Top-level repository already contains README, LICENSE, SECURITY.md, CITATION.cff, AGENTS.md, CHANGELOG.md, CODEOWNERS, TODO.md, KNOWN_ISSUES.md and WORK_REPORT.md.
+
+### 2. Confirmed engine capability map
+
+The current codebase is materially beyond the earlier v0.6-only snapshot:
+
+- **v0.5**: lattice/fixed-point experiments, operator composition, reconciliation, typed capabilities and Witness.
+- **v0.6**: versioned operation/process catalog, DAG planning, parallel frontiers, resource locks, retries/cancellation, content-addressed artifacts, durable JSON snapshot, append-only execution journal and restart/resume.
+- **v0.7**: binary media store, descriptor resolution, command adapters and structural ffprobe QA.
+- **v0.8**: adapter to the existing production video engine, master-level technical checks and publication into the content-addressed store.
+- **v0.9**: distributed execution and visual Witness modules are present; the main CI workflow runs `test_distributed_v09.py`.
+- **v0.10**: Creative Discovery produces/filters structured artistic hypotheses and compiles a candidate IntentSpec. Its own module explicitly states it is **not a text generator or aesthetic judge**; hypothesis axes and weights are supplied as data.
+- **GEN-PROD-061..069**: concept comparison/selection, audience/dramaturgy/visual/animation/series gates, package assembly and approval records.
+- **NAR-022**: evidence-bound narrative event/state graph, typed dramatic relations, acyclicity and state-continuity checks.
+- **GEN-PROD-070**: deterministic story-structure compiler. It validates a human-authored four-phase spine and ordered beats; it explicitly does **not** invent story content or approve creative decisions.
+
+Therefore: there is already meaningful machinery for concept variation, comparison, gate checking, causal story-state validation and story-structure compilation. A fully autonomous writer/director that generates complete scenes/dialogue, proposes visual blocking/camera/sound/editing, evaluates expressive quality independently and iteratively rewrites a finished work is **not established by these modules**. Do not describe the validators/compilers as a complete dramaturgy engine.
+
+### 3. Exact current CI evidence
+
+At the audited main SHA `bec4039c83e6db54bf4708cfebc3404a9313abeb`:
+
+- `genesis-v05-watch`: run **51370414377**, SUCCESS; its 21 recorded steps include v0.5, v0.6 planner/runtime, v0.7 media, v0.8 production adapter, v0.9 distributed/Witness, v0.10 Creative Discovery, lattice and Witness checks.
+- `pentad`: run **51370414455**, SUCCESS.
+- PR #242 is **MERGED**, merge commit `2e929a9461debf585ece0b73f21826cf81145c21`; the initiative registry text saying it is open/Ready for review is stale and should be corrected through its append-only/account coordination procedure, not treated as current state.
+
+These are two successful workflows on the exact audited main SHA. They do not prove external media provider availability, aesthetic quality, human approval, or production authorization.
+
+### 4. Production freeze — hard boundary
+
+The current `PRODUCTION_PIPELINE.json` is v1.9 (updated 2026-12-21). It records:
+- EP001: G0–G7 PASS (8/8);
+- EP002: G0–G7 PASS (8/8);
+- EP003: G0–G3 PASS; G4–G7 NOT_STARTED (4/8);
+- EP004: all gates NOT_STARTED (0/8).
+
+Thus the arithmetic count is **20/32 gate records marked PASS = 62.5%**. This is only a gate-record count, not a production-completion percentage. Every product currently has `production_status=BLOCKED` and `release_authorization=SUSPENDED`.
+
+The production TZ freeze explicitly prohibits content development/editing, asset generation, voice, animatic, editing, production QC, release-pack preparation and publication until the relevant complete screenplay is explicitly approved and the project is separately resumed. It allows read-only audit, preservation of existing artifacts and technical changes necessary to maintain the freeze. This audit made no production-content, asset, pipeline-state, sign-off or release changes.
+
+### 5. Confirmed GitHub repository hygiene findings
+
+GitHub's official repository guidance is used as a **benchmark**, not as an ideal or a universal mandatory checklist.
+
+**Present**
+- README.md, LICENSE, SECURITY.md and CITATION.cff.
+- `.github/CODEOWNERS` exists and covers `*` plus `.github/`.
+- Dependabot configuration exists for GitHub Actions.
+- Protected-workflow checks exist; the main watch workflow grants `contents: read` and pins checkout/setup-python/upload-artifact actions to full commit SHAs.
+
+**Needs attention**
+1. **Stale README passport:** README still displays 343 files / 29 folders / 188 commits / 2026-12-16. The audited tree has 1,013 blobs and 68 tree objects (68 directories in this tree representation). Replace manually maintained counts with a deterministic generator or remove volatile counts. Do not infer commit count from tree entries.
+2. **Missing contributor/community files:** no root `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, issue templates or PR template were found. Add only if the project intends to accept external contributions; keep instructions concise and aligned with AGENTS.md.
+3. **Duplicate CODEOWNERS:** both root `CODEOWNERS` and `.github/CODEOWNERS` exist. GitHub searches `.github/` before root, so the former is the effective file; retain one canonical file after checking branch ownership/review policy.
+4. **Single-owner routing:** current effective CODEOWNERS routes all paths to one account. Consider subsystem ownership only where real maintainers with write access exist; do not invent teams or owners.
+5. **Mutable action tags:** `.github/workflows/production-cycle-212.yml` uses `actions/checkout@v4` and `actions/setup-python@v5`, unlike the SHA-pinned main watch workflow. Pin third-party actions to reviewed full commit SHAs and automate update PRs through Dependabot.
+6. **Binary repository weight:** 17 tracked files exceed 5 MiB. These are existing media masters/stems/animatics, not disposable build junk. Inventory retention, provenance and consumer requirements first; then consider Git LFS or an external content-addressed object store. Do not rewrite Git history or delete release evidence as a cleanup shortcut.
+7. **Workflow boundary clarity:** keep production workflows validation-only while project pause is active. Add/retain a fail-closed guard so scheduled/dispatch jobs cannot render or publish episode deliverables when project status is PAUSED. Current main watch CI is a test/evidence workflow; its SUCCESS must not be interpreted as production authorization.
+8. **Packaging:** no root `pyproject.toml` was identified in the top-level tree. Because the repository explicitly requires stdlib-only execution, do not add packaging dependencies merely for convention. First document supported Python version, canonical test commands and import/CLI entry points; add minimal metadata only if distribution/install use cases require it.
+9. **Ruleset settings:** this pass did not establish the live ruleset/required-review/required-status-check configuration from repository Settings. Mark those settings UNKNOWN until fetched from the authorized rulesets/branch-protection endpoint; do not claim full governance compliance from workflow YAML alone.
+10. **Cycle-212 CI freshness:** the main watch workflow has exact-SHA SUCCESS above. The separate `production-cycle-212.yml` is path-triggered; no exact-HEAD run for that workflow is asserted in this report. Confirm its latest run and whether its registry status contract is current before relying on it as a required gate.
+
+### 6. Bounded progress metrics — denominator explicit
+
+- Recursive tree inventory: **1,081/1,081 entries inspected = 100%**.
+- Workflow inventory: **11/11 workflow files inventoried = 100%**.
+- Python inventory: **211/211 Python files classified; 102/211 match test filename conventions = 48.3%**. This is not test coverage.
+- Selected community files: **4/6 present = 66.7%** (README, LICENSE, SECURITY, CITATION; CONTRIBUTING and CODE_OF_CONDUCT absent). This is a chosen documentation checklist, not a GitHub compliance score.
+- Issue/PR templates: **0 found**.
+- Large media inventory: **17/17 files >5 MiB identified = 100% of that size class**.
+- Full security review, complete dependency/call graph, all 11 workflow behavioral review, all PR dependency graph review, and live branch-protection/ruleset settings: **not completed**.
+- Production authorization: **suspended by the current project freeze**, independent of technical CI status.
+
+Do not publish a single overall “GENESIS completion %”: the engine, product episodes, governance and runtime providers have different denominators and acceptance criteria.
+
+### 7. Prioritized follow-up
+
+**P0 — preserve truth and freeze**
+- Keep all production/release execution blocked while the freeze is active.
+- Ensure all workflow entry points (push, PR, schedule, workflow_dispatch) obey the same pause guard where they could launch production side effects.
+- Correct the stale INIT-GEN-001 PR #242 status through the registry's append-only process.
+
+**P1 — engineering reliability**
+- Inspect distributed leases, fencing, shared-store concurrency, crash recovery and duplicate worker execution with adversarial tests.
+- Integrate the existing real media provider adapters only behind explicit capabilities and non-production fixtures while frozen.
+- Add independent visual/audio quality evaluation; structural ffprobe checks are not artistic QA.
+- Test the complete creative path with fixed inputs: hypothesis set → concept comparison → gates → concept package → approval record → story spine → event graph. Separate human screenplay approval from concept approval.
+- Add negative tests for missing evidence, stale hashes, replay, duplicated approval, conflicting provenance and pause bypass.
+
+**P1 — repository hygiene**
+- Generate README passport data from the Git tree/metadata.
+- Consolidate CODEOWNERS after confirming actual ownership.
+- Pin remaining third-party Actions by SHA.
+- Add CONTRIBUTING / CODE_OF_CONDUCT / templates if external collaboration is intended.
+- Document test discovery, supported Python and reproducible local CI commands.
+
+**P2 — storage and maintainability**
+- Decide LFS/object storage only after classifying the 17 large media files.
+- Map imports, process catalog dependencies and test-to-workflow gates before moving directories or introducing package structure.
+- Preserve stdlib-only runtime and immutable historical evidence unless a measured requirement justifies change.
+
+### 8. Change boundary
+
+This section is an append-only audit record. It does not modify `main`, source modules, production content, episode assets, pipeline gate statuses, human sign-offs, releases, or the freeze. Recommendations are proposals until reviewed and accepted through the repository's normal branch/PR protections.
+
+### 9. External benchmark references
+
+- GitHub repository best practices: https://docs.github.com/en/repositories/creating-and-managing-repositories/best-practices-for-repositories
+- Standardizing pull requests, code owners, protected branches and rulesets: https://docs.github.com/en/pull-requests/reference/managing-and-standardizing-pull-requests
+- CODEOWNERS location and review behavior: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+- Repository contributor guidelines: https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/setting-guidelines-for-repository-contributors
+
+
+### 10. Дополнительная находка cycle-212 registry
+
+Повторная сверка `ALGORITHM_REGISTRY.json`, дерева и `production-cycle-212.yml` выявила конкретный разрыв контракта:
+
+- В дереве существуют `item_070_story_structure.py` и `test_item_070_story_structure.py`.
+- В `ALGORITHM_REGISTRY.json` числовые записи заканчиваются на **69**; отдельной записи `70` нет.
+- Запись 69 указывает `next_item: 70`, однако workflow проверяет полноту только диапазона **1..69**, а затем проверяет, что 69 указывает на 70. Он не проверяет наличие/контракт самого 70 и его теста.
+- Следствие: registry integrity gate может быть зелёным при незарегистрированном consumer GEN-PROD-070. Это подтверждённый пробел полноты реестра, а не утверждение, что модуль 070 не существует.
+
+Рекомендуемое исправление отдельным PR после проверки полного исходного каталога: добавить запись GEN-PROD-070 с точными module/entrypoint/specification/tests/example/evidence_manifest/dependencies/status; расширить workflow так, чтобы проверялось наличие 001..070, связь 069→070 и существование каждого объявленного module/spec/test/example/evidence файла. Статус `IMPLEMENTED_TESTS_PENDING` у 061..069 следует отдельно определить: тестовые файлы существуют и workflow запускает `unittest discover`, но семантика этого статуса не должна угадываться и автоматически заменяться на PASS.
+
+**Scope correction:** это выявлено статической сверкой; workflow `production-cycle-212` на точном SHA `bec4039c83e6db54bf4708cfebc3404a9313abeb` отдельно не наблюдался. Не заявлять, что текущий main прошёл этот registry gate на данном SHA.
+
+
+### 11. Проверка мандата, локального закона и текущего PR · 2026-12-23 20:20+03
+
+**Дополнительно прочитаны обязательные источники до продолжения работы:**
+- аккаунтный `rtynbirf/rtynbirf/INITIATIVES.md`;
+- `rtynbirf/.github/REPOSITORY_LAW.md`;
+- `rtynbirf/.github/AGENT_EXECUTION_PROTOCOL.md`;
+- локальный `AGENTS.md` GENESIS и связанные локальные инструкции хаба/журнала.
+
+**Мандат подтверждён:** INIT-GEN-001 прямо называет `rtynbirf/genesis-v05` основной орбитой и поручает техническое исполнение, интеграцию, тестирование и аудит. Человеческие sign-off, права правообладателя и публикация с канала владельца остаются отдельными человеческими воротами. Роль данного репозитория в локальном AGENTS — Operator Genesis, lattice and fixed-point experiments; это профиль ответственности, а не запрет на ограниченную работу по прямой активной инициативе INIT-GEN-001.
+
+**Требования к работе T2/T3:** протокол аккаунта требует ориентирование по локальным правилам и SSOT, evidence labels, минимальный change, проверку diff и негативных сценариев, REAP, а также постоянный STATE.md для T2/T3/много-сессионной работы. В этой ветке добавляется STATE.md с baseline, доказательствами, UNKNOWN и одним следующим шагом. Это не меняет main.
+
+**Текущий PR #283 (OBSERVED через GitHub API):**
+- state=open, draft=true, mergeable=true;
+- base `main` SHA `bec4039c83e6db54bf4708cfebc3404a9313abeb`;
+- head `c8002ca1b1d8e698b3601a88ba1a01cb04d45104`;
+- compare: ahead_by=2, behind_by=0; изменён только `WORK_REPORT.md` (+139, 0 удалений);
+- PR workflow run **51388574401**, workflow «А ПОЧЕМУ? — agent PR gate»: job `selftest` SUCCESS; шаги unit tests agent PR gate, docs validator и acceptance criteria C1–C6 — SUCCESS; job `agent-pr-gate` SKIPPED, поскольку PR остаётся draft.
+- Следовательно, это не полный PR acceptance PASS: тестовая часть selftest зелёная, основной agent-pr-gate ещё не исполнялся. Не переводить PR в Ready и не сливать его только на основании selftest.
+
+**Новые точечные замечания к предыдущей редакции отчёта:**
+1. INITIATIVES.md всё ещё содержит устаревшее утверждение, что PR #242 открыт/Ready for review. Фактическое состояние PR #242 — MERGED, merge commit `2e929a9461debf585ece0b73f21826cf81145c21`. Это отдельный реестровый drift, который нужно исправить append-only способом в аккаунтном реестре и журнале, не переписывая старые свидетельства.
+2. README паспортный блок показывает 343 файла / 29 папок / 188 коммитов / 2026-12-16. Это наблюдаемая устаревшая витрина; по локальному закону числа должны иметь воспроизводимый источник. Не исправлять её ручной подстановкой 1,013/68: определить источник счётчиков, способ генерации и границу между Git blobs/tree и реальными файлами/каталогами, затем обновить штатным механизмом.
+3. `.github/workflows/production-cycle-212.yml` содержит tag references checkout@v4 и setup-python@v5 и integrity-check 001..069. Однако локальный AGENTS содержит дополнительные ограничения на изменения `.github/**`; текущая работа их не меняет. Исправление workflow — отдельное согласованное действие владельца/уполномоченного исполнителя, с SHA pinning и расширением проверок до 070.
+4. Рекомендация о CONTRIBUTING/CODE_OF_CONDUCT/шаблонах остаётся условной: добавлять только если проект реально принимает внешние вклады и после проверки account-level default community files. Отсутствие локального файла само по себе не означает отсутствие наследуемого community guidance.
+5. Наличие `SECURITY.md`, `CITATION.cff`, LICENSE и CODEOWNERS — не доказательство, что настройки секрет-сканирования, Dependabot alerts, push protection, code scanning и branch rulesets включены. Эти live settings остаются UNKNOWN до чтения соответствующих GitHub settings API.
+
+**Неизменные границы:** не изменять `engine_v0_2.py`, Witness/fail-closed assertions, append-only execution history, production assets/content, pipeline gate statuses, human sign-offs или release authorization; не ослаблять tests; не изменять `.github/**` в рамках этой волны. Текущая правка — только документация/передача состояния в отдельной ветке.
+
+
+### 12. Повторная проверка после добавления STATE.md
+
+- Новый PR head: `4319c53e940655091bd851b571431a3295e1d7b9`.
+- Compare с main: ahead_by=4, behind_by=0; changed files ровно `WORK_REPORT.md` и `STATE.md`.
+- PR workflow run **51393281087** завершён SUCCESS. Job `selftest` и все его шаги SUCCESS (unit tests agent PR gate, docs validator, acceptance criteria C1–C6). Job `agent-pr-gate` SKIPPED, потому что PR остаётся draft.
+- Итог проверки: документационный selftest PASS на указанном head; полный agent-pr-gate и независимое review — UNKNOWN/NOT RUN. PR #283 оставлен draft и не слит.
+
+### 13. Повторный аудит GitHub hygiene и production-cycle contract · 2026-12-23 20:25+03
+
+Проверка выполнена непосредственно по GitHub API и содержимому main SHA bec4039c83e6db54bf4708cfebc3404a9313abeb. Это статическая проверка; локальный запуск тестов из GitHub API не выполнялся.
+
+**Подтверждённая структура:**
+- Recursive Git tree: 1,081 entries, truncated=false.
+- 11 workflow files.
+- README.md, LICENSE, SECURITY.md, root CODEOWNERS и .github/CODEOWNERS присутствуют.
+- CONTRIBUTING.md и CODE_OF_CONDUCT.md отсутствуют в корне. Это замечание к discoverability, но добавление условно — сначала определить, принимает ли проект внешние вклады и нет ли account/org community defaults.
+- 17 tracked blobs имеют размер >5 MiB (аудио/видео). Это не автоматический дефект GitHub: проверить историю роста, clone/checkout cost, необходимость версионирования исходников и готовых media assets; при подтверждённой нагрузке вынести тяжёлые бинарные исходники/версии в Git LFS или внешнее artifact storage, оставив в Git manifests, hashes и ссылки. Не переносить без проверки production freeze.
+- .gitattributes и pyproject.toml отсутствуют. Отсутствие pyproject не является багом для stdlib/multi-script layout; рекомендуется добавить только если проекту нужен единый packaging/lint/type/test toolchain. Проверить наличие других lockfiles/requirements отдельно.
+
+**GitHub rulesets (прочитаны live):**
+- Активный ruleset main-protection: PR required, минимум 1 approval, dismiss stale approvals, resolution of review threads, required status context agent-pr-gate, strict checks, запрет deletion/non-fast-forward.
+- require_code_owner_review=false, несмотря на существующие CODEOWNERS. Рекомендация: включить owner approval для критических областей (engine, Witness, production pipeline, workflow, security policy) либо задокументировать сознательное исключение.
+- У ruleset есть bypass actor типа RepositoryRole с bypass_mode=always; оценить необходимость и сузить до минимального break-glass круга, с журналированием причин.
+- Второй активный ruleset запрещает deletion/force-push для default branch; tag ruleset защищает v*.
+- Прямое чтение classic branch-protection endpoint вернуло HTTP 403 (integration lacks permission). Не интерпретировать это как отсутствие защиты: rulesets доступны и прочитаны.
+
+**Workflow review (11 файлов, статический):**
+- 5 AAPS/domain workflows и apo-chemu production validation имеют path filters. Они выглядят как специализированные domain gates, а не глобальный always-on gate; сохранять их узкую область допустимо, если общий PR gate всегда проверяет инварианты независимо от путей.
+- apo-chemu-agent-pr-gate.yml запускает selftest job на PR без path filters; второй agent-pr-gate job условно запускается только для веток agent/* и review/*. Ruleset требует именно контекст agent-pr-gate. Нужно проверить поведение required check для обычных PR и draft PR: не допустить ложного зелёного статуса из-за SKIPPED и не заблокировать легитимные human PR. Рекомендуется единый always-run required job, который агрегирует selftest + conditional agent review, с явными результатами PASS/NOT_APPLICABLE/FAIL; required context должен быть always-run.
+- production-cycle-212.yml использует mutable major tags actions/checkout@v4 и actions/setup-python@v5; в отличие от ряда других workflows, шаги не закреплены на полные commit SHA. Также workflow не задаёт явный top-level permissions. Рекомендация: после разрешения локального ограничения на .github/** закрепить actions на проверенные full SHA с комментариями версий и задать минимальный contents: read.
+- Остальные просмотренные workflow используют read-only permissions, кроме pentad.yml (contents: write) для append-only журнала на main. Это привилегия повышенного риска: проверить, что job-level scope минимален, токен не доступен недоверенным PR, и write-step выполняется только на защищённом main. Сейчас workflow имеет условие github.ref == refs/heads/main; сохранять и тестировать его.
+- Все 11 workflow просмотрены по заголовкам, trigger filters, permissions и action references; это не полный семантический security review каждого shell/script step.
+
+**Production-cycle 212: уточнение GEN-PROD-070:**
+- На main файл item_070_story_structure.py существует; test_item_070_story_structure.py также существует.
+- ALGORITHM_REGISTRY.json не содержит числовую запись 070; запись 069 ссылается на GEN-PROD-070 как следующий consumer.
+- Workflow проверяет диапазон 001–069, указатель 069→070 и наличие метаданных 061–069, но не требует записи 070 и её файлов. Это подтверждённый разрыв между фактическим кодом и coverage contract, а не доказательство неработоспособности самого модуля 070.
+- Рекомендуемое исправление: зарегистрировать 070 со статусом, который соответствует реальным evidence/test state; расширить integrity check на 070; проверить импорт/путь запуска unittest и negative tests. Не объявлять item DONE до независимого выполнения тестов и подтверждения evidence manifest.
+- Не внесено: изменения .github/**, registry, production assets, gate statuses или sign-offs. Требуется отдельное разрешённое изменение после снятия/уточнения локального ограничения.
+
+**Документационные исправления/улучшения:**
+- README и SECURITY существуют; LICENSE присутствует.
+- CODEOWNERS дублируется в root и .github/; GitHub использует приоритетный .github/CODEOWNERS. Сверить, чтобы два файла не расходились и владельцы имели write access.
+- README содержит паспортные счётчики, которые прежний отчёт определил как устаревшие. Не подменять вручную: генерировать из воспроизводимого скрипта с явно определённой семантикой Git tree blobs/trees.
+- Добавить/обновить CONTRIBUTING и Code of Conduct только при подтверждённой модели внешних контрибьюторов; добавить issue/PR templates, если проект принимает такие обращения.
+- Проверить CITATION.cff, Dependabot, secret scanning/push protection, code scanning, artifact retention, release signing и private vulnerability reporting через соответствующие доступные settings endpoints. Пока эти настройки не прочитаны — UNKNOWN.
+
+**Статус доказательств:**
+- OBSERVED: tree inventory, file presence/content, 11 workflow definitions, active rulesets, PR #283 open/draft, PR #242 merged, PR #40 and H-PE11-PHOENIX #23 open/draft, recorded workflow-run metadata.
+- STATIC FINDING: missing registry record 070; action pinning/permissions gap in production-cycle-212; ruleset lacks required code-owner approval; 17 tracked media blobs >5 MiB.
+- UNKNOWN: actual test execution for item 070 on current main; all security settings; full branch protection (403); full workflow threat model; live provider-backed creative/media chain.
+- No overall project completion percentage is asserted. Component percentages require an explicit denominator and repeatable acceptance suite.
+
+
+## 14. Full-cycle coverage, live PR portfolio and product-control findings · 2026-12-23 20:28+03
+
+### Full production cycle — authoritative registry snapshot
+Source: `GENESIS/production/full-cycle-1585/full_cycle_registry_1585.json`, blob SHA `371f18fcd198a5d805d5625e9251b0eef9f35db7`.
+- Registry declares 1,585 source items and 71 production stages plus 25 cross-cutting systems.
+- Actual `item_registry` contains 1,585 entries; all 1,585 currently have status `NOT_STARTED`; ACCEPTED=0, TESTED=0, IMPLEMENTED=0, SPECIFIED=0.
+- Therefore, by the registry's own completion contract (only ACCEPTED counts as done), the full 1,585-item production cycle is 0% accepted / 100% not yet accepted. This is a registry status, not a claim that no code exists: TODO.md and live PRs show implemented subsystems outside or ahead of this master registry. Reconcile implementation evidence into the registry; do not bulk-mark items complete.
+- The registry has 72 distinct stage labels because 71 numbered stages are joined by the cross-cutting bucket; its declared stage_count=71 applies to the sequential production stages. Keep cross-cutting systems separately reported.
+
+### Current implementation portfolio (PR state observed live)
+- PR #283 audit report: OPEN, DRAFT, 2 files, 284 additions, mergeable; latest observed head `aa2d2321cddc0cedb9f4c70a674a4fd8632ffc07`. Workflow run `51394257534`: selftest SUCCESS; separate `agent-pr-gate` job SKIPPED. Do not equate this with a fully passed required gate.
+- PR #282 Intent Envelope v1: OPEN, non-draft, 3 files, +936, mergeable.
+- PR #268 adaptive recovery / fail-closed VERIFY: OPEN, non-draft, 8 files, +749/-34, mergeable.
+- PR #254 fixture media + independent QC: OPEN, non-draft, 14 files, +1,334/-9, currently reported mergeable=false.
+- PR #246 deterministic production DAG dispatcher: OPEN, non-draft, 4 files, +380, mergeable.
+- These PRs represent substantial implementation work but remain unmerged. They must be assessed as separate evidence-bearing increments; no PR existence counts as accepted production capability.
+- Issue #179 requests independent verification of all 1,585 IDs and 71 stages. Issue #160 separately tracks independent verification of the initial 212-item tranche. Both remain OPEN. WP01–WP17 work packages and master integration #178 remain OPEN.
+
+### Confirmed or strongly evidenced product risks
+1. **Artifact lineage collision / stale derivation acceptance (R0):** open issues #276 and #278 describe a concrete identity gap: content identity is currently reused where derivation identity is needed; identical bytes from different producers/parents can collapse into one artifact record, and downstream invalidation may miss a changed derivation if it compares only content IDs. Priority P0/R0. Preserve legacy content IDs; add immutable derivation IDs, atomically capture input revision pairs, and test idempotent same-derivation vs same-bytes/different-derivation.
+2. **Pentad feature-branch contamination:** open issue #60 documents that pentad's write workflow can append shared journal/state to feature branches and push branch commits after checks, invalidating exact-HEAD CI evidence. Decide whether journal is main-only SSOT or branch-local lineage; constrain writes and ensure checks bind to the final exact HEAD. Do not rewrite append-only history.
+3. **Conflicting production gate authority:** open issue #57 records two competing v1.1 TZ documents with different G0/G1 meanings. Establish one canonical document in append-only DECISIONS_LOG, align README/pipeline/validator, add pointer and semantic regression tests. Do not change gate states as part of this fix.
+4. **Child-safety contradiction:** open issue #61 reports a safety card allowing a “short look” at the sunset disk while elsewhere forbidding direct solar viewing. Remove the allowance consistently and require specialist review; no release/sign-off until verified.
+5. **Audio acceptance evidence mismatch:** open issue #62 reports G6 documentation citing pre-limiter input values as final output measurements. Measure the exact final master after limiting, persist integrated LUFS/true peak/LRA/sample rate/channels and bind report to master SHA; require sound-director sign-off.
+6. **Creative system limitations:** TODO/KNOWN_ISSUES state that Creative Discovery v0.10 and NAR-022 exist, but fully independent Witness semantics, universal self-invention/compilation of new executable operations, and a theorem-level Banach guarantee are not complete. Treat those as explicit boundaries, not bugs hidden by marketing language.
+
+### Production pause and authority boundary
+The live `GENESIS/production/apo-chemu/PRODUCTION_PIPELINE.json` declares project-wide `PAUSED` and release authorization `SUSPENDED`. This is a hard boundary: no production/release execution or status/sign-off mutation. Fixture-only engineering, static audit, documentation and tests are permitted where they do not touch protected production outputs.
+
+### Repository hygiene correction
+- README passport reports 343 files / 29 folders / 188 commits / updated 2026-12-16. The current recursive Git tree inventory previously observed 1,081 entries (mixed blobs and trees); this is not directly comparable to “files”, but the passport date is stale and the counts require a deterministic generator with explicit blob/tree semantics.
+- Root README documents many manual test commands and feature claims. Convert them into one canonical test matrix that maps capability → test command → latest exact-SHA workflow evidence → known boundary.
+- AGENTS.md is a strong local contract and explicitly protects `engine_v0_2.py`, Witness semantics, append-only journal and stdlib-only runtime. These are repository-specific constraints and must be preserved during cleanup.
+- The full-cycle contract says each item requires purpose, trigger, applicability, priority, owner/reviewer, typed inputs, dependencies, algorithm, adapters, idempotency, outputs/lineage, QC, failure/recovery, human approval and evidence. Statuses are NOT_STARTED/SPECIFIED/IMPLEMENTED/TESTED/ACCEPTED/HUMAN_APPROVAL_REQUIRED/BLOCKED_WITH_EVIDENCE/NOT_APPLICABLE_WITH_REASON; only ACCEPTED is complete. This is the denominator to use for future progress.
+- `CONTRIBUTING.md` and `CODE_OF_CONDUCT.md` are absent. Decide the external-contribution policy first; add them if outside contributions are accepted, with an enforceable conduct process rather than boilerplate.
+
+### CI evidence
+- Main commit `bec4039c83e6db54bf4708cfebc3404a9313abeb`: `genesis-v05-watch` run `51388445997` SUCCESS.
+- Same main SHA: `pentad` run `51370414455` SUCCESS; separate `genesis-v05-watch` run `51370414377` SUCCESS.
+- PR #283 head: selftest SUCCESS, agent-pr-gate SKIPPED (run `51394257534`). Treat the latter as not yet a demonstrated pass of the required check.
+- No local test execution was performed by this API audit. The successful Actions runs are commit-specific evidence only.
+
+### Progress measurement policy
+Use two independent dashboards:
+A. **Full-cycle production coverage:** denominator = 1,585 registry items; numerator = ACCEPTED only. Current snapshot: 0/1,585 = 0% accepted.
+B. **Engineering capability coverage:** denominator = explicitly enumerated capability contracts (runtime, DAG, intent envelope, creative discovery, story structure, media adapters, independent QC, release, distributed execution, security, etc.); numerator = capabilities with implementation + positive/negative tests + exact-SHA CI + independent acceptance. Do not calculate B until the capability inventory and evidence links are reconciled. A single overall GENESIS percentage is therefore UNKNOWN, not 0%.
