@@ -19,7 +19,10 @@ stdlib only.
 from __future__ import annotations
 
 import json
+import os
+import subprocess
 import sys
+from dataclasses import asdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
@@ -97,8 +100,26 @@ def main(out: str = "operator_genesis_run.json") -> dict:
     novelty = w.verify_novelty(claim, child_rules, parents, [init])
     ledger = w.verify_compiler(c)
 
+    try:
+        run_commit = os.environ.get("GITHUB_SHA") or subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], cwd=Path(__file__).parent, text=True
+        ).strip()
+    except (OSError, subprocess.CalledProcessError):
+        run_commit = "UNKNOWN"
+
     result = {
         "schema": "GENESIS-OPERATOR-GENESIS-0.5",
+        "producer_id": "run_operator_genesis.py",
+        "commit": run_commit,
+        "operator_versions": [asdict(version) for version in c.versions],
+        "event_ledger": [asdict(event) for event in c.events],
+        "control_cases": [init],
+        "child_rules": [asdict(rule) for rule in child_rules],
+        "parent_rules": [[asdict(rule) for rule in parent] for parent in parents],
+        "emergence_claim": claim,
+        "final_state": c.state,
+        "final_state_sha256": digest(c.state),
+        "final_operator_hash": c.operator.operator_hash,
         "input": {"findings_schema": findings.get("schema"), "repos": findings["history"]["repos"],
                   "total_commits": findings["history"]["total_commits"],
                   "core_size": findings["core"]["size"], "bridges": len(findings["bridges"]),
