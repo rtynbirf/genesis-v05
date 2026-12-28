@@ -336,3 +336,18 @@ PR #291 remains OPEN / unmerged pending independent review. This is CI verificat
 - Exact-HEAD verification: `genesis-v05-watch` push run `52268109978` SUCCESS; pull_request run `52268121372` SUCCESS; agent PR gate `52268121423` SUCCESS. The push and PR watcher runs completed the full workflow.
 - This is test/CI verification only. PR #291 remains OPEN and unmerged, with no independent review. Recovery remains fail-closed: unauthenticated NOT_EXECUTED declarations do not authorize redispatch. Production PAUSE and all G0–G7 / release authorization fields remain unchanged.
 - Outstanding merge blockers remain: trusted witness identity integration, stale/diverged PR base reconciliation, protected-path governance changes in this runtime PR, the false-green unmanaged-branch gate path (governance route), and overlap with PR #295. No merge or approval is claimed.
+
+
+## 2026-12-28 · P0 correction — unsigned witness cannot authorize recovery
+
+- **Новый результат self-audit:** найден более высокий приоритет, чем temporal freshness: producer label и незаключённый digest не аутентифицируют автора свидетельства. Нельзя разрешать повторное исполнение на основании самодекларации.
+- **Fail-closed correction в Intent Envelope:** структурно и временно корректное, но неаутентифицированное NOT_EXECUTED declaration теперь оставляет UNKNOWN в BLOCK_REDISPATCH; идентификатор возвращается как unverified_evidence_id. Декларация не записывается как verified evidence и не создаёт UNKNOWN_MARKED.
+- **Backwards compatibility:** dispatch_durable теперь блокирует retry для legacy UNKNOWN, чтобы старый журнал с неподтверждённым UNKNOWN_MARKED не обходил новую границу.
+- **Временная целостность:** проверка наблюдения после DISPATCH_INTENT/lease expiry; запрет future-dated evidence; STARTED не предшествует dispatch; lease deadline не предшествует STARTED; recovery journal timestamp использует оцениваемое время.
+- **Новые отрицательные испытания:** pre-dispatch, pre-lease-expiry, future-dated, forged STARTED chronology, legacy unsigned UNKNOWN, unsigned declaration cannot reach runtime, dispatch remains deduplicated. Cross-version integration теперь проверяет fail-closed границу вместо ручного исполнения при неподтверждённом свидетеле.
+- **Коммиты после предыдущей записи:** `7bd0772`, `996589a`, `1080ccb`, `27e1951`, `bce6fd9`, а также синхронные исправления ветки `b023cd9` и `2600033`.
+- **Подтверждённый кодовый HEAD:** `2600033956c2fef8ae6e0d944ab906b95e45fbc4`; full `genesis-v05-watch` pull_request run `52268121372` — SUCCESS, включая Intent Envelope v1, cross-version recovery/VERIFY, distributed runtime, Witness и real FFmpeg One Run. Это подтверждает тестовый контур, не подлинность свидетеля.
+- **Agent PR gate:** run `52268121423` технически SUCCESS, но его лог прямо сообщает: ветка `agent/genesis-r0-intent-spine-v11` не распознаётся как управляемая и политикой не управляется. Поэтому этот зелёный статус не является свидетельством enforcement.
+- **PR #291:** OPEN, не слит; независимого review нет. Защищённые пути `.github/**` и `AGENTS.md` остаются в diff; base stale/diverged; есть overlap с PR #295. Не merge-ready.
+- **Производство:** PROJECT-WIDE PAUSE остаётся ACTIVE; продуктовые ворота, сценарии и медиаматериалы не изменялись.
+- **Открытый P0:** доверенная идентификация/подпись свидетеля не интегрирована. Не создавать второй trust store; сначала найти и проверить канонический механизм, затем интегрировать. До этого UNKNOWN не открывать.
