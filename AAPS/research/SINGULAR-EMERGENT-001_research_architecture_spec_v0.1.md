@@ -180,7 +180,7 @@ A change may be rejected, deferred, or split into domain-specific variants. A ch
 
 The framework must preserve its prior specification, test results, and rejected alternatives. It must not rewrite the historical record to make the new architecture appear inevitable.
 
-## 5. Core conceptual distinctions
+## 4. Core conceptual distinctions
 
 Every research record must preserve the distinctions below where they are relevant. They are not mandatory ontological boxes into which every subject must fit.
 
@@ -200,7 +200,7 @@ Every research record must preserve the distinctions below where they are releva
 
 A single document may contain several kinds. The system should mark passages or records rather than force an entire document into one category.
 
-## 6. Research object model
+## 5. Research object model
 
 The minimum logical model contains the following linked record types:
 
@@ -219,7 +219,7 @@ The minimum logical model contains the following linked record types:
 
 Records are connected by explicit typed relations such as supports, contradicts, derives-from, transforms, contextualizes, depends-on, tests, supersedes, and is-limited-by. A link does not imply endorsement.
 
-## 7. Inquiry protocol — networked, not a rigid linear pipeline
+## 6. Inquiry protocol — networked, not a rigid linear pipeline
 
 The work is iterative. Steps may be revisited, run in parallel, or omitted with a recorded reason. The protocol is a control structure for inquiry, not a claim that reality unfolds in this order.
 
@@ -324,7 +324,7 @@ Not every domain permits every test. Mark inapplicable tests with reasons; do no
 - Propose a method change only with a rationale, test plan, compatibility assessment, and rollback path.
 - Preserve the prior method and results so the comparison remains reproducible.
 
-## 8. Method comparison and integration protocol
+## 7. Method comparison and integration protocol
 
 A method is not integrated because it is old, famous, novel, mathematically elegant, or compatible with the preferred vocabulary.
 
@@ -351,7 +351,7 @@ Possible dispositions: **REUSE**, **ADAPT**, **COMBINE_WITH_BOUNDARIES**, **KEEP
 
 Combining methods requires an explicit compatibility argument. Where assumptions conflict, preserve parallel models or define a higher-level comparison; do not erase the conflict by renaming terms.
 
-## 9. Evidence, uncertainty, and conflict policy
+## 8. Evidence, uncertainty, and conflict policy
 
 ### Evidence labels
 
@@ -384,7 +384,7 @@ These labels do not form a universal ladder. A historical interpretation and a l
 
 Use qualitative explanations or calibrated numerical uncertainty as appropriate to the domain. Do not invent precise probabilities when the evidence cannot support them. Report missing data, selection effects, measurement error, and model uncertainty separately when possible.
 
-## 10. Architecture and integration boundaries
+## 9. Architecture and integration boundaries
 
 SINGULAR EMERGENT is a protocol and set of interoperable research artifacts. It should be implemented as orchestration over existing owners, not as a parallel stack.
 
@@ -402,7 +402,7 @@ All integrations must declare: owner, version, interface, data classification, p
 
 A research conclusion cannot itself authorize a production change. Human approval and existing production gates remain in force.
 
-## 11. Required outputs
+## 10. Required outputs
 
 Every completed inquiry produces, at minimum:
 
@@ -421,7 +421,7 @@ Every completed inquiry produces, at minimum:
 
 For a small inquiry, outputs may be sections of one file. The contract is about traceability, not document proliferation.
 
-## 12. Acceptance criteria
+## 11. Acceptance criteria
 
 A SINGULAR EMERGENT inquiry is **PROCESS-COMPLETE** only when:
 
@@ -439,7 +439,7 @@ A SINGULAR EMERGENT inquiry is **PROCESS-COMPLETE** only when:
 
 This status does **not** mean the conclusion is true. Conclusion quality is assessed separately by domain-appropriate evidence.
 
-## 13. Failure conditions and stop rules
+## 12. Failure conditions and stop rules
 
 Stop or narrow the inquiry when:
 - the question is underspecified and the missing detail changes the answer materially;
@@ -454,7 +454,7 @@ Stop or narrow the inquiry when:
 
 A stop is a valid result. Report what is missing and the smallest next test that would reduce uncertainty.
 
-## 14. Initial validation programme
+## 13. Initial validation programme
 
 The specification itself must be tested before it is treated as an effective research method.
 
@@ -468,7 +468,7 @@ Use two independently identified sources that disagree about one scoped claim. R
 Select a bounded GENESIS production outcome. Freeze the initial explanation and predictions, introduce a controlled context change, and compare the original explanation with at least one alternative. Success: the method detects where the original explanation ceases to fit or explicitly reports that the test is inconclusive.
 
 ### Experiment D — Emergence classification
-Use a system with a known interaction pattern and a simpler additive baseline. Apply the criteria in §8. Include a negative control where a surprising aggregate pattern is fully explained by component-level factors. Success: the method distinguishes candidate emergence from mere complexity or ignorance.
+Use a system with a known interaction pattern and a simpler additive baseline. Apply the criteria in §6, P8. Include a negative control where a surprising aggregate pattern is fully explained by component-level factors. Success: the method distinguishes candidate emergence from mere complexity or ignorance.
 
 ### Experiment E — Method value
 Compare a workflow using this specification with a baseline workflow on the same bounded inquiry. Predeclare measures such as missed contradictions, provenance completeness, time/cost, reproducibility, and decision quality. Success requires improvement on predeclared measures without unacceptable cost or loss of domain validity. If it does not outperform the baseline, simplify or reject the added steps.
@@ -484,7 +484,7 @@ For a bounded subject, build (a) a decomposed specialist account, (b) an integra
 ### Experiment H — Architecture change rehearsal
 Take one real, low-risk proposed change to the SE specification. Execute the defect, impact, counter-model, sandbox comparison, decision, migration, and rollback records without changing production. Success: another reviewer can reconstruct why the change was accepted, rejected, or deferred and identify who authorized it.
 
-## 15. Governance and versioning
+## 14. Governance and versioning
 
 - v0.1 is a research proposal, not an approved architectural law.
 - Domain owners retain authority over their methods, artifacts, and acceptance criteria.
@@ -494,7 +494,7 @@ Take one real, low-risk proposed change to the SE specification. Execute the def
 - Research agents may discover, compare, draft, test, and recommend. They do not self-grant permissions or approve consequential production changes.
 - A human may reject the specification or any recommendation without losing the underlying evidence.
 
-## 16. Immediate implementation sequence
+## 15. Immediate implementation sequence
 
 1. **Audit current mechanisms and branch state** in SINGULYAR, GENESIS-V05, COMMONS, and AAPS. Separate main/default branch from active development branches; pin every source revision used.
 2. **Map existing contracts** for source provenance, evidence, events, review decisions, capability declarations, and versioning. Reuse before extending.
@@ -504,7 +504,7 @@ Take one real, low-risk proposed change to the SE specification. Execute the def
 6. **Publish an evidence-labelled report** with exact source revisions, tests, failures, and limitations.
 7. **Submit an ADR proposal** only if experiments show that a persistent shared mechanism is necessary. Otherwise keep SINGULAR EMERGENT as a research protocol and integrate only its artifacts.
 
-## 17. Open questions — intentionally unresolved
+## 16. Open questions — intentionally unresolved
 
 - Which parts of the protocol should be common across all domains, and which must remain domain-owned?
 - How should qualitative confidence be represented without false numerical precision?
