@@ -47,7 +47,6 @@ class SingulyarIntentAdapterTests(unittest.TestCase):
             decided_at="2026-12-18T12:00:00+03:00",
             evidence_refs=["review://director-01/decision-001"],
         )
-        self.assertEqual(r["review"]["status"], "APPROVED")
         self.assertEqual(r["review"]["approval_evidence"], [])
         self.assertEqual(r["review"]["status"], "UNAUTHENTICATED_DECLARATION")
         self.assertFalse(r["review"]["reviewer_identity_authenticated"])
