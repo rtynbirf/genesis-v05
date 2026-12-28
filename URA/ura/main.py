@@ -189,10 +189,9 @@ async def create_node(item: NodeIn):
             raise HTTPException(409, "Node already exists")
         row = NodeRow(id=node_id, kind=item.kind, value=item.value, origin=item.origin)
         session.add(row)
-        await record(session, "node.created", node_id, item.model_dump())
+        event = await record(session, "node.created", node_id, item.model_dump())
         await session.commit()
-        await publish({"id": uid("evt-pub"), "event": "node.created", "subject_id": node_id,
-                       "data": item.model_dump(), "timestamp": utcnow().isoformat()})
+        await publish(event)
         return {"id": node_id, "kind": item.kind, "value": item.value, "origin": item.origin}
 
 
@@ -204,8 +203,9 @@ async def create_relation(item: RelationIn):
         rid = uid("rel")
         row = RelationRow(id=rid, **item.model_dump())
         session.add(row)
-        await record(session, "relation.created", rid, item.model_dump())
+        event = await record(session, "relation.created", rid, item.model_dump())
         await session.commit()
+        await publish(event)
         return {"id": rid, **item.model_dump()}
 
 
@@ -283,11 +283,9 @@ async def ingest(item: IngestIn):
     async with Session() as session:
         session.add(NodeRow(id=node_id, kind=item.kind,
                             value={"text": text, "sha256": digest}, origin=origin))
-        await record(session, "web.ingested", node_id, {"origin": origin, "context": item.context})
+        event = await record(session, "web.ingested", node_id, {"origin": origin, "context": item.context})
         await session.commit()
-    await publish({"id": uid("evt-pub"), "event": "web.ingested", "subject_id": node_id,
-                   "data": {"origin": origin, "context": item.context},
-                   "timestamp": utcnow().isoformat()})
+    await publish(event)
     return {"node_id": node_id, "origin": origin, "characters": len(text)}
 
 
@@ -316,10 +314,9 @@ async def register_activation(item: ActivationIn):
             row = ActivationRow(id=aid, process=item.process, state=item.state, payload=item.payload)
             session.add(row)
             event_name = "activation.registered"
-        await record(session, event_name, aid, item.model_dump())
+        event = await record(session, event_name, aid, item.model_dump())
         await session.commit()
-        await publish({"id": uid("evt-pub"), "event": event_name, "subject_id": aid,
-                       "data": item.model_dump(), "timestamp": utcnow().isoformat()})
+        await publish(event)
         return {"id": aid, "process": item.process, "state": item.state, "payload": item.payload}
 
 
@@ -383,10 +380,9 @@ async def record_causal_test(item: CausalTestIn):
         }
         relation.evidence = [*relation.evidence, {"causal_test": result}]
         relation.causal_status = "supported" if item.outcome == "effect_observed" else item.outcome
-        await record(session, "causality.tested", item.relation_id, result)
+        event = await record(session, "causality.tested", item.relation_id, result)
         await session.commit()
-    await publish({"id": uid("evt-pub"), "event": "causality.tested", "subject_id": item.relation_id,
-                   "data": result, "timestamp": utcnow().isoformat()})
+    await publish(event)
     return result
 
 
