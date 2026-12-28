@@ -219,3 +219,22 @@ INV_LEDGER.jsonl, .github/dependabot.yml (github-actions only — stdlib-only),
 - Для PR #306 кодовый HEAD `9c70a16066e2877d180756b15b45b6bd2826856b`: full `genesis-v05-watch` PR run `52271233808` и push run `52271240732` SUCCESS; selftest и agent PR gate run `52271240677` SUCCESS. Предыдущий прогон на `5fdf6ccef34e2f23aeda7a78a3716be574bc31e2` выявил только пропущенный import `tempfile`; исправление включено до успешного HEAD.
 - PR #291 остаётся OPEN / NOT MERGE-READY: 161 commits ahead, 23 behind на проверенном состоянии; затрагивает `.github/CODEOWNERS`, `.github/workflows/genesis-v05-watch.yml`, `AGENTS.md` и несколько runtime-модулей. Остаются fail-open gate evidence, неподтверждённая recovery identity/trust boundary, protected-path governance и отсутствие независимой проверки. Ни автоматический merge, ни ослабление gate не выполнялись.
 - Производственная пауза и G0–G7 не изменялись. Не создавались episode assets, не выполнялась публикация или release. Синтетические тесты не являются источниковой аутентификацией или человеческой семантической приёмкой.
+
+
+## Волна 2026-12-25 · WP-002 Independent Witness implementation
+
+- `run_operator_genesis.py` теперь экспортирует commit, operator-version chain, serialized event ledger, control cases, parent/child rules, emergence claim и финальное состояние с digest — без изменения поведения producer runtime.
+- Добавлен отдельный stdlib-only `independent_witness_v01.py`: собственная canonical JSON/SHA-256 реализация, проверка event chain, operator lineage, независимый replay правил, emergence claim и final-state binding. Модуль не импортирует `engine_v0_2`, `meta_operator`, `witness_v05` или producer runner.
+- Добавлены adversarial tests на подмену payload, sequence gap, previous hash, operator hash, lineage, forged emergence, final-state digest и identity separation.
+- Добавлен отдельный workflow `.github/workflows/independent-witness.yml`: producer run → независимая проверка → witness manifest с SHA-256 обоих артефактов → upload artifact.
+- Статус на момент записи: exact-HEAD CI PENDING; независимая приёмка и promotion capability не заявляются до успешного workflow на точном SHA.
+
+
+## 2026-12-26 · WP-002 independent witness — state-transition continuity hardening
+
+- Повторный аудит PR #298 выявил неполную проверку event ledger: хеш-ссылки событий проверялись, но не проверялась непрерывность состояния между соседними событиями.
+- В `independent_witness_v01.py` добавлена fail-closed проверка: для каждого события после первого `before_hash` обязан совпадать с `after_hash` предыдущего события.
+- Добавлена adversarial-регрессия: изменение `before_hash` при корректном пересчёте `event_hash` должно приводить к INVALID.
+- Код и тест внесены в ветку PR #298: verifier commit `9a8571ec11850c4074d3f73edf8cbf5f9e7d8a2a`; test commit `97d047c9d95ca2c4bda12647465ba7f2b602657b`.
+- На последнем наблюдении exact-HEAD push runs `51853871187` (independent-witness) и `51853871207` (genesis-v05-watch) были QUEUED; PASS не заявляется. Требуется повторная проверка результатов на финальном SHA после этого append.
+- PR #298 остаётся OPEN/unmerged; независимое принятие capability и production authorization не заявляются. Производственная пауза не менялась.
