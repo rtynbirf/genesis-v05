@@ -1,5 +1,8 @@
 # SINGULAR EMERGENT — Research Architecture Specification v0.2
 
+> **Version note:** This legacy path was retained for continuity. The canonical successor is [SINGULAR-EMERGENT-001 v0.3](SINGULAR-EMERGENT-001_research_architecture_spec_v0.3.md). The historical v0.2 content and its commit remain in Git history.
+
+
 **ID:** SE-001  
 **Status:** PROPOSED, SELF-AUDITING RESEARCH SPECIFICATION v0.2 — not an approved ontology, production runtime, or new AAPS subsystem  
 **Workspace:** `rtynbirf/genesis-v05/AAPS/research/`  
