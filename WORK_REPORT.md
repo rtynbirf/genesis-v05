@@ -314,3 +314,15 @@ Added regression coverage for forged SUCCESS/STARTED, duplicate DISPATCH_INTENT,
 Validation iteration: initial run `51748065046` exposed an overly strict empty-executor check (15 errors / 4 failures); after correcting the contract check, run `51748235437` exposed two write-boundary gaps (2 failures). Both findings were fixed; no tests were removed or weakened. Final exact code/test HEAD `400d39e9af97912027aa91f48445f3b18613bb90`: `genesis-v05-watch` run `51748397931` SUCCESS, all 47 steps; `agent-pr-gate` run `51748408802` SUCCESS. Real ffmpeg one-run, production video runtime, Intent Envelope, cross-version VERIFY, distributed runtime, Creative Discovery and Witness all passed in that run.
 
 PR #291 remains OPEN / unmerged pending independent review. This is CI verification, not acceptance or production release authorization. No production assets, G0–G7, human sign-offs, release authorization or production pause state changed.
+
+
+## 2026-12-28 · Intent Envelope recovery evidence temporal binding
+
+- **Орбита:** INIT-GEN-001, только исполнительный слой; производственный контент «А ПОЧЕМУ?» не изменялся.
+- **Найденный дефект:** recovery принимал криптографически целое NOT_EXECUTED-свидетельство без проверки, что наблюдение сделано после соответствующей границы неопределённости. Старое наблюдение до dispatch или до истечения lease могло формально разрешить повторное исполнение.
+- **Исправление в PR #291:** evidence check time теперь должен находиться в интервале от durable DISPATCH_INTENT (если STARTED не было) либо от lease expiry (если STARTED было) до времени recovery; запись свидетельства не может быть датирована раньше самого наблюдения. Временная последовательность STARTED/dispatch/lease проверяется fail-closed. Время recovery-журнала привязано к оцениваемому времени, включая детерминированные испытания.
+- **Регрессии:** добавлены отрицательные испытания на pre-dispatch, pre-lease-expiry и future-dated evidence, а также на STARTED до dispatch и lease deadline до STARTED; интеграционный тест приведён к согласованной временной шкале.
+- **Коммиты реализации/тестов:** `63b9b64`, `74e7c34`, `94c9a36`, `3a56eef`, `18fa059`, `37ba594`, `9ff713b`, `b2c16fa`.
+- **Кандидат к проверке:** `b2c16fabc072e15a0bf52617262dec21cdaa0044`. Exact-HEAD push workflow `52267190148` и PR workflows `52267198030` / `52267198038` на момент записи QUEUED; PASS не заявляется. Предыдущий прогон `52266924953` выявил только устаревшее ожидаемое время в одном тесте; исправлено в `b2c16fa`.
+- **PR:** [#291](https://github.com/rtynbirf/genesis-v05/pull/291) открыт, не слит; независимое review отсутствует.
+- **Производственная граница:** PROJECT-WIDE PAUSE остаётся ACTIVE; G0–G7, сценарии, ассеты, аудио, анимация и release authorization не изменялись.
