@@ -227,6 +227,40 @@ class QualityEvidenceRuntimeTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "producer claim must match evaluator_id"):
             self.worker(self.inputs)
 
+    def test_worker_requires_trusted_attestation_when_keys_are_configured(self):
+        from evaluator_attestation_v01 import sign_attestation
+        key = b"deployment-test-key-material-at-least-32-bytes"
+        evidence_hashes = [
+            self.identity_evidence["sha256"], self.motion_evidence["sha256"]
+        ]
+        attestation = sign_attestation(
+            key_id="qa-key-v1", key=key,
+            evaluator_id="independent-visual-qa", evaluator_version="v1",
+            artifact_sha256=self.descriptor["sha256"],
+            evidence_sha256=evidence_hashes,
+        )
+        trusted_worker = QualityEvidenceWorker(
+            self.store, trusted_evaluator_keys={"qa-key-v1": key}
+        )
+        trusted_inputs = dict(self.inputs, evaluator_attestation=attestation)
+        result = trusted_worker(trusted_inputs)["quality_evidence"]
+        self.assertEqual(
+            result["evaluator_identity_assurance"],
+            "HMAC_SHA256_TRUSTED_KEY_VERIFIED",
+        )
+        self.assertEqual(
+            result["evidence_provenance_assurance"],
+            "HMAC_SHA256_TRUSTED_KEY_VERIFIED",
+        )
+
+    def test_worker_rejects_missing_attestation_when_keys_are_configured(self):
+        key = b"deployment-test-key-material-at-least-32-bytes"
+        trusted_worker = QualityEvidenceWorker(
+            self.store, trusted_evaluator_keys={"qa-key-v1": key}
+        )
+        with self.assertRaisesRegex(ValueError, "attestation"):
+            trusted_worker(self.inputs)
+
     def test_runtime_registry_exposes_preference_quality_capability(self):
         class Registry:
             def __init__(self):
