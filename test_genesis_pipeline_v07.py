@@ -176,6 +176,11 @@ class QualityEvidenceRuntimeTests(unittest.TestCase):
         self.assertEqual(result["artifact_sha256"], self.descriptor["sha256"])
         self.assertEqual(result["producer_id"], "genesis-renderer")
         self.assertEqual(result["evaluator"]["id"], "independent-visual-qa")
+        from multidimensional_quality_v01 import canonical_digest
+        claimed = result["report_sha256"]
+        unsigned = dict(result)
+        unsigned.pop("report_sha256")
+        self.assertEqual(claimed, canonical_digest(unsigned))
 
     def test_worker_does_not_pass_when_dimension_is_missing(self):
         self.inputs["measurements"] = self.inputs["measurements"][:1]
