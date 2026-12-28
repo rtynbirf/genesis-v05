@@ -248,3 +248,13 @@ INV_LEDGER.jsonl, .github/dependabot.yml (github-actions only — stdlib-only),
 - Production pause RШ-027 остаётся ACTIVE; capability acceptance, human sign-off и production authorization автоматически не повышаются.
 
 
+
+
+## Волна 2026-12-28 — исправление capability baseline audit для PR merge refs
+
+- Новый `capability-completion` audit сравнивал `CAPABILITY_REGISTRY_v01.json.baseline.commit` на точное равенство с checkout `HEAD`. Для `pull_request` GitHub выдаёт synthetic merge commit, поэтому корректный baseline неизбежно отличался и PR #306 получал ложный FAIL.
+- Первая попытка использовать `git merge-base --is-ancestor` правильно выразила инвариант, но упёрлась в shallow checkout (baseline object отсутствовал, exit 128).
+- Исправление использует GitHub compare API и стабильную точку события: `pull_request.base.sha`, `push.before` для main, canonical main ref для agent push/workflow_dispatch. Baseline должен быть предком целевой точки (`ahead` или `identical`); локальный git ancestry оставлен только для offline/local вызовов. Live workflow-run и evidence blob SHA проверки не ослаблены.
+- Тесты покрывают PR base, main push before, agent push, workflow_dispatch, отсутствующие поля, неизвестное событие и статусы compare.
+- Кодовый HEAD `04dc3df14b2de402095550e08c939a3cbf190654`: push `capability-completion` run `52274447171` SUCCESS; full `genesis-v05-watch` push `52274447194` SUCCESS; `independent-witness` `52274447193` SUCCESS; PR `capability-completion` `52274459240` SUCCESS; `agent-pr-gate` + `selftest` `52274459266` SUCCESS; PR `independent-witness` `52274459267` SUCCESS; PR `genesis` `52274459328` SUCCESS.
+- Это исправление самого audit-инструмента; capability registry, статусы, live evidence, production code, pause, G0–G7 и release state не изменялись.
