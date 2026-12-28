@@ -40,8 +40,9 @@ def assess_quality(*, artifact_sha256: str, producer_id: str,
     """Validate independent dimension evidence; never collapse to one score.
 
     Each measurement contains dimension, score, evidence_sha256, method and
-    positive sample_count. The runtime worker derives evidence_sha256 only from
-    a verified content-addressed qa-evidence artifact produced by the evaluator.
+    positive sample_count. The runtime worker derives evidence_sha256 from a
+    content-verified qa-evidence artifact. The descriptor's producer field is
+    caller-supplied provenance metadata, not cryptographic evaluator attestation.
     Policy maps required dimension names to minimums.
     Missing dimensions yield UNKNOWN; any below-threshold dimension yields FAIL.
     """
@@ -91,6 +92,7 @@ def assess_quality(*, artifact_sha256: str, producer_id: str,
               "artifact_sha256": artifact_sha256, "producer_id": producer_id,
               "evaluator": {"id": evaluator_id, "version": evaluator_version},
               "evaluator_identity_assurance": "DECLARED_NOT_CRYPTOGRAPHICALLY_ATTESTED",
+              "evidence_provenance_assurance": "DESCRIPTOR_CLAIM_CONTENT_INTEGRITY_VERIFIED",
               "dimensions": observed, "missing_dimensions": missing,
               "failed_dimensions": failures, "policy": dict(sorted(thresholds.items()))}
     report["report_sha256"] = canonical_digest(report)
@@ -129,7 +131,12 @@ def pareto_front(candidates: list[dict]) -> list[dict]:
 
 
 class QualityEvidenceWorker:
-    """Runtime adapter: independently validate evidence for one stored artifact."""
+    """Validate stored bytes and declared provenance for one artifact.
+
+    The content store proves byte integrity, not the real-world identity of the
+    process that created a descriptor. Evaluator identity remains an explicit,
+    unauthenticated claim until a signed provenance mechanism is implemented.
+    """
     def __init__(self, store):
         self.store = store
 
@@ -162,9 +169,13 @@ class QualityEvidenceWorker:
                 raise QualityEvidenceError(
                     f"measurements[{index}].evidence must have artifact_type 'qa-evidence'"
                 )
+            if not isinstance(evidence.get("producer"), str) or not evidence["producer"].strip():
+                raise QualityEvidenceError(
+                    f"measurements[{index}].evidence producer claim is required"
+                )
             if evidence.get("producer") != evaluator_id:
                 raise QualityEvidenceError(
-                    f"measurements[{index}].evidence producer must match evaluator_id"
+                    f"measurements[{index}].evidence producer claim must match evaluator_id"
                 )
             try:
                 evidence_path = self.store.resolve(evidence)
