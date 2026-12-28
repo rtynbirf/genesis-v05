@@ -252,3 +252,24 @@ INV_LEDGER.jsonl, .github/dependabot.yml (github-actions only — stdlib-only),
 - PR #306 remains OPEN; no merge or owner approval was performed.
 - **Remaining P0:** `intent_runtime_v08.execute_intent()` still accepts `approval_evidence` as a caller-supplied set. A direct caller can inject a matching string; end-to-end approval identity is therefore NOT_AUTHENTICATED. This belongs to the existing runtime/trust integration owner path in PR #291. No parallel runtime or trust store was created.
 - No production episode, G0–G7 state, human sign-off, release authorization or publication was changed.
+
+## Волна 2026-12-25 · GENESIS Product Completion Program v0.2
+
+- Расширен существующий `CAPABILITY_REGISTRY_v01.json` (без параллельного реестра) до шести измерений завершённости: implementation, integration, reliability, security, observability, acceptance; tests и exact-SHA verification остаются обязательными supporting evidence.
+- Для 12 системных возможностей назначены accountable role owner, independent verifier role, priority, blocker и следующий исполнимый шаг. Две возможности, ранее считавшиеся complete по четырём воротам, теперь честно остаются incomplete: reliability/security/observability/independent acceptance не подтверждены полностью.
+- Добавлены AAPS read-only observation, AAPS orchestration и multi-agent execution как отдельные состояния. AAPS observation подтверждён; автономный диспетчер и worker execution не объявляются существующими.
+- Добавлены 9 work packages с зависимостями, владельцами, независимыми проверяющими, параллельными группами, allowed paths, acceptance evidence и rollback. WP-001 указывает на PR #291 как на diverged candidate (135 ahead / 6 behind); WP-002 и WP-008 подготовлены к параллельному исполнению.
+- Валидатор теперь проверяет live GitHub Actions run по repository/workflow/run ID/status/conclusion/main/head SHA; PASS acceptance требует отдельный witness run, отличные producer/verifier IDs и SHA-256-проверку artifact.
+- Граница полномочий сохранена: registry и selector read-only; execution_authorized=false; production pause RШ-027 остаётся ACTIVE; G0-G7 и human sign-off не менялись.
+- Статус этой ветки на момент записи: exact-HEAD CI PENDING; ни одна новая capability не объявлена complete.
+
+## Волна 2026-12-28 · WP-002 independent witness — merged and hardened
+
+- PR #298 слит в main (merge commit `fe762cf46997aebbf3159fa151ecf397fe8f9ad8`).
+- Independent Witness отдельно реализует canonical JSON/SHA-256, проверяет event chain, непрерывность state transitions, operator lineage, rule replay, emergence claims и final-state binding; producer modules не импортируются.
+- Добавлены fail-closed проверки malformed nested evidence: depth не integer, non-object operator version, non-object control case и non-object final event возвращают INVALID, а не аварийно завершают verifier.
+- Exact-HEAD проверки финального PR-коммита `fc2154dd7c3b3b23777f128f493d8b9571deb243`: independent-witness run `52271861519` SUCCESS; genesis-v05-watch `52271861509` SUCCESS; agent PR gate `52271861404` SUCCESS.
+- Набор verifier tests: 18; independent-witness verdict на CI fixture — PASS. Это подтверждает корректность программной проверки заданного артефакта, но не истинность producer claims и не внешнюю аутентификацию источника.
+- Production pause RШ-027 остаётся ACTIVE; capability acceptance, human sign-off и production authorization автоматически не повышаются.
+
+
