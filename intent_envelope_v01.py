@@ -247,8 +247,8 @@ def validate_envelope(env: Any) -> None:
 def _evidence_selfcheck(item: Any, target_key: str, producer_name: str, *, field: str = "evidence") -> None:
     """Verify evidence WITHOUT the full payload (recovery-time path).
 
-    Checks structure, kind, key binding, probe digest binding and producer
-    independence.  Raises ValueError on any violation.
+    Checks structure, kind, key binding, probe digest binding and declared producer
+    inequality. This does not authenticate the producer identity.
     """
     if not isinstance(item, dict) or set(item) - {
         "evidence_id", "kind", "target_idempotency_key", "sha256", "probe", "producer",
@@ -293,7 +293,7 @@ def make_not_executed_evidence(
     observed: str,
     checked_at_utc: str | None = None,
 ) -> dict:
-    """Build self-verifying independent NOT_EXECUTED evidence."""
+    """Build a self-checking NOT_EXECUTED declaration, not an authenticated identity proof."""
     probe = {
         "checked_at_utc": checked_at_utc or utc_now_iso(),
         "method": method,
@@ -749,10 +749,11 @@ def recover(
 ) -> list[dict]:
     """Replay the journal and return one decision per idempotency_key.
 
-    Earlier UNKNOWN attempts remain in the audit history, but once independent
-    evidence authorizes a later DISPATCH_INTENT, recovery evaluates that latest
-    attempt. A known FAILED latest attempt is retryable; an unresolved latest
-    attempt still requires independent NOT_EXECUTED evidence.
+    Earlier UNKNOWN attempts remain in the audit history. A known FAILED latest
+    attempt is retryable. An unresolved attempt remains blocked unless a trusted
+    identity mechanism authenticates the NOT_EXECUTED witness. This module does
+    not yet integrate such a verifier; structurally valid declarations remain
+    untrusted and never authorize re-dispatch.
     """
     now = _parse_utc(now_utc or utc_now_iso())
     recovery_at = now.strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -840,27 +841,14 @@ def recover(
             accepted = item
             break
         if accepted is not None:
-            decision["action"] = "ALLOW_REDISPATCH"
-            decision["reason"] = "independent NOT_EXECUTED evidence accepted"
-            decision["evidence_id"] = accepted.get("evidence_id")
-            if latest_state != "UNKNOWN":
-                append_event(journal_path, {
-                    "event": "NOT_EXECUTED_EVIDENCE",
-                    "idempotency_key": key,
-                    "envelope_id": latest_id,
-                    "attempt": per_env[latest_id]["attempt"],
-                    "at_utc": recovery_at,
-                    "evidence_id": accepted.get("evidence_id"),
-                    "evidence": accepted,
-                })
-                append_event(journal_path, {
-                    "event": "UNKNOWN_MARKED",
-                    "idempotency_key": key,
-                    "envelope_id": latest_id,
-                    "attempt": per_env[latest_id]["attempt"],
-                    "at_utc": recovery_at,
-                    "evidence_id": accepted.get("evidence_id"),
-                })
+            # A different producer label plus a public digest proves only internal
+            # consistency. Until the existing trusted identity mechanism is wired
+            # here, the declaration cannot authorize a potentially duplicate effect.
+            decision["reason"] = (
+                "NOT_EXECUTED declaration is structurally and temporally valid, "
+                "but signer identity is unauthenticated; trusted identity verification required"
+            )
+            decision["unverified_evidence_id"] = accepted.get("evidence_id")
         decisions.append(decision)
     return decisions
 
