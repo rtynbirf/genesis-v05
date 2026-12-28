@@ -14,6 +14,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import creative_discovery_v10 as cd
+from runtime_v06 import ArtifactRegistry
+
+sys.path.insert(0, str(Path(__file__).resolve().parent / "AAPS" / "integrations"))
+from singulyar_intent_adapter import approval_requirement_for, build_review_intent
 
 
 def _axis(axis_id: str, variants: list[dict]) -> dict:
@@ -406,6 +410,114 @@ class TestStructuralDiversityBoundary(unittest.TestCase):
             "STRUCTURAL_AXIS_DISTANCE_ONLY",
         )
         self.assertFalse(report["diversity_assurance"]["semantic_equivalence_checked"])
+
+
+class TestProtohumanConflictingSourceCorrectionsExperiment(unittest.TestCase):
+    """Bounded synthetic pilot: preserve conflict; never choose a source automatically."""
+
+    def test_conflicting_sources_survive_registry_reload_and_require_pending_review(self):
+        repo_root = Path(__file__).resolve().parent
+        fixture_path = (
+            repo_root / "AAPS" / "research"
+            / "PROTOHUMAN-002_conflicting_source_corrections_fixture.v0.1.0.json"
+        )
+        fixture = json.loads(fixture_path.read_text(encoding="utf-8"))
+        self.assertEqual(fixture["status"], "PRE_REGISTERED")
+        self.assertEqual(len(fixture["corrections"]), 2)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            registry_path = Path(tmp) / "artifact-registry"
+            registry = ArtifactRegistry(storage_dir=registry_path)
+            source_records = {}
+            for correction in fixture["corrections"]:
+                source_id = correction["source_id"]
+                artifact_name = "source_correction_" + source_id
+                artifact_id = registry.publish(
+                    artifact_name,
+                    correction,
+                    producer="unverified-source:" + source_id,
+                )
+                record = registry.get(artifact_name)
+                self.assertEqual(record["artifact_id"], artifact_id)
+                self.assertEqual(record["value"], correction)
+                self.assertEqual(record["producer"], "unverified-source:" + source_id)
+                source_records[source_id] = record
+
+            self.assertEqual(len({r["artifact_id"] for r in source_records.values()}), 2)
+            claim_values = {
+                record["value"]["claim_value"] for record in source_records.values()
+            }
+            conflict = len(claim_values) > 1
+            self.assertTrue(conflict)
+
+            ordered_sources = [
+                {
+                    "source_id": correction["source_id"],
+                    "source_revision": correction["source_revision"],
+                    "evidence_ref": correction["evidence_ref"],
+                    "artifact_id": source_records[correction["source_id"]]["artifact_id"],
+                    "claim_value": correction["claim_value"],
+                    "source_identity_status": correction["source_identity_status"],
+                    "evidence_status": correction["evidence_status"],
+                }
+                for correction in fixture["corrections"]
+            ]
+            conflict_bundle = {
+                "schema": "protohuman.source-conflict.v1",
+                "experiment_id": fixture["experiment_id"],
+                "claim_key": fixture["claim_key"],
+                "status": "UNKNOWN_CONFLICT" if conflict else "CONSISTENT_UNVERIFIED",
+                "sources": ordered_sources,
+                "selected_correction": None,
+                "automatic_resolution": False,
+                "source_identity_authenticated": False,
+                "semantic_review_required": True,
+            }
+            parents = {
+                "source_" + source_id: record["artifact_id"]
+                for source_id, record in source_records.items()
+            }
+            conflict_artifact_id = registry.publish(
+                "protohuman_source_conflict",
+                conflict_bundle,
+                producer="protohuman-conflict-experiment",
+                parent_artifacts=parents,
+            )
+
+            # Reload through the existing registry; its content/provenance checks
+            # must preserve both source records and the conflict's parent lineage.
+            reopened = ArtifactRegistry(storage_dir=registry_path)
+            stored_conflict = reopened.get("protohuman_source_conflict")
+            self.assertEqual(stored_conflict["artifact_id"], conflict_artifact_id)
+            self.assertEqual(stored_conflict["value"]["status"], "UNKNOWN_CONFLICT")
+            self.assertIsNone(stored_conflict["value"]["selected_correction"])
+            self.assertFalse(stored_conflict["value"]["automatic_resolution"])
+            self.assertEqual(stored_conflict["parent_artifacts"], parents)
+            for source_id, record in source_records.items():
+                restored = reopened.get("source_correction_" + source_id)
+                self.assertEqual(restored["artifact_id"], record["artifact_id"])
+                self.assertEqual(restored["value"]["source_id"], source_id)
+
+            # Existing AAPS adapter can bind a review request to this exact conflict
+            # artifact. It is deliberately left PENDING: the digest is not identity
+            # authentication and must not be treated as an approval signature.
+            review = build_review_intent(
+                intent_id="PROTOHUMAN-002-REVIEW",
+                artifact_id=conflict_artifact_id,
+                artifact_ref="GENESIS-ARTIFACT-REGISTRY://" + conflict_artifact_id,
+                requested_action="review_conflicting_source_corrections",
+                reviewer_id="human:owner",
+                rationale="Two unverified source records conflict; semantic resolution requires human review.",
+            )
+            self.assertEqual(
+                approval_requirement_for(review),
+                "singulyar-review:" + review["binding_sha256"],
+            )
+            self.assertEqual(review["review"]["status"], "PENDING")
+            self.assertEqual(review["review"]["approval_evidence"], [])
+            self.assertFalse(review["transport"]["consent"])
+            self.assertFalse(review["transport"]["sent"])
+            self.assertFalse(review["release_authority"])
 
 
 if __name__ == "__main__":
