@@ -248,3 +248,10 @@ INV_LEDGER.jsonl, .github/dependabot.yml (github-actions only — stdlib-only),
 - Production pause RШ-027 остаётся ACTIVE; capability acceptance, human sign-off и production authorization автоматически не повышаются.
 
 
+## 2026-12-28 · fail-closed human approval boundary
+
+- Found a P0 authorization gap in the shared `ExecutionEngine.execute()`: it treated a caller-supplied set of approval labels as sufficient human approval evidence. The public `execute_intent()` wrapper forwarded the same unverified set.
+- The runtime now blocks every plan with `required_approvals` because this codebase does not yet have an authenticated approval verifier or trusted identity root. Caller-supplied labels are explicitly classified as `UNAUTHENTICATED_CALLER_DECLARATIONS` and cannot authorize task execution.
+- Regression tests cover missing, empty and exact-string caller-supplied approvals, plus an end-to-end attempt through `execute_intent()`. All cases must remain BLOCKED with no tasks started and no final artifacts promoted.
+- This is intentionally fail-closed. It does not invent an identity authority, create a signature/trust anchor, claim human sign-off, or permit production execution. Existing approval-dependent work remains blocked until a separately authenticated trust mechanism is integrated and independently verified.
+- No production pipeline, episode asset, G0–G7 gate, release state or operational pause is changed.
