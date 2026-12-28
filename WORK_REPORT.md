@@ -248,3 +248,15 @@ INV_LEDGER.jsonl, .github/dependabot.yml (github-actions only — stdlib-only),
 - Production pause RШ-027 остаётся ACTIVE; capability acceptance, human sign-off и production authorization автоматически не повышаются.
 
 
+## Волна 2026-12-28 — redaction stdout/stderr в media runtime
+
+- В `CommandMediaWorker` raw stderr больше не попадает в exception/run evidence; timeout больше не сохраняет `cmd/stdout/stderr` из `TimeoutExpired`. Сохраняются exit code и размеры потоков.
+- В `verify_media` аналогично удалён raw ffprobe stderr; timeout переводится в безопасное диагностическое сообщение.
+- В `RealVideoEngineWorker` и `RealVideoPackageWorker` ошибки стадий/пакетирования не включают stdout/stderr; package report хранит только `stdout_bytes` и `stderr_bytes`, а не содержимое потоков.
+- Регрессии используют private-sentinel значения в stdout/stderr/argv/timeout payload и проверяют, что они не попадают в сообщения или package report.
+- Кодовый HEAD `a0e9f4448a7e6461b36a2acbcb63fe9bc1786caa`: full `genesis-v05-watch` push и PR runs, independent-witness, selftest и agent PR gate SUCCESS. Все 20 этапов watch завершились SUCCESS, включая real ffmpeg и final fail-closed Witness.
+- Production assets, EP003/EP004, G0–G7, approval evidence и release state не изменялись. Это изменение только диагностической поверхности, не художественная/семантическая QA-оценка.
+
+- Дополнительная проверка: `JSONDecodeError` хранит исходный ffprobe stdout в поле `doc`; обработчик теперь подавляет цепочку исходного исключения, а регрессия проверяет отсутствие sentinel в форматированном traceback.
+
+- PR [#308](https://github.com/rtynbirf/genesis-v05/pull/308) opened and marked Ready for review after the code/test HEAD passed both push-triggered `genesis-v05-watch` and `independent-witness`; owner review remains the merge gate.
