@@ -622,6 +622,26 @@ def compare_status_is_ancestor(status: str) -> bool:
     return status in {"ahead", "identical"}
 
 
+def local_baseline_is_ancestor(root: Path, baseline_commit: str, head_commit: str) -> tuple[bool | None, str | None]:
+    """Local-only fallback for full repository clones without GitHub event context."""
+    if not isinstance(baseline_commit, str) or not HEX40.fullmatch(baseline_commit):
+        return None, "baseline commit is not a valid SHA"
+    if not isinstance(head_commit, str) or not HEX40.fullmatch(head_commit):
+        return None, "checkout HEAD is not a valid SHA"
+    try:
+        result = subprocess.run(
+            ["git", "-C", str(root), "merge-base", "--is-ancestor", baseline_commit, head_commit],
+            capture_output=True, text=True, check=False,
+        )
+    except OSError as exc:
+        return None, f"local git ancestry check unavailable: {exc.__class__.__name__}"
+    if result.returncode == 0:
+        return True, None
+    if result.returncode == 1:
+        return False, None
+    return None, f"local git ancestry check failed (exit={result.returncode})"
+
+
 def baseline_target_from_event(
     event_name: str, event: Any, main_head_lookup: Callable[[], str]
 ) -> tuple[str | None, str]:
@@ -703,6 +723,14 @@ def main(argv: list[str] | None = None) -> int:
     baseline_ancestor = None
     if not target:
         errors.append("cannot determine stable baseline target for this checkout")
+    elif not event_name and not token:
+        baseline_ancestor, ancestry_error = local_baseline_is_ancestor(
+            root, report.get("baseline_commit"), target
+        )
+        if ancestry_error:
+            errors.append(ancestry_error)
+        elif baseline_ancestor is False:
+            errors.append("baseline.commit is not an ancestor of local checkout HEAD")
     else:
         try:
             compare_status = fetch_compare_status(
