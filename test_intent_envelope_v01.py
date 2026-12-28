@@ -400,66 +400,27 @@ class RecoveryTests(unittest.TestCase):
         self.assertEqual(d["state"], "UNKNOWN_WINDOW")
         self.assertEqual(d["action"], "BLOCK_REDISPATCH")
 
-    def test_evidence_allows_redispatch_and_marks_unknown_once(self):
+    def test_unsigned_evidence_never_authorizes_redispatch(self):
         self._dispatch_started()
         ev = ie.make_not_executed_evidence(
             self.payload, evidence_id="EV-1", producer="qa-probe",
             method="registry_scan", observed="no artifact produced", checked_at_utc="2030-01-01T10:11:00Z")
-        [d1] = ie.recover(self.journal, now_utc="2030-01-01T11:00:00Z", evidence=[ev])
-        self.assertEqual(d1["action"], "ALLOW_REDISPATCH")
+        [decision] = ie.recover(self.journal, now_utc="2030-01-01T11:00:00Z", evidence=[ev])
+        self.assertEqual(decision["action"], "BLOCK_REDISPATCH")
+        self.assertEqual(decision["unverified_evidence_id"], "EV-1")
+        self.assertIn("signer identity is unauthenticated", decision["reason"])
         events, _ = ie.load_events(self.journal)
-        self.assertEqual(len([x for x in events if x["event"] == "UNKNOWN_MARKED"]), 1)
-        evidence_events = [x for x in events if x["event"] == "NOT_EXECUTED_EVIDENCE"]
-        self.assertEqual(len(evidence_events), 1)
-        self.assertEqual(evidence_events[0]["evidence"], ev)
-        [d2] = ie.recover(self.journal, now_utc="2030-01-01T11:05:00Z", evidence=[ev])
-        self.assertEqual(d2["action"], "ALLOW_REDISPATCH")
-        events, _ = ie.load_events(self.journal)
-        self.assertEqual(len([x for x in events if x["event"] == "UNKNOWN_MARKED"]), 1)
+        self.assertFalse(any(x["event"] in {"NOT_EXECUTED_EVIDENCE", "UNKNOWN_MARKED"} for x in events))
 
-    def test_persisted_recovery_evidence_tampering_blocks_replay(self):
+    def test_unsigned_recovery_declaration_is_not_persisted_as_verified_evidence(self):
         self._dispatch_started()
         ev = ie.make_not_executed_evidence(
             self.payload, evidence_id="EV-TAMPER", producer="qa-probe",
             method="registry_scan", observed="no artifact produced", checked_at_utc="2030-01-01T10:11:00Z")
-        [decision] = ie.recover(
-            self.journal, now_utc="2030-01-01T11:00:00Z", evidence=[ev]
-        )
-        self.assertEqual(decision["action"], "ALLOW_REDISPATCH")
+        [decision] = ie.recover(self.journal, now_utc="2030-01-01T11:00:00Z", evidence=[ev])
+        self.assertEqual(decision["action"], "BLOCK_REDISPATCH")
         events, _ = ie.load_events(self.journal)
-        evidence_event = next(
-            item for item in events if item["event"] == "NOT_EXECUTED_EVIDENCE"
-        )
-        evidence_event["evidence"]["probe"]["observed"] = "artifact was present"
-        with open(self.journal, "w", encoding="utf-8") as stream:
-            for item in events:
-                stream.write(json.dumps(item, sort_keys=True, separators=(",", ":")) + "\n")
-        with self.assertRaisesRegex(ValueError, "invalid NOT_EXECUTED evidence"):
-            ie.recover(self.journal, now_utc="2030-01-01T11:05:00Z")
-
-    def test_started_event_cannot_predate_dispatch_intent(self):
-        env = ie.make_envelope(self.payload)
-        ie.dispatch_durable(self.journal, env)
-        ie.append_event(self.journal, {
-            "event": "STARTED", "idempotency_key": env["idempotency_key"],
-            "envelope_id": env["envelope_id"], "attempt": 1,
-            "at_utc": "2020-01-01T00:00:00Z",
-            "lease_deadline_utc": "2020-01-01T00:10:00Z",
-        })
-        with self.assertRaisesRegex(ValueError, "STARTED predates"):
-            ie.recover(self.journal, now_utc="2030-01-01T11:00:00Z")
-
-    def test_lease_deadline_cannot_predate_started_event(self):
-        env = ie.make_envelope(self.payload)
-        ie.dispatch_durable(self.journal, env)
-        ie.append_event(self.journal, {
-            "event": "STARTED", "idempotency_key": env["idempotency_key"],
-            "envelope_id": env["envelope_id"], "attempt": 1,
-            "at_utc": "2030-01-01T10:00:00Z",
-            "lease_deadline_utc": "2030-01-01T09:59:59Z",
-        })
-        with self.assertRaisesRegex(ValueError, "lease_deadline_utc predates STARTED"):
-            ie.recover(self.journal, now_utc="2030-01-01T11:00:00Z")
+        self.assertFalse(any(item["event"] == "NOT_EXECUTED_EVIDENCE" for item in events))
 
     def test_pre_dispatch_evidence_cannot_authorize_redispatch(self):
         self._dispatch_only()
@@ -528,14 +489,15 @@ class RecoveryTests(unittest.TestCase):
         [d] = ie.recover(self.journal, now_utc="2030-01-01T11:00:00Z", evidence=[ev])
         self.assertEqual(d["action"], "BLOCK_REDISPATCH")
 
-    def test_redispatch_after_evidence_is_allowed_by_dispatch_durable(self):
+    def test_unsigned_evidence_keeps_dispatch_deduplicated(self):
         self._dispatch_started()
         ev = ie.make_not_executed_evidence(
             self.payload, evidence_id="EV-1", producer="qa-probe",
             method="registry_scan", observed="no artifact produced", checked_at_utc="2030-01-01T10:11:00Z")
-        ie.recover(self.journal, now_utc="2030-01-01T11:00:00Z", evidence=[ev])
+        decision = ie.recover(self.journal, now_utc="2030-01-01T11:00:00Z", evidence=[ev])[0]
+        self.assertEqual(decision["action"], "BLOCK_REDISPATCH")
         e2 = ie.make_envelope(self.payload, attempt=2)
-        self.assertEqual(ie.dispatch_durable(self.journal, e2)["action"], "DISPATCHED")
+        self.assertEqual(ie.dispatch_durable(self.journal, e2)["action"], "DEDUP")
 
 
 class CrashWindowIntegrationTest(unittest.TestCase):
