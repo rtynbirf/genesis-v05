@@ -162,7 +162,7 @@ def record_review_decision(
     review = request.get("review")
     if not isinstance(review, dict) or review.get("status") != "PENDING":
         raise SingulyarAdapterError("review request is already closed or malformed")
-    if decision not in DECISIONS:
+    if not isinstance(decision, str) or decision not in DECISIONS:
         raise SingulyarAdapterError("decision must be APPROVED or REJECTED")
     if not isinstance(reviewer_id, str) or not reviewer_id.strip():
         raise SingulyarAdapterError("reviewer_id is required")
