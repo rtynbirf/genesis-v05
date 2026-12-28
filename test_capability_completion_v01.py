@@ -2,11 +2,13 @@ from __future__ import annotations
 
 import copy
 import hashlib
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
-from capability_completion_v01 import git_blob_sha, validate_registry
+from capability_completion_v01 import baseline_is_ancestor, git_blob_sha, validate_registry
 
 
 class CapabilityCompletionTests(unittest.TestCase):
@@ -95,6 +97,38 @@ class CapabilityCompletionTests(unittest.TestCase):
             self.document if document is None else document,self.root,
             workflow_run_lookup=self.live_run if lookup else None,require_live_run=require_live,
         )
+
+    def test_baseline_may_be_ancestor_of_synthetic_pr_merge_head(self):
+        completed = subprocess.CompletedProcess(
+            args=["git", "merge-base", "--is-ancestor", self.commit, "c" * 40],
+            returncode=0, stdout="", stderr="",
+        )
+        with patch("capability_completion_v01.subprocess.run", return_value=completed) as run:
+            is_ancestor, error = baseline_is_ancestor(self.root, self.commit, "c" * 40)
+        self.assertTrue(is_ancestor)
+        self.assertIsNone(error)
+        self.assertEqual(run.call_args.args[0][3:6], ["--is-ancestor", self.commit, "c" * 40])
+
+    def test_non_ancestor_baseline_is_rejected(self):
+        completed = subprocess.CompletedProcess(args=["git"], returncode=1, stdout="", stderr="")
+        with patch("capability_completion_v01.subprocess.run", return_value=completed):
+            is_ancestor, error = baseline_is_ancestor(self.root, self.commit, "c" * 40)
+        self.assertFalse(is_ancestor)
+        self.assertIsNone(error)
+
+    def test_git_ancestry_error_fails_closed(self):
+        completed = subprocess.CompletedProcess(args=["git"], returncode=128, stdout="", stderr="fatal")
+        with patch("capability_completion_v01.subprocess.run", return_value=completed):
+            is_ancestor, error = baseline_is_ancestor(self.root, self.commit, "c" * 40)
+        self.assertIsNone(is_ancestor)
+        self.assertIn("exit=128", error)
+
+    def test_invalid_baseline_sha_fails_closed_without_git(self):
+        with patch("capability_completion_v01.subprocess.run") as run:
+            is_ancestor, error = baseline_is_ancestor(self.root, "not-a-sha", "c" * 40)
+        self.assertIsNone(is_ancestor)
+        self.assertIn("not a valid SHA", error)
+        run.assert_not_called()
 
     def test_valid_capability_is_complete_and_package_is_selected(self):
         errors,report=self.validate()
