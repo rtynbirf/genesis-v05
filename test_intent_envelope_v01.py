@@ -549,14 +549,17 @@ class CrashWindowIntegrationTest(unittest.TestCase):
             self.assertEqual(d["action"], "BLOCK_REDISPATCH")
             events_after, _ = ie.load_events(journal)
             self.assertEqual(len(events_after), 1, "recovery must be read-only without evidence")
-            # independent NOT_EXECUTED evidence unlocks re-dispatch
+            # A caller-supplied producer label and unkeyed digest do not authenticate
+            # an independent witness; the unknown effect must remain blocked.
             ev = ie.make_not_executed_evidence(
                 payload, evidence_id="EV-PROBE", producer="qa-probe",
                 method="registry_scan", observed="no artifact for INTENT-001", checked_at_utc="2030-01-01T00:01:00Z")
             [d2] = ie.recover(journal, now_utc="2030-01-01T00:05:00Z", evidence=[ev])
-            self.assertEqual(d2["action"], "ALLOW_REDISPATCH")
+            self.assertEqual(d2["action"], "BLOCK_REDISPATCH")
+            self.assertEqual(d2["unverified_evidence_id"], "EV-PROBE")
+            self.assertIn("unauthenticated", d2["reason"])
             e2 = ie.make_envelope(payload, attempt=2)
-            self.assertEqual(ie.dispatch_durable(journal, e2)["action"], "DISPATCHED")
+            self.assertEqual(ie.dispatch_durable(journal, e2)["action"], "DEDUP")
 
 
 if __name__ == "__main__":
