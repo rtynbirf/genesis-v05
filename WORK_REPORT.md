@@ -227,3 +227,13 @@ INV_LEDGER.jsonl, .github/dependabot.yml (github-actions only — stdlib-only),
 - Код и тест внесены в ветку PR #298: verifier commit `9a8571ec11850c4074d3f73edf8cbf5f9e7d8a2a`; test commit `97d047c9d95ca2c4bda12647465ba7f2b602657b`.
 - На последнем наблюдении exact-HEAD push runs `51853871187` (independent-witness) и `51853871207` (genesis-v05-watch) были QUEUED; PASS не заявляется. Требуется повторная проверка результатов на финальном SHA после этого append.
 - PR #298 остаётся OPEN/unmerged; независимое принятие capability и production authorization не заявляются. Производственная пауза не менялась.
+
+
+## Волна 2026-12-28 — redaction stdout/stderr в media runtime
+
+- В `CommandMediaWorker` raw stderr больше не попадает в exception/run evidence; timeout больше не сохраняет `cmd/stdout/stderr` из `TimeoutExpired`. Сохраняются exit code и размеры потоков.
+- В `verify_media` аналогично удалён raw ffprobe stderr; timeout переводится в безопасное диагностическое сообщение.
+- В `RealVideoEngineWorker` и `RealVideoPackageWorker` ошибки стадий/пакетирования не включают stdout/stderr; package report хранит только `stdout_bytes` и `stderr_bytes`, а не содержимое потоков.
+- Регрессии используют private-sentinel значения в stdout/stderr/argv/timeout payload и проверяют, что они не попадают в сообщения или package report.
+- Кодовый HEAD `a0e9f4448a7e6461b36a2acbcb63fe9bc1786caa`: full `genesis-v05-watch` push и PR runs, independent-witness, selftest и agent PR gate SUCCESS. Все 20 этапов watch завершились SUCCESS, включая real ffmpeg и final fail-closed Witness.
+- Production assets, EP003/EP004, G0–G7, approval evidence и release state не изменялись. Это изменение только диагностической поверхности, не художественная/семантическая QA-оценка.
