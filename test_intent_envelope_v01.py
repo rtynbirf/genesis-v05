@@ -433,7 +433,7 @@ class RecoveryTests(unittest.TestCase):
         evidence_event["evidence"]["probe"]["observed"] = "artifact was present"
         with open(self.journal, "w", encoding="utf-8") as stream:
             for item in events:
-                stream.write(json.dumps(item, sort_keys=True, separators=(",", ":")) + "\\n")
+                stream.write(json.dumps(item, sort_keys=True, separators=(",", ":")) + "\n")
         with self.assertRaisesRegex(ValueError, "invalid NOT_EXECUTED evidence"):
             ie.recover(self.journal, now_utc="2026-12-23T11:05:00Z")
 
