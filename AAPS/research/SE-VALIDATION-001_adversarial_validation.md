@@ -35,6 +35,7 @@ The following sources were read directly from the indicated repository refs. Blo
 | SINGULYAR Contracts V1 | singulyar/rumu · `fa654f4744880315a299fb18031b9bda02d3fe63` | Six contract families, default-deny capability checks, intent envelopes, evidence and deterministic validators |
 | SINGULYAR adapter contract | singulyar/rumu · `ed971754eee36318bf5787f98eb29e49db930e13` | Consent-gated transport interface; prepare/send/status/cancel contract |
 | SINGULYAR evidence schema | singulyar/rumu · `ffba19b743ebebb7062291d120c59de90cf49297` | PASS/FAIL/INCONCLUSIVE evidence record with expected/observed fingerprints |
+| SINGULYAR live version manifest | singulyar/rumu · `85c5114424069f63fb4694f73845ba052cfbb906` | Current version/date and machine-readable 52-door count; repo-declared source of truth |
 | AAPS overview | genesis-v05/main · `2418e6d9fb39ba53ad8d7f61e383ebf94f0f7a18` | Existing owners, integration pilots, MI-012/017, Protohuman research and production boundaries |
 | AAPS-MI-012 | genesis-v05/main · `b95742d5c4a9a8ababca32be00ef4993e84e0e10` | Evidence-labelled capability reuse and explicit no-duplicate boundaries |
 | PROTOHUMAN-001 | genesis-v05/main · `e4773e611c8c5e80edca5ad442530713676289fd` | Operationalization/falsifiability map and bounded candidate-comparison experiment |
@@ -62,6 +63,7 @@ The SINGULYAR README also lists a ·02 “ФАБРИКА” track described as a
 ### SINGULYAR
 
 - The inspected SINGULYAR architecture is a modular offline human-facing product with separately owned modules and bridges.
+- A documentation-consistency defect was observed: `docs/СИНТЕЗ.md` still reports 31 doors and a 2026-10-11 snapshot, while the `rumu` machine-readable `data/versions.json` reports version 11.84 dated 2026-12-27 and 52 doors. The repo's agent rules identify the version manifest as the source of truth for counts. Therefore the synthesis page is stale for these facts and must not be used as current operational evidence.
 - Contracts V1 documents six contract families: capability registry, intent/result envelope, object manifest, representation, session event, and evidence.
 - Its capability registry is default-deny; unknown states fail closed.
 - The human communication adapter contract requires explicit consent for sending.
