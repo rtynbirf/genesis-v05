@@ -464,6 +464,8 @@ def _validate_event_stream(events: list) -> None:
     identities: dict[str, tuple[str, int]] = {}
     latest_by_key: dict[str, tuple[int, str]] = {}
     accepted_evidence: dict[str, tuple[str, str, int]] = {}
+    dispatch_at: dict[str, datetime] = {}
+    lease_deadline_by_env: dict[str, datetime] = {}
 
     def required_text(event: dict, field: str, index: int) -> str:
         value = event.get(field)
@@ -507,6 +509,7 @@ def _validate_event_stream(events: list) -> None:
             if len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest):
                 raise ValueError(f"journal event {index}: payload_digest must be lowercase SHA-256")
             required_text(event, "payload_producer", index)
+            dispatch_at[eid] = _parse_utc(event["at_utc"])
             executor = event.get("executor")
             if not isinstance(executor, dict):
                 raise ValueError(f"journal event {index}: executor must be a non-empty object")
@@ -523,7 +526,14 @@ def _validate_event_stream(events: list) -> None:
             evidence = event.get("evidence")
             try:
                 _evidence_selfcheck(evidence, key, _payload_producer(events[:index-1], key))
-            except (TypeError, ValueError) as exc:
+                checked_at = _parse_utc(evidence["probe"]["checked_at_utc"])
+                recorded_at = _parse_utc(event["at_utc"])
+                earliest_valid_check = lease_deadline_by_env.get(eid, dispatch_at[eid])
+                if checked_at < earliest_valid_check:
+                    raise ValueError("NOT_EXECUTED evidence predates the dispatch/lease expiry boundary")
+                if checked_at > recorded_at:
+                    raise ValueError("NOT_EXECUTED evidence is dated after its journal record")
+            except (KeyError, TypeError, ValueError) as exc:
                 raise ValueError(f"journal event {index}: invalid NOT_EXECUTED evidence") from exc
             evidence_id = required_text(event, "evidence_id", index)
             if evidence.get("evidence_id") != evidence_id:
@@ -535,7 +545,7 @@ def _validate_event_stream(events: list) -> None:
             if state != "DISPATCH_INTENT":
                 raise ValueError(f"journal event {index}: STARTED is invalid after {state}")
             try:
-                _parse_utc(required_text(event, "lease_deadline_utc", index))
+                lease_deadline_by_env[eid] = _parse_utc(required_text(event, "lease_deadline_utc", index))
             except (TypeError, ValueError) as exc:
                 raise ValueError(f"journal event {index}: invalid lease_deadline_utc") from exc
             states[eid] = "STARTED"
@@ -704,6 +714,26 @@ def finished_durable(journal_path: str | Path, envelope: dict, outcome: str) -> 
 # Recovery: read-only replay + decision matrix (never executes anything)
 # --------------------------------------------------------------------------
 
+def _evidence_covers_unknown_window(item: dict, events: list, envelope_id: str, now: datetime) -> bool:
+    """Accept NOT_EXECUTED evidence only when its observation covers the actual unknown window.
+
+    A pre-dispatch or pre-lease-expiry observation cannot establish that the
+    dispatched operation did not execute. Future-dated observations are also
+    rejected rather than being treated as proof about the present.
+    """
+    intent = next((event for event in events
+                   if event.get("event") == "DISPATCH_INTENT"
+                   and event.get("envelope_id") == envelope_id), None)
+    if intent is None:
+        return False
+    started = next((event for event in events
+                    if event.get("event") == "STARTED"
+                    and event.get("envelope_id") == envelope_id), None)
+    earliest = _parse_utc(started["lease_deadline_utc"]) if started else _parse_utc(intent["at_utc"])
+    checked = _parse_utc(item["probe"]["checked_at_utc"])
+    return earliest <= checked <= now
+
+
 @_journal_locked
 def recover(
     journal_path: str | Path,
@@ -796,7 +826,9 @@ def recover(
         for item in evidence or []:
             try:
                 _evidence_selfcheck(item, key, producer_name)
-            except ValueError:
+                if not _evidence_covers_unknown_window(item, events, latest_id, now):
+                    continue
+            except (KeyError, TypeError, ValueError):
                 continue
             accepted = item
             break
