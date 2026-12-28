@@ -187,6 +187,8 @@ class QualityEvidenceRuntimeTests(unittest.TestCase):
         self.assertEqual(result["status"], "PASS")
         self.assertEqual(result["artifact_sha256"], self.descriptor["sha256"])
         self.assertEqual(result["producer_id"], "genesis-renderer")
+        self.assertEqual(result["dimensions"]["identity"]["evidence_sha256"], self.identity_evidence["sha256"])
+        self.assertEqual(result["dimensions"]["motion"]["evidence_sha256"], self.motion_evidence["sha256"])
         self.assertEqual(result["evaluator"]["id"], "independent-visual-qa")
         self.assertEqual(result["evaluator_identity_assurance"], "DECLARED_NOT_CRYPTOGRAPHICALLY_ATTESTED")
         self.assertEqual(result["evidence_provenance_assurance"], "DESCRIPTOR_CLAIM_CONTENT_INTEGRITY_VERIFIED")
