@@ -283,8 +283,9 @@ def verify_media(path: str | Path, *, ffprobe: str = "ffprobe",
         )
     try:
         data = json.loads(proc.stdout)
-    except json.JSONDecodeError as exc:
-        raise ValueError("ffprobe returned invalid JSON") from exc
+    except json.JSONDecodeError:
+        # JSONDecodeError retains the entire stdout document in ``doc``; suppress it.
+        raise ValueError("ffprobe returned invalid JSON; raw output omitted") from None
     streams = data.get("streams", [])
     if not isinstance(streams, list):
         raise ValueError("ffprobe streams must be a list")
