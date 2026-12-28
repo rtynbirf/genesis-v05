@@ -84,6 +84,15 @@ class SingulyarIntentAdapterTests(unittest.TestCase):
                 decided_at="2026-12-18T12:00:00Z",
             )
 
+    def test_tampered_assigned_reviewer_rejected(self):
+        tampered = copy.deepcopy(request())
+        tampered["review"]["reviewer_id"] = "agent:attacker"
+        with self.assertRaises(SingulyarAdapterError):
+            record_review_decision(
+                tampered, decision="APPROVED", reviewer_id="agent:attacker",
+                decided_at="2026-12-18T12:00:00Z",
+            )
+
     def test_wrong_reviewer_rejected(self):
         with self.assertRaises(SingulyarAdapterError):
             record_review_decision(
