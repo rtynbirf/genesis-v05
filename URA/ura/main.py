@@ -104,7 +104,6 @@ async def record(session, event: str, subject_id: str, data: dict) -> dict:
         data=data, timestamp=datetime.fromisoformat(item["timestamp"])
     ))
     await session.flush()
-    await publish(item)
     return item
 
 
@@ -192,6 +191,8 @@ async def create_node(item: NodeIn):
         session.add(row)
         await record(session, "node.created", node_id, item.model_dump())
         await session.commit()
+        await publish({"id": uid("evt-pub"), "event": "node.created", "subject_id": node_id,
+                       "data": item.model_dump(), "timestamp": utcnow().isoformat()})
         return {"id": node_id, "kind": item.kind, "value": item.value, "origin": item.origin}
 
 
@@ -252,14 +253,25 @@ async def ingest(item: IngestIn):
             timeout=FETCH_TIMEOUT, follow_redirects=False,
             headers={"User-Agent": "URA/0.2 (+source provenance)"}
         ) as client:
-            response = await client.get(url)
-            response.raise_for_status()
-            body = response.content
-            if len(body) > MAX_DOCUMENT_BYTES:
-                raise HTTPException(413, "Document exceeds configured size limit")
-            content_type = response.headers.get("content-type", "")
-            text = body.decode(response.encoding or "utf-8", errors="replace")
-    except httpx.HTTPError as exc:
+            async with client.stream("GET", url) as response:
+                if response.is_redirect:
+                    raise HTTPException(400, "Redirects are disabled; submit the final public URL")
+                response.raise_for_status()
+                declared = response.headers.get("content-length")
+                if declared and int(declared) > MAX_DOCUMENT_BYTES:
+                    raise HTTPException(413, "Document exceeds configured size limit")
+                content_type = response.headers.get("content-type", "")
+                chunks, total = [], 0
+                async for chunk in response.aiter_bytes():
+                    total += len(chunk)
+                    if total > MAX_DOCUMENT_BYTES:
+                        raise HTTPException(413, "Document exceeds configured size limit")
+                    chunks.append(chunk)
+                body = b"".join(chunks)
+                text = body.decode(response.encoding or "utf-8", errors="replace")
+    except HTTPException:
+        raise
+    except (httpx.HTTPError, ValueError) as exc:
         raise HTTPException(502, f"Source retrieval failed: {type(exc).__name__}")
     digest = hashlib.sha256(body).hexdigest()
     node_id = uid("web")
@@ -273,6 +285,9 @@ async def ingest(item: IngestIn):
                             value={"text": text, "sha256": digest}, origin=origin))
         await record(session, "web.ingested", node_id, {"origin": origin, "context": item.context})
         await session.commit()
+    await publish({"id": uid("evt-pub"), "event": "web.ingested", "subject_id": node_id,
+                   "data": {"origin": origin, "context": item.context},
+                   "timestamp": utcnow().isoformat()})
     return {"node_id": node_id, "origin": origin, "characters": len(text)}
 
 
@@ -303,19 +318,35 @@ async def register_activation(item: ActivationIn):
             event_name = "activation.registered"
         await record(session, event_name, aid, item.model_dump())
         await session.commit()
+        await publish({"id": uid("evt-pub"), "event": event_name, "subject_id": aid,
+                       "data": item.model_dump(), "timestamp": utcnow().isoformat()})
         return {"id": aid, "process": item.process, "state": item.state, "payload": item.payload}
 
 
 @app.websocket("/v1/activation/stream")
-async def activation_stream(websocket: WebSocket):
+async def activation_stream(websocket: WebSocket, since: datetime | None = None):
     await websocket.accept()
     queue: asyncio.Queue = asyncio.Queue(maxsize=256)
     _subscribers.add(queue)
+    sent: set[str] = set()
     try:
+        # Subscribe before replay so events created during replay are buffered.
+        async with Session() as session:
+            statement = select(EventRow).order_by(EventRow.timestamp)
+            if since is not None:
+                statement = statement.where(EventRow.timestamp > since)
+            rows = (await session.execute(statement)).scalars().all()
+            for row in rows:
+                event = {"id": row.id, "event": row.event, "subject_id": row.subject_id,
+                         "data": row.data, "timestamp": row.timestamp.isoformat()}
+                await websocket.send_json(event)
+                sent.add(row.id)
         await websocket.send_json({"event": "stream.ready", "timestamp": utcnow().isoformat()})
         while True:
             event = await queue.get()
-            await websocket.send_json(event)
+            if event["id"] not in sent:
+                await websocket.send_json(event)
+                sent.add(event["id"])
     except WebSocketDisconnect:
         pass
     finally:
@@ -354,7 +385,20 @@ async def record_causal_test(item: CausalTestIn):
         relation.causal_status = "supported" if item.outcome == "effect_observed" else item.outcome
         await record(session, "causality.tested", item.relation_id, result)
         await session.commit()
-        return result
+    await publish({"id": uid("evt-pub"), "event": "causality.tested", "subject_id": item.relation_id,
+                   "data": result, "timestamp": utcnow().isoformat()})
+    return result
+
+
+@app.get("/v1/events")
+async def list_events(since: datetime | None = None, limit: int = Query(100, ge=1, le=1000)):
+    async with Session() as session:
+        statement = select(EventRow).order_by(EventRow.timestamp).limit(limit)
+        if since is not None:
+            statement = statement.where(EventRow.timestamp > since)
+        rows = (await session.execute(statement)).scalars().all()
+        return [{"id": e.id, "event": e.event, "subject_id": e.subject_id,
+                 "data": e.data, "timestamp": e.timestamp.isoformat()} for e in rows]
 
 
 @app.get("/v1/graph/{node_id}/history")
