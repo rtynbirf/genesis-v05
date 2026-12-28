@@ -1,22 +1,72 @@
-"""AAPS bridge to SINGULYAR Contracts V1: human review intent only.
+"""AAPS bridge to SINGULYAR Contracts V1: reviewer-bound human approval.
 
-This adapter reuses the SINGULYAR envelope/evidence vocabulary. It does not
-send messages, grant capabilities, execute production actions or approve
-artifacts. Transport remains a separate, consent-gated adapter.
+This adapter records a local review decision. It does not provide transport,
+identity authentication, a cryptographic signature, execution, or release
+authority. The approval requirement is bound to one exact intent/artifact/
+action/reviewer tuple so it can be passed to GENESIS as approval evidence.
 """
 from __future__ import annotations
 
 from copy import deepcopy
+from datetime import datetime
+import hashlib
+import json
 from typing import Any
 
 SCHEMA = "aaps.singulyar-review-intent"
-SCHEMA_VERSION = "0.1.0"
+SCHEMA_VERSION = "0.2.0"
 ENVELOPE_STATES = {"не готово", "готово", "отказано"}
 DECISIONS = {"APPROVED", "REJECTED"}
 
 
 class SingulyarAdapterError(ValueError):
     """Invalid AAPS-to-SINGULYAR review contract."""
+
+
+def _canonical_sha256(value: Any) -> str:
+    payload = json.dumps(
+        value, ensure_ascii=False, sort_keys=True, separators=(",", ":")
+    ).encode("utf-8")
+    return hashlib.sha256(payload).hexdigest()
+
+
+def _binding_payload(request: dict[str, Any]) -> dict[str, str]:
+    try:
+        envelope = request["envelope"]
+        inputs = envelope["вход"]
+        values = {
+            "intent_id": envelope["ид"],
+            "intent": envelope["намерение"],
+            "artifact_id": inputs["artifact_id"],
+            "artifact_ref": inputs["artifact_ref"],
+            "reviewer_id": inputs["reviewer_id"],
+            "rationale": inputs["rationale"],
+        }
+    except (KeyError, TypeError) as exc:
+        raise SingulyarAdapterError("review request is missing binding fields") from exc
+    if any(not isinstance(value, str) or not value.strip() for value in values.values()):
+        raise SingulyarAdapterError("review binding fields must be non-empty strings")
+    return values
+
+
+def _validate_binding(request: dict[str, Any]) -> str:
+    if not isinstance(request, dict) or request.get("schema") != SCHEMA:
+        raise SingulyarAdapterError("unsupported review request schema")
+    expected = request.get("binding_sha256")
+    actual = _canonical_sha256(_binding_payload(request))
+    if not isinstance(expected, str) or expected != actual:
+        raise SingulyarAdapterError("review request binding integrity failure")
+    return actual
+
+
+def approval_requirement_for(request: dict[str, Any]) -> str:
+    """Return the exact GENESIS required_approvals token for this review.
+
+    This is a binding identifier, not a signature or proof of reviewer identity.
+    Trust in the reviewer and in who submits approval_evidence remains external.
+    """
+    binding = _validate_binding(request)
+    return "singulyar-review:" + binding
 
 
 def build_review_intent(
@@ -28,11 +78,7 @@ def build_review_intent(
     reviewer_id: str,
     rationale: str,
 ) -> dict[str, Any]:
-    """Create an immutable-by-convention pending review envelope.
-
-    No channel is selected and no data is transmitted. A request is not
-    consent, delivery, acknowledgement, approval or release.
-    """
+    """Create a pending, locally reviewable envelope; never transmit it."""
     fields = {
         "intent_id": intent_id,
         "artifact_id": artifact_id,
@@ -45,6 +91,14 @@ def build_review_intent(
         if not isinstance(value, str) or not value.strip():
             raise SingulyarAdapterError(f"{name} must be a non-empty string")
 
+    binding = {
+        "intent_id": intent_id,
+        "intent": "human_review:" + requested_action,
+        "artifact_id": artifact_id,
+        "artifact_ref": artifact_ref,
+        "reviewer_id": reviewer_id,
+        "rationale": rationale,
+    }
     return {
         "schema": SCHEMA,
         "schema_version": SCHEMA_VERSION,
@@ -52,6 +106,7 @@ def build_review_intent(
         "source_repository": "rtynbirf/singulyar",
         "source_ref": "rumu",
         "source_path": "js/контракты.js",
+        "binding_sha256": _canonical_sha256(binding),
         "envelope": {
             "ид": intent_id,
             "намерение": "human_review:" + requested_action,
@@ -72,6 +127,7 @@ def build_review_intent(
             "reviewer_id": reviewer_id,
             "decided_at": None,
             "evidence_refs": [],
+            "approval_evidence": [],
         },
         "transport": {
             "status": "NOT_CONFIGURED",
@@ -85,6 +141,7 @@ def build_review_intent(
             "approval_is_not_execution": True,
             "approval_is_not_release": True,
             "unknown_states_fail_closed": True,
+            "binding_is_not_authentication": True,
         },
     }
 
@@ -97,41 +154,55 @@ def record_review_decision(
     decided_at: str,
     evidence_refs: list[str] | None = None,
 ) -> dict[str, Any]:
-    """Return a new request with an explicit human decision; never mutate input."""
-    if not isinstance(request, dict) or request.get("schema") != SCHEMA:
-        raise SingulyarAdapterError("unsupported review request schema")
-    if request.get("review", {}).get("status") != "PENDING":
-        raise SingulyarAdapterError("review request is already closed")
+    """Return a new request with one reviewer-bound decision; never mutate input."""
+    binding = _validate_binding(request)
+    review = request.get("review")
+    if not isinstance(review, dict) or review.get("status") != "PENDING":
+        raise SingulyarAdapterError("review request is already closed or malformed")
     if decision not in DECISIONS:
         raise SingulyarAdapterError("decision must be APPROVED or REJECTED")
     if not isinstance(reviewer_id, str) or not reviewer_id.strip():
         raise SingulyarAdapterError("reviewer_id is required")
-    if reviewer_id != request["review"]["reviewer_id"]:
+    if reviewer_id != review.get("reviewer_id"):
         raise SingulyarAdapterError("decision reviewer does not match assigned reviewer")
     if not isinstance(decided_at, str) or not decided_at.strip():
         raise SingulyarAdapterError("decided_at is required")
-    refs = evidence_refs or []
-    if not isinstance(refs, list) or not all(isinstance(x, str) and x.strip() for x in refs):
+    try:
+        parsed_time = datetime.fromisoformat(decided_at.replace("Z", "+00:00"))
+    except ValueError as exc:
+        raise SingulyarAdapterError("decided_at must be an ISO-8601 timestamp") from exc
+    if parsed_time.tzinfo is None or parsed_time.utcoffset() is None:
+        raise SingulyarAdapterError("decided_at must include an explicit timezone")
+
+    refs = [] if evidence_refs is None else evidence_refs
+    if (not isinstance(refs, list)
+            or not all(isinstance(item, str) and item.strip() for item in refs)):
         raise SingulyarAdapterError("evidence_refs must be a list of non-empty strings")
+    if len(set(refs)) != len(refs):
+        raise SingulyarAdapterError("evidence_refs must be unique")
 
     result = deepcopy(request)
+    approval = ["singulyar-review:" + binding] if decision == "APPROVED" else []
     result["review"].update({
         "status": decision,
         "decision": decision,
         "decided_at": decided_at,
         "evidence_refs": list(refs),
+        "approval_evidence": approval,
     })
     result["envelope"]["состояние"] = "готово" if decision == "APPROVED" else "отказано"
     result["envelope"]["выход"] = {
         "review_decision": decision,
         "reviewer_id": reviewer_id,
         "evidence_refs": list(refs),
+        "approval_evidence": approval,
     }
     result["envelope"]["произведено"] = decided_at
     if decision == "REJECTED":
         result["envelope"]["причина"] = "human reviewer rejected the request"
-    # An approval only records a decision. It does not enable transport,
-    # execute a task, change source verdicts, or authorize release.
+
+    # Approval evidence can satisfy only the matching GENESIS approval token.
+    # It does not establish identity, consent, transport, execution, or release.
     result["transport"]["consent"] = False
     result["transport"]["sent"] = False
     result["release_authority"] = False
