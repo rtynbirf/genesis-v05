@@ -208,6 +208,31 @@ class TestGates(unittest.TestCase):
         ))
 
 
+class TestSearchBudget(unittest.TestCase):
+    def test_search_space_over_budget_blocks_without_prefix_bias(self):
+        req = _base_request()
+        req["selection"]["max_candidates"] = 7  # 2*2*2 = 8 combinations
+        report = cd.run_discovery(req)
+        self.assertEqual(report["status"], "BLOCKED")
+        self.assertEqual(report["candidates"], [])
+        self.assertEqual(report["counts"]["generated"], 0)
+        self.assertEqual(report["search"]["search_space_size"], 8)
+        self.assertEqual(report["search"]["explored_count"], 0)
+        self.assertEqual(
+            report["search"]["truncation_policy"],
+            "BLOCK_IF_SPACE_EXCEEDS_BUDGET",
+        )
+        self.assertEqual(report["blockers"][0]["kind"], "search_space_exceeds_budget")
+
+    def test_exact_search_budget_still_explores_all_combinations(self):
+        req = _base_request()
+        req["selection"]["max_candidates"] = 8
+        report = cd.run_discovery(req)
+        self.assertEqual(report["search"]["search_space_size"], 8)
+        self.assertEqual(report["search"]["explored_count"], 8)
+        self.assertEqual(report["counts"]["generated"], 8)
+
+
 class TestSelection(unittest.TestCase):
     def test_selection_is_deterministic(self):
         first = cd.run_discovery(_base_request())
