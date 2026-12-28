@@ -106,6 +106,12 @@ The review found counterexamples that require narrowing and controls. It did not
 
 This supports a narrow claim that modular boundaries and conflict-preserving interfaces are implemented in code. It does not show that integration improves outcomes or that all information survives reintegration.
 
+**Independent CI cross-check for the earlier PROTOHUMAN-001 pilot:** exact HEAD `4985255ce0a0a3a802c68e28ef644116c9c5dc2f` has two completed successful runs:
+- `genesis-v05-watch` run [52265669051](https://github.com/rtynbirf/genesis-v05/actions/runs/52265669051): job `genesis` completed successfully; its steps include Creative Discovery v0.10, Witness final verification, and the Intent-to-verified-artifact path.
+- `А ПОЧЕМУ? — agent PR gate` run [52265675501](https://github.com/rtynbirf/genesis-v05/actions/runs/52265675501): both `selftest` and `agent-pr-gate` jobs completed successfully.
+
+These are CI checks for the cited GENESIS/PROTOHUMAN pilot HEAD. They are not CI evidence for the SE-001 v0.3 document, the MI-017 current source revision, SINGULYAR transport, or a full cross-domain SINGULAR EMERGENT validation.
+
 ### H — Architecture change rehearsal
 
 **Mode:** bounded specification change; no production behavior changed.  
