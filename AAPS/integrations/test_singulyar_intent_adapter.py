@@ -140,5 +140,103 @@ class SingulyarIntentAdapterTests(unittest.TestCase):
             )
 
 
+class SingulyarGenesisApprovalIntegrationTests(unittest.TestCase):
+    def _run(self, approved: bool):
+        from intent_runtime_v08 import execute_intent
+        from planner_v06 import ProcessCatalog, ProcessSpec
+        from runtime_v06 import WorkerRegistry
+
+        review_request = request()
+        required = approval_requirement_for(review_request)
+        if approved:
+            review_request = record_review_decision(
+                review_request, decision="APPROVED",
+                reviewer_id="human:director-01",
+                decided_at="2026-12-28T12:00:00+03:00",
+                evidence_refs=["review://director-01/decision-002"],
+            )
+
+        calls = []
+        catalog = ProcessCatalog()
+        catalog.upsert(
+            ProcessSpec("render", (), ("final_movie",), "render"),
+            "synthetic approval integration test",
+        )
+        workers = WorkerRegistry()
+        def render(_inputs):
+            calls.append("render")
+            return {"final_movie": {"sha256": "synthetic-master-digest"}}
+        workers.register("render", render, version="approval-integration-test-1")
+
+        result = execute_intent(
+            {
+                "intent_id": "review-bound-production-intent",
+                "objective": "Produce only after the exact review requirement is met",
+                "required_outputs": ["final_movie"],
+                "required_approvals": [required],
+            },
+            catalog,
+            workers,
+            approval_evidence=set(review_request["review"]["approval_evidence"]),
+            max_retries=0,
+        )
+        return result, calls
+
+    def test_pending_review_blocks_genesis_before_worker_execution(self):
+        result, calls = self._run(approved=False)
+        self.assertEqual(result["status"], "BLOCKED")
+        self.assertEqual(calls, [])
+        self.assertEqual(result["final_artifacts"], {})
+        self.assertEqual(result["blockers"][0]["kind"], "missing_approvals")
+
+    def test_exact_approved_review_requirement_allows_synthetic_worker(self):
+        result, calls = self._run(approved=True)
+        self.assertEqual(result["status"], "ACCEPTED")
+        self.assertEqual(calls, ["render"])
+        self.assertIn("final_movie", result["final_artifacts"])
+
+    def test_approval_for_another_artifact_does_not_authorize_this_intent(self):
+        from intent_runtime_v08 import execute_intent
+        from planner_v06 import ProcessCatalog, ProcessSpec
+        from runtime_v06 import WorkerRegistry
+
+        approved = record_review_decision(
+            request(), decision="APPROVED", reviewer_id="human:director-01",
+            decided_at="2026-12-28T12:00:00+03:00",
+        )
+        other_request = build_review_intent(
+            intent_id="review-other", artifact_id="OTHER-ARTIFACT",
+            artifact_ref="GENESIS/other@different-digest",
+            requested_action="approve_storyboard",
+            reviewer_id="human:director-01", rationale="Different artifact.",
+        )
+        other_requirement = approval_requirement_for(other_request)
+        catalog = ProcessCatalog()
+        catalog.upsert(
+            ProcessSpec("render", (), ("final_movie",), "render"),
+            "synthetic mismatch test",
+        )
+        workers = WorkerRegistry()
+        calls = []
+        workers.register(
+            "render", lambda _: calls.append("render") or {"final_movie": "movie"},
+            version="approval-integration-test-1",
+        )
+        result = execute_intent(
+            {
+                "intent_id": "review-bound-production-intent",
+                "objective": "Reject approval evidence for another artifact",
+                "required_outputs": ["final_movie"],
+                "required_approvals": [other_requirement],
+            },
+            catalog, workers,
+            approval_evidence=set(approved["review"]["approval_evidence"]),
+            max_retries=0,
+        )
+        self.assertEqual(result["status"], "BLOCKED")
+        self.assertEqual(calls, [])
+        self.assertEqual(result["blockers"][0]["kind"], "missing_approvals")
+
+
 if __name__ == "__main__":
     unittest.main()
