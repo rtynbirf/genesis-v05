@@ -152,7 +152,7 @@ def reconcile_sources(registry: dict[str, Any], candidates: list[dict[str, Any]]
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--registry", type=Path, required=True)
-    parser.add_argument("--candidate", type=Path, required=True)
+    parser.add_argument("--candidate", type=Path, nargs="+", required=True,\n                        help="One candidate, or 2+ candidates for conflict-preserving comparison")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     try:
