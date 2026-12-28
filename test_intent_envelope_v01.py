@@ -437,6 +437,30 @@ class RecoveryTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "invalid NOT_EXECUTED evidence"):
             ie.recover(self.journal, now_utc="2030-01-01T11:05:00Z")
 
+    def test_started_event_cannot_predate_dispatch_intent(self):
+        env = ie.make_envelope(self.payload)
+        ie.dispatch_durable(self.journal, env)
+        ie.append_event(self.journal, {
+            "event": "STARTED", "idempotency_key": env["idempotency_key"],
+            "envelope_id": env["envelope_id"], "attempt": 1,
+            "at_utc": "2020-01-01T00:00:00Z",
+            "lease_deadline_utc": "2020-01-01T00:10:00Z",
+        })
+        with self.assertRaisesRegex(ValueError, "STARTED predates"):
+            ie.recover(self.journal, now_utc="2030-01-01T11:00:00Z")
+
+    def test_lease_deadline_cannot_predate_started_event(self):
+        env = ie.make_envelope(self.payload)
+        ie.dispatch_durable(self.journal, env)
+        ie.append_event(self.journal, {
+            "event": "STARTED", "idempotency_key": env["idempotency_key"],
+            "envelope_id": env["envelope_id"], "attempt": 1,
+            "at_utc": "2030-01-01T10:00:00Z",
+            "lease_deadline_utc": "2030-01-01T09:59:59Z",
+        })
+        with self.assertRaisesRegex(ValueError, "lease_deadline_utc predates STARTED"):
+            ie.recover(self.journal, now_utc="2030-01-01T11:00:00Z")
+
     def test_pre_dispatch_evidence_cannot_authorize_redispatch(self):
         self._dispatch_only()
         ev = ie.make_not_executed_evidence(
