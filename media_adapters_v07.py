@@ -234,13 +234,23 @@ class CommandMediaWorker:
             ]
             if not any("{output}" in token for token in self.command):
                 raise ValueError("provider command must declare an {output} destination")
-            completed = subprocess.run(
-                command, capture_output=True, text=True,
-                timeout=self.timeout_seconds, check=False,
-            )
+            try:
+                completed = subprocess.run(
+                    command, capture_output=True, text=True,
+                    timeout=self.timeout_seconds, check=False,
+                )
+            except subprocess.TimeoutExpired:
+                # TimeoutExpired carries cmd/stdout/stderr; do not persist that payload.
+                raise RuntimeError(
+                    f"provider timed out after {self.timeout_seconds}s; captured output omitted"
+                ) from None
+            stdout_bytes = len((completed.stdout or "").encode("utf-8"))
+            stderr_bytes = len((completed.stderr or "").encode("utf-8"))
             if completed.returncode != 0:
                 raise RuntimeError(
-                    f"provider failed ({completed.returncode}): {completed.stderr[-2000:]}"
+                    f"provider failed (exit={completed.returncode}, "
+                    f"stdout_bytes={stdout_bytes}, stderr_bytes={stderr_bytes}); "
+                    "raw output omitted to protect prompts and credentials"
                 )
             descriptor = self.store.put_file(
                 output, artifact_type=self.artifact_type, producer=self.producer,
@@ -258,16 +268,24 @@ def verify_media(path: str | Path, *, ffprobe: str = "ffprobe",
     media = Path(path)
     if not media.is_file() or media.stat().st_size == 0:
         raise ValueError("media file is missing or empty")
-    proc = subprocess.run(
-        [ffprobe, "-v", "error", "-show_streams", "-show_format", "-of", "json", str(media)],
-        capture_output=True, text=True, timeout=60, check=False,
-    )
+    try:
+        proc = subprocess.run(
+            [ffprobe, "-v", "error", "-show_streams", "-show_format", "-of", "json", str(media)],
+            capture_output=True, text=True, timeout=60, check=False,
+        )
+    except subprocess.TimeoutExpired:
+        raise RuntimeError("ffprobe timed out after 60s; captured output omitted") from None
     if proc.returncode:
-        raise RuntimeError(f"ffprobe failed: {proc.stderr[-2000:]}")
+        stderr_bytes = len((proc.stderr or "").encode("utf-8"))
+        raise RuntimeError(
+            f"ffprobe failed (exit={proc.returncode}, stderr_bytes={stderr_bytes}); "
+            "raw output omitted"
+        )
     try:
         data = json.loads(proc.stdout)
-    except json.JSONDecodeError as exc:
-        raise ValueError("ffprobe returned invalid JSON") from exc
+    except json.JSONDecodeError:
+        # JSONDecodeError retains the entire stdout document in ``doc``; suppress it.
+        raise ValueError("ffprobe returned invalid JSON; raw output omitted") from None
     streams = data.get("streams", [])
     if not isinstance(streams, list):
         raise ValueError("ffprobe streams must be a list")
