@@ -404,7 +404,7 @@ class RecoveryTests(unittest.TestCase):
         self._dispatch_started()
         ev = ie.make_not_executed_evidence(
             self.payload, evidence_id="EV-1", producer="qa-probe",
-            method="registry_scan", observed="no artifact produced")
+            method="registry_scan", observed="no artifact produced", checked_at_utc="2030-01-01T10:11:00Z")
         [d1] = ie.recover(self.journal, now_utc="2030-01-01T11:00:00Z", evidence=[ev])
         self.assertEqual(d1["action"], "ALLOW_REDISPATCH")
         events, _ = ie.load_events(self.journal)
@@ -421,7 +421,7 @@ class RecoveryTests(unittest.TestCase):
         self._dispatch_started()
         ev = ie.make_not_executed_evidence(
             self.payload, evidence_id="EV-TAMPER", producer="qa-probe",
-            method="registry_scan", observed="no artifact produced")
+            method="registry_scan", observed="no artifact produced", checked_at_utc="2030-01-01T10:11:00Z")
         [decision] = ie.recover(
             self.journal, now_utc="2030-01-01T11:00:00Z", evidence=[ev]
         )
@@ -490,7 +490,7 @@ class RecoveryTests(unittest.TestCase):
         self._dispatch_started()
         ev = ie.make_not_executed_evidence(
             self.payload, evidence_id="EV-SELF", producer="qa-probe",
-            method="self_check", observed="trust me")
+            method="self_check", observed="trust me", checked_at_utc="2030-01-01T10:11:00Z")
         ev["producer"] = "worker-x"  # forged: same as payload producer (constructor refuses this)
         [d] = ie.recover(self.journal, now_utc="2030-01-01T11:00:00Z", evidence=[ev])
         self.assertEqual(d["action"], "BLOCK_REDISPATCH")
@@ -499,7 +499,7 @@ class RecoveryTests(unittest.TestCase):
         self._dispatch_started()
         ev = ie.make_not_executed_evidence(
             self.payload, evidence_id="EV-1", producer="qa-probe",
-            method="registry_scan", observed="no artifact produced")
+            method="registry_scan", observed="no artifact produced", checked_at_utc="2030-01-01T10:11:00Z")
         ev["probe"]["observed"] = "actually the artifact exists"  # digest no longer matches
         [d] = ie.recover(self.journal, now_utc="2030-01-01T11:00:00Z", evidence=[ev])
         self.assertEqual(d["action"], "BLOCK_REDISPATCH")
@@ -508,7 +508,7 @@ class RecoveryTests(unittest.TestCase):
         self._dispatch_started()
         ev = ie.make_not_executed_evidence(
             self.payload, evidence_id="EV-1", producer="qa-probe",
-            method="registry_scan", observed="no artifact produced")
+            method="registry_scan", observed="no artifact produced", checked_at_utc="2030-01-01T10:11:00Z")
         ie.recover(self.journal, now_utc="2030-01-01T11:00:00Z", evidence=[ev])
         e2 = ie.make_envelope(self.payload, attempt=2)
         self.assertEqual(ie.dispatch_durable(self.journal, e2)["action"], "DISPATCHED")
