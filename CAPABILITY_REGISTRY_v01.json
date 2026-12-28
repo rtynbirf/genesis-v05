@@ -4,10 +4,10 @@
   "baseline": {
     "repository": "rtynbirf/genesis-v05",
     "ref": "main",
-    "commit": "e9c4631e28f67fb95ee6add66428249c9ffdaaf7",
-    "tree_sha": "5475f97b022dfc36abb7c01ab3d8c2e900118d3f",
+    "commit": "f452f59ea9f82e745fd4691d5b0ce5a1dae2f6ac",
+    "tree_sha": "56f29694d81881f3b722d5297f377c0f5ae0890e",
     "workflow": "genesis-v05-watch",
-    "workflow_run_id": 51751999966,
+    "workflow_run_id": 52271465109,
     "workflow_conclusion": "success"
   },
   "semantics": {
@@ -118,8 +118,8 @@
       "verification": {
         "status": "PASS",
         "workflow": "genesis-v05-watch",
-        "run_id": 51751999966,
-        "run_head_sha": "e9c4631e28f67fb95ee6add66428249c9ffdaaf7",
+        "run_id": 52271465109,
+        "run_head_sha": "f452f59ea9f82e745fd4691d5b0ce5a1dae2f6ac",
         "conclusion": "success"
       },
       "note": "The distributed suite passes, but main Intent runtime does not import distributed_v09.py; unified Intent dispatch/recovery remains a separate integration candidate.",
@@ -254,8 +254,8 @@
       "verification": {
         "status": "PASS",
         "workflow": "genesis-v05-watch",
-        "run_id": 51751999966,
-        "run_head_sha": "e9c4631e28f67fb95ee6add66428249c9ffdaaf7",
+        "run_id": 52271465109,
+        "run_head_sha": "f452f59ea9f82e745fd4691d5b0ce5a1dae2f6ac",
         "conclusion": "success"
       },
       "note": "Witness exists and is exercised by the baseline workflow; code reuse prevents claiming fully independent acceptance."
@@ -322,8 +322,8 @@
       "verification": {
         "status": "PASS",
         "workflow": "genesis-v05-watch",
-        "run_id": 51751999966,
-        "run_head_sha": "e9c4631e28f67fb95ee6add66428249c9ffdaaf7",
+        "run_id": 52271465109,
+        "run_head_sha": "f452f59ea9f82e745fd4691d5b0ce5a1dae2f6ac",
         "conclusion": "success"
       },
       "note": "Exact-baseline full workflow executes planner, runtime, Intent and end-to-end release suites.",
@@ -447,8 +447,8 @@
       "verification": {
         "status": "PASS",
         "workflow": "genesis-v05-watch",
-        "run_id": 51751999966,
-        "run_head_sha": "e9c4631e28f67fb95ee6add66428249c9ffdaaf7",
+        "run_id": 52271465109,
+        "run_head_sha": "f452f59ea9f82e745fd4691d5b0ce5a1dae2f6ac",
         "conclusion": "success"
       },
       "note": "Baseline workflow runs the v0.5 suite, operator run and Witness assertions.",
@@ -539,15 +539,15 @@
         "evidence": [
           {
             "path": "media_adapters_v07.py",
-            "git_blob_sha": "c580e4acb15dbcc899caf3811f6610055ec48dd9"
+            "git_blob_sha": "5a552d1cd41c7a057d84cb2430790cc39419394d"
           }
         ]
       },
       "verification": {
         "status": "PASS",
         "workflow": "genesis-v05-watch",
-        "run_id": 51751999966,
-        "run_head_sha": "e9c4631e28f67fb95ee6add66428249c9ffdaaf7",
+        "run_id": 52271465109,
+        "run_head_sha": "f452f59ea9f82e745fd4691d5b0ce5a1dae2f6ac",
         "conclusion": "success"
       },
       "note": "Adapter and tests exist; it is not demonstrated as part of the full autonomous creative-to-master path.",
@@ -570,7 +570,7 @@
         "evidence": [
           {
             "path": "media_adapters_v07.py",
-            "git_blob_sha": "c580e4acb15dbcc899caf3811f6610055ec48dd9"
+            "git_blob_sha": "5a552d1cd41c7a057d84cb2430790cc39419394d"
           }
         ]
       },
@@ -615,7 +615,7 @@
         "evidence": [
           {
             "path": "AAPS/README.md",
-            "git_blob_sha": "4320d79f77c91ed8fadf4da9a89e5721665094e6"
+            "git_blob_sha": "2418e6d9fb39ba53ad8d7f61e383ebf94f0f7a18"
           },
           {
             "path": "AAPS/research/PROD-024_production_intelligence_autonomous_pipeline_orchestration.md",
@@ -684,7 +684,7 @@
           },
           {
             "path": "AAPS/README.md",
-            "git_blob_sha": "4320d79f77c91ed8fadf4da9a89e5721665094e6"
+            "git_blob_sha": "2418e6d9fb39ba53ad8d7f61e383ebf94f0f7a18"
           }
         ]
       },
@@ -718,7 +718,7 @@
           },
           {
             "path": "AAPS/README.md",
-            "git_blob_sha": "4320d79f77c91ed8fadf4da9a89e5721665094e6"
+            "git_blob_sha": "2418e6d9fb39ba53ad8d7f61e383ebf94f0f7a18"
           }
         ]
       },
@@ -748,7 +748,7 @@
           },
           {
             "path": "AAPS/README.md",
-            "git_blob_sha": "4320d79f77c91ed8fadf4da9a89e5721665094e6"
+            "git_blob_sha": "2418e6d9fb39ba53ad8d7f61e383ebf94f0f7a18"
           }
         ]
       },
@@ -785,7 +785,7 @@
         "evidence": [
           {
             "path": "creative_discovery_v10.py",
-            "git_blob_sha": "ff8ffe310ec559b85d6b8462cfa56ec6d6c31dc5"
+            "git_blob_sha": "7fb8b8664e6ad46a141cdcd7c247c41af8081a29"
           }
         ]
       },
@@ -794,7 +794,7 @@
         "evidence": [
           {
             "path": "test_creative_discovery_v10.py",
-            "git_blob_sha": "426adf3807f43ae43411d00f83a7a7fd46e896e6"
+            "git_blob_sha": "edb6a6c356f8a7f749b736cf6666916a9c72cd60"
           }
         ]
       },
@@ -810,8 +810,8 @@
       "verification": {
         "status": "PASS",
         "workflow": "genesis-v05-watch",
-        "run_id": 51751999966,
-        "run_head_sha": "e9c4631e28f67fb95ee6add66428249c9ffdaaf7",
+        "run_id": 52271465109,
+        "run_head_sha": "f452f59ea9f82e745fd4691d5b0ce5a1dae2f6ac",
         "conclusion": "success"
       },
       "note": "Discovery compiles a candidate to IntentSpec; full autonomous selection and production realization are not claimed.",
@@ -825,7 +825,7 @@
         "evidence": [
           {
             "path": "test_creative_discovery_v10.py",
-            "git_blob_sha": "426adf3807f43ae43411d00f83a7a7fd46e896e6"
+            "git_blob_sha": "edb6a6c356f8a7f749b736cf6666916a9c72cd60"
           }
         ]
       },
@@ -834,7 +834,7 @@
         "evidence": [
           {
             "path": "creative_discovery_v10.py",
-            "git_blob_sha": "ff8ffe310ec559b85d6b8462cfa56ec6d6c31dc5"
+            "git_blob_sha": "7fb8b8664e6ad46a141cdcd7c247c41af8081a29"
           }
         ]
       },
@@ -986,7 +986,7 @@
           },
           {
             "path": "AAPS/README.md",
-            "git_blob_sha": "4320d79f77c91ed8fadf4da9a89e5721665094e6"
+            "git_blob_sha": "2418e6d9fb39ba53ad8d7f61e383ebf94f0f7a18"
           }
         ]
       },
