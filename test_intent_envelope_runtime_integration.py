@@ -82,7 +82,7 @@ class EnvelopeRuntimeSpineIntegrationTests(unittest.TestCase):
 
             # Crash window: DISPATCH_INTENT is durable, but STARTED never arrives.
             [blocked] = envelope.recover(
-                dispatch_journal, now_utc="2026-12-24T12:00:00Z"
+                dispatch_journal, now_utc="2030-01-01T12:00:00Z"
             )
             self.assertEqual(blocked["action"], "BLOCK_REDISPATCH")
 
@@ -101,11 +101,12 @@ class EnvelopeRuntimeSpineIntegrationTests(unittest.TestCase):
                 producer="independent-probe",
                 method="isolated_artifact_registry_probe",
                 observed="no output artifact was published",
-                checked_at_utc="2026-12-24T12:01:00Z",
+                checked_at_utc="2030-01-01T12:01:00Z",
+                checked_at_utc="2030-01-01T12:01:00Z",
             )
             [authorized] = envelope.recover(
                 dispatch_journal,
-                now_utc="2026-12-24T12:02:00Z",
+                now_utc="2030-01-01T12:02:00Z",
                 evidence=[proof],
             )
             self.assertEqual(authorized["action"], "ALLOW_REDISPATCH")
@@ -118,7 +119,7 @@ class EnvelopeRuntimeSpineIntegrationTests(unittest.TestCase):
             envelope.started_durable(
                 dispatch_journal,
                 second,
-                now_utc="2026-12-24T12:03:00Z",
+                now_utc="2030-01-01T12:03:00Z",
             )
 
             catalog, workers = self._runtime(calls)
@@ -158,7 +159,7 @@ class EnvelopeRuntimeSpineIntegrationTests(unittest.TestCase):
 
             envelope.finished_durable(dispatch_journal, second, "FAILED")
             [after_failure] = envelope.recover(
-                dispatch_journal, now_utc="2026-12-24T12:04:00Z"
+                dispatch_journal, now_utc="2030-01-01T12:04:00Z"
             )
             self.assertEqual(after_failure["state"], "FAILED")
             self.assertEqual(after_failure["action"], "ALLOW_REDISPATCH")
