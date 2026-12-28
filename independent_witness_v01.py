@@ -34,6 +34,8 @@ def digest(value: Any) -> str:
 
 def replay_rules(rules: list[dict], case: dict) -> dict | None:
     """Independent rule interpreter; never calls producer execution helpers."""
+    if not isinstance(rules, list) or not isinstance(case, dict):
+        return None
     state = json.loads(canonical(case))
     state.setdefault("data", {})
     state.setdefault("capabilities", [])
@@ -91,7 +93,10 @@ def verify_operator_versions(versions: Any) -> tuple[list[str], set[str]]:
         if version.get("parent_hash") != previous_hash:
             errors.append(f"{label}: parent_hash does not match previous operator")
         expected_depth = 0 if index == 0 else previous_depth + 1
-        if version.get("depth") != expected_depth:
+        depth = version.get("depth")
+        if isinstance(depth, bool) or not isinstance(depth, int) or depth < 0:
+            errors.append(f"{label}: depth must be a non-negative integer")
+        elif depth != expected_depth:
             errors.append(f"{label}: lineage depth mismatch")
         body = {
             "version": version.get("version"),
@@ -110,7 +115,9 @@ def verify_operator_versions(versions: Any) -> tuple[list[str], set[str]]:
             if not isinstance(rule, dict) or rule.get("op") not in ALLOWED_OPS:
                 errors.append(f"{label}.rules[{rule_index}]: unsupported rule")
         previous_hash = operator_hash
-        previous_depth = version.get("depth", expected_depth)
+        # Continue from the expected depth even when an untrusted artifact
+        # supplies a malformed depth; verification must report INVALID, not crash.
+        previous_depth = expected_depth
     return errors, hashes
 
 
@@ -158,8 +165,10 @@ def verify_emergence(document: dict) -> tuple[list[str], dict]:
     versions = document.get("operator_versions")
     if not isinstance(cases, list) or not cases or not isinstance(child, list) or not isinstance(parents, list):
         return ["control_cases, child_rules and parent_rules must be non-empty arrays"], {}
-    if not isinstance(versions, list) or not versions:
-        return ["operator_versions unavailable for rule comparison"], {}
+    if (not isinstance(versions, list) or not versions
+            or any(not isinstance(version, dict) or not isinstance(version.get("rules"), list)
+                   for version in versions)):
+        return ["operator_versions must be objects with rules arrays"], {}
     if child != versions[-1].get("rules"):
         errors.append("child_rules do not match the final operator version")
     expected_parents = [version.get("rules") for version in versions[:-1]]
@@ -205,11 +214,17 @@ def verify_final_state(document: dict) -> list[str]:
     if isinstance(state.get("data"), dict) and len(state["data"]) != document.get("data_keys"):
         errors.append("data_keys differs from final_state")
     versions = document.get("operator_versions", [])
-    if versions and document.get("final_operator_hash") != versions[-1].get("operator_hash"):
-        errors.append("final_operator_hash differs from final operator version")
+    if versions:
+        if not isinstance(versions, list) or not isinstance(versions[-1], dict):
+            errors.append("operator_versions final entry must be an object")
+        elif document.get("final_operator_hash") != versions[-1].get("operator_hash"):
+            errors.append("final_operator_hash differs from final operator version")
     events = document.get("event_ledger", [])
-    if events and events[-1].get("after_hash") != digest(state):
-        errors.append("final event after_hash does not bind final_state")
+    if events:
+        if not isinstance(events, list) or not isinstance(events[-1], dict):
+            errors.append("event_ledger final entry must be an object")
+        elif events[-1].get("after_hash") != digest(state):
+            errors.append("final event after_hash does not bind final_state")
     return errors
 
 
