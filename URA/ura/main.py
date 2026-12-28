@@ -3,7 +3,6 @@ from __future__ import annotations
 import asyncio
 import hashlib
 import ipaddress
-import json
 import os
 import socket
 import uuid
@@ -14,7 +13,7 @@ from urllib.parse import urlparse
 import httpx
 from fastapi import FastAPI, HTTPException, Query, WebSocket, WebSocketDisconnect
 from pydantic import BaseModel, Field, HttpUrl
-from sqlalchemy import DateTime, ForeignKey, JSON, String, Text, select
+from sqlalchemy import DateTime, ForeignKey, JSON, String, select
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
@@ -53,6 +52,7 @@ class RelationRow(Base):
     state: Mapped[str] = mapped_column(String(40), default="active")
     evidence: Mapped[list] = mapped_column(JSON, default=list)
     context: Mapped[list] = mapped_column(JSON, default=list)
+    origin: Mapped[dict] = mapped_column(JSON, default=dict)
     confidence: Mapped[float | None] = mapped_column(nullable=True)
     causal_status: Mapped[str] = mapped_column(String(40), default="untested")
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
@@ -135,6 +135,7 @@ class RelationIn(BaseModel):
     state: str = "active"
     evidence: list = Field(default_factory=list)
     context: list = Field(default_factory=list)
+    origin: dict = Field(default_factory=dict)
     confidence: float | None = None
     causal_status: str = "untested"
 
@@ -232,7 +233,7 @@ async def query_relations(node_id: str, depth: int = Query(1, ge=1, le=5)):
             "nodes": [{"id": n.id, "kind": n.kind, "value": n.value, "origin": n.origin} for n in node_rows],
             "relations": [{"id": r.id, "source": r.source, "target": r.target,
                            "relation": r.relation, "state": r.state, "evidence": r.evidence,
-                           "context": r.context, "confidence": r.confidence,
+                           "context": r.context, "origin": r.origin, "confidence": r.confidence,
                            "causal_status": r.causal_status} for r in edges]
         }
 
