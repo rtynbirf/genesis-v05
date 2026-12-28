@@ -74,6 +74,78 @@ def reconcile(registry: dict[str, Any], candidate: dict[str, Any]) -> dict[str, 
     }
 
 
+def reconcile_sources(registry: dict[str, Any], candidates: list[dict[str, Any]]) -> dict[str, Any]:
+    """Compare >=2 independently located candidates without choosing a winner.
+
+    This composes the existing single-candidate reconciler. It adds no ledger,
+    authority, source fetching, ranking, or automatic promotion.
+    """
+    if not isinstance(candidates, list) or len(candidates) < 2:
+        raise ValueError("at least two source candidates are required")
+    reconciled = [reconcile(registry, item) for item in candidates]
+    source_keys = [
+        (
+            item["candidate_source"]["repository"],
+            item["candidate_source"]["ref"],
+            item["candidate_source"]["path"],
+            item["candidate_source"]["blob_sha"],
+        )
+        for item in reconciled
+    ]
+    if len(set(source_keys)) != len(source_keys):
+        raise ValueError("source candidates must have distinct provenance locators")
+
+    observations: dict[str, list[dict[str, Any]]] = {}
+    for candidate_index, candidate in enumerate(candidates):
+        for field, value in sorted(candidate["fields"].items()):
+            observations.setdefault(field, []).append({
+                "candidate_index": candidate_index,
+                "source": dict(candidate["source"]),
+                "value": value,
+            })
+
+    comparisons = []
+    for field, items in sorted(observations.items()):
+        if len(items) < 2:
+            continue
+        distinct_values = []
+        for item in items:
+            if item["value"] not in distinct_values:
+                distinct_values.append(item["value"])
+        comparisons.append({
+            "field": field,
+            "result": "CROSS_SOURCE_CONFLICT" if len(distinct_values) > 1 else "CROSS_SOURCE_AGREEMENT",
+            "observations": items,
+            "distinct_value_count": len(distinct_values),
+        })
+
+    conflicts = [item for item in comparisons if item["result"] == "CROSS_SOURCE_CONFLICT"]
+    return {
+        "schema": "aaps.multi-source-candidate-reconciliation",
+        "schema_version": "0.1.0",
+        "cycle_id": reconciled[0]["cycle_id"],
+        "candidate_count": len(reconciled),
+        "source_reconciliations": reconciled,
+        "cross_source_comparisons": comparisons,
+        "summary": {
+            "cross_source_conflicts": len(conflicts),
+            "cross_source_agreements": sum(
+                item["result"] == "CROSS_SOURCE_AGREEMENT" for item in comparisons
+            ),
+        },
+        "epistemic_status": "CONFLICTS_PRESERVED" if conflicts else "NO_CROSS_SOURCE_CONFLICT_OBSERVED",
+        "decision": {
+            "winner": None,
+            "source_precedence_applied": False,
+            "values_collapsed": False,
+            "automatic_promotion": False,
+            "canonical": False,
+            "baseline_mutated": False,
+            "requires_human_reconciliation": True,
+        },
+    }
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--registry", type=Path, required=True)
