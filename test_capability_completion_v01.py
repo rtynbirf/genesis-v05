@@ -107,7 +107,7 @@ class CapabilityCompletionTests(unittest.TestCase):
             is_ancestor, error = baseline_is_ancestor(self.root, self.commit, "c" * 40)
         self.assertTrue(is_ancestor)
         self.assertIsNone(error)
-        self.assertEqual(run.call_args.args[0][3:6], ["--is-ancestor", self.commit, "c" * 40])
+        self.assertEqual(run.call_args.args[0][3:], ["merge-base", "--is-ancestor", self.commit, "c" * 40])
 
     def test_non_ancestor_baseline_is_rejected(self):
         completed = subprocess.CompletedProcess(args=["git"], returncode=1, stdout="", stderr="")
