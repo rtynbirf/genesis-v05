@@ -269,3 +269,11 @@ INV_LEDGER.jsonl, .github/dependabot.yml (github-actions only — stdlib-only),
 - Regression tests cover missing, empty and exact-string caller-supplied approvals, plus an end-to-end attempt through `execute_intent()`. All cases must remain BLOCKED with no tasks started and no final artifacts promoted.
 - This is intentionally fail-closed. It does not invent an identity authority, create a signature/trust anchor, claim human sign-off, or permit production execution. Existing approval-dependent work remains blocked until a separately authenticated trust mechanism is integrated and independently verified.
 - No production pipeline, episode asset, G0–G7 gate, release state or operational pause is changed.
+
+
+## 2026-12-28 · capability evidence pointer reconciliation
+
+- PR #309 (media output redaction) and PR #313 (fail-closed human approvals) are merged to main. The exact-HEAD capability-completion audit then correctly detected stale Git-blob evidence references for the changed runtime and test files.
+- Updated only the content-addressed evidence pointers in `CAPABILITY_REGISTRY_v01.json` for `runtime_v06.py`, `test_runtime_v06.py`, `test_intent_runtime_v08.py`, `real_video_runtime_v08.py`, `test_real_video_runtime_v08.py` and `media_adapters_v07.py`.
+- Twelve references were refreshed. Capability dimensions, work-package states, baseline commit/run, blockers, witness verdicts, production pause and authorization fields are unchanged.
+- Exact-HEAD capability-completion validation is pending on this PR. No production execution, G0–G7 advancement or release authorization is implied.
