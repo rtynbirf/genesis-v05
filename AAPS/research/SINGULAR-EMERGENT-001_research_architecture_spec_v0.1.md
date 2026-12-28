@@ -66,7 +66,7 @@ SINGULAR EMERGENT must make these failure modes visible and testable. It is not 
 
 These are operating commitments for inquiry, not untouchable truths about the ultimate structure of reality.
 
-**C1 — Reality is not identical to its descriptions.** A model, measurement, narrative, or interface is an artifact within the world of inquiry; it does not exhaust its subject.
+**C1 — Reality is not identical to its descriptions.** A model, measurement, narrative, or interface is an artifact within the world of inquiry; it does not exhaust its subject. This commitment does not establish a complete metaphysical account of reality or guarantee that reality is fully knowable.
 
 **C2 — Distinctions are useful and may be real without implying isolation.** Analysis may separate aspects, scales, components, and variables. The separation is a research operation and must not be confused with proof that the separated aspects are independent.
 
@@ -81,6 +81,21 @@ These are operating commitments for inquiry, not untouchable truths about the ul
 **C7 — Claims remain revisable in proportion to their evidence.** Revision is not arbitrary: it must identify what evidence, reasoning, or changed conditions justify the update.
 
 **C8 — Unknown is a valid result.** The system must be able to abstain, preserve competing explanations, or report that evidence is insufficient.
+
+### 3.1 The whole, system boundaries, and epistemic limits
+
+The phrase “reality as a whole” may express a useful refusal to mistake an analytical partition for an independently existing universe. It does not, by itself, supply an operational model or an empirical discovery.
+
+The claim that “nothing outside the whole is needed to explain the whole” is true by definition if “whole” means absolutely everything; in that form it is tautological and cannot discriminate between explanations. It must not be used as evidence for a particular ontology, causal structure, or research method.
+
+For every concrete inquiry:
+- define a **provisional system boundary** for the question, not a final boundary around all reality;
+- identify relevant exchanges across that boundary and treat the subject as open when evidence indicates external dependencies;
+- permit nested, overlapping, and competing boundaries where different questions require them;
+- distinguish a methodological whole (the full set of factors included in one analysis) from a metaphysical claim about all that exists;
+- state what is outside the current model and why, rather than silently treating it as nonexistent or irrelevant.
+
+The fact that an observer, instrument, or model is part of reality does not make the model equivalent to its subject, nor does it remove the need for independent checks. Reflexivity is a requirement to examine the research process, not a substitute for evidence.
 
 ## 4. Core conceptual distinctions
 
