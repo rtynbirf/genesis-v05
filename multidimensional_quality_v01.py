@@ -40,7 +40,9 @@ def assess_quality(*, artifact_sha256: str, producer_id: str,
     """Validate independent dimension evidence; never collapse to one score.
 
     Each measurement contains dimension, score, evidence_sha256, method and
-    positive sample_count. Policy maps required dimension names to minimums.
+    positive sample_count. The runtime worker derives evidence_sha256 only from
+    a verified content-addressed qa-evidence artifact produced by the evaluator.
+    Policy maps required dimension names to minimums.
     Missing dimensions yield UNKNOWN; any below-threshold dimension yields FAIL.
     """
     artifact_sha256 = _sha(artifact_sha256, "artifact_sha256")
@@ -142,12 +144,44 @@ class QualityEvidenceWorker:
         actual_sha = digest.hexdigest()
         if actual_sha != descriptor.get("sha256"):
             raise QualityEvidenceError("stored artifact digest does not match descriptor")
+        evaluator_id = inputs.get("evaluator_id")
+        measurements = inputs.get("measurements")
+        if not isinstance(measurements, list):
+            raise QualityEvidenceError("measurements must be a list")
+        verified_measurements = []
+        for index, measurement in enumerate(measurements):
+            if not isinstance(measurement, dict):
+                raise QualityEvidenceError(f"measurements[{index}] must be an object")
+            evidence = measurement.get("evidence")
+            if not isinstance(evidence, dict):
+                raise QualityEvidenceError(
+                    f"measurements[{index}].evidence must be a stored binary descriptor"
+                )
+            if evidence.get("artifact_type") != "qa-evidence":
+                raise QualityEvidenceError(
+                    f"measurements[{index}].evidence must have artifact_type 'qa-evidence'"
+                )
+            if evidence.get("producer") != evaluator_id:
+                raise QualityEvidenceError(
+                    f"measurements[{index}].evidence producer must match evaluator_id"
+                )
+            try:
+                evidence_path = self.store.resolve(evidence)
+            except (OSError, TypeError, ValueError) as exc:
+                raise QualityEvidenceError(
+                    f"measurements[{index}].evidence failed content verification"
+                ) from exc
+            verified = dict(measurement)
+            verified["evidence_sha256"] = hashlib.sha256(
+                evidence_path.read_bytes()
+            ).hexdigest()
+            verified_measurements.append(verified)
         report = assess_quality(
             artifact_sha256=actual_sha,
             producer_id=descriptor.get("producer"),
-            evaluator_id=inputs.get("evaluator_id"),
+            evaluator_id=evaluator_id,
             evaluator_version=inputs.get("evaluator_version"),
-            measurements=inputs.get("measurements"),
+            measurements=verified_measurements,
             policy=inputs.get("policy"),
         )
         report["artifact_id"] = descriptor.get("artifact_id")
