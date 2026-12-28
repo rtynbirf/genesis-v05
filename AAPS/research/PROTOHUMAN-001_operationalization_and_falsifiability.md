@@ -89,4 +89,21 @@ Exact-HEAD CI:
 
 **Interpretation:** the first pilot supports only a narrow claim: multi-candidate structural search can recover feasibility after one synthetic hard-constraint change. The adversarial case falsifies any stronger interpretation of Hamming distance as semantic novelty. No human semantic fidelity, subjective experience, consciousness, generalized robustness or production quality is established.
 
-**Next experiment:** introduce two separately sourced, potentially conflicting corrections and test whether the system preserves their provenance and uncertainty rather than collapsing them into one unqualified constraint. First inspect existing Intent/evidence contracts; do not add a parallel provenance store. Human semantic review remains a separate required measure.
+**Next experiment:** replace synthetic source locators with independently fetched and verified source bytes, then test whether the existing trust mechanisms can establish source identity, authorization scope, revocation state and a checkpoint outside the source custodian's control. Until that is demonstrated, the reconciler's conflict preservation remains a structural result over supplied declarations. Human semantic review remains separate.
+
+
+## 8. Review identity boundary hardening — PR #306
+
+A self-audit found that the adapter could turn a caller-supplied `reviewer_id` plus a public binding digest into the token consumed by GENESIS `required_approvals`. This was inconsistent with the documented boundary: the adapter did not authenticate reviewer identity.
+
+The existing adapter was hardened in place (schema 0.3.0):
+
+- An `APPROVED` input is retained as `UNAUTHENTICATED_DECLARATION`.
+- The adapter emits an empty `approval_evidence` list for both decisions.
+- The envelope state is `не подтверждено`, not `готово`.
+- The GENESIS integration regression now proves that this declaration blocks before the worker executes.
+- The reviewer label, evidence references and binding hash remain declarations; none is an identity credential.
+
+The SINGULYAR adapter workflow passed on PR HEAD `fd0bf013a8e271f73b630f0a9e8c39e97baf82d4` (run `52272297329`). The full repository watcher and PR gate were still running when this note was written.
+
+**Interpretation:** this closes an authorization fail-open path in the AAPS adapter. It does not authenticate a reviewer or complete the trust integration. Next: reuse and verify an existing canonical identity/authority path; do not create a second passport, trust store or authority registry. Until then, no adapter-produced review declaration may satisfy a GENESIS approval gate.
