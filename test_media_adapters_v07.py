@@ -1,10 +1,13 @@
 import hashlib
+import subprocess
+import traceback
 import tempfile
 import unittest
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from unittest.mock import patch
 
-from media_adapters_v07 import BinaryArtifactStore, CommandMediaWorker, register_media_workers
+from media_adapters_v07 import BinaryArtifactStore, CommandMediaWorker, register_media_workers, verify_media
 
 
 class BinaryArtifactStoreTests(unittest.TestCase):
@@ -74,6 +77,93 @@ class BinaryArtifactStoreTests(unittest.TestCase):
             self.assertIn("asset", result)
             self.assertTrue(store.verify(result["asset"]))
             self.assertEqual(result["asset"]["producer"], "fake-provider")
+
+    def test_command_worker_omits_raw_provider_output_on_failure(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            worker = CommandMediaWorker(
+                [
+                    "python3", "-c",
+                    "import sys; sys.stdout.write('private-stdout-sentinel'); "
+                    "sys.stderr.write('private-stderr-sentinel'); sys.exit(7)",
+                    "{output}",
+                ],
+                BinaryArtifactStore(Path(tmp) / "store"),
+                output_name="asset", artifact_type="image", producer="fake-provider",
+            )
+            with self.assertRaises(RuntimeError) as caught:
+                worker({})
+            message = str(caught.exception)
+            self.assertNotIn("private-stdout-sentinel", message)
+            self.assertNotIn("private-stderr-sentinel", message)
+            self.assertIn("stdout_bytes=", message)
+            self.assertIn("stderr_bytes=", message)
+
+    def test_command_worker_timeout_omits_command_and_captured_output(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            worker = CommandMediaWorker(
+                ["python3", "-c", "pass", "{output}"],
+                BinaryArtifactStore(Path(tmp) / "store"),
+                output_name="asset", artifact_type="image", producer="fake-provider",
+            )
+            timeout = subprocess.TimeoutExpired(
+                cmd=["python3", "--prompt", "private-prompt-sentinel"],
+                timeout=1, output="private-stdout-sentinel",
+                stderr="private-stderr-sentinel",
+            )
+            with patch("media_adapters_v07.subprocess.run", side_effect=timeout):
+                with self.assertRaises(RuntimeError) as caught:
+                    worker({})
+            message = str(caught.exception)
+            for secret in (
+                "private-prompt-sentinel", "private-stdout-sentinel",
+                "private-stderr-sentinel",
+            ):
+                self.assertNotIn(secret, message)
+
+    def test_ffprobe_failure_omits_raw_stderr(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            media = Path(tmp) / "clip.mp4"
+            media.write_bytes(b"not-a-real-video")
+            completed = type("Completed", (), {
+                "returncode": 1, "stdout": "", "stderr": "private-ffprobe-sentinel"
+            })()
+            with patch("media_adapters_v07.subprocess.run", return_value=completed):
+                with self.assertRaises(RuntimeError) as caught:
+                    verify_media(media)
+            self.assertNotIn("private-ffprobe-sentinel", str(caught.exception))
+            self.assertIn("stderr_bytes=", str(caught.exception))
+
+    def test_ffprobe_invalid_json_omits_raw_stdout_from_traceback(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            media = Path(tmp) / "clip.mp4"
+            media.write_bytes(b"not-a-real-video")
+            completed = type("Completed", (), {
+                "returncode": 0,
+                "stdout": "{private-json-sentinel",
+                "stderr": "",
+            })()
+            with patch("media_adapters_v07.subprocess.run", return_value=completed):
+                with self.assertRaises(ValueError) as caught:
+                    verify_media(media)
+            rendered = "".join(traceback.format_exception(caught.exception))
+            self.assertNotIn("private-json-sentinel", rendered)
+            self.assertTrue(caught.exception.__suppress_context__)
+
+    def test_ffprobe_timeout_omits_captured_output(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            media = Path(tmp) / "clip.mp4"
+            media.write_bytes(b"not-a-real-video")
+            timeout = subprocess.TimeoutExpired(
+                cmd=["ffprobe", "--private", "private-arg-sentinel"],
+                timeout=60, output="private-stdout-sentinel",
+                stderr="private-stderr-sentinel",
+            )
+            with patch("media_adapters_v07.subprocess.run", side_effect=timeout):
+                with self.assertRaises(RuntimeError) as caught:
+                    verify_media(media)
+            message = str(caught.exception)
+            for secret in ("private-arg-sentinel", "private-stdout-sentinel", "private-stderr-sentinel"):
+                self.assertNotIn(secret, message)
 
     def test_command_worker_rejects_missing_output_placeholder(self):
         with tempfile.TemporaryDirectory() as tmp:
