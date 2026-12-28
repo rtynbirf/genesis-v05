@@ -29,7 +29,7 @@ Statuses are deliberately scoped. “Not established” is not equivalent to “
 ## 3. Ownership boundaries
 
 - **GENESIS-V05** owns executable operator composition, planning, runtime, artifact storage, run manifests and Witness verification.
-- **SINGULYAR** owns its authored creative semantics, human-facing interaction and its source contracts. The S32 production work in PR #280 remains a Draft PR until its own gates pass; it is not silently treated as merged mainline behavior.
+- **SINGULYAR** owns its authored creative semantics, human-facing interaction and its source contracts. The S32 production work in PR #280 was merged into `rumu` (merge commit `25ea50330164a045837efa998e21b17337bbcca1`). This confirms that integration landed; it does not establish a complete AAPS production organism or a finished GENESIS runtime.
 - **AAPS** owns cross-system mapping, animation-production contracts and evidence-labelled integration. Its GENESIS snapshot is read-only; its SINGULYAR review-intent adapter does not send messages, grant capabilities, execute actions or release artifacts.
 - **“Проточеловек” / СИНГУЛЯРНОЕ СТАНОВЛЕНИЕ** remains the research object and hypothesis. It does not own a runtime and must not be used as a claim that the software is conscious.
 
@@ -61,9 +61,11 @@ Protocol:
 
 ## 6. Immediate engineering priority
 
-Do not add another engine. Close the existing gap between **SINGULYAR-authored human review** and **GENESIS-V05's authorized one-run execution** using the existing AAPS adapter and existing release gates. First prove a read-only, reviewer-bound decision round trip; then prove that only a separately authorized decision can satisfy the existing production-authorization input. No transport or release authority is inferred from an approval envelope.
+Do not add another engine. The existing AAPS adapter provides an artifact-bound local review-declaration round trip, but its reviewer label and public SHA-256 binding do not authenticate the reviewer. A code-path defect previously allowed a caller who supplied the assigned reviewer string to emit the token consumed by GENESIS `required_approvals`.
 
-This is the next concrete integration experiment, not a declaration that the bridge already exists.
+The adapter is now fail-closed: an `APPROVED` value is retained as an `UNAUTHENTICATED_DECLARATION`, emits no `approval_evidence`, and cannot satisfy GENESIS execution approval. This is the honest current boundary, not a completed identity integration.
+
+Next, inspect and verify the existing canonical identity/authority mechanisms and their trust roots. Only a cryptographically authenticated, scope-bound attestation from a trusted source may later be adapted into the existing approval input. Until that path is independently verified, review declarations remain non-authorizing. No transport or release authority is inferred from an approval envelope.
 
 
 ## 7. First bounded experiment — observed
