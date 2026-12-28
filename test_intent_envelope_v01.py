@@ -113,7 +113,7 @@ class EnvelopeUnitTests(unittest.TestCase):
             ie.mark_finished(e, "SUCCEEDED")  # DISPATCH_INTENT -> SUCCEEDED forbidden
         ie.mark_started(e, now_utc="2030-01-01T10:00:00Z", lease_seconds=600)
         self.assertEqual(e["dispatch"]["status"], "STARTED")
-        self.assertEqual(e["dispatch"]["lease_deadline_utc"], "2026-12-23T10:10:00Z")
+        self.assertEqual(e["dispatch"]["lease_deadline_utc"], "2030-01-01T10:10:00Z")
         with self.assertRaises(ValueError):
             ie.mark_started(e)  # double START forbidden
         ie.mark_finished(e, "SUCCEEDED", now_utc="2030-01-01T10:05:00Z")
