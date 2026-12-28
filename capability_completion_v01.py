@@ -567,30 +567,104 @@ def current_head(root: Path) -> str | None:
         return None
 
 
-def baseline_is_ancestor(root: Path, baseline_commit: str, head_commit: str) -> tuple[bool | None, str | None]:
-    """Require the evidence baseline to be in the checkout history, not equal to HEAD.
-
-    Pull-request checkouts use GitHub's synthetic merge commit, so equality with
-    HEAD is impossible for a valid PR. Blob hashes and live workflow evidence
-    are still checked against the pinned baseline; ancestry proves the checkout
-    descends from that baseline without demanding a self-referential commit SHA.
-    """
-    if not isinstance(baseline_commit, str) or not HEX40.fullmatch(baseline_commit):
-        return None, "baseline commit is not a valid SHA"
-    if not isinstance(head_commit, str) or not HEX40.fullmatch(head_commit):
-        return None, "checkout HEAD is not a valid SHA"
+def fetch_branch_head(repository: str, branch: str, token: str) -> str:
+    if repository != CANONICAL_REPOSITORY or branch != "main":
+        raise ValueError("baseline branch lookup is restricted to canonical main")
+    if not _nonempty(token):
+        raise ValueError("GITHUB_TOKEN is required for baseline branch lookup")
+    url = f"https://api.github.com/repos/{repository}/git/ref/heads/{branch}"
+    request = Request(url, headers={
+        "Accept": "application/vnd.github+json",
+        "Authorization": f"Bearer {token}",
+        "X-GitHub-Api-Version": "2022-11-28",
+        "User-Agent": "GENESIS-Capability-Completion-Audit",
+    })
     try:
-        result = subprocess.run(
-            ["git", "-C", str(root), "merge-base", "--is-ancestor", baseline_commit, head_commit],
-            capture_output=True, text=True, check=False,
-        )
-    except OSError as exc:
-        return None, f"git ancestry check unavailable: {exc.__class__.__name__}"
-    if result.returncode == 0:
-        return True, None
-    if result.returncode == 1:
-        return False, None
-    return None, f"git ancestry check failed (exit={result.returncode})"
+        with urlopen(request, timeout=15) as response:
+            payload = json.loads(response.read().decode("utf-8"))
+    except (HTTPError, URLError, TimeoutError, json.JSONDecodeError) as exc:
+        raise ValueError(f"cannot resolve canonical main head: {exc.__class__.__name__}") from exc
+    sha = (payload.get("object") or {}).get("sha") if isinstance(payload, dict) else None
+    if not isinstance(sha, str) or not HEX40.fullmatch(sha):
+        raise ValueError("canonical main ref returned an invalid commit SHA")
+    return sha
+
+
+def fetch_compare_status(repository: str, base_commit: str, target_commit: str, token: str) -> str:
+    if repository != CANONICAL_REPOSITORY:
+        raise ValueError(f"live compare is restricted to {CANONICAL_REPOSITORY}")
+    if not isinstance(base_commit, str) or not HEX40.fullmatch(base_commit):
+        raise ValueError("baseline commit is not a valid SHA")
+    if not isinstance(target_commit, str) or not HEX40.fullmatch(target_commit):
+        raise ValueError("baseline target is not a valid SHA")
+    if not _nonempty(token):
+        raise ValueError("GITHUB_TOKEN is required for live ancestry verification")
+    url = f"https://api.github.com/repos/{repository}/compare/{base_commit}...{target_commit}"
+    request = Request(url, headers={
+        "Accept": "application/vnd.github+json",
+        "Authorization": f"Bearer {token}",
+        "X-GitHub-Api-Version": "2022-11-28",
+        "User-Agent": "GENESIS-Capability-Completion-Audit",
+    })
+    try:
+        with urlopen(request, timeout=15) as response:
+            payload = json.loads(response.read().decode("utf-8"))
+    except (HTTPError, URLError, TimeoutError, json.JSONDecodeError) as exc:
+        raise ValueError(f"cannot verify baseline ancestry: {exc.__class__.__name__}") from exc
+    status = payload.get("status") if isinstance(payload, dict) else None
+    if status not in {"ahead", "behind", "identical", "diverged"}:
+        raise ValueError("GitHub compare returned an unknown ancestry status")
+    return status
+
+
+def compare_status_is_ancestor(status: str) -> bool:
+    """GitHub compare 'ahead' means target descends from baseline."""
+    return status in {"ahead", "identical"}
+
+
+def baseline_target_from_event(
+    event_name: str, event: Any, main_head_lookup: Callable[[], str]
+) -> tuple[str | None, str]:
+    """Resolve the stable base commit represented by a GitHub event."""
+    if not isinstance(event, dict):
+        return None, "event payload is not an object"
+    if event_name == "pull_request":
+        pull_request = event.get("pull_request")
+        base = pull_request.get("base") if isinstance(pull_request, dict) else None
+        target = base.get("sha") if isinstance(base, dict) else None
+        if isinstance(target, str) and HEX40.fullmatch(target):
+            return target, "pull_request.base.sha"
+        return None, "pull_request event has no valid base SHA"
+    if event_name == "push":
+        if event.get("ref") == "refs/heads/main":
+            target = event.get("before")
+            if isinstance(target, str) and HEX40.fullmatch(target):
+                return target, "push.before"
+            return None, "main push event has no valid before SHA"
+        try:
+            target = main_head_lookup()
+        except Exception as exc:
+            return None, f"cannot resolve main baseline: {exc.__class__.__name__}"
+        return target, "refs/heads/main"
+    if event_name == "workflow_dispatch":
+        try:
+            target = main_head_lookup()
+        except Exception as exc:
+            return None, f"cannot resolve main baseline: {exc.__class__.__name__}"
+        return target, "refs/heads/main"
+    return None, f"unsupported GitHub event for baseline resolution: {event_name or 'UNKNOWN'}"
+
+
+def event_payload() -> tuple[str, dict]:
+    event_name = os.environ.get("GITHUB_EVENT_NAME", "")
+    event_path = os.environ.get("GITHUB_EVENT_PATH")
+    if not event_path:
+        return event_name, {}
+    try:
+        payload = json.loads(Path(event_path).read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return event_name, {}
+    return event_name, payload if isinstance(payload, dict) else {}
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -616,14 +690,30 @@ def main(argv: list[str] | None = None) -> int:
     errors,report=validate_registry(document,root,workflow_run_lookup=lookup,require_live_run=args.require_live_run_verification)
     head=current_head(root)
     report["current_head"]=head
-    baseline_ancestor, ancestry_error = baseline_is_ancestor(
-        root, report.get("baseline_commit"), head or ""
-    )
-    report["baseline_is_ancestor_of_head"]=baseline_ancestor
-    if ancestry_error:
-        errors.append(ancestry_error)
-    elif baseline_ancestor is False:
-        errors.append("baseline.commit is not an ancestor of checkout HEAD")
+    event_name, event = event_payload()
+    if event_name:
+        target, target_source = baseline_target_from_event(
+            event_name, event,
+            lambda: fetch_branch_head(CANONICAL_REPOSITORY, "main", token or ""),
+        )
+    else:
+        target, target_source = head, "local checkout HEAD"
+    report["baseline_target_commit"]=target
+    report["baseline_target_source"]=target_source
+    baseline_ancestor = None
+    if not target:
+        errors.append("cannot determine stable baseline target for this checkout")
+    else:
+        try:
+            compare_status = fetch_compare_status(
+                CANONICAL_REPOSITORY, report.get("baseline_commit"), target, token or ""
+            )
+            baseline_ancestor = compare_status_is_ancestor(compare_status)
+            if not baseline_ancestor:
+                errors.append(f"baseline.commit is not an ancestor of target (compare status={compare_status})")
+        except Exception as exc:
+            errors.append(f"baseline ancestry verification failed: {exc}")
+    report["baseline_is_ancestor_of_target"]=baseline_ancestor
     report["validation"]="FAIL" if errors else "PASS"
     print(json.dumps(report,ensure_ascii=False,indent=2))
     for error in errors:
