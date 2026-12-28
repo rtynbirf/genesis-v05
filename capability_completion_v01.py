@@ -71,7 +71,7 @@ def valid_scope_pattern(value: Any) -> bool:
     return all(part not in ("", ".", "..") for part in value.split("/"))
 
 
-def verify_refs(value: Any, label: str, root: Path, errors: list[str]) -> list[dict]:
+def verify_refs(value: Any, label: str, root: Path, errors: list[str], baseline_blob_map: dict[str, str] | None = None) -> list[dict]:
     if not isinstance(value, list):
         errors.append(f"{label}: expected an array")
         return []
@@ -92,16 +92,22 @@ def verify_refs(value: Any, label: str, root: Path, errors: list[str]) -> list[d
         if not isinstance(expected, str) or not HEX40.fullmatch(expected):
             errors.append(f"{prefix}: git_blob_sha must be 40 lowercase hex characters")
             continue
-        target = (root / path).resolve()
-        try:
-            target.relative_to(root.resolve())
-        except ValueError:
-            errors.append(f"{prefix}: path escapes repository root")
-            continue
-        if not target.is_file():
-            errors.append(f"{prefix}: evidence file does not exist: {path}")
-            continue
-        actual = git_blob_sha(target.read_bytes())
+        if baseline_blob_map is not None:
+            actual = baseline_blob_map.get(path)
+            if actual is None:
+                errors.append(f"{prefix}: evidence path is missing from the pinned baseline tree: {path}")
+                continue
+        else:
+            target = (root / path).resolve()
+            try:
+                target.relative_to(root.resolve())
+            except ValueError:
+                errors.append(f"{prefix}: path escapes repository root")
+                continue
+            if not target.is_file():
+                errors.append(f"{prefix}: evidence file does not exist: {path}")
+                continue
+            actual = git_blob_sha(target.read_bytes())
         if actual != expected:
             errors.append(f"{prefix}: stale evidence for {path}: expected {expected}, observed {actual}")
             continue
@@ -127,6 +133,48 @@ def fetch_workflow_run(repository: str, run_id: int, token: str) -> dict:
     if not isinstance(payload, dict):
         raise ValueError(f"GitHub workflow run {run_id} response is not an object")
     return payload
+
+def fetch_baseline_blob_map(repository: str, tree_sha: str, token: str) -> dict[str, str]:
+    """Fetch immutable evidence blob IDs from the exact pinned baseline tree.
+
+    PR worktrees may legitimately modify a file that was cited as baseline
+    evidence. Comparing those citations with the PR checkout would conflate
+    baseline provenance with candidate changes.
+    """
+    if repository != CANONICAL_REPOSITORY:
+        raise ValueError(f"baseline tree lookup is restricted to {CANONICAL_REPOSITORY}")
+    if not isinstance(tree_sha, str) or not HEX40.fullmatch(tree_sha):
+        raise ValueError("baseline tree SHA is invalid")
+    url = f"https://api.github.com/repos/{repository}/git/trees/{tree_sha}?recursive=1"
+    request = Request(url, headers={
+        "Accept": "application/vnd.github+json",
+        "Authorization": f"Bearer {token}",
+        "X-GitHub-Api-Version": "2022-11-28",
+        "User-Agent": "GENESIS-Capability-Completion-Audit",
+    })
+    try:
+        with urlopen(request, timeout=20) as response:
+            payload = json.loads(response.read().decode("utf-8"))
+    except (HTTPError, URLError, TimeoutError, json.JSONDecodeError) as exc:
+        raise ValueError(f"cannot fetch pinned baseline tree {tree_sha}: {exc}") from exc
+    if not isinstance(payload, dict) or payload.get("sha") != tree_sha:
+        raise ValueError("GitHub returned a different baseline tree")
+    if payload.get("truncated") is True:
+        raise ValueError("pinned baseline tree response was truncated")
+    entries = payload.get("tree")
+    if not isinstance(entries, list):
+        raise ValueError("pinned baseline tree has no tree entries")
+    blobs: dict[str, str] = {}
+    for entry in entries:
+        if not isinstance(entry, dict) or entry.get("type") != "blob":
+            continue
+        path, blob_sha = entry.get("path"), entry.get("sha")
+        if not valid_relpath(path) or not isinstance(blob_sha, str) or not HEX40.fullmatch(blob_sha):
+            raise ValueError("pinned baseline tree contains an invalid blob entry")
+        if path in blobs:
+            raise ValueError(f"duplicate path in pinned baseline tree: {path}")
+        blobs[path] = blob_sha
+    return blobs
 
 
 def verify_live_run(repository, workflow, run_id, commit, ref, lookup, errors, label) -> bool:
@@ -189,8 +237,12 @@ def validate_registry(
     *,
     workflow_run_lookup: Callable[[str, int], dict] | None = None,
     require_live_run: bool = False,
+    baseline_blob_map: dict[str, str] | None = None,
+    baseline_tree_error: str | None = None,
 ) -> tuple[list[str], dict]:
     errors: list[str] = []
+    if baseline_tree_error:
+        errors.append(f"baseline tree lookup failed: {baseline_tree_error}")
     if not isinstance(document, dict):
         return ["registry root must be an object"], {}
     if document.get("schema") != "genesis.capability-registry":
@@ -305,7 +357,10 @@ def validate_registry(
             status = block.get("status")
             if status not in allowed:
                 errors.append(f"{cap_id}.{name}.status is invalid")
-            evidence = verify_refs(block.get("evidence", []), f"{cap_id}.{name}.evidence", root, errors)
+            evidence = verify_refs(
+                block.get("evidence", []), f"{cap_id}.{name}.evidence",
+                root, errors, baseline_blob_map=baseline_blob_map,
+            )
             if name in {"implementation", "tests"} and status in {"PRESENT", "PARTIAL"} and not evidence:
                 errors.append(f"{cap_id}: {status} {name} requires verified evidence")
             if name == "implementation" and status == "ABSENT" and evidence:
@@ -587,7 +642,24 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     token=os.environ.get("GITHUB_TOKEN")
     lookup=(lambda repository,run_id:fetch_workflow_run(repository,run_id,token)) if token else None
-    errors,report=validate_registry(document,root,workflow_run_lookup=lookup,require_live_run=args.require_live_run_verification)
+    baseline=document.get("baseline") if isinstance(document,dict) else {}
+    baseline_blob_map=None
+    baseline_tree_error=None
+    if token and isinstance(baseline,dict):
+        try:
+            baseline_blob_map=fetch_baseline_blob_map(
+                baseline.get("repository"), baseline.get("tree_sha"), token
+            )
+        except Exception as exc:
+            baseline_blob_map={}
+            baseline_tree_error=str(exc)
+    errors,report=validate_registry(
+        document,root,workflow_run_lookup=lookup,
+        require_live_run=args.require_live_run_verification,
+        baseline_blob_map=baseline_blob_map,
+        baseline_tree_error=baseline_tree_error,
+    )
+    report["baseline_tree_verified"]=baseline_blob_map is not None and baseline_tree_error is None
     head=current_head(root)
     report["current_head"]=head
     report["baseline_matches_head"]=head==report.get("baseline_commit")
