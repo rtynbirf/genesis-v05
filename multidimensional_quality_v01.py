@@ -137,8 +137,9 @@ class QualityEvidenceWorker:
     process that created a descriptor. Evaluator identity remains an explicit,
     unauthenticated claim until a signed provenance mechanism is implemented.
     """
-    def __init__(self, store):
+    def __init__(self, store, *, trusted_evaluator_keys=None):
         self.store = store
+        self.trusted_evaluator_keys = dict(trusted_evaluator_keys or {})
 
     def __call__(self, inputs: dict) -> dict:
         if not isinstance(inputs, dict):
@@ -190,6 +191,21 @@ class QualityEvidenceWorker:
             verified = dict(measurement)
             verified["evidence_sha256"] = evidence_digest.hexdigest()
             verified_measurements.append(verified)
+        evidence_hashes = [
+            item["evidence_sha256"] for item in verified_measurements
+        ]
+        attestation_assurance = "DECLARED_NOT_CRYPTOGRAPHICALLY_ATTESTED"
+        if self.trusted_evaluator_keys:
+            from evaluator_attestation_v01 import verify_attestation
+            verify_attestation(
+                inputs.get("evaluator_attestation"),
+                trusted_keys=self.trusted_evaluator_keys,
+                expected_evaluator_id=evaluator_id,
+                expected_evaluator_version=inputs.get("evaluator_version"),
+                expected_artifact_sha256=actual_sha,
+                expected_evidence_sha256=evidence_hashes,
+            )
+            attestation_assurance = "HMAC_SHA256_TRUSTED_KEY_VERIFIED"
         report = assess_quality(
             artifact_sha256=actual_sha,
             producer_id=descriptor.get("producer"),
@@ -197,6 +213,12 @@ class QualityEvidenceWorker:
             evaluator_version=inputs.get("evaluator_version"),
             measurements=verified_measurements,
             policy=inputs.get("policy"),
+        )
+        report["evaluator_identity_assurance"] = attestation_assurance
+        report["evidence_provenance_assurance"] = (
+            "HMAC_SHA256_TRUSTED_KEY_VERIFIED"
+            if attestation_assurance == "HMAC_SHA256_TRUSTED_KEY_VERIFIED"
+            else "DESCRIPTOR_CLAIM_CONTENT_INTEGRITY_VERIFIED"
         )
         report["artifact_id"] = descriptor.get("artifact_id")
         # Hash the final externally returned report, including artifact_id.
