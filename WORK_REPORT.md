@@ -257,4 +257,6 @@ INV_LEDGER.jsonl, .github/dependabot.yml (github-actions only — stdlib-only),
 - Кодовый HEAD `a0e9f4448a7e6461b36a2acbcb63fe9bc1786caa`: full `genesis-v05-watch` push и PR runs, independent-witness, selftest и agent PR gate SUCCESS. Все 20 этапов watch завершились SUCCESS, включая real ffmpeg и final fail-closed Witness.
 - Production assets, EP003/EP004, G0–G7, approval evidence и release state не изменялись. Это изменение только диагностической поверхности, не художественная/семантическая QA-оценка.
 
+- Дополнительная проверка: `JSONDecodeError` хранит исходный ffprobe stdout в поле `doc`; обработчик теперь подавляет цепочку исходного исключения, а регрессия проверяет отсутствие sentinel в форматированном traceback.
+
 - PR [#308](https://github.com/rtynbirf/genesis-v05/pull/308) opened and marked Ready for review after the code/test HEAD passed both push-triggered `genesis-v05-watch` and `independent-witness`; owner review remains the merge gate.
