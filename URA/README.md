@@ -15,6 +15,16 @@ uvicorn ura.main:app --reload
 
 OpenAPI: `/docs`; health: `/health`.
 
+## Tests
+
+```bash
+cd URA
+pip install -e ".[test]"
+pytest -q
+```
+
+GitHub Actions runs this test suite for changes under `URA/`.
+
 ## Endpoints
 
 - `POST /v1/weights/ingest`: fetch a public HTTP(S) document and store its content hash and provenance.
