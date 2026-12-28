@@ -71,7 +71,7 @@ def valid_scope_pattern(value: Any) -> bool:
     return all(part not in ("", ".", "..") for part in value.split("/"))
 
 
-def verify_refs(value: Any, label: str, root: Path, errors: list[str]) -> list[dict]:
+def verify_refs(value: Any, label: str, root: Path, errors: list[str], baseline_commit: str | None = None) -> list[dict]:
     if not isinstance(value, list):
         errors.append(f"{label}: expected an array")
         return []
@@ -101,9 +101,22 @@ def verify_refs(value: Any, label: str, root: Path, errors: list[str]) -> list[d
         if not target.is_file():
             errors.append(f"{prefix}: evidence file does not exist: {path}")
             continue
-        actual = git_blob_sha(target.read_bytes())
+        if baseline_commit is not None:
+            # Evidence is pinned to the declared historical baseline, not the moving checkout.
+            try:
+                result = subprocess.run(
+                    ["git", "rev-parse", "--verify", f"{baseline_commit}:{path}"],
+                    cwd=root, check=True, capture_output=True, text=True, timeout=15,
+                )
+                actual = result.stdout.strip()
+            except (subprocess.CalledProcessError, subprocess.TimeoutExpired, OSError) as exc:
+                errors.append(f"{prefix}: cannot resolve evidence at baseline {baseline_commit}: {path} ({exc})")
+                continue
+        else:
+            # Backward-compatible mode for isolated unit fixtures without Git history.
+            actual = git_blob_sha(target.read_bytes())
         if actual != expected:
-            errors.append(f"{prefix}: stale evidence for {path}: expected {expected}, observed {actual}")
+            errors.append(f"{prefix}: evidence blob mismatch for {path}: expected {expected}, observed {actual}")
             continue
         verified.append(ref)
     return verified
@@ -242,6 +255,17 @@ def validate_registry(
         errors.append("baseline.workflow_run_id must be a positive integer")
     if baseline.get("workflow_conclusion") != "success":
         errors.append("baseline.workflow_conclusion must be success")
+    if isinstance(commit, str) and HEX40.fullmatch(commit) and isinstance(baseline.get("tree_sha"), str) and HEX40.fullmatch(baseline["tree_sha"]):
+        try:
+            tree_result = subprocess.run(
+                ["git", "rev-parse", "--verify", f"{commit}^{{tree}}"],
+                cwd=root, check=True, capture_output=True, text=True, timeout=15,
+            )
+            observed_tree = tree_result.stdout.strip()
+            if observed_tree != baseline["tree_sha"]:
+                errors.append(f"baseline.tree_sha mismatch: expected {baseline['tree_sha']}, observed {observed_tree}")
+        except (subprocess.CalledProcessError, subprocess.TimeoutExpired, OSError) as exc:
+            errors.append(f"cannot resolve baseline commit/tree {commit}: {exc}")
 
     roles = document.get("roles")
     if not isinstance(roles, list):
@@ -305,7 +329,7 @@ def validate_registry(
             status = block.get("status")
             if status not in allowed:
                 errors.append(f"{cap_id}.{name}.status is invalid")
-            evidence = verify_refs(block.get("evidence", []), f"{cap_id}.{name}.evidence", root, errors)
+            evidence = verify_refs(block.get("evidence", []), f"{cap_id}.{name}.evidence", root, errors, commit if isinstance(commit, str) and HEX40.fullmatch(commit) else None)
             if name in {"implementation", "tests"} and status in {"PRESENT", "PARTIAL"} and not evidence:
                 errors.append(f"{cap_id}: {status} {name} requires verified evidence")
             if name == "implementation" and status == "ABSENT" and evidence:
