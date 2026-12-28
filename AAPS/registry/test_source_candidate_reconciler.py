@@ -87,6 +87,15 @@ class SourceCandidateReconcilerTests(unittest.TestCase):
         self.assertIsNone(result["decision"]["winner"])
         self.assertFalse(result["decision"]["automatic_promotion"])
 
+    def test_multi_source_rejects_different_target_cycles(self):
+        left = candidate()
+        right = candidate()
+        right["cycle_id"] = "C13"
+        right["source"].update({"repository": "rtynbirf/source-b", "path": "corrections/b.json",
+                                "blob_sha": "b" * 40})
+        with self.assertRaisesRegex(ValueError, "same cycle"):
+            reconcile_sources(baseline(), [left, right])
+
     def test_multi_source_requires_distinct_provenance(self):
         item = candidate()
         with self.assertRaisesRegex(ValueError, "distinct provenance"):
