@@ -90,6 +90,7 @@ def assess_quality(*, artifact_sha256: str, producer_id: str,
     report = {"schema": SCHEMA, "status": status,
               "artifact_sha256": artifact_sha256, "producer_id": producer_id,
               "evaluator": {"id": evaluator_id, "version": evaluator_version},
+              "evaluator_identity_assurance": "DECLARED_NOT_CRYPTOGRAPHICALLY_ATTESTED",
               "dimensions": observed, "missing_dimensions": missing,
               "failed_dimensions": failures, "policy": dict(sorted(thresholds.items()))}
     report["report_sha256"] = canonical_digest(report)
@@ -171,10 +172,12 @@ class QualityEvidenceWorker:
                 raise QualityEvidenceError(
                     f"measurements[{index}].evidence failed content verification"
                 ) from exc
+            evidence_digest = hashlib.sha256()
+            with evidence_path.open("rb") as evidence_stream:
+                for chunk in iter(lambda: evidence_stream.read(1024 * 1024), b""):
+                    evidence_digest.update(chunk)
             verified = dict(measurement)
-            verified["evidence_sha256"] = hashlib.sha256(
-                evidence_path.read_bytes()
-            ).hexdigest()
+            verified["evidence_sha256"] = evidence_digest.hexdigest()
             verified_measurements.append(verified)
         report = assess_quality(
             artifact_sha256=actual_sha,
