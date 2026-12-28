@@ -553,7 +553,7 @@ def _validate_event_stream(events: list) -> None:
                     raise ValueError("lease_deadline_utc predates STARTED")
                 lease_deadline_by_env[eid] = lease_deadline
             except (TypeError, ValueError) as exc:
-                raise ValueError(f"journal event {index}: invalid STARTED timing") from exc
+                raise ValueError(f"journal event {index}: invalid STARTED timing: {exc}") from exc
             states[eid] = "STARTED"
             latest_by_key[key] = (attempt, "STARTED")
         elif name == "FINISHED":
