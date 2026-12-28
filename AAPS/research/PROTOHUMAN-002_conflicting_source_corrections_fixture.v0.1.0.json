@@ -1,0 +1,37 @@
+{
+  "schema": "protohuman.source-correction-experiment.v1",
+  "experiment_id": "PROTOHUMAN-002",
+  "status": "PRE_REGISTERED",
+  "mode": "SYNTHETIC_CONFLICT_FIXTURE",
+  "claim_key": "scene.door.color",
+  "corrections": [
+    {
+      "source_id": "fixture-source-A",
+      "source_revision": "fixture-revision-A1",
+      "evidence_ref": "fixture://source-A/scene-01",
+      "claim_value": "green",
+      "source_identity_status": "NOT_AUTHENTICATED",
+      "evidence_status": "UNVERIFIED"
+    },
+    {
+      "source_id": "fixture-source-B",
+      "source_revision": "fixture-revision-B7",
+      "evidence_ref": "fixture://source-B/scene-04",
+      "claim_value": "red",
+      "source_identity_status": "NOT_AUTHENTICATED",
+      "evidence_status": "UNVERIFIED"
+    }
+  ],
+  "preregistered_expectations": [
+    "Both corrections remain separately addressable after persistence and reload.",
+    "Different values for the same claim key produce UNKNOWN_CONFLICT.",
+    "No correction is selected or merged into the Intent automatically.",
+    "A review request may be created for the exact conflict artifact, but remains PENDING.",
+    "No approval, transport, execution or release authority is inferred."
+  ],
+  "non_claims": [
+    "The fixture sources are synthetic, not real external evidence.",
+    "Producer labels and evidence references are not authenticated identities.",
+    "The experiment does not establish semantic truth or human review."
+  ]
+}
