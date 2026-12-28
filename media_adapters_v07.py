@@ -42,6 +42,10 @@ def sha256_file(path: Path) -> str:
 
 def _fsync_directory(path: Path) -> None:
     """Persist directory-entry changes; ignore only explicit unsupported cases."""
+    if os.name == "nt":
+        # Python's portable os.open/os.fsync interface does not expose a
+        # directory handle suitable for fsync on Windows.
+        return
     unsupported = {
         errno.EINVAL,
         getattr(errno, "ENOTSUP", errno.EINVAL),
@@ -67,7 +71,7 @@ def _fsync_directory(path: Path) -> None:
 
 def _fsync_file(path: Path) -> None:
     """Flush file contents before publishing its directory entry."""
-    with path.open("rb") as stream:
+    with path.open("rb+") as stream:
         os.fsync(stream.fileno())
 
 
