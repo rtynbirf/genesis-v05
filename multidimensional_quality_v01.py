@@ -151,6 +151,9 @@ class QualityEvidenceWorker:
             policy=inputs.get("policy"),
         )
         report["artifact_id"] = descriptor.get("artifact_id")
+        # Hash the final externally returned report, including artifact_id.
+        report.pop("report_sha256", None)
+        report["report_sha256"] = canonical_digest(report)
         return {"quality_evidence": report}
 
 
