@@ -123,3 +123,39 @@ def pareto_front(candidates: list[dict]) -> list[dict]:
     return [candidate for candidate in candidates if not any(
         other is not candidate and pareto_dominates(other["scores"], candidate["scores"])
         for other in candidates)]
+
+
+class QualityEvidenceWorker:
+    """Runtime adapter: independently validate evidence for one stored artifact."""
+    def __init__(self, store):
+        self.store = store
+
+    def __call__(self, inputs: dict) -> dict:
+        if not isinstance(inputs, dict):
+            raise TypeError("quality evidence input must be an object")
+        descriptor = inputs.get("artifact")
+        path = self.store.resolve(descriptor)
+        digest = hashlib.sha256()
+        with path.open("rb") as stream:
+            for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+                digest.update(chunk)
+        actual_sha = digest.hexdigest()
+        if actual_sha != descriptor.get("sha256"):
+            raise QualityEvidenceError("stored artifact digest does not match descriptor")
+        report = assess_quality(
+            artifact_sha256=actual_sha,
+            producer_id=descriptor.get("producer"),
+            evaluator_id=inputs.get("evaluator_id"),
+            evaluator_version=inputs.get("evaluator_version"),
+            measurements=inputs.get("measurements"),
+            policy=inputs.get("policy"),
+        )
+        report["artifact_id"] = descriptor.get("artifact_id")
+        return {"quality_evidence": report}
+
+
+def register_quality_evidence_worker(registry, store) -> str:
+    """Register the preference-evidence gate in the existing worker registry."""
+    registry.register("media.qa.preference", QualityEvidenceWorker(store),
+                      version="multidimensional-preference-v1")
+    return "multidimensional-preference-v1"
