@@ -152,3 +152,37 @@ These are CI checks for the cited GENESIS/PROTOHUMAN pilot HEAD. They are not CI
 - Promotion requires independent review and bounded experimental evidence, not conceptual agreement.
 
 **Overall status: INCOMPLETE. No validation PASS claimed.**
+
+
+## 9. Post-audit HEAD and CI re-check — 2026-12-28
+
+**Exact repository HEAD inspected:** `3529ca113ed36173ae2df7f0302e626224ebba76`.
+
+The current HEAD has mixed CI evidence; do not summarize it as globally green:
+
+| Workflow | Run | Result | Scope |
+|---|---:|---|---|
+| `genesis-v05-watch` | [52313965343](https://github.com/rtynbirf/genesis-v05/actions/runs/52313965343) | SUCCESS | `genesis` job; listed GENESIS tests, Intent-to-artifact, media and Witness steps completed successfully |
+| `independent-witness` | [52313965501](https://github.com/rtynbirf/genesis-v05/actions/runs/52313965501) | SUCCESS | Independent verifier, producer artifact, verification and binding steps completed successfully |
+| `pentad` | [52313965428](https://github.com/rtynbirf/genesis-v05/actions/runs/52313965428) | SUCCESS | Self-test, observation/state transition and write steps completed successfully |
+| `GENESIS capability completion audit` | [52313965484](https://github.com/rtynbirf/genesis-v05/actions/runs/52313965484) | **FAILURE** | `capability-completion` failed in evidence-bound registry validation; auditor tests were skipped |
+
+### 9.1 Confirmed cause of capability-completion failure
+
+The failing job log identifies five stale evidence references to `AAPS/README.md` in `CAPABILITY_REGISTRY_v01.json`. The registry expects Git blob SHA `2418e6d9fb39ba53ad8d7f61e383ebf94f0f7a18`, while the current checkout contains `b5e1ef71feecad4600ecbe6e62c0fca7cb2963e3`. The affected entries are:
+
+- `aaps_orchestrator.implementation.evidence[0]`;
+- `aaps_read_only_observation.implementation.evidence[3]`;
+- `aaps_read_only_observation.integration.evidence[2]`;
+- `aaps_read_only_observation.security.evidence[2]`;
+- `multi_agent_execution.implementation.evidence[1]`.
+
+The registry baseline remains commit `fe762cf46997aebbf3159fa151ecf397fe8f9ad8`, whereas the current HEAD is `3529ca113ed36173ae2df7f0302e626224ebba76`. The validator's `verify_refs` currently hashes files from the checked-out working tree, not the historical Git blob at `baseline.commit`. This creates a semantic mismatch with the registry's stated rule that evidence is pinned to the baseline commit. The five changed references are a real stale-evidence signal relative to the current checkout, but the implementation does not distinguish “changed since baseline” from “incorrect at baseline”.
+
+**Disposition:** confirmed validator/evidence-baseline design defect; not repaired in this research pass. Correct repair must verify the blob object at the declared baseline commit (or deliberately advance the baseline and re-pin all evidence and live run records together). Merely replacing five SHA values while retaining the old baseline would conceal the temporal mismatch. No registry or production authority was changed.
+
+### 9.2 Scope correction
+
+These successful and failed runs belong to the exact HEAD above. They do not retroactively validate MI-017's earlier pending CI claim, SINGULYAR transport, the ·02 “ФАБРИКА” package, or the SINGULAR EMERGENT proposal as a whole. The ·02 source artifact remains uninspected: the active-branch README abbreviates its filename and the exact source path and test suite have not yet been established. The audit therefore remains incomplete.
+
+**Updated disposition:** current HEAD has three successful scoped workflows and one failed capability-completion workflow. Overall SINGULAR EMERGENT validation remains **INCOMPLETE; no PASS claimed**.
