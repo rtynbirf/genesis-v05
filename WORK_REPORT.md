@@ -208,3 +208,14 @@ INV_LEDGER.jsonl, .github/dependabot.yml (github-actions only — stdlib-only),
   IMPLEMENTED_TESTS_PENDING: это статус ПРИЁМКИ (ворота 062-069 по
   доказательствам), а не CI; CI зелёный - необходимое, но недостаточное
   условие (ТЗ v2: PR и зелёный CI не равны приёмке).
+
+
+## Волна 2026-12-28 — crash-durable media store и PROTOHUMAN-002 cross-layer integration
+
+- PR #295 слит в `main` (merge `ef613097c031e1140c3103571220a608c9c19c20`): бинарное хранилище v0.7 теперь публикует payload/sidecar через fsync + atomic replace, использует уникальные temp-файлы метаданных и содержит concurrency/corrupt-sidecar регрессии; защищённый workflow получил PR verification trigger/concurrency.
+- PR #304 — узкий portability follow-up: только `media_adapters_v07.py` (Windows directory-fsync limitation и writable descriptor для file fsync). На точном HEAD `84010aac82f198cecf8db2fe72d935db8c4b3031` push workflow `52270534835`, selftest и agent PR gate SUCCESS; 20 шагов full watch завершились SUCCESS, включая real ffmpeg, Final Master QA, v0.8, distributed/Witness v0.9, Creative Discovery v0.10 и финальный fail-closed Witness. PR открыт; обязательное owner review не подменялось.
+- PR #305 слит в `main` (merge `17380ac6a7653a7d5ad6d12f67234fcb2125f660`): существующий AAPS source-candidate reconciler получил multi-source сравнение без winner/precedence/promotion; синтетический эксперимент сохраняет конфликт и provenance locators.
+- PR #306 — cross-layer продолжение #305, только fixture + regression test + research/work report: два synthetic source candidates проходят через существующий `reconcile_sources()`, сохраняются в существующем `runtime_v06.ArtifactRegistry` с parent lineage, затем связываются с PENDING review через существующий AAPS/SINGULYAR adapter. Нет второго provenance store, winner, authenticated source identity, approval evidence, transport, execution или release authority.
+- Для PR #306 кодовый HEAD `9c70a16066e2877d180756b15b45b6bd2826856b`: full `genesis-v05-watch` PR run `52271233808` и push run `52271240732` SUCCESS; selftest и agent PR gate run `52271240677` SUCCESS. Предыдущий прогон на `5fdf6ccef34e2f23aeda7a78a3716be574bc31e2` выявил только пропущенный import `tempfile`; исправление включено до успешного HEAD.
+- PR #291 остаётся OPEN / NOT MERGE-READY: 161 commits ahead, 23 behind на проверенном состоянии; затрагивает `.github/CODEOWNERS`, `.github/workflows/genesis-v05-watch.yml`, `AGENTS.md` и несколько runtime-модулей. Остаются fail-open gate evidence, неподтверждённая recovery identity/trust boundary, protected-path governance и отсутствие независимой проверки. Ни автоматический merge, ни ослабление gate не выполнялись.
+- Производственная пауза и G0–G7 не изменялись. Не создавались episode assets, не выполнялась публикация или release. Синтетические тесты не являются источниковой аутентификацией или человеческой семантической приёмкой.
