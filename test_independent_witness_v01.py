@@ -150,6 +150,34 @@ class IndependentWitnessTests(unittest.TestCase):
         errors,_=self.verify(expected="b"*40)
         self.assertTrue(any("differs from workflow HEAD" in e for e in errors))
 
+    def test_malformed_operator_depth_is_invalid_without_crashing(self):
+        doc = copy.deepcopy(self.document)
+        doc["operator_versions"][0]["depth"] = "not-an-integer"
+        errors, report = self.verify(doc)
+        self.assertEqual(report["verdict"], "INVALID")
+        self.assertTrue(any("depth must be a non-negative integer" in item for item in errors))
+
+    def test_non_object_operator_version_is_invalid_without_crashing(self):
+        doc = copy.deepcopy(self.document)
+        doc["operator_versions"][0] = "malformed"
+        errors, report = self.verify(doc)
+        self.assertEqual(report["verdict"], "INVALID")
+        self.assertTrue(any("must be an object" in item for item in errors))
+
+    def test_non_object_control_case_is_invalid_without_crashing(self):
+        doc = copy.deepcopy(self.document)
+        doc["control_cases"] = [None]
+        errors, report = self.verify(doc)
+        self.assertEqual(report["verdict"], "INVALID")
+        self.assertTrue(errors)
+
+    def test_non_object_final_event_is_invalid_without_crashing(self):
+        doc = copy.deepcopy(self.document)
+        doc["event_ledger"][-1] = None
+        errors, report = self.verify(doc)
+        self.assertEqual(report["verdict"], "INVALID")
+        self.assertTrue(any("must be an object" in item for item in errors))
+
     def test_verifier_has_no_producer_module_imports(self):
         source=Path(__file__).with_name("independent_witness_v01.py").read_text(encoding="utf-8")
         tree=ast.parse(source)
