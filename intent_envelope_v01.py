@@ -631,9 +631,10 @@ def dispatch_durable(journal_path: str | Path, envelope: dict) -> dict:
     """Durably record the intent to dispatch (BEFORE spawning any executor).
 
     Deduplicates by idempotency_key:
-    - an unresolved attempt for the same logical operation -> DEDUP (no append);
-    - an already SUCCEEDED operation        -> NOOP_ALREADY_SUCCEEDED;
-    - otherwise                             -> DISPATCHED (durable append).
+    - DISPATCH_INTENT / STARTED -> DEDUP (no append);
+    - an already SUCCEEDED operation -> NOOP_ALREADY_SUCCEEDED;
+    - UNKNOWN without authenticated witness -> BLOCK_REDISPATCH;
+    - known FAILED operation -> next attempt may be durably appended.
     """
     validate_envelope(envelope)
     events = _load_events_strict(journal_path)
@@ -655,6 +656,11 @@ def dispatch_durable(journal_path: str | Path, envelope: dict) -> dict:
         return {
             "action": "BLOCK_REDISPATCH", "idempotency_key": key,
             "reason": "latest attempt was explicitly cancelled; recovery authorization is required",
+        }
+    if "UNKNOWN" in states:
+        return {
+            "action": "BLOCK_REDISPATCH", "idempotency_key": key,
+            "reason": "UNKNOWN has no authenticated witness authorization; trusted identity verification required",
         }
     expected_attempt = (max(prior_attempts) + 1) if prior_attempts else 1
     if envelope["attempt"] != expected_attempt:
