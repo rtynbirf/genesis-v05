@@ -55,7 +55,8 @@ TRANSITIONS = {
 }
 
 JOURNAL_EVENT_NAMES = {
-    "DISPATCH_INTENT", "STARTED", "FINISHED", "UNKNOWN_MARKED", "CANCELLED",
+    "DISPATCH_INTENT", "STARTED", "FINISHED", "NOT_EXECUTED_EVIDENCE",
+    "UNKNOWN_MARKED", "CANCELLED",
 }
 
 EXECUTOR_FIELDS = {"pid", "host", "worker", "lease_token"}
@@ -462,6 +463,7 @@ def _validate_event_stream(events: list) -> None:
     states: dict[str, str] = {}
     identities: dict[str, tuple[str, int]] = {}
     latest_by_key: dict[str, tuple[int, str]] = {}
+    accepted_evidence: dict[str, tuple[str, str, int]] = {}
 
     def required_text(event: dict, field: str, index: int) -> str:
         value = event.get(field)
@@ -515,7 +517,21 @@ def _validate_event_stream(events: list) -> None:
         if state is None:
             raise ValueError(f"journal event {index}: {name} has no preceding DISPATCH_INTENT")
 
-        if name == "STARTED":
+        if name == "NOT_EXECUTED_EVIDENCE":
+            if state not in {"DISPATCH_INTENT", "STARTED"}:
+                raise ValueError(f"journal event {index}: evidence is invalid after {state}")
+            evidence = event.get("evidence")
+            try:
+                _evidence_selfcheck(evidence, key, _payload_producer(events[:index-1], key))
+            except (TypeError, ValueError) as exc:
+                raise ValueError(f"journal event {index}: invalid NOT_EXECUTED evidence") from exc
+            evidence_id = required_text(event, "evidence_id", index)
+            if evidence.get("evidence_id") != evidence_id:
+                raise ValueError(f"journal event {index}: evidence_id does not match evidence record")
+            if evidence_id in accepted_evidence:
+                raise ValueError(f"journal event {index}: duplicate evidence_id")
+            accepted_evidence[evidence_id] = (eid, key, attempt)
+        elif name == "STARTED":
             if state != "DISPATCH_INTENT":
                 raise ValueError(f"journal event {index}: STARTED is invalid after {state}")
             try:
@@ -534,7 +550,9 @@ def _validate_event_stream(events: list) -> None:
         elif name == "UNKNOWN_MARKED":
             if state not in {"DISPATCH_INTENT", "STARTED"}:
                 raise ValueError(f"journal event {index}: UNKNOWN_MARKED is invalid after {state}")
-            required_text(event, "evidence_id", index)
+            evidence_id = required_text(event, "evidence_id", index)
+            if accepted_evidence.get(evidence_id) != (eid, key, attempt):
+                raise ValueError(f"journal event {index}: UNKNOWN_MARKED lacks preceding bound evidence")
             states[eid] = "UNKNOWN"
             latest_by_key[key] = (attempt, "UNKNOWN")
         elif name == "CANCELLED":
@@ -787,6 +805,15 @@ def recover(
             decision["reason"] = "independent NOT_EXECUTED evidence accepted"
             decision["evidence_id"] = accepted.get("evidence_id")
             if latest_state != "UNKNOWN":
+                append_event(journal_path, {
+                    "event": "NOT_EXECUTED_EVIDENCE",
+                    "idempotency_key": key,
+                    "envelope_id": latest_id,
+                    "attempt": per_env[latest_id]["attempt"],
+                    "at_utc": utc_now_iso(),
+                    "evidence_id": accepted.get("evidence_id"),
+                    "evidence": accepted,
+                })
                 append_event(journal_path, {
                     "event": "UNKNOWN_MARKED",
                     "idempotency_key": key,
