@@ -1,7 +1,7 @@
 # SINGULAR EMERGENT — Research Architecture Specification v0.3
 
 **ID:** SE-001  
-**Status:** PROPOSED, SELF-AUDITING RESEARCH SPECIFICATION v0.2 — not an approved ontology, production runtime, or new AAPS subsystem  
+**Status:** PROPOSED, SELF-AUDITING RESEARCH SPECIFICATION v0.3 — not an approved ontology, production runtime, or new AAPS subsystem  
 **Workspace:** `rtynbirf/genesis-v05/AAPS/research/`  
 **Date:** 2026-12-28  
 **Scope:** cross-domain method for inquiry, model construction, method comparison, evidence reconciliation, architectural self-audit, and controlled revision  
