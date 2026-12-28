@@ -489,6 +489,31 @@ class RecoveryTests(unittest.TestCase):
         [d] = ie.recover(self.journal, now_utc="2030-01-01T11:00:00Z", evidence=[ev])
         self.assertEqual(d["action"], "BLOCK_REDISPATCH")
 
+    def test_legacy_unsigned_unknown_mark_does_not_authorize_retry(self):
+        env = self._dispatch_started()
+        ev = ie.make_not_executed_evidence(
+            self.payload, evidence_id="EV-LEGACY-UNSIGNED", producer="claimed-probe",
+            method="registry_scan", observed="no artifact",
+            checked_at_utc="2030-01-01T10:11:00Z")
+        ie.append_event(self.journal, {
+            "event": "NOT_EXECUTED_EVIDENCE", "idempotency_key": env["idempotency_key"],
+            "envelope_id": env["envelope_id"], "attempt": 1,
+            "at_utc": "2030-01-01T11:00:00Z", "evidence_id": ev["evidence_id"],
+            "evidence": ev,
+        })
+        ie.append_event(self.journal, {
+            "event": "UNKNOWN_MARKED", "idempotency_key": env["idempotency_key"],
+            "envelope_id": env["envelope_id"], "attempt": 1,
+            "at_utc": "2030-01-01T11:00:00Z", "evidence_id": ev["evidence_id"],
+        })
+        retry = ie.make_envelope(self.payload, attempt=2)
+        before, _ = ie.load_events(self.journal)
+        decision = ie.dispatch_durable(self.journal, retry)
+        after, _ = ie.load_events(self.journal)
+        self.assertEqual(decision["action"], "BLOCK_REDISPATCH")
+        self.assertIn("authenticated witness", decision["reason"])
+        self.assertEqual(len(after), len(before))
+
     def test_unsigned_evidence_keeps_dispatch_deduplicated(self):
         self._dispatch_started()
         ev = ie.make_not_executed_evidence(
