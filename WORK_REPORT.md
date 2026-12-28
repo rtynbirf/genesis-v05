@@ -277,3 +277,14 @@ INV_LEDGER.jsonl, .github/dependabot.yml (github-actions only — stdlib-only),
 - Updated only the content-addressed evidence pointers in `CAPABILITY_REGISTRY_v01.json` for `runtime_v06.py`, `test_runtime_v06.py`, `test_intent_runtime_v08.py`, `real_video_runtime_v08.py`, `test_real_video_runtime_v08.py` and `media_adapters_v07.py`.
 - Twelve references were refreshed. Capability dimensions, work-package states, baseline commit/run, blockers, witness verdicts, production pause and authorization fields are unchanged.
 - Exact-HEAD capability-completion validation is pending on this PR. No production execution, G0–G7 advancement or release authorization is implied.
+
+
+## 2026-12-28 · PROTOHUMAN-002 multi-source CLI completion
+
+- Merged PR #315 (squash commit `d5602d2bee64c39c04bc76c71ab94f3771c70fd8`) into `main`.
+- Root cause: `--candidate` accepted multiple paths but the CLI passed the list into the single-candidate path; the existing multi-source reconciliation function was not reachable through normal CLI execution.
+- Corrected CLI dispatch: one file retains the single-source contract; 2+ files invoke `reconcile_sources()`. Source uncertainty is preserved per observation; absent source assessment is represented as `UNKNOWN`, never inferred.
+- Added regression coverage for two-file CLI conflict preservation, single-file compatibility, uncertainty round-trip/default, and malformed uncertainty rejection.
+- Exact PR HEAD `e4fbc3efde321a46a5580c8bd4f5c01ad3a0c017`: genesis, selftest, validate-reconstruction, agent-pr-gate, independent-witness and capability-completion checks all SUCCESS (PR workflow run IDs: 52286491694, 52286491700, 52286491719, 52286491707, 52286491712 respectively).
+- This closes the CLI execution gap only. Source locators/blob SHAs remain unverified claims; no source fetch/authentication, winner selection, canonical promotion, human review, production execution or release authority is implied.
+- Project-wide «А ПОЧЕМУ?» production pause remains ACTIVE; no episode assets or G0–G7 state changed.
