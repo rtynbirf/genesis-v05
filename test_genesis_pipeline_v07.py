@@ -188,6 +188,7 @@ class QualityEvidenceRuntimeTests(unittest.TestCase):
         self.assertEqual(result["artifact_sha256"], self.descriptor["sha256"])
         self.assertEqual(result["producer_id"], "genesis-renderer")
         self.assertEqual(result["evaluator"]["id"], "independent-visual-qa")
+        self.assertEqual(result["evaluator_identity_assurance"], "DECLARED_NOT_CRYPTOGRAPHICALLY_ATTESTED")
         from multidimensional_quality_v01 import canonical_digest
         claimed = result["report_sha256"]
         unsigned = dict(result)
