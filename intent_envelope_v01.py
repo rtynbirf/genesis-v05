@@ -749,6 +749,7 @@ def recover(
     attempt still requires independent NOT_EXECUTED evidence.
     """
     now = _parse_utc(now_utc or utc_now_iso())
+    recovery_at = now.strftime("%Y-%m-%dT%H:%M:%SZ")
     events = _load_events_strict(journal_path)
     per_env: dict[str, dict] = {}
     latest_by_key: dict[str, str] = {}
@@ -842,7 +843,7 @@ def recover(
                     "idempotency_key": key,
                     "envelope_id": latest_id,
                     "attempt": per_env[latest_id]["attempt"],
-                    "at_utc": utc_now_iso(),
+                    "at_utc": recovery_at,
                     "evidence_id": accepted.get("evidence_id"),
                     "evidence": accepted,
                 })
@@ -851,7 +852,7 @@ def recover(
                     "idempotency_key": key,
                     "envelope_id": latest_id,
                     "attempt": per_env[latest_id]["attempt"],
-                    "at_utc": utc_now_iso(),
+                    "at_utc": recovery_at,
                     "evidence_id": accepted.get("evidence_id"),
                 })
         decisions.append(decision)
