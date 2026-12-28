@@ -162,7 +162,8 @@ def fetch_baseline_blob_map(repository: str, commit_sha: str, expected_tree_sha:
     except (HTTPError, URLError, TimeoutError, json.JSONDecodeError) as exc:
         raise ValueError(f"cannot fetch pinned baseline commit {commit_sha}: {exc}") from exc
     commit_tree = commit_payload.get("tree") if isinstance(commit_payload, dict) else None
-    if commit_payload.get("sha") != commit_sha or not isinstance(commit_tree, dict) or commit_tree.get("sha") != expected_tree_sha:
+    if (not isinstance(commit_payload, dict) or commit_payload.get("sha") != commit_sha
+            or not isinstance(commit_tree, dict) or commit_tree.get("sha") != expected_tree_sha):
         raise ValueError("pinned baseline commit does not reference the declared tree SHA")
 
     url = f"https://api.github.com/repos/{repository}/git/trees/{expected_tree_sha}?recursive=1"
