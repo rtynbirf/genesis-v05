@@ -2,13 +2,11 @@ from __future__ import annotations
 
 import copy
 import hashlib
-import subprocess
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import patch
 
-from capability_completion_v01 import baseline_is_ancestor, git_blob_sha, validate_registry
+from capability_completion_v01 import baseline_target_from_event, compare_status_is_ancestor, git_blob_sha, validate_registry
 
 
 class CapabilityCompletionTests(unittest.TestCase):
@@ -98,37 +96,59 @@ class CapabilityCompletionTests(unittest.TestCase):
             workflow_run_lookup=self.live_run if lookup else None,require_live_run=require_live,
         )
 
-    def test_baseline_may_be_ancestor_of_synthetic_pr_merge_head(self):
-        completed = subprocess.CompletedProcess(
-            args=["git", "merge-base", "--is-ancestor", self.commit, "c" * 40],
-            returncode=0, stdout="", stderr="",
+    def test_pull_request_uses_base_sha_not_synthetic_merge_head(self):
+        target, source = baseline_target_from_event(
+            "pull_request",
+            {"pull_request": {"base": {"sha": "c" * 40}}},
+            lambda: self.fail("PR event must use its explicit base SHA"),
         )
-        with patch("capability_completion_v01.subprocess.run", return_value=completed) as run:
-            is_ancestor, error = baseline_is_ancestor(self.root, self.commit, "c" * 40)
-        self.assertTrue(is_ancestor)
-        self.assertIsNone(error)
-        self.assertEqual(run.call_args.args[0][3:], ["merge-base", "--is-ancestor", self.commit, "c" * 40])
+        self.assertEqual(target, "c" * 40)
+        self.assertEqual(source, "pull_request.base.sha")
 
-    def test_non_ancestor_baseline_is_rejected(self):
-        completed = subprocess.CompletedProcess(args=["git"], returncode=1, stdout="", stderr="")
-        with patch("capability_completion_v01.subprocess.run", return_value=completed):
-            is_ancestor, error = baseline_is_ancestor(self.root, self.commit, "c" * 40)
-        self.assertFalse(is_ancestor)
-        self.assertIsNone(error)
+    def test_main_push_uses_before_sha(self):
+        target, source = baseline_target_from_event(
+            "push",
+            {"ref": "refs/heads/main", "before": "d" * 40},
+            lambda: self.fail("main push must use its previous commit"),
+        )
+        self.assertEqual(target, "d" * 40)
+        self.assertEqual(source, "push.before")
 
-    def test_git_ancestry_error_fails_closed(self):
-        completed = subprocess.CompletedProcess(args=["git"], returncode=128, stdout="", stderr="fatal")
-        with patch("capability_completion_v01.subprocess.run", return_value=completed):
-            is_ancestor, error = baseline_is_ancestor(self.root, self.commit, "c" * 40)
-        self.assertIsNone(is_ancestor)
-        self.assertIn("exit=128", error)
+    def test_agent_branch_push_uses_canonical_main_head(self):
+        target, source = baseline_target_from_event(
+            "push",
+            {"ref": "refs/heads/agent/example", "before": "e" * 40},
+            lambda: "f" * 40,
+        )
+        self.assertEqual(target, "f" * 40)
+        self.assertEqual(source, "refs/heads/main")
 
-    def test_invalid_baseline_sha_fails_closed_without_git(self):
-        with patch("capability_completion_v01.subprocess.run") as run:
-            is_ancestor, error = baseline_is_ancestor(self.root, "not-a-sha", "c" * 40)
-        self.assertIsNone(is_ancestor)
-        self.assertIn("not a valid SHA", error)
-        run.assert_not_called()
+    def test_workflow_dispatch_uses_canonical_main_head(self):
+        target, source = baseline_target_from_event(
+            "workflow_dispatch", {}, lambda: "a" * 40
+        )
+        self.assertEqual(target, "a" * 40)
+        self.assertEqual(source, "refs/heads/main")
+
+    def test_missing_pr_base_fails_closed(self):
+        target, source = baseline_target_from_event(
+            "pull_request", {"pull_request": {"base": {}}}, lambda: "a" * 40
+        )
+        self.assertIsNone(target)
+        self.assertIn("no valid base SHA", source)
+
+    def test_unknown_event_fails_closed(self):
+        target, source = baseline_target_from_event("schedule", {}, lambda: "a" * 40)
+        self.assertIsNone(target)
+        self.assertIn("unsupported GitHub event", source)
+
+    def test_compare_ahead_and_identical_mean_baseline_is_ancestor(self):
+        self.assertTrue(compare_status_is_ancestor("ahead"))
+        self.assertTrue(compare_status_is_ancestor("identical"))
+
+    def test_compare_behind_and_diverged_do_not_mean_ancestor(self):
+        self.assertFalse(compare_status_is_ancestor("behind"))
+        self.assertFalse(compare_status_is_ancestor("diverged"))
 
     def test_valid_capability_is_complete_and_package_is_selected(self):
         errors,report=self.validate()
