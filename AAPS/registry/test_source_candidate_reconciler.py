@@ -1,7 +1,13 @@
 import copy
+import json
+import tempfile
 import unittest
+from contextlib import redirect_stderr, redirect_stdout
+from io import StringIO
+from pathlib import Path
+from unittest.mock import patch
 
-from source_candidate_reconciler import reconcile, reconcile_sources
+from source_candidate_reconciler import main, reconcile, reconcile_sources
 
 
 def baseline():
@@ -86,6 +92,79 @@ class SourceCandidateReconcilerTests(unittest.TestCase):
         )
         self.assertIsNone(result["decision"]["winner"])
         self.assertFalse(result["decision"]["automatic_promotion"])
+
+    def test_source_uncertainty_is_preserved_and_absence_remains_unknown(self):
+        left = candidate()
+        left["uncertainty"] = {
+            "status": "LOW",
+            "notes": ["source is a synthetic fixture"],
+            "unresolved": ["blob not fetched independently"],
+        }
+        right = candidate()
+        right["source"].update({
+            "repository": "rtynbirf/source-b",
+            "path": "corrections/b.json",
+            "blob_sha": "b" * 40,
+        })
+        result = reconcile_sources(baseline(), [left, right])
+        observations = result["cross_source_comparisons"][0]["observations"]
+        self.assertEqual(observations[0]["uncertainty"], left["uncertainty"])
+        self.assertEqual(observations[1]["uncertainty"]["status"], "UNKNOWN")
+        self.assertEqual(
+            result["source_reconciliations"][0]["uncertainty"], left["uncertainty"]
+        )
+
+    def test_cli_accepts_two_candidate_files_and_emits_conflict_report(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            registry_path = root / "registry.json"
+            left_path = root / "left.json"
+            right_path = root / "right.json"
+            registry_path.write_text(json.dumps(baseline()), encoding="utf-8")
+            left = candidate()
+            left["fields"] = {"name": "Composition Design Engine"}
+            right = candidate()
+            right["source"].update({
+                "repository": "rtynbirf/source-b",
+                "path": "corrections/b.json",
+                "blob_sha": "b" * 40,
+            })
+            right["fields"] = {"name": "Composition Design System"}
+            left_path.write_text(json.dumps(left), encoding="utf-8")
+            right_path.write_text(json.dumps(right), encoding="utf-8")
+            output = StringIO()
+            with patch("sys.argv", [
+                "source_candidate_reconciler.py", "--registry", str(registry_path),
+                "--candidate", str(left_path), str(right_path),
+            ]), redirect_stdout(output):
+                self.assertEqual(main(), 0)
+            report = json.loads(output.getvalue())
+            self.assertEqual(report["epistemic_status"], "CONFLICTS_PRESERVED")
+            self.assertIsNone(report["decision"]["winner"])
+
+    def test_cli_preserves_single_candidate_mode(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            registry_path = root / "registry.json"
+            candidate_path = root / "candidate.json"
+            registry_path.write_text(json.dumps(baseline()), encoding="utf-8")
+            candidate_path.write_text(json.dumps(candidate()), encoding="utf-8")
+            output = StringIO()
+            with patch("sys.argv", [
+                "source_candidate_reconciler.py", "--registry", str(registry_path),
+                "--candidate", str(candidate_path),
+            ]), redirect_stdout(output):
+                self.assertEqual(main(), 0)
+            report = json.loads(output.getvalue())
+            self.assertEqual(
+                report["schema"], "aaps.cycle-source-candidate-reconciliation"
+            )
+
+    def test_rejects_non_object_uncertainty(self):
+        c = candidate()
+        c["uncertainty"] = "high"
+        with self.assertRaisesRegex(ValueError, "uncertainty must be an object"):
+            reconcile(baseline(), c)
 
     def test_multi_source_rejects_different_target_cycles(self):
         left = candidate()
