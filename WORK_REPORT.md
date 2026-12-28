@@ -326,3 +326,13 @@ PR #291 remains OPEN / unmerged pending independent review. This is CI verificat
 - **Кандидат к проверке:** `b2c16fabc072e15a0bf52617262dec21cdaa0044`. Exact-HEAD push workflow `52267190148` и PR workflows `52267198030` / `52267198038` на момент записи QUEUED; PASS не заявляется. Предыдущий прогон `52266924953` выявил только устаревшее ожидаемое время в одном тесте; исправлено в `b2c16fa`.
 - **PR:** [#291](https://github.com/rtynbirf/genesis-v05/pull/291) открыт, не слит; независимое review отсутствует.
 - **Производственная граница:** PROJECT-WIDE PAUSE остаётся ACTIVE; G0–G7, сценарии, ассеты, аудио, анимация и release authorization не изменялись.
+
+
+## 2026-12-28 · Intent Envelope recovery regressions — exact-HEAD verification
+
+- Self-audit found two stale tests after the recovery policy was correctly tightened: (1) the torn-tail lifecycle fixture used a historical STARTED timestamp after a dispatch timestamp generated at runtime; (2) the hard-kill integration test still expected an unsigned caller-labelled NOT_EXECUTED declaration to authorize redispatch.
+- Corrected only the fixtures in `test_intent_envelope_v01.py`: lifecycle timestamps now remain monotonic; the hard-kill case asserts that unsigned evidence remains unverified, redispatch is blocked, and the next dispatch remains deduplicated. Runtime safety behavior was not weakened.
+- First exact-HEAD run exposed both mismatches; no failure was hidden or waived. Final code/test HEAD: `2600033956c2fef8ae6e0d944ab906b95e45fbc4`.
+- Exact-HEAD verification: `genesis-v05-watch` push run `52268109978` SUCCESS; pull_request run `52268121372` SUCCESS; agent PR gate `52268121423` SUCCESS. The push and PR watcher runs completed the full workflow.
+- This is test/CI verification only. PR #291 remains OPEN and unmerged, with no independent review. Recovery remains fail-closed: unauthenticated NOT_EXECUTED declarations do not authorize redispatch. Production PAUSE and all G0–G7 / release authorization fields remain unchanged.
+- Outstanding merge blockers remain: trusted witness identity integration, stale/diverged PR base reconciliation, protected-path governance changes in this runtime PR, the false-green unmanaged-branch gate path (governance route), and overlap with PR #295. No merge or approval is claimed.
