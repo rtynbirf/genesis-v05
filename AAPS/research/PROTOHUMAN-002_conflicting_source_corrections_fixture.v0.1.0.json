@@ -3,35 +3,43 @@
   "experiment_id": "PROTOHUMAN-002",
   "status": "PRE_REGISTERED",
   "mode": "SYNTHETIC_CONFLICT_FIXTURE",
-  "claim_key": "scene.door.color",
-  "corrections": [
+  "baseline_path": "AAPS/registry/aaps_cycle_registry_reconstruction.v0.1.0.json",
+  "candidates": [
     {
-      "source_id": "fixture-source-A",
-      "source_revision": "fixture-revision-A1",
-      "evidence_ref": "fixture://source-A/scene-01",
-      "claim_value": "green",
-      "source_identity_status": "NOT_AUTHENTICATED",
-      "evidence_status": "UNVERIFIED"
+      "cycle_id": "C12",
+      "source": {
+        "repository": "fixture/source-a",
+        "ref": "fixture-revision-A1",
+        "path": "corrections/C12.json",
+        "blob_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "fields": {
+        "name": "Composition Design Engine"
+      }
     },
     {
-      "source_id": "fixture-source-B",
-      "source_revision": "fixture-revision-B7",
-      "evidence_ref": "fixture://source-B/scene-04",
-      "claim_value": "red",
-      "source_identity_status": "NOT_AUTHENTICATED",
-      "evidence_status": "UNVERIFIED"
+      "cycle_id": "C12",
+      "source": {
+        "repository": "fixture/source-b",
+        "ref": "fixture-revision-B7",
+        "path": "corrections/C12.json",
+        "blob_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      "fields": {
+        "name": "Composition Design System"
+      }
     }
   ],
   "preregistered_expectations": [
-    "Both corrections remain separately addressable after persistence and reload.",
-    "Different values for the same claim key produce UNKNOWN_CONFLICT.",
-    "No correction is selected or merged into the Intent automatically.",
-    "A review request may be created for the exact conflict artifact, but remains PENDING.",
-    "No approval, transport, execution or release authority is inferred."
+    "Existing AAPS source_candidate_reconciler.reconcile_sources preserves both distinct source locators and both values.",
+    "Different values for the same field of the same target cycle produce CONFLICTS_PRESERVED / CROSS_SOURCE_CONFLICT.",
+    "No candidate wins; no source precedence is applied; values are not collapsed; the baseline is not mutated.",
+    "The existing ArtifactRegistry persists the two candidate records and the reconciliation bundle with parent lineage.",
+    "The existing AAPS review adapter can bind a pending review request to the exact conflict artifact; it remains PENDING."
   ],
   "non_claims": [
-    "The fixture sources are synthetic, not real external evidence.",
+    "Source locators and blob SHA values are synthetic fixture values, not fetched or authenticated external sources.",
     "Producer labels and evidence references are not authenticated identities.",
-    "The experiment does not establish semantic truth or human review."
+    "The experiment does not establish truth, semantic adjudication, human approval, execution authority or release authority."
   ]
 }
