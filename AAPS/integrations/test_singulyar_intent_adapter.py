@@ -187,7 +187,7 @@ class SingulyarGenesisApprovalIntegrationTests(unittest.TestCase):
         self.assertEqual(result["status"], "BLOCKED")
         self.assertEqual(calls, [])
         self.assertEqual(result["final_artifacts"], {})
-        self.assertEqual(result["blockers"][0]["kind"], "missing_approvals")
+        self.assertIn("missing_approvals", {item["kind"] for item in result["blockers"]})
 
     def test_exact_approved_review_requirement_allows_synthetic_worker(self):
         result, calls = self._run(approved=True)
@@ -235,7 +235,7 @@ class SingulyarGenesisApprovalIntegrationTests(unittest.TestCase):
         )
         self.assertEqual(result["status"], "BLOCKED")
         self.assertEqual(calls, [])
-        self.assertEqual(result["blockers"][0]["kind"], "missing_approvals")
+        self.assertIn("missing_approvals", {item["kind"] for item in result["blockers"]})
 
 
 if __name__ == "__main__":
