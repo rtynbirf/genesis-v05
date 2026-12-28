@@ -107,6 +107,15 @@ class SingulyarIntentAdapterTests(unittest.TestCase):
                 decided_at="2026-12-18T12:00:00Z",
             )
 
+    def test_non_string_decisions_rejected_with_adapter_error(self):
+        for decision in (None, 1, [], {}):
+            with self.subTest(decision=decision):
+                with self.assertRaises(SingulyarAdapterError):
+                    record_review_decision(
+                        request(), decision=decision, reviewer_id="human:director-01",
+                        decided_at="2026-12-18T12:00:00Z",
+                    )
+
     def test_second_decision_rejected(self):
         first = record_review_decision(
             request(), decision="APPROVED", reviewer_id="human:director-01",
