@@ -1,12 +1,20 @@
 import copy
 import unittest
 
-from singulyar_intent_adapter import (
-    SingulyarAdapterError,
-    approval_requirement_for,
-    build_review_intent,
-    record_review_decision,
-)
+try:
+    from .singulyar_intent_adapter import (
+        SingulyarAdapterError,
+        approval_requirement_for,
+        build_review_intent,
+        record_review_decision,
+    )
+except ImportError:  # direct execution from AAPS/integrations
+    from singulyar_intent_adapter import (
+        SingulyarAdapterError,
+        approval_requirement_for,
+        build_review_intent,
+        record_review_decision,
+    )
 
 
 def request():
