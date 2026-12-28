@@ -46,6 +46,9 @@ def _binding_payload(request: dict[str, Any]) -> dict[str, str]:
         raise SingulyarAdapterError("review request is missing binding fields") from exc
     if any(not isinstance(value, str) or not value.strip() for value in values.values()):
         raise SingulyarAdapterError("review binding fields must be non-empty strings")
+    review = request.get("review")
+    if not isinstance(review, dict) or review.get("reviewer_id") != values["reviewer_id"]:
+        raise SingulyarAdapterError("assigned reviewer does not match bound reviewer")
     return values
 
 
