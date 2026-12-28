@@ -1,7 +1,7 @@
 import copy
 import unittest
 
-from source_candidate_reconciler import reconcile
+from source_candidate_reconciler import reconcile, reconcile_sources
 
 
 def baseline():
@@ -46,6 +46,51 @@ class SourceCandidateReconcilerTests(unittest.TestCase):
         c["fields"] = {"outputs": ["Composition Blueprint"]}
         result = reconcile(baseline(), c)
         self.assertEqual(result["comparisons"][0]["result"], "NEW_EVIDENCE")
+
+    def test_two_independent_conflicting_sources_are_preserved_without_winner(self):
+        left = candidate()
+        left["source"].update({"repository": "rtynbirf/source-a", "path": "corrections/a.json"})
+        left["fields"] = {"name": "Composition Design Engine"}
+        right = candidate()
+        right["source"].update({"repository": "rtynbirf/source-b", "path": "corrections/b.json",
+                                "blob_sha": "b" * 40})
+        right["fields"] = {"name": "Composition Design System"}
+        result = reconcile_sources(baseline(), [left, right])
+        self.assertEqual(result["candidate_count"], 2)
+        self.assertEqual(result["epistemic_status"], "CONFLICTS_PRESERVED")
+        conflict = result["cross_source_comparisons"][0]
+        self.assertEqual(conflict["result"], "CROSS_SOURCE_CONFLICT")
+        self.assertEqual(
+            [item["value"] for item in conflict["observations"]],
+            ["Composition Design Engine", "Composition Design System"],
+        )
+        self.assertEqual(
+            [item["source"]["repository"] for item in conflict["observations"]],
+            ["rtynbirf/source-a", "rtynbirf/source-b"],
+        )
+        self.assertIsNone(result["decision"]["winner"])
+        self.assertFalse(result["decision"]["source_precedence_applied"])
+        self.assertFalse(result["decision"]["values_collapsed"])
+        self.assertFalse(result["decision"]["automatic_promotion"])
+
+    def test_two_sources_that_agree_are_reported_without_promotion(self):
+        left = candidate()
+        right = candidate()
+        right["source"].update({"repository": "rtynbirf/source-b", "path": "corrections/b.json",
+                                "blob_sha": "b" * 40})
+        result = reconcile_sources(baseline(), [left, right])
+        self.assertEqual(result["epistemic_status"], "NO_CROSS_SOURCE_CONFLICT_OBSERVED")
+        self.assertEqual(
+            result["cross_source_comparisons"][0]["result"],
+            "CROSS_SOURCE_AGREEMENT",
+        )
+        self.assertIsNone(result["decision"]["winner"])
+        self.assertFalse(result["decision"]["automatic_promotion"])
+
+    def test_multi_source_requires_distinct_provenance(self):
+        item = candidate()
+        with self.assertRaisesRegex(ValueError, "distinct provenance"):
+            reconcile_sources(baseline(), [item, copy.deepcopy(item)])
 
     def test_rejects_bad_blob_sha(self):
         c = candidate()
