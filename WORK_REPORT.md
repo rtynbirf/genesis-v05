@@ -248,3 +248,15 @@ INV_LEDGER.jsonl, .github/dependabot.yml (github-actions only — stdlib-only),
 - Production pause RШ-027 остаётся ACTIVE; capability acceptance, human sign-off и production authorization автоматически не повышаются.
 
 
+
+
+## 2026-12-28 · Capability audit baseline-tree evidence correction
+
+- The new capability completion audit initially compared evidence blob IDs pinned to `baseline.commit` / `baseline.tree_sha` with files in the current PR checkout. This incorrectly treated legitimate candidate edits to baseline-referenced files as stale historical evidence.
+- Fixed `capability_completion_v01.py`: it now fetches the exact pinned Git commit, verifies its declared tree SHA, fetches the recursive immutable tree, and checks every evidence path against that baseline tree's Git blob SHA. It does not confuse the mutable PR worktree with the historical baseline.
+- The lookup fails closed on wrong commit/tree binding, API errors, malformed or truncated trees, invalid blob entries, missing paths and mismatched blob SHAs. Offline/unit-test mode retains local-worktree verification.
+- Added regressions proving (1) a modified PR worktree does not invalidate baseline evidence, (2) a mismatched baseline blob is rejected, and (3) a path absent from the pinned baseline tree is rejected.
+- Exact code/test HEAD `8ded98dafd3514e36b5ea17b345d43c083601aec`: capability-completion audit push run `52273888933` SUCCESS (registry validation + unit tests); full genesis-v05-watch push `52273888934` SUCCESS; Independent Witness push `52273889175` SUCCESS; full watcher PR run `52273956267` SUCCESS; capability-completion PR run `52273956361` SUCCESS; Independent Witness PR run `52273956271` SUCCESS.
+- Agent PR gate `52273956240` is BLOCKED by the base-branch GLOBAL FREEZE for project «А ПОЧЕМУ?». This is a governance hold, not a code failure; no bypass or merge was attempted.
+- PR #310 remains OPEN / unmerged. The validator correction is required by PR #306 because its legitimate AAPS README and Creative Discovery test changes touch files referenced by the pinned baseline inventory.
+- This remains a read-only audit correction. It does not promote any capability, change production gates, infer human sign-off or authorize production execution.
