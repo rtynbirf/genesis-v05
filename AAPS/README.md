@@ -45,6 +45,14 @@ AAPS не является частью конкретного мультсер�
 |---|---|---|
 | [Research-to-Runtime Readiness](architecture/research_to_runtime_readiness.v0.1.0.json) | Разделяет исследовательские досье, существующих владельцев механизмов, reuse-кандидатов и реально подключённые адаптеры для NAR-022, WM-012/WLD-023, PROD-024 и Quality Intelligence | Evidence-labelled baseline; не канонический MCR и не разрешение на production execution |
 
+## СИНГУЛЯРНОЕ СТАНОВЛЕНИЕ / «Проточеловек»
+
+[PROTOHUMAN-001](research/PROTOHUMAN-001_operationalization_and_falsifiability.md) сопоставляет исследовательскую модель субъекта с уже существующими возможностями GENESIS-V05 и SINGULYAR. Это evidence-labelled карта, а не новый runtime и не заявление о машинном сознании.
+
+Машиночитаемый статус: [research_to_runtime_readiness.v0.1.0.json](architecture/research_to_runtime_readiness.v0.1.0.json), домен `subject.becoming_and_reflection` — `RESEARCH_ONLY_WITH_BOUNDED_MECHANISM_CANDIDATES`.
+
+Следующий эксперимент: сравнить несколько различимых интерпретаций одного зафиксированного человеческого Intent с single-path baseline на заранее зарегистрированных критериях; сохранить происхождение, человеческое семантическое решение и независимую проверку. Неизвестный или отрицательный результат сохраняется, а не переименовывается в PASS.
+
 ## Архитектурные принципы
 
 1. **Одна система — отдельная область ответственности.** AAPS не смешивает собственную готовность с готовностью конкретного мультфильма или серии.

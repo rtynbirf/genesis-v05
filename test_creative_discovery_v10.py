@@ -316,5 +316,97 @@ class TestIntegration(unittest.TestCase):
         self.assertEqual(report["status"], "SELECTED")
 
 
+class TestProtohumanContextPerturbationExperiment(unittest.TestCase):
+    """Pre-registered structural pilot; not a test of subjective meaning."""
+
+    def test_multi_candidate_search_recovers_after_context_constraint_changes(self):
+        # Frozen baseline: this one-path candidate is valid before perturbation.
+        baseline_axes = {
+            "carrier": "transforming_object",
+            "vantage": "macro_detail",
+            "dramaturgy_frame": "question_search",
+        }
+        baseline_request = _base_request()
+        baseline_report = cd.run_discovery(baseline_request)
+        self.assertEqual(baseline_report["status"], "SELECTED")
+        baseline_candidate = next(
+            item for item in baseline_report["candidates"]
+            if item["axes"] == baseline_axes
+        )
+        self.assertEqual(baseline_candidate["verdict"], "ELIGIBLE")
+
+        # Pre-registered context perturbation: the selected one-path carrier
+        # may no longer use the word "объект". No other input is changed.
+        perturbed_request = copy.deepcopy(baseline_request)
+        perturbed_request["discovery_id"] = "DISC-TEST-001-CONTEXT-PERTURBED"
+        perturbed_request["intent"]["must_not_say"] = [
+            *perturbed_request["intent"]["must_not_say"], "объект"
+        ]
+        perturbed_report = cd.run_discovery(perturbed_request)
+        self.assertEqual(perturbed_report["status"], "SELECTED")
+
+        single_path_after = next(
+            item for item in perturbed_report["candidates"]
+            if item["axes"] == baseline_axes
+        )
+        self.assertEqual(single_path_after["verdict"], "REJECTED")
+        self.assertTrue(any("must_not_say" in reason for reason in single_path_after["reasons"]))
+
+        # The multi-candidate path must retain at least one distinct feasible
+        # alternative instead of silently preserving the invalidated choice.
+        alternatives = [
+            item for item in perturbed_report["candidates"]
+            if item["verdict"] == "ELIGIBLE"
+        ]
+        self.assertTrue(alternatives)
+        self.assertNotEqual(perturbed_report["selection"]["axes"], baseline_axes)
+        self.assertEqual(
+            perturbed_report["provenance"]["request_sha256"],
+            cd._sha256(perturbed_request),
+        )
+        self.assertEqual(
+            baseline_report["provenance"]["request_sha256"],
+            cd._sha256(baseline_request),
+        )
+
+
+class TestStructuralDiversityBoundary(unittest.TestCase):
+    def test_different_axis_ids_do_not_establish_semantic_novelty(self):
+        request = _base_request()
+        variants = request["axes"][0]["variants"]
+        # Adversarial fixture: distinct identifiers, identical authored content.
+        variants[1]["pitch"] = variants[0]["pitch"]
+        variants[1]["beats"] = copy.deepcopy(variants[0]["beats"])
+
+        report = cd.run_discovery(request)
+        self.assertEqual(report["status"], "SELECTED")
+        left = next(
+            item for item in report["candidates"]
+            if item["axes"] == {
+                "carrier": "transforming_object",
+                "vantage": "hero_gaze",
+                "dramaturgy_frame": "question_search",
+            }
+        )
+        right = next(
+            item for item in report["candidates"]
+            if item["axes"] == {
+                "carrier": "journey_inside",
+                "vantage": "hero_gaze",
+                "dramaturgy_frame": "question_search",
+            }
+        )
+        self.assertEqual(left["verdict"], "ELIGIBLE")
+        self.assertEqual(right["verdict"], "ELIGIBLE")
+        self.assertEqual(left["pitch"], right["pitch"])
+        self.assertEqual(left["beats"], right["beats"])
+        self.assertEqual(cd._hamming(left["axes"], right["axes"], ["carrier", "vantage", "dramaturgy_frame"]), 1)
+        self.assertEqual(
+            report["diversity_assurance"]["level"],
+            "STRUCTURAL_AXIS_DISTANCE_ONLY",
+        )
+        self.assertFalse(report["diversity_assurance"]["semantic_equivalence_checked"])
+
+
 if __name__ == "__main__":
     unittest.main()
