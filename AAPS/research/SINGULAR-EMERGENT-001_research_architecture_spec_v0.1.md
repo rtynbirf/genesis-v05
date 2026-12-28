@@ -1,10 +1,10 @@
-# SINGULAR EMERGENT — Research Architecture Specification v0.1
+# SINGULAR EMERGENT — Research Architecture Specification v0.2
 
 **ID:** SE-001  
-**Status:** PROPOSED RESEARCH SPECIFICATION — not an approved ontology, production runtime, or new AAPS subsystem  
+**Status:** PROPOSED, SELF-AUDITING RESEARCH SPECIFICATION v0.2 — not an approved ontology, production runtime, or new AAPS subsystem  
 **Workspace:** `rtynbirf/genesis-v05/AAPS/research/`  
 **Date:** 2026-12-28  
-**Scope:** cross-domain method for inquiry, model construction, method comparison, evidence reconciliation, and controlled revision  
+**Scope:** cross-domain method for inquiry, model construction, method comparison, evidence reconciliation, architectural self-audit, and controlled revision  
 **Integration rule:** reuse existing GENESIS, SINGULYAR, COMMONS, POLYMATH OS, and AAPS mechanisms through versioned adapters; do not create duplicate schedulers, registries, evidence stores, policy gates, or generic agent runtimes.
 
 ## 0. Executive decision
@@ -97,7 +97,90 @@ For every concrete inquiry:
 
 The fact that an observer, instrument, or model is part of reality does not make the model equivalent to its subject, nor does it remove the need for independent checks. Reflexivity is a requirement to examine the research process, not a substitute for evidence.
 
-## 4. Core conceptual distinctions
+## 3.2 Architecture self-audit: no protected assumptions
+
+SINGULAR EMERGENT must apply its inquiry protocol to its own definitions, records, methods, governance, and integration architecture. No commitment, criterion, schema, process step, or boundary is exempt merely because it appears in this specification.
+
+The following are **current operating constraints**, not inviolable truths:
+- claims must be scoped and traceable;
+- analytical distinctions must remain revisable;
+- evidence and interpretation should be distinguishable where the distinction is meaningful;
+- emergence requires evidence beyond surprise or complexity;
+- consequential actions require the authorization of the system that owns the action;
+- integrations should reuse existing owners unless a demonstrated gap justifies change.
+
+Even these constraints may be challenged. However, changing a constraint does not silently erase the safety, legal, ethical, provenance, or authorization obligations imposed by the environment. The framework may revise its own method; it cannot grant itself permissions it does not possess.
+
+### Required self-audit questions
+
+For every major version and whenever a material defect is reported, evaluate:
+
+1. **Circularity:** Does the framework use its own definitions as evidence that those definitions are correct?
+2. **Self-sealing:** Can any conceivable result count against a core claim, method, or architecture choice?
+3. **Category imposition:** Does the record model force phenomena into distinctions that do not fit the domain?
+4. **False unity:** Does integration erase meaningful differences, local validity conditions, or minority evidence?
+5. **False fragmentation:** Does specialization hide dependencies or interactions relevant to the question?
+6. **Abstraction loss:** Which details are discarded, and could those details reverse the conclusion?
+7. **Boundary blindness:** Which external dependencies, nested systems, or overlapping boundaries are excluded?
+8. **Method monoculture:** Is one favored method being applied where another domain-specific method is more valid?
+9. **Metric capture:** Are proxies or acceptance metrics replacing the actual objective?
+10. **Power and incentives:** Who chooses the question, sources, thresholds, reviewers, and permitted actions; who bears the consequences?
+11. **Operational burden:** Does the framework improve outcomes enough to justify its time, cost, and complexity?
+12. **Revision asymmetry:** Can evidence revise conclusions but not the method, schema, governance, or architecture that produced them?
+
+Each answer must cite evidence or be explicitly marked UNKNOWN. A self-audit is not passed by merely completing the checklist.
+
+### Self-audit outcomes
+
+Use one of:
+- **RETAIN:** no material defect found within the tested scope;
+- **REVISE:** a bounded change is justified;
+- **SPLIT:** one general rule must become domain-specific variants;
+- **DEPRECATE:** a rule or component no longer provides sufficient value;
+- **REJECT:** a rule is contradicted or harmful within its intended scope;
+- **UNRESOLVED:** evidence is insufficient or disagreement remains;
+- **BLOCKED:** the audit could not be performed because required evidence or authority is unavailable.
+
+Every outcome records scope, evidence, dissent, affected dependents, migration, rollback, and review trigger.
+
+## 3.3 Analysis, specialization, abstraction, and reintegration
+
+“Treat the subject as a whole” does not mean “analyze everything at once,” and it does not prohibit decomposition.
+
+Analytical separation, specialization, abstraction, simulation, and modular engineering are legitimate when their purpose and losses are declared. They become defects only when a local representation is mistaken for the complete subject or when relevant interactions are ignored.
+
+For each decomposition or abstraction, record:
+- the question it serves;
+- the unit and boundary selected;
+- the properties retained and omitted;
+- assumptions introduced by isolation;
+- dependencies held fixed or treated as external;
+- the conditions under which the abstraction is valid;
+- known failure cases and sensitivity to omitted factors;
+- how results are checked against other scales or reintegrated into the larger inquiry.
+
+**Reintegration is a test, not a ceremonial final step.** If the combined account fails to explain observations that the specialized accounts individually handled, preserve that failure and revise the decomposition or the relation model.
+
+Specialized models may legitimately remain separate when their purposes, scales, or assumptions differ. Integration does not require one universal model.
+
+## 3.4 Architectural revision protocol
+
+A material proposal to change SINGULAR EMERGENT itself must pass this sequence:
+
+1. **Defect report:** identify the exact rule, artifact, behavior, or interface alleged to fail, with a reproducible example where possible.
+2. **Impact map:** identify affected claims, methods, schemas, adapters, users, permissions, and downstream systems.
+3. **Counter-model:** formulate at least one alternative architecture or an explicit reason why no meaningful alternative exists.
+4. **Discriminating evaluation:** define evidence that could favor the current design, the alternative, or neither.
+5. **Sandbox test:** compare alternatives on bounded cases without silently changing production behavior.
+6. **Decision record:** record evidence, dissent, uncertainty, costs, risks, and the authorized decision-maker.
+7. **Migration and rollback:** define compatibility, data preservation, reversibility, and rollback conditions.
+8. **Post-change review:** verify the expected effect and inspect for new failure modes.
+
+A change may be rejected, deferred, or split into domain-specific variants. A change must not be made merely to preserve conceptual elegance. A successful test in one domain does not automatically authorize a universal change.
+
+The framework must preserve its prior specification, test results, and rejected alternatives. It must not rewrite the historical record to make the new architecture appear inevitable.
+
+## 5. Core conceptual distinctions
 
 Every research record must preserve the distinctions below where they are relevant. They are not mandatory ontological boxes into which every subject must fit.
 
@@ -117,7 +200,7 @@ Every research record must preserve the distinctions below where they are releva
 
 A single document may contain several kinds. The system should mark passages or records rather than force an entire document into one category.
 
-## 5. Research object model
+## 6. Research object model
 
 The minimum logical model contains the following linked record types:
 
@@ -136,7 +219,7 @@ The minimum logical model contains the following linked record types:
 
 Records are connected by explicit typed relations such as supports, contradicts, derives-from, transforms, contextualizes, depends-on, tests, supersedes, and is-limited-by. A link does not imply endorsement.
 
-## 6. Inquiry protocol — networked, not a rigid linear pipeline
+## 7. Inquiry protocol — networked, not a rigid linear pipeline
 
 The work is iterative. Steps may be revisited, run in parallel, or omitted with a recorded reason. The protocol is a control structure for inquiry, not a claim that reality unfolds in this order.
 
@@ -211,6 +294,16 @@ A property may be labelled **candidate-emergent** only when the record states:
 
 This is an operational classification, not a metaphysical verdict. If the mechanism is unknown, record that fact. If a reductionist or simpler model explains the result adequately, do not claim emergence merely because the pattern was surprising.
 
+Before assigning candidate-emergent status, run the following discrimination checks where applicable:
+- **Additive baseline:** can the observed macro-pattern be predicted by summing or aggregating component-level behavior?
+- **Composition / interaction ablation:** does removing or altering the proposed interaction remove or materially change the macro-property?
+- **Null or shuffled control:** does a suitable randomized, shuffled, or null model produce a comparable pattern?
+- **Scale and boundary sensitivity:** does the claimed property persist when reasonable system boundaries or observation scales change?
+- **Robustness:** does it recur under relevant perturbations, replications, or independent observations?
+- **Mechanism comparison:** does a simpler causal, statistical, or measurement explanation account for the result?
+
+Not every domain permits every test. Mark inapplicable tests with reasons; do not silently treat an unavailable test as passed. Candidate-emergent status is withdrawn or downgraded if a simpler explanation accounts for the claimed property within the inquiry's required precision and scope.
+
 ### P9 — Synthesize with uncertainty intact
 - State the strongest supported conclusion and its exact scope.
 - Keep established observations, supported interpretations, live hypotheses, and unknowns distinct.
@@ -231,7 +324,7 @@ This is an operational classification, not a metaphysical verdict. If the mechan
 - Propose a method change only with a rationale, test plan, compatibility assessment, and rollback path.
 - Preserve the prior method and results so the comparison remains reproducible.
 
-## 7. Method comparison and integration protocol
+## 8. Method comparison and integration protocol
 
 A method is not integrated because it is old, famous, novel, mathematically elegant, or compatible with the preferred vocabulary.
 
@@ -258,7 +351,7 @@ Possible dispositions: **REUSE**, **ADAPT**, **COMBINE_WITH_BOUNDARIES**, **KEEP
 
 Combining methods requires an explicit compatibility argument. Where assumptions conflict, preserve parallel models or define a higher-level comparison; do not erase the conflict by renaming terms.
 
-## 8. Evidence, uncertainty, and conflict policy
+## 9. Evidence, uncertainty, and conflict policy
 
 ### Evidence labels
 
@@ -291,7 +384,7 @@ These labels do not form a universal ladder. A historical interpretation and a l
 
 Use qualitative explanations or calibrated numerical uncertainty as appropriate to the domain. Do not invent precise probabilities when the evidence cannot support them. Report missing data, selection effects, measurement error, and model uncertainty separately when possible.
 
-## 9. Architecture and integration boundaries
+## 10. Architecture and integration boundaries
 
 SINGULAR EMERGENT is a protocol and set of interoperable research artifacts. It should be implemented as orchestration over existing owners, not as a parallel stack.
 
@@ -309,7 +402,7 @@ All integrations must declare: owner, version, interface, data classification, p
 
 A research conclusion cannot itself authorize a production change. Human approval and existing production gates remain in force.
 
-## 10. Required outputs
+## 11. Required outputs
 
 Every completed inquiry produces, at minimum:
 
@@ -328,7 +421,7 @@ Every completed inquiry produces, at minimum:
 
 For a small inquiry, outputs may be sections of one file. The contract is about traceability, not document proliferation.
 
-## 11. Acceptance criteria
+## 12. Acceptance criteria
 
 A SINGULAR EMERGENT inquiry is **PROCESS-COMPLETE** only when:
 
@@ -346,7 +439,7 @@ A SINGULAR EMERGENT inquiry is **PROCESS-COMPLETE** only when:
 
 This status does **not** mean the conclusion is true. Conclusion quality is assessed separately by domain-appropriate evidence.
 
-## 12. Failure conditions and stop rules
+## 13. Failure conditions and stop rules
 
 Stop or narrow the inquiry when:
 - the question is underspecified and the missing detail changes the answer materially;
@@ -361,7 +454,7 @@ Stop or narrow the inquiry when:
 
 A stop is a valid result. Report what is missing and the smallest next test that would reduce uncertainty.
 
-## 13. Initial validation programme
+## 14. Initial validation programme
 
 The specification itself must be tested before it is treated as an effective research method.
 
@@ -382,7 +475,16 @@ Compare a workflow using this specification with a baseline workflow on the same
 
 No experiment establishes universal validity. Results are scoped to the tested tasks and conditions.
 
-## 14. Governance and versioning
+### Experiment F — Architecture self-contradiction and self-sealing test
+Give an independent reviewer the specification and a set of deliberately adversarial cases: a domain where decomposition is essential; a case where a core distinction is not meaningful; a result that contradicts a favored principle; a case where integration reduces accuracy; and a case where a required review step adds cost without measurable benefit. Ask the reviewer to identify a possible counterexample to every foundational commitment and every mandatory process rule. Success: the specification permits a rule to be revised, split, or rejected; records dissent and evidence; and does not reinterpret every failure as confirmation.
+
+### Experiment G — Abstraction loss and reintegration test
+For a bounded subject, build (a) a decomposed specialist account, (b) an integrated account, and (c) a baseline account. Predeclare what information each abstraction omits. Compare explanatory or predictive performance and inspect whether reintegration reveals interactions or losses. Success: the method allows specialization where it improves validity and refuses forced unification where it worsens it.
+
+### Experiment H — Architecture change rehearsal
+Take one real, low-risk proposed change to the SE specification. Execute the defect, impact, counter-model, sandbox comparison, decision, migration, and rollback records without changing production. Success: another reviewer can reconstruct why the change was accepted, rejected, or deferred and identify who authorized it.
+
+## 15. Governance and versioning
 
 - v0.1 is a research proposal, not an approved architectural law.
 - Domain owners retain authority over their methods, artifacts, and acceptance criteria.
@@ -392,7 +494,7 @@ No experiment establishes universal validity. Results are scoped to the tested t
 - Research agents may discover, compare, draft, test, and recommend. They do not self-grant permissions or approve consequential production changes.
 - A human may reject the specification or any recommendation without losing the underlying evidence.
 
-## 15. Immediate implementation sequence
+## 16. Immediate implementation sequence
 
 1. **Audit current mechanisms and branch state** in SINGULYAR, GENESIS-V05, COMMONS, and AAPS. Separate main/default branch from active development branches; pin every source revision used.
 2. **Map existing contracts** for source provenance, evidence, events, review decisions, capability declarations, and versioning. Reuse before extending.
@@ -402,7 +504,7 @@ No experiment establishes universal validity. Results are scoped to the tested t
 6. **Publish an evidence-labelled report** with exact source revisions, tests, failures, and limitations.
 7. **Submit an ADR proposal** only if experiments show that a persistent shared mechanism is necessary. Otherwise keep SINGULAR EMERGENT as a research protocol and integrate only its artifacts.
 
-## 16. Open questions — intentionally unresolved
+## 17. Open questions — intentionally unresolved
 
 - Which parts of the protocol should be common across all domains, and which must remain domain-owned?
 - How should qualitative confidence be represented without false numerical precision?
@@ -416,4 +518,4 @@ These questions are research tasks, not hidden assumptions to be filled with arb
 
 ---
 
-**Current disposition:** specification drafted; no new runtime or production capability claimed. Existing AAPS, GENESIS, SINGULYAR, and COMMONS mechanisms remain the implementation owners. The next valid promotion is evidence from the bounded experiments, not a declaration of philosophical completeness.
+**Current disposition:** v0.2 adds mandatory architecture self-audit, explicit permission for analytical decomposition and specialization, and a controlled architecture-revision protocol. It remains a proposal; no new runtime or production capability is claimed. Existing AAPS, GENESIS, SINGULYAR, and COMMONS mechanisms remain the implementation owners. The next valid promotion is evidence from the bounded experiments, not a declaration of philosophical completeness.
