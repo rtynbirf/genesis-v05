@@ -1,0 +1,66 @@
+# PROTOHUMAN-001 — Operationalization & Falsifiability Map
+
+**Status:** RESEARCH-TO-RUNTIME MAPPING · NO CLAIM OF MACHINE CONSCIOUSNESS  
+**Canonical workspace:** `rtynbirf/genesis-v05/AAPS/`  
+**Source model:** conversation attachment “СИНГУЛЯРНОЕ СТАНОВЛЕНИЕ” (subject, reality, experience, distinction, meaning, model, action, transformation, reflection, distributed interaction, authorship).
+
+## 1. Decision
+
+Do not create a “Protohuman engine”. Treat the Protohuman model as a research lens over capabilities already owned by GENESIS-V05 and SINGULYAR. Promote a capability only when an executable behavior, a reproducible test and a falsifiable boundary are all present.
+
+The model concerns human/subject becoming. Existing software mechanisms can operationalize selected functional analogues; they do **not** establish subjective experience, consciousness, personhood, intention in the human sense, or moral agency.
+
+## 2. Evidence-labelled mapping
+
+| Model dimension | Existing owner / evidence | Current disposition | What is not established |
+|---|---|---|---|
+| Reality and environment | GENESIS-V05 runtime artifacts, real media workers and ffprobe/visual QA; `test_one_run_real_media_v07.py`, `visual_qa_v09.py` | BOUNDED_EXECUTION_AND_MEASUREMENT | Contact with the full external world; semantic truth |
+| Experience / perception | SINGULYAR Scene 32 receives songId, stage time and normalized energy; AAPS WM-012/WLD-023 are research dossiers | PARTIAL_INPUT_ADAPTATION | Subjective experience or general multimodal perception |
+| Distinction | `creative_discovery_v10.py`: candidate axes, Hamming-distance separation, explicit rejection reasons | EXECUTABLE_STRUCTURAL_DISTINCTION | Human-like salience, understanding or semantic discrimination |
+| Meaning | SINGULYAR S32 authored script/meaning/ dramaturgy profile; human-authored intent enters GENESIS | HUMAN_AUTHORED_MEANING_WITH_RUNTIME_CARRIAGE | Autonomous meaning creation or validated interpretation |
+| Model formation | `planner_v06.py`, process ontology, world/narrative research dossiers | PARTIAL_STRUCTURED_MODELLING | A persistent, empirically validated world model |
+| Action and choice | `intent_runtime_v08.py`, `genesis_pipeline_v07.py`, `real_video_runtime_v08.py` | BOUNDED_INTENT_TO_ARTIFACT_EXECUTION | Unrestricted autonomous action or production authorization |
+| Self/environment transformation | `operator_space_v06.py` replans against measured outcomes; `meta_operator.py` composes operators | EXECUTABLE_RULE_REPLANNING | Development of a human-like subject or guaranteed beneficial growth |
+| Reflection and audit | `witness_v05.py`, independent replay of claims and event-chain checks | BOUNDED_INDEPENDENT_CHECKS | Independence from all shared assumptions or complete epistemic validation |
+| Distributed interaction and authorship | `distributed_v09.py`; SINGULYAR human-review intent adapter in AAPS | PARTIAL_DISTRIBUTED_EXECUTION_AND_REVIEW_HANDOFF | Cross-host guarantees, connected SINGULYAR transport, collective subjectivity |
+
+Statuses are deliberately scoped. “Not established” is not equivalent to “does not exist”; it means this inspected evidence does not justify the stronger claim.
+
+## 3. Ownership boundaries
+
+- **GENESIS-V05** owns executable operator composition, planning, runtime, artifact storage, run manifests and Witness verification.
+- **SINGULYAR** owns its authored creative semantics, human-facing interaction and its source contracts. The S32 production work in PR #280 remains a Draft PR until its own gates pass; it is not silently treated as merged mainline behavior.
+- **AAPS** owns cross-system mapping, animation-production contracts and evidence-labelled integration. Its GENESIS snapshot is read-only; its SINGULYAR review-intent adapter does not send messages, grant capabilities, execute actions or release artifacts.
+- **“Проточеловек” / СИНГУЛЯРНОЕ СТАНОВЛЕНИЕ** remains the research object and hypothesis. It does not own a runtime and must not be used as a claim that the software is conscious.
+
+No new generic scheduler, world database, evidence ledger, communication transport or “human engine” is authorized by this map.
+
+## 4. First falsifiable experiment
+
+**Question:** Does a system combining authored meaning, multiple distinguishable interpretations, bounded execution and independent review preserve the original intent better than a single-path baseline when the input context changes?
+
+Protocol:
+1. Freeze one human-authored Intent, its constraints and acceptance criteria; record source revision and hashes.
+2. Produce at least three structurally distinct candidate interpretations with Creative Discovery. Record every rejected candidate and reason.
+3. Before execution, register predictions for each candidate against a held-out context change. Do not revise predictions after seeing outcomes.
+4. Execute only the selected, explicitly authorized candidate through the existing GENESIS pipeline in an isolated run; preserve the run manifest and artifact hashes.
+5. Have Witness re-check the declared structural claims and exact artifact binding. Obtain separate human review for semantic fidelity; do not infer it from technical PASS.
+6. Run a baseline with the same Intent and resources but without candidate comparison. Compare predeclared measures and costs.
+7. Attempt refutation: change one context variable, introduce a contradictory source, and test whether the system preserves uncertainty or silently rewrites meaning.
+
+**Success is not “the system made something.”** Success requires a measurable improvement over baseline on predeclared criteria, no loss of provenance/authorial boundaries, and a result that survives independent review. A failed or inconclusive result is retained.
+
+## 5. Acceptance and stop conditions
+
+- No claim of consciousness, subjective experience or personhood from functional tests.
+- No capability is labelled implemented solely because a research dossier or interface exists.
+- Human meaning, approval and production authorization remain human-owned where contracts require them.
+- Unknown, partial, contradictory and failed outcomes remain distinct.
+- The experiment is reproducible from the recorded Intent, source revisions, worker versions, run manifest and exact output hashes.
+- If the candidate method does not outperform the baseline, reject the claimed added capability or narrow its scope.
+
+## 6. Immediate engineering priority
+
+Do not add another engine. Close the existing gap between **SINGULYAR-authored human review** and **GENESIS-V05's authorized one-run execution** using the existing AAPS adapter and existing release gates. First prove a read-only, reviewer-bound decision round trip; then prove that only a separately authorized decision can satisfy the existing production-authorization input. No transport or release authority is inferred from an approval envelope.
+
+This is the next concrete integration experiment, not a declaration that the bridge already exists.
