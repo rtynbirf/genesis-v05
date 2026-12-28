@@ -28,6 +28,16 @@ class CapabilityCompletionTests(unittest.TestCase):
     def ref(self,path):
         return {"path":path,"git_blob_sha":git_blob_sha((self.root/path).read_bytes())}
 
+    def baseline_blob_map(self):
+        blobs = {}
+        for capability in self.document["capabilities"]:
+            for block in capability.values():
+                if not isinstance(block, dict):
+                    continue
+                for ref in block.get("evidence", []):
+                    blobs[ref["path"]] = ref["git_blob_sha"]
+        return blobs
+
     def live_run(self,repository,run_id):
         workflow="ci" if run_id==123 else "witness"
         return {
@@ -103,6 +113,37 @@ class CapabilityCompletionTests(unittest.TestCase):
         self.assertTrue(report["capabilities"][0]["complete"])
         self.assertEqual([x["id"] for x in report["next_work_packages"]],["WP-001"])
         self.assertFalse(report["execution_authorized"])
+
+    def test_pinned_baseline_tree_is_used_instead_of_modified_pr_worktree(self):
+        baseline_blobs = self.baseline_blob_map()
+        (self.root / "src" / "module.py").write_text("VALUE = 2\\n", encoding="utf-8")
+        errors, report = validate_registry(
+            self.document, self.root,
+            workflow_run_lookup=self.live_run,
+            baseline_blob_map=baseline_blobs,
+        )
+        self.assertEqual(errors, [])
+        self.assertEqual(report["baseline_commit"], self.commit)
+
+    def test_pinned_baseline_tree_rejects_mismatched_blob(self):
+        baseline_blobs = self.baseline_blob_map()
+        baseline_blobs["src/module.py"] = "0" * 40
+        errors, _ = validate_registry(
+            self.document, self.root,
+            workflow_run_lookup=self.live_run,
+            baseline_blob_map=baseline_blobs,
+        )
+        self.assertTrue(any("stale evidence for src/module.py" in error for error in errors))
+
+    def test_pinned_baseline_tree_rejects_missing_path(self):
+        baseline_blobs = self.baseline_blob_map()
+        del baseline_blobs["src/module.py"]
+        errors, _ = validate_registry(
+            self.document, self.root,
+            workflow_run_lookup=self.live_run,
+            baseline_blob_map=baseline_blobs,
+        )
+        self.assertTrue(any("missing from the pinned baseline tree" in error for error in errors))
 
     def test_changed_source_is_rejected_as_stale_evidence(self):
         (self.root/"src"/"module.py").write_text("VALUE = 2\n",encoding="utf-8")
