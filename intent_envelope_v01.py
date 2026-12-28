@@ -545,9 +545,15 @@ def _validate_event_stream(events: list) -> None:
             if state != "DISPATCH_INTENT":
                 raise ValueError(f"journal event {index}: STARTED is invalid after {state}")
             try:
-                lease_deadline_by_env[eid] = _parse_utc(required_text(event, "lease_deadline_utc", index))
+                started_at = _parse_utc(required_text(event, "at_utc", index))
+                lease_deadline = _parse_utc(required_text(event, "lease_deadline_utc", index))
+                if started_at < dispatch_at[eid]:
+                    raise ValueError("STARTED predates its durable DISPATCH_INTENT")
+                if lease_deadline < started_at:
+                    raise ValueError("lease_deadline_utc predates STARTED")
+                lease_deadline_by_env[eid] = lease_deadline
             except (TypeError, ValueError) as exc:
-                raise ValueError(f"journal event {index}: invalid lease_deadline_utc") from exc
+                raise ValueError(f"journal event {index}: invalid STARTED timing") from exc
             states[eid] = "STARTED"
             latest_by_key[key] = (attempt, "STARTED")
         elif name == "FINISHED":
