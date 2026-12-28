@@ -567,6 +567,32 @@ def current_head(root: Path) -> str | None:
         return None
 
 
+def baseline_is_ancestor(root: Path, baseline_commit: str, head_commit: str) -> tuple[bool | None, str | None]:
+    """Require the evidence baseline to be in the checkout history, not equal to HEAD.
+
+    Pull-request checkouts use GitHub's synthetic merge commit, so equality with
+    HEAD is impossible for a valid PR. Blob hashes and live workflow evidence
+    are still checked against the pinned baseline; ancestry proves the checkout
+    descends from that baseline without demanding a self-referential commit SHA.
+    """
+    if not isinstance(baseline_commit, str) or not HEX40.fullmatch(baseline_commit):
+        return None, "baseline commit is not a valid SHA"
+    if not isinstance(head_commit, str) or not HEX40.fullmatch(head_commit):
+        return None, "checkout HEAD is not a valid SHA"
+    try:
+        result = subprocess.run(
+            ["git", "-C", str(root), "merge-base", "--is-ancestor", baseline_commit, head_commit],
+            capture_output=True, text=True, check=False,
+        )
+    except OSError as exc:
+        return None, f"git ancestry check unavailable: {exc.__class__.__name__}"
+    if result.returncode == 0:
+        return True, None
+    if result.returncode == 1:
+        return False, None
+    return None, f"git ancestry check failed (exit={result.returncode})"
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root",default=".",help="repository checkout root")
@@ -590,7 +616,14 @@ def main(argv: list[str] | None = None) -> int:
     errors,report=validate_registry(document,root,workflow_run_lookup=lookup,require_live_run=args.require_live_run_verification)
     head=current_head(root)
     report["current_head"]=head
-    report["baseline_matches_head"]=head==report.get("baseline_commit")
+    baseline_ancestor, ancestry_error = baseline_is_ancestor(
+        root, report.get("baseline_commit"), head or ""
+    )
+    report["baseline_is_ancestor_of_head"]=baseline_ancestor
+    if ancestry_error:
+        errors.append(ancestry_error)
+    elif baseline_ancestor is False:
+        errors.append("baseline.commit is not an ancestor of checkout HEAD")
     report["validation"]="FAIL" if errors else "PASS"
     print(json.dumps(report,ensure_ascii=False,indent=2))
     for error in errors:
