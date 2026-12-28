@@ -5,7 +5,7 @@
 Порождение и отбор принципиально разных художественных гипотез из одного
 человеческого намерения. Модуль закрывает исполняемое ядро этапа 3
 («Разработка идеи и концепции», пункты 51–69 реестра полного цикла 1585):
-не «лучший пересказ одной идеи», а множество действительно различных
+не «лучший пересказ одной идеи», а множество структурно различимых
 концептуальных гипотез, проверенных дешёвыми исполняемыми проверками.
 
 Принципы (по закону дома):
@@ -408,7 +408,7 @@ def run_discovery(request: dict) -> dict:
             10,
         )
 
-    # 3. Diversity-отбор: максимум score при различимости >= threshold.
+    # 3. Diversity-отбор: максимум score при структурной различимости по осям.
     eligible.sort(key=lambda c: (-c["score"], _canonical_json(c["axes"])))
     shortlist: list[dict] = []
     for cand in eligible:
@@ -434,6 +434,15 @@ def run_discovery(request: dict) -> dict:
             "required_outputs": list(intent["required_outputs"]),
         },
         "status": "SELECTED" if shortlist else "BLOCKED",
+        "diversity_assurance": {
+            "level": "STRUCTURAL_AXIS_DISTANCE_ONLY",
+            "method": "Hamming distance over declared axis identifiers",
+            "semantic_equivalence_checked": False,
+            "limitations": [
+                "Different axis identifiers can carry identical pitch and beats.",
+                "Structural distance does not establish semantic novelty or quality.",
+            ],
+        },
         "candidates": candidates,
         "counts": {
             "generated": generated,
@@ -477,8 +486,8 @@ def run_discovery(request: dict) -> dict:
         "total_seconds": selected["total_seconds"],
         "metrics": selected["metrics"],
         "reasons": [
-            "highest weighted score among distinct eligible hypotheses",
-            f"diversity: min Hamming distance within shortlist = "
+            "highest weighted score among eligible hypotheses; diversity is structural only",
+            f"structural axis distance: min Hamming distance within shortlist = "
             f"{min(distances) if distances else None}",
         ],
     }
