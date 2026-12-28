@@ -186,3 +186,41 @@ The registry baseline remains commit `fe762cf46997aebbf3159fa151ecf397fe8f9ad8`,
 These successful and failed runs belong to the exact HEAD above. They do not retroactively validate MI-017's earlier pending CI claim, SINGULYAR transport, the ·02 “ФАБРИКА” package, or the SINGULAR EMERGENT proposal as a whole. The ·02 source artifact remains uninspected: the active-branch README abbreviates its filename and the exact source path and test suite have not yet been established. The audit therefore remains incomplete.
 
 **Updated disposition:** current HEAD has three successful scoped workflows and one failed capability-completion workflow. Overall SINGULAR EMERGENT validation remains **INCOMPLETE; no PASS claimed**.
+
+
+## 10. SINGULYAR ·02б «ФАБРИКА» — source-level inspection
+
+**Source located and fetched from active branch `rumu`:**
+
+- Path: `СИНГУЛЯР_02_ФАБРИКА_эмерджентная_архитектура.html`
+- Git blob SHA: `4ce4c06d1ae3298c8cf1dc2321761da94c6a76b4`
+- Fetched text: 132,161 characters / 1,929 lines.
+- Manifest: `data/versions.json`, blob SHA `85c5114424069f63fb4694f73845ba052cfbb906`, identifies this as door `·02б`, name `ФАБРИКА`.
+
+### 10.1 What is actually implemented in the inspected artifact
+
+The file is a substantial single-page application containing a karaoke/player interface, audio analysis and scoring code, WebGL particle/form rendering, navigation, and a visible “Capability Graph” demonstration. The main inline application script is approximately 82.8 KB. This is real source code, not merely a README description.
+
+The capability-evolution demonstration, however, is currently a scripted UI simulation:
+
+- `F_CAPS` is a static object containing three predefined intent-to-step arrays.
+- `F_LEDGER` is a static object containing predefined OBSERVED / TESTED / HYPOTHESIS / VERIFIED strings, including claims such as `experiment ×3: 3/3 успех` and `critic: риски минимальны`.
+- `runIntent()` waits for fixed timeouts, toggles four visual agent indicators, prints those predefined strings, and marks UI elements as verified.
+- The inspected `runIntent()` does not invoke an observer, planner, critic, verifier, experiment runner, persistent evidence store, or capability-registry mutation. The “graph grew” / “new capability added” message is therefore not evidence that a new capability was actually created or admitted.
+- The artifact describes a six-stage observe/model/hypothesis/experiment/verify/pattern pipeline, but the inspected demonstration does not execute that pipeline as a real adaptive loop.
+
+**Finding:** ·02б contains real product functionality and a useful architectural demonstration, but its advertised self-evolving capability graph is not demonstrated as a live autonomous capability engine by this source. Treat its factory evolution path as a prototype/UI simulation until independently executable tests and persistent state transitions are located and run. This is a counterexample to treating every “emergent” label or simulated agent display as proof of emergence.
+
+### 10.2 Concrete source-level quality issue
+
+The factory UI uses `innerHTML` in its inline script, including dynamic log rendering and pipeline construction (`fLog()` and `runIntent()`). This contradicts the repository's separate documented “zero innerHTML / DOM factory” claim where that claim is applied to this artifact. The current strings are mostly locally predefined, so this inspection does not establish an exploitable XSS path; it does establish a code/documentation inconsistency and a maintainability/security-hardening target. A safe correction should use DOM node creation and `textContent`, followed by the actual project test harness.
+
+The source exposes `window.S02DEBUG` with a comment saying it is for tests, but this pass did not locate a dedicated ·02б test suite. GitHub code search did not return a matching `S02DEBUG`, `F_CAPS`, or factory test result; this is a search-scope limitation, not proof that no test exists. No factory tests or CI pass are claimed here.
+
+### 10.3 Additional documentation drift
+
+- The active-branch README describes the ·02б artifact as **7.4 MB**; the fetched source text is **132,161 characters**. The size claim is stale or refers to a different historical artifact and needs reconciliation.
+- The ·02б footer has a hard-coded fallback version/tact of `11.82` / `КОММУНИКАТОР ЧЕЛОВЕКА`, while the active `data/versions.json` reports version `11.84` dated `2026-12-27`. Runtime registry replacement may update the display, but the source fallback itself is stale.
+- `docs/СИНТЕЗ.md` still reports 31 doors and older version facts; the active manifest reports 52 doors. This previously recorded drift remains open.
+
+**Audit boundary:** source artifact now inspected; complete package audit remains open until its test suite, linked dependencies, runtime behavior, and current CI are independently identified and verified. No SINGULYAR production files were modified.
