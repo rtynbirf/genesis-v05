@@ -154,15 +154,27 @@ class QualityEvidenceRuntimeTests(unittest.TestCase):
             source, artifact_type="video", producer="genesis-renderer"
         )
         self.worker = QualityEvidenceWorker(self.store)
+        evidence_identity = self.root / "identity-evidence.json"
+        evidence_identity.write_text('{"frames":[1,2,3]}', encoding="utf-8")
+        evidence_motion = self.root / "motion-evidence.json"
+        evidence_motion.write_text('{"scores":[0.8,0.9]}', encoding="utf-8")
+        self.identity_evidence = self.store.put_file(
+            evidence_identity, artifact_type="qa-evidence",
+            producer="independent-visual-qa"
+        )
+        self.motion_evidence = self.store.put_file(
+            evidence_motion, artifact_type="qa-evidence",
+            producer="independent-visual-qa"
+        )
         self.inputs = {
             "artifact": self.descriptor,
             "evaluator_id": "independent-visual-qa",
             "evaluator_version": "v1",
             "policy": {"identity": 0.8, "motion": 0.7},
             "measurements": [
-                {"dimension": "identity", "score": 0.9, "evidence_sha256": "a" * 64,
+                {"dimension": "identity", "score": 0.9, "evidence": self.identity_evidence,
                  "method": "reference-consistency", "sample_count": 8},
-                {"dimension": "motion", "score": 0.8, "evidence_sha256": "b" * 64,
+                {"dimension": "motion", "score": 0.8, "evidence": self.motion_evidence,
                  "method": "temporal-coherence", "sample_count": 12},
             ],
         }
@@ -197,6 +209,18 @@ class QualityEvidenceRuntimeTests(unittest.TestCase):
         stored = self.store.root / self.descriptor["uri"]
         stored.write_bytes(b"tampered-master")
         with self.assertRaises(ValueError):
+            self.worker(self.inputs)
+
+    def test_worker_rejects_tampered_evidence_artifact(self):
+        stored = self.store.root / self.identity_evidence["uri"]
+        stored.write_bytes(b"tampered-evidence")
+        with self.assertRaisesRegex(ValueError, "evidence failed content verification"):
+            self.worker(self.inputs)
+
+    def test_worker_rejects_evidence_not_produced_by_evaluator(self):
+        self.inputs["measurements"][0]["evidence"] = dict(self.identity_evidence)
+        self.inputs["measurements"][0]["evidence"]["producer"] = "untrusted-producer"
+        with self.assertRaisesRegex(ValueError, "producer must match evaluator_id"):
             self.worker(self.inputs)
 
     def test_runtime_registry_exposes_preference_quality_capability(self):
