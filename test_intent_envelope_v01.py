@@ -409,10 +409,33 @@ class RecoveryTests(unittest.TestCase):
         self.assertEqual(d1["action"], "ALLOW_REDISPATCH")
         events, _ = ie.load_events(self.journal)
         self.assertEqual(len([x for x in events if x["event"] == "UNKNOWN_MARKED"]), 1)
+        evidence_events = [x for x in events if x["event"] == "NOT_EXECUTED_EVIDENCE"]
+        self.assertEqual(len(evidence_events), 1)
+        self.assertEqual(evidence_events[0]["evidence"], ev)
         [d2] = ie.recover(self.journal, now_utc="2026-12-23T11:05:00Z", evidence=[ev])
         self.assertEqual(d2["action"], "ALLOW_REDISPATCH")
         events, _ = ie.load_events(self.journal)
         self.assertEqual(len([x for x in events if x["event"] == "UNKNOWN_MARKED"]), 1)
+
+    def test_persisted_recovery_evidence_tampering_blocks_replay(self):
+        self._dispatch_started()
+        ev = ie.make_not_executed_evidence(
+            self.payload, evidence_id="EV-TAMPER", producer="qa-probe",
+            method="registry_scan", observed="no artifact produced")
+        [decision] = ie.recover(
+            self.journal, now_utc="2026-12-23T11:00:00Z", evidence=[ev]
+        )
+        self.assertEqual(decision["action"], "ALLOW_REDISPATCH")
+        events, _ = ie.load_events(self.journal)
+        evidence_event = next(
+            item for item in events if item["event"] == "NOT_EXECUTED_EVIDENCE"
+        )
+        evidence_event["evidence"]["probe"]["observed"] = "artifact was present"
+        with open(self.journal, "w", encoding="utf-8") as stream:
+            for item in events:
+                stream.write(json.dumps(item, sort_keys=True, separators=(",", ":")) + "\\n")
+        with self.assertRaisesRegex(ValueError, "invalid NOT_EXECUTED evidence"):
+            ie.recover(self.journal, now_utc="2026-12-23T11:05:00Z")
 
     def test_failed_outcome_allows_redispatch(self):
         e = ie.make_envelope(self.payload)
