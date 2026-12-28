@@ -134,30 +134,45 @@ def fetch_workflow_run(repository: str, run_id: int, token: str) -> dict:
         raise ValueError(f"GitHub workflow run {run_id} response is not an object")
     return payload
 
-def fetch_baseline_blob_map(repository: str, tree_sha: str, token: str) -> dict[str, str]:
-    """Fetch immutable evidence blob IDs from the exact pinned baseline tree.
+def fetch_baseline_blob_map(repository: str, commit_sha: str, expected_tree_sha: str, token: str) -> dict[str, str]:
+    """Fetch immutable evidence blob IDs from the exact pinned baseline commit.
 
     PR worktrees may legitimately modify a file that was cited as baseline
     evidence. Comparing those citations with the PR checkout would conflate
-    baseline provenance with candidate changes.
+    baseline provenance with candidate changes. The commit-to-tree binding is
+    checked before the recursive tree is trusted.
     """
     if repository != CANONICAL_REPOSITORY:
         raise ValueError(f"baseline tree lookup is restricted to {CANONICAL_REPOSITORY}")
-    if not isinstance(tree_sha, str) or not HEX40.fullmatch(tree_sha):
+    if not isinstance(commit_sha, str) or not HEX40.fullmatch(commit_sha):
+        raise ValueError("baseline commit SHA is invalid")
+    if not isinstance(expected_tree_sha, str) or not HEX40.fullmatch(expected_tree_sha):
         raise ValueError("baseline tree SHA is invalid")
-    url = f"https://api.github.com/repos/{repository}/git/trees/{tree_sha}?recursive=1"
-    request = Request(url, headers={
+    headers = {
         "Accept": "application/vnd.github+json",
         "Authorization": f"Bearer {token}",
         "X-GitHub-Api-Version": "2022-11-28",
         "User-Agent": "GENESIS-Capability-Completion-Audit",
-    })
+    }
+    commit_url = f"https://api.github.com/repos/{repository}/git/commits/{commit_sha}"
+    commit_request = Request(commit_url, headers=headers)
+    try:
+        with urlopen(commit_request, timeout=15) as response:
+            commit_payload = json.loads(response.read().decode("utf-8"))
+    except (HTTPError, URLError, TimeoutError, json.JSONDecodeError) as exc:
+        raise ValueError(f"cannot fetch pinned baseline commit {commit_sha}: {exc}") from exc
+    commit_tree = commit_payload.get("tree") if isinstance(commit_payload, dict) else None
+    if commit_payload.get("sha") != commit_sha or not isinstance(commit_tree, dict) or commit_tree.get("sha") != expected_tree_sha:
+        raise ValueError("pinned baseline commit does not reference the declared tree SHA")
+
+    url = f"https://api.github.com/repos/{repository}/git/trees/{expected_tree_sha}?recursive=1"
+    request = Request(url, headers=headers)
     try:
         with urlopen(request, timeout=20) as response:
             payload = json.loads(response.read().decode("utf-8"))
     except (HTTPError, URLError, TimeoutError, json.JSONDecodeError) as exc:
-        raise ValueError(f"cannot fetch pinned baseline tree {tree_sha}: {exc}") from exc
-    if not isinstance(payload, dict) or payload.get("sha") != tree_sha:
+        raise ValueError(f"cannot fetch pinned baseline tree {expected_tree_sha}: {exc}") from exc
+    if not isinstance(payload, dict) or payload.get("sha") != expected_tree_sha:
         raise ValueError("GitHub returned a different baseline tree")
     if payload.get("truncated") is True:
         raise ValueError("pinned baseline tree response was truncated")
@@ -648,7 +663,8 @@ def main(argv: list[str] | None = None) -> int:
     if token and isinstance(baseline,dict):
         try:
             baseline_blob_map=fetch_baseline_blob_map(
-                baseline.get("repository"), baseline.get("tree_sha"), token
+                baseline.get("repository"), baseline.get("commit"),
+                baseline.get("tree_sha"), token
             )
         except Exception as exc:
             baseline_blob_map={}
