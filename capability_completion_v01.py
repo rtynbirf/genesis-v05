@@ -116,7 +116,7 @@ def verify_refs(value: Any, label: str, root: Path, errors: list[str], baseline_
             # Backward-compatible mode for isolated unit fixtures without Git history.
             actual = git_blob_sha(target.read_bytes())
         if actual != expected:
-            errors.append(f"{prefix}: evidence blob mismatch for {path}: expected {expected}, observed {actual}")
+            errors.append(f"{prefix}: stale evidence / baseline evidence mismatch for {path}: expected {expected}, observed {actual}")
             continue
         verified.append(ref)
     return verified
@@ -255,7 +255,7 @@ def validate_registry(
         errors.append("baseline.workflow_run_id must be a positive integer")
     if baseline.get("workflow_conclusion") != "success":
         errors.append("baseline.workflow_conclusion must be success")
-    if isinstance(commit, str) and HEX40.fullmatch(commit) and isinstance(baseline.get("tree_sha"), str) and HEX40.fullmatch(baseline["tree_sha"]):
+    if (root / ".git").exists() and isinstance(commit, str) and HEX40.fullmatch(commit) and isinstance(baseline.get("tree_sha"), str) and HEX40.fullmatch(baseline["tree_sha"]):
         try:
             tree_result = subprocess.run(
                 ["git", "rev-parse", "--verify", f"{commit}^{{tree}}"],
@@ -329,7 +329,7 @@ def validate_registry(
             status = block.get("status")
             if status not in allowed:
                 errors.append(f"{cap_id}.{name}.status is invalid")
-            evidence = verify_refs(block.get("evidence", []), f"{cap_id}.{name}.evidence", root, errors, commit if isinstance(commit, str) and HEX40.fullmatch(commit) else None)
+            evidence = verify_refs(block.get("evidence", []), f"{cap_id}.{name}.evidence", root, errors, commit if (root / ".git").exists() and isinstance(commit, str) and HEX40.fullmatch(commit) else None)
             if name in {"implementation", "tests"} and status in {"PRESENT", "PARTIAL"} and not evidence:
                 errors.append(f"{cap_id}: {status} {name} requires verified evidence")
             if name == "implementation" and status == "ABSENT" and evidence:
