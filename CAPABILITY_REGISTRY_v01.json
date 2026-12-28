@@ -4,10 +4,10 @@
   "baseline": {
     "repository": "rtynbirf/genesis-v05",
     "ref": "main",
-    "commit": "f452f59ea9f82e745fd4691d5b0ce5a1dae2f6ac",
-    "tree_sha": "56f29694d81881f3b722d5297f377c0f5ae0890e",
+    "commit": "fe762cf46997aebbf3159fa151ecf397fe8f9ad8",
+    "tree_sha": "117585c95eb8cb2d7a10064e25844a5e7157798b",
     "workflow": "genesis-v05-watch",
-    "workflow_run_id": 52271465109,
+    "workflow_run_id": 52272329881,
     "workflow_conclusion": "success"
   },
   "semantics": {
@@ -118,8 +118,8 @@
       "verification": {
         "status": "PASS",
         "workflow": "genesis-v05-watch",
-        "run_id": 52271465109,
-        "run_head_sha": "f452f59ea9f82e745fd4691d5b0ce5a1dae2f6ac",
+        "run_id": 52272329881,
+        "run_head_sha": "fe762cf46997aebbf3159fa151ecf397fe8f9ad8",
         "conclusion": "success"
       },
       "note": "The distributed suite passes, but main Intent runtime does not import distributed_v09.py; unified Intent dispatch/recovery remains a separate integration candidate.",
@@ -195,7 +195,7 @@
         "evidence": [
           {
             "path": "run_operator_genesis.py",
-            "git_blob_sha": "ee0dbca5a6e92cb3206ed11ab3d2b21c0d8e8d0d"
+            "git_blob_sha": "c565d05be01d3370f16309edf6ba2817e8bd65b4"
           },
           {
             "path": ".github/workflows/invariant-witness.yml",
@@ -230,7 +230,7 @@
         "evidence": [
           {
             "path": "run_operator_genesis.py",
-            "git_blob_sha": "ee0dbca5a6e92cb3206ed11ab3d2b21c0d8e8d0d"
+            "git_blob_sha": "c565d05be01d3370f16309edf6ba2817e8bd65b4"
           },
           {
             "path": ".github/workflows/invariant-witness.yml",
@@ -254,8 +254,8 @@
       "verification": {
         "status": "PASS",
         "workflow": "genesis-v05-watch",
-        "run_id": 52271465109,
-        "run_head_sha": "f452f59ea9f82e745fd4691d5b0ce5a1dae2f6ac",
+        "run_id": 52272329881,
+        "run_head_sha": "fe762cf46997aebbf3159fa151ecf397fe8f9ad8",
         "conclusion": "success"
       },
       "note": "Witness exists and is exercised by the baseline workflow; code reuse prevents claiming fully independent acceptance."
@@ -322,8 +322,8 @@
       "verification": {
         "status": "PASS",
         "workflow": "genesis-v05-watch",
-        "run_id": 52271465109,
-        "run_head_sha": "f452f59ea9f82e745fd4691d5b0ce5a1dae2f6ac",
+        "run_id": 52272329881,
+        "run_head_sha": "fe762cf46997aebbf3159fa151ecf397fe8f9ad8",
         "conclusion": "success"
       },
       "note": "Exact-baseline full workflow executes planner, runtime, Intent and end-to-end release suites.",
@@ -440,15 +440,15 @@
         "evidence": [
           {
             "path": "run_operator_genesis.py",
-            "git_blob_sha": "ee0dbca5a6e92cb3206ed11ab3d2b21c0d8e8d0d"
+            "git_blob_sha": "c565d05be01d3370f16309edf6ba2817e8bd65b4"
           }
         ]
       },
       "verification": {
         "status": "PASS",
         "workflow": "genesis-v05-watch",
-        "run_id": 52271465109,
-        "run_head_sha": "f452f59ea9f82e745fd4691d5b0ce5a1dae2f6ac",
+        "run_id": 52272329881,
+        "run_head_sha": "fe762cf46997aebbf3159fa151ecf397fe8f9ad8",
         "conclusion": "success"
       },
       "note": "Baseline workflow runs the v0.5 suite, operator run and Witness assertions.",
@@ -492,7 +492,7 @@
         "evidence": [
           {
             "path": "run_operator_genesis.py",
-            "git_blob_sha": "ee0dbca5a6e92cb3206ed11ab3d2b21c0d8e8d0d"
+            "git_blob_sha": "c565d05be01d3370f16309edf6ba2817e8bd65b4"
           }
         ]
       },
@@ -546,8 +546,8 @@
       "verification": {
         "status": "PASS",
         "workflow": "genesis-v05-watch",
-        "run_id": 52271465109,
-        "run_head_sha": "f452f59ea9f82e745fd4691d5b0ce5a1dae2f6ac",
+        "run_id": 52272329881,
+        "run_head_sha": "fe762cf46997aebbf3159fa151ecf397fe8f9ad8",
         "conclusion": "success"
       },
       "note": "Adapter and tests exist; it is not demonstrated as part of the full autonomous creative-to-master path.",
@@ -810,8 +810,8 @@
       "verification": {
         "status": "PASS",
         "workflow": "genesis-v05-watch",
-        "run_id": 52271465109,
-        "run_head_sha": "f452f59ea9f82e745fd4691d5b0ce5a1dae2f6ac",
+        "run_id": 52272329881,
+        "run_head_sha": "fe762cf46997aebbf3159fa151ecf397fe8f9ad8",
         "conclusion": "success"
       },
       "note": "Discovery compiles a candidate to IntentSpec; full autonomous selection and production realization are not claimed.",
