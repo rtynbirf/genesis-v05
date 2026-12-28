@@ -370,5 +370,43 @@ class TestProtohumanContextPerturbationExperiment(unittest.TestCase):
         )
 
 
+class TestStructuralDiversityBoundary(unittest.TestCase):
+    def test_different_axis_ids_do_not_establish_semantic_novelty(self):
+        request = _base_request()
+        variants = request["axes"][0]["variants"]
+        # Adversarial fixture: distinct identifiers, identical authored content.
+        variants[1]["pitch"] = variants[0]["pitch"]
+        variants[1]["beats"] = copy.deepcopy(variants[0]["beats"])
+
+        report = cd.run_discovery(request)
+        self.assertEqual(report["status"], "SELECTED")
+        left = next(
+            item for item in report["candidates"]
+            if item["axes"] == {
+                "carrier": "transforming_object",
+                "vantage": "hero_gaze",
+                "dramaturgy_frame": "question_search",
+            }
+        )
+        right = next(
+            item for item in report["candidates"]
+            if item["axes"] == {
+                "carrier": "journey_inside",
+                "vantage": "hero_gaze",
+                "dramaturgy_frame": "question_search",
+            }
+        )
+        self.assertEqual(left["verdict"], "ELIGIBLE")
+        self.assertEqual(right["verdict"], "ELIGIBLE")
+        self.assertEqual(left["pitch"], right["pitch"])
+        self.assertEqual(left["beats"], right["beats"])
+        self.assertEqual(cd._hamming(left["axes"], right["axes"], ["carrier", "vantage", "dramaturgy_frame"]), 1)
+        self.assertEqual(
+            report["diversity_assurance"]["level"],
+            "STRUCTURAL_AXIS_DISTANCE_ONLY",
+        )
+        self.assertFalse(report["diversity_assurance"]["semantic_equivalence_checked"])
+
+
 if __name__ == "__main__":
     unittest.main()
