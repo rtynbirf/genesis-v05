@@ -115,7 +115,7 @@
         "real_video_runtime_v08.py",
         "AAPS/integrations/singulyar_intent_adapter.py"
       ],
-      "next_action": "Run the pre-registered Protohuman falsification experiment: compare multi-candidate interpretation against a single-path baseline, preserve human review and source-owned authorization, and retain inconclusive outcomes.",
+      "next_action": "Extend the bounded structural pilot with two separately sourced, potentially conflicting corrections; inspect existing Intent/evidence contracts first, preserve source provenance and uncertainty, and keep human semantic review separate. Do not create a parallel provenance store.",
       "prohibited_action": "Do not claim consciousness, subjective experience, personhood or autonomous human-like meaning; do not create a second runtime, witness, communication transport or release gate."
     }
   ],
