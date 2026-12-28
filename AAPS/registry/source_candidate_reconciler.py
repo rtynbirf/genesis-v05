@@ -83,6 +83,9 @@ def reconcile_sources(registry: dict[str, Any], candidates: list[dict[str, Any]]
     if not isinstance(candidates, list) or len(candidates) < 2:
         raise ValueError("at least two source candidates are required")
     reconciled = [reconcile(registry, item) for item in candidates]
+    cycle_ids = {item["cycle_id"] for item in reconciled}
+    if len(cycle_ids) != 1:
+        raise ValueError("all source candidates must target the same cycle")
     source_keys = [
         (
             item["candidate_source"]["repository"],
