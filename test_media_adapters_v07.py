@@ -1,5 +1,6 @@
 import hashlib
 import subprocess
+import traceback
 import tempfile
 import unittest
 from concurrent.futures import ThreadPoolExecutor
@@ -131,6 +132,22 @@ class BinaryArtifactStoreTests(unittest.TestCase):
                     verify_media(media)
             self.assertNotIn("private-ffprobe-sentinel", str(caught.exception))
             self.assertIn("stderr_bytes=", str(caught.exception))
+
+    def test_ffprobe_invalid_json_omits_raw_stdout_from_traceback(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            media = Path(tmp) / "clip.mp4"
+            media.write_bytes(b"not-a-real-video")
+            completed = type("Completed", (), {
+                "returncode": 0,
+                "stdout": "{private-json-sentinel",
+                "stderr": "",
+            })()
+            with patch("media_adapters_v07.subprocess.run", return_value=completed):
+                with self.assertRaises(ValueError) as caught:
+                    verify_media(media)
+            rendered = "".join(traceback.format_exception(caught.exception))
+            self.assertNotIn("private-json-sentinel", rendered)
+            self.assertTrue(caught.exception.__suppress_context__)
 
     def test_ffprobe_timeout_omits_captured_output(self):
         with tempfile.TemporaryDirectory() as tmp:
