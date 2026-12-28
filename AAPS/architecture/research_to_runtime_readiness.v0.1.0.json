@@ -97,10 +97,30 @@
       ],
       "next_action": "Validate adapter behavior in CI; keep transport and capability authorization separate.",
       "prohibited_action": "Do not represent local review-intent envelope as connected SINGULYAR transport."
+    },
+    {
+      "id": "subject.becoming_and_reflection",
+      "research": [
+        "AAPS/research/PROTOHUMAN-001_operationalization_and_falsifiability.md"
+      ],
+      "runtime_status": "RESEARCH_ONLY_WITH_BOUNDED_MECHANISM_CANDIDATES",
+      "verified_runtime_owner": null,
+      "implementation_evidence": [
+        "creative_discovery_v10.py",
+        "operator_space_v06.py",
+        "meta_operator.py",
+        "witness_v05.py",
+        "intent_runtime_v08.py",
+        "genesis_pipeline_v07.py",
+        "real_video_runtime_v08.py",
+        "AAPS/integrations/singulyar_intent_adapter.py"
+      ],
+      "next_action": "Run the pre-registered Protohuman falsification experiment: compare multi-candidate interpretation against a single-path baseline, preserve human review and source-owned authorization, and retain inconclusive outcomes.",
+      "prohibited_action": "Do not claim consciousness, subjective experience, personhood or autonomous human-like meaning; do not create a second runtime, witness, communication transport or release gate."
     }
   ],
   "readiness_summary": {
-    "research_only": 2,
+    "research_only": 3,
     "partial_reuse": 1,
     "existing_source_owner": 1,
     "reuse_candidate": 1,
