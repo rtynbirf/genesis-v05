@@ -238,3 +238,17 @@ INV_LEDGER.jsonl, .github/dependabot.yml (github-actions only — stdlib-only),
 - Код и тест внесены в ветку PR #298: verifier commit `9a8571ec11850c4074d3f73edf8cbf5f9e7d8a2a`; test commit `97d047c9d95ca2c4bda12647465ba7f2b602657b`.
 - На последнем наблюдении exact-HEAD push runs `51853871187` (independent-witness) и `51853871207` (genesis-v05-watch) были QUEUED; PASS не заявляется. Требуется повторная проверка результатов на финальном SHA после этого append.
 - PR #298 остаётся OPEN/unmerged; независимое принятие capability и production authorization не заявляются. Производственная пауза не менялась.
+
+
+## 2026-12-28 · PROTOHUMAN review identity fail-closed hardening
+
+- Self-audit found that the existing AAPS SINGULYAR adapter converted a caller-supplied `reviewer_id` plus a public binding digest into the string consumed by GENESIS `required_approvals`. The adapter explicitly did not authenticate reviewer identity; therefore this was an authorization fail-open at the adapter boundary.
+- Hardened the existing adapter in place, schema `aaps.singulyar-review-intent/0.3.0`: an `APPROVED` input is retained as `UNAUTHENTICATED_DECLARATION`; `approval_evidence` is always empty; envelope state is `не подтверждено`; reviewer identity remains explicitly unauthenticated.
+- Added regressions for the spoofable assigned reviewer label and for blocking GENESIS before worker execution when the review declaration is unauthenticated. No worker, transport, execution or release is authorized by this declaration.
+- Updated AAPS README and PROTOHUMAN-001 to distinguish adapter-level fail-closed behavior from the remaining GENESIS runtime trust gap.
+- Merged current `main` into the feature branch with a two-parent merge commit, preserving the append-only `WORK_REPORT.md` and both sets of Creative Discovery tests. The branch is now 14 commits ahead / 0 behind and PR #306 is mergeable.
+- Exact code/docs HEAD: `8116f024857e618a77165fec67f4ae39a3075146`.
+- Exact-HEAD CI: `genesis-v05-watch` push run `52272921078` SUCCESS; PR run `52272930957` SUCCESS; `independent-witness` push run `52272921036` SUCCESS and PR run `52272930929` SUCCESS; AAPS SINGULYAR integration run `52272930820` SUCCESS; agent PR gate run `52272930862` SUCCESS.
+- PR #306 remains OPEN; no merge or owner approval was performed.
+- **Remaining P0:** `intent_runtime_v08.execute_intent()` still accepts `approval_evidence` as a caller-supplied set. A direct caller can inject a matching string; end-to-end approval identity is therefore NOT_AUTHENTICATED. This belongs to the existing runtime/trust integration owner path in PR #291. No parallel runtime or trust store was created.
+- No production episode, G0–G7 state, human sign-off, release authorization or publication was changed.
