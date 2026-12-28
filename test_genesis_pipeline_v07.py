@@ -189,6 +189,7 @@ class QualityEvidenceRuntimeTests(unittest.TestCase):
         self.assertEqual(result["producer_id"], "genesis-renderer")
         self.assertEqual(result["evaluator"]["id"], "independent-visual-qa")
         self.assertEqual(result["evaluator_identity_assurance"], "DECLARED_NOT_CRYPTOGRAPHICALLY_ATTESTED")
+        self.assertEqual(result["evidence_provenance_assurance"], "DESCRIPTOR_CLAIM_CONTENT_INTEGRITY_VERIFIED")
         from multidimensional_quality_v01 import canonical_digest
         claimed = result["report_sha256"]
         unsigned = dict(result)
@@ -221,7 +222,7 @@ class QualityEvidenceRuntimeTests(unittest.TestCase):
     def test_worker_rejects_evidence_not_produced_by_evaluator(self):
         self.inputs["measurements"][0]["evidence"] = dict(self.identity_evidence)
         self.inputs["measurements"][0]["evidence"]["producer"] = "untrusted-producer"
-        with self.assertRaisesRegex(ValueError, "producer must match evaluator_id"):
+        with self.assertRaisesRegex(ValueError, "producer claim must match evaluator_id"):
             self.worker(self.inputs)
 
     def test_runtime_registry_exposes_preference_quality_capability(self):
