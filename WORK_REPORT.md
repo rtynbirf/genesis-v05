@@ -210,6 +210,24 @@ INV_LEDGER.jsonl, .github/dependabot.yml (github-actions only — stdlib-only),
   условие (ТЗ v2: PR и зелёный CI не равны приёмке).
 
 
+## Волна 2026-12-25 · WP-002 Independent Witness implementation
+
+- `run_operator_genesis.py` теперь экспортирует commit, operator-version chain, serialized event ledger, control cases, parent/child rules, emergence claim и финальное состояние с digest — без изменения поведения producer runtime.
+- Добавлен отдельный stdlib-only `independent_witness_v01.py`: собственная canonical JSON/SHA-256 реализация, проверка event chain, operator lineage, независимый replay правил, emergence claim и final-state binding. Модуль не импортирует `engine_v0_2`, `meta_operator`, `witness_v05` или producer runner.
+- Добавлены adversarial tests на подмену payload, sequence gap, previous hash, operator hash, lineage, forged emergence, final-state digest и identity separation.
+- Добавлен отдельный workflow `.github/workflows/independent-witness.yml`: producer run → независимая проверка → witness manifest с SHA-256 обоих артефактов → upload artifact.
+- Статус на момент записи: exact-HEAD CI PENDING; независимая приёмка и promotion capability не заявляются до успешного workflow на точном SHA.
+
+
+## 2026-12-26 · WP-002 independent witness — state-transition continuity hardening
+
+- Повторный аудит PR #298 выявил неполную проверку event ledger: хеш-ссылки событий проверялись, но не проверялась непрерывность состояния между соседними событиями.
+- В `independent_witness_v01.py` добавлена fail-closed проверка: для каждого события после первого `before_hash` обязан совпадать с `after_hash` предыдущего события.
+- Добавлена adversarial-регрессия: изменение `before_hash` при корректном пересчёте `event_hash` должно приводить к INVALID.
+- Код и тест внесены в ветку PR #298: verifier commit `9a8571ec11850c4074d3f73edf8cbf5f9e7d8a2a`; test commit `97d047c9d95ca2c4bda12647465ba7f2b602657b`.
+- На последнем наблюдении exact-HEAD push runs `51853871187` (independent-witness) и `51853871207` (genesis-v05-watch) были QUEUED; PASS не заявляется. Требуется повторная проверка результатов на финальном SHA после этого append.
+- PR #298 остаётся OPEN/unmerged; независимое принятие capability и production authorization не заявляются. Производственная пауза не менялась.
+
 ## Волна 2026-12-25 · GENESIS Product Completion Program v0.2
 
 - Расширен существующий `CAPABILITY_REGISTRY_v01.json` (без параллельного реестра) до шести измерений завершённости: implementation, integration, reliability, security, observability, acceptance; tests и exact-SHA verification остаются обязательными supporting evidence.
@@ -220,11 +238,13 @@ INV_LEDGER.jsonl, .github/dependabot.yml (github-actions only — stdlib-only),
 - Граница полномочий сохранена: registry и selector read-only; execution_authorized=false; production pause RШ-027 остаётся ACTIVE; G0-G7 и human sign-off не менялись.
 - Статус этой ветки на момент записи: exact-HEAD CI PENDING; ни одна новая capability не объявлена complete.
 
+## Волна 2026-12-28 · WP-002 independent witness — merged and hardened
 
-## Волна 2026-12-25 · WP-002 exact-HEAD verification checkpoint
+- PR #298 слит в main (merge commit `fe762cf46997aebbf3159fa151ecf397fe8f9ad8`).
+- Independent Witness отдельно реализует canonical JSON/SHA-256, проверяет event chain, непрерывность state transitions, operator lineage, rule replay, emergence claims и final-state binding; producer modules не импортируются.
+- Добавлены fail-closed проверки malformed nested evidence: depth не integer, non-object operator version, non-object control case и non-object final event возвращают INVALID, а не аварийно завершают verifier.
+- Exact-HEAD проверки финального PR-коммита `fc2154dd7c3b3b23777f128f493d8b9571deb243`: independent-witness run `52271861519` SUCCESS; genesis-v05-watch `52271861509` SUCCESS; agent PR gate `52271861404` SUCCESS.
+- Набор verifier tests: 18; independent-witness verdict на CI fixture — PASS. Это подтверждает корректность программной проверки заданного артефакта, но не истинность producer claims и не внешнюю аутентификацию источника.
+- Production pause RШ-027 остаётся ACTIVE; capability acceptance, human sign-off и production authorization автоматически не повышаются.
 
-- Открыт [genesis-v05#298](https://github.com/rtynbirf/genesis-v05/pull/298), branch `agent/independent-witness-v01`, PR head `7590fd61226a77274ad9c62cbdc52cd4e355a48e`, base main `e9c4631e28f67fb95ee6add66428249c9ffdaaf7` (5 ahead / 0 behind).
-- Exact-HEAD workflows: independent-witness run `51766633685` SUCCESS; genesis run `51766627234` SUCCESS; selftest and agent-pr-gate jobs in run `51766633577` SUCCESS.
-- Independent witness: verdict CONFIRMED; 13 adversarial tests PASS; event chain, operator-version chain, independent rule replay and final-state binding all true.
-- Producer artifact SHA-256: `83f3b64a3b56f46a9c92cfbbb038d27c13a8e2edb163870df1d801bfba516577`; witness report SHA-256: `23fa3f7d9f5e9e6650ed6dd6310897859f4a28e13c625f428773bd68c67cad99`.
-- PR #298 is not merged; required human approval remains. The workflow ran on the PR merge ref, not main baseline, so capability acceptance remains PARTIAL and no complete claim is made.
+
