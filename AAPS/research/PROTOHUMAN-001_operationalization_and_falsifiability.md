@@ -64,3 +64,27 @@ Protocol:
 Do not add another engine. Close the existing gap between **SINGULYAR-authored human review** and **GENESIS-V05's authorized one-run execution** using the existing AAPS adapter and existing release gates. First prove a read-only, reviewer-bound decision round trip; then prove that only a separately authorized decision can satisfy the existing production-authorization input. No transport or release authority is inferred from an approval envelope.
 
 This is the next concrete integration experiment, not a declaration that the bridge already exists.
+
+
+## 7. First bounded experiment — observed
+
+Follow-up implementation: [PR #303](https://github.com/rtynbirf/genesis-v05/pull/303).
+
+Exact experiment HEAD:
+`4985255ce0a0a3a802c68e28ef644116c9c5dc2f`
+
+Observed checks:
+- Existing single-path candidate was eligible before the pre-registered context perturbation.
+- Adding `объект` to `must_not_say` rejected that frozen candidate for the declared reason.
+- Existing multi-candidate search retained and selected another structurally eligible candidate.
+- Adversarial negative control: two different axis identifiers with identical pitch and beats can both survive Hamming-based diversity selection.
+- The engine now labels this assurance `STRUCTURAL_AXIS_DISTANCE_ONLY`; semantic equivalence is explicitly not checked.
+
+Exact-HEAD CI:
+- `genesis-v05-watch` run [52265669051](https://github.com/rtynbirf/genesis-v05/actions/runs/52265669051): SUCCESS.
+- Creative Discovery: 21/21 tests PASS, including both new experiment tests.
+- Agent PR gate [52265675501](https://github.com/rtynbirf/genesis-v05/actions/runs/52265675501): SUCCESS.
+
+**Interpretation:** the first pilot supports only a narrow claim: multi-candidate structural search can recover feasibility after one synthetic hard-constraint change. The adversarial case falsifies any stronger interpretation of Hamming distance as semantic novelty. No human semantic fidelity, subjective experience, consciousness, generalized robustness or production quality is established.
+
+**Next experiment:** introduce two separately sourced, potentially conflicting corrections and test whether the system preserves their provenance and uncertainty rather than collapsing them into one unqualified constraint. First inspect existing Intent/evidence contracts; do not add a parallel provenance store. Human semantic review remains a separate required measure.
