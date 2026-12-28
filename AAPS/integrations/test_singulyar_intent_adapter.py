@@ -147,6 +147,9 @@ class SingulyarGenesisApprovalIntegrationTests(unittest.TestCase):
         from runtime_v06 import WorkerRegistry
 
         review_request = request()
+        binding = review_request["envelope"]["вход"]
+        artifact_id = binding["artifact_id"]
+        artifact_ref = binding["artifact_ref"]
         required = approval_requirement_for(review_request)
         if approved:
             review_request = record_review_decision(
@@ -159,24 +162,30 @@ class SingulyarGenesisApprovalIntegrationTests(unittest.TestCase):
         calls = []
         catalog = ProcessCatalog()
         catalog.upsert(
-            ProcessSpec("render", (), ("final_movie",), "render"),
+            ProcessSpec("review-action", (artifact_id,), ("review_receipt",), "review"),
             "synthetic approval integration test",
         )
         workers = WorkerRegistry()
-        def render(_inputs):
-            calls.append("render")
-            return {"final_movie": {"sha256": "synthetic-master-digest"}}
-        workers.register("render", render, version="approval-integration-test-1")
+        def review_action(inputs):
+            calls.append("review-action")
+            return {"review_receipt": {
+                "artifact_id": artifact_id,
+                "artifact_ref": artifact_ref,
+                "source": inputs[artifact_id],
+            }}
+        workers.register("review", review_action, version="approval-integration-test-2")
 
         result = execute_intent(
             {
-                "intent_id": "review-bound-production-intent",
-                "objective": "Produce only after the exact review requirement is met",
-                "required_outputs": ["final_movie"],
+                "intent_id": review_request["envelope"]["ид"],
+                "objective": review_request["envelope"]["намерение"],
+                "required_outputs": ["review_receipt"],
+                "constraints": {"initial_artifacts": [artifact_id]},
                 "required_approvals": [required],
             },
             catalog,
             workers,
+            initial_artifacts={artifact_id: {"ref": artifact_ref, "sha256": "fixture-digest"}},
             approval_evidence=set(review_request["review"]["approval_evidence"]),
             max_retries=0,
         )
@@ -192,8 +201,12 @@ class SingulyarGenesisApprovalIntegrationTests(unittest.TestCase):
     def test_exact_approved_review_requirement_allows_synthetic_worker(self):
         result, calls = self._run(approved=True)
         self.assertEqual(result["status"], "ACCEPTED")
-        self.assertEqual(calls, ["render"])
-        self.assertIn("final_movie", result["final_artifacts"])
+        self.assertEqual(calls, ["review-action"])
+        self.assertIn("review_receipt", result["final_artifacts"])
+        self.assertEqual(
+            result["final_artifacts"]["review_receipt"]["value"]["artifact_ref"],
+            request()["envelope"]["вход"]["artifact_ref"],
+        )
 
     def test_approval_for_another_artifact_does_not_authorize_this_intent(self):
         from intent_runtime_v08 import execute_intent
@@ -210,26 +223,29 @@ class SingulyarGenesisApprovalIntegrationTests(unittest.TestCase):
             requested_action="approve_storyboard",
             reviewer_id="human:director-01", rationale="Different artifact.",
         )
+        other_binding = other_request["envelope"]["вход"]
         other_requirement = approval_requirement_for(other_request)
         catalog = ProcessCatalog()
         catalog.upsert(
-            ProcessSpec("render", (), ("final_movie",), "render"),
+            ProcessSpec("review-action", (other_binding["artifact_id"],), ("review_receipt",), "review"),
             "synthetic mismatch test",
         )
         workers = WorkerRegistry()
         calls = []
         workers.register(
-            "render", lambda _: calls.append("render") or {"final_movie": "movie"},
-            version="approval-integration-test-1",
+            "review", lambda _: calls.append("review-action") or {"review_receipt": "receipt"},
+            version="approval-integration-test-2",
         )
         result = execute_intent(
             {
-                "intent_id": "review-bound-production-intent",
-                "objective": "Reject approval evidence for another artifact",
-                "required_outputs": ["final_movie"],
+                "intent_id": other_request["envelope"]["ид"],
+                "objective": other_request["envelope"]["намерение"],
+                "required_outputs": ["review_receipt"],
+                "constraints": {"initial_artifacts": [other_binding["artifact_id"]]},
                 "required_approvals": [other_requirement],
             },
             catalog, workers,
+            initial_artifacts={other_binding["artifact_id"]: {"ref": other_binding["artifact_ref"]}},
             approval_evidence=set(approved["review"]["approval_evidence"]),
             max_retries=0,
         )
