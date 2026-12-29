@@ -45,6 +45,13 @@ AAPS не является частью конкретного мультсер�
 |---|---|---|
 | [Research-to-Runtime Readiness](architecture/research_to_runtime_readiness.v0.1.0.json) | Разделяет исследовательские досье, существующих владельцев механизмов, reuse-кандидатов и реально подключённые адаптеры для NAR-022, WM-012/WLD-023, PROD-024 и Quality Intelligence | Evidence-labelled baseline; не канонический MCR и не разрешение на production execution |
 
+## SINGULAR EMERGENT — adversarial validation
+
+- [SE-001 v0.3 — Research Architecture Specification](research/SINGULAR-EMERGENT-001_research_architecture_spec_v0.3.md): revised proposal with domain-category escape hatches, predeclared method comparisons, bounded self-revision, and explicit reviewer/accountability boundaries.
+- [SE-VALIDATION-001 — Adversarial Validation](research/SE-VALIDATION-001_adversarial_validation.md): source audit and partial F/G/H results. **Status: INCOMPLETE; no validation PASS claimed.**
+
+SINGULAR EMERGENT remains a research protocol. It does not replace GENESIS, SINGULYAR, COMMONS, POLYMATH OS, or AAPS owners, and it does not authorize production actions.
+
 ## СИНГУЛЯРНОЕ СТАНОВЛЕНИЕ / «Проточеловек»
 
 [PROTOHUMAN-001](research/PROTOHUMAN-001_operationalization_and_falsifiability.md) сопоставляет исследовательскую модель субъекта с уже существующими возможностями GENESIS-V05 и SINGULYAR. Это evidence-labelled карта, а не новый runtime и не заявление о машинном сознании.

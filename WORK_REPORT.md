@@ -288,3 +288,11 @@ INV_LEDGER.jsonl, .github/dependabot.yml (github-actions only — stdlib-only),
 - Exact PR HEAD `e4fbc3efde321a46a5580c8bd4f5c01ad3a0c017`: genesis, selftest, validate-reconstruction, agent-pr-gate, independent-witness and capability-completion checks all SUCCESS (PR workflow run IDs: 52286491694, 52286491700, 52286491719, 52286491707, 52286491712 respectively).
 - This closes the CLI execution gap only. Source locators/blob SHAs remain unverified claims; no source fetch/authentication, winner selection, canonical promotion, human review, production execution or release authority is implied.
 - Project-wide «А ПОЧЕМУ?» production pause remains ACTIVE; no episode assets or G0–G7 state changed.
+
+
+## 2026-12-28 · binary artifact fsync portability rebase
+
+- Closed superseded PR #304 without merging because its branch became non-mergeable after intervening changes to `media_adapters_v07.py`.
+- Reapplied only its Windows portability correction on current main in [PR #316](https://github.com/rtynbirf/genesis-v05/pull/316), exact HEAD `184fc04482067bfc62fd72921769e584dfbd47b0`: skip directory fsync on Windows while retaining POSIX fsync; open the copied temporary file as `rb+` before fsync. Only `media_adapters_v07.py` changes.
+- Exact-HEAD `genesis-v05-watch` run 52289044078 SUCCESS; `independent-witness` run 52289044055 SUCCESS; `agent-pr-gate` run 52289044218 SUCCESS. Capability-completion run 52289044107 FAILED because the current checker reports `baseline_matches_head=false` for the PR synthetic merge checkout. This is the known false-negative addressed by PR #311, which is not merged and whose own PR gate is blocked by the repository's global freeze. PR #316 is therefore OPEN / NOT MERGE-READY; no bypass attempted.
+- No production assets, G0–G7, release, approval or pause state changed.
