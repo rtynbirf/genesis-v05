@@ -329,3 +329,12 @@ INV_LEDGER.jsonl, .github/dependabot.yml (github-actions only — stdlib-only),
 - Proven by test: (1) a modified PR worktree does not invalidate baseline-pinned evidence, (2) a mismatched baseline blob is rejected as stale, (3) an evidence path absent from the baseline commit fails closed, and (4) the `baseline.commit`↔`baseline.tree_sha` binding is enforced.
 - PR #310 closed as superseded: its GitHub-API baseline lookup delivered the same semantics that landed via #313/#314. One implementation is kept so the judge stays single and fail-closed; only the regression coverage carries forward.
 - Read-only test change: no capability promotion, G0–G7 state, pause state or release authorization changed. Project-wide «А ПОЧЕМУ?» production pause remains ACTIVE.
+
+
+## 2026-12-30 · work-package claiming — минимальный механизм против дублирования работы
+
+- Корень: за 2026-12-28 одна и та же семантика написана дважды независимо (baseline-tree verification — PR #310 параллельно с #313/#314; адаптер v0.3.0 — #317 параллельно с #306). Из 16 открытых PR на 2026-12-30 закрыты как superseded 12 — coordination gap, не качество агентов.
+- Добавлен `claim_work_package.py` (stdlib-only): claim/release/validate с lease-TTL; активный lease запрещает чужой захват, истёкший — освобождает пакет (упавший агент не блокирует навсегда). Атомарность — сам PR-merge в `CAPABILITY_REGISTRY_v01.json` (compare-and-swap через git: конфликт слияния = проигрыш захвата).
+- Гейт `.github/workflows/wp-claim.yml`: на PR, трогающих реестр или механизм, — fail-closed валидация всех claims + 10 регрессий (захват, отказ чужому, истечение lease, освобождение, malformed/backwards-lease — всё зелёное).
+- Совместимость с capability-аудитом проверена: реестр с injected claim проходит `capability_completion_v01.py --require-live-run-verification` (PASS, exit 0).
+- Сопутствующая интеграция governance: реестр допущений флота — [docs/ASSUMPTION_REGISTER_V01.md в khozyain (PR #19)](https://github.com/rtynbirf/khozyain/pull/19): пять ASSUMED-записей с автоматическими правилами понижения вердикта (GRADE-стиль), калибровочным полем A/B-дивергенции и Lindy-пометками.
