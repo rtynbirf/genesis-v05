@@ -285,3 +285,39 @@ INV_LEDGER.jsonl, .github/dependabot.yml (github-actions only — stdlib-only),
 - Дополнительная проверка: `JSONDecodeError` хранит исходный ffprobe stdout в поле `doc`; обработчик теперь подавляет цепочку исходного исключения, а регрессия проверяет отсутствие sentinel в форматированном traceback.
 
 - PR [#308](https://github.com/rtynbirf/genesis-v05/pull/308) opened and marked Ready for review after the code/test HEAD passed both push-triggered `genesis-v05-watch` and `independent-witness`; owner review remains the merge gate.
+
+
+## 2026-12-28 · fail-closed human approval boundary
+
+- Found a P0 authorization gap in the shared `ExecutionEngine.execute()`: it treated a caller-supplied set of approval labels as sufficient human approval evidence. The public `execute_intent()` wrapper forwarded the same unverified set.
+- The runtime now blocks every plan with `required_approvals` because this codebase does not yet have an authenticated approval verifier or trusted identity root. Caller-supplied labels are explicitly classified as `UNAUTHENTICATED_CALLER_DECLARATIONS` and cannot authorize task execution.
+- Regression tests cover missing, empty and exact-string caller-supplied approvals, plus an end-to-end attempt through `execute_intent()`. All cases must remain BLOCKED with no tasks started and no final artifacts promoted.
+- This is intentionally fail-closed. It does not invent an identity authority, create a signature/trust anchor, claim human sign-off, or permit production execution. Existing approval-dependent work remains blocked until a separately authenticated trust mechanism is integrated and independently verified.
+- No production pipeline, episode asset, G0–G7 gate, release state or operational pause is changed.
+
+
+## 2026-12-28 · capability evidence pointer reconciliation
+
+- PR #309 (media output redaction) and PR #313 (fail-closed human approvals) are merged to main. The exact-HEAD capability-completion audit then correctly detected stale Git-blob evidence references for the changed runtime and test files.
+- Updated only the content-addressed evidence pointers in `CAPABILITY_REGISTRY_v01.json` for `runtime_v06.py`, `test_runtime_v06.py`, `test_intent_runtime_v08.py`, `real_video_runtime_v08.py`, `test_real_video_runtime_v08.py` and `media_adapters_v07.py`.
+- Twelve references were refreshed. Capability dimensions, work-package states, baseline commit/run, blockers, witness verdicts, production pause and authorization fields are unchanged.
+- Exact-HEAD capability-completion validation is pending on this PR. No production execution, G0–G7 advancement or release authorization is implied.
+
+
+## 2026-12-28 · PROTOHUMAN-002 multi-source CLI completion
+
+- Merged PR #315 (squash commit `d5602d2bee64c39c04bc76c71ab94f3771c70fd8`) into `main`.
+- Root cause: `--candidate` accepted multiple paths but the CLI passed the list into the single-candidate path; the existing multi-source reconciliation function was not reachable through normal CLI execution.
+- Corrected CLI dispatch: one file retains the single-source contract; 2+ files invoke `reconcile_sources()`. Source uncertainty is preserved per observation; absent source assessment is represented as `UNKNOWN`, never inferred.
+- Added regression coverage for two-file CLI conflict preservation, single-file compatibility, uncertainty round-trip/default, and malformed uncertainty rejection.
+- Exact PR HEAD `e4fbc3efde321a46a5580c8bd4f5c01ad3a0c017`: genesis, selftest, validate-reconstruction, agent-pr-gate, independent-witness and capability-completion checks all SUCCESS (PR workflow run IDs: 52286491694, 52286491700, 52286491719, 52286491707, 52286491712 respectively).
+- This closes the CLI execution gap only. Source locators/blob SHAs remain unverified claims; no source fetch/authentication, winner selection, canonical promotion, human review, production execution or release authority is implied.
+- Project-wide «А ПОЧЕМУ?» production pause remains ACTIVE; no episode assets or G0–G7 state changed.
+
+
+## 2026-12-28 · binary artifact fsync portability rebase
+
+- Closed superseded PR #304 without merging because its branch became non-mergeable after intervening changes to `media_adapters_v07.py`.
+- Reapplied only its Windows portability correction on current main in [PR #316](https://github.com/rtynbirf/genesis-v05/pull/316), exact HEAD `184fc04482067bfc62fd72921769e584dfbd47b0`: skip directory fsync on Windows while retaining POSIX fsync; open the copied temporary file as `rb+` before fsync. Only `media_adapters_v07.py` changes.
+- Exact-HEAD `genesis-v05-watch` run 52289044078 SUCCESS; `independent-witness` run 52289044055 SUCCESS; `agent-pr-gate` run 52289044218 SUCCESS. Capability-completion run 52289044107 FAILED because the current checker reports `baseline_matches_head=false` for the PR synthetic merge checkout. This is the known false-negative addressed by PR #311, which is not merged and whose own PR gate is blocked by the repository's global freeze. PR #316 is therefore OPEN / NOT MERGE-READY; no bypass attempted.
+- No production assets, G0–G7, release, approval or pause state changed.

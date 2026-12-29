@@ -31,6 +31,11 @@ def reconcile(registry: dict[str, Any], candidate: dict[str, Any]) -> dict[str, 
     fields = candidate.get("fields")
     if not isinstance(fields, dict) or not fields:
         raise ValueError("candidate.fields must be a non-empty object")
+    uncertainty = candidate.get("uncertainty")
+    if uncertainty is None:
+        uncertainty = {"status": "UNKNOWN", "reason": "source supplied no uncertainty assessment"}
+    if not isinstance(uncertainty, dict):
+        raise ValueError("candidate.uncertainty must be an object when supplied")
     unknown = sorted(set(fields) - ALLOWED_FIELDS)
     if unknown:
         raise ValueError("unsupported candidate fields: " + ", ".join(unknown))
@@ -58,6 +63,7 @@ def reconcile(registry: dict[str, Any], candidate: dict[str, Any]) -> dict[str, 
         "baseline_registry_id": registry.get("registry_id"),
         "baseline_authority": "non_canonical_reconstruction",
         "candidate_source": dict(source),
+        "uncertainty": uncertainty,
         "comparisons": comparisons,
         "summary": {
             "match": sum(x["result"] == "MATCH" for x in comparisons),
@@ -105,6 +111,10 @@ def reconcile_sources(registry: dict[str, Any], candidates: list[dict[str, Any]]
                 "candidate_index": candidate_index,
                 "source": dict(candidate["source"]),
                 "value": value,
+                "uncertainty": candidate.get(
+                    "uncertainty",
+                    {"status": "UNKNOWN", "reason": "source supplied no uncertainty assessment"},
+                ),
             })
 
     comparisons = []
@@ -160,8 +170,14 @@ def main() -> int:
     args = parser.parse_args()
     try:
         registry = json.loads(args.registry.read_text(encoding="utf-8"))
-        candidate = json.loads(args.candidate.read_text(encoding="utf-8"))
-        result = reconcile(registry, candidate)
+        candidates = [
+            json.loads(path.read_text(encoding="utf-8"))
+            for path in args.candidate
+        ]
+        if len(candidates) == 1:
+            result = reconcile(registry, candidates[0])
+        else:
+            result = reconcile_sources(registry, candidates)
     except (OSError, json.JSONDecodeError, ValueError) as exc:
         print(f"INVALID: {exc}", file=sys.stderr)
         return 2
