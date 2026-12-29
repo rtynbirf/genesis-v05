@@ -1,0 +1,32 @@
+name: URA v0.2 CI
+
+on:
+  pull_request:
+    paths:
+      - "URA/**"
+      - ".github/workflows/ura.yml"
+  push:
+    branches:
+      - main
+      - "ura-v0.2-integration"
+    paths:
+      - "URA/**"
+      - ".github/workflows/ura.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: URA
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 — канон М-28
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0 — канон М-28
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: URA/pyproject.toml
+      - name: Install package and test dependencies
+        run: pip install -e ".[test]"
+      - name: Run integration tests
+        run: pytest -q
