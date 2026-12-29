@@ -95,6 +95,27 @@ class IntentRuntimeV08Tests(unittest.TestCase):
         self.assertEqual(result["final_artifacts"], {})
         self.assertIsNone(result["run"]["artifacts"]["latest"].get("final_movie"))
 
+    def test_intent_cannot_bypass_human_gate_with_caller_supplied_strings(self):
+        catalog, workers = self._system()
+        intent = {
+            "intent_id": "approval-bypass-attempt",
+            "objective": "Must remain blocked without authenticated human approval",
+            "required_outputs": ["final_movie"],
+            "required_approvals": ["creative_signoff", "rights_clearance"],
+        }
+        result = execute_intent(
+            intent, catalog, workers,
+            approval_evidence={"creative_signoff", "rights_clearance"},
+        )
+        self.assertEqual(result["status"], "BLOCKED")
+        self.assertEqual(result["final_artifacts"], {})
+        self.assertEqual(result["run"]["tasks"], {})
+        self.assertEqual(
+            result["run"]["approval_evidence_status"],
+            "UNAUTHENTICATED_CALLER_DECLARATIONS",
+        )
+        self.assertIn("cannot be authenticated", result["run"]["reason"])
+
     def test_missing_capability_is_blocked_before_execution(self):
         catalog, workers = self._system()
         workers = WorkerRegistry()
