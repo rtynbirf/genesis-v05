@@ -113,13 +113,14 @@ merged_at — момент события, t — момент записи; це
 
 | # | Действие | Владелец | Статус |
 |---|---|---|---|
-| 1 | Ruleset: расширить required checks до `agent-pr-gate` + `genesis` + `capability-completion` + `independent-witness` | инженерная сессия | делается этим PR |
-| 2 | Ruleset: merge queue включить; bypass RepositoryRole перевести в режим только pull_request (запрет bypass для force-push/удалений) | инженерная сессия | делается этим PR |
-| 3 | Ruleset: обход для Integration `github-actions[bot]` (режим pull_request) — воскресить тики pentad | инженерная сессия | делается этим PR |
-| 4 | Убрать глотающие конструкции в pentad.yml (наблюдение не состоялось ≠ успех; отказ пуша — красный шаг) | инженерная сессия | следующий PR |
+| 1 | Ruleset: required checks расширены до `agent-pr-gate` + `genesis` + `capability-completion` + `independent-witness` (безусловные сьюты) | инженерная сессия | **выполнено** (2026-12-30, API ruleset) |
+| 2 | Ruleset: bypass RepositoryRole переведён в режим только pull_request — force-push и удаления больше не обходятся никем; merge queue — UI-переключатель (REST-API rulesets не принимает `merge_queue`: Validation Failed) | инженерная сессия / **владелец (UI, один клик)** | bypass **выполнено**; merge queue — открыто |
+| 3 | Воскрешение тиков pentad: секрет `PENTAD_PAT` (fine-grained PAT, contents:write, только этот репозиторий) — пуш под bypass-режимом владельца; Integration `github-actions[bot]` API отклонил («must be part of the ruleset source or owner organization») | **владелец (вместе с ротацией, п.5)** | открыто |
+| 4 | Глотающие конструкции pentad.yml убраны: exit 0/2 — норма, иное — красный шаг; недоставка тика за 3 попытки — красный шаг; путь через PENTAD_PAT | инженерная сессия | **выполнено** (PR этого фикса) |
 | 5 | Ротация токена: fine-grained PAT / GitHub App, per-repo scope, TTL ≤ 30 дней; validity checks секретов включить | **владелец (человек, UI)** | открыто |
 | 6 | duplicate rate из событий закрытия (`superseded-by`) в pentad-метрики | флот | открыто |
 | 7 | Игра «khozyain исчез» (зеркало + процедура переперенаправления) — снятие [A-001](https://github.com/rtynbirf/khozyain/blob/main/docs/ASSUMPTION_REGISTER_V01.md) | флот | открыто |
+| 8 | Merge queue: включить в редакторе ruleset `main-protection` (Settings → Rules) | **владелец (UI)** | открыто |
 
 ## Эпиграф
 

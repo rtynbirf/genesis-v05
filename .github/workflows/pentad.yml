@@ -24,19 +24,45 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          python3 pentad/pentad.py --tick dm/ledger.jsonl --observe "https://api.github.com/repos/rtynbirf/genesis-v05" --emit dm/state.json || echo "наблюдение не состоялось (сеть/лимиты) — автомат переждал"
+          # exit 0 = мир не изменился, exit 2 = мир изменился (автомат сработал);
+          # любой другой код — реальная неудача и красный шаг, не «переждал».
+          set +e
+          python3 pentad/pentad.py --tick dm/ledger.jsonl --observe "https://api.github.com/repos/rtynbirf/genesis-v05" --emit dm/state.json
+          rc=$?
+          set -e
+          if [ "$rc" -ne 0 ] && [ "$rc" -ne 2 ]; then
+            echo "::error::тик автомата упал (код $rc): сеть/лимиты/цепь"
+            exit 1
+          fi
       - name: запись (ЗАПИСАТЬ)
+        env:
+          PENTAD_PAT: ${{ secrets.PENTAD_PAT }}
         run: |
           if [ -n "$(git status --porcelain dm/)" ]; then
             git config user.name "pentad-bot"
             git config user.email "pentad-bot@users.noreply.github.com"
             git add dm/
-            git commit -m "[pentad] тик: свидетельство записано, состояние пересчитано" || echo "нечего коммитить"
+            git commit -m "[pentad] тик: свидетельство записано, состояние пересчитано" || { echo "нечего коммитить"; exit 0; }
+            # Прямой пуш в main разрешён только bypass-актору ruleset main-protection:
+            # GITHUB_TOKEN (github-actions) отклоняется правилом «изменения — через PR».
+            # Поэтому доставка тика — через PENTAD_PAT (fine-grained, contents:write, только
+            # этот репозиторий). Без секрета шаг падает громко, а не «пережидает».
+            if [ -n "$PENTAD_PAT" ]; then
+              PUSH_URL="https://x-access-token:${PENTAD_PAT}@github.com/rtynbirf/genesis-v05.git"
+            else
+              echo "::warning::секрет PENTAD_PAT не задан — пуш тика будет отклонён ruleset (см. постмортем 2026-12-30, AI-3)"
+              PUSH_URL="origin"
+            fi
+            pushed=0
             for i in 1 2 3; do
               git pull --rebase origin "$GITHUB_REF_NAME" || true
-              git push origin HEAD:"$GITHUB_REF_NAME" && break
-              echo "push отклонён (гонка), попытка $i" && sleep 3
+              if git push "$PUSH_URL" HEAD:"$GITHUB_REF_NAME"; then pushed=1; break; fi
+              echo "push отклонён (гонка/правила), попытка $i" && sleep 3
             done
+            if [ "$pushed" -ne 1 ]; then
+              echo "::error::тик не доставлен на main за 3 попытки — журнал не записан"
+              exit 1
+            fi
           else
             echo "мир не изменился — автомат стоит"
           fi
