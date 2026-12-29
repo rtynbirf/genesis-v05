@@ -3,6 +3,7 @@
 import hashlib
 import json
 import py_compile
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -139,6 +140,40 @@ class RealVideoRuntimeTests(unittest.TestCase):
                 result = FinalMasterQAWorker(store)({"video": video, "production_verify": evidence})
             self.assertEqual(result["media_qa"]["status"], "FAIL")
 
+    def test_engine_stage_failure_and_timeout_omit_raw_output(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            script, config = make_fixture(root, PASS)
+            worker = RealVideoEngineWorker(script, root, BinaryArtifactStore(root / "binary"))
+            failed = type("Completed", (), {
+                "returncode": 7,
+                "stdout": "private-engine-stdout-sentinel",
+                "stderr": "private-engine-stderr-sentinel",
+            })()
+            with patch("real_video_runtime_v08.subprocess.run", return_value=failed):
+                with self.assertRaises(RuntimeError) as caught:
+                    worker._run_stage(config, "art")
+            message = str(caught.exception)
+            self.assertNotIn("private-engine-stdout-sentinel", message)
+            self.assertNotIn("private-engine-stderr-sentinel", message)
+            self.assertIn("stdout_bytes=", message)
+            self.assertIn("stderr_bytes=", message)
+
+            timeout = subprocess.TimeoutExpired(
+                cmd=["python", "--config", "private-config-sentinel"],
+                timeout=1, output="private-engine-stdout-sentinel",
+                stderr="private-engine-stderr-sentinel",
+            )
+            with patch("real_video_runtime_v08.subprocess.run", side_effect=timeout):
+                with self.assertRaises(RuntimeError) as caught:
+                    worker._run_stage(config, "assemble")
+            message = str(caught.exception)
+            for secret in (
+                "private-config-sentinel", "private-engine-stdout-sentinel",
+                "private-engine-stderr-sentinel",
+            ):
+                self.assertNotIn(secret, message)
+
     def test_package_worker_requires_independent_pass(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -161,14 +196,73 @@ class RealVideoRuntimeTests(unittest.TestCase):
                 "sha256": digest, "size_bytes": master.stat().st_size,
             }
             worker = RealVideoPackageWorker(script, root, config)
-            completed = type("Completed", (), {"returncode": 0, "stderr": "", "stdout": "packaged"})()
+            completed = type("Completed", (), {
+                "returncode": 0,
+                "stderr": "private-package-stderr-sentinel",
+                "stdout": "private-package-stdout-sentinel",
+            })()
             with patch("real_video_runtime_v08.subprocess.run", return_value=completed) as run:
                 result = worker({"video": video, "media_qa": qa})
             self.assertEqual(result["package_report"]["status"], "PASS")
+            self.assertEqual(
+                result["package_report"]["stdout_bytes"],
+                len("private-package-stdout-sentinel".encode("utf-8")),
+            )
+            self.assertEqual(
+                result["package_report"]["stderr_bytes"],
+                len("private-package-stderr-sentinel".encode("utf-8")),
+            )
+            self.assertNotIn("stdout", result["package_report"])
+            self.assertNotIn("stderr", result["package_report"])
+            self.assertNotIn("private-package-stdout-sentinel", str(result))
+            self.assertNotIn("private-package-stderr-sentinel", str(result))
             self.assertEqual(hashlib.sha256(master.read_bytes()).hexdigest(), digest)
             sidecar = master.parent / "qc/runtime_final_master_qa.json"
             self.assertEqual(json.loads(sidecar.read_text())["sha256"], digest)
             self.assertEqual(run.call_args.args[0][-4:], ["--stage", "package", "--mode", "master"])
+
+    def test_package_failure_and_timeout_omit_raw_output(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            script, config = make_fixture(root, PASS)
+            master = root / "assets/release/episode-001/ep002_master_16x9_v1.mp4"
+            master.parent.mkdir(parents=True, exist_ok=True)
+            master.write_bytes(b"final-master")
+            digest = hashlib.sha256(master.read_bytes()).hexdigest()
+            video = {"artifact_id": "video-1", "sha256": digest}
+            qa = {
+                "status": "PASS", "artifact_id": "video-1",
+                "sha256": digest, "size_bytes": master.stat().st_size,
+            }
+            worker = RealVideoPackageWorker(script, root, config)
+            failed = type("Completed", (), {
+                "returncode": 9,
+                "stdout": "private-package-stdout-sentinel",
+                "stderr": "private-package-stderr-sentinel",
+            })()
+            with patch("real_video_runtime_v08.subprocess.run", return_value=failed):
+                with self.assertRaises(RuntimeError) as caught:
+                    worker({"video": video, "media_qa": qa})
+            message = str(caught.exception)
+            self.assertNotIn("private-package-stdout-sentinel", message)
+            self.assertNotIn("private-package-stderr-sentinel", message)
+            self.assertIn("stdout_bytes=", message)
+            self.assertIn("stderr_bytes=", message)
+
+            timeout = subprocess.TimeoutExpired(
+                cmd=["python", "--config", "private-config-sentinel"],
+                timeout=1, output="private-package-stdout-sentinel",
+                stderr="private-package-stderr-sentinel",
+            )
+            with patch("real_video_runtime_v08.subprocess.run", side_effect=timeout):
+                with self.assertRaises(RuntimeError) as caught:
+                    worker({"video": video, "media_qa": qa})
+            message = str(caught.exception)
+            for secret in (
+                "private-config-sentinel", "private-package-stdout-sentinel",
+                "private-package-stderr-sentinel",
+            ):
+                self.assertNotIn(secret, message)
 
     def test_manifest_declares_render_qa_and_package_as_one_dag(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -103,14 +103,23 @@ class RealVideoEngineWorker:
             *self.command_prefix, self.python, str(self.script_path), str(config_path),
             "--stage", stage, "--mode", self.mode,
         ]
-        completed = subprocess.run(
-            command, cwd=str(self.project_root), capture_output=True, text=True,
-            timeout=self.timeout_seconds, check=False,
-        )
+        try:
+            completed = subprocess.run(
+                command, cwd=str(self.project_root), capture_output=True, text=True,
+                timeout=self.timeout_seconds, check=False,
+            )
+        except subprocess.TimeoutExpired:
+            raise RuntimeError(
+                f"real_video_engine stage={stage} timed out after {self.timeout_seconds}s; "
+                "captured output omitted"
+            ) from None
+        stdout_bytes = len((completed.stdout or "").encode("utf-8"))
+        stderr_bytes = len((completed.stderr or "").encode("utf-8"))
         if completed.returncode:
             raise RuntimeError(
-                f"real_video_engine stage={stage} failed ({completed.returncode}): "
-                f"{completed.stderr[-4000:]}\n{completed.stdout[-2000:]}"
+                f"real_video_engine stage={stage} failed (exit={completed.returncode}, "
+                f"stdout_bytes={stdout_bytes}, stderr_bytes={stderr_bytes}); "
+                "raw output omitted to protect prompts and credentials"
             )
 
     def __call__(self, inputs: dict) -> dict:
@@ -280,14 +289,23 @@ class RealVideoPackageWorker:
             *self.command_prefix, self.python, str(self.script_path), str(self.config_path),
             "--stage", "package", "--mode", "master",
         ]
-        completed = subprocess.run(
-            command, cwd=str(self.project_root), capture_output=True, text=True,
-            timeout=self.timeout_seconds, check=False,
-        )
+        try:
+            completed = subprocess.run(
+                command, cwd=str(self.project_root), capture_output=True, text=True,
+                timeout=self.timeout_seconds, check=False,
+            )
+        except subprocess.TimeoutExpired:
+            raise RuntimeError(
+                f"real_video_engine package timed out after {self.timeout_seconds}s; "
+                "captured output omitted"
+            ) from None
+        stdout_bytes = len((completed.stdout or "").encode("utf-8"))
+        stderr_bytes = len((completed.stderr or "").encode("utf-8"))
         if completed.returncode:
             raise RuntimeError(
-                f"real_video_engine package failed ({completed.returncode}): "
-                f"{completed.stderr[-4000:]}"
+                f"real_video_engine package failed (exit={completed.returncode}, "
+                f"stdout_bytes={stdout_bytes}, stderr_bytes={stderr_bytes}); "
+                "raw output omitted to protect prompts and credentials"
             )
         after = _sha256(master)
         if after != before:
@@ -297,7 +315,8 @@ class RealVideoPackageWorker:
             "status": "PASS",
             "master_sha256": after,
             "engine_script_sha256": self.engine_sha256,
-            "stdout": completed.stdout[-4000:],
+            "stdout_bytes": stdout_bytes,
+            "stderr_bytes": stderr_bytes,
         }}
 
 

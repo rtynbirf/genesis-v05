@@ -9,6 +9,7 @@ stdlib only.
 """
 from __future__ import annotations
 
+import errno
 import hashlib
 import json
 import mimetypes
@@ -37,6 +38,37 @@ def sha256_file(path: Path) -> str:
         for chunk in iter(lambda: stream.read(1024 * 1024), b""):
             digest.update(chunk)
     return digest.hexdigest()
+
+
+def _fsync_directory(path: Path) -> None:
+    """Persist directory-entry changes; ignore only explicit unsupported cases."""
+    unsupported = {
+        errno.EINVAL,
+        getattr(errno, "ENOTSUP", errno.EINVAL),
+        getattr(errno, "EOPNOTSUPP", errno.EINVAL),
+        getattr(errno, "ENOSYS", errno.EINVAL),
+    }
+    flags = os.O_RDONLY | getattr(os, "O_DIRECTORY", 0)
+    try:
+        fd = os.open(path, flags)
+    except OSError as exc:
+        if exc.errno in unsupported:
+            return
+        raise
+    try:
+        try:
+            os.fsync(fd)
+        except OSError as exc:
+            if exc.errno not in unsupported:
+                raise
+    finally:
+        os.close(fd)
+
+
+def _fsync_file(path: Path) -> None:
+    """Flush file contents before publishing its directory entry."""
+    with path.open("rb") as stream:
+        os.fsync(stream.fileno())
 
 
 class BinaryArtifactStore:
@@ -70,7 +102,9 @@ class BinaryArtifactStore:
                 shutil.copyfile(src, temp)
                 if sha256_file(temp) != checksum:
                     raise IOError("artifact changed while being copied")
+                _fsync_file(temp)
                 os.replace(temp, target)
+                _fsync_directory(target.parent)
             finally:
                 if temp.exists():
                     temp.unlink()
@@ -99,9 +133,23 @@ class BinaryArtifactStore:
             if sidecar.read_text(encoding="utf-8") != encoded:
                 raise ValueError("immutable artifact metadata conflict")
         else:
-            temp_sidecar = sidecar.with_suffix(sidecar.suffix + ".tmp")
-            temp_sidecar.write_text(encoded, encoding="utf-8")
-            os.replace(temp_sidecar, sidecar)
+            # A fixed ".tmp" name races when independent workers publish the same
+            # content concurrently. Use a unique sibling, flush it, then atomically
+            # replace the sidecar; the stable bytes are identical for this digest.
+            fd, temp_name = tempfile.mkstemp(
+                prefix=".artifact-metadata-", dir=str(sidecar.parent)
+            )
+            temp_sidecar = Path(temp_name)
+            try:
+                with os.fdopen(fd, "w", encoding="utf-8") as stream:
+                    stream.write(encoded)
+                    stream.flush()
+                    os.fsync(stream.fileno())
+                os.replace(temp_sidecar, sidecar)
+                _fsync_directory(sidecar.parent)
+            finally:
+                if temp_sidecar.exists():
+                    temp_sidecar.unlink()
         return descriptor
 
     def resolve(self, descriptor: dict) -> Path:
@@ -186,13 +234,23 @@ class CommandMediaWorker:
             ]
             if not any("{output}" in token for token in self.command):
                 raise ValueError("provider command must declare an {output} destination")
-            completed = subprocess.run(
-                command, capture_output=True, text=True,
-                timeout=self.timeout_seconds, check=False,
-            )
+            try:
+                completed = subprocess.run(
+                    command, capture_output=True, text=True,
+                    timeout=self.timeout_seconds, check=False,
+                )
+            except subprocess.TimeoutExpired:
+                # TimeoutExpired carries cmd/stdout/stderr; do not persist that payload.
+                raise RuntimeError(
+                    f"provider timed out after {self.timeout_seconds}s; captured output omitted"
+                ) from None
+            stdout_bytes = len((completed.stdout or "").encode("utf-8"))
+            stderr_bytes = len((completed.stderr or "").encode("utf-8"))
             if completed.returncode != 0:
                 raise RuntimeError(
-                    f"provider failed ({completed.returncode}): {completed.stderr[-2000:]}"
+                    f"provider failed (exit={completed.returncode}, "
+                    f"stdout_bytes={stdout_bytes}, stderr_bytes={stderr_bytes}); "
+                    "raw output omitted to protect prompts and credentials"
                 )
             descriptor = self.store.put_file(
                 output, artifact_type=self.artifact_type, producer=self.producer,
@@ -210,16 +268,24 @@ def verify_media(path: str | Path, *, ffprobe: str = "ffprobe",
     media = Path(path)
     if not media.is_file() or media.stat().st_size == 0:
         raise ValueError("media file is missing or empty")
-    proc = subprocess.run(
-        [ffprobe, "-v", "error", "-show_streams", "-show_format", "-of", "json", str(media)],
-        capture_output=True, text=True, timeout=60, check=False,
-    )
+    try:
+        proc = subprocess.run(
+            [ffprobe, "-v", "error", "-show_streams", "-show_format", "-of", "json", str(media)],
+            capture_output=True, text=True, timeout=60, check=False,
+        )
+    except subprocess.TimeoutExpired:
+        raise RuntimeError("ffprobe timed out after 60s; captured output omitted") from None
     if proc.returncode:
-        raise RuntimeError(f"ffprobe failed: {proc.stderr[-2000:]}")
+        stderr_bytes = len((proc.stderr or "").encode("utf-8"))
+        raise RuntimeError(
+            f"ffprobe failed (exit={proc.returncode}, stderr_bytes={stderr_bytes}); "
+            "raw output omitted"
+        )
     try:
         data = json.loads(proc.stdout)
-    except json.JSONDecodeError as exc:
-        raise ValueError("ffprobe returned invalid JSON") from exc
+    except json.JSONDecodeError:
+        # JSONDecodeError retains the entire stdout document in ``doc``; suppress it.
+        raise ValueError("ffprobe returned invalid JSON; raw output omitted") from None
     streams = data.get("streams", [])
     if not isinstance(streams, list):
         raise ValueError("ffprobe streams must be a list")
