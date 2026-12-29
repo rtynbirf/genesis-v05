@@ -8,12 +8,19 @@
 import copy
 import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import creative_discovery_v10 as cd
+from runtime_v06 import ArtifactRegistry
+
+sys.path.insert(0, str(Path(__file__).resolve().parent / "AAPS" / "integrations"))
+from singulyar_intent_adapter import approval_requirement_for, build_review_intent
+sys.path.insert(0, str(Path(__file__).resolve().parent / "AAPS" / "registry"))
+from source_candidate_reconciler import reconcile_sources
 
 
 def _axis(axis_id: str, variants: list[dict]) -> dict:
@@ -208,6 +215,31 @@ class TestGates(unittest.TestCase):
         ))
 
 
+class TestSearchBudget(unittest.TestCase):
+    def test_search_space_over_budget_blocks_without_prefix_bias(self):
+        req = _base_request()
+        req["selection"]["max_candidates"] = 7  # 2*2*2 = 8 combinations
+        report = cd.run_discovery(req)
+        self.assertEqual(report["status"], "BLOCKED")
+        self.assertEqual(report["candidates"], [])
+        self.assertEqual(report["counts"]["generated"], 0)
+        self.assertEqual(report["search"]["search_space_size"], 8)
+        self.assertEqual(report["search"]["explored_count"], 0)
+        self.assertEqual(
+            report["search"]["truncation_policy"],
+            "BLOCK_IF_SPACE_EXCEEDS_BUDGET",
+        )
+        self.assertEqual(report["blockers"][0]["kind"], "search_space_exceeds_budget")
+
+    def test_exact_search_budget_still_explores_all_combinations(self):
+        req = _base_request()
+        req["selection"]["max_candidates"] = 8
+        report = cd.run_discovery(req)
+        self.assertEqual(report["search"]["search_space_size"], 8)
+        self.assertEqual(report["search"]["explored_count"], 8)
+        self.assertEqual(report["counts"]["generated"], 8)
+
+
 class TestSelection(unittest.TestCase):
     def test_selection_is_deterministic(self):
         first = cd.run_discovery(_base_request())
@@ -315,6 +347,196 @@ class TestIntegration(unittest.TestCase):
         report = json.loads(out_path.read_text(encoding="utf-8"))
         self.assertEqual(report["status"], "SELECTED")
 
+
+class TestProtohumanContextPerturbationExperiment(unittest.TestCase):
+    """Pre-registered structural pilot; not a test of subjective meaning."""
+
+    def test_multi_candidate_search_recovers_after_context_constraint_changes(self):
+        # Frozen baseline: this one-path candidate is valid before perturbation.
+        baseline_axes = {
+            "carrier": "transforming_object",
+            "vantage": "macro_detail",
+            "dramaturgy_frame": "question_search",
+        }
+        baseline_request = _base_request()
+        baseline_report = cd.run_discovery(baseline_request)
+        self.assertEqual(baseline_report["status"], "SELECTED")
+        baseline_candidate = next(
+            item for item in baseline_report["candidates"]
+            if item["axes"] == baseline_axes
+        )
+        self.assertEqual(baseline_candidate["verdict"], "ELIGIBLE")
+
+        # Pre-registered context perturbation: the selected one-path carrier
+        # may no longer use the word "объект". No other input is changed.
+        perturbed_request = copy.deepcopy(baseline_request)
+        perturbed_request["discovery_id"] = "DISC-TEST-001-CONTEXT-PERTURBED"
+        perturbed_request["intent"]["must_not_say"] = [
+            *perturbed_request["intent"]["must_not_say"], "объект"
+        ]
+        perturbed_report = cd.run_discovery(perturbed_request)
+        self.assertEqual(perturbed_report["status"], "SELECTED")
+
+        single_path_after = next(
+            item for item in perturbed_report["candidates"]
+            if item["axes"] == baseline_axes
+        )
+        self.assertEqual(single_path_after["verdict"], "REJECTED")
+        self.assertTrue(any("must_not_say" in reason for reason in single_path_after["reasons"]))
+
+        # The multi-candidate path must retain at least one distinct feasible
+        # alternative instead of silently preserving the invalidated choice.
+        alternatives = [
+            item for item in perturbed_report["candidates"]
+            if item["verdict"] == "ELIGIBLE"
+        ]
+        self.assertTrue(alternatives)
+        self.assertNotEqual(perturbed_report["selection"]["axes"], baseline_axes)
+        self.assertEqual(
+            perturbed_report["provenance"]["request_sha256"],
+            cd._sha256(perturbed_request),
+        )
+        self.assertEqual(
+            baseline_report["provenance"]["request_sha256"],
+            cd._sha256(baseline_request),
+        )
+
+
+class TestStructuralDiversityBoundary(unittest.TestCase):
+    def test_different_axis_ids_do_not_establish_semantic_novelty(self):
+        request = _base_request()
+        variants = request["axes"][0]["variants"]
+        # Adversarial fixture: distinct identifiers, identical authored content.
+        variants[1]["pitch"] = variants[0]["pitch"]
+        variants[1]["beats"] = copy.deepcopy(variants[0]["beats"])
+
+        report = cd.run_discovery(request)
+        self.assertEqual(report["status"], "SELECTED")
+        left = next(
+            item for item in report["candidates"]
+            if item["axes"] == {
+                "carrier": "transforming_object",
+                "vantage": "hero_gaze",
+                "dramaturgy_frame": "question_search",
+            }
+        )
+        right = next(
+            item for item in report["candidates"]
+            if item["axes"] == {
+                "carrier": "journey_inside",
+                "vantage": "hero_gaze",
+                "dramaturgy_frame": "question_search",
+            }
+        )
+        self.assertEqual(left["verdict"], "ELIGIBLE")
+        self.assertEqual(right["verdict"], "ELIGIBLE")
+        self.assertEqual(left["pitch"], right["pitch"])
+        self.assertEqual(left["beats"], right["beats"])
+        self.assertEqual(cd._hamming(left["axes"], right["axes"], ["carrier", "vantage", "dramaturgy_frame"]), 1)
+        self.assertEqual(
+            report["diversity_assurance"]["level"],
+            "STRUCTURAL_AXIS_DISTANCE_ONLY",
+        )
+        self.assertFalse(report["diversity_assurance"]["semantic_equivalence_checked"])
+
+
+class TestProtohumanConflictingSourceCorrectionsExperiment(unittest.TestCase):
+    """Cross-layer pilot: AAPS source reconciliation -> GENESIS artifacts -> pending review."""
+
+    def test_conflicting_sources_survive_reconciliation_registry_reload_and_pending_review(self):
+        repo_root = Path(__file__).resolve().parent
+        fixture_path = (
+            repo_root / "AAPS" / "research"
+            / "PROTOHUMAN-002_conflicting_source_corrections_fixture.v0.1.0.json"
+        )
+        fixture = json.loads(fixture_path.read_text(encoding="utf-8"))
+        self.assertEqual(fixture["status"], "PRE_REGISTERED")
+        self.assertEqual(len(fixture["candidates"]), 2)
+
+        baseline_path = repo_root / fixture["baseline_path"]
+        baseline = json.loads(baseline_path.read_text(encoding="utf-8"))
+        baseline_before = copy.deepcopy(baseline)
+        reconciliation = reconcile_sources(baseline, fixture["candidates"])
+
+        self.assertEqual(reconciliation["epistemic_status"], "CONFLICTS_PRESERVED")
+        self.assertEqual(reconciliation["summary"]["cross_source_conflicts"], 1)
+        self.assertEqual(
+            reconciliation["cross_source_comparisons"][0]["result"],
+            "CROSS_SOURCE_CONFLICT",
+        )
+        self.assertIsNone(reconciliation["decision"]["winner"])
+        self.assertFalse(reconciliation["decision"]["source_precedence_applied"])
+        self.assertFalse(reconciliation["decision"]["values_collapsed"])
+        self.assertFalse(reconciliation["decision"]["automatic_promotion"])
+        self.assertFalse(reconciliation["decision"]["baseline_mutated"])
+        self.assertEqual(baseline, baseline_before)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            registry_path = Path(tmp) / "artifact-registry"
+            registry = ArtifactRegistry(storage_dir=registry_path)
+            parent_artifacts = {}
+            for index, candidate in enumerate(fixture["candidates"]):
+                name = f"source_candidate_{index}"
+                artifact_id = registry.publish(
+                    name,
+                    candidate,
+                    producer="unverified-source-candidate",
+                )
+                stored_candidate = registry.get(name)
+                self.assertEqual(stored_candidate["artifact_id"], artifact_id)
+                self.assertEqual(stored_candidate["value"], candidate)
+                parent_artifacts[name] = artifact_id
+
+            conflict_bundle = {
+                "schema": "protohuman.source-conflict-evidence.v1",
+                "experiment_id": fixture["experiment_id"],
+                "reconciliation": reconciliation,
+                "source_identity_authenticated": False,
+                "evidence_truth_verified": False,
+                "human_review_status": "PENDING",
+                "automatic_resolution": False,
+            }
+            conflict_artifact_id = registry.publish(
+                "protohuman_source_conflict",
+                conflict_bundle,
+                producer="AAPS-source-candidate-reconciler",
+                parent_artifacts=parent_artifacts,
+            )
+
+            # Reload through the existing registry; content hashes and parent
+            # lineage are validated by its existing _load_state contract.
+            reopened = ArtifactRegistry(storage_dir=registry_path)
+            stored_conflict = reopened.get("protohuman_source_conflict")
+            self.assertEqual(stored_conflict["artifact_id"], conflict_artifact_id)
+            self.assertEqual(stored_conflict["parent_artifacts"], parent_artifacts)
+            self.assertEqual(
+                stored_conflict["value"]["reconciliation"]["epistemic_status"],
+                "CONFLICTS_PRESERVED",
+            )
+            self.assertFalse(stored_conflict["value"]["source_identity_authenticated"])
+            self.assertFalse(stored_conflict["value"]["evidence_truth_verified"])
+            self.assertEqual(stored_conflict["value"]["human_review_status"], "PENDING")
+            self.assertFalse(stored_conflict["value"]["automatic_resolution"])
+
+            # The existing AAPS adapter binds a pending review to this exact
+            # conflict artifact. No decision or approval evidence is fabricated.
+            review = build_review_intent(
+                intent_id="PROTOHUMAN-002-REVIEW",
+                artifact_id=conflict_artifact_id,
+                artifact_ref="GENESIS-ARTIFACT-REGISTRY://" + conflict_artifact_id,
+                requested_action="review_conflicting_source_corrections",
+                reviewer_id="human:owner",
+                rationale="Two synthetic source candidates disagree; human semantic reconciliation remains pending.",
+            )
+            self.assertEqual(
+                approval_requirement_for(review),
+                "singulyar-review:" + review["binding_sha256"],
+            )
+            self.assertEqual(review["review"]["status"], "PENDING")
+            self.assertEqual(review["review"]["approval_evidence"], [])
+            self.assertFalse(review["transport"]["consent"])
+            self.assertFalse(review["transport"]["sent"])
+            self.assertFalse(review["release_authority"])
 
 if __name__ == "__main__":
     unittest.main()

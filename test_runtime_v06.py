@@ -260,21 +260,24 @@ class TestRuntimeV06(unittest.TestCase):
                 ArtifactRegistry(root)
 
 
-    def test_execution_blocks_until_required_human_approval_evidence(self):
+    def test_caller_supplied_approval_labels_never_authorize_execution(self):
         plan = dict(self.plan)
         plan["required_approvals"] = ["creative_signoff", "rights_clearance"]
         engine = ExecutionEngine(self.catalog, self.workers)
-        blocked = engine.execute(plan)
-        self.assertEqual(blocked["status"], "BLOCKED")
-        self.assertEqual(
-            blocked["missing_approvals"],
-            ["creative_signoff", "rights_clearance"],
-        )
-        accepted = engine.execute(
-            plan,
-            approval_evidence={"creative_signoff", "rights_clearance"},
-        )
-        self.assertEqual(accepted["status"], "ACCEPTED")
+        for supplied in (None, set(), {"creative_signoff", "rights_clearance"}):
+            with self.subTest(supplied=supplied):
+                result = engine.execute(plan, approval_evidence=supplied)
+                self.assertEqual(result["status"], "BLOCKED")
+                self.assertEqual(
+                    result["missing_approvals"],
+                    ["creative_signoff", "rights_clearance"],
+                )
+                self.assertEqual(
+                    result["approval_evidence_status"],
+                    "UNAUTHENTICATED_CALLER_DECLARATIONS",
+                )
+                self.assertIn("cannot be authenticated", result["reason"])
+                self.assertEqual(result["tasks"], {})
 
 
     def test_intent_acceptance_criteria_block_invalid_artifact(self):

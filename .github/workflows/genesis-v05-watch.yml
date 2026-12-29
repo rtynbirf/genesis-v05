@@ -1,9 +1,14 @@
 name: genesis-v05-watch
 on:
   push:
+  pull_request:
+    branches: [main]
   workflow_dispatch:
   schedule:
     - cron: "35 5 * * 1"
+concurrency:
+  group: genesis-v05-watch-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:

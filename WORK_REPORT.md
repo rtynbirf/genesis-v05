@@ -208,3 +208,124 @@ INV_LEDGER.jsonl, .github/dependabot.yml (github-actions only — stdlib-only),
   IMPLEMENTED_TESTS_PENDING: это статус ПРИЁМКИ (ворота 062-069 по
   доказательствам), а не CI; CI зелёный - необходимое, но недостаточное
   условие (ТЗ v2: PR и зелёный CI не равны приёмке).
+
+
+## Волна 2026-12-28 — crash-durable media store и PROTOHUMAN-002 cross-layer integration
+
+- PR #295 слит в `main` (merge `ef613097c031e1140c3103571220a608c9c19c20`): бинарное хранилище v0.7 теперь публикует payload/sidecar через fsync + atomic replace, использует уникальные temp-файлы метаданных и содержит concurrency/corrupt-sidecar регрессии; защищённый workflow получил PR verification trigger/concurrency.
+- PR #304 — узкий portability follow-up: только `media_adapters_v07.py` (Windows directory-fsync limitation и writable descriptor для file fsync). На точном HEAD `84010aac82f198cecf8db2fe72d935db8c4b3031` push workflow `52270534835`, selftest и agent PR gate SUCCESS; 20 шагов full watch завершились SUCCESS, включая real ffmpeg, Final Master QA, v0.8, distributed/Witness v0.9, Creative Discovery v0.10 и финальный fail-closed Witness. PR открыт; обязательное owner review не подменялось.
+- PR #305 слит в `main` (merge `17380ac6a7653a7d5ad6d12f67234fcb2125f660`): существующий AAPS source-candidate reconciler получил multi-source сравнение без winner/precedence/promotion; синтетический эксперимент сохраняет конфликт и provenance locators.
+- PR #306 — cross-layer продолжение #305, только fixture + regression test + research/work report: два synthetic source candidates проходят через существующий `reconcile_sources()`, сохраняются в существующем `runtime_v06.ArtifactRegistry` с parent lineage, затем связываются с PENDING review через существующий AAPS/SINGULYAR adapter. Нет второго provenance store, winner, authenticated source identity, approval evidence, transport, execution или release authority.
+- Для PR #306 кодовый HEAD `9c70a16066e2877d180756b15b45b6bd2826856b`: full `genesis-v05-watch` PR run `52271233808` и push run `52271240732` SUCCESS; selftest и agent PR gate run `52271240677` SUCCESS. Предыдущий прогон на `5fdf6ccef34e2f23aeda7a78a3716be574bc31e2` выявил только пропущенный import `tempfile`; исправление включено до успешного HEAD.
+- PR #291 остаётся OPEN / NOT MERGE-READY: 161 commits ahead, 23 behind на проверенном состоянии; затрагивает `.github/CODEOWNERS`, `.github/workflows/genesis-v05-watch.yml`, `AGENTS.md` и несколько runtime-модулей. Остаются fail-open gate evidence, неподтверждённая recovery identity/trust boundary, protected-path governance и отсутствие независимой проверки. Ни автоматический merge, ни ослабление gate не выполнялись.
+- Производственная пауза и G0–G7 не изменялись. Не создавались episode assets, не выполнялась публикация или release. Синтетические тесты не являются источниковой аутентификацией или человеческой семантической приёмкой.
+
+
+## Волна 2026-12-25 · WP-002 Independent Witness implementation
+
+- `run_operator_genesis.py` теперь экспортирует commit, operator-version chain, serialized event ledger, control cases, parent/child rules, emergence claim и финальное состояние с digest — без изменения поведения producer runtime.
+- Добавлен отдельный stdlib-only `independent_witness_v01.py`: собственная canonical JSON/SHA-256 реализация, проверка event chain, operator lineage, независимый replay правил, emergence claim и final-state binding. Модуль не импортирует `engine_v0_2`, `meta_operator`, `witness_v05` или producer runner.
+- Добавлены adversarial tests на подмену payload, sequence gap, previous hash, operator hash, lineage, forged emergence, final-state digest и identity separation.
+- Добавлен отдельный workflow `.github/workflows/independent-witness.yml`: producer run → независимая проверка → witness manifest с SHA-256 обоих артефактов → upload artifact.
+- Статус на момент записи: exact-HEAD CI PENDING; независимая приёмка и promotion capability не заявляются до успешного workflow на точном SHA.
+
+
+## 2026-12-26 · WP-002 independent witness — state-transition continuity hardening
+
+- Повторный аудит PR #298 выявил неполную проверку event ledger: хеш-ссылки событий проверялись, но не проверялась непрерывность состояния между соседними событиями.
+- В `independent_witness_v01.py` добавлена fail-closed проверка: для каждого события после первого `before_hash` обязан совпадать с `after_hash` предыдущего события.
+- Добавлена adversarial-регрессия: изменение `before_hash` при корректном пересчёте `event_hash` должно приводить к INVALID.
+- Код и тест внесены в ветку PR #298: verifier commit `9a8571ec11850c4074d3f73edf8cbf5f9e7d8a2a`; test commit `97d047c9d95ca2c4bda12647465ba7f2b602657b`.
+- На последнем наблюдении exact-HEAD push runs `51853871187` (independent-witness) и `51853871207` (genesis-v05-watch) были QUEUED; PASS не заявляется. Требуется повторная проверка результатов на финальном SHA после этого append.
+- PR #298 остаётся OPEN/unmerged; независимое принятие capability и production authorization не заявляются. Производственная пауза не менялась.
+
+
+## 2026-12-28 · PROTOHUMAN review identity fail-closed hardening
+
+- Self-audit found that the existing AAPS SINGULYAR adapter converted a caller-supplied `reviewer_id` plus a public binding digest into the string consumed by GENESIS `required_approvals`. The adapter explicitly did not authenticate reviewer identity; therefore this was an authorization fail-open at the adapter boundary.
+- Hardened the existing adapter in place, schema `aaps.singulyar-review-intent/0.3.0`: an `APPROVED` input is retained as `UNAUTHENTICATED_DECLARATION`; `approval_evidence` is always empty; envelope state is `не подтверждено`; reviewer identity remains explicitly unauthenticated.
+- Added regressions for the spoofable assigned reviewer label and for blocking GENESIS before worker execution when the review declaration is unauthenticated. No worker, transport, execution or release is authorized by this declaration.
+- Updated AAPS README and PROTOHUMAN-001 to distinguish adapter-level fail-closed behavior from the remaining GENESIS runtime trust gap.
+- Merged current `main` into the feature branch with a two-parent merge commit, preserving the append-only `WORK_REPORT.md` and both sets of Creative Discovery tests. The branch is now 14 commits ahead / 0 behind and PR #306 is mergeable.
+- Exact code/docs HEAD: `8116f024857e618a77165fec67f4ae39a3075146`.
+- Exact-HEAD CI: `genesis-v05-watch` push run `52272921078` SUCCESS; PR run `52272930957` SUCCESS; `independent-witness` push run `52272921036` SUCCESS and PR run `52272930929` SUCCESS; AAPS SINGULYAR integration run `52272930820` SUCCESS; agent PR gate run `52272930862` SUCCESS.
+- PR #306 remains OPEN; no merge or owner approval was performed.
+- **Remaining P0:** `intent_runtime_v08.execute_intent()` still accepts `approval_evidence` as a caller-supplied set. A direct caller can inject a matching string; end-to-end approval identity is therefore NOT_AUTHENTICATED. This belongs to the existing runtime/trust integration owner path in PR #291. No parallel runtime or trust store was created.
+- No production episode, G0–G7 state, human sign-off, release authorization or publication was changed.
+
+## Волна 2026-12-25 · GENESIS Product Completion Program v0.2
+
+- Расширен существующий `CAPABILITY_REGISTRY_v01.json` (без параллельного реестра) до шести измерений завершённости: implementation, integration, reliability, security, observability, acceptance; tests и exact-SHA verification остаются обязательными supporting evidence.
+- Для 12 системных возможностей назначены accountable role owner, independent verifier role, priority, blocker и следующий исполнимый шаг. Две возможности, ранее считавшиеся complete по четырём воротам, теперь честно остаются incomplete: reliability/security/observability/independent acceptance не подтверждены полностью.
+- Добавлены AAPS read-only observation, AAPS orchestration и multi-agent execution как отдельные состояния. AAPS observation подтверждён; автономный диспетчер и worker execution не объявляются существующими.
+- Добавлены 9 work packages с зависимостями, владельцами, независимыми проверяющими, параллельными группами, allowed paths, acceptance evidence и rollback. WP-001 указывает на PR #291 как на diverged candidate (135 ahead / 6 behind); WP-002 и WP-008 подготовлены к параллельному исполнению.
+- Валидатор теперь проверяет live GitHub Actions run по repository/workflow/run ID/status/conclusion/main/head SHA; PASS acceptance требует отдельный witness run, отличные producer/verifier IDs и SHA-256-проверку artifact.
+- Граница полномочий сохранена: registry и selector read-only; execution_authorized=false; production pause RШ-027 остаётся ACTIVE; G0-G7 и human sign-off не менялись.
+- Статус этой ветки на момент записи: exact-HEAD CI PENDING; ни одна новая capability не объявлена complete.
+
+## Волна 2026-12-28 · WP-002 independent witness — merged and hardened
+
+- PR #298 слит в main (merge commit `fe762cf46997aebbf3159fa151ecf397fe8f9ad8`).
+- Independent Witness отдельно реализует canonical JSON/SHA-256, проверяет event chain, непрерывность state transitions, operator lineage, rule replay, emergence claims и final-state binding; producer modules не импортируются.
+- Добавлены fail-closed проверки malformed nested evidence: depth не integer, non-object operator version, non-object control case и non-object final event возвращают INVALID, а не аварийно завершают verifier.
+- Exact-HEAD проверки финального PR-коммита `fc2154dd7c3b3b23777f128f493d8b9571deb243`: independent-witness run `52271861519` SUCCESS; genesis-v05-watch `52271861509` SUCCESS; agent PR gate `52271861404` SUCCESS.
+- Набор verifier tests: 18; independent-witness verdict на CI fixture — PASS. Это подтверждает корректность программной проверки заданного артефакта, но не истинность producer claims и не внешнюю аутентификацию источника.
+- Production pause RШ-027 остаётся ACTIVE; capability acceptance, human sign-off и production authorization автоматически не повышаются.
+
+
+## Волна 2026-12-28 — redaction stdout/stderr в media runtime
+
+- В `CommandMediaWorker` raw stderr больше не попадает в exception/run evidence; timeout больше не сохраняет `cmd/stdout/stderr` из `TimeoutExpired`. Сохраняются exit code и размеры потоков.
+- В `verify_media` аналогично удалён raw ffprobe stderr; timeout переводится в безопасное диагностическое сообщение.
+- В `RealVideoEngineWorker` и `RealVideoPackageWorker` ошибки стадий/пакетирования не включают stdout/stderr; package report хранит только `stdout_bytes` и `stderr_bytes`, а не содержимое потоков.
+- Регрессии используют private-sentinel значения в stdout/stderr/argv/timeout payload и проверяют, что они не попадают в сообщения или package report.
+- Кодовый HEAD `a0e9f4448a7e6461b36a2acbcb63fe9bc1786caa`: full `genesis-v05-watch` push и PR runs, independent-witness, selftest и agent PR gate SUCCESS. Все 20 этапов watch завершились SUCCESS, включая real ffmpeg и final fail-closed Witness.
+- Production assets, EP003/EP004, G0–G7, approval evidence и release state не изменялись. Это изменение только диагностической поверхности, не художественная/семантическая QA-оценка.
+
+- Дополнительная проверка: `JSONDecodeError` хранит исходный ffprobe stdout в поле `doc`; обработчик теперь подавляет цепочку исходного исключения, а регрессия проверяет отсутствие sentinel в форматированном traceback.
+
+- PR [#308](https://github.com/rtynbirf/genesis-v05/pull/308) opened and marked Ready for review after the code/test HEAD passed both push-triggered `genesis-v05-watch` and `independent-witness`; owner review remains the merge gate.
+
+
+## 2026-12-28 · fail-closed human approval boundary
+
+- Found a P0 authorization gap in the shared `ExecutionEngine.execute()`: it treated a caller-supplied set of approval labels as sufficient human approval evidence. The public `execute_intent()` wrapper forwarded the same unverified set.
+- The runtime now blocks every plan with `required_approvals` because this codebase does not yet have an authenticated approval verifier or trusted identity root. Caller-supplied labels are explicitly classified as `UNAUTHENTICATED_CALLER_DECLARATIONS` and cannot authorize task execution.
+- Regression tests cover missing, empty and exact-string caller-supplied approvals, plus an end-to-end attempt through `execute_intent()`. All cases must remain BLOCKED with no tasks started and no final artifacts promoted.
+- This is intentionally fail-closed. It does not invent an identity authority, create a signature/trust anchor, claim human sign-off, or permit production execution. Existing approval-dependent work remains blocked until a separately authenticated trust mechanism is integrated and independently verified.
+- No production pipeline, episode asset, G0–G7 gate, release state or operational pause is changed.
+
+
+## 2026-12-28 · capability evidence pointer reconciliation
+
+- PR #309 (media output redaction) and PR #313 (fail-closed human approvals) are merged to main. The exact-HEAD capability-completion audit then correctly detected stale Git-blob evidence references for the changed runtime and test files.
+- Updated only the content-addressed evidence pointers in `CAPABILITY_REGISTRY_v01.json` for `runtime_v06.py`, `test_runtime_v06.py`, `test_intent_runtime_v08.py`, `real_video_runtime_v08.py`, `test_real_video_runtime_v08.py` and `media_adapters_v07.py`.
+- Twelve references were refreshed. Capability dimensions, work-package states, baseline commit/run, blockers, witness verdicts, production pause and authorization fields are unchanged.
+- Exact-HEAD capability-completion validation is pending on this PR. No production execution, G0–G7 advancement or release authorization is implied.
+
+
+## 2026-12-28 · PROTOHUMAN-002 multi-source CLI completion
+
+- Merged PR #315 (squash commit `d5602d2bee64c39c04bc76c71ab94f3771c70fd8`) into `main`.
+- Root cause: `--candidate` accepted multiple paths but the CLI passed the list into the single-candidate path; the existing multi-source reconciliation function was not reachable through normal CLI execution.
+- Corrected CLI dispatch: one file retains the single-source contract; 2+ files invoke `reconcile_sources()`. Source uncertainty is preserved per observation; absent source assessment is represented as `UNKNOWN`, never inferred.
+- Added regression coverage for two-file CLI conflict preservation, single-file compatibility, uncertainty round-trip/default, and malformed uncertainty rejection.
+- Exact PR HEAD `e4fbc3efde321a46a5580c8bd4f5c01ad3a0c017`: genesis, selftest, validate-reconstruction, agent-pr-gate, independent-witness and capability-completion checks all SUCCESS (PR workflow run IDs: 52286491694, 52286491700, 52286491719, 52286491707, 52286491712 respectively).
+- This closes the CLI execution gap only. Source locators/blob SHAs remain unverified claims; no source fetch/authentication, winner selection, canonical promotion, human review, production execution or release authority is implied.
+- Project-wide «А ПОЧЕМУ?» production pause remains ACTIVE; no episode assets or G0–G7 state changed.
+
+
+## 2026-12-28 · binary artifact fsync portability rebase
+
+- Closed superseded PR #304 without merging because its branch became non-mergeable after intervening changes to `media_adapters_v07.py`.
+- Reapplied only its Windows portability correction on current main in [PR #316](https://github.com/rtynbirf/genesis-v05/pull/316), exact HEAD `184fc04482067bfc62fd72921769e584dfbd47b0`: skip directory fsync on Windows while retaining POSIX fsync; open the copied temporary file as `rb+` before fsync. Only `media_adapters_v07.py` changes.
+- Exact-HEAD `genesis-v05-watch` run 52289044078 SUCCESS; `independent-witness` run 52289044055 SUCCESS; `agent-pr-gate` run 52289044218 SUCCESS. Capability-completion run 52289044107 FAILED because the current checker reports `baseline_matches_head=false` for the PR synthetic merge checkout. This is the known false-negative addressed by PR #311, which is not merged and whose own PR gate is blocked by the repository's global freeze. PR #316 is therefore OPEN / NOT MERGE-READY; no bypass attempted.
+- No production assets, G0–G7, release, approval or pause state changed.
+
+
+## 2026-12-30 · capability audit baseline-evidence regressions
+
+- Ported the baseline-tree regression coverage from superseded PR #310 onto the landed implementation: the audit resolves evidence blob IDs at the declared `baseline.commit` through local Git (merged via #313/#314), so these regressions now exercise that exact path.
+- Proven by test: (1) a modified PR worktree does not invalidate baseline-pinned evidence, (2) a mismatched baseline blob is rejected as stale, (3) an evidence path absent from the baseline commit fails closed, and (4) the `baseline.commit`↔`baseline.tree_sha` binding is enforced.
+- PR #310 closed as superseded: its GitHub-API baseline lookup delivered the same semantics that landed via #313/#314. One implementation is kept so the judge stays single and fail-closed; only the regression coverage carries forward.
+- Read-only test change: no capability promotion, G0–G7 state, pause state or release authorization changed. Project-wide «А ПОЧЕМУ?» production pause remains ACTIVE.
