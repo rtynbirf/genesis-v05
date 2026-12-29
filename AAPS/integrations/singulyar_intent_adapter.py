@@ -1,9 +1,9 @@
-"""AAPS bridge to SINGULYAR Contracts V1: reviewer-bound human approval.
+"""AAPS bridge to SINGULYAR Contracts V1: fail-closed review handoff.
 
-This adapter records a local review decision. It does not provide transport,
-identity authentication, a cryptographic signature, execution, or release
-authority. The approval requirement is bound to one exact intent/artifact/
-action/reviewer tuple so it can be passed to GENESIS as approval evidence.
+A local reviewer label and public binding digest are declarations, not
+identity authentication. This adapter preserves the decision but never emits
+GENESIS approval evidence. A separately trusted attestation verifier is
+required before a review can authorize execution.
 """
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ import json
 from typing import Any
 
 SCHEMA = "aaps.singulyar-review-intent"
-SCHEMA_VERSION = "0.2.0"
+SCHEMA_VERSION = "0.3.0"
 ENVELOPE_STATES = {"не готово", "готово", "отказано"}
 DECISIONS = {"APPROVED", "REJECTED"}
 
@@ -63,10 +63,10 @@ def _validate_binding(request: dict[str, Any]) -> str:
 
 
 def approval_requirement_for(request: dict[str, Any]) -> str:
-    """Return the exact GENESIS required_approvals token for this review.
+    """Return a correlation identifier, never an authorization credential.
 
-    This is a binding identifier, not a signature or proof of reviewer identity.
-    Trust in the reviewer and in who submits approval_evidence remains external.
+    The value binds the review tuple but is publicly reproducible. GENESIS must
+    not accept it as approval evidence without a trusted attestation verifier.
     """
     binding = _validate_binding(request)
     return "singulyar-review:" + binding
@@ -140,6 +140,8 @@ def build_review_intent(
         },
         "release_authority": False,
         "policy": {
+            "reviewer_identity_authenticated": False,
+            "approval_requires_trusted_attestation": True,
             "request_is_not_consent": True,
             "approval_is_not_execution": True,
             "approval_is_not_release": True,
@@ -185,9 +187,14 @@ def record_review_decision(
         raise SingulyarAdapterError("evidence_refs must be unique")
 
     result = deepcopy(request)
-    approval = ["singulyar-review:" + binding] if decision == "APPROVED" else []
+    # Preserve the human-facing declaration without converting it into a
+    # credential. A caller can reproduce the binding hash and choose reviewer_id.
+    # Only a separately authenticated trust-root verifier may mint approval evidence.
+    approval = []
     result["review"].update({
-        "status": decision,
+        "status": "UNAUTHENTICATED_DECLARATION" if decision == "APPROVED" else decision,
+        "reviewer_identity_authenticated": False,
+        "approval_requires_trusted_attestation": True,
         "decision": decision,
         "decided_at": decided_at,
         "evidence_refs": list(refs),
@@ -197,15 +204,17 @@ def record_review_decision(
     result["envelope"]["выход"] = {
         "review_decision": decision,
         "reviewer_id": reviewer_id,
+        "reviewer_identity_authenticated": False,
+        "approval_requires_trusted_attestation": True,
         "evidence_refs": list(refs),
-        "approval_evidence": approval,
+        "approval_evidence": [],
     }
     result["envelope"]["произведено"] = decided_at
     if decision == "REJECTED":
         result["envelope"]["причина"] = "human reviewer rejected the request"
 
-    # Approval evidence can satisfy only the matching GENESIS approval token.
-    # It does not establish identity, consent, transport, execution, or release.
+    # The binding is correlation only. This adapter cannot authenticate the
+    # reviewer, authorize execution, grant consent, configure transport or release.
     result["transport"]["consent"] = False
     result["transport"]["sent"] = False
     result["release_authority"] = False
