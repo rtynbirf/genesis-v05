@@ -39,7 +39,7 @@ class SingulyarIntentAdapterTests(unittest.TestCase):
             "singulyar-review:" + r["binding_sha256"],
         )
 
-    def test_approval_is_preserved_as_unauthenticated_declaration(self):
+    def test_approval_declaration_never_emits_genesis_approval_evidence(self):
         original = request()
         required = approval_requirement_for(original)
         r = record_review_decision(
@@ -47,15 +47,28 @@ class SingulyarIntentAdapterTests(unittest.TestCase):
             decided_at="2026-12-18T12:00:00+03:00",
             evidence_refs=["review://director-01/decision-001"],
         )
-        self.assertEqual(r["review"]["approval_evidence"], [])
         self.assertEqual(r["review"]["status"], "UNAUTHENTICATED_DECLARATION")
+        self.assertEqual(r["review"]["decision"], "APPROVED")
+        self.assertEqual(r["review"]["assurance"], "UNAUTHENTICATED_REVIEWER_DECLARATION")
         self.assertFalse(r["review"]["reviewer_identity_authenticated"])
         self.assertTrue(r["review"]["approval_requires_trusted_attestation"])
-        self.assertEqual(r["envelope"]["состояние"], "готово")
+        self.assertEqual(r["review"]["approval_evidence"], [])
+        self.assertEqual(r["envelope"]["состояние"], "не подтверждено")
+        self.assertEqual(required, "singulyar-review:" + original["binding_sha256"])
         self.assertFalse(r["transport"]["consent"])
         self.assertFalse(r["transport"]["sent"])
         self.assertFalse(r["release_authority"])
         self.assertEqual(original["review"]["status"], "PENDING")
+
+    def test_spoofed_assigned_reviewer_label_still_cannot_authorize(self):
+        r = record_review_decision(
+            request(), decision="APPROVED", reviewer_id="human:director-01",
+            decided_at="2026-12-18T12:00:00Z",
+        )
+        self.assertEqual(r["review"]["decision"], "APPROVED")
+        self.assertEqual(r["review"]["approval_evidence"], [])
+        self.assertEqual(r["policy"]["reviewer_identity_authenticated"], False)
+        self.assertTrue(r["policy"]["approval_requires_trusted_attestation"])
 
     def test_rejection_never_emits_approval_evidence(self):
         r = record_review_decision(

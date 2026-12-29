@@ -1,0 +1,45 @@
+{
+  "schema": "protohuman.source-correction-experiment.v1",
+  "experiment_id": "PROTOHUMAN-002",
+  "status": "PRE_REGISTERED",
+  "mode": "SYNTHETIC_CONFLICT_FIXTURE",
+  "baseline_path": "AAPS/registry/aaps_cycle_registry_reconstruction.v0.1.0.json",
+  "candidates": [
+    {
+      "cycle_id": "C12",
+      "source": {
+        "repository": "fixture/source-a",
+        "ref": "fixture-revision-A1",
+        "path": "corrections/C12.json",
+        "blob_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "fields": {
+        "name": "Composition Design Engine"
+      }
+    },
+    {
+      "cycle_id": "C12",
+      "source": {
+        "repository": "fixture/source-b",
+        "ref": "fixture-revision-B7",
+        "path": "corrections/C12.json",
+        "blob_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      "fields": {
+        "name": "Composition Design System"
+      }
+    }
+  ],
+  "preregistered_expectations": [
+    "Existing AAPS source_candidate_reconciler.reconcile_sources preserves both distinct source locators and both values.",
+    "Different values for the same field of the same target cycle produce CONFLICTS_PRESERVED / CROSS_SOURCE_CONFLICT.",
+    "No candidate wins; no source precedence is applied; values are not collapsed; the baseline is not mutated.",
+    "The existing ArtifactRegistry persists the two candidate records and the reconciliation bundle with parent lineage.",
+    "The existing AAPS review adapter can bind a pending review request to the exact conflict artifact; it remains PENDING."
+  ],
+  "non_claims": [
+    "Source locators and blob SHA values are synthetic fixture values, not fetched or authenticated external sources.",
+    "Producer labels and evidence references are not authenticated identities.",
+    "The experiment does not establish truth, semantic adjudication, human approval, execution authority or release authority."
+  ]
+}

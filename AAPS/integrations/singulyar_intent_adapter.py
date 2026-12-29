@@ -1,9 +1,10 @@
-"""AAPS bridge to SINGULYAR Contracts V1: fail-closed review handoff.
+"""AAPS bridge to SINGULYAR Contracts V1: reviewer-bound human approval.
 
-A local reviewer label and public binding digest are declarations, not
-identity authentication. This adapter preserves the decision but never emits
-GENESIS approval evidence. A separately trusted attestation verifier is
-required before a review can authorize execution.
+This adapter records a local review declaration. It does not authenticate
+reviewer identity or provide transport, a cryptographic signature, execution,
+or release authority. A declared APPROVED decision is therefore never emitted
+as GENESIS approval evidence; it remains unauthenticated until a trusted
+identity/attestation path is integrated.
 """
 from __future__ import annotations
 
@@ -15,7 +16,7 @@ from typing import Any
 
 SCHEMA = "aaps.singulyar-review-intent"
 SCHEMA_VERSION = "0.3.0"
-ENVELOPE_STATES = {"не готово", "готово", "отказано"}
+ENVELOPE_STATES = {"не готово", "готово", "отказано", "не подтверждено"}
 DECISIONS = {"APPROVED", "REJECTED"}
 
 
@@ -63,10 +64,11 @@ def _validate_binding(request: dict[str, Any]) -> str:
 
 
 def approval_requirement_for(request: dict[str, Any]) -> str:
-    """Return a correlation identifier, never an authorization credential.
+    """Return the exact GENESIS required_approvals token for this review.
 
-    The value binds the review tuple but is publicly reproducible. GENESIS must
-    not accept it as approval evidence without a trusted attestation verifier.
+    This is a binding identifier only, not approval evidence, a signature, or
+    proof of reviewer identity. The adapter deliberately emits no approval
+    evidence until a trusted identity/attestation mechanism is integrated.
     """
     binding = _validate_binding(request)
     return "singulyar-review:" + binding
@@ -140,13 +142,13 @@ def build_review_intent(
         },
         "release_authority": False,
         "policy": {
-            "reviewer_identity_authenticated": False,
-            "approval_requires_trusted_attestation": True,
             "request_is_not_consent": True,
             "approval_is_not_execution": True,
             "approval_is_not_release": True,
             "unknown_states_fail_closed": True,
             "binding_is_not_authentication": True,
+            "reviewer_identity_authenticated": False,
+            "approval_requires_trusted_attestation": True,
         },
     }
 
@@ -159,7 +161,7 @@ def record_review_decision(
     decided_at: str,
     evidence_refs: list[str] | None = None,
 ) -> dict[str, Any]:
-    """Return a new request with one reviewer-bound decision; never mutate input."""
+    """Return a recorded declaration; an APPROVED label is not authenticated."""
     binding = _validate_binding(request)
     review = request.get("review")
     if not isinstance(review, dict) or review.get("status") != "PENDING":
@@ -187,35 +189,42 @@ def record_review_decision(
         raise SingulyarAdapterError("evidence_refs must be unique")
 
     result = deepcopy(request)
-    # Preserve the human-facing declaration without converting it into a
-    # credential. A caller can reproduce the binding hash and choose reviewer_id.
-    # Only a separately authenticated trust-root verifier may mint approval evidence.
-    approval = []
+    # A caller-controlled reviewer_id and a public binding digest are not an
+    # authenticated identity. Preserve the declaration, but never mint the
+    # GENESIS approval token here. Only a separately verified trust path may do so.
+    approval: list[str] = []
     result["review"].update({
-        "status": "UNAUTHENTICATED_DECLARATION" if decision == "APPROVED" else decision,
+        "status": "UNAUTHENTICATED_DECLARATION" if decision == "APPROVED" else "REJECTED",
+        "decision": decision,
+        "assurance": "UNAUTHENTICATED_REVIEWER_DECLARATION",
         "reviewer_identity_authenticated": False,
         "approval_requires_trusted_attestation": True,
-        "decision": decision,
         "decided_at": decided_at,
         "evidence_refs": list(refs),
         "approval_evidence": approval,
     })
-    result["envelope"]["состояние"] = "готово" if decision == "APPROVED" else "отказано"
+    result["envelope"]["состояние"] = "не подтверждено" if decision == "APPROVED" else "отказано"
     result["envelope"]["выход"] = {
-        "review_decision": decision,
+        "review_decision_declaration": decision,
         "reviewer_id": reviewer_id,
         "reviewer_identity_authenticated": False,
         "approval_requires_trusted_attestation": True,
+        "assurance": "UNAUTHENTICATED_REVIEWER_DECLARATION",
         "evidence_refs": list(refs),
-        "approval_evidence": [],
+        "approval_evidence": approval,
     }
     result["envelope"]["произведено"] = decided_at
     if decision == "REJECTED":
         result["envelope"]["причина"] = "human reviewer rejected the request"
 
-    # The binding is correlation only. This adapter cannot authenticate the
-    # reviewer, authorize execution, grant consent, configure transport or release.
+    # No adapter-produced declaration can satisfy a GENESIS approval gate.
+    # Identity authentication and approval evidence remain separate integrations.
     result["transport"]["consent"] = False
     result["transport"]["sent"] = False
     result["release_authority"] = False
+    result["policy"].update({
+        "reviewer_identity_authenticated": False,
+        "approval_requires_trusted_attestation": True,
+        "review_decision_is_declaration_only": True,
+    })
     return result

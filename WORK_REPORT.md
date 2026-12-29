@@ -210,6 +210,17 @@ INV_LEDGER.jsonl, .github/dependabot.yml (github-actions only — stdlib-only),
   условие (ТЗ v2: PR и зелёный CI не равны приёмке).
 
 
+## Волна 2026-12-28 — crash-durable media store и PROTOHUMAN-002 cross-layer integration
+
+- PR #295 слит в `main` (merge `ef613097c031e1140c3103571220a608c9c19c20`): бинарное хранилище v0.7 теперь публикует payload/sidecar через fsync + atomic replace, использует уникальные temp-файлы метаданных и содержит concurrency/corrupt-sidecar регрессии; защищённый workflow получил PR verification trigger/concurrency.
+- PR #304 — узкий portability follow-up: только `media_adapters_v07.py` (Windows directory-fsync limitation и writable descriptor для file fsync). На точном HEAD `84010aac82f198cecf8db2fe72d935db8c4b3031` push workflow `52270534835`, selftest и agent PR gate SUCCESS; 20 шагов full watch завершились SUCCESS, включая real ffmpeg, Final Master QA, v0.8, distributed/Witness v0.9, Creative Discovery v0.10 и финальный fail-closed Witness. PR открыт; обязательное owner review не подменялось.
+- PR #305 слит в `main` (merge `17380ac6a7653a7d5ad6d12f67234fcb2125f660`): существующий AAPS source-candidate reconciler получил multi-source сравнение без winner/precedence/promotion; синтетический эксперимент сохраняет конфликт и provenance locators.
+- PR #306 — cross-layer продолжение #305, только fixture + regression test + research/work report: два synthetic source candidates проходят через существующий `reconcile_sources()`, сохраняются в существующем `runtime_v06.ArtifactRegistry` с parent lineage, затем связываются с PENDING review через существующий AAPS/SINGULYAR adapter. Нет второго provenance store, winner, authenticated source identity, approval evidence, transport, execution или release authority.
+- Для PR #306 кодовый HEAD `9c70a16066e2877d180756b15b45b6bd2826856b`: full `genesis-v05-watch` PR run `52271233808` и push run `52271240732` SUCCESS; selftest и agent PR gate run `52271240677` SUCCESS. Предыдущий прогон на `5fdf6ccef34e2f23aeda7a78a3716be574bc31e2` выявил только пропущенный import `tempfile`; исправление включено до успешного HEAD.
+- PR #291 остаётся OPEN / NOT MERGE-READY: 161 commits ahead, 23 behind на проверенном состоянии; затрагивает `.github/CODEOWNERS`, `.github/workflows/genesis-v05-watch.yml`, `AGENTS.md` и несколько runtime-модулей. Остаются fail-open gate evidence, неподтверждённая recovery identity/trust boundary, protected-path governance и отсутствие независимой проверки. Ни автоматический merge, ни ослабление gate не выполнялись.
+- Производственная пауза и G0–G7 не изменялись. Не создавались episode assets, не выполнялась публикация или release. Синтетические тесты не являются источниковой аутентификацией или человеческой семантической приёмкой.
+
+
 ## Волна 2026-12-25 · WP-002 Independent Witness implementation
 
 - `run_operator_genesis.py` теперь экспортирует commit, operator-version chain, serialized event ledger, control cases, parent/child rules, emergence claim и финальное состояние с digest — без изменения поведения producer runtime.
@@ -227,6 +238,20 @@ INV_LEDGER.jsonl, .github/dependabot.yml (github-actions only — stdlib-only),
 - Код и тест внесены в ветку PR #298: verifier commit `9a8571ec11850c4074d3f73edf8cbf5f9e7d8a2a`; test commit `97d047c9d95ca2c4bda12647465ba7f2b602657b`.
 - На последнем наблюдении exact-HEAD push runs `51853871187` (independent-witness) и `51853871207` (genesis-v05-watch) были QUEUED; PASS не заявляется. Требуется повторная проверка результатов на финальном SHA после этого append.
 - PR #298 остаётся OPEN/unmerged; независимое принятие capability и production authorization не заявляются. Производственная пауза не менялась.
+
+
+## 2026-12-28 · PROTOHUMAN review identity fail-closed hardening
+
+- Self-audit found that the existing AAPS SINGULYAR adapter converted a caller-supplied `reviewer_id` plus a public binding digest into the string consumed by GENESIS `required_approvals`. The adapter explicitly did not authenticate reviewer identity; therefore this was an authorization fail-open at the adapter boundary.
+- Hardened the existing adapter in place, schema `aaps.singulyar-review-intent/0.3.0`: an `APPROVED` input is retained as `UNAUTHENTICATED_DECLARATION`; `approval_evidence` is always empty; envelope state is `не подтверждено`; reviewer identity remains explicitly unauthenticated.
+- Added regressions for the spoofable assigned reviewer label and for blocking GENESIS before worker execution when the review declaration is unauthenticated. No worker, transport, execution or release is authorized by this declaration.
+- Updated AAPS README and PROTOHUMAN-001 to distinguish adapter-level fail-closed behavior from the remaining GENESIS runtime trust gap.
+- Merged current `main` into the feature branch with a two-parent merge commit, preserving the append-only `WORK_REPORT.md` and both sets of Creative Discovery tests. The branch is now 14 commits ahead / 0 behind and PR #306 is mergeable.
+- Exact code/docs HEAD: `8116f024857e618a77165fec67f4ae39a3075146`.
+- Exact-HEAD CI: `genesis-v05-watch` push run `52272921078` SUCCESS; PR run `52272930957` SUCCESS; `independent-witness` push run `52272921036` SUCCESS and PR run `52272930929` SUCCESS; AAPS SINGULYAR integration run `52272930820` SUCCESS; agent PR gate run `52272930862` SUCCESS.
+- PR #306 remains OPEN; no merge or owner approval was performed.
+- **Remaining P0:** `intent_runtime_v08.execute_intent()` still accepts `approval_evidence` as a caller-supplied set. A direct caller can inject a matching string; end-to-end approval identity is therefore NOT_AUTHENTICATED. This belongs to the existing runtime/trust integration owner path in PR #291. No parallel runtime or trust store was created.
+- No production episode, G0–G7 state, human sign-off, release authorization or publication was changed.
 
 ## Волна 2026-12-25 · GENESIS Product Completion Program v0.2
 
