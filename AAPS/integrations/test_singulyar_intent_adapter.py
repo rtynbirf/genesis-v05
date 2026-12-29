@@ -39,7 +39,7 @@ class SingulyarIntentAdapterTests(unittest.TestCase):
             "singulyar-review:" + r["binding_sha256"],
         )
 
-    def test_approval_emits_only_exact_bound_genesis_requirement(self):
+    def test_approval_is_preserved_as_unauthenticated_declaration(self):
         original = request()
         required = approval_requirement_for(original)
         r = record_review_decision(
@@ -47,8 +47,10 @@ class SingulyarIntentAdapterTests(unittest.TestCase):
             decided_at="2026-12-18T12:00:00+03:00",
             evidence_refs=["review://director-01/decision-001"],
         )
-        self.assertEqual(r["review"]["status"], "APPROVED")
-        self.assertEqual(r["review"]["approval_evidence"], [required])
+        self.assertEqual(r["review"]["approval_evidence"], [])
+        self.assertEqual(r["review"]["status"], "UNAUTHENTICATED_DECLARATION")
+        self.assertFalse(r["review"]["reviewer_identity_authenticated"])
+        self.assertTrue(r["review"]["approval_requires_trusted_attestation"])
         self.assertEqual(r["envelope"]["состояние"], "готово")
         self.assertFalse(r["transport"]["consent"])
         self.assertFalse(r["transport"]["sent"])
@@ -195,7 +197,9 @@ class SingulyarGenesisApprovalIntegrationTests(unittest.TestCase):
             catalog,
             workers,
             initial_artifacts={artifact_id: {"ref": artifact_ref, "sha256": "fixture-digest"}},
-            approval_evidence=set(review_request["review"]["approval_evidence"]),
+            # Adversarially submit the publicly reproducible binding token anyway.
+            # A local declaration plus a caller-supplied token must still be blocked.
+            approval_evidence={required} if approved else set(),
             max_retries=0,
         )
         return result, calls
@@ -207,15 +211,12 @@ class SingulyarGenesisApprovalIntegrationTests(unittest.TestCase):
         self.assertEqual(result["final_artifacts"], {})
         self.assertIn("missing_approvals", {item["kind"] for item in result["blockers"]})
 
-    def test_exact_approved_review_requirement_allows_synthetic_worker(self):
+    def test_local_approval_declaration_and_forged_token_do_not_authorize_worker(self):
         result, calls = self._run(approved=True)
-        self.assertEqual(result["status"], "ACCEPTED")
-        self.assertEqual(calls, ["review-action"])
-        self.assertIn("review_receipt", result["final_artifacts"])
-        self.assertEqual(
-            result["final_artifacts"]["review_receipt"]["value"]["artifact_ref"],
-            request()["envelope"]["вход"]["artifact_ref"],
-        )
+        self.assertEqual(result["status"], "BLOCKED")
+        self.assertEqual(calls, [])
+        self.assertEqual(result["final_artifacts"], {})
+        self.assertIn("missing_approvals", {item["kind"] for item in result["blockers"]})
 
     def test_approval_for_another_artifact_does_not_authorize_this_intent(self):
         from intent_runtime_v08 import execute_intent

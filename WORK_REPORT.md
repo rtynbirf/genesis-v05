@@ -296,3 +296,11 @@ INV_LEDGER.jsonl, .github/dependabot.yml (github-actions only — stdlib-only),
 - Reapplied only its Windows portability correction on current main in [PR #316](https://github.com/rtynbirf/genesis-v05/pull/316), exact HEAD `184fc04482067bfc62fd72921769e584dfbd47b0`: skip directory fsync on Windows while retaining POSIX fsync; open the copied temporary file as `rb+` before fsync. Only `media_adapters_v07.py` changes.
 - Exact-HEAD `genesis-v05-watch` run 52289044078 SUCCESS; `independent-witness` run 52289044055 SUCCESS; `agent-pr-gate` run 52289044218 SUCCESS. Capability-completion run 52289044107 FAILED because the current checker reports `baseline_matches_head=false` for the PR synthetic merge checkout. This is the known false-negative addressed by PR #311, which is not merged and whose own PR gate is blocked by the repository's global freeze. PR #316 is therefore OPEN / NOT MERGE-READY; no bypass attempted.
 - No production assets, G0–G7, release, approval or pause state changed.
+
+
+## 2026-12-30 · capability audit baseline-evidence regressions
+
+- Ported the baseline-tree regression coverage from superseded PR #310 onto the landed implementation: the audit resolves evidence blob IDs at the declared `baseline.commit` through local Git (merged via #313/#314), so these regressions now exercise that exact path.
+- Proven by test: (1) a modified PR worktree does not invalidate baseline-pinned evidence, (2) a mismatched baseline blob is rejected as stale, (3) an evidence path absent from the baseline commit fails closed, and (4) the `baseline.commit`↔`baseline.tree_sha` binding is enforced.
+- PR #310 closed as superseded: its GitHub-API baseline lookup delivered the same semantics that landed via #313/#314. One implementation is kept so the judge stays single and fail-closed; only the regression coverage carries forward.
+- Read-only test change: no capability promotion, G0–G7 state, pause state or release authorization changed. Project-wide «А ПОЧЕМУ?» production pause remains ACTIVE.
