@@ -23,6 +23,7 @@ from media_adapters_v07 import (
 )
 from planner_v06 import DAGPlanner, IntentSpec, ProcessCatalog, ProcessSpec
 from runtime_v06 import ArtifactRegistry, ExecutionEngine, WorkerRegistry
+from multidimensional_quality_v01 import register_quality_evidence_worker
 
 
 def _sha256_file(path: Path) -> str:
@@ -235,6 +236,7 @@ def run_pipeline(manifest, *, worker_overrides=None) -> dict:
                          min_duration=float(providers.get("min_duration", 0.1)),
                      ),
                      version="ffprobe-structural-v1")
+    register_quality_evidence_worker(workers, store)
     for capability, registration in (worker_overrides or {}).items():
         worker, version = registration
         workers.register(capability, worker, version=version)
