@@ -51,6 +51,7 @@ class SingulyarIntentAdapterTests(unittest.TestCase):
         self.assertEqual(r["review"]["decision"], "APPROVED")
         self.assertEqual(r["review"]["assurance"], "UNAUTHENTICATED_REVIEWER_DECLARATION")
         self.assertFalse(r["review"]["reviewer_identity_authenticated"])
+        self.assertTrue(r["review"]["approval_requires_trusted_attestation"])
         self.assertEqual(r["review"]["approval_evidence"], [])
         self.assertEqual(r["envelope"]["состояние"], "не подтверждено")
         self.assertEqual(required, "singulyar-review:" + original["binding_sha256"])
@@ -209,7 +210,9 @@ class SingulyarGenesisApprovalIntegrationTests(unittest.TestCase):
             catalog,
             workers,
             initial_artifacts={artifact_id: {"ref": artifact_ref, "sha256": "fixture-digest"}},
-            approval_evidence=set(review_request["review"]["approval_evidence"]),
+            # Adversarially submit the publicly reproducible binding token anyway.
+            # A local declaration plus a caller-supplied token must still be blocked.
+            approval_evidence={required} if approved else set(),
             max_retries=0,
         )
         return result, calls
@@ -221,7 +224,7 @@ class SingulyarGenesisApprovalIntegrationTests(unittest.TestCase):
         self.assertEqual(result["final_artifacts"], {})
         self.assertIn("missing_approvals", {item["kind"] for item in result["blockers"]})
 
-    def test_unauthenticated_approval_declaration_blocks_genesis_worker(self):
+    def test_local_approval_declaration_and_forged_token_do_not_authorize_worker(self):
         result, calls = self._run(approved=True)
         self.assertEqual(result["status"], "BLOCKED")
         self.assertEqual(calls, [])

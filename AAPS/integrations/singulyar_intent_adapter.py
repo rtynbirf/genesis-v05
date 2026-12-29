@@ -198,6 +198,7 @@ def record_review_decision(
         "decision": decision,
         "assurance": "UNAUTHENTICATED_REVIEWER_DECLARATION",
         "reviewer_identity_authenticated": False,
+        "approval_requires_trusted_attestation": True,
         "decided_at": decided_at,
         "evidence_refs": list(refs),
         "approval_evidence": approval,
@@ -206,6 +207,8 @@ def record_review_decision(
     result["envelope"]["выход"] = {
         "review_decision_declaration": decision,
         "reviewer_id": reviewer_id,
+        "reviewer_identity_authenticated": False,
+        "approval_requires_trusted_attestation": True,
         "assurance": "UNAUTHENTICATED_REVIEWER_DECLARATION",
         "evidence_refs": list(refs),
         "approval_evidence": approval,
