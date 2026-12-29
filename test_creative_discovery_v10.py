@@ -8,12 +8,19 @@
 import copy
 import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import creative_discovery_v10 as cd
+from runtime_v06 import ArtifactRegistry
+
+sys.path.insert(0, str(Path(__file__).resolve().parent / "AAPS" / "integrations"))
+from singulyar_intent_adapter import approval_requirement_for, build_review_intent
+sys.path.insert(0, str(Path(__file__).resolve().parent / "AAPS" / "registry"))
+from source_candidate_reconciler import reconcile_sources
 
 
 def _axis(axis_id: str, variants: list[dict]) -> dict:
@@ -432,6 +439,104 @@ class TestStructuralDiversityBoundary(unittest.TestCase):
         )
         self.assertFalse(report["diversity_assurance"]["semantic_equivalence_checked"])
 
+
+class TestProtohumanConflictingSourceCorrectionsExperiment(unittest.TestCase):
+    """Cross-layer pilot: AAPS source reconciliation -> GENESIS artifacts -> pending review."""
+
+    def test_conflicting_sources_survive_reconciliation_registry_reload_and_pending_review(self):
+        repo_root = Path(__file__).resolve().parent
+        fixture_path = (
+            repo_root / "AAPS" / "research"
+            / "PROTOHUMAN-002_conflicting_source_corrections_fixture.v0.1.0.json"
+        )
+        fixture = json.loads(fixture_path.read_text(encoding="utf-8"))
+        self.assertEqual(fixture["status"], "PRE_REGISTERED")
+        self.assertEqual(len(fixture["candidates"]), 2)
+
+        baseline_path = repo_root / fixture["baseline_path"]
+        baseline = json.loads(baseline_path.read_text(encoding="utf-8"))
+        baseline_before = copy.deepcopy(baseline)
+        reconciliation = reconcile_sources(baseline, fixture["candidates"])
+
+        self.assertEqual(reconciliation["epistemic_status"], "CONFLICTS_PRESERVED")
+        self.assertEqual(reconciliation["summary"]["cross_source_conflicts"], 1)
+        self.assertEqual(
+            reconciliation["cross_source_comparisons"][0]["result"],
+            "CROSS_SOURCE_CONFLICT",
+        )
+        self.assertIsNone(reconciliation["decision"]["winner"])
+        self.assertFalse(reconciliation["decision"]["source_precedence_applied"])
+        self.assertFalse(reconciliation["decision"]["values_collapsed"])
+        self.assertFalse(reconciliation["decision"]["automatic_promotion"])
+        self.assertFalse(reconciliation["decision"]["baseline_mutated"])
+        self.assertEqual(baseline, baseline_before)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            registry_path = Path(tmp) / "artifact-registry"
+            registry = ArtifactRegistry(storage_dir=registry_path)
+            parent_artifacts = {}
+            for index, candidate in enumerate(fixture["candidates"]):
+                name = f"source_candidate_{index}"
+                artifact_id = registry.publish(
+                    name,
+                    candidate,
+                    producer="unverified-source-candidate",
+                )
+                stored_candidate = registry.get(name)
+                self.assertEqual(stored_candidate["artifact_id"], artifact_id)
+                self.assertEqual(stored_candidate["value"], candidate)
+                parent_artifacts[name] = artifact_id
+
+            conflict_bundle = {
+                "schema": "protohuman.source-conflict-evidence.v1",
+                "experiment_id": fixture["experiment_id"],
+                "reconciliation": reconciliation,
+                "source_identity_authenticated": False,
+                "evidence_truth_verified": False,
+                "human_review_status": "PENDING",
+                "automatic_resolution": False,
+            }
+            conflict_artifact_id = registry.publish(
+                "protohuman_source_conflict",
+                conflict_bundle,
+                producer="AAPS-source-candidate-reconciler",
+                parent_artifacts=parent_artifacts,
+            )
+
+            # Reload through the existing registry; content hashes and parent
+            # lineage are validated by its existing _load_state contract.
+            reopened = ArtifactRegistry(storage_dir=registry_path)
+            stored_conflict = reopened.get("protohuman_source_conflict")
+            self.assertEqual(stored_conflict["artifact_id"], conflict_artifact_id)
+            self.assertEqual(stored_conflict["parent_artifacts"], parent_artifacts)
+            self.assertEqual(
+                stored_conflict["value"]["reconciliation"]["epistemic_status"],
+                "CONFLICTS_PRESERVED",
+            )
+            self.assertFalse(stored_conflict["value"]["source_identity_authenticated"])
+            self.assertFalse(stored_conflict["value"]["evidence_truth_verified"])
+            self.assertEqual(stored_conflict["value"]["human_review_status"], "PENDING")
+            self.assertFalse(stored_conflict["value"]["automatic_resolution"])
+
+            # The existing AAPS adapter binds a pending review to this exact
+            # conflict artifact. No decision or approval evidence is fabricated.
+            review = build_review_intent(
+                intent_id="PROTOHUMAN-002-REVIEW",
+                artifact_id=conflict_artifact_id,
+                artifact_ref="GENESIS-ARTIFACT-REGISTRY://" + conflict_artifact_id,
+                requested_action="review_conflicting_source_corrections",
+                reviewer_id="human:owner",
+                rationale="Two synthetic source candidates disagree; human semantic reconciliation remains pending.",
+            )
+            self.assertEqual(
+                approval_requirement_for(review),
+                "singulyar-review:" + review["binding_sha256"],
+            )
+            self.assertEqual(review["review"]["status"], "PENDING")
+            self.assertEqual(review["review"]["approval_evidence"], [])
+            self.assertFalse(review["transport"]["consent"])
+            self.assertFalse(review["transport"]["sent"])
+            self.assertFalse(review["release_authority"])
 
 if __name__ == "__main__":
     unittest.main()

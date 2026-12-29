@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import copy
 import hashlib
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -95,6 +96,54 @@ class CapabilityCompletionTests(unittest.TestCase):
             self.document if document is None else document,self.root,
             workflow_run_lookup=self.live_run if lookup else None,require_live_run=require_live,
         )
+
+    def make_git_baseline(self):
+        """Materialize the fixture as a real Git repo and pin it as the baseline."""
+        def git(*args):
+            subprocess.run(["git",*args],cwd=self.root,check=True,capture_output=True)
+        git("init","-q")
+        git("add","-A")
+        git("-c","user.name=genesis","-c","user.email=genesis@example.invalid",
+            "commit","-q","-m","baseline")
+        self.commit=subprocess.run(
+            ["git","rev-parse","HEAD"],cwd=self.root,check=True,
+            capture_output=True,text=True).stdout.strip()
+        tree=subprocess.run(
+            ["git","rev-parse","HEAD^{tree}"],cwd=self.root,check=True,
+            capture_output=True,text=True).stdout.strip()
+        self.document=self.valid_document()
+        self.document["baseline"]["commit"]=self.commit
+        self.document["baseline"]["tree_sha"]=tree
+
+    def test_baseline_evidence_survives_pr_worktree_edits(self):
+        self.make_git_baseline()
+        (self.root/"src"/"module.py").write_text("VALUE = 2\n",encoding="utf-8")
+        errors,report=self.validate()
+        self.assertEqual(errors,[])
+        self.assertEqual(report["baseline_commit"],self.commit)
+
+    def test_baseline_evidence_rejects_mismatched_blob(self):
+        self.make_git_baseline()
+        self.document["capabilities"][0]["implementation"]["evidence"][0]["git_blob_sha"]="0"*40
+        errors,_=self.validate()
+        self.assertTrue(any(
+            "stale evidence / baseline evidence mismatch for src/module.py" in e
+            for e in errors))
+
+    def test_baseline_evidence_rejects_missing_baseline_path(self):
+        self.make_git_baseline()
+        (self.root/"src"/"later.py").write_text("VALUE = 3\n",encoding="utf-8")
+        self.document["capabilities"][0]["implementation"]["evidence"].append(
+            {"path":"src/later.py",
+             "git_blob_sha":git_blob_sha((self.root/"src"/"later.py").read_bytes())})
+        errors,_=self.validate()
+        self.assertTrue(any("cannot resolve evidence at baseline" in e for e in errors))
+
+    def test_baseline_commit_tree_binding_is_enforced(self):
+        self.make_git_baseline()
+        self.document["baseline"]["tree_sha"]="c"*40
+        errors,_=self.validate()
+        self.assertTrue(any("baseline.tree_sha mismatch" in e for e in errors))
 
     def test_valid_capability_is_complete_and_package_is_selected(self):
         errors,report=self.validate()
