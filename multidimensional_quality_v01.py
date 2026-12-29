@@ -154,6 +154,8 @@ class QualityEvidenceWorker:
         if actual_sha != descriptor.get("sha256"):
             raise QualityEvidenceError("stored artifact digest does not match descriptor")
         evaluator_id = inputs.get("evaluator_id")
+        if evaluator_id == descriptor.get("producer"):
+            raise QualityEvidenceError("quality evaluator must be independent of producer")
         measurements = inputs.get("measurements")
         if not isinstance(measurements, list):
             raise QualityEvidenceError("measurements must be a list")
