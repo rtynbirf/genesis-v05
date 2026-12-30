@@ -1,7 +1,7 @@
 {
   "schema": "genesis-production-pipeline",
-  "version": "1.9",
-  "updated": "2026-12-21",
+  "version": "2.0",
+  "updated": "2026-12-31",
   "channel": "А ПОЧЕМУ?",
   "tz": "PRODUCTION_TZ_ADDENDUM_v1_1.md",
   "roadmap": "ROADMAP_v1.1.md",
@@ -419,9 +419,9 @@
     "meaning": "gate coverage only; not percentage of completed video or release readiness",
     "project_status": "PAUSED"
   },
-  "project_status": "PAUSED",
+  "project_status": "ACTIVE_BY_CRITERION",
   "operational_freeze": {
-    "status": "ACTIVE",
+    "status": "LIFTED_BY_CRITERION",
     "scope": "Весь проект «А ПОЧЕМУ?» — все эпизоды, сценарная, научная, визуальная, аудио-, анимационная, монтажная, релизная и исследовательская производственная работа.",
     "effective_date": "2026-12-20",
     "authority": "Прямое распоряжение пользователя в этой сессии.",
@@ -440,6 +440,19 @@
       "исправление ошибок учёта, необходимых для фиксации статуса PAUSED, без изменения творческого содержания",
       "работа над самим механизмом блокировки/контроля без запуска производства"
     ],
-    "note": "Исторические PASS и существующие GitHub Release не удаляются и не переписываются; они не являются разрешением продолжать работу или доказательством утверждения сценария."
+    "note": "Исторические PASS и существующие GitHub Release не удаляются и не переписываются; они не являются разрешением продолжать работу или доказательством утверждения сценария.",
+    "lift": {
+      "date": "2026-12-31",
+      "law": "ЗАКОН КРИТЕРИЯ 2026-12-31, статья 3 (.github/CRITERION_LAW.md)",
+      "ledger_pr": "rtynbirf/.github#73 (такт 4: вердикты условий 1-3)",
+      "conditions_met": [
+        "1: Hello-World полный цикл — run 52837721490, main e34b3759d3 (такт 3)",
+        "2: сценарии EP001/EP002 по ТЗ — check_scenario_readiness PASS в CI, runs 52843909163 и 52844457155 (main fce6934c)",
+        "3: вердикты зафиксированы в criterion_ledger.jsonl (такт 4)"
+      ],
+      "supersession": "РШ-027 resume_condition («явная запись утверждения пользователя») исполняется через закон критерия ст.3; РШ-029 п.7 превзойдён законом (2026-12-31) и словом владельца в живой сессии",
+      "scope": "Снята общая приостановка проекта. Дисциплина ворот G0-G7 и их sign-off-правила НЕ снимаются; разрешение на выпуск эпизодов следует штатному пути ворот.",
+      "note": "Прежние поля operational_freeze (reason, authority, effective_date, scope, prohibited, allowed, resume_condition) — историческая запись паузы 2026-12-20..2026-12-31, не переписывается."
+    }
   }
 }
