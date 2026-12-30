@@ -1,6 +1,8 @@
 name: pentad
 # dm/ is the single canonical append-only journal on main, not a branch-local ledger.
 # Feature-branch runs must never append sidecars or move PR HEADs after checks.
+# Доставка тика на main — только через PR (закон критерия 2026-12-31, #328):
+# без deploy-key, без bypass-акторов, без секретов помимо штатного GITHUB_TOKEN.
 on:
   push:
     branches:
@@ -12,6 +14,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  pull-requests: write
 jobs:
   pentad:
     if: github.ref == 'refs/heads/main'
@@ -34,35 +37,26 @@ jobs:
             echo "::error::тик автомата упал (код $rc): сеть/лимиты/цепь"
             exit 1
           fi
-      - name: запись (ЗАПИСАТЬ)
+      - name: запись (ЗАПИСАТЬ → PR на main, без обхода защиты)
         env:
-          PENTAD_DEPLOY_KEY: ${{ secrets.PENTAD_DEPLOY_KEY }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if [ -n "$(git status --porcelain dm/)" ]; then
-            git config user.name "pentad-bot"
-            git config user.email "pentad-bot@users.noreply.github.com"
-            git add dm/
-            git commit -m "[pentad] тик: свидетельство записано, состояние пересчитано" || { echo "нечего коммитить"; exit 0; }
-            # Прямой пуш в main разрешён bypass-актору DeployKey ruleset main-protection.
-            # Ключ действует только в этом репозитории. Без секрета шаг падает.
-            if [ -z "$PENTAD_DEPLOY_KEY" ]; then
-              echo "::error::секрет PENTAD_DEPLOY_KEY не задан"; exit 1
-            fi
-            install -m 700 -d "$RUNNER_TEMP/ssh"
-            (umask 077; printf '%s\n' "$PENTAD_DEPLOY_KEY" > "$RUNNER_TEMP/ssh/key")
-            echo "github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl" > "$RUNNER_TEMP/ssh/known_hosts"
-            export GIT_SSH_COMMAND="ssh -i $RUNNER_TEMP/ssh/key -o IdentitiesOnly=yes -o UserKnownHostsFile=$RUNNER_TEMP/ssh/known_hosts"
-            PUSH_URL="git@github.com:${GITHUB_REPOSITORY}.git"
-            pushed=0
-            for i in 1 2 3; do
-              git pull --rebase origin "$GITHUB_REF_NAME" || true
-              if git push "$PUSH_URL" HEAD:"$GITHUB_REF_NAME"; then pushed=1; break; fi
-              echo "push отклонён (гонка/правила), попытка $i" && sleep 3
-            done
-            if [ "$pushed" -ne 1 ]; then
-              echo "::error::тик не доставлен на main за 3 попытки — журнал не записан"
-              exit 1
-            fi
-          else
+          if [ -z "$(git status --porcelain dm/)" ]; then
             echo "мир не изменился — автомат стоит"
+            exit 0
           fi
+          git config user.name "pentad-bot"
+          git config user.email "pentad-bot@users.noreply.github.com"
+          git add dm/
+          git commit -m "[pentad] тик: свидетельство записано, состояние пересчитано"
+          # Критерий разблокировки #328: доставка тика БЕЗ обхода ревью.
+          # Ветка pentad/tick-* + PR: изменения на main проходят штатные
+          # обязательные проверки ruleset main-protection; слияние — только
+          # через них (критерий-гейт), никаких bypass-акторов и секретов.
+          BRANCH="pentad/tick-${GITHUB_RUN_ID}"
+          git switch -c "$BRANCH"
+          git push origin "$BRANCH"
+          PR_URL=$(gh pr create --base main --head "$BRANCH" \
+            --title "[pentad] тик ${GITHUB_RUN_ID}: свидетельство и состояние" \
+            --body "Автоматический тик pentad (run ${GITHUB_RUN_ID}). Дифф только dm/: свидетельство в журнал и пересчёт состояния. Прямой пуш на main не используется: слияние через штатные обязательные проверки и критерий-гейт (закон критерия 2026-12-31; критерий разблокировки #328 выполнен конструкцией).")
+          echo "тик доставлен PR: ${PR_URL}"
