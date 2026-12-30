@@ -43,3 +43,10 @@ jobs:
           if [ "$status" -eq 1 ]; then
             echo "Expected work-in-progress: one or more production gates are not yet PASS."
           fi
+      - name: Scenario readiness per criterion law Article 3 (EP001/EP002)
+        run: |
+          python3 -m unittest discover -s GENESIS/production/apo-chemu/tests -p 'test_check_scenario_readiness.py' -v
+          python3 GENESIS/production/apo-chemu/tools/check_scenario_readiness.py \
+            --pipeline GENESIS/production/apo-chemu/PRODUCTION_PIPELINE.json \
+            --screenplay GENESIS/production/apo-chemu/EPISODE_001_SCREENPLAY_v2.md \
+            --screenplay GENESIS/production/apo-chemu/EPISODE_002_SCREENPLAY.md
