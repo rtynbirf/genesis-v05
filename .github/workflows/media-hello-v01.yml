@@ -1,0 +1,71 @@
+name: media-hello-v01
+
+on:
+  pull_request:
+    paths:
+      - "GENESIS/workers/media_hello_v01/**"
+      - ".github/workflows/media-hello-v01.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  media-hello:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 — канон М-28
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0 — канон М-28
+        with:
+          python-version: "3.12"
+      - name: Установка ffmpeg, если раннер его не имеет
+        run: |
+          command -v ffmpeg >/dev/null 2>&1 || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - name: Проверка ffmpeg/ffprobe на раннере
+        run: |
+          command -v ffmpeg
+          command -v ffprobe
+          ffmpeg -version | head -n 1
+      - name: Тесты медиаворкера (unit + integration на реальном ffmpeg)
+        run: python3 -m unittest -v test_worker
+        working-directory: GENESIS/workers/media_hello_v01
+      - name: Генерация Hello-клипа из фикстуры (fail-closed)
+        run: |
+          python3 GENESIS/workers/media_hello_v01/worker.py \
+            --spec GENESIS/workers/media_hello_v01/fixture_spec.json \
+            --out-dir media_hello_out
+      - name: ffprobe-ассерты чек-клипа и receipt (fail-closed)
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, subprocess
+          from pathlib import Path
+
+          receipt = json.loads(Path("media_hello_out/receipt.json").read_text(encoding="utf-8"))
+          clip = Path("media_hello_out/hello.mp4")
+          assert receipt["status"] == "OK", "receipt не OK"
+          assert clip.is_file() and clip.stat().st_size > 10000, "клип отсутствует или пуст"
+          for key in ("spec_sha256", "clip_sha256", "ffmpeg_version", "params", "created_at"):
+              assert key in receipt, f"в receipt нет обязательного поля {key}"
+
+          # Независимая проверка (не код воркера): реальный ffprobe по клипу.
+          probe = json.loads(subprocess.run(
+              ["ffprobe", "-v", "error", "-show_streams", "-show_format",
+               "-of", "json", str(clip)],
+              capture_output=True, text=True, check=True).stdout)
+          codecs = {s["codec_type"]: s.get("codec_name") for s in probe["streams"]}
+          assert codecs.get("video") == "h264", f"нет h264 video: {codecs}"
+          assert codecs.get("audio") == "aac", f"нет aac audio: {codecs}"
+          duration = float(probe["format"]["duration"])
+          assert abs(duration - 5.0) <= 0.25, f"длительность {duration} != 5 c"
+
+          # receipt обязан быть привязан к реальному содержимому обоих файлов.
+          spec = Path("GENESIS/workers/media_hello_v01/fixture_spec.json")
+          assert receipt["spec_sha256"] == hashlib.sha256(spec.read_bytes()).hexdigest()
+          assert receipt["clip_sha256"] == hashlib.sha256(clip.read_bytes()).hexdigest()
+          assert receipt["params"]["duration_s"] == 5.0
+          print("media_hello_v01: OK | duration =", duration, "| clip_bytes =", clip.stat().st_size)
+          PY
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # pinned upload-artifact — канон М-28
+        with:
+          name: media-hello-v01-hello-clip
+          path: media_hello_out/
