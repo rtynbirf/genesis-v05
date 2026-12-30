@@ -1,6 +1,4 @@
-# CODEOWNERS provides GitHub review routing only. It does not create a title,
-# ownership right, superior status, or transfer responsibility for the change.
-# The author remains responsible for implementation and primary verification;
-# required review/branch protection must not be bypassed.
+# CODEOWNERS тела «genesis-v05» — владельцы обязательны к ревью
+# Замер М-26: 0 живых тел без CODEOWNERS.
 *       @rtynbirf
 /.github/  @rtynbirf
