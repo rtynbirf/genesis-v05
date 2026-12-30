@@ -36,23 +36,23 @@ jobs:
           fi
       - name: запись (ЗАПИСАТЬ)
         env:
-          PENTAD_PAT: ${{ secrets.PENTAD_PAT }}
+          PENTAD_DEPLOY_KEY: ${{ secrets.PENTAD_DEPLOY_KEY }}
         run: |
           if [ -n "$(git status --porcelain dm/)" ]; then
             git config user.name "pentad-bot"
             git config user.email "pentad-bot@users.noreply.github.com"
             git add dm/
             git commit -m "[pentad] тик: свидетельство записано, состояние пересчитано" || { echo "нечего коммитить"; exit 0; }
-            # Прямой пуш в main разрешён только bypass-актору ruleset main-protection:
-            # GITHUB_TOKEN (github-actions) отклоняется правилом «изменения — через PR».
-            # Поэтому доставка тика — через PENTAD_PAT (fine-grained, contents:write, только
-            # этот репозиторий). Без секрета шаг падает громко, а не «пережидает».
-            if [ -n "$PENTAD_PAT" ]; then
-              PUSH_URL="https://x-access-token:${PENTAD_PAT}@github.com/rtynbirf/genesis-v05.git"
-            else
-              echo "::warning::секрет PENTAD_PAT не задан — пуш тика будет отклонён ruleset (см. постмортем 2026-12-30, AI-3)"
-              PUSH_URL="origin"
+            # Прямой пуш в main разрешён bypass-актору DeployKey ruleset main-protection.
+            # Ключ действует только в этом репозитории. Без секрета шаг падает.
+            if [ -z "$PENTAD_DEPLOY_KEY" ]; then
+              echo "::error::секрет PENTAD_DEPLOY_KEY не задан"; exit 1
             fi
+            install -m 700 -d "$RUNNER_TEMP/ssh"
+            (umask 077; printf '%s\n' "$PENTAD_DEPLOY_KEY" > "$RUNNER_TEMP/ssh/key")
+            echo "github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl" > "$RUNNER_TEMP/ssh/known_hosts"
+            export GIT_SSH_COMMAND="ssh -i $RUNNER_TEMP/ssh/key -o IdentitiesOnly=yes -o UserKnownHostsFile=$RUNNER_TEMP/ssh/known_hosts"
+            PUSH_URL="git@github.com:${GITHUB_REPOSITORY}.git"
             pushed=0
             for i in 1 2 3; do
               git pull --rebase origin "$GITHUB_REF_NAME" || true
