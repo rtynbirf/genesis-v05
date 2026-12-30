@@ -179,6 +179,32 @@ for f in ("episodes/apo-chemu-001.json", "episodes/apo-chemu-002.json", "episode
 add("V10 JSON-реестры эпизодов", "FAIL" if json_err else "PASS",
     "; ".join(json_err) if json_err else f"{len(json_ok)}/3 парсятся")
 
+def _project_state_ok(pipeline: dict) -> bool:
+    """Состояние проекта: PAUSED (историческая пауза РШ-027) либо снятие паузы
+    по закону критерия 2026-12-31, статья 3 — fail-closed на любых иных значениях."""
+    ps = pipeline.get("project_status")
+    if ps == "PAUSED":
+        return True
+    if ps == "ACTIVE_BY_CRITERION":
+        freeze = pipeline.get("operational_freeze") or {}
+        lift = freeze.get("lift") or {}
+        return (freeze.get("status") == "LIFTED_BY_CRITERION"
+                and bool(lift.get("law"))
+                and bool(lift.get("ledger_pr"))
+                and isinstance(lift.get("conditions_met"), list)
+                and len(lift.get("conditions_met")) >= 3)
+    return False
+
+
+def _project_state_label(pipeline: dict) -> str:
+    ps = pipeline.get("project_status")
+    if ps == "PAUSED":
+        return "PAUSED"
+    if ps == "ACTIVE_BY_CRITERION":
+        return "ACTIVE_BY_CRITERION (lift: " + str((pipeline.get("operational_freeze") or {}).get("status")) + ")"
+    return "UNKNOWN(" + str(ps) + ")"
+
+
 # V11 — сверка дорожной карты с фактическими статусами pipeline (8 ворот на каждый зарегистрированный эпизод)
 try:
     pipeline = json.loads(read(BASE / "PRODUCTION_PIPELINE.json"))
@@ -213,9 +239,10 @@ try:
           and pipeline.get("progress_snapshot", {}).get("total_gates") == gate_total
           and pipeline.get("progress_snapshot", {}).get("not_started") == gate_total - gate_pass
           and abs(float(pipeline.get("progress_snapshot", {}).get("gate_coverage_pct", -999)) - pct) < 0.01
-          and pipeline.get("project_status") == "PAUSED")
+          and _project_state_ok(pipeline))
+    state = _project_state_label(pipeline)
     add("V11 дорожная карта ↔ pipeline", "PASS" if ok else "FAIL",
-        f"pipeline {gate_pass}/{gate_total} ({pct:.1f}%); roadmap {declared_counts}/{declared_pct}; products: {len(products)}; invalid: {gate_bad}")
+        f"pipeline {gate_pass}/{gate_total} ({pct:.1f}%); roadmap {declared_counts}/{declared_pct}; products: {len(products)}; invalid: {gate_bad}; state: {state}")
 except Exception as e:
     add("V11 дорожная карта ↔ pipeline", "FAIL", f"ошибка сверки: {e}")
 
