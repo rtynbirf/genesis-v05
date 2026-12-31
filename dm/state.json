@@ -3,8 +3,8 @@
   "state": "РАЗЛИЧИТЬ",
   "chain": {
     "ok": true,
-    "n": 301,
-    "head": "5c1b868a9c3d7c13"
+    "n": 302,
+    "head": "be133f76d09f3afa"
   },
   "flags": [],
   "open_gaps": [],
@@ -45,21 +45,16 @@
   "next_test": [],
   "sources": [],
   "graph_counts": {
-    "цепь": 300
+    "цепь": 301
   },
   "graph_metrics": {
-    "nodes": 301,
-    "edges": 300,
-    "chain_edges": 300,
-    "expected_chain_edges": 300,
+    "nodes": 302,
+    "edges": 301,
+    "chain_edges": 301,
+    "expected_chain_edges": 301,
     "chain_consistent": true
   },
   "history_tail": [
-    {
-      "n": 294,
-      "state": "РАЗЛИЧИТЬ",
-      "event": "наблюдение"
-    },
     {
       "n": 295,
       "state": "РАЗЛИЧИТЬ",
@@ -94,8 +89,13 @@
       "n": 301,
       "state": "РАЗЛИЧИТЬ",
       "event": "наблюдение"
+    },
+    {
+      "n": 302,
+      "state": "РАЗЛИЧИТЬ",
+      "event": "наблюдение"
     }
   ],
   "notes": [],
-  "ts": "2026-12-30T20:57:41Z"
+  "ts": "2026-12-31T12:10:31Z"
 }
