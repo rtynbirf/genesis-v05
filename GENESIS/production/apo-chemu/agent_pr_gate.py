@@ -260,6 +260,15 @@ def cmd_check_pr(a: argparse.Namespace) -> int:
     if not m:
         m, kind = REVIEW_BRANCH.match(a.branch), "review"
     if not m:
+        # Fail-closed (Refs #57): ветка объявляет agent/review-работу префиксом,
+        # но не соответствует канону agent/<роль>/<изделие>/<G0-7> (или review/...).
+        # Политика не может проверить роль/область/signoff/PAUSE для такой ветки,
+        # поэтому молчаливый пропуск (return 0) — это обход гейта. BLOCKED.
+        if a.branch.startswith(("agent/", "review/")):
+            print(f"[agent-pr-gate] ветка «{a.branch}» объявляет agent/review-работу, но не соответствует "
+                  "канону agent/<роль>/<изделие>/<G0-7> или review/<роль>/<изделие>/<G0-7>.")
+            print("ИТОГ: BLOCKED — fail-closed: роль/область/signoff/PAUSE непроверяемы (Refs #57).")
+            return 1
         print(f"[agent-pr-gate] ветка «{a.branch}» не agent/* и не review/* — политикой не управляется.")
         return 0
     role, product, gate = m.groups()

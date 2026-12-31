@@ -1,6 +1,8 @@
 name: pentad
 # dm/ is the single canonical append-only journal on main, not a branch-local ledger.
 # Feature-branch runs must never append sidecars or move PR HEADs after checks.
+# Доставка тика на main — только через PR (закон критерия 2026-12-31, #328):
+# без deploy-key, без bypass-акторов, без секретов помимо штатного GITHUB_TOKEN.
 on:
   push:
     branches:
@@ -12,31 +14,49 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  pull-requests: write
 jobs:
   pentad:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # был v4 — канон М-28
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 — канон М-28
       - name: испытание автомата (selftest)
         run: python3 pentad/pentad.py --selftest
       - name: тик автомата (наблюдение -> переход -> состояние)
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          python3 pentad/pentad.py --tick dm/ledger.jsonl --observe "https://api.github.com/repos/rtynbirf/genesis-v05" --emit dm/state.json || echo "наблюдение не состоялось (сеть/лимиты) — автомат переждал"
-      - name: запись (ЗАПИСАТЬ)
-        run: |
-          if [ -n "$(git status --porcelain dm/)" ]; then
-            git config user.name "pentad-bot"
-            git config user.email "pentad-bot@users.noreply.github.com"
-            git add dm/
-            git commit -m "[pentad] тик: свидетельство записано, состояние пересчитано" || echo "нечего коммитить"
-            for i in 1 2 3; do
-              git pull --rebase origin "$GITHUB_REF_NAME" || true
-              git push origin HEAD:"$GITHUB_REF_NAME" && break
-              echo "push отклонён (гонка), попытка $i" && sleep 3
-            done
-          else
-            echo "мир не изменился — автомат стоит"
+          # exit 0 = мир не изменился, exit 2 = мир изменился (автомат сработал);
+          # любой другой код — реальная неудача и красный шаг, не «переждал».
+          set +e
+          python3 pentad/pentad.py --tick dm/ledger.jsonl --observe "https://api.github.com/repos/rtynbirf/genesis-v05" --emit dm/state.json
+          rc=$?
+          set -e
+          if [ "$rc" -ne 0 ] && [ "$rc" -ne 2 ]; then
+            echo "::error::тик автомата упал (код $rc): сеть/лимиты/цепь"
+            exit 1
           fi
+      - name: запись (ЗАПИСАТЬ → PR на main, без обхода защиты)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -z "$(git status --porcelain dm/)" ]; then
+            echo "мир не изменился — автомат стоит"
+            exit 0
+          fi
+          git config user.name "pentad-bot"
+          git config user.email "pentad-bot@users.noreply.github.com"
+          git add dm/
+          git commit -m "[pentad] тик: свидетельство записано, состояние пересчитано"
+          # Критерий разблокировки #328: доставка тика БЕЗ обхода ревью.
+          # Ветка pentad/tick-* + PR: изменения на main проходят штатные
+          # обязательные проверки ruleset main-protection; слияние — только
+          # через них (критерий-гейт), никаких bypass-акторов и секретов.
+          BRANCH="pentad/tick-${GITHUB_RUN_ID}"
+          git switch -c "$BRANCH"
+          git push origin "$BRANCH"
+          PR_URL=$(gh pr create --base main --head "$BRANCH" \
+            --title "[pentad] тик ${GITHUB_RUN_ID}: свидетельство и состояние" \
+            --body "Автоматический тик pentad (run ${GITHUB_RUN_ID}). Дифф только dm/: свидетельство в журнал и пересчёт состояния. Прямой пуш на main не используется: слияние через штатные обязательные проверки и критерий-гейт (закон критерия 2026-12-31; критерий разблокировки #328 выполнен конструкцией).")
+          echo "тик доставлен PR: ${PR_URL}"

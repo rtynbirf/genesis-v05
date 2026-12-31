@@ -59,6 +59,7 @@
   next_item-цепочки 60→70, регистрация NAR-022.
 
 ### Fixed
+- Creative Discovery now blocks before enumeration when the declared Cartesian search space exceeds `max_candidates`; reports the full search-space size, explored count, and explicit truncation policy. Exact-budget runs still explore every combination.
 
 <!--
 Шаблон записи:

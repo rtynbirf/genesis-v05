@@ -221,12 +221,19 @@ class ExecutionEngine:
             raise ValueError("max_retries must be non-negative")
         if plan.get("status") != "READY":
             return {"status": "BLOCKED", "reason": "plan is not READY", "tasks": {}}
-        missing_approvals = set(plan.get("required_approvals", ())) - set(approval_evidence or ())
-        if missing_approvals:
+        required_approvals = sorted(set(plan.get("required_approvals", ())))
+        if required_approvals:
+            # This runtime has no authenticated approval verifier or trusted identity
+            # root. A caller-supplied set of labels is only a declaration and must
+            # never authorize execution, even when its strings match the plan.
             return {
                 "status": "BLOCKED",
-                "reason": "required human approval evidence is missing",
-                "missing_approvals": sorted(missing_approvals),
+                "reason": (
+                    "required approvals cannot be authenticated by this runtime; "
+                    "caller-supplied approval labels are not evidence"
+                ),
+                "missing_approvals": required_approvals,
+                "approval_evidence_status": "UNAUTHENTICATED_CALLER_DECLARATIONS",
                 "tasks": {},
             }
         run_id = str(uuid4())

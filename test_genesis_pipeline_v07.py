@@ -8,6 +8,8 @@ import unittest
 from pathlib import Path
 
 from genesis_pipeline_v07 import run_pipeline
+from media_adapters_v07 import BinaryArtifactStore
+from multidimensional_quality_v01 import QualityEvidenceWorker, register_quality_evidence_worker
 
 
 def executable(path: Path, source: str) -> str:
@@ -139,3 +141,134 @@ class GenesisPipelineTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
+
+
+class QualityEvidenceRuntimeTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+        self.store = BinaryArtifactStore(self.root / "store")
+        source = self.root / "master.mp4"
+        source.write_bytes(b"immutable-master")
+        self.descriptor = self.store.put_file(
+            source, artifact_type="video", producer="genesis-renderer"
+        )
+        self.worker = QualityEvidenceWorker(self.store)
+        evidence_identity = self.root / "identity-evidence.json"
+        evidence_identity.write_text('{"frames":[1,2,3]}', encoding="utf-8")
+        evidence_motion = self.root / "motion-evidence.json"
+        evidence_motion.write_text('{"scores":[0.8,0.9]}', encoding="utf-8")
+        self.identity_evidence = self.store.put_file(
+            evidence_identity, artifact_type="qa-evidence",
+            producer="independent-visual-qa"
+        )
+        self.motion_evidence = self.store.put_file(
+            evidence_motion, artifact_type="qa-evidence",
+            producer="independent-visual-qa"
+        )
+        self.inputs = {
+            "artifact": self.descriptor,
+            "evaluator_id": "independent-visual-qa",
+            "evaluator_version": "v1",
+            "policy": {"identity": 0.8, "motion": 0.7},
+            "measurements": [
+                {"dimension": "identity", "score": 0.9, "evidence": self.identity_evidence,
+                 "method": "reference-consistency", "sample_count": 8},
+                {"dimension": "motion", "score": 0.8, "evidence": self.motion_evidence,
+                 "method": "temporal-coherence", "sample_count": 12},
+            ],
+        }
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_worker_verifies_stored_master_and_returns_independent_verdict(self):
+        result = self.worker(self.inputs)["quality_evidence"]
+        self.assertEqual(result["status"], "PASS")
+        self.assertEqual(result["artifact_sha256"], self.descriptor["sha256"])
+        self.assertEqual(result["producer_id"], "genesis-renderer")
+        self.assertEqual(result["dimensions"]["identity"]["evidence_sha256"], self.identity_evidence["sha256"])
+        self.assertEqual(result["dimensions"]["motion"]["evidence_sha256"], self.motion_evidence["sha256"])
+        self.assertEqual(result["evaluator"]["id"], "independent-visual-qa")
+        self.assertEqual(result["evaluator_identity_assurance"], "DECLARED_NOT_CRYPTOGRAPHICALLY_ATTESTED")
+        self.assertEqual(result["evidence_provenance_assurance"], "DESCRIPTOR_CLAIM_CONTENT_INTEGRITY_VERIFIED")
+        from multidimensional_quality_v01 import canonical_digest
+        claimed = result["report_sha256"]
+        unsigned = dict(result)
+        unsigned.pop("report_sha256")
+        self.assertEqual(claimed, canonical_digest(unsigned))
+
+    def test_worker_does_not_pass_when_dimension_is_missing(self):
+        self.inputs["measurements"] = self.inputs["measurements"][:1]
+        result = self.worker(self.inputs)["quality_evidence"]
+        self.assertEqual(result["status"], "UNKNOWN")
+        self.assertEqual(result["missing_dimensions"], ["motion"])
+
+    def test_worker_rejects_generator_self_evaluation(self):
+        self.inputs["evaluator_id"] = "genesis-renderer"
+        with self.assertRaisesRegex(ValueError, "independent"):
+            self.worker(self.inputs)
+
+    def test_worker_rejects_tampered_content_addressed_master(self):
+        stored = self.store.root / self.descriptor["uri"]
+        stored.write_bytes(b"tampered-master")
+        with self.assertRaises(ValueError):
+            self.worker(self.inputs)
+
+    def test_worker_rejects_tampered_evidence_artifact(self):
+        stored = self.store.root / self.identity_evidence["uri"]
+        stored.write_bytes(b"tampered-evidence")
+        with self.assertRaisesRegex(ValueError, "evidence failed content verification"):
+            self.worker(self.inputs)
+
+    def test_worker_rejects_evidence_not_produced_by_evaluator(self):
+        self.inputs["measurements"][0]["evidence"] = dict(self.identity_evidence)
+        self.inputs["measurements"][0]["evidence"]["producer"] = "untrusted-producer"
+        with self.assertRaisesRegex(ValueError, "producer claim must match evaluator_id"):
+            self.worker(self.inputs)
+
+    def test_worker_requires_trusted_attestation_when_keys_are_configured(self):
+        from evaluator_attestation_v01 import sign_attestation
+        key = b"deployment-test-key-material-at-least-32-bytes"
+        evidence_hashes = [
+            self.identity_evidence["sha256"], self.motion_evidence["sha256"]
+        ]
+        attestation = sign_attestation(
+            key_id="qa-key-v1", key=key,
+            evaluator_id="independent-visual-qa", evaluator_version="v1",
+            artifact_sha256=self.descriptor["sha256"],
+            evidence_sha256=evidence_hashes,
+        )
+        trusted_worker = QualityEvidenceWorker(
+            self.store, trusted_evaluator_keys={"qa-key-v1": key}
+        )
+        trusted_inputs = dict(self.inputs, evaluator_attestation=attestation)
+        result = trusted_worker(trusted_inputs)["quality_evidence"]
+        self.assertEqual(
+            result["evaluator_identity_assurance"],
+            "HMAC_SHA256_TRUSTED_KEY_VERIFIED",
+        )
+        self.assertEqual(
+            result["evidence_provenance_assurance"],
+            "HMAC_SHA256_TRUSTED_KEY_VERIFIED",
+        )
+
+    def test_worker_rejects_missing_attestation_when_keys_are_configured(self):
+        key = b"deployment-test-key-material-at-least-32-bytes"
+        trusted_worker = QualityEvidenceWorker(
+            self.store, trusted_evaluator_keys={"qa-key-v1": key}
+        )
+        with self.assertRaisesRegex(ValueError, "attestation"):
+            trusted_worker(self.inputs)
+
+    def test_runtime_registry_exposes_preference_quality_capability(self):
+        class Registry:
+            def __init__(self):
+                self.items = {}
+            def register(self, capability, worker, version="1"):
+                self.items[capability] = (worker, version)
+        registry = Registry()
+        version = register_quality_evidence_worker(registry, self.store)
+        self.assertEqual(version, "multidimensional-preference-v1")
+        self.assertIn("media.qa.preference", registry.items)
+        self.assertEqual(registry.items["media.qa.preference"][1], version)

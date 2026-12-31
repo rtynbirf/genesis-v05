@@ -251,5 +251,77 @@ class RealRules(unittest.TestCase):
                               ("open", "in_review", "accepted"))
 
 
+class FailClosedBranch(unittest.TestCase):
+    """Refs #57: agent/review-ветка вне канона не должна проходить гейт молча.
+
+    Старое поведение: ветка, не совпавшая с WORK_BRANCH/REVIEW_BRANCH,
+    возвращала 0 ДО чтения реестра и проверки PAUSE (fail-open).
+    Новое: пространство имён agent/* и review/* вне канона = BLOCKED (1).
+    Ветки вне этих пространств (dependabot/*, fix/*, governance/*) по-прежнему
+    не управляются политикой (0) — их CI-джоб вообще не запускает.
+    """
+
+    def _run(self, branch, root=".", base="origin/main", head="HEAD"):
+        import argparse, contextlib, io
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc = g.cmd_check_pr(argparse.Namespace(root=root, base=base, head=head, branch=branch))
+        return rc, buf.getvalue()
+
+    def test_malformed_agent_branch_blocked_before_any_read(self):
+        # имя как у PR #291: agent/genesis-r0-intent-spine-v11 — вне канона
+        rc, out = self._run("agent/genesis-r0-intent-spine-v11")
+        self.assertEqual(rc, 1)
+        self.assertIn("BLOCKED", out)
+
+    def test_malformed_review_branch_blocked(self):
+        rc, out = self._run("review/some-role/ep003")  # нет сегмента ворот
+        self.assertEqual(rc, 1)
+        self.assertIn("BLOCKED", out)
+
+    def test_non_agent_branch_not_governed(self):
+        rc, out = self._run("dependabot/npm_and_yarn/prettier-3.10.3")
+        self.assertEqual(rc, 0)
+        self.assertIn("не управляется", out)
+
+    def _git_repo(self, paused=False):
+        import subprocess, tempfile
+        d = tempfile.mkdtemp()
+        self.addCleanup(lambda: __import__("shutil").rmtree(d, ignore_errors=True))
+
+        def git(*a):
+            subprocess.run(["git", "-C", d, *a], check=True, capture_output=True)
+
+        git("init", "-q", "-b", "main")
+        git("config", "user.email", "t@t.local")
+        git("config", "user.name", "t")
+        (Path(d) / APO).mkdir(parents=True)
+        (Path(d) / g.RULES).write_text(json.dumps(RULES), encoding="utf-8")
+        pl = pipe()
+        if paused:
+            pl["project_status"] = "PAUSED"
+        (Path(d) / g.PIPE).write_text(json.dumps(pl), encoding="utf-8")
+        git("add", "-A")
+        git("commit", "-qm", "base")
+        git("checkout", "-qb", "agent/sound_designer/apo-chemu-003/G4")
+        (Path(d) / APO / "assets" / "audio" / "ep003").mkdir(parents=True)
+        (Path(d) / APO / "assets" / "audio" / "ep003" / "a.wav").write_text("x", encoding="utf-8")
+        git("add", "-A")
+        git("commit", "-qm", "work\n\nAgent-Role: sound_designer")
+        return d
+
+    def test_pause_blocks_canonical_agent_branch(self):
+        d = self._git_repo(paused=True)
+        rc, out = self._run("agent/sound_designer/apo-chemu-003/G4", root=d, base="main")
+        self.assertEqual(rc, 1)
+        self.assertIn("GLOBAL FREEZE", out)
+
+    def test_canonical_agent_branch_valid_work_passes(self):
+        d = self._git_repo(paused=False)
+        rc, out = self._run("agent/sound_designer/apo-chemu-003/G4", root=d, base="main")
+        self.assertEqual(rc, 0)
+        self.assertIn("нарушений нет", out)
+
+
 if __name__ == "__main__":
     unittest.main()

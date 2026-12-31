@@ -25,7 +25,7 @@ AAPS не является частью конкретного мультсер�
 | GENESIS Observation + Evidence Integration | [MI-011](research/AAPS-MI-011_genesis_observation_evidence_integration.md) · [snapshot builder](integrations/genesis/build_aaps_snapshot.py) · [schema](integrations/genesis/aaps-genesis-integration-snapshot.schema.json) | Read-only joined snapshot; CI passed (3 products, 24 gates, 57 refs, 45 files, 0 missing) |
 | CI Snapshot Publication | [MI-011 §7](research/AAPS-MI-011_genesis_observation_evidence_integration.md) · [workflow](../.github/workflows/aaps-genesis-integration.yml) | Immutable run-scoped JSON artifact uploaded after checks; CI run 50265428925 passed; 30-day retention; SHA-256 digest recorded |
 | Evidence-Labelled Capability Reuse & Gap Disposition | [MI-012](research/AAPS-MI-012_evidence_labelled_capability_reuse_and_gap_disposition.md) · [machine-readable map](architecture/ecosystem_capability_reuse_map.v0.1.0.json) | Existing owners and no-duplicate boundaries mapped across GENESIS, COMMONS, POLYMATH OS, SINGULYAR and AAPS; new engines deferred until a verified gap exists |
-| SINGULYAR Human-Intent Adapter | [adapter](integrations/singulyar_intent_adapter.py) · [tests](integrations/test_singulyar_intent_adapter.py) · [workflow](../.github/workflows/aaps-singulyar-integration.yml) | Reuses SINGULYAR Contracts V1 envelope semantics for AAPS human-review requests; decisions are immutable, reviewer-bound, and cannot trigger transport or release |
+| SINGULYAR Human-Intent Adapter | [adapter](integrations/singulyar_intent_adapter.py) · [tests](integrations/test_singulyar_intent_adapter.py) · [workflow](../.github/workflows/aaps-singulyar-integration.yml) | Immutable artifact-bound review declarations; reviewer labels and binding hashes are unauthenticated, so APPROVED declarations emit no GENESIS approval evidence. GENESIS runtime still accepts caller-supplied approval_evidence; end-to-end authorization remains NOT_AUTHENTICATED until the existing trust path is integrated |
 
 ## Cycle ↔ Artifact Coverage (MI-017)
 
@@ -44,6 +44,23 @@ AAPS не является частью конкретного мультсер�
 | Реестр | Назначение | Статус |
 |---|---|---|
 | [Research-to-Runtime Readiness](architecture/research_to_runtime_readiness.v0.1.0.json) | Разделяет исследовательские досье, существующих владельцев механизмов, reuse-кандидатов и реально подключённые адаптеры для NAR-022, WM-012/WLD-023, PROD-024 и Quality Intelligence | Evidence-labelled baseline; не канонический MCR и не разрешение на production execution |
+
+## SINGULAR EMERGENT — adversarial validation
+
+- [SE-001 v0.3 — Research Architecture Specification](research/SINGULAR-EMERGENT-001_research_architecture_spec_v0.3.md): revised proposal with domain-category escape hatches, predeclared method comparisons, bounded self-revision, and explicit reviewer/accountability boundaries.
+- [SE-VALIDATION-001 — Adversarial Validation](research/SE-VALIDATION-001_adversarial_validation.md): source audit and partial F/G/H results. **Status: INCOMPLETE; no validation PASS claimed.**
+
+SINGULAR EMERGENT remains a research protocol. It does not replace GENESIS, SINGULYAR, COMMONS, POLYMATH OS, or AAPS owners, and it does not authorize production actions.
+
+## СИНГУЛЯРНОЕ СТАНОВЛЕНИЕ / «Проточеловек»
+
+[PROTOHUMAN-001](research/PROTOHUMAN-001_operationalization_and_falsifiability.md) сопоставляет исследовательскую модель субъекта с уже существующими возможностями GENESIS-V05 и SINGULYAR. Это evidence-labelled карта, а не новый runtime и не заявление о машинном сознании.
+
+Машиночитаемый статус: [research_to_runtime_readiness.v0.1.0.json](architecture/research_to_runtime_readiness.v0.1.0.json), домен `subject.becoming_and_reflection` — `RESEARCH_ONLY_WITH_BOUNDED_MECHANISM_CANDIDATES`.
+
+Следующий эксперимент: сравнить несколько различимых интерпретаций одного зафиксированного человеческого Intent с single-path baseline на заранее зарегистрированных критериях; сохранить происхождение, человеческое семантическое решение и независимую проверку. Неизвестный или отрицательный результат сохраняется, а не переименовывается в PASS.
+
+Следующий ограниченный эксперимент: [PROTOHUMAN-002 — сохранение конфликтующих источников](research/PROTOHUMAN-002_conflict-preserving-source-reconciliation-pilot.md). Это синтетическая проверка сохранения разногласий; она не удостоверяет истинность источников и не заменяет человеческую сверку.
 
 ## Архитектурные принципы
 

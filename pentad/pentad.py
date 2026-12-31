@@ -519,6 +519,18 @@ def snapshot(led):
         "sources": [{"srcs": sorted(g["srcs"]), "tests": g["tests"],
                      "deps": sorted(g["deps"])} for g in dependency_groups(led)],
         "graph_counts": g["counts"],
+        # graph_counts counts typed edges, not ledger events. A linear ledger
+        # with N events has N nodes and N-1 chain edges; keep both measures
+        # explicit so dashboards cannot mistake the expected offset for drift.
+        "graph_metrics": {
+            "nodes": len(g["nodes"]),
+            "edges": len(g["edges"]),
+            "chain_edges": g["counts"].get("цепь", 0),
+            "expected_chain_edges": max(0, len(g["nodes"]) - 1),
+            "chain_consistent": (
+                g["counts"].get("цепь", 0) == max(0, len(g["nodes"]) - 1)
+            ),
+        },
         "history_tail": history[-8:],
         "notes": notes[-10:],
         "ts": now(),
@@ -811,6 +823,19 @@ def selftest():
         st, hist, flags, notes, gaps, ch = replay(read_ledger(p))
         check("v1.0-журнал воспроизводится без падения", ch[0])
         check("v1.0: замыкание честно задержано до воротов", st != "ЗАМКНУТО", st)
+
+        # 23. graph_counts counts edges, not events: reproduce the 288/287 case.
+        p = _demo(tmp, [
+            {"type": "наблюдение", "src": "fixture", "data": {"i": i}}
+            for i in range(288)
+        ])
+        snap = snapshot(read_ledger(p))
+        metrics = snap["graph_metrics"]
+        check("288 ledger events = 288 graph nodes, 287 chain edges",
+              metrics == {
+                  "nodes": 288, "edges": 287, "chain_edges": 287,
+                  "expected_chain_edges": 287, "chain_consistent": True,
+              }, str(metrics))
 
     print(f"\nитог: {'ВСЕ ИСПЫТАНИЯ ПРОЙДЕНЫ' if not fails else 'ОТКАЗ: ' + ', '.join(fails)}")
     return 1 if fails else 0
