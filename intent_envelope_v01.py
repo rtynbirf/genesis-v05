@@ -10,7 +10,11 @@ recorded as started".  The rule set is deliberately fail-closed:
 3. If the dispatcher or the executor dies between durable events, the state of
    the operation is UNKNOWN.  It is never silently retried.
 4. Re-dispatch of an UNKNOWN operation is allowed ONLY with independent
-   NOT_EXECUTED evidence (produced by someone other than the payload producer).
+   NOT_EXECUTED evidence (produced by someone other than the payload producer)
+   AUTHENTICATED by a trusted identity mechanism: a signed-evidence/1
+   document verified against the operator's Ed25519 key registry
+   (signed_evidence_v01; criterion law art. 6 — the verifier holds no
+   witness secret). Bare declarations never authorize re-dispatch.
 5. Delivery is at-least-once with deduplication by idempotency_key;
    exactly-once is explicitly NOT promised.
 
@@ -752,14 +756,27 @@ def recover(
     *,
     now_utc: str | None = None,
     evidence: list | None = None,
+    key_registry: dict | None = None,
 ) -> list[dict]:
     """Replay the journal and return one decision per idempotency_key.
 
     Earlier UNKNOWN attempts remain in the audit history. A known FAILED latest
     attempt is retryable. An unresolved attempt remains blocked unless a trusted
-    identity mechanism authenticates the NOT_EXECUTED witness. This module does
-    not yet integrate such a verifier; structurally valid declarations remain
-    untrusted and never authorize re-dispatch.
+    identity mechanism authenticates the NOT_EXECUTED witness.
+
+    Trusted identity verification is integrated via ``signed_evidence_v01``
+    (GENESIS/evidence): each item of ``evidence`` may be either a bare legacy
+    core (structurally checked; never authorizes) or a full signed-evidence/1
+    document ``{"schema": ..., "evidence": {...}, "signature": {...}}``.
+    A document is authenticated against ``key_registry`` — the operator-supplied
+    trust roots (Ed25519 public keys; never taken from the evidence itself) —
+    through ``authorize_redispatch``. Only an Ed25519-VERIFIED verdict from an
+    authorized witness unlocks ALLOW_REDISPATCH: the verifier holds no secret of
+    the witness, so independence is cryptographic (criterion law, art. 6).
+    A transitional HMAC-VERIFIED verdict does NOT unlock re-dispatch: the
+    verifier shares the witness secret there, independence is unproven
+    (polimat-hub #118 verdict). ``key_registry=None`` keeps the fail-closed
+    behaviour of the un-integrated module.
     """
     now = _parse_utc(now_utc or utc_now_iso())
     recovery_at = now.strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -837,24 +854,70 @@ def recover(
         }
         producer_name = _payload_producer(events, key)
         accepted = None
+        accepted_document = None
         for item in evidence or []:
+            # Подписанный документ signed-evidence/1 или голое легаси-ядро.
+            if (isinstance(item, dict) and item.get("schema") == "signed-evidence/1"
+                    and isinstance(item.get("evidence"), dict)):
+                core = item["evidence"]
+            else:
+                core = item
             try:
-                _evidence_selfcheck(item, key, producer_name)
-                if not _evidence_covers_unknown_window(item, events, latest_id, now):
+                _evidence_selfcheck(core, key, producer_name)
+                if not _evidence_covers_unknown_window(core, events, latest_id, now):
                     continue
             except (KeyError, TypeError, ValueError):
                 continue
-            accepted = item
+            accepted = core
+            accepted_document = item if item is not core else None
             break
         if accepted is not None:
-            # A different producer label plus a public digest proves only internal
-            # consistency. Until the existing trusted identity mechanism is wired
-            # here, the declaration cannot authorize a potentially duplicate effect.
-            decision["reason"] = (
-                "NOT_EXECUTED declaration is structurally and temporally valid, "
-                "but signer identity is unauthenticated; trusted identity verification required"
-            )
-            decision["unverified_evidence_id"] = accepted.get("evidence_id")
+            if accepted_document is None:
+                # Голое легаси-ядро: структурно и временно валидно, но подписи
+                # нет — доверять нельзя (исходное поведение, fail-closed).
+                decision["reason"] = (
+                    "NOT_EXECUTED declaration is structurally and temporally valid, "
+                    "but unsigned; a signed-evidence/1 document is required"
+                )
+                decision["unverified_evidence_id"] = accepted.get("evidence_id")
+            else:
+                try:
+                    import signed_evidence_v01 as _se  # GENESIS/evidence; stdlib-only
+                except ImportError:  # запуск из корня репозитория
+                    import sys as _sys
+                    from pathlib import Path as _P
+                    _sys.path.insert(0, str(_P(__file__).resolve().parent
+                                            / "GENESIS" / "evidence"))
+                    import signed_evidence_v01 as _se
+
+                verified = _se.authorize_redispatch(
+                    accepted_document, key_registry,
+                    target_key=key, payload_producer=producer_name)
+                decision["evidence_verification"] = {
+                    k: verified.get(k) for k in
+                    ("verdict", "alg", "transitional", "witness_id", "key_id", "reason")
+                }
+                if verified.get("verdict") == _se.VERDICT_VERIFIED and not verified.get("transitional"):
+                    decision["action"] = "ALLOW_REDISPATCH"
+                    decision["reason"] = (
+                        "NOT_EXECUTED witness authenticated by Ed25519 signature "
+                        f"({verified.get('witness_id')}); verifier holds no witness secret "
+                        "(criterion law art.6)"
+                    )
+                    decision["witness_id"] = verified.get("witness_id")
+                elif verified.get("verdict") == _se.VERDICT_VERIFIED:
+                    decision["reason"] = (
+                        "signature valid but registry is transitional HMAC: verifier "
+                        "shares the witness secret, independence unproven (#118); "
+                        "switch the key registry to Ed25519"
+                    )
+                    decision["unverified_evidence_id"] = accepted.get("evidence_id")
+                else:
+                    decision["reason"] = (
+                        "signed NOT_EXECUTED evidence rejected: "
+                        + str(verified.get("reason"))
+                    )
+                    decision["unverified_evidence_id"] = accepted.get("evidence_id")
         decisions.append(decision)
     return decisions
 

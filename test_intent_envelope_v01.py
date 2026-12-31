@@ -408,7 +408,7 @@ class RecoveryTests(unittest.TestCase):
         [decision] = ie.recover(self.journal, now_utc="2030-01-01T11:00:00Z", evidence=[ev])
         self.assertEqual(decision["action"], "BLOCK_REDISPATCH")
         self.assertEqual(decision["unverified_evidence_id"], "EV-1")
-        self.assertIn("signer identity is unauthenticated", decision["reason"])
+        self.assertIn("unsigned; a signed-evidence/1 document is required", decision["reason"])
         events, _ = ie.load_events(self.journal)
         self.assertFalse(any(x["event"] in {"NOT_EXECUTED_EVIDENCE", "UNKNOWN_MARKED"} for x in events))
 
@@ -525,6 +525,174 @@ class RecoveryTests(unittest.TestCase):
         self.assertEqual(ie.dispatch_durable(self.journal, e2)["action"], "DEDUP")
 
 
+class RecoveryWitnessAuthTests(unittest.TestCase):
+    """Аутентификация свидетеля в recovery (интеграция signed_evidence_v01).
+
+    Закон критерия ст.6: только Ed25519-VERIFIED от уполномоченного свидетеля
+    авторизует повторную диспетчеризацию; HMAC-переходный и голые ядра — нет.
+    """
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.journal = os.path.join(self.tmp.name, "dispatch.jsonl")
+        self.payload = base_payload()
+        self.addCleanup(self.tmp.cleanup)
+        sys.path.insert(0, str(Path(__file__).resolve().parent / "GENESIS" / "evidence"))
+        import ed25519_pure as ed
+        import signed_evidence_v01 as se
+        self.ed, self.se = ed, se
+        self.witness_seed = b"w" * 32
+        self.witness2_seed = b"v" * 32
+        self.registry = {
+            "schema": self.se.KEY_REGISTRY_SCHEMA,
+            "keys": {
+                "witness-ed": {
+                    "witness_id": "qa-probe",
+                    "alg": self.se.ALG_ED25519,
+                    "public_key_b64": __import__("base64").b64encode(
+                        ed.public_key(self.witness_seed)).decode(),
+                    "grants": [self.se.REDISPATCH_KIND],
+                },
+                "witness2-ed": {
+                    "witness_id": "other-probe",
+                    "alg": self.se.ALG_ED25519,
+                    "public_key_b64": __import__("base64").b64encode(
+                        ed.public_key(self.witness2_seed)).decode(),
+                    "grants": [self.se.REDISPATCH_KIND],
+                },
+            },
+        }
+
+    def _unknown_window(self):
+        e = ie.make_envelope(self.payload)
+        ie.dispatch_durable(self.journal, e)
+        ie.started_durable(self.journal, e, lease_seconds=600,
+                           now_utc="2030-01-01T10:00:00Z")
+
+    def _signed_doc(self, seed=b"w" * 32, key_id="witness-ed", producer="qa-probe"):
+        core = ie.make_not_executed_evidence(
+            self.payload, evidence_id="EV-ED-1", producer=producer,
+            method="registry_scan", observed="no artifact produced",
+            checked_at_utc="2030-01-01T10:11:00Z")
+        return self.se.sign_evidence_ed25519(core, key_id, seed)
+
+    def test_ed25519_witness_authorizes_redispatch(self):
+        self._unknown_window()
+        [d] = ie.recover(self.journal, now_utc="2030-01-01T11:00:00Z",
+                         evidence=[self._signed_doc()], key_registry=self.registry)
+        self.assertEqual(d["action"], "ALLOW_REDISPATCH")
+        self.assertEqual(d["witness_id"], "qa-probe")
+        self.assertEqual(d["evidence_verification"]["alg"], "Ed25519")
+        self.assertFalse(d["evidence_verification"]["transitional"])
+
+    def test_second_witness_also_authorizes(self):
+        self._unknown_window()
+        [d] = ie.recover(self.journal, now_utc="2030-01-01T11:00:00Z",
+                         evidence=[self._signed_doc(seed=b"v" * 32,
+                                                    key_id="witness2-ed",
+                                                    producer="other-probe")],
+                         key_registry=self.registry)
+        self.assertEqual(d["action"], "ALLOW_REDISPATCH")
+        self.assertEqual(d["witness_id"], "other-probe")
+
+    def test_bare_core_still_blocked_even_with_registry(self):
+        self._unknown_window()
+        core = ie.make_not_executed_evidence(
+            self.payload, evidence_id="EV-ED-2", producer="qa-probe",
+            method="registry_scan", observed="no artifact produced",
+            checked_at_utc="2030-01-01T10:11:00Z")
+        [d] = ie.recover(self.journal, now_utc="2030-01-01T11:00:00Z",
+                         evidence=[core], key_registry=self.registry)
+        self.assertEqual(d["action"], "BLOCK_REDISPATCH")
+        self.assertEqual(d["unverified_evidence_id"], "EV-ED-2")
+
+    def test_tampered_signed_document_blocked(self):
+        self._unknown_window()
+        doc = self._signed_doc()
+        doc["evidence"]["probe"]["observed"] = "tampered after signing"
+        [d] = ie.recover(self.journal, now_utc="2030-01-01T11:00:00Z",
+                         evidence=[doc], key_registry=self.registry)
+        self.assertEqual(d["action"], "BLOCK_REDISPATCH")
+
+    def test_stranger_key_blocked(self):
+        self._unknown_window()
+        doc = self._signed_doc(key_id="stranger-ed")
+        [d] = ie.recover(self.journal, now_utc="2030-01-01T11:00:00Z",
+                         evidence=[doc], key_registry=self.registry)
+        self.assertEqual(d["action"], "BLOCK_REDISPATCH")
+
+    def test_no_registry_keeps_fail_closed(self):
+        self._unknown_window()
+        [d] = ie.recover(self.journal, now_utc="2030-01-01T11:00:00Z",
+                         evidence=[self._signed_doc()])
+        self.assertEqual(d["action"], "BLOCK_REDISPATCH")
+
+    def test_hmac_transitional_registry_does_not_authorize(self):
+        """Переходный HMAC-реестр: секрет общий — независимость не доказана."""
+        import base64 as b64
+        self._unknown_window()
+        hmac_secret = b"h" * 32
+        registry = {
+            "schema": self.se.KEY_REGISTRY_SCHEMA,
+            "keys": {"w-hmac": {
+                "witness_id": "qa-probe",
+                "alg": self.se.ALG_HMAC,
+                "key_b64": b64.b64encode(hmac_secret).decode(),
+                "grants": [self.se.REDISPATCH_KIND],
+            }},
+        }
+        core = ie.make_not_executed_evidence(
+            self.payload, evidence_id="EV-HMAC-1", producer="qa-probe",
+            method="registry_scan", observed="no artifact produced",
+            checked_at_utc="2030-01-01T10:11:00Z")
+        doc = self.se.sign_evidence(core, "w-hmac", hmac_secret)
+        [d] = ie.recover(self.journal, now_utc="2030-01-01T11:00:00Z",
+                         evidence=[doc], key_registry=registry)
+        self.assertEqual(d["action"], "BLOCK_REDISPATCH")
+        self.assertIn("transitional HMAC", d["reason"])
+        self.assertEqual(d["evidence_verification"]["verdict"], "VERIFIED")
+
+    def test_signed_evidence_from_payload_producer_blocked(self):
+        """Свидетель = продюсер payload: независимость нарушена, REJECTED."""
+        self._unknown_window()
+        # продюсер payload в base_payload — посмотрим его имя
+        producer_name = self.payload["producer"]["name"]
+        # регистрируем ключ с witness_id == продюсеру payload
+        import base64 as b64
+        registry = {
+            "schema": self.se.KEY_REGISTRY_SCHEMA,
+            "keys": {"producer-key": {
+                "witness_id": producer_name,
+                "alg": self.se.ALG_ED25519,
+                "public_key_b64": b64.b64encode(
+                    self.ed.public_key(self.witness_seed)).decode(),
+                "grants": [self.se.REDISPATCH_KIND],
+            }},
+        }
+        # конструктор сам запрещает self-witness (первичный слой защиты);
+        # здесь проверяем криптослой: core построен напрямую, минуя конструктор
+        core = {
+            "evidence_id": "EV-SELF-1",
+            "kind": "not_executed",
+            "target_idempotency_key": ie.idempotency_key(self.payload),
+            "sha256": self.se.probe_digest({
+                "checked_at_utc": "2030-01-01T10:11:00Z",
+                "method": "registry_scan",
+                "observed": "no artifact produced",
+            }),
+            "probe": {
+                "checked_at_utc": "2030-01-01T10:11:00Z",
+                "method": "registry_scan",
+                "observed": "no artifact produced",
+            },
+            "producer": producer_name,
+        }
+        doc = self.se.sign_evidence_ed25519(core, "producer-key", self.witness_seed)
+        [d] = ie.recover(self.journal, now_utc="2030-01-01T11:00:00Z",
+                         evidence=[doc], key_registry=registry)
+        self.assertEqual(d["action"], "BLOCK_REDISPATCH")
+
+
 class CrashWindowIntegrationTest(unittest.TestCase):
     """Real subprocess: DISPATCH_INTENT durable -> hard kill -> recovery is fail-closed."""
 
@@ -557,7 +725,7 @@ class CrashWindowIntegrationTest(unittest.TestCase):
             [d2] = ie.recover(journal, now_utc="2030-01-01T00:05:00Z", evidence=[ev])
             self.assertEqual(d2["action"], "BLOCK_REDISPATCH")
             self.assertEqual(d2["unverified_evidence_id"], "EV-PROBE")
-            self.assertIn("unauthenticated", d2["reason"])
+            self.assertIn("unsigned; a signed-evidence/1 document is required", d2["reason"])
             e2 = ie.make_envelope(payload, attempt=2)
             self.assertEqual(ie.dispatch_durable(journal, e2)["action"], "DEDUP")
 
