@@ -49,9 +49,21 @@
       PRECONDITION ∧ ACTION ⟹ POSTCONDITION, доказательная причинность (связь без
       evidence запрещена), ацикличность причинности/порядка, человек-подпись.
       19 тестов; мост между утверждённым концепт-пакетом (069) и story structure (070).
-- [ ] **v0.8 follow-up — distributed execution**: durable межпроцессные/межхостовые
-      leases, очереди и shared-store locking; реальный multi-worker deployment,
-      независимый visual/aesthetic QA и release adapters.
+- [ ] **v0.9 follow-up — networked execution and external realization**: межпроцессные
+      очереди/leases на общем файловом хранилище уже реализованы в `distributed_v09.py`;
+      остаются сетевой multi-host store/fencing, реальные внешние provider adapters,
+      независимая эстетическая/редакторская QA и release adapters.
+- [ ] **R0 — exact derivation revisions + claim fencing**: интегрирован в PR #291
+      `agent/genesis-r0-intent-spine-v11`; включает content/derivation separation,
+      exact input revision snapshots, generation fencing, targeted descendant
+      invalidation, execution descriptors и exact derivation IDs в release manifests.
+      Scoped integrity checks retain invalidated-ancestor context outside the requested
+      name subset. Distributed suite: 28 methods. Exact HEAD
+      `e45cfd78a11a2716252b94d5b7b96b2ea2593a60`: full CI PASS
+      (push `51737226122`, PR gate `51737232265`); distributed suite 28/28,
+      production video runtime 17/17, including finite/range-checked master
+      measurements. Independent review PENDING;
+      not ACCEPTED.
 - [ ] **Bridges-композит**: категория мостов (12 mixed / 1 content-copy, см.
       KNOWN_ISSUES №2) — отдельный композит bridges+dedup либо пересмотр Budget
       после измерения полезности и стоимости.
@@ -72,3 +84,23 @@
 - [ ] **Разнообразные креативные персоны + альтернативные семейства структур
       (кишотэнку) в GEN-PROD-060** — смягчение гомогенизации вверх по потоку
       (Wan et al. 2026).
+
+
+- [ ] **v0.11 — единый Intent / Artifact / Distributed runtime spine**:
+      integration candidate `agent/genesis-r0-intent-spine-v11` combines durable
+      Intent dispatch, adaptive one-call replanning, measured real-video VERIFY,
+      independent witnesses, exact derivation revisions, claim-generation fencing,
+      and fail-closed distributed replacement recovery. Replacement inherits the
+      failed task's acceptance contract; external seed inputs are checked by name.
+      Cross-version regression and full exact-HEAD CI PASS at
+      `400d39e9af97912027aa91f48445f3b18613bb90`; Intent Envelope journal now
+      validates event schema, immutable attempt identity, lifecycle transitions,
+      retry sequence and cancellation before trusting or appending events.
+      Envelope suite: 37 tests; full workflow run `51748397931` SUCCESS (47 steps),
+      agent PR gate run `51748408802` SUCCESS. Independent review pending;
+      implementation is CI-verified, not ACCEPTED.
+
+- [ ] **Distributed Store Schema v3**: additive `tasks.spawned_by` migration records
+      replacement provenance. v1→v3 and v2→v3 upgrades are append-only and idempotent;
+      regression included in the unified runtime candidate; v1→v3 and v2→v3
+      migration tests pass on exact HEAD `400d39e9af97912027aa91f48445f3b18613bb90`.

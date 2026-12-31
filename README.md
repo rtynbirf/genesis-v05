@@ -18,6 +18,13 @@
 
 # GENESIS v0.5 — Operator Genesis + неподвижная точка
 
+## Фундамент GENESIS
+
+**КТО ДЕЙСТВУЕТ — ТОТ ОТВЕЧАЕТ. КТО СОЗДАЁТ — ТОТ ПРИНИМАЕТ ОТВЕТСТВЕННОСТЬ ЗА СОЗДАННОЕ. ПОЛНОМОЧИЯ ОГРАНИЧЕНЫ КОМПЕТЕНЦИЕЙ, МАНДАТОМ И КРИТЕРИЯМИ.**
+
+Канонический закон: [Ответственность, действие и мандат](docs/FOUNDATION/ACCOUNTABILITY_LAW.md). Он распространяется на все роли, агентов, процессы и производственные контуры GENESIS.
+
+
 <p align="center"><img src="https://cdn.jsdelivr.net/gh/rtynbirf/genesis-v05@main/.github/social-preview.png" alt="genesis-v05" width="100%"></p>
 
 Продолжение линии GENESIS: поверх engine v0.2 (Budget, spawn, load_state) и находок
@@ -111,10 +118,24 @@ python3 -m unittest -v test_distributed_v09           # распределённ
 
 - `DistributedStore` — долговременная очередь плана в SQLite (WAL) на общем хранилище: tasks/artifacts/latest/events; идентификаторы артефактов — по той же формуле, что в `runtime_v06`; журнал событий append-only.
 - Атомарный `claim`: ровно один претендент получает задачу; RUNNING-задачи несут lease с TTL; просроченная аренда (упавший процесс) захватывается другим воркером, счётчик попыток растёт.
-- Exactly-once завершение: принимает задачу только живой владелец аренды; чужие и просроченные завершения отклоняются и записываются в журнал.
+- Fenced publication: принимает результат только живой владелец с точным монотонным `claim_generation`; старые поколения отклоняются. Внешние побочные эффекты требуют собственной идемпотентности/fencing у провайдера — повторное выполнение процесса само по себе не объявляется exactly-once.
 - Отказ ограничен: перепостановка до `max_attempts`, затем FAILED; зависимые задачи, чей производитель не исполнен, никогда не стартуют, а прогон завершается явным статусом.
 - CLI воркера: `python3 distributed_v09.py --store КОРЕНЬ --owner ИМЯ --module МОДУЛЬ` — несколько процессов ОС координируются через один корень хранилища.
 - `build_release_manifest` — fail-closed gate выпуска: пересчитывает SHA-256 записей артефактов, требует все целевые выходы и PASS у QA-вердиктов; без этого RELEASE отклонён с перечнем причин.
+- Content identity остаётся совместимой с v0.6/v0.9; отдельный `derivation_id` фиксирует producer/task, точные родительские пары revision и версионированный execution descriptor.
+- `latest` хранит выбранную пару `(artifact_id, derivation_id)`; claim атомарно закрепляет входные пары и монотонный `claim_generation`. Completion, heartbeat, fail и abandon принимаются только для точного поколения.
+- Worker stdout/stderr и тексты исключений не попадают в журнал; сохраняется только класс исключения. `abandon` не расходует бюджет отказов, а изменение входной revision переводит задачу на новую попытку с новым snapshot.
+- Смена выбранной derivation каскадно инвалидирует только её потомков; не затронутые ветви остаются выбранными. Release Manifest включает точный `derivation_id`.
+- Миграция аддитивна: старые content IDs и manifests читаются; старые lineage явно маркируются `LEGACY_UNDECLARED`, а не выдаются за точную историю. v1→v3 и v2→v3 upgrades append-only и idempotent.
+- `verify_integrity(names=...)` сохраняет полный контекст invalidation ancestry даже за пределами выбранного набора имён; scoped verification не пропускает инвалидированного предка. Регрессия покрывает повреждённый ledger и повторно выбранный stale pointer.
+- Unified spine exact code/test HEAD `e45cfd78a11a2716252b94d5b7b96b2ea2593a60`: full `genesis-v05-watch` PASS (run `51737226122`, 46 шагов; distributed suite 28/28; production video runtime 17/17) и `agent-pr-gate` PASS (run `51737232265`). Независимое review ещё не записано; implementation CI-verified, но не ACCEPTED.
+- Версии контракта R0: Store Schema `GENESIS-DISTRIBUTED-STORE-3`, Run Schema `GENESIS-RUNTIME-RUN-0.9.1`, Release Manifest `GENESIS-RELEASE-MANIFEST-2`; переход v1→v2 записывается отдельным событием журнала.
+
+- **Replacement recovery v0.11 (integration candidate):** окончательно FAILED-задача
+  может быть заменена новым `process_id` с явным `spawned_by` в строке и журнале;
+  старая реализация получает `SUPERSEDED` и больше не claim-ится. Замена обязана
+  покрыть прежние выходы, удовлетворять входы по выбранным revision, сохранять
+  исходные acceptance rules и не повторять старый process_id. Это не blind retry.
 
 `visual_qa_v09.py` — независимый визуальный Witness поверх структурного QA v0.7. ffprobe доказывает корректность контейнера, но не живость картинки, поэтому пиксельный слой отдельно перечитывает итоговые байты артефакта:
 
@@ -179,6 +200,8 @@ test_creative_discovery_v10` (19 тестов).
 ## Production Runtime v0.8 — реальный движок и проверка master
 
 `real_video_runtime_v08.py` подключает существующий `real_video_engine.py` к Runtime как отдельные workers: ART/ASSEMBLE/VERIFY, независимая QA именно итогового master и упаковка только после PASS. Отчёт VERIFY привязан к точным байтам master через SHA-256 и размер; независимая QA повторно проверяет master через ffprobe. Пакетный этап не может заменить или изменить проверенный master.
+
+Fail-closed evidence validation accepts only finite numeric measurements: duration and target duration must be positive, blank-frame percentage must be within 0..100, and integrated loudness must be finite. Boolean/string values, NaN, infinity and out-of-range values reject the master before publication.
 
 `build_real_video_manifest()` формирует один DAG `Intent → render → independent QA → package` на базе существующего `genesis_pipeline_v07.py`; второй Runtime и второй Run Manifest не создаются. Отсутствие `approved_screenplay` или `production_authorization` оставляет долговечный `BLOCKED` Run Manifest и не запускает рендер.
 
