@@ -480,3 +480,9 @@ PR #291 remains OPEN / unmerged pending independent review. This is CI verificat
 - Гейт `.github/workflows/wp-claim.yml`: на PR, трогающих реестр или механизм, — fail-closed валидация всех claims + 10 регрессий (захват, отказ чужому, истечение lease, освобождение, malformed/backwards-lease — всё зелёное).
 - Совместимость с capability-аудитом проверена: реестр с injected claim проходит `capability_completion_v01.py --require-live-run-verification` (PASS, exit 0).
 - Сопутствующая интеграция governance: реестр допущений флота — [docs/ASSUMPTION_REGISTER_V01.md в khozyain (PR #19)](https://github.com/rtynbirf/khozyain/pull/19): пять ASSUMED-записей с автоматическими правилами понижения вердикта (GRADE-стиль), калибровочным полем A/B-дивергенции и Lindy-пометками.
+
+## R0 · перенос PR на каноническое имя ветки · 2026-12-31
+
+- PR #291 закрыт и перенесён в #347: то же дерево `db81d205`, новое имя ветки `feat/genesis-r0-intent-spine`.
+- Причина: `agent/genesis-r0-intent-spine-v11` нарушал канон `agent/<роль>/<изделие>/<G0-7>` (#57/#330) — fail-closed гейт блокировал корректно; инженерный runtime-PR не является работой по воротам изделия и префикса `agent/` носить не должен.
+- Все четыре блокера вердикта polimat-hub #118 по данному PR закрыты (расхождение с main, защищённые пути, media-overlap, идентичность свидетеля — Ed25519 в recovery). Оставшееся: независимое ревью архитектурного диффа (закон критерия, ст. 6).
