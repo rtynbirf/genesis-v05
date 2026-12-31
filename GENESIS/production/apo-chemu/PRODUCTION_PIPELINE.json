@@ -1,6 +1,6 @@
 {
   "schema": "genesis-production-pipeline",
-  "version": "2.0",
+  "version": "2.1",
   "updated": "2026-12-31",
   "channel": "А ПОЧЕМУ?",
   "tz": "PRODUCTION_TZ_ADDENDUM_v1_1.md",
@@ -419,9 +419,9 @@
     "meaning": "gate coverage only; not percentage of completed video or release readiness",
     "project_status": "PAUSED"
   },
-  "project_status": "ACTIVE_BY_CRITERION",
+  "project_status": "PAUSED",
   "operational_freeze": {
-    "status": "LIFTED_BY_CRITERION",
+    "status": "ACTIVE",
     "scope": "Весь проект «А ПОЧЕМУ?» — все эпизоды, сценарная, научная, визуальная, аудио-, анимационная, монтажная, релизная и исследовательская производственная работа.",
     "effective_date": "2026-12-20",
     "authority": "Прямое распоряжение пользователя в этой сессии.",
@@ -452,7 +452,10 @@
       ],
       "supersession": "РШ-027 resume_condition («явная запись утверждения пользователя») исполняется через закон критерия ст.3; РШ-029 п.7 превзойдён законом (2026-12-31) и словом владельца в живой сессии",
       "scope": "Снята общая приостановка проекта. Дисциплина ворот G0-G7 и их sign-off-правила НЕ снимаются; разрешение на выпуск эпизодов следует штатному пути ворот.",
-      "note": "Прежние поля operational_freeze (reason, authority, effective_date, scope, prohibited, allowed, resume_condition) — историческая запись паузы 2026-12-20..2026-12-31, не переписывается."
+      "note": "Прежние поля operational_freeze (reason, authority, effective_date, scope, prohibited, allowed, resume_condition) — историческая запись паузы 2026-12-20..2026-12-31, не переписывается.",
+      "superseded": true,
+      "superseded_date": "2026-12-31",
+      "superseded_by": "РШ-032: прямое слово владельца в живой сессии 2026-12-31 — «РАБОТА НАД „А ПОЧЕМУ?“ ЗАМОРОЖЕНА, НЕТ СЦЕНАРИЯ». Закон критерия фиксирует: слово владельца, если прямо сказано, новее и сильнее закона. РШ-031 отменён."
     }
   }
 }
