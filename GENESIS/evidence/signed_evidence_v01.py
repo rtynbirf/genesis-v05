@@ -28,16 +28,18 @@
    ключа — ``REJECTED``. Недоступный реестр или нераспознанный формат —
    ``UNKNOWN`` (проверить нельзя, доверять нельзя).
 
-ПЕРЕХОДНЫЙ МЕХАНИЗМ ДО Ed25519. Идеальный алгоритм — Ed25519 (как в
-witness-protocol/authority_crypto.py), но он требует зависимость
-``cryptography``, а дом-закон genesis-v05 — stdlib-only. Чистая stdlib-
-реализация Ed25519 запрещена объёмом. Поэтому подпись здесь — HMAC-SHA256
-(stdlib ``hmac`` + ``hashlib``) с ключом свидетеля из реестра полномочий.
-Это закрывает дыру самозванства (подделать подпись без ключа нельзя),
-но симметричный ключ означает, что верификатор держит тот же секрет,
-что и свидетель: реестр должен жить в доверенном окружении оператора.
-При появлении Ed25519 в допустимых зависимостях — заменить алгоритм,
-сохранив канонизацию и вердикты.
+АЛГОРИТМЫ ПОДПИСИ. Основной — **Ed25519** (``ed25519_pure.py``: чистая
+stdlib-реализация RFC 8032, проверенная официальными тест-векторами
+RFC 8032 §7.1 и перекрёстной интероперабельностью с libnacl): свидетель
+подписывает приватным ключом, верификатору достаточно публичного —
+симметричного секрета у верификатора НЕТ, независимость свидетеля
+криптографически реальна (закон критерия 2026-12-31, статья 6).
+HMAC-SHA256 сохранён как переходный: старые записи читаются, но их
+вердикты помечаются ``transitional: true``; новые свидетельства следует
+подписывать Ed25519. Реестр ключей различает алгоритмы: запись HMAC
+держит симметричный ``key_b64`` (только для переходного окружения),
+запись Ed25519 — только ``public_key_b64`` (приватный сид верификатору
+не нужен и не передаётся).
 
 Модуль standalone: не импортирует production-код и не меняет его —
 drop-in для будущей интеграции с intent_envelope (PR #291), чей
@@ -64,9 +66,14 @@ from typing import Any, Mapping, Optional
 SIGNED_EVIDENCE_SCHEMA = "signed-evidence/1"
 KEY_REGISTRY_SCHEMA = "genesis-witness-keys/1"
 
-#: Единственный (переходный) алгоритм подписи. Честная пометка — до Ed25519.
+#: Основной алгоритм — асимметричный Ed25519 (verifier без секрета).
+ALG_ED25519 = "Ed25519"
+#: Переходный алгоритм легаси-записей (симметричный; verifier держит секрет).
 SIGNATURE_ALG = "HMAC-SHA256"
-TRANSITIONAL_NOTE = "переходный механизм до Ed25519 (stdlib-only дом-закон)"
+ALG_HMAC = SIGNATURE_ALG
+SUPPORTED_ALGS = frozenset({ALG_ED25519, ALG_HMAC})
+TRANSITIONAL_NOTE = "HMAC-SHA256 — переходный: симметричный секрет у верификатора"
+ED25519_NOTE = "Ed25519 (RFC 8032, pure stdlib): верификатору достаточно публичного ключа"
 
 #: Минимальная длина ключа свидетеля (байты, до base64) — 256 бит.
 MIN_KEY_BYTES = 32
@@ -132,8 +139,11 @@ def validate_key_registry(registry: Any) -> dict:
     """Строгая проверка структуры реестра. Возвращает нормализованную копию.
 
     Реестр: {"schema": "genesis-witness-keys/1", "keys": {key_id: {
-        "witness_id": str, "alg": "HMAC-SHA256", "key_b64": str,
-        "grants": [str, ...]}}}. Любое отклонение — KeyRegistryError.
+        "witness_id": str, "alg": "Ed25519", "public_key_b64": str,
+        "grants": [str, ...]}}}. Для переходного HMAC-окружения поле
+    ``public_key_b64`` заменяется на ``key_b64`` (симметричный секрет,
+    минимум 32 байта). Ed25519-ключ — ровно 32 байта. Любое отклонение —
+    KeyRegistryError.
     """
     if not isinstance(registry, Mapping):
         raise KeyRegistryError("реестр ключей: объект JSON required")
@@ -150,32 +160,59 @@ def validate_key_registry(registry: Any) -> dict:
             raise KeyRegistryError("реестр ключей: ключ id должен быть строкой")
         if not isinstance(entry, Mapping):
             raise KeyRegistryError(f"реестр ключей: {key_id} — объект required")
-        if set(entry) != {"witness_id", "alg", "key_b64", "grants"}:
+        alg = entry.get("alg")
+        if alg == ALG_ED25519:
+            want = {"witness_id", "alg", "public_key_b64", "grants"}
+        elif alg == ALG_HMAC:
+            want = {"witness_id", "alg", "key_b64", "grants"}
+        else:
+            raise KeyRegistryError(
+                f"реестр ключей: {key_id}.alg — только {ALG_ED25519} или "
+                f"{ALG_HMAC} (переходный)"
+            )
+        if set(entry) != want:
             raise KeyRegistryError(f"реестр ключей: {key_id} — неизвестные поля")
         witness_id = entry["witness_id"]
         if not isinstance(witness_id, str) or not witness_id:
             raise KeyRegistryError(f"реестр ключей: {key_id}.witness_id required")
-        if entry["alg"] != SIGNATURE_ALG:
-            raise KeyRegistryError(
-                f"реестр ключей: {key_id}.alg — только {SIGNATURE_ALG} "
-                f"({TRANSITIONAL_NOTE})"
-            )
-        raw = _decode_b64(entry["key_b64"], f"реестр ключей: {key_id}.key_b64")
-        if len(raw) < MIN_KEY_BYTES:
-            raise KeyRegistryError(
-                f"реестр ключей: {key_id}.key_b64 — минимум {MIN_KEY_BYTES} байт"
-            )
+        if alg == ALG_ED25519:
+            raw = _decode_b64(entry["public_key_b64"],
+                              f"реестр ключей: {key_id}.public_key_b64")
+            if len(raw) != MIN_KEY_BYTES:
+                raise KeyRegistryError(
+                    f"реестр ключей: {key_id}.public_key_b64 — ровно "
+                    f"{MIN_KEY_BYTES} байта Ed25519"
+                )
+        else:
+            raw = _decode_b64(entry["key_b64"], f"реестр ключей: {key_id}.key_b64")
+            if len(raw) < MIN_KEY_BYTES:
+                raise KeyRegistryError(
+                    f"реестр ключей: {key_id}.key_b64 — минимум {MIN_KEY_BYTES} байт"
+                )
         grants = entry["grants"]
         if (not isinstance(grants, list) or not grants
                 or any(not isinstance(g, str) or not g for g in grants)):
             raise KeyRegistryError(f"реестр ключей: {key_id}.grants — список видов")
-        normalized[key_id] = {
-            "witness_id": witness_id,
-            "alg": entry["alg"],
-            "key_b64": entry["key_b64"],
-            "grants": sorted(grants),
-        }
+        normalized[key_id] = dict(entry, grants=sorted(grants))
     return {"schema": KEY_REGISTRY_SCHEMA, "keys": normalized}
+
+
+def registry_independence(registry: Any) -> dict:
+    """Диагностика независимости реестра (закон критерия, статья 6).
+
+    Ed25519-ключи независимы (у верификатора только публичный ключ);
+    HMAC-ключи — переходные (верификатор держит секрет свидетеля).
+    Возвращает {independent: bool, independent_keys, transitional_keys}.
+    """
+    try:
+        normalized = validate_key_registry(registry)["keys"]
+    except KeyRegistryError:
+        return {"independent": False, "independent_keys": [],
+                "transitional_keys": [], "valid": False}
+    ind = sorted(k for k, e in normalized.items() if e["alg"] == ALG_ED25519)
+    tra = sorted(k for k, e in normalized.items() if e["alg"] == ALG_HMAC)
+    return {"independent": bool(ind) and not tra,
+            "independent_keys": ind, "transitional_keys": tra, "valid": True}
 
 
 def load_key_registry(path: str | Path) -> dict:
@@ -203,6 +240,36 @@ def _decode_b64(value: Any, label: str) -> bytes:
 # ---------------------------------------------------------------------------
 # Подпись свидетеля (сторона продуцента свидетельства; для инструментария)
 # ---------------------------------------------------------------------------
+
+def sign_evidence_ed25519(evidence: Mapping[str, Any], key_id: str,
+                          seed: bytes) -> dict:
+    """Подписать ядро свидетельства Ed25519 (основной алгоритм).
+
+    ``seed`` — 32 байта приватного сида свидетеля; верификатору нужен
+    только публичный ключ (см. реестр). Возвращает полный документ
+    signed-evidence/1 с ``signature.alg = "Ed25519"`` (64 байта).
+    """
+    import ed25519_pure  # локальный модуль каталога; stdlib-only
+
+    if not isinstance(key_id, str) or not key_id:
+        raise ValueError("key_id: непустая строка required")
+    if not isinstance(seed, (bytes, bytearray)) or len(seed) != MIN_KEY_BYTES:
+        raise ValueError(f"seed: ровно {MIN_KEY_BYTES} байта required")
+    if not isinstance(evidence, Mapping):
+        raise ValueError("evidence: объект required")
+    _validate_core_evidence(evidence)
+    body = {"schema": SIGNED_EVIDENCE_SCHEMA, "evidence": dict(evidence)}
+    sig = ed25519_pure.sign(canonical_json(body), bytes(seed))
+    return {
+        "schema": SIGNED_EVIDENCE_SCHEMA,
+        "evidence": dict(evidence),
+        "signature": {
+            "alg": ALG_ED25519,
+            "key_id": key_id,
+            "value": base64.b64encode(sig).decode("ascii"),
+        },
+    }
+
 
 def sign_evidence(evidence: Mapping[str, Any], key_id: str, secret_key: bytes) -> dict:
     """Подписать ядро свидетельства ключом свидетеля из реестра полномочий.
@@ -282,13 +349,14 @@ def _validate_core_evidence(
 # Верификация (сторона recovery-пути) — единая точка решения
 # ---------------------------------------------------------------------------
 
-def _result(verdict: str, reason: str, **extra: Any) -> dict:
+def _result(verdict: str, reason: str, *, alg: str = ALG_HMAC,
+            transitional: bool = True, **extra: Any) -> dict:
     res = {
         "verdict": verdict,
         "authorizes_redispatch": verdict == VERDICT_VERIFIED,
         "reason": reason,
-        "alg": SIGNATURE_ALG,
-        "transitional": True,  # HMAC-SHA256 — переходный механизм до Ed25519
+        "alg": alg,
+        "transitional": transitional,  # True только для переходного HMAC
         "witness_id": None,
         "key_id": None,
         "digest": None,
@@ -360,37 +428,52 @@ def _verify_signed(
     if not isinstance(signature, Mapping) or set(signature) != {"alg", "key_id", "value"}:
         return _result(VERDICT_REJECTED, "signature: недопустимая структура")
 
-    if signature["alg"] != SIGNATURE_ALG:
-        return _result(VERDICT_REJECTED, f"signature.alg: только {SIGNATURE_ALG}")
+    alg = signature["alg"]
+    if alg not in SUPPORTED_ALGS:
+        return _result(VERDICT_REJECTED,
+                       f"signature.alg: только {ALG_ED25519} или {ALG_HMAC}")
+    transitional = alg == ALG_HMAC
 
     key_id = signature["key_id"]
     if not isinstance(key_id, str) or not key_id:
-        return _result(VERDICT_REJECTED, "signature.key_id: непустая строка required")
+        return _result(VERDICT_REJECTED, "signature.key_id: непустая строка required",
+                       alg=alg, transitional=transitional)
 
     try:
-        mac = _decode_b64(signature["value"], "signature.value")
+        raw_sig = _decode_b64(signature["value"], "signature.value")
     except KeyRegistryError as exc:
-        return _result(VERDICT_REJECTED, str(exc))
-    if len(mac) != 32:  # HMAC-SHA256 — ровно 32 байта
-        return _result(VERDICT_REJECTED, "signature.value: не 32 байта HMAC-SHA256")
+        return _result(VERDICT_REJECTED, str(exc), alg=alg, transitional=transitional)
+    if alg == ALG_ED25519 and len(raw_sig) != 64:
+        return _result(VERDICT_REJECTED, "signature.value: не 64 байта Ed25519",
+                       alg=alg, transitional=False)
+    if alg == ALG_HMAC and len(raw_sig) != 32:
+        return _result(VERDICT_REJECTED, "signature.value: не 32 байта HMAC-SHA256",
+                       alg=alg)
 
     # Реестр нужен только для проверки подписи; его отсутствие — честный
     # UNKNOWN (fail-closed), но структурные reject-ы выше уже отработали.
     if key_registry is None:
         return _result(VERDICT_UNKNOWN,
                        "реестр ключей полномочий не передан — проверить подпись нельзя",
-                       key_id=key_id)
+                       key_id=key_id, alg=alg, transitional=transitional)
     try:
         registry = validate_key_registry(key_registry)
     except KeyRegistryError as exc:
-        return _result(VERDICT_UNKNOWN, str(exc), key_id=key_id)
+        return _result(VERDICT_UNKNOWN, str(exc), key_id=key_id,
+                       alg=alg, transitional=transitional)
 
     entry = registry["keys"].get(key_id)
     if entry is None:
         return _result(VERDICT_REJECTED, f"чужой ключ: {key_id} отсутствует в реестре",
-                       key_id=key_id)
+                       key_id=key_id, alg=alg, transitional=transitional)
+    if entry["alg"] != alg:
+        return _result(
+            VERDICT_REJECTED,
+            f"ключ {key_id} зарегистрирован под alg {entry['alg']}, "
+            f"свидетельство подписано {alg}",
+            key_id=key_id, alg=alg, transitional=transitional)
 
-    # Структурная проверка ядра ДО сравнения MAC — битый payload не авторизуем.
+    # Структурная проверка ядра ДО криптопроверки — битый payload не авторизуем.
     try:
         _validate_core_evidence(evidence, target_key, payload_producer)
     except ValueError as exc:
@@ -398,21 +481,29 @@ def _verify_signed(
             digest = evidence_digest(evidence)
         except TypeError:
             digest = None
-        return _result(VERDICT_REJECTED, str(exc), key_id=key_id, digest=digest)
+        return _result(VERDICT_REJECTED, str(exc), key_id=key_id,
+                       alg=alg, transitional=transitional, digest=digest)
 
     try:
         digest = evidence_digest(evidence)
         body = {"schema": SIGNED_EVIDENCE_SCHEMA, "evidence": dict(evidence)}
-        expected = hmac.new(_decode_b64(entry["key_b64"], "реестр ключей"),
-                            canonical_json(body), hashlib.sha256).digest()
+        if alg == ALG_ED25519:
+            import ed25519_pure  # локальный модуль каталога; stdlib-only
+            public = _decode_b64(entry["public_key_b64"], "реестр ключей")
+            signature_ok = ed25519_pure.verify(raw_sig, canonical_json(body), public)
+        else:
+            expected = hmac.new(_decode_b64(entry["key_b64"], "реестр ключей"),
+                                canonical_json(body), hashlib.sha256).digest()
+            signature_ok = hmac.compare_digest(expected, raw_sig)
     except TypeError:
         # Неканонизируемый payload проверить нельзя — честный UNKNOWN.
         return _result(VERDICT_UNKNOWN, "payload не канонизируется",
-                       key_id=key_id)
-    if not hmac.compare_digest(expected, mac):
+                       key_id=key_id, alg=alg, transitional=transitional)
+    if not signature_ok:
         return _result(VERDICT_REJECTED,
                        "подпись не сходится: payload подменён или ключ не тот",
-                       key_id=key_id, digest=digest)
+                       key_id=key_id, alg=alg, transitional=transitional,
+                       digest=digest)
 
     # Доверенная идентичность — из реестра; метка продюсера обязана совпадать
     # с ней, иначе свидетель подписан ключом A от имени свидетеля B.
@@ -421,20 +512,20 @@ def _verify_signed(
             VERDICT_REJECTED,
             f"метка продюсера {evidence['producer']!r} не совпадает "
             f"с доверенной идентичностью ключа {entry['witness_id']!r}",
-            key_id=key_id, digest=digest)
+            key_id=key_id, alg=alg, transitional=transitional, digest=digest)
 
     if REDISPATCH_KIND not in entry["grants"]:
         return _result(VERDICT_REJECTED,
                        f"ключ {key_id} не имеет полномочия '{REDISPATCH_KIND}'",
                        key_id=key_id, witness_id=entry["witness_id"],
-                       digest=digest)
+                       alg=alg, transitional=transitional, digest=digest)
 
     return _result(
         VERDICT_VERIFIED,
-        f"подпись {SIGNATURE_ALG} валидна; свидетель {entry['witness_id']} "
-        f"независим и уполномочен ({TRANSITIONAL_NOTE})",
+        f"подпись {alg} валидна; свидетель {entry['witness_id']} "
+        f"независим и уполномочен ({ED25519_NOTE if alg == ALG_ED25519 else TRANSITIONAL_NOTE})",
         key_id=key_id, witness_id=entry["witness_id"],
-        digest=digest,
+        alg=alg, transitional=transitional, digest=digest,
     )
 
 
@@ -491,11 +582,13 @@ def authorize_redispatch(
 
 __all__ = [
     "SIGNED_EVIDENCE_SCHEMA", "KEY_REGISTRY_SCHEMA", "SIGNATURE_ALG",
-    "TRANSITIONAL_NOTE", "MIN_KEY_BYTES", "VERDICTS",
+    "ALG_ED25519", "ALG_HMAC", "SUPPORTED_ALGS",
+    "TRANSITIONAL_NOTE", "ED25519_NOTE", "MIN_KEY_BYTES", "VERDICTS",
     "VERDICT_VERIFIED", "VERDICT_REJECTED", "VERDICT_UNSIGNED",
     "VERDICT_PARTIAL", "VERDICT_UNKNOWN", "REDISPATCH_KIND",
     "KeyRegistryError",
     "canonical_json", "evidence_digest", "probe_digest",
-    "validate_key_registry", "load_key_registry", "sign_evidence",
+    "validate_key_registry", "load_key_registry", "registry_independence",
+    "sign_evidence", "sign_evidence_ed25519",
     "verify_evidence", "authorize_redispatch",
 ]

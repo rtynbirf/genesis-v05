@@ -47,6 +47,8 @@ jobs:
         run: python3 -m unittest -v test_intent_runtime_v08
       - name: Тесты распределённого исполнения и визуального Witness v0.9
         run: python3 -m unittest -v test_distributed_v09
+      - name: Signed Evidence + Ed25519 (независимость свидетеля, закон критерия ст.6)
+        run: python3 -m unittest discover -s GENESIS/evidence -p 'test_*.py' -v
       - name: Creative Discovery v0.10 — порождение и отбор художественных гипотез
         run: python3 -m unittest -v test_creative_discovery_v10
       - name: Неподвижная точка x* = T(x*)
