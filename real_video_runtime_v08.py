@@ -102,7 +102,10 @@ class RealVideoEngineWorker:
         """Return a finite numeric measurement; bools, strings, NaN and infinity are not evidence."""
         if isinstance(value, bool) or not isinstance(value, (int, float)):
             return None
-        measured = float(value)
+        try:
+            measured = float(value)
+        except (OverflowError, ValueError):
+            return None
         return measured if math.isfinite(measured) else None
 
     @staticmethod
