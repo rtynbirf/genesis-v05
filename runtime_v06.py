@@ -165,6 +165,12 @@ class ArtifactRegistry:
             ids[name] = record["artifact_id"]
         return values, ids
 
+    def inputs_are_current(self, artifact_ids: dict[str, str]) -> bool:
+        """Return whether every captured input is still the latest named version."""
+        with self._lock:
+            return all(self.latest.get(name) == artifact_id
+                       for name, artifact_id in artifact_ids.items())
+
     def cache_get(self, fingerprint: str) -> dict[str, str] | None:
         with self._lock:
             outputs = self.task_cache.get(fingerprint)
@@ -401,6 +407,11 @@ class ExecutionEngine:
                         f"output contract mismatch: expected={sorted(expected)}, actual={sorted(actual)}"
                     )
                 self._verify_output_contract(result, acceptance_criteria)
+                # A worker may run while another task/run publishes a newer input.
+                # Fence the result before publication so stale work cannot overwrite
+                # the latest output based on an obsolete snapshot.
+                if not self.artifacts.inputs_are_current(input_ids):
+                    raise RuntimeError("stale task result: one or more input artifacts changed during execution")
                 output_ids = self.artifacts.publish_many(
                     result, producer=process.process_id,
                     task_id=task_id, parent_artifacts=input_ids,
