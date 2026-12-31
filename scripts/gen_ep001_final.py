@@ -23,6 +23,7 @@
     python3 scripts/gen_ep001_final.py --qc                  # контрольные артефакты
 """
 import argparse
+import hashlib
 import json
 import math
 import os
@@ -1101,6 +1102,48 @@ def run_mux():
         srt2.unlink(missing_ok=True)
         print("[mux] производная (%s 9:16): %s (%.1f MB)" % (name, d2, d2.stat().st_size / 1e6))
 
+def build_loudness_report(raw_loudnorm_output: str, final_wav: Path) -> dict:
+    """QC-отчёт громкости ФАКТИЧЕСКОГО финального мастера (после гейна/лимитера).
+
+    raw_loudnorm_output — stderr ffmpeg loudnorm print_format=json, снятый
+    с точного финального WAV. Поля input_* этого анализа — ИЗМЕРЕНИЕ самого
+    WAV (пост-лимитерное значение микса); поля output_* — прогноз нормализации
+    loudnorm, а НЕ измерение мастера (issue #62: финальным значением микса
+    считается только пост-лимитерный замер, привязанный к SHA файла).
+    final_wav — путь финального WAV: SHA-256 и формат читаются из файла.
+    Хвост stderr после JSON (служебные строки ffmpeg) отбрасываются.
+    """
+    start = raw_loudnorm_output.rindex("{")
+    end = raw_loudnorm_output.rindex("}")
+    measured = json.loads(raw_loudnorm_output[start:end + 1])
+    final_wav = Path(final_wav).resolve()
+    with wave.open(str(final_wav), "rb") as wf:
+        audio_format = {"sample_rate_hz": wf.getframerate(), "channels": wf.getnchannels(),
+                        "sample_width_bytes": wf.getsampwidth(), "frames": wf.getnframes(),
+                        "duration_seconds": wf.getnframes() / wf.getframerate()}
+    digest = hashlib.sha256(Path(final_wav).read_bytes()).hexdigest()
+    return {
+        "schema_version": "2.0",
+        "measurement_stage": "actual_final_post_limiter_wav",
+        "measured_file": str(Path(final_wav).relative_to(REPO)),
+        "measured_file_sha256": digest,
+        "audio_format": audio_format,
+        "targets": {"integrated_lufs": -16.0, "true_peak_dbtp_max": -1.5, "lra_lu": 11.0},
+        "final_output_measurement": {
+            "integrated_lufs": float(measured["input_i"]),
+            "true_peak_dbtp": float(measured["input_tp"]),
+            "lra_lu": float(measured["input_lra"]),
+            "threshold_lufs": float(measured["input_thresh"]),
+            "source": "loudnorm input_* measured from the exact final post-limiter WAV"
+        },
+        "loudnorm_recommendation_not_measurement": {
+            "output_i": measured.get("output_i"), "output_tp": measured.get("output_tp"),
+            "output_lra": measured.get("output_lra"), "target_offset": measured.get("target_offset")
+        },
+        "raw_ffmpeg_loudnorm_json": measured
+    }
+
+
 def run_qc():
     qc = REL / "qc"
     qc.mkdir(exist_ok=True)
@@ -1146,12 +1189,14 @@ def run_qc():
                     font=ImageFont.truetype(FONT_B, 20), fill=(255, 255, 120))
         sheet.save(qc / f"contact_sheet_{sheet_i + 1}.jpg", quality=85)
         print("[qc] контактный лист", sheet_i + 1, sheet.size)
-    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(REL / "ep001_final_mix_v1.wav"),
+    final_wav = REL / "ep001_final_mix_v1.wav"
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(final_wav),
                         "-af", "loudnorm=I=-16:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"],
-                       capture_output=True, text=True)
-    js = r.stderr[r.stderr.rindex("{"):].strip()
-    (qc / "loudness_report.json").write_text(js)
-    print("[qc] loudness:", js.replace("\n", " ")[:200])
+                       capture_output=True, text=True, check=True)
+    report = build_loudness_report(r.stderr, final_wav)
+    (qc / "loudness_report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
+    print("[qc] post-limiter loudness:", report["final_output_measurement"],
+          "SHA256:", report["measured_file_sha256"])
     wv = load_wav(REL / "ep001_final_mix_v1.wav")
     win = SR * 2
     silent = []
