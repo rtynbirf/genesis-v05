@@ -16,7 +16,7 @@ import unittest
 from pathlib import Path
 
 from distributed_v09 import EXECUTION_DESCRIPTOR_SCHEMA, RUN_SCHEMA, DistributedStore, DistributedWorker
-from engine_v0_2 import digest
+from engine_v0_2 import canonical, digest
 from operator_space_v06 import GoalSpec
 from planner_v06 import DAGPlanner, ProcessCatalog, ProcessSpec
 from runtime_v06 import WorkerRegistry
@@ -981,6 +981,183 @@ class VisualQAAndMediaPipelineTests(unittest.TestCase):
             self.assertEqual(manifest["qa"], {"visual_qa": "PASS"})
             journal = store.journal()
             self.assertIn("RELEASE_DECISION", {e["event"] for e in journal})
+
+
+class R0DerivationLineageVerificationTests(unittest.TestCase):
+    """Independent verification of the R0 acceptance criteria (#278, #276).
+
+    Each method walks one issue's scenario end-to-end through the public
+    store API, exactly as the issue bodies describe it, so every acceptance
+    criterion maps to a named, greppable green test case:
+
+    - #276: content-addressed collisions must keep both derivation lineages
+      while the legacy artifact_id formula stays byte-identical.
+    - #278: downstream invalidation must be derivation-aware — a stale claim
+      is fenced at completion, and only descendants of the changed derivation
+      are invalidated.
+    """
+
+    def test_issue_276_content_collision_preserves_both_derivation_lineages(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            store = DistributedStore(tmp)
+            store.seed_artifacts({"root_a": {"v": 1}, "root_b": {"v": 2}})
+            roots = store.latest_revisions()
+            value = {"frames": [1, 2, 3]}
+
+            # Acceptance 1: same name + same bytes + same derivation is idempotent.
+            first = publish_revision(
+                store, "out", value, producer="renderer", task_id="t1",
+                parent_revisions={"root_a": roots["root_a"]},
+            )
+            repeated = publish_revision(
+                store, "out", value, producer="renderer", task_id="t1",
+                parent_revisions={"root_a": roots["root_a"]},
+            )
+            self.assertEqual(first, repeated)
+            self.assertEqual(len(store.get_derivations("out")), 1)
+
+            # Acceptance 2: identical bytes from a different producer/task and
+            # parent revision keep the same content ID but a second derivation.
+            second = publish_revision(
+                store, "out", value, producer="renderer", task_id="t2",
+                parent_revisions={"root_b": roots["root_b"]},
+            )
+            self.assertEqual(first["artifact_id"], second["artifact_id"])
+            self.assertNotEqual(first["derivation_id"], second["derivation_id"])
+            witnesses = store.get_derivations("out", first["artifact_id"])
+            self.assertEqual(len(witnesses), 2)
+            self.assertFalse(any(w["invalidated"] for w in witnesses))
+            # Both lineages survive a store reopen (append-only evidence).
+            self.assertEqual(
+                len(DistributedStore(tmp).get_derivations("out", first["artifact_id"])),
+                2,
+            )
+            self.assertEqual(store.verify_integrity(), [])
+
+            # The legacy content identity formula is preserved exactly.
+            frozen = json.loads(canonical(value))
+            self.assertEqual(
+                first["artifact_id"],
+                digest({"name": "out", "content_sha256": digest(frozen)}),
+            )
+
+            # Acceptance 3: different bytes always produce different digests.
+            third = publish_revision(
+                store, "out", {"frames": [1, 2, 3, 4]}, producer="renderer",
+                task_id="t3", parent_revisions={"root_a": roots["root_a"]},
+            )
+            self.assertNotEqual(first["artifact_id"], third["artifact_id"])
+
+            # Acceptance 6: tampering in content records is detected (the
+            # derivation-record case is covered by
+            # test_derivation_record_tampering_is_detected).
+            with sqlite3.connect(str(store.db_path)) as db:
+                db.execute(
+                    "UPDATE artifacts SET value='{\"frames\": [9]}' WHERE name='out'"
+                )
+                db.commit()
+            self.assertTrue(store.verify_integrity())
+
+    def test_issue_278_invalidation_is_derivation_aware_and_targeted(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            store = DistributedStore(tmp)
+            store.seed_artifacts({"root_a": {"v": "a"}, "root_b": {"v": "b"}})
+            roots = store.latest_revisions()
+
+            # A source with two byte-identical derivations from different
+            # parents; the selected revision at claim time is the first.
+            first = publish_revision(
+                store, "source", {"payload": "identical"},
+                producer="source-builder", task_id="s-a",
+                parent_revisions={"root_a": roots["root_a"]},
+            )
+            store.enqueue_plan(plan_for(
+                [ProcessSpec("consume", ("source",), ("result",), "fixture.a")],
+                ("result",), "derivation-aware", initial_artifacts=("source",),
+            ))
+            claim = store.claim("worker", ttl_seconds=30)
+            self.assertEqual(claim["input_revisions"]["source"], first)
+
+            # Acceptance 3: publish D2 with the same bytes under the same
+            # name; the content ID cannot change but the derivation does.
+            second = publish_revision(
+                store, "source", {"payload": "identical"},
+                producer="source-builder", task_id="s-b",
+                parent_revisions={"root_b": roots["root_b"]},
+            )
+            self.assertEqual(first["artifact_id"], second["artifact_id"])
+            self.assertNotEqual(first["derivation_id"], second["derivation_id"])
+
+            # Strict mode by default: the stale completion is rejected and
+            # the task is requeued for the new revision pair.
+            self.assertFalse(
+                complete_claim(store, claim, "worker", {"result": {"ok": True}})
+            )
+            self.assertEqual(len(events_of(store, "TASK_REQUEUED_STALE_INPUTS")), 1)
+            self.assertEqual(store.run_state()["queued"], 1)
+            next_claim = store.claim("worker-2", ttl_seconds=30)
+            self.assertEqual(next_claim["input_revisions"]["source"], second)
+            self.assertTrue(
+                complete_claim(store, next_claim, "worker-2", {"result": {"ok": True}})
+            )
+
+            # Acceptance 5: repeating the exact same execution (same producer,
+            # task, parent revision pair and descriptor) is idempotent, and
+            # acceptance 6: the content-identical but derivation-distinct
+            # output keeps both lineage witnesses.
+            republished = publish_revision(
+                store, "result", {"ok": True}, producer="consume",
+                task_id="consume", parent_revisions={"source": second},
+            )
+            self.assertNotEqual(
+                republished["derivation_id"],
+                store.get_derivations(
+                    "result", republished["artifact_id"]
+                )[0]["derivation_id"],
+            )
+            again = publish_revision(
+                store, "result", {"ok": True}, producer="consume",
+                task_id="consume", parent_revisions={"source": second},
+            )
+            self.assertEqual(republished, again)
+            self.assertEqual(
+                len(store.get_derivations("result", republished["artifact_id"])), 2
+            )
+
+            # Acceptance 4: a change to one upstream derivation invalidates
+            # only descendants whose dependency edge references it; an
+            # unrelated branch keeps its selected revision and DONE task.
+            unrelated = publish_revision(
+                store, "unrelated", {"v": "u"}, producer="unrelated-builder",
+                task_id="u-task", parent_revisions={"root_b": roots["root_b"]},
+            )
+            publish_revision(
+                store, "source", {"payload": "identical"},
+                producer="source-builder-v2", task_id="s-c",
+                parent_revisions={"root_b": roots["root_b"]},
+            )
+            selected = store.latest_revisions()
+            self.assertNotIn("result", selected)  # descendant unselected
+            self.assertEqual(selected["unrelated"], unrelated)
+            with sqlite3.connect(str(store.db_path)) as db:
+                statuses = dict(
+                    db.execute("SELECT process_id, status FROM tasks").fetchall()
+                )
+            self.assertEqual(statuses["consume"], "QUEUED")
+            self.assertEqual(store.verify_integrity(), [])
+
+            # Acceptance 8: the release manifest binds the exact selected
+            # derivation for each accepted output.
+            manifest = store.build_release_manifest("derivation-aware", ["unrelated"])
+            self.assertEqual(manifest["status"], "RELEASED", manifest)
+            self.assertEqual(
+                manifest["outputs"]["unrelated"]["derivation_id"],
+                unrelated["derivation_id"],
+            )
+            decision = events_of(store, "RELEASE_DECISION")[-1]
+            self.assertEqual(
+                decision["fields"]["accepted_revisions"]["unrelated"], unrelated
+            )
 
 
 if __name__ == "__main__":
