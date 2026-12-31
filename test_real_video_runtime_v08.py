@@ -402,6 +402,22 @@ class RealVideoRuntimeTests(unittest.TestCase):
                 self.assertFalse(accepted)
                 self.assertIn(expected_failure, failures)
 
+    def test_oversized_integer_measurements_are_rejected_without_overflow(self):
+        """Arbitrary-precision JSON integers must fail closed, not escape as OverflowError."""
+        report = {
+            "status": "PASS",
+            "checks": {
+                "duration": dict(PASS["checks"]["duration"]),
+                "frames": dict(PASS["checks"]["frames"]),
+                "audio_stream": PASS["checks"]["audio_stream"],
+                "loudness": dict(PASS["checks"]["loudness"]),
+            },
+        }
+        report["checks"]["duration"]["duration_s"] = 10 ** 10000
+        accepted, failures = RealVideoEngineWorker._verify_pass(report)
+        self.assertFalse(accepted)
+        self.assertIn("duration check carries no measured evidence", failures)
+
     def test_rejects_config_outside_approved_project_root(self):
         with tempfile.TemporaryDirectory() as tmp, tempfile.TemporaryDirectory() as outside:
             root, other = Path(tmp), Path(outside)
