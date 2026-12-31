@@ -151,7 +151,8 @@ class TestRuntimeV06(unittest.TestCase):
         workers.register("transform", slow_worker)
         planner = DAGPlanner(catalog)
         plan = planner.plan(
-            GoalSpec("stale-fence", ("result",)), workers.capabilities
+            GoalSpec("stale-fence", ("result",)), workers.capabilities,
+            initial_artifacts=("source",),
         )
         registry = ArtifactRegistry()
         registry.seed({"source": {"revision": 1}})
