@@ -121,7 +121,8 @@ class ArtifactRegistry:
 
     def publish_many(self, outputs: dict[str, object], producer: str,
                      task_id: str | None = None,
-                     parent_artifacts: dict[str, str] | None = None) -> dict[str, str]:
+                     parent_artifacts: dict[str, str] | None = None,
+                     expected_latest: dict[str, str] | None = None) -> dict[str, str]:
         # Serialize every output before mutating the registry: a bad sibling
         # output must not leave a partially published task result.
         staged = {}
@@ -139,6 +140,12 @@ class ArtifactRegistry:
             record["record_sha256"] = digest(record)
             staged[name] = (artifact_id, record)
         with self._lock:
+            if expected_latest is not None and any(
+                    self.latest.get(name) != artifact_id
+                    for name, artifact_id in expected_latest.items()):
+                raise RuntimeError(
+                    "stale task result: one or more input artifacts changed during execution"
+                )
             for name, (artifact_id, record) in staged.items():
                 self.artifacts.setdefault(artifact_id, record)
                 self.latest[name] = artifact_id
@@ -415,6 +422,7 @@ class ExecutionEngine:
                 output_ids = self.artifacts.publish_many(
                     result, producer=process.process_id,
                     task_id=task_id, parent_artifacts=input_ids,
+                    expected_latest=input_ids,
                 )
                 self.artifacts.cache_put(fingerprint, output_ids)
                 return {
