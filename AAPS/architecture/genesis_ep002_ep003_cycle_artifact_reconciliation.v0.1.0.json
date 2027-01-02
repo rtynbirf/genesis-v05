@@ -87,20 +87,20 @@
     {
       "artifact_id": "ep003.storyboard",
       "path": "GENESIS/production/apo-chemu/EPISODE_003_STORYBOARD.md",
-      "git_blob_sha": "1db05dad7193fc8012ef23bc210e218160dd1603",
+      "git_blob_sha": "86fa23ecbb8a5be00cf004ede09c0563e725dff7",
       "candidate_domain": "C14",
-      "evidence": "G3 shot breakdown, vertical safe area and visual model rules",
+      "evidence": "G3 shot breakdown, vertical safe area and visual model rules; re-pinned to actual blob sha on zero-allowance safety correction (issue #61, 2027-01-01)",
       "mapping_status": "CANDIDATE_NOT_CANONICAL",
-      "blob_sha": "1db05dad7193fc8012ef23bc210e218160dd1603"
+      "blob_sha": "86fa23ecbb8a5be00cf004ede09c0563e725dff7"
     },
     {
       "artifact_id": "ep003.safety",
       "path": "GENESIS/production/apo-chemu/EPISODE_003_SAFETY_CARD.md",
-      "git_blob_sha": "b00f7028f084181bb82d9fe4a91aab688387d800",
+      "git_blob_sha": "c36432bbcb976fd2c27492c4079cedc6421c5864",
       "candidate_domain": "SAFE/G1",
-      "evidence": "prism and sunset observation safety constraints",
+      "evidence": "prism and sunset observation safety constraints; re-pinned to actual blob sha on zero-allowance safety correction (issue #61, 2027-01-01)",
       "mapping_status": "CANDIDATE_NOT_CANONICAL",
-      "blob_sha": "b00f7028f084181bb82d9fe4a91aab688387d800"
+      "blob_sha": "c36432bbcb976fd2c27492c4079cedc6421c5864"
     },
     {
       "artifact_id": "ep003.science",
