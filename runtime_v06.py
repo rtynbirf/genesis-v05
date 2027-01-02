@@ -121,7 +121,8 @@ class ArtifactRegistry:
 
     def publish_many(self, outputs: dict[str, object], producer: str,
                      task_id: str | None = None,
-                     parent_artifacts: dict[str, str] | None = None) -> dict[str, str]:
+                     parent_artifacts: dict[str, str] | None = None,
+                     expected_latest: dict[str, str] | None = None) -> dict[str, str]:
         # Serialize every output before mutating the registry: a bad sibling
         # output must not leave a partially published task result.
         staged = {}
@@ -139,6 +140,12 @@ class ArtifactRegistry:
             record["record_sha256"] = digest(record)
             staged[name] = (artifact_id, record)
         with self._lock:
+            if expected_latest is not None and any(
+                    self.latest.get(name) != artifact_id
+                    for name, artifact_id in expected_latest.items()):
+                raise RuntimeError(
+                    "stale task result: one or more input artifacts changed during execution"
+                )
             for name, (artifact_id, record) in staged.items():
                 self.artifacts.setdefault(artifact_id, record)
                 self.latest[name] = artifact_id
@@ -164,6 +171,12 @@ class ArtifactRegistry:
             values[name] = deepcopy(record["value"])
             ids[name] = record["artifact_id"]
         return values, ids
+
+    def inputs_are_current(self, artifact_ids: dict[str, str]) -> bool:
+        """Return whether every captured input is still the latest named version."""
+        with self._lock:
+            return all(self.latest.get(name) == artifact_id
+                       for name, artifact_id in artifact_ids.items())
 
     def cache_get(self, fingerprint: str) -> dict[str, str] | None:
         with self._lock:
@@ -401,9 +414,15 @@ class ExecutionEngine:
                         f"output contract mismatch: expected={sorted(expected)}, actual={sorted(actual)}"
                     )
                 self._verify_output_contract(result, acceptance_criteria)
+                # A worker may run while another task/run publishes a newer input.
+                # Fence the result before publication so stale work cannot overwrite
+                # the latest output based on an obsolete snapshot.
+                if not self.artifacts.inputs_are_current(input_ids):
+                    raise RuntimeError("stale task result: one or more input artifacts changed during execution")
                 output_ids = self.artifacts.publish_many(
                     result, producer=process.process_id,
                     task_id=task_id, parent_artifacts=input_ids,
+                    expected_latest=input_ids,
                 )
                 self.artifacts.cache_put(fingerprint, output_ids)
                 return {

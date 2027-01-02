@@ -135,6 +135,42 @@ class TestRuntimeV06(unittest.TestCase):
         self.assertEqual(registry.snapshot()["artifact_count"], 0)
         self.assertEqual(registry.snapshot()["latest"], {})
 
+    def test_stale_worker_result_is_rejected_after_input_changes(self):
+        entered = threading.Event()
+        release = threading.Event()
+        catalog = ProcessCatalog()
+        catalog.upsert(
+            ProcessSpec("transform", ("source",), ("result",), "transform"),
+            "stale input fencing test",
+        )
+        workers = WorkerRegistry()
+        def slow_worker(inputs):
+            entered.set()
+            self.assertTrue(release.wait(timeout=3))
+            return {"result": {"from": inputs["source"]}}
+        workers.register("transform", slow_worker)
+        planner = DAGPlanner(catalog)
+        plan = planner.plan(
+            GoalSpec("stale-fence", ("result",)), workers.capabilities,
+            initial_artifacts=("source",),
+        )
+        registry = ArtifactRegistry()
+        registry.seed({"source": {"revision": 1}})
+        engine = ExecutionEngine(catalog, workers, registry)
+        outcome = {}
+        thread = threading.Thread(
+            target=lambda: outcome.update(engine.execute(plan, max_retries=0))
+        )
+        thread.start()
+        self.assertTrue(entered.wait(timeout=3))
+        registry.publish("source", {"revision": 2}, producer="concurrent-update")
+        release.set()
+        thread.join(timeout=3)
+        self.assertFalse(thread.is_alive())
+        self.assertEqual(outcome["tasks"]["transform"]["status"], "FAILED")
+        self.assertIn("stale task result", outcome["tasks"]["transform"]["errors"][0])
+        self.assertIsNone(registry.get("result"))
+
     def test_worker_version_invalidates_idempotency_cache(self):
         calls = {"n": 0}
         def worker(_):
