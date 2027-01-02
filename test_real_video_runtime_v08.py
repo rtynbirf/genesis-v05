@@ -385,6 +385,8 @@ class RealVideoRuntimeTests(unittest.TestCase):
              "loudness check carries incomplete or non-finite measured evidence"),
             ("loudness", "input_tp", None,
              "loudness check carries incomplete or non-finite measured evidence"),
+            ("duration", "duration_s", 10**400,
+             "duration check carries no measured evidence"),
         ]
         for section, key, value, expected_failure in cases:
             with self.subTest(section=section, key=key, value=value):
